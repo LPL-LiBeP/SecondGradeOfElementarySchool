@@ -1,0 +1,602 @@
+[
+  {
+    "id": "chemistry/physical-chem/thermo-first#1",
+    "node": "chemistry/physical-chem/thermo-first",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于热力学第一定律与状态函数，下列说法正确的是：",
+    "options": [
+      "A. Q 和 W 都是状态函数",
+      "B. 体系在恒压且不做非体积功时，Qp = ΔH",
+      "C. 焓就是体系所含的热量",
+      "D. 绝热过程一定满足 ΔU = 0"
+    ],
+    "answer": "B",
+    "hint": "从 Q、W 的过程量属性，以及焓 H = U + pV 的定义入手。",
+    "explanation": "恒压且 W'=0 时，ΔH = ΔU + pΔV = (Q + W) + pΔV = Qp + (-pΔV) + pΔV = Qp，故 B 正确。Q、W 是过程量而非状态函数，A 错；焓是状态函数 H = U + pV，不是“所含的热”，C 错；绝热只保证 Q=0，若同时对外做功则 ΔU = W < 0，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-first#2",
+    "node": "chemistry/physical-chem/thermo-first",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "辨析：“恒压过程中体系吸收的热等于焓变”是否无条件成立？若恒压下环境对体系做了非体积功 W'，Qp 与 ΔH 的关系应如何改写？",
+    "options": [],
+    "answer": "不成立。“恒压热等于焓变”要求恒压且不做非体积功（W' = 0）；若环境对体系做非体积功 W'，则 ΔH = Qp + W'，即 Qp = ΔH − W'（本书取环境对体系做功为正）。",
+    "hint": "对 ΔH = ΔU + pΔV 使用第一定律 ΔU = Q + W，并把 W 拆成体积功和非体积功。",
+    "explanation": "恒压时 ΔH = ΔU + pΔV = Q + W + pΔV。若 W' = 0，体积功 W = −pΔV，于是 ΔH = Qp。若存在非体积功 W'，则 W = −pΔV + W'，代入得 ΔH = Qp + W'，故 Qp = ΔH − W'。这正说明：有电功、表面功等非体积功时，恒压热不再等于焓变，必须先扣除 W'；焓本身始终是状态函数，但其变化量不等于过程热。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-first#3",
+    "node": "chemistry/physical-chem/thermo-first",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "1 mol 双原子理想气体，C(V,m) = 2.5R，从 300 K、100 kPa 绝热可逆膨胀到 50 kPa。求终温 T2、ΔU 和 W。",
+    "options": [],
+    "answer": "T2 ≈ 246 K；ΔU ≈ −1.12 kJ；W ≈ −1.12 kJ（Q = 0）。",
+    "hint": "先用绝热可逆关系式 T2 = T1 (p2/p1)^((γ−1)/γ)，其中 γ = Cp,m/CV,m = 1.4；再由 ΔU = nCV,m(T2 − T1)。",
+    "explanation": "γ = (2.5R + R)/(2.5R) = 1.4，(γ−1)/γ = 2/7。绝热可逆时 p 与 T 的关系为 T2 = T1 (p2/p1)^((γ−1)/γ) = 300 × (0.5)^(2/7) ≈ 246.1 K。ΔU = nCV,m(T2 − T1) = 1 × 2.5 × 8.314 × (246.1 − 300) ≈ −1120 J ≈ −1.12 kJ。绝热 Q = 0，故 W = ΔU ≈ −1.12 kJ，负号表示体系对外做功。注意绝热不可逆过程不能使用该式。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-first#4",
+    "node": "chemistry/physical-chem/thermo-first",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "298.15 K 时，弹式量热计测得 1 mol 丙烷完全燃烧的恒容热为 ΔU = −2212.6 kJ·mol⁻¹，反应为 C3H8(g) + 5O2(g) → 3CO2(g) + 4H2O(l)。求该反应的 ΔH。",
+    "options": [],
+    "answer": "ΔH ≈ −2220.0 kJ·mol⁻¹。",
+    "hint": "弹式量热计测恒容热；用 ΔH = ΔU + Δn(g)RT 换算，注意只计参与反应的气体。",
+    "explanation": "反应物气体计量系数之和为 1 + 5 = 6，产物气体为 3，故 Δn(g) = 3 − 6 = −3。ΔH = ΔU + Δn(g)RT = −2212.6 kJ + (−3)(8.314 × 10⁻³ kJ·mol⁻¹·K⁻¹)(298.15 K) = −2212.6 − 7.44 ≈ −2220.0 kJ·mol⁻¹。Δn(g)R T 一项约 7.4 kJ，虽相对较小但不可忽略；若忘计水的液态或把 H2O 当气体，Δn(g) 和符号都会出错。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-first#5",
+    "node": "chemistry/physical-chem/thermo-first",
+    "difficulty": 3,
+    "type": "short",
+    "question": "已知 298.15 K 时：C(石墨) + O2(g) → CO2(g)，ΔH1 = −393.5 kJ·mol⁻¹；H2(g) + 1/2 O2(g) → H2O(l)，ΔH2 = −285.8 kJ·mol⁻¹；C2H2(g) + 5/2 O2(g) → 2CO2(g) + H2O(l)，ΔH3 = −1299.6 kJ·mol⁻¹。用盖斯定律求 C2H2(g) 的标准摩尔生成焓。",
+    "options": [],
+    "answer": "ΔfH°(C2H2, g) = +226.8 kJ·mol⁻¹。",
+    "hint": "目标反应 2C(石墨) + H2(g) → C2H2(g) 可由 2×① + ② − ③ 组合得到。",
+    "explanation": "组合：2×① + ② − ③ 得 2C(石墨) + 2O2 + H2 + 1/2 O2 → 2CO2 + H2O，再减去 C2H2 + 5/2 O2 → 2CO2 + H2O，整理后即 2C(石墨) + H2(g) → C2H2(g)。故 ΔfH°(C2H2) = 2ΔH1 + ΔH2 − ΔH3 = 2(−393.5) + (−285.8) − (−1299.6) = −787.0 − 285.8 + 1299.6 = +226.8 kJ·mol⁻¹。注意 C2H2 的生成焓为正，说明它相对单质不稳定，但燃烧仍强烈放热；用燃烧焓计算时产物必须是 H2O(l)，且符号要正确处理。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-second#1",
+    "node": "chemistry/physical-chem/thermo-second",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于熵与热力学第二定律，下列说法正确的是：",
+    "options": [
+      "A. 自发过程一定满足 ΔS(体系) > 0",
+      "B. 隔离体系的可逆过程 ΔS(隔离) = 0，不可逆过程 ΔS(隔离) > 0",
+      "C. 体系熵减的过程不可能发生",
+      "D. 熵是过程量，与路径有关"
+    ],
+    "answer": "B",
+    "hint": "熵判据针对的是隔离体系的总熵变；熵本身是状态函数。",
+    "explanation": "隔离体系与外界无热交换，第二定律给出 ΔS(隔离) ≥ 0，可逆取等、不可逆取大于，B 正确。体系熵减的过程完全可以发生（如冷却、压缩），只要环境熵增足够多使总熵不减少即可，故 A、C 错。熵是状态函数，ΔS 只由始末态决定，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-second#2",
+    "node": "chemistry/physical-chem/thermo-second",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "为什么在等温等压且不做非体积功时可以用 ΔG ≤ 0 判断自发？若过程在等温等压下环境对体系做非体积功 W'，判据应如何修改？",
+    "options": [],
+    "answer": "由隔离体系总熵判据 ΔS(隔离) = ΔS(体系) + ΔS(环境) ≥ 0；等温等压下 ΔS(环境) = −Q/T，ΔH = Q + W'，代入得 ΔG ≤ W'。当 W' = 0 时即 ΔG ≤ 0。",
+    "hint": "把 ΔG = ΔH − TΔS 与 ΔS(隔离) ≥ 0 联立，注意恒压下 Q = ΔH − W'。",
+    "explanation": "等温等压时，环境熵变 ΔS(环境) = −Q/T；由恒压 ΔH = Q + W' 得 Q = ΔH − W'。于是 ΔS(隔离) = ΔS − (ΔH − W')/T = −(ΔH − TΔS)/T + W'/T = −ΔG/T + W'/T ≥ 0，即 ΔG ≤ W'。当 W'=0 时 ΔG ≤ 0。若体系对外做电功，则环境对体系做功 W' < 0，此时 ΔG ≤ W'（更负）是自发的更严格条件，这正是可逆电池能对外提供最大电功 −ΔG 的来源。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-second#3",
+    "node": "chemistry/physical-chem/thermo-second",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "1 mol 理想气体在 300 K 下向真空自由膨胀，体积由 V 变为 2V。求 ΔS(体系)、ΔS(环境) 和 ΔS(隔离)，并判断过程是否自发。",
+    "options": [],
+    "answer": "ΔS(体系) = R ln 2 ≈ 5.76 J·K⁻¹；ΔS(环境) = 0；ΔS(隔离) ≈ 5.76 J·K⁻¹ > 0，过程自发。",
+    "hint": "熵是状态函数，ΔS(体系) 可用等温可逆膨胀路径计算；向真空膨胀 Q = 0、W = 0。",
+    "explanation": "自由膨胀 Q = 0、W = 0、ΔU = 0，温度不变。虽然不可逆，但熵是状态函数，ΔS(体系) 等于等温可逆膨胀值：ΔS = nR ln(V2/V1) = R ln 2 ≈ 5.76 J·K⁻¹。环境未吸放热，ΔS(环境) = −Q/T = 0。故 ΔS(隔离) = 5.76 J·K⁻¹ > 0，过程自发。若错误地用 Q/T = 0 计算体系熵变，就会得到错误结论。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-second#4",
+    "node": "chemistry/physical-chem/thermo-second",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "1 mol 过冷水在 263.15 K、100 kPa 下凝固为冰。已知 273.15 K 时冰的 ΔfusH = 6.01 kJ·mol⁻¹，水的 Cp,m = 75.3 J·mol⁻¹·K⁻¹，冰的 Cp,m = 37.6 J·mol⁻¹·K⁻¹（均视为常数）。求 ΔS(体系)、ΔS(环境) 与 ΔS(隔离)，并判断可逆性。",
+    "options": [],
+    "answer": "ΔS(体系) ≈ −20.6 J·K⁻¹；ΔS(环境) ≈ +21.4 J·K⁻¹；ΔS(隔离) ≈ +0.8 J·K⁻¹ > 0，过程自发且不可逆。",
+    "hint": "设计可逆路径：水从 263.15 K 升温至 273.15 K → 在 273.15 K 可逆凝固 → 冰从 273.15 K 降温至 263.15 K。环境熵变用实际过程热（等于该恒压过程 ΔH）。",
+    "explanation": "ΔS(体系) = Cp,水 ln(273.15/263.15) − ΔfusH/273.15 + Cp,冰 ln(263.15/273.15) = 75.3×0.03730 − 6010/273.15 − 37.6×0.03730 = 2.81 − 22.00 − 1.40 ≈ −20.59 J·K⁻¹。恒压凝固的实际 ΔH = −6010 + (37.6 − 75.3)×(−10) = −6010 + 377 = −5633 J，故 ΔS(环境) = −Q/T = 5633/263.15 ≈ +21.41 J·K⁻¹。ΔS(隔离) = −20.59 + 21.41 ≈ +0.82 J·K⁻¹ > 0。注意不可逆相变不能直接用 −ΔfusH/T（那是 273.15 K 可逆相变的值），必须分段设计可逆路径。"
+  },
+  {
+    "id": "chemistry/physical-chem/thermo-second#5",
+    "node": "chemistry/physical-chem/thermo-second",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "由热力学基本方程 dG = −S dT + V dp 证明 Maxwell 关系 (∂S/∂p)T = −(∂V/∂T)p，并说明该关系的一个用途。",
+    "options": [],
+    "answer": "令 G = G(T,p)，其全微分系数为 −S 与 V；由二阶混合偏导数相等：∂²G/∂T∂p = ∂²G/∂p∂T，即 (∂(−S)/∂p)T = (∂V/∂T)p，故 (∂S/∂p)T = −(∂V/∂T)p。",
+    "hint": "全微分的系数分别是相应的一阶偏导数，对它们再交叉求偏导并利用连续二阶偏导可交换次序。",
+    "explanation": "由 dG = −S dT + V dp 得 (∂G/∂T)p = −S，(∂G/∂p)T = V。对第一式再对 p 求偏导、对第二式再对 T 求偏导，由二阶混合偏导相等（G 为状态函数且二阶偏导连续）：∂²G/∂p∂T = ∂²G/∂T∂p，得 −(∂S/∂p)T = (∂V/∂T)p，即 (∂S/∂p)T = −(∂V/∂T)p。用途举例：可计算等温下压力变化对熵的影响，或结合状态方程求膨胀系数与压缩系数；例如理想气体 (∂V/∂T)p = nR/p，故 (∂S/∂p)T = −nR/p，积分得等温 ΔS = −nR ln(p2/p1)。"
+  },
+  {
+    "id": "chemistry/physical-chem/solution-thermo#1",
+    "node": "chemistry/physical-chem/solution-thermo",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于偏摩尔量、化学势与溶液，下列说法正确的是：",
+    "options": [
+      "A. 偏摩尔量只与温度和压力有关，与组成无关",
+      "B. 恒温恒压下二元体系满足 xA dZA + xB dZB = 0",
+      "C. 化学势就是偏摩尔 Helmholtz 自由能",
+      "D. 真实溶液中活度 aB 恒等于其摩尔分数 xB"
+    ],
+    "answer": "B",
+    "hint": "偏摩尔量依赖组成；化学势定义为偏摩尔 Gibbs 自由能；活度含活度系数。",
+    "explanation": "恒温恒压下广度性质的偏摩尔量满足 Gibbs-Duhem 方程，二元系为 xA dZA + xB dZB = 0，B 正确。偏摩尔量随组成变化，A 错。化学势在 T、p 恒定下定义为 (∂G/∂nB)T,p，即偏摩尔 Gibbs 自由能，而不是偏摩尔 Helmholtz 自由能，C 错。真实溶液中 aB = γB xB，γB 一般不等于 1，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/solution-thermo#2",
+    "node": "chemistry/physical-chem/solution-thermo",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "拉乌尔定律与亨利定律分别适用什么对象？它们的比例系数有什么不同？在理想稀溶液中二者如何分工？",
+    "options": [],
+    "answer": "拉乌尔定律 p_A = p_A* x_A 适用于理想溶液中的任一组分或稀溶液的溶剂；亨利定律 p_B = k_x x_B 适用于稀溶液中的挥发性溶质。p_A* 是同温度纯溶剂蒸气压，k_x 是亨利常数，一般不等于 p_B*。理想稀溶液中：溶剂服从拉乌尔定律，溶质服从亨利定律。",
+    "hint": "“溶剂用拉乌尔、溶质用亨利”是核心分工；注意 k 与 pure solute vapor pressure 的区别。",
+    "explanation": "拉乌尔定律描述溶剂（或理想溶液各组分），其比例系数就是同温度下纯物质的饱和蒸气压 p*，不依赖溶剂种类以外的组分性质。亨利定律描述稀溶液中的挥发性溶质，比例系数 k_x（或 k_b、k_c）与溶剂、溶质、温度都有关，通常不等于纯溶质的蒸气压。理想稀溶液因此表现为：溶剂遵循 p_A = p_A* x_A，溶质遵循 p_B = k_x x_B；当溶液足够稀时溶质粒子被溶剂包围，其行为只取决于亨利常数。要区分二者，必须说明研究对象是溶剂还是溶质。"
+  },
+  {
+    "id": "chemistry/physical-chem/solution-thermo#3",
+    "node": "chemistry/physical-chem/solution-thermo",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "将 1.00 g 某非电解质溶于 100 g 水，测得溶液凝固点降低 0.186 K。水的 Kf = 1.86 K·kg·mol⁻¹。求该溶质的摩尔质量。",
+    "options": [],
+    "answer": "M ≈ 100 g·mol⁻¹。",
+    "hint": "ΔTf = Kf·bB，其中 bB 为质量摩尔浓度（mol·kg⁻¹，按溶剂水的质量算）。",
+    "explanation": "bB = ΔTf/Kf = 0.186/1.86 = 0.100 mol·kg⁻¹。溶剂水 0.100 kg，故溶质 nB = bB × 0.100 = 0.0100 mol。M = m/nB = 1.00/0.0100 = 100 g·mol⁻¹。注意 bB 的分母是溶剂质量而非溶液质量，也不要用体积；若误用 c ≈ b 或把水质量当成 0.1 L 之外的数值，会引入误差。"
+  },
+  {
+    "id": "chemistry/physical-chem/solution-thermo#4",
+    "node": "chemistry/physical-chem/solution-thermo",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "298.15 K 时，将 2 mol A 与 3 mol B 混合形成理想溶液。求混合过程的 ΔmixG 与 ΔmixS。",
+    "options": [],
+    "answer": "ΔmixS ≈ 28.0 J·K⁻¹；ΔmixG ≈ −8.34 kJ。",
+    "hint": "xA = 0.4，xB = 0.6；用 ΔmixS = −R Σ nB ln xB，ΔmixG = RT Σ nB ln xB。",
+    "explanation": "xA = 2/5 = 0.4，xB = 3/5 = 0.6。Σ nB ln xB = 2 ln 0.4 + 3 ln 0.6 = 2(−0.9163) + 3(−0.5108) = −1833 − 1532 = −3.365（mol 量级）。ΔmixS = −R Σ nB ln xB = −8.314 × (−3.365) ≈ 27.98 J·K⁻¹。ΔmixG = RT Σ nB ln xB = 8.314 × 298.15 × (−3.365) ≈ −8.34 × 10³ J = −8.34 kJ。理想混合中 ΔmixH = 0，故 ΔmixG = −TΔmixS，负值来自熵增，说明混合是熵驱动的自发过程。"
+  },
+  {
+    "id": "chemistry/physical-chem/solution-thermo#5",
+    "node": "chemistry/physical-chem/solution-thermo",
+    "difficulty": 3,
+    "type": "short",
+    "question": "0.010 mol·kg⁻¹ NaCl 水溶液的凝固点降低约为多少（按 van't Hoff 因子 i = 2 估算，Kf = 1.86 K·kg·mol⁻¹）？若浓度升高后实验值偏离 i = 2 的理论值，原因是什么？",
+    "options": [],
+    "answer": "ΔTf ≈ i Kf b ≈ 2 × 1.86 × 0.010 ≈ 0.037 K。浓度升高时偏离的原因：离子间静电吸引（离子氛、离子缔合）使有效粒子数减少、活度系数小于 1，简单依数性公式需要活度修正。",
+    "hint": "电解质解离使粒子数增多，依数性乘以 i；高浓度下活度系数不可忽略。",
+    "explanation": "NaCl 完全解离为 Na⁺ 和 Cl⁻，理想情况下 i = 2，ΔTf = iKf bB = 2 × 1.86 × 0.010 = 0.0372 K ≈ 0.037 K。随浓度升高，离子间库仑引力增强，形成离子氛甚至接触离子对，有效独立粒子数小于 2bB，活度系数 γ± 明显小于 1，依数性严格公式要用活度而非浓度；因此实验值会比用 i = 2 和浓度直接代入的结果偏小。注意 i = 2 只是稀溶液近似，不是对所有浓度成立。"
+  },
+  {
+    "id": "chemistry/physical-chem/chemical-equilibrium#1",
+    "node": "chemistry/physical-chem/chemical-equilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于标准平衡常数 K° 与 ΔrG°，下列说法正确的是：",
+    "options": [
+      "A. 温度一定时，增大总压使 K° 增大",
+      "B. 反应的 ΔrG° < 0 时，K° < 1",
+      "C. ΔrG° = −RT ln K°，且 K° 只与温度有关",
+      "D. 加入催化剂可提高 K° 及平衡转化率"
+    ],
+    "answer": "C",
+    "hint": "K° 由 ΔrG° 决定，而 ΔrG° 是温度的函数；压力、浓度、催化剂不改变 K°。",
+    "explanation": "由 ΔrG° = −RT ln K° 可知 K° 只与温度有关（标准态确定后），C 正确。ΔrG° < 0 对应 K° > 1，B 错。总压改变只改变反应商 Q，不改变 K°，A 错。催化剂同时加速正逆反应，不改变 K° 与平衡组成，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/chemical-equilibrium#2",
+    "node": "chemistry/physical-chem/chemical-equilibrium",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "反应 N2(g) + 3H2(g) ⇌ 2NH3(g) 达到平衡（Δν = −2）。分别讨论：(1) 恒温恒压下加入惰性气体；(2) 恒温恒容下加入惰性气体。平衡各向哪个方向移动？用 Q 与 K° 说明。",
+    "options": [],
+    "answer": "(1) 恒温恒压加惰气，平衡逆向（向气体分子数增多的方向，即 NH3 分解方向）移动；(2) 恒温恒容加惰气，平衡不移动。",
+    "hint": "恒压加惰气使体积增大、各组分分压降低，计算 Q 的变化；恒容时各分压不变。",
+    "explanation": "Q = (p(NH3)/p°)² / [(p(N2)/p°)(p(H2)/p°)³]。(1) 恒温恒压加入惰气，气体总量增加、体积增大，各组分分压按相同比例变小，设变为原来的 f 倍（f<1），则 Q 变为 f²Q / f⁴Q = Q/f² > Q，故 Q > K°，平衡逆向移动，即向气体分子数增多的方向移动。(2) 恒温恒容加入惰气，N2、H2、NH3 的分压不变，Q 不变，故平衡不移动。规律：恒压加惰气相当于稀释（总压不变、分压降低）；恒容加惰气不影响各分压。"
+  },
+  {
+    "id": "chemistry/physical-chem/chemical-equilibrium#3",
+    "node": "chemistry/physical-chem/chemical-equilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "298 K 时在 1.0 L 密闭容器中放入 1.0 mol N2O4，发生 N2O4(g) ⇌ 2NO2(g)。平衡时测得 Kc = 0.20 mol·L⁻¹。求 N2O4 的解离度 α 与平衡时 NO2 的浓度。",
+    "options": [],
+    "answer": "α = 0.20；c(NO2) = 0.40 mol·L⁻¹（平衡时 c(N2O4) = 0.80 mol·L⁻¹）。",
+    "hint": "设解离度 α：N2O4 为 c0(1−α)，NO2 为 2c0α，c0 = 1.0 mol·L⁻¹，代入 Kc = c(NO2)²/c(N2O4)。",
+    "explanation": "c0 = 1.0 mol·L⁻¹。平衡时 c(N2O4) = c0(1−α) = 1−α，c(NO2) = 2c0α = 2α。Kc = (2α)²/(1−α) = 4α²/(1−α) = 0.20。整理 4α² + 0.20α − 0.20 = 0，解得 α = [−0.20 + √(0.04 + 3.20)]/8 = (−0.20 + 1.80)/8 = 0.20（负根舍去）。故 c(NO2) = 2 × 0.20 = 0.40 mol·L⁻¹，c(N2O4) = 1 − 0.20 = 0.80 mol·L⁻¹。检验：0.40²/0.80 = 0.20，符合。"
+  },
+  {
+    "id": "chemistry/physical-chem/chemical-equilibrium#4",
+    "node": "chemistry/physical-chem/chemical-equilibrium",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某反应 298.15 K 时 K° = 1.0 × 10⁻³，ΔrH° = +50.0 kJ·mol⁻¹（视为常数）。求 398.15 K 时的 K°。",
+    "options": [],
+    "answer": "K°(398.15 K) ≈ 0.16。",
+    "hint": "用 ln(K2°/K1°) = −(ΔrH°/R)(1/T2 − 1/T1)，注意 ΔrH° > 0 时升温 K 增大。",
+    "explanation": "ln(K2/K1) = −(ΔrH°/R)(1/T2 − 1/T1) = −(50000/8.314)(1/398.15 − 1/298.15) = −6014 × (0.0025116 − 0.0033540) = −6014 × (−0.0008424) ≈ 5.066。K2 = 1.0 × 10⁻³ × e^5.066 ≈ 1.0 × 10⁻³ × 158 ≈ 0.16。吸热反应升温 K 增大，符合规律。注意若把温度差或倒数顺序代错会得到 K 减小；ΔrH° 随温度变化较大时需分段或积分 ΔrCp 修正。"
+  },
+  {
+    "id": "chemistry/physical-chem/chemical-equilibrium#5",
+    "node": "chemistry/physical-chem/chemical-equilibrium",
+    "difficulty": 3,
+    "type": "short",
+    "question": "已知 298 K 时：(1) C(石墨) + O2(g) → CO2(g)，标准平衡常数为 K1；(2) CO(g) + 1/2 O2(g) → CO2(g)，标准平衡常数为 K2。求反应 (3) C(石墨) + 1/2 O2(g) → CO(g) 的标准平衡常数 K3（用 K1、K2 表示），并说明所用的热力学原理。",
+    "options": [],
+    "answer": "K3 = K1/K2。",
+    "hint": "反应 (3) = (1) − (2)，所以 ΔrG3° = ΔrG1° − ΔrG2°；再用 ΔrG° = −RT ln K°。",
+    "explanation": "将反应 (2) 反向写为 CO2(g) → CO(g) + 1/2 O2(g)，与 (1) 相加：C(石墨) + O2 → CO2；CO2 → CO + 1/2 O2；净反应为 C(石墨) + 1/2 O2(g) → CO(g)。按盖斯定律 ΔrG3° = ΔrG1° − ΔrG2°。由 ΔrG° = −RT ln K° 得 −RT ln K3 = −RT ln K1 − (−RT ln K2) = −RT ln(K1/K2)，故 K3 = K1/K2。一般地，反应相加对应 ΔG° 相加、K 相乘；反应相减对应 ΔG° 相减、K 相除（或 K 相除时反向取倒数），即耦合反应的平衡常数按线性组合幂次相乘。"
+  },
+  {
+    "id": "chemistry/physical-chem/phase-equilibrium#1",
+    "node": "chemistry/physical-chem/phase-equilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "碳酸钙分解反应 CaCO3(s) ⇌ CaO(s) + CO2(g) 在密闭容器中达到平衡。此时系统的自由度为：",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. 2",
+      "D. 3"
+    ],
+    "answer": "B",
+    "hint": "先求组分数 C = S − R − R'，本题 S = 3、R = 1、R' = 0；平衡时三相共存。",
+    "explanation": "物种数 S = 3（CaCO3、CaO、CO2），独立化学反应数 R = 1，浓度限制条件 R' = 0（各物种分处不同相，无同一相内浓度约束），故 C = 3 − 1 = 2。平衡时 P = 3（两个固相和一个气相）。F = C − P + 2 = 2 − 3 + 2 = 1，即温度与平衡压力中只有一个可独立改变。选 B。"
+  },
+  {
+    "id": "chemistry/physical-chem/phase-equilibrium#2",
+    "node": "chemistry/physical-chem/phase-equilibrium",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "为什么恒沸物不能用普通精馏分离？正偏差与负偏差溶液分别形成哪类恒沸物？改变压力能否打破恒沸限制？",
+    "options": [],
+    "answer": "恒沸点处气相组成与液相组成相同（yB = xB），一次蒸馏后馏出物组成不变，故普通精馏不能分开。正偏差溶液形成最低恒沸点（如乙醇-水），负偏差溶液形成最高恒沸点（如 HCl-水）。恒沸组成随压力变化，改变操作压力可使恒沸点移动或消失，从而可能绕过恒沸限制。",
+    "hint": "从 y = x 与 p_B = x_B p_B* γ_B 出发；恒沸物是混合物不是化合物，组成随压力改变。",
+    "explanation": "普通精馏利用气相与液相组成差异实现分离；当出现恒沸点时 yB = xB，气相与液相组成完全一致，无论再怎样部分汽化、冷凝组成都不再改变，所以不能用普通精馏分开，需用萃取、共沸精馏、变压精馏等方法。正偏差溶液（γ > 1）的蒸气压高于理想值，总压曲线上出现极大值，对应沸点曲线的极小值，即最低恒沸点（如乙醇-水）；负偏差出现最高恒沸点（如盐酸-水）。恒沸组成是温度、压力的函数（随压力改变），所以变压精馏可以绕开常压恒沸组成。"
+  },
+  {
+    "id": "chemistry/physical-chem/phase-equilibrium#3",
+    "node": "chemistry/physical-chem/phase-equilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "A-B 二元体系在某一温度下处于两相平衡，总组成 xB = 0.40，总物质的量 n = 10 mol。平衡两相的组成分别为 xB(α) = 0.20、xB(β) = 0.70。求 α、β 两相的物质的量。",
+    "options": [],
+    "answer": "nα = 6 mol，nβ = 4 mol。",
+    "hint": "用杠杆规则：nα(xB − xBα) = nβ(xBβ − xB) 且 nα + nβ = 10 mol。",
+    "explanation": "设两相物质的量为 nα、nβ。由 B 的物料守恒：0.20 nα + 0.70 nβ = 0.40 × 10 = 4.0，且 nα + nβ = 10。代入 nα = 10 − nβ：0.20(10 − nβ) + 0.70 nβ = 4 → 2 + 0.50 nβ = 4 → nβ = 4 mol，nα = 6 mol。用杠杆规则也可直接得 nα/nβ = (xβ − x)/(x − xα) = (0.70 − 0.40)/(0.40 − 0.20) = 0.30/0.20 = 1.5，故 nα = 6、nβ = 4，与计算一致。注意两相量之比等于两线段的反比。"
+  },
+  {
+    "id": "chemistry/physical-chem/phase-equilibrium#4",
+    "node": "chemistry/physical-chem/phase-equilibrium",
+    "difficulty": 3,
+    "type": "short",
+    "question": "比较二组分固态完全不互溶、液态完全互溶体系的“简单低共熔相图”与“生成不稳定化合物相图”：各自有哪些特征点与水平线？冷却曲线分别有什么表现？",
+    "options": [],
+    "answer": "简单低共熔：低共熔点 L + A(s) + B(s) 三相共存，F = 1，定压下条件自由度 F* = 0（温度与两固相组成唯一确定），冷却曲线在低共熔温度出现平台；不稳定化合物：转熔（包晶）温度处 L + 固相1 + 化合物（或另一固相）三相共存，受热时化合物分解为另一种固相和液体（不一致熔融），冷却曲线在转熔温度出现平台，但平台对应的相变不是“全部凝固”。",
+    "hint": "低共熔是“液相同时凝固成两种固相”；不稳定化合物是“一种固相 + 液相生成另一种固相”，属于包晶反应。",
+    "explanation": "简单低共熔相图（如 Bi-Cd）中，两条液相线交于低共熔点 E，E 点处 L、A(s)、B(s) 三相共存，F = C − P + 2 = 2 − 3 + 2 = 1，定压下 F* = C − P + 1 = 0，故温度与两固相组成都确定；冷却曲线上熔体冷却到 E 温度时出现平台，直到液体全部凝固为 A+B 共晶混合物。生成不稳定化合物的体系中，化合物在转熔温度以上不稳定，加热发生包晶分解：一种固相 + 液相 → 化合物（或加热时化合物分解为固相和液相）；转熔温度也有三相共存平台，但冷却到该温度时是“液相与一种固相反应生成化合物”，只有部分液相参与反应，温度保持不变直到反应完毕。二者的冷却曲线都有平台，区别在于平台处发生的相反应类型与平台上/下的相组成。"
+  },
+  {
+    "id": "chemistry/physical-chem/phase-equilibrium#5",
+    "node": "chemistry/physical-chem/phase-equilibrium",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "已知水在 298.15 K 和 373.15 K 的饱和蒸气压分别为 3.17 kPa 和 101.3 kPa。利用克劳修斯-克拉佩龙方程求水的平均摩尔汽化焓（假定 ΔvapH 在此温度区间内为常数）。",
+    "options": [],
+    "answer": "ΔvapH ≈ 42.7 kJ·mol⁻¹。",
+    "hint": "ln(p2/p1) = −(ΔvapH/R)(1/T2 − 1/T1)，解出 ΔvapH。",
+    "explanation": "ln(p2/p1) = ln(101.3/3.17) = ln 31.96 ≈ 3.464。1/T2 − 1/T1 = 1/298.15 − 1/373.15 = 0.003354 − 0.002680 = 0.000674 K⁻¹。由 ln(p2/p1) = −(ΔvapH/R)(1/T2 − 1/T1) 得 ΔvapH = −R ln(p2/p1)/(1/T2 − 1/T1) = −8.314 × 3.464 / 0.000674 ≈ 42.7 × 10³ J·mol⁻¹ = 42.7 kJ·mol⁻¹。该值略高于 100 °C 附近的 40.7 kJ·mol⁻¹，因为用的是 298–373 K 区间的平均值近似；若温度范围更宽或压强很高，需考虑 ΔvapH 随温度变化及蒸气非理想性。"
+  },
+  {
+    "id": "chemistry/physical-chem/electrochemistry#1",
+    "node": "chemistry/physical-chem/electrochemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于可逆电池与电化学热力学，下列说法正确的是：",
+    "options": [
+      "A. 电池反应 ΔrG = nFE",
+      "B. 放电时负极发生还原反应",
+      "C. 按还原电势定义 E = E(右) − E(左)，且 ΔrG = −nFE",
+      "D. 电极电势是广延量，随电池反应方程式系数加倍而加倍"
+    ],
+    "answer": "C",
+    "hint": "放电时负极氧化、正极还原；ΔrG 与 E 的符号要一致；电极电势是强度性质。",
+    "explanation": "按还原电势定义，电池电动势 E = E(右) − E(左)，可逆电池 ΔrG = −nFE，C 正确，A 符号错。放电时负极（阳极）发生氧化，正极（阴极）发生还原，B 错。电极电势是强度性质，与方程式系数无关；系数加倍时 n 与 ΔG 同倍变化，E 不变，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/electrochemistry#2",
+    "node": "chemistry/physical-chem/electrochemistry",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "什么是浓差电池？其电动势由什么决定？液接电势是怎样产生的？盐桥为什么能降低液接电势？",
+    "options": [],
+    "answer": "浓差电池由两个相同电极（相同电极反应）但电解质活度不同构成，电动势由两半电池的活度比决定，对阳离子可逆电极 E = (RT/nF) ln(a(高)/a(低))。液接电势产生于两种电解质溶液界面上正负离子迁移数不同、导致电荷分离。盐桥用高浓度 KCl 等溶液，K⁺ 与 Cl⁻ 迁移数接近、液接电势小，从而把两液接界面电势大幅降低，同时沟通电路。",
+    "hint": "从 Nernst 方程看两相同电极活度不同的电池；液接电势来源是离子迁移数差异；KCl 的 t+ 与 t− 接近。",
+    "explanation": "浓差电池的电极反应相同，只是同种离子在两侧活度不同，按 Nernst 方程两半电池电势差为 E = (RT/nF) ln(a高/a低)（对阳离子可逆电极；阴离子可逆时符号相反，浓度高的一侧反而电势低）。它把“浓度差”转化为电能，本质上仍由 ΔG = RT ln(a低/a高) 驱动。液接电势来自两种溶液接触界面：不同离子迁移速率不同，界面两侧形成微小电荷分离与电势差；可通过独立迁移数计算。盐桥（KCl 或 NH4NO3 高浓度）的阳、阴离子迁移数接近，液接电势互相抵消至很小，且高浓度盐使接界电势稳定、减小，故实验中常用盐桥代替直接接触。"
+  },
+  {
+    "id": "chemistry/physical-chem/electrochemistry#3",
+    "node": "chemistry/physical-chem/electrochemistry",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "298.15 K 时，已知 E°(Ag⁺/Ag) = +0.799 V，E°(Cu²⁺/Cu) = +0.340 V。由 Cu|Cu²⁺||Ag⁺|Ag 组成电池（各离子活度均为 1）。求 (1) 电池反应及 n；(2) E°、ΔrG°；(3) 平衡常数 K°。",
+    "options": [],
+    "answer": "(1) Cu(s) + 2Ag⁺ → Cu²⁺ + 2Ag(s)，n = 2；(2) E° = 0.459 V，ΔrG° ≈ −88.6 kJ·mol⁻¹；(3) K° ≈ 3.3 × 10¹⁵。",
+    "hint": "电池反应 = 负极氧化（Cu → Cu²⁺ + 2e⁻）+ 正极还原（2Ag⁺ + 2e⁻ → 2Ag）；E° = E°(正) − E°(负)；ΔrG° = −nFE°，lg K° = nE°/0.05916。",
+    "explanation": "负极（左边）Cu 氧化：Cu → Cu²⁺ + 2e⁻；正极（右边）Ag⁺ 还原：2Ag⁺ + 2e⁻ → 2Ag；总反应 Cu + 2Ag⁺ → Cu²⁺ + 2Ag，n = 2。E° = 0.799 − 0.340 = 0.459 V > 0，正向自发。ΔrG° = −nFE° = −2 × 96485 × 0.459 ≈ −8.86 × 10⁴ J·mol⁻¹ ≈ −88.6 kJ·mol⁻¹。lg K° = nE°/0.05916 = 2 × 0.459/0.05916 ≈ 15.52，K° ≈ 3.3 × 10¹⁵。也可以由 ΔrG° = −RT ln K° 核对：ln K° = 88573/(8.314×298.15) ≈ 35.73，K° ≈ e^35.73 ≈ 3.3 × 10¹⁵。Ag⁺ 多一个电子数变化时注意 n 与方程式系数匹配。"
+  },
+  {
+    "id": "chemistry/physical-chem/electrochemistry#4",
+    "node": "chemistry/physical-chem/electrochemistry",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "298.15 K 时某可逆电池的电动势 E = 1.10 V，温度系数 (∂E/∂T)p = −4.0 × 10⁻⁴ V·K⁻¹，电池反应电子数 n = 2。求 ΔrG、ΔrS、ΔrH 以及可逆反应热 Qrev。",
+    "options": [],
+    "answer": "ΔrG ≈ −212.3 kJ·mol⁻¹；ΔrS ≈ −77.2 J·K⁻¹·mol⁻¹；ΔrH ≈ −235.3 kJ·mol⁻¹；Qrev = TΔrS ≈ −23.0 kJ·mol⁻¹。",
+    "hint": "ΔrG = −nFE；ΔrS = nF(∂E/∂T)p；ΔrH = ΔrG + TΔrS；Qrev = TΔrS。",
+    "explanation": "ΔrG = −nFE = −2 × 96485 × 1.10 ≈ −2.123 × 10⁵ J·mol⁻¹ = −212.3 kJ·mol⁻¹。ΔrS = nF(∂E/∂T)p = 2 × 96485 × (−4.0 × 10⁻⁴) ≈ −77.2 J·K⁻¹·mol⁻¹。ΔrH = ΔrG + TΔrS = −212.3 kJ + 298.15 × (−77.2 × 10⁻³ kJ) = −212.3 − 23.0 = −235.3 kJ·mol⁻¹。Qrev = TΔrS = 298.15 × (−77.2 × 10⁻³) ≈ −23.0 kJ·mol⁻¹。注意温度系数为负时 ΔrS < 0，意味着电池反应熵减；可逆电池向外做电功的同时还向环境放热（Qrev < 0），不可逆损耗会使放热更多。"
+  },
+  {
+    "id": "chemistry/physical-chem/electrochemistry#5",
+    "node": "chemistry/physical-chem/electrochemistry",
+    "difficulty": 3,
+    "type": "short",
+    "question": "电解时为什么不能只比较标准电极电势来判断析出顺序？请结合超电势说明：为什么中性水溶液电解时阴极常先析出 H2 而不是 Na，阳极上 Cl2 又可能先于 O2 析出？",
+    "options": [],
+    "answer": "实际析出顺序由析出电势（平衡电势加/减超电势）决定，而不只是 E°。中性溶液中 H2O/H2 的还原电势约 −0.83 V（pH 7），远高于 Na⁺/Na 的 −2.71 V，故阴极先析出 H2。阳极上 O2/H2O 的标准电势 1.23 V 虽然低于 Cl2/Cl⁻ 的 1.36 V，但 O2 在惰性电极上超电势很大，使 O2 的实际析出电势升高，因而高浓度/饱和 NaCl 时 Cl2 可先析出。",
+    "hint": "析出电势：阴极考虑 η 使电势更负，阳极考虑 η 使电势更正；必须用实际（含超电势）电势比较。",
+    "explanation": "电极上物质的析出顺序由实际析出电势决定：阴极的析出电势 = 可逆电极电势 − 超电势，阳极的析出电势 = 可逆电极电势 + 超电势（超电势使反应需要更大驱动力）。中性水溶液（pH≈7）中 H2 的可逆电势约 −0.414 − 0.059×7 ≈ −0.83 V，比 Na⁺/Na（−2.71 V）高得多，故 H2 先析出；Na 只能在熔融盐电解中获得。阳极上 O2/H2O 的可逆电势为 1.23 V（pH 7 约 0.82 V），Cl2/Cl⁻ 为 1.36 V；按可逆电势 O2 应优先，但 O2 在惰性电极（如石墨、Pt）上超电势可达 0.4–0.6 V，使实际析出电势显著升高；而 Cl2 超电势较小，因此在饱和 NaCl 溶液中 Cl2 先析出（工业氯碱工业即利用这一事实，并控制 pH 与电流密度）。此外放电顺序还受浓度、离子强度与电极材料影响，不能仅凭 E° 表。"
+  },
+  {
+    "id": "chemistry/physical-chem/surface-colloid#1",
+    "node": "chemistry/physical-chem/surface-colloid",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于弯曲液面与表面现象，下列说法正确的是：",
+    "options": [
+      "A. 小液滴的饱和蒸气压低于同温度下平面液体的饱和蒸气压",
+      "B. 凹液面上方的饱和蒸气压低于平面液体，这是毛细凝结的原因",
+      "C. 水在毛细管中上升是因为表面张力使液面下凹，从而把液体向下压",
+      "D. 接触角越大，液体对固体的润湿性越好"
+    ],
+    "answer": "B",
+    "hint": "Kelvin 公式：凸液面（小液滴）蒸气压高于平面，凹液面低于平面；毛细上升是附加压力指向曲率中心的结果。",
+    "explanation": "由 Kelvin 公式 ln(pr/p0) = 2γM/(ρRT r)，凸液面 r > 0，小液滴蒸气压高于平面液体，A 错；凹液面取等效负半径，蒸气压低于平面，微孔中易发生毛细凝结，B 正确。毛细上升是凹液面产生向上的附加压力差，把液柱“拉”上去，C 错。接触角 θ 越小润湿性越好（θ<90° 润湿），D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/surface-colloid#2",
+    "node": "chemistry/physical-chem/surface-colloid",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "表面活性剂为什么能降低水的表面张力？临界胶束浓度（CMC）的物理意义是什么？超过 CMC 后继续增大浓度，表面张力还会明显下降吗？",
+    "options": [],
+    "answer": "表面活性剂是两亲分子，疏水链趋向空气、亲水基留在水中，在表面定向排列发生正吸附，使表面自由能和表面张力降低。CMC 是开始大量形成胶束时对应的浓度，此时体相中胶束开始出现、表面几乎被表面活性剂单分子层饱和。超过 CMC 后继续增大浓度，新增分子主要形成胶束，表面张力基本不再明显下降（趋于平台）。",
+    "hint": "用 Gibbs 吸附等温式解释正吸附；CMC 后表面吸附饱和，新增分子用于形成胶束。",
+    "explanation": "表面活性剂分子兼具亲水基和疏水链，在水—空气界面疏水链指向气相以减小自由能，形成定向单分子层；由 Gibbs 吸附等温式 Γ = −(1/RT)(∂γ/∂ln a)T，表面活性剂使 γ 显著降低（负吸附斜率），故在表面富集（正吸附），表面张力随浓度增加而明显下降。当浓度达到 CMC 时，表面吸附趋于饱和，同时体相中分子开始自组装成胶束（疏水尾朝内）。CMC 之后继续加表面活性剂，溶液表面张力基本不变，新增分子主要增加胶束数量；因此洗涤、乳化性能在此后随浓度增加变化很小。CMC 约为 10⁻³–10⁻² mol·L⁻¹ 量级，与分子结构、温度、电解质浓度有关。"
+  },
+  {
+    "id": "chemistry/physical-chem/surface-colloid#3",
+    "node": "chemistry/physical-chem/surface-colloid",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "水在半径 0.20 mm 的洁净玻璃毛细管中上升，接触角 θ = 0°，水的表面张力 γ = 72 mN·m⁻¹，密度 ρ = 1000 kg·m⁻³，g 取 9.8 m·s⁻²。求毛细上升高度 h。",
+    "options": [],
+    "answer": "h ≈ 7.35 cm。",
+    "hint": "用 h = 2γ cosθ/(ρgr)，注意半径单位换算为 m：0.20 mm = 2.0 × 10⁻⁴ m。",
+    "explanation": "h = 2γ cosθ/(ρgr) = 2 × 0.072 × 1 / (1000 × 9.8 × 2.0 × 10⁻⁴) = 0.144/1.96 ≈ 0.0735 m = 7.35 cm。注意：若把直径 0.20 mm 当半径代入，结果会差一倍；若题目给的是直径需先用 r = d/2。接触角 θ<90° 时液面上升，θ>90° 时下降（如水银）。此式假定管内液面为球形、液体为润湿且管径均匀。"
+  },
+  {
+    "id": "chemistry/physical-chem/surface-colloid#4",
+    "node": "chemistry/physical-chem/surface-colloid",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "Langmuir 吸附等温式为 θ = Kp/(1 + Kp)。证明它可写成线性形式 p/V = p/Vm + 1/(K Vm)（其中 V = Vmθ），并说明如何由实验数据求 Vm 与 K。",
+    "options": [],
+    "answer": "由 V = Vmθ 及 θ = Kp/(1+Kp)，取倒数得 p/V = p/Vm + 1/(K Vm)。以 p/V 对 p 作图得直线，斜率为 1/Vm，截距为 1/(K Vm)，由此求出 Vm 与 K。",
+    "hint": "把 θ = V/Vm 代入，两边取倒数并整理成 p/V 关于 p 的一次式。",
+    "explanation": "由 V = Vmθ，θ = V/Vm，代入 θ = Kp/(1+Kp)：V = Vm Kp/(1+Kp)。两边取倒数并移项：p/V = (1+Kp)/(K Vm) = p/Vm + 1/(K Vm)。以 p/V 为纵轴、p 为横轴作图，直线的斜率为 1/Vm、截距为 1/(K Vm)，于是 Vm = 1/斜率，K = 1/(截距 × Vm)。此线性化要求体系满足 Langmuir 假设：单分子层、表面均匀、吸附分子之间无相互作用、吸附与脱附在动态平衡。若实验点偏离直线，说明多层吸附、表面不均匀或分子间有相互作用，可考虑 BET 或 Freundlich 模型。"
+  },
+  {
+    "id": "chemistry/physical-chem/surface-colloid#5",
+    "node": "chemistry/physical-chem/surface-colloid",
+    "difficulty": 4,
+    "type": "short",
+    "question": "向过量 KI 溶液中滴加 AgNO3 制得 AgI 溶胶。写出该胶团的结构式，指出胶粒带何种电荷，并比较 NaCl、MgCl2、AlCl3 对该溶胶的聚沉能力大小。",
+    "options": [],
+    "answer": "胶团结构为 [(AgI)m·nI⁻·(n−x)K⁺]^(x−)·xK⁺，胶粒带负电。聚沉能力：AlCl3 > MgCl2 > NaCl（反离子分别为 Na⁺、Mg²⁺、Al³⁺，价数越高聚沉能力越强）。",
+    "hint": "过量 KI 使胶核选择性吸附 I⁻；反离子为 K⁺。聚沉由反离子（阳离子）起作用，遵守 Schulze-Hardy 规则。",
+    "explanation": "过量的 KI 使 AgI 胶核表面优先吸附 I⁻，因而胶粒带负电；反离子 K⁺ 一部分进入紧密层，一部分在扩散层，胶团写作 [(AgI)m·nI⁻·(n−x)K⁺]^(x−)·xK⁺。加入电解质时起聚沉作用的是反离子（正离子）。由 Schulze-Hardy 规则，反离子价数越高聚沉能力越强，聚沉值约与价数六次方成反比，故聚沉能力 AlCl3 > MgCl2 > NaCl。若 AgNO3 过量，则胶核吸附 Ag⁺ 而带正电，此时反离子为阴离子，三者的聚沉能力顺序将反过来（Cl⁻ 浓度随盐种类不同但反离子相同，起主要作用的是阴离子价态）。"
+  },
+  {
+    "id": "chemistry/physical-chem/kinetics#1",
+    "node": "chemistry/physical-chem/kinetics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于化学动力学中的速率理论与速率方程，下列说法正确的是：",
+    "options": [
+      "A. 过渡态是势能面上的极小点，是稳定的反应中间体",
+      "B. 过渡态理论给出 k = (kBT/h) exp(−ΔG‡/RT)，其中 ΔG‡ 为活化吉布斯能",
+      "C. 活化熵越大，指前因子 A 越小",
+      "D. 碰撞理论中的概率因子 P 与活化熵无关"
+    ],
+    "answer": "B",
+    "hint": "过渡态是势能面鞍点；活化熵通过 exp(ΔS‡/R) 影响指前因子；P 与取向/活化熵相关。",
+    "explanation": "过渡态是势能面上的鞍点（沿反应坐标是极大、垂直方向是极小），不是稳定中间体，A 错。Eyring 过渡态理论给出 k = (kBT/h) exp(−ΔG‡/RT) = (kBT/h) exp(ΔS‡/R) exp(−ΔH‡/RT)，B 正确。活化熵越大（ΔS‡ 越正），exp(ΔS‡/R) 越大，指前因子越大，C 错。碰撞理论的 P 因子反映取向要求与活化熵的物理内容，二者相关，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/kinetics#2",
+    "node": "chemistry/physical-chem/kinetics",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "某反应的半衰期与初始浓度无关；另一反应的半衰期与初始浓度成正比。分别说明它们可能是几级反应，并写出半衰期关系式。",
+    "options": [],
+    "answer": "半衰期与 c0 无关的是一级反应，t1/2 = ln2/k；半衰期与 c0 成正比的可能是零级反应，t1/2 = c0/(2k)。（若 t1/2 与 c0 成反比则是二级反应，t1/2 = 1/(k c0)。）",
+    "hint": "用各简单级数反应的积分式和半衰期公式对照：零级 t1/2 ∝ c0，一级与 c0 无关，二级 t1/2 ∝ 1/c0。",
+    "explanation": "零级反应 c = c0 − kt，令 c = c0/2 得 t1/2 = c0/(2k)，与 c0 成正比。一级反应 ln(c0/c) = kt，t1/2 = ln2/k，与 c0 无关。二级反应 1/c − 1/c0 = kt，t1/2 = 1/(k c0)，与 c0 成反比。注意这只能初步判断级数，若级数为分数，关系更复杂；严格确定级数需结合积分法或微分法（如 lg v 对 lg c 的斜率）。此外半衰期法还受是否等物质的量、是否混合等条件影响，对二级反应 A+B 且初始浓度不相等时要特别小心。"
+  },
+  {
+    "id": "chemistry/physical-chem/kinetics#3",
+    "node": "chemistry/physical-chem/kinetics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某一级反应在 298 K 时的速率常数 k = 0.0693 min⁻¹。若初始浓度 c0 = 1.00 mol·L⁻¹，求半衰期 t1/2 以及 10.0 min 后反应物的浓度。",
+    "options": [],
+    "answer": "t1/2 = 10.0 min；10.0 min 后 c ≈ 0.500 mol·L⁻¹。",
+    "hint": "一级反应 t1/2 = ln2/k，c = c0 exp(−kt)。",
+    "explanation": "t1/2 = ln2/k = 0.693/0.0693 = 10.0 min。c = c0 e^(−kt) = 1.00 × e^(−0.0693 × 10.0) = 1.00 × e^(−0.693) ≈ 0.500 mol·L⁻¹。10.0 min 恰好是一个半衰期，故浓度减半，这也验证了一级反应“每过一个半衰期剩余一半”的特征。注意 k 的单位 min⁻¹ 与时间单位匹配；若题干给的是秒，需先换算。"
+  },
+  {
+    "id": "chemistry/physical-chem/kinetics#4",
+    "node": "chemistry/physical-chem/kinetics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某反应的速率常数在 300 K 时为 1.0 × 10⁻³ s⁻¹，在 320 K 时为 2.0 × 10⁻² s⁻¹。求该反应的活化能 Ea。",
+    "options": [],
+    "answer": "Ea ≈ 120 kJ·mol⁻¹（约 1.20 × 10⁵ J·mol⁻¹）。",
+    "hint": "ln(k2/k1) = (Ea/R)(1/T1 − 1/T2)，注意 1/T1 − 1/T2 = 0.003333 − 0.003125 = 2.083 × 10⁻⁴ K⁻¹。",
+    "explanation": "ln(k2/k1) = ln(2.0 × 10⁻²/1.0 × 10⁻³) = ln 20 ≈ 2.996。1/T1 − 1/T2 = 1/300 − 1/320 = 0.0033333 − 0.0031250 = 2.083 × 10⁻⁴ K⁻¹。由 ln(k2/k1) = (Ea/R)(1/T1 − 1/T2)，Ea = R ln(k2/k1)/(1/T1 − 1/T2) = 8.314 × 2.996 / (2.083 × 10⁻⁴) ≈ 1.196 × 10⁵ J·mol⁻¹ ≈ 120 kJ·mol⁻¹。检查：温度仅升高 20 K 速率就增大 20 倍，对应的活化能较大且合理；注意公式中温度是倒数差，不是直接温度差，符号需让吸热方向（升温 k 增大）给出正 Ea。"
+  },
+  {
+    "id": "chemistry/physical-chem/kinetics#5",
+    "node": "chemistry/physical-chem/kinetics",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "对机理 A ⇌ B（正逆速率常数 k1、k−1）、B → C（k2），B 为高活性中间体。用稳态近似导出 d[C]/dt，并讨论 k2 ≫ k−1 与 k2 ≪ k−1 两种极限下的控速步骤。",
+    "options": [],
+    "answer": "d[C]/dt = k1k2[A]/(k−1 + k2)。若 k2 ≫ k−1，d[C]/dt ≈ k1[A]，第一步 A→B 控速；若 k2 ≪ k−1，d[C]/dt ≈ (k1k2/k−1)[A]，A ⇌ B 快速平衡、B→C 控速（平衡近似）。",
+    "hint": "稳态近似令 d[B]/dt = k1[A] − k−1[B] − k2[B] ≈ 0，解出 [B] 后代入 d[C]/dt = k2[B]。",
+    "explanation": "对中间体 B 写速率方程：d[B]/dt = k1[A] − k−1[B] − k2[B]。稳态近似 d[B]/dt ≈ 0，得 [B] = k1[A]/(k−1 + k2)。于是 d[C]/dt = k2[B] = k1k2[A]/(k−1 + k2)。极限讨论：(1) 若 k2 ≫ k−1，分母 ≈ k2，d[C]/dt ≈ k1[A]，B 一旦生成立即转化为 C，第一步 A→B 为控速步骤，表观速率常数 k1；(2) 若 k2 ≪ k−1，分母 ≈ k−1，d[C]/dt ≈ (k1k2/k−1)[A] = K1 k2 [A]，其中 K1 = k1/k−1 为第一步平衡常数，对应 A⇌B 快速平衡、B→C 慢步骤控速，即平衡近似。稳态近似的前提是 B 生成后迅速消耗、浓度低且变化缓慢；若 B 稳定积累则不适用。"
+  },
+  {
+    "id": "chemistry/physical-chem/catalysis#1",
+    "node": "chemistry/physical-chem/catalysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于催化剂，下列说法正确的是：",
+    "options": [
+      "A. 催化剂能使 ΔrG 更负，从而使原本不能进行的反应变得能自发",
+      "B. 催化剂同等加快正、逆反应，不改变平衡常数与平衡组成",
+      "C. 催化剂能提高平衡转化率",
+      "D. 催化剂只加快正反应而不影响逆反应"
+    ],
+    "answer": "B",
+    "hint": "从热力学上说，催化剂不改变始末态与 ΔrG°；它改变的是反应途径与活化能。",
+    "explanation": "催化剂参与反应、改变机理、降低活化能，使正逆反应同时加快，因此 k正/k逆 不变，K° 与平衡组成不变，B 正确。ΔrG° 由始末态决定，催化剂不能改变，也不能使热力学禁阻的反应自发生，A 错。平衡转化率不变，C 错。若只加快正反应，平衡会移动，这与平衡移动原理及实验事实矛盾，D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/catalysis#2",
+    "node": "chemistry/physical-chem/catalysis",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "比较均相催化、多相催化与酶催化在催化剂存在相态、反应场所、选择性与典型条件上的差异。为什么酶催化的选择性通常更高？",
+    "options": [],
+    "answer": "均相催化：催化剂与反应物同相（气相或液相），活性中心为分子/配合物，条件温和、选择性较高；多相催化：催化剂为固相、反应物为气/液相，反应在固体表面活性中心进行，需吸附—表面反应—脱附，受扩散影响，条件较宽；酶催化：酶为生物大分子，在活性中心专一结合底物，常温常压水相，效率与选择性最高。酶的选择性高是因为活性中心与底物在形状、电荷和氢键等相互作用上高度互补（“锁—钥”/诱导契合），只有特定底物才能有效形成 ES 复合物并降低活化能。",
+    "hint": "相态、反应场所（体相 vs 表面 vs 酶口袋）、扩散与传递、底物识别能力。",
+    "explanation": "均相催化中催化剂与反应物在分子尺度均匀混合，反应在体相发生，如酸碱催化（质子转移）和配位催化（金属中心氧化加成/迁移插入），选择性由催化剂分子结构控制。多相催化中催化剂为固体，反应在表面活性中心发生，一般步骤为扩散→吸附→表面反应→脱附→扩散，反应受温度、压力、表面积/孔结构及扩散传质影响，活性与选择性由表面结构与组成决定。酶催化中酶是大分子，底物进入酶活性中心形成 ES 复合物，通过氢键、静电、疏水作用等实现精确识别，反应在温和条件下高效进行；其选择性高是因为活性中心的几何与化学环境对底物高度互补，非底物分子难以有效结合与活化。酶催化的动力学服从米氏方程，易受 pH、温度、抑制剂影响。"
+  },
+  {
+    "id": "chemistry/physical-chem/catalysis#3",
+    "node": "chemistry/physical-chem/catalysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某酶催化反应服从米氏方程，Vmax = 2.0 μmol·L⁻¹·min⁻¹，Km = 0.50 mmol·L⁻¹。求 [S] = 0.50 mmol·L⁻¹ 与 [S] = 5.0 mmol·L⁻¹ 时的反应速率 v。",
+    "options": [],
+    "answer": "[S] = 0.50 mmol·L⁻¹ 时 v = 1.0 μmol·L⁻¹·min⁻¹；[S] = 5.0 mmol·L⁻¹ 时 v ≈ 1.82 μmol·L⁻¹·min⁻¹。",
+    "hint": "v = Vmax[S]/(Km + [S])；当 [S] = Km 时 v = Vmax/2。",
+    "explanation": "v = Vmax[S]/(Km + [S])。当 [S] = 0.50 mmol·L⁻¹ = Km 时，v = Vmax × 0.50/(0.50 + 0.50) = Vmax/2 = 1.0 μmol·L⁻¹·min⁻¹。当 [S] = 5.0 mmol·L⁻¹ 时，v = 2.0 × 5.0/(0.50 + 5.0) = 10.0/5.5 ≈ 1.82 μmol·L⁻¹·min⁻¹。可见底物浓度远大于 Km 时速率趋近 Vmax（零级），但仍然受到饱和限制，不会超过 Vmax；Km 的物理意义正是速率达到 Vmax/2 时的底物浓度。"
+  },
+  {
+    "id": "chemistry/physical-chem/catalysis#4",
+    "node": "chemistry/physical-chem/catalysis",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "多相催化中某单分子表面反应为控速步，r = kθA，θA = Kp/(1 + Kp)，其中 k = 2.0 × 10⁻⁴ mol·m⁻²·s⁻¹，K = 0.50 kPa⁻¹，p 为 A 的分压。求 p = 0.10 kPa 与 p = 100 kPa 时的 r，并指出近似反应级数。",
+    "options": [],
+    "answer": "p = 0.10 kPa：θ = 0.0476，r ≈ 9.5 × 10⁻⁶ mol·m⁻²·s⁻¹，近似一级；p = 100 kPa：θ ≈ 0.980，r ≈ 1.96 × 10⁻⁴ mol·m⁻²·s⁻¹，近似零级。",
+    "hint": "先算 θ = Kp/(1 + Kp)，再乘 k；低压 Kp ≪ 1 时 r ≈ kKp（一级），高压 Kp ≫ 1 时 r ≈ k（零级）。",
+    "explanation": "p = 0.10 kPa 时，Kp = 0.050，θ = 0.050/1.050 ≈ 0.0476，r = 2.0 × 10⁻⁴ × 0.0476 ≈ 9.5 × 10⁻⁶ mol·m⁻²·s⁻¹；因 Kp ≪ 1，r ≈ kKp ∝ p，故近似一级。p = 100 kPa 时，Kp = 50，θ = 50/51 ≈ 0.980，r = 2.0 × 10⁻⁴ × 0.980 ≈ 1.96 × 10⁻⁴ mol·m⁻²·s⁻¹；因 Kp ≫ 1，θ≈1，r ≈ k，近似零级（表面趋于饱和）。这是 Langmuir-Hinshelwood 单分子机理的典型特征：速率随压力由一级逐渐转为零级；若存在两种反应物竞争吸附，还会出现速率极大值。"
+  },
+  {
+    "id": "chemistry/physical-chem/catalysis#5",
+    "node": "chemistry/physical-chem/catalysis",
+    "difficulty": 3,
+    "type": "short",
+    "question": "过渡态理论中的活化熵 ΔS‡ 如何影响速率常数与指前因子？它与碰撞理论中的概率因子 P 有什么对应关系？",
+    "options": [],
+    "answer": "由 k = (kBT/h) exp(ΔS‡/R) exp(−ΔH‡/RT)，活化熵出现在指前因子中：A = (kBT/h) exp(ΔS‡/R)。ΔS‡ 越负（过渡态越有序、取向要求越高），A 越小、k 越小；ΔS‡ 越正，A 越大。碰撞理论中的 P 因子也反映取向与有效碰撞比例，可近似与 exp(ΔS‡/R) 相对应（数量级上 P ≈ exp(ΔS‡/R)），两者都用来解释为何实际速率低于简单碰撞频率预测值。",
+    "hint": "把 Eyring 公式与 Arrhenius k = A exp(−Ea/RT) 对比，令指数前部分相等。",
+    "explanation": "过渡态理论给出 k = (kBT/h) exp(−ΔG‡/RT) = (kBT/h) exp(ΔS‡/R) exp(−ΔH‡/RT)。与 Arrhenius 式 k = A exp(−Ea/RT) 比较，若近似 Ea ≈ ΔH‡ + RT，则指前因子 A ≈ (e kBT/h) exp(ΔS‡/R)（不同推导常数略有差异）。因此 ΔS‡ 的大小直接影响 A：当反应物结合成过渡态时失去平动/转动自由度、构型受限，ΔS‡ < 0，A 会显著变小；若过渡态比反应物更松散（如单分子解离），ΔS‡ > 0，A 可较大。碰撞理论中 k = P Z exp(−Ec/RT)，P 是方位因子，描述并非每次碰撞都有效；它与 exp(ΔS‡/R) 在物理上对应，都反映“有序化与取向”带来的概率折扣，但过渡态理论将之与活化熵定量联系，并可结合光谱与配分函数计算。"
+  },
+  {
+    "id": "chemistry/physical-chem/quantum-statistical-chem#1",
+    "node": "chemistry/physical-chem/quantum-statistical-chem",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于一维势箱中的粒子（长度 L、质量 m），下列说法正确的是：",
+    "options": [
+      "A. 能级 En = n²h²/(8mL²)，与 L² 成反比",
+      "B. 基态（n = 1）的能量为零",
+      "C. n = 0 是允许的量子数",
+      "D. 能级间隔与质量 m 成正比"
+    ],
+    "answer": "A",
+    "hint": "一维势箱 En ∝ n²/L²，反比于 m；n 从 1 开始，基态能量不为零。",
+    "explanation": "一维势箱 En = n²h²/(8mL²)，与 L² 成反比、与 m 成反比，n = 1,2,3,…；故 A 正确。基态 n = 1 能量为 h²/(8mL²) ≠ 0（零点能），B 错。n = 0 会使波函数为零、无物理意义，C 错。能级间隔随 m 增大而减小（与 m 成反比），D 错。"
+  },
+  {
+    "id": "chemistry/physical-chem/quantum-statistical-chem#2",
+    "node": "chemistry/physical-chem/quantum-statistical-chem",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "什么是分子配分函数 q？它为什么可以分解为 qt·qr·qv·qe？能量零点应如何选取？零点能在其中如何处理？",
+    "options": [],
+    "answer": "q = Σ gi exp(−εi/kT) 是分子所有可及量子态的玻尔兹曼权重之和，反映“有效可及态数目”。因独立粒子近似下分子总能量可分解为平动、转动、振动、电子能量之和，对应的配分函数相乘：q = qt·qr·qv·qe。能量零点通常取基态（或零点能）：若取势能极小处为零，振动配分函数含零点能因子 exp(−½hν/kT)；若取振动零点能为零，则 qv 用相对能级求和，但平衡常数等公式中的零点能差需统一计入，不能混用不同约定。",
+    "hint": "从定义式出发；能量相加 → 指数相乘 → 配分函数相乘。零点能的约定影响 q 数值但不影响物理结果。",
+    "explanation": "分子配分函数 q = Σ_i g_i exp(−ε_i/kT)，其中 g_i 是能级简并度、ε_i 是能级能量。它度量“在温度 T 下分子可及的有效量子态数”，q 越大说明可及的态越多。由于平动、转动、振动、电子运动的能量近似独立，总能量是各运动能量之和，指数函数把相加变成相乘，故 q = qt qr qv qe（电子激发态能量高，常温通常只计基态简并度 qe ≈ g0）。能量零点的选取是约定问题：常取基态（包括振动零点能）为零，此时 qv = 1/(1 − exp(−hν/kT))，零点能作为常数能量不计入相对分布；若取势能零点在势阱底部，则需乘 exp(−½hν/kT)。在计算 U、S、F、K 时，必须使用同一零点约定；不同约定下 q 与 ε0 的数值不同，但组合出的可观测热力学量一致。"
+  },
+  {
+    "id": "chemistry/physical-chem/quantum-statistical-chem#3",
+    "node": "chemistry/physical-chem/quantum-statistical-chem",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "将电子视为一维势箱中的粒子，势箱长度 L = 1.0 nm。求 n = 1 与 n = 2 能级间的能量差（用 J 和 eV 表示）。已知 h = 6.626 × 10⁻³⁴ J·s，me = 9.109 × 10⁻³¹ kg，1 eV = 1.602 × 10⁻¹⁹ J。",
+    "options": [],
+    "answer": "ΔE = 3h²/(8meL²) ≈ 1.81 × 10⁻¹⁹ J ≈ 1.13 eV。",
+    "hint": "En = n²h²/(8meL²)，ΔE = (2² − 1²)h²/(8meL²) = 3h²/(8meL²)；注意 L 换算为 1.0 × 10⁻⁹ m。",
+    "explanation": "h²/(8meL²) = (6.626 × 10⁻³⁴)² / [8 × 9.109 × 10⁻³¹ × (1.0 × 10⁻⁹)²] = 4.390 × 10⁻⁶⁷ / (7.287 × 10⁻⁴⁸) ≈ 6.024 × 10⁻²⁰ J。ΔE = E2 − E1 = (4 − 1) × 6.024 × 10⁻²⁰ ≈ 1.81 × 10⁻¹⁹ J。换算为 eV：1.807 × 10⁻¹⁹ / 1.602 × 10⁻¹⁹ ≈ 1.13 eV。这个量级与分子中电子跃迁能量相当，因此共轭分子可采用“势箱中电子”模型粗略估算吸收波长 λ = hc/ΔE；注意实际分子中的电子受到多原子核势场，模型只是近似。"
+  },
+  {
+    "id": "chemistry/physical-chem/quantum-statistical-chem#4",
+    "node": "chemistry/physical-chem/quantum-statistical-chem",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某双能级分子体系，两能级简并度均为 1，基态能量取 0，激发态能量为 5.0 kJ·mol⁻¹。在 300 K 时，求分子配分函数 q 及分子处于激发态的概率。",
+    "options": [],
+    "answer": "q = 1 + exp(−Δ/RT) ≈ 1.135；激发态占据概率 p1 = exp(−Δ/RT)/q ≈ 0.119（约 11.9%）。",
+    "hint": "按每摩尔能量计算，Δ/(RT) = 5000/(8.314 × 300) ≈ 2.005；q = 1 + exp(−Δ/RT)，p1 = exp(−Δ/RT)/q。",
+    "explanation": "对双能级、简并度 g0 = g1 = 1 的体系，q = g0 exp(0) + g1 exp(−Δ/RT) = 1 + exp(−Δ/RT)。Δ/(RT) = 5000/(8.314 × 300) ≈ 2.005，exp(−2.005) ≈ 0.1347，故 q ≈ 1 + 0.1347 = 1.1347。激发态概率 p1 = n1/N = exp(−Δ/RT)/q = 0.1347/1.1347 ≈ 0.1187 ≈ 11.9%。注意由于宏观热力学中能量常用 kJ·mol⁻¹，指数中应使用每摩尔能量与 RT 相除（或每分子能量与 kT 相除），两者等价；不要同时混用 J 与 kJ。"
+  },
+  {
+    "id": "chemistry/physical-chem/quantum-statistical-chem#5",
+    "node": "chemistry/physical-chem/quantum-statistical-chem",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用分子轨道理论写出 H2 与 He2 的基态电子排布（按 σ1s、σ*1s 等轨道），计算键级，并判断二者是否稳定。",
+    "options": [],
+    "answer": "H2：(σ1s)²，键级 = (2−0)/2 = 1，稳定；He2：(σ1s)²(σ*1s)²，键级 = (2−2)/2 = 0，不稳定（基态 He2 分子存在极弱范德华相互作用，化学键可忽略）。",
+    "hint": "键级 = (成键电子数 − 反键电子数)/2；H2 共 2 个 1s 电子，He2 共 4 个。",
+    "explanation": "两个 H 原子各提供 1 个 1s 电子，填入成键轨道 σ1s 得到 (σ1s)²，键级 = (2 − 0)/2 = 1，相当于一条单键，H2 稳定，键长约 74 pm。两个 He 原子各提供 2 个 1s 电子，共 4 个电子：先填成键 σ1s²，再填反键 σ*1s²，键级 = (2 − 2)/2 = 0；成键与反键的稳定化相互抵消，He2 不能形成稳定化学键（实验上仅存在极弱的范德华二聚体，不代表共价键）。这说明键级是判断双原子分子稳定性的简单指标，但并非唯一因素；对含更复杂价电子的分子还需考虑轨道能级次序与电子相关。"
+  }
+]

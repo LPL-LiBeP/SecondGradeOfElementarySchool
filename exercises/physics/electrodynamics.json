@@ -1,0 +1,290 @@
+[
+  {
+    "id": "physics/electrodynamics/vector-calculus#1",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在分布意义下，$\\nabla\\cdot\\left(\\frac{\\mathbf r}{r^3}\\right)$ 等于：",
+    "options": [
+      "A. $0$",
+      "B. $4\\pi\\delta^3(\\mathbf r)$",
+      "C. $\\frac{1}{r^2}$",
+      "D. $\\frac{4\\pi}{r^2}$"
+    ],
+    "answer": "B",
+    "hint": "先算 $r\\neq0$ 处的散度，再对以原点为球心的小球积分看通量。",
+    "explanation": "$r\\neq0$ 时 $\\frac{\\mathbf r}{r^3}=-\\nabla(1/r)$，其散度为零；但穿过半径 $R$ 球面的通量 $\\oint\\frac{\\hat r}{R^2}\\cdot d\\mathbf S=4\\pi$ 与 $R$ 无关。故原点处必须有一个奇性，在分布意义下 $\\nabla\\cdot(\\mathbf r/r^3)=4\\pi\\delta^3(\\mathbf r)$，B 对。由高斯定理反推：总通量等于 $4\\pi$ 乘以原点的“单位源强度”，这是点电荷场 $\\mathbf E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\hat r}{r^2}$ 满足 $\\nabla\\cdot\\mathbf E=q\\delta^3(\\mathbf r)/\\varepsilon_0$ 的数学依据。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#2",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "点电荷 $q$ 位于原点，其电场为 $\\mathbf E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\hat r}{r^2}$。求穿过以原点为球心、半径为 $R$ 的球面的电通量，并说明 $r\\neq0$ 处 $\\nabla\\cdot\\mathbf E=0$ 的含义。",
+    "options": [],
+    "answer": "通量为 $q/\\varepsilon_0$；$r\\neq0$ 处无电荷、场线不源出，散度为零，但总通量由原点奇点贡献",
+    "hint": "通量 $\\oint\\mathbf E\\cdot d\\mathbf S$，$d\\mathbf S=\\hat r R^2d\\Omega$。",
+    "explanation": "$\\mathbf E\\cdot\\hat r=\\frac{q}{4\\pi\\varepsilon_0R^2}$，乘以球面面积 $4\\pi R^2$ 得 $\\Phi_E=q/\\varepsilon_0$，与 $R$ 无关（高斯定理）。在 $r\\neq0$ 处 $\\nabla\\cdot\\mathbf E=0$，说明除电荷所在点外场是无散的；但这并不意味着全空间散度为零，原点是分布意义下的源：$\\nabla\\cdot\\mathbf E=\\frac{q}{\\varepsilon_0}\\delta^3(\\mathbf r)$。理解这一点是后续用 δ 函数写 Maxwell 方程的基础。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#3",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明 $\\nabla\\times(\\nabla\\varphi)=0$（即梯度场无旋）。",
+    "options": [],
+    "answer": "分量式 $(\\nabla\\times\\nabla\\varphi)_i=\\varepsilon_{ijk}\\partial_j\\partial_k\\varphi=0$，因 $\\partial_j\\partial_k\\varphi$ 对称而 $\\varepsilon_{ijk}$ 反对称",
+    "hint": "写出旋度的 $x$ 分量，利用二阶混合偏导可交换。",
+    "explanation": "以 $x$ 分量为例：$[\\nabla\\times\\nabla\\varphi]_x=\\partial_y(\\partial_z\\varphi)-\\partial_z(\\partial_y\\varphi)$。对光滑函数 $\\varphi$，二阶混合偏导相等，故为零；同理 $y,z$ 分量为零。据此 $\\oint\\nabla\\varphi\\cdot d\\mathbf l=0$，静电场 $\\mathbf E=-\\nabla\\varphi$ 的旋度为零正说明静电场是保守场，可引入电势。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#1",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "给定区域内的电荷分布以及边界上的电势（Dirichlet 边界条件），泊松方程的解：",
+    "options": [
+      "A. 一般不唯一",
+      "B. 唯一存在",
+      "C. 只确定其梯度",
+      "D. 仅当电荷为零时存在"
+    ],
+    "answer": "B",
+    "hint": "用反证法：若有两个解，作差函数满足拉普拉斯方程且边界为零，用第一格林恒等式。",
+    "explanation": "设 $\\varphi_1,\\varphi_2$ 为两解，则 $u=\\varphi_1-\\varphi_2$ 满足 $\\nabla^2u=0$、边界 $u=0$。由第一格林恒等式 $\\int|\\nabla u|^2dV=\\oint u\\partial_nu\\,dS-\\int u\\nabla^2u\\,dV=0$，得 $u=0$。故解唯一（B 对）。注意解的存在性还需电荷分布与边界相容；A、C、D 均错。唯一性定理是镜像法、分离变量法“凑出满足条件的解即为真解”的理论基础。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#2",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "点电荷 $q$ 位于无限大接地导体平面上方距离 $d$ 处。用镜像法求 $q$ 所受的力及平面上总感应电荷。",
+    "options": [],
+    "answer": "力大小 $F=\\frac{q^2}{16\\pi\\varepsilon_0d^2}$，指向平面；总感应电荷 $-q$",
+    "hint": "镜像电荷 $-q$ 位于平面下方对称位置，距离 $2d$；总感应电荷可由平板上方高斯面或通量求得。",
+    "explanation": "上半空间等效为 $q$（在 $z=d$）与镜像 $-q$（在 $z=-d$）两个点电荷，平面 $z=0$ 上电势为零。$q$ 受力为 $F=\\frac{q^2}{4\\pi\\varepsilon_0(2d)^2}=\\frac{q^2}{16\\pi\\varepsilon_0d^2}$，沿 $-\\hat z$（吸引）。总感应电荷：对包围 $q$ 与平板的上半空间大高斯面，电场通量只来自 $q$，但导体表面为等势面且有感应电荷；直接积分 $\\sigma=\\varepsilon_0E_z|_{z=0^+}=-\\frac{qd}{2\\pi(r^2+d^2)^{3/2}}$ 得 $Q_{\\rm ind}=\\int\\sigma\\,dS=-q$。这也可由镜像电荷总量（位于下半空间、不改变上半空间场）解释。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#3",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "半径为 $a$ 的接地导体球置于均匀外电场 $\\mathbf E_0=E_0\\hat z$ 中，取球心为原点、无穷远处电势 $\\varphi\\to-E_0r\\cos\\theta$。证明球外电势为 $\\varphi=-E_0\\left(r-\\frac{a^3}{r^2}\\right)\\cos\\theta$，并求球面电荷密度。",
+    "options": [],
+    "answer": "$\\varphi=-E_0(r-a^3/r^2)\\cos\\theta$；$\\sigma=3\\varepsilon_0E_0\\cos\\theta$",
+    "hint": "在球外解 $\\nabla^2\\varphi=0$，取轴对称 $\\ell=1$ 项；分别满足 $r=a$ 时 $\\varphi=0$ 与 $r\\to\\infty$ 的渐近条件。",
+    "explanation": "球外无电荷，$\\varphi$ 满足拉普拉斯方程，轴对称且 $\\ell=1$ 的通解为 $\\varphi=(Ar+Br^{-2})\\cos\\theta$。$r\\to\\infty$ 要求 $A=-E_0$；$r=a$ 时 $\\varphi=0$ 要求 $-E_0a+Ba^{-2}=0$，$B=E_0a^3$。故 $\\varphi=-E_0(r-a^3/r^2)\\cos\\theta$。球面电场法向 $E_r=-\\partial_r\\varphi|_{r=a}=E_0(1+2a^3/r^3)|_{r=a}\\cos\\theta=3E_0\\cos\\theta$，由导体表面条件 $\\sigma=\\varepsilon_0E_r=3\\varepsilon_0E_0\\cos\\theta$。这是“均匀场 + 导体球”的经典解，$\\ell=1$ 项自动凑出，其他 $\\ell$ 项须为零。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#4",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "点电荷 $q$ 位于半径为 $a$ 的接地导体球外距离球心 $d>a$ 处，以及位于同样大小的孤立不带电导体球外时，镜像法分别应如何设置？",
+    "options": [],
+    "answer": "接地：球内镜像 $-qa/d$ 位于 $r=a^2/d$；孤立不带电：再加球心电荷 $+qa/d$ 使总电荷为零",
+    "hint": "接地要求球面电势为零；孤立不带电还要求球上总电荷为零。",
+    "explanation": "接地球：镜像电荷 $q'=-qa/d$ 置于球内 $r'=a^2/d$，使 $r=a$ 球面电势为零（与点电荷组合后）。孤立不带电球：还需保证导体总电荷为零、但球面仍是等势面；在球心再加 $+qa/d$ 的镜像电荷，它到球面等距，只抬高常数电势、不破坏球面等势，且使总电荷 $q'+q''=0$。注意这额外电荷会改变力与球电势；若球原先带电 $Q$ 则加 $+(Q+qa/d)$。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#1",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于静磁场的矢量势 $\\mathbf A$（$\\mathbf B=\\nabla\\times\\mathbf A$），下列说法正确的是：",
+    "options": [
+      "A. $\\mathbf A$ 由 $\\mathbf B$ 唯一确定",
+      "B. 可作规范变换 $\\mathbf A\\to\\mathbf A+\\nabla\\chi$，而 $\\mathbf B$ 不变",
+      "C. 库仑规范要求 $\\mathbf B=0$",
+      "D. $\\mathbf A$ 与 $\\mathbf B$ 方向总相同"
+    ],
+    "answer": "B",
+    "hint": "旋度的梯度恒为零；规范自由度是解题时“选方便规范”的依据。",
+    "explanation": "若 $\\mathbf B=\\nabla\\times\\mathbf A$，则对任意光滑 $\\chi$，$\\nabla\\times(\\nabla\\chi)=0$，所以 $\\mathbf A'=\\mathbf A+\\nabla\\chi$ 给出同一 $\\mathbf B$，B 对。$\\mathbf A$ 不唯一（A 错）。库仑规范是 $\\nabla\\cdot\\mathbf A=0$，并非 $\\mathbf B=0$（C 错）。$\\mathbf A$ 与 $\\mathbf B$ 方向一般不同，如均匀磁场可取 $\\mathbf A=\\frac12\\mathbf B\\times\\mathbf r$（D 错）。静磁学中利用规范自由度可把 $\\mathbf A$ 的方程化为泊松方程。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#2",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "磁偶极子 $\\mathbf m$ 位于原点。求远场处（$r\\gg$ 源尺寸）沿偶极轴方向与赤道面方向的 $\\mathbf B$，并给出两者之比（有符号）。",
+    "options": [],
+    "answer": "$B_{\\rm axis}=\\frac{\\mu_0}{4\\pi}\\frac{2m}{r^3}$（沿 $\\mathbf m$），$B_{\\rm eq}=-\\frac{\\mu_0}{4\\pi}\\frac{m}{r^3}$（反 $\\mathbf m$），比值 $-2$",
+    "hint": "用 $\\mathbf B=\\frac{\\mu_0}{4\\pi r^3}[3(\\mathbf m\\cdot\\hat r)\\hat r-\\mathbf m]$，分别取 $\\hat r=\\hat z$ 与 $\\hat r\\perp\\hat z$。",
+    "explanation": "偶极场 $\\mathbf B=\\frac{\\mu_0}{4\\pi r^3}[3(\\mathbf m\\cdot\\hat r)\\hat r-\\mathbf m]$。轴上 $\\hat r\\parallel\\mathbf m$：$\\mathbf B=\\frac{\\mu_0}{4\\pi r^3}(3\\mathbf m-\\mathbf m)=\\frac{\\mu_0}{4\\pi}\\frac{2\\mathbf m}{r^3}$。赤道 $\\hat r\\perp\\mathbf m$：$\\mathbf B=-\\frac{\\mu_0}{4\\pi}\\frac{\\mathbf m}{r^3}$。有符号比值 $B_{\\rm axis}/B_{\\rm eq}=-2$，即轴上大小是赤道的两倍、方向相反。这正是磁偶极与电偶极远场的区别：电偶极电场在轴向与赤道反向的比例为 $+2$（轴上沿偶极、赤道反向），而磁场因 $\\mathbf B=\\nabla\\times\\mathbf A$ 的旋度结构符号相反。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#3",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么在电流存在的区域不能引进“磁标势”$\\mathbf H=-\\nabla\\varphi_m$？它在什么区域可以适用？",
+    "options": [],
+    "answer": "电流区 $\\nabla\\times\\mathbf H=\\mathbf J\\neq0$，若用势则 $\\nabla\\times\\nabla\\varphi_m=0$ 矛盾；在无电流的局部区域可逐段适用，且必须注意多连通区域（如绕载流导线的环域）存在 $\\oint\\mathbf H\\cdot d\\mathbf l=I$ 的非单值性",
+    "hint": "用 $\\nabla\\times\\mathbf H=\\mathbf J$ 与 $\\nabla\\times\\nabla\\varphi_m=0$；再想想安培环路。",
+    "explanation": "若 $\\mathbf H=-\\nabla\\varphi_m$，其旋度恒为零；但 Maxwell 方程 $\\nabla\\times\\mathbf H=\\mathbf J=0$ 不满足于电流区，所以在有自由电流处不能用单值磁标势。无电流区域内可引入 $\\mathbf H=-\\nabla\\varphi_m$（需近似或分区域），但若区域多连通、环绕电流，则安培环路 $\\oint\\mathbf H\\cdot d\\mathbf l=I$ 使 $\\varphi_m$ 多值（需引入“割线”或按 $I/2\\pi$ 处理，如长直导线附近 $\\varphi_m=\\frac{I}{2\\pi}\\theta$）。通常更安全的是用磁矢势 $\\mathbf A$，其方程在库仑规范下为泊松方程。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#1",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "真空中沿 $+z$ 方向传播的平面电磁波，其场分量满足：",
+    "options": [
+      "A. $\\mathbf E\\parallel\\mathbf B$，且 $E=cB$",
+      "B. $\\mathbf E\\perp\\mathbf B\\perp\\hat z$，且 $E=cB$",
+      "C. $\\mathbf E\\perp\\mathbf B\\perp\\hat z$，且 $E=B/c$",
+      "D. $\\mathbf E$ 可沿 $z$ 方向，$\\mathbf B$ 在横向"
+    ],
+    "answer": "B",
+    "hint": "由 $\\nabla\\cdot\\mathbf E=0$ 与 $\\nabla\\times\\mathbf E=-\\partial_t\\mathbf B$ 判断横波性与振幅比。",
+    "explanation": "平面波 $\\mathbf E,\\mathbf B\\propto e^{i(kz-\\omega t)}$。真空无源 $\\nabla\\cdot\\mathbf E=ikE_z=0\\Rightarrow E_z=0$，同理 $B_z=0$，故横波。Faraday 定律 $\\mathbf k\\times\\mathbf E=\\omega\\mathbf B$ 给出 $\\mathbf B=\\hat z\\times\\mathbf E/c$，故 $\\mathbf E\\perp\\mathbf B\\perp\\mathbf k$、$B=E/c$ 即 $E=cB$、互相垂直。C 把关系写反；A、D 与横波结论矛盾。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#2",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "真空中一列平面波电场振幅 $E_0=100\\ \\mathrm{V/m}$。求平均能流密度（光强）；若它垂直照射到完全吸收面上，求辐射压强。",
+    "options": [],
+    "answer": "$I=\\frac12\\varepsilon_0cE_0^2\\approx13.3\\ \\mathrm{W/m^2}$；$p=\\frac{I}{c}\\approx4.4\\times10^{-8}\\ \\mathrm{Pa}$",
+    "hint": "平面波 $B_0=E_0/c$，平均 Poynting 矢量 $\\langle S\\rangle=\\frac12\\varepsilon_0cE_0^2$；完全吸收时压强 $I/c$。",
+    "explanation": "$B_0=E_0/c$，瞬时 Poynting 大小 $S=E_0B_0\\cos^2(kz-\\omega t)=\\frac{E_0^2}{c}\\cos^2$，平均为 $\\frac{E_0^2}{2c}=\\frac12\\varepsilon_0cE_0^2$。代入 $E_0=100$：$I=\\frac12\\times8.854\\times10^{-12}\\times2.998\\times10^8\\times10^4\\approx13.3\\ \\mathrm{W/m^2}$。完全吸收面动量通量压强 $p=I/c\\approx13.3/2.998\\times10^8\\approx4.4\\times10^{-8}\\ \\mathrm{Pa}$。完全反射面压强加倍为 $2I/c$。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#3",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么真空中的电磁波是横波？如果 Maxwell 方程中不含位移电流项 $\\varepsilon_0\\partial\\mathbf E/\\partial t$，会出现什么后果？",
+    "options": [],
+    "answer": "真空无源时 $\\nabla\\cdot\\mathbf E=0$、$\\nabla\\cdot\\mathbf B=0$ 迫使场无纵向分量，Faraday/Ampere 给出横向耦合；去掉位移电流则安培环路只含传导电流，无源真空 $\\nabla\\times\\mathbf B=0$ 无法与 Faraday 共同形成闭合耦合波，也不满足电荷守恒且光速无法由 $\\varepsilon_0\\mu_0$ 得出",
+    "hint": "从散度条件说明纵向分量为零；再从 $\\nabla\\times\\mathbf B$ 中找 $\\partial_t\\mathbf E$ 项的作用。",
+    "explanation": "对平面波 $\\mathbf k\\parallel\\hat z$，$\\nabla\\cdot\\mathbf E=i\\mathbf k\\cdot\\mathbf E=0$ 推出 $E_z=0$（同理 $B_z=0$），横波性来自无源性。把 Ampere 定律写成 $\\nabla\\times\\mathbf B=\\mu_0\\mathbf J+\\mu_0\\varepsilon_0\\partial_t\\mathbf E$，位移电流项正是使 $\\mathbf E$ 的时间变化产生 $\\mathbf B$ 旋度的项；与 Faraday 联立得到波动方程，波速 $c=1/\\sqrt{\\mu_0\\varepsilon_0}$。若去掉该项，无源真空变为静场方程（$\\nabla\\times\\mathbf B=0$ 且 $\\nabla\\times\\mathbf E=-\\partial_t\\mathbf B$ 不能自持传播），且电荷守恒 $\\nabla\\cdot\\mathbf J+\\partial_t\\rho=0$ 会被破坏。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#4",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "矩形波导宽边 $a=2.286\\ \\mathrm{cm}$、窄边 $b=1.143\\ \\mathrm{cm}$，内充真空。求主模 $\\mathrm{TE}_{10}$ 的截止频率；并判断 $f=10\\ \\mathrm{GHz}$ 的电磁波能否在其中传播。",
+    "options": [],
+    "answer": "$f_c=\\frac{c}{2a}\\approx6.56\\ \\mathrm{GHz}$；$10\\ \\mathrm{GHz}>f_c$，可以传播",
+    "hint": "TE 模截止波数 $k_c=\\sqrt{(m\\pi/a)^2+(n\\pi/b)^2}$，$\\mathrm{TE}_{10}$ 取 $m=1,n=0$。",
+    "explanation": "$\\mathrm{TE}_{mn}$ 的截止频率为 $f_c=\\frac{c}{2\\pi}k_c=\\frac{c}{2}\\sqrt{(m/a)^2+(n/b)^2}$，对 $\\mathrm{TE}_{10}$ 得 $f_c=\\frac{c}{2a}=\\frac{2.998\\times10^8}{2\\times0.02286}\\approx6.56\\ \\mathrm{GHz}$。$10\\ \\mathrm{GHz}>6.56\\ \\mathrm{GHz}$，处于传播区（$\\beta=\\sqrt{k_0^2-k_c^2}>0$），故可以传播；注意 $\\mathrm{TE}_{10}$ 是主模（最低截止频率），其场无 $E_z$、$E_y$ 是唯一的横向电场分量。若 $f<f_c$ 则为倏逝波，指数衰减。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#1",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "电偶极子 $\\mathbf p(t)$ 沿 $z$ 轴振荡，其辐射强度的角分布最大方向是：",
+    "options": [
+      "A. 沿偶极轴方向（$\\theta=0$）",
+      "B. 垂直于偶极轴的赤道面方向（$\\theta=\\pi/2$）",
+      "C. 与偶极轴成 $45^\\circ$ 方向",
+      "D. 各向同性"
+    ],
+    "answer": "B",
+    "hint": "辐射场幅度正比于 $\\sin\\theta$，功率密度正比于 $\\sin^2\\theta$。",
+    "explanation": "电偶极辐射场 $\\mathbf E\\propto\\frac{\\sin\\theta}{r}$, 能流 $\\mathbf S\\propto\\sin^2\\theta$，故 $\\theta=\\pi/2$（赤道面）最强，沿偶极轴 $\\theta=0,\\pi$ 为零（偶极沿轴振荡不向外辐射），B 对。非各向同性，D 错。这一点与天线方向图一致：半波天线在垂直天线方向辐射最强，沿天线方向无辐射。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#2",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "电偶极矩 $\\mathbf p(t)=p_0\\cos(\\omega t)\\hat z$ 做简谐振荡。求其时间平均的总辐射功率，并指出其随 $\\omega$ 的标度。",
+    "options": [],
+    "answer": "$\\langle P\\rangle=\\frac{p_0^2\\omega^4}{12\\pi\\varepsilon_0c^3}$，随 $\\omega^4$ 增长",
+    "hint": "总功率 $P=\\frac{1}{4\\pi\\varepsilon_0}\\frac{2\\ddot p^2}{3c^3}$（偶极近似），再对时间取平均，$\\langle\\cos^2\\rangle=\\frac12$。",
+    "explanation": "在偶极近似下 $P(t)=\\frac{1}{4\\pi\\varepsilon_0}\\frac{2\\ddot p^2}{3c^3}$。$\\ddot p=-p_0\\omega^2\\cos(\\omega t)$，故 $\\ddot p^2$ 平均为 $\\frac12p_0^2\\omega^4$，得 $\\langle P\\rangle=\\frac{1}{4\\pi\\varepsilon_0}\\frac{2}{3c^3}\\cdot\\frac{p_0^2\\omega^4}{2}=\\frac{p_0^2\\omega^4}{12\\pi\\varepsilon_0c^3}$。$\\omega^4$ 标度说明蓝色波段（高频）辐射远强于红色，这解释了天空为何呈蓝色（瑞利散射）；也说明加速电荷的辐射在频率高时更显著。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#3",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么辐射反作用力正比于加速度的时间导数（jerkm），而不是像摩擦那样正比于速度？指出 Abraham–Lorentz 力带来的一个概念困难。",
+    "options": [],
+    "answer": "辐射功率 $P\\propto\\ddot p^2\\propto a^2$，而阻尼力做功 $F\\cdot v$ 需补偿辐射能量；保持伽利略不变并令能量损失正比于 $a^2$ 的形式导出 $F_{\\rm rad}\\propto\\dot a$。困难包括自加速解/前加速（因果性）与点电荷自能发散需重整化",
+    "hint": "把 $P\\propto a^2$ 与 $F_{\\rm rad}\\cdot\\mathbf v$ 比较，考虑加速电荷的推迟效应导致对其反作用力依赖历史/加速度变化。",
+    "explanation": "非相对论 Larmor 公式 $P=\\frac{q^2a^2}{6\\pi\\varepsilon_0c^3}$，而阻尼力消耗的机械能并非只由 $\\mathbf F\\cdot\\mathbf v$（因 $a^2$ 不随 $v$ 缩放），需让 $\\mathbf F_{\\rm rad}\\cdot\\mathbf v$ 与之对应；对加速度以常数系数反作用，唯象地只需 $F_{\\rm rad}=\\frac{q^2}{6\\pi\\varepsilon_0c^3}\\dot{\\mathbf a}$（Abraham–Lorentz 力，SI 近似形式），它正比于 jerk。困难：该方程是三阶微分方程，出现 runaway 解（$a\\propto e^{t/\\tau}$）与“前加速”非因果；取点电荷 $\\tau=2q^2/(3mc^3)$（经典电子半径尺度）趋近零才可恢复因果，且点电荷自能有紫外发散，需量子电动力学重整化。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#1",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "真空中传播的平面电磁波满足 $E=cB$、$\\mathbf E\\perp\\mathbf B$。据此可知场的不变量：",
+    "options": [
+      "A. $\\mathbf E\\cdot\\mathbf B\\neq0$",
+      "B. $E^2-c^2B^2=0$",
+      "C. $E^2+c^2B^2=0$",
+      "D. $\\mathbf E\\parallel\\mathbf B$"
+    ],
+    "answer": "B",
+    "hint": "两个 Lorentz 不变量是 $E^2-c^2B^2$ 与 $\\mathbf E\\cdot\\mathbf B$；代入 $E=cB$。",
+    "explanation": "$E^2-c^2B^2=c^2B^2-c^2B^2=0$，B 对。$\\mathbf E\\perp\\mathbf B$ 故 $\\mathbf E\\cdot\\mathbf B=0$，A 错。$E^2+c^2B^2=2E^2\\neq0$（除非空洞），且它不是标量不变量，C 错；D 与横波矛盾。$E^2-c^2B^2=0$ 说明无源平面波在不同惯性系下仍保持 $E'=cB'$、仍为横波，这也是“光速对所有惯性系相同”的场论体现。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#2",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "电子（静能 $m_ec^2=0.511\\ \\mathrm{MeV}$）从静止经电势差 $1.00\\ \\mathrm{MeV}$ 加速。求其总相对论因子 $\\gamma$ 与速度 $\\beta=v/c$。",
+    "options": [],
+    "answer": "$\\gamma=1+\\frac{1.00}{0.511}\\approx2.96$，$\\beta=\\sqrt{1-1/\\gamma^2}\\approx0.94$",
+    "hint": "动能 $K=(\\gamma-1)mc^2$；由 $K=q\\Delta V=1.00\\ \\mathrm{MeV}$ 求 $\\gamma$。",
+    "explanation": "电子电荷绝对值 $e$ 经 $1.00\\ \\mathrm{MeV}$ 加速获得动能 $K=1.00\\ \\mathrm{MeV}$。$K=(\\gamma-1)mc^2$，故 $\\gamma=1+1.00/0.511\\approx2.957$。再由 $\\gamma=1/\\sqrt{1-\\beta^2}$ 得 $\\beta=\\sqrt{1-1/\\gamma^2}=\\sqrt{1-(0.3382)^2}\\approx0.941$。注意非相对论近似 $K=\\frac12mv^2$ 会给 $v\\approx1.98c$，明显失效，说明该能量已属相对论区。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#3",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明：“若在某个惯性系中只存在磁场（$\\mathbf E=0,\\mathbf B\\neq0$），则说明磁场比电场更基本，或该场不可能来自点电荷。”",
+    "options": [],
+    "answer": "错误；$\\mathbf E,\\mathbf B$ 是场张量 $F^{\\mu\\nu}$ 的不同分量，随参考系混合；纯磁场系对应另一系中同时有电场与磁场（如匀速运动电荷）；若 $E^2-c^2B^2<0$ 等可由不同系看到纯磁/纯电，但没有系使非零场全为零",
+    "hint": "用场的 Lorentz 变换及不变量 $E^2-c^2B^2$、$\\mathbf E\\cdot\\mathbf B$ 分析。",
+    "explanation": "电磁场用反对称张量 $F^{\\mu\\nu}$ 描述，$\\mathbf E,\\mathbf B$ 是其在给定参考系中的分量；Lorentz 变换会混合 E、B，二者地位平权。匀速运动点电荷在自身静止系只有静电场，在实验室系则同时有 E、B；反之若选定参考系使某区域 E=0，只是 $F$ 的分量在该系下特殊排列，另一系中会出现电场。不变量：$E^2-c^2B^2$ 与 $\\mathbf E\\cdot\\mathbf B$；若场非零，$F\\neq0$ 不可能通过变换变为全零（若 $E\\cdot B\\neq0$ 则任何系中 E、B 都非零；若 $E\\perp B$ 且 $E^2-c^2B^2\\neq0$，可选系使其中一个为零）。所以“纯磁场”只是参考系效应，不表示 B 更基本。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#1",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "自由电磁场的拉格朗日密度 $\\mathcal L=-\\frac{1}{4\\mu_0}F_{\\mu\\nu}F^{\\mu\\nu}$（适当单位下）具有的性质是：",
+    "options": [
+      "A. 直接依赖矢量势 $A_\\mu$ 本身，不做规范变换",
+      "B. 可以加入质量项 $\\frac12m^2A_\\mu A^\\mu$ 而不破坏规范不变性",
+      "C. 在规范变换 $A_\\mu\\to A_\\mu+\\partial_\\mu\\chi$ 下不变，因为只依赖反对称的 $F_{\\mu\\nu}$",
+      "D. 不是 Lorentz 标量"
+    ],
+    "answer": "C",
+    "hint": "规范变换下 $F_{\\mu\\nu}$ 是否变化？$A_\\mu A^\\mu$ 项在规范变换下又如何？",
+    "explanation": "$F_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu$，在 $A_\\mu\\to A_\\mu+\\partial_\\mu\\chi$ 下因 $\\partial_\\mu\\partial_\\nu\\chi$ 对称而抵消，$F_{\\mu\\nu}$ 不变，故 C 对、A 错。质量项 $\\frac12m^2A_\\mu A^\\mu$ 在规范变换下改变，破坏 $U(1)$ 规范不变性（对应光子无质量；有质量版本为 Proca 理论，理论自洽性更复杂），B 错。$-\\frac14F_{\\mu\\nu}F^{\\mu\\nu}$ 用 Minkowski 度规收缩是 Lorentz 标量，D 错。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#2",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从电磁场与物质作用的作用量 $S=\\int\\left(\\frac{\\varepsilon_0}{2}\\mathbf E^2-\\frac{1}{2\\mu_0}\\mathbf B^2-\\rho\\varphi+\\mathbf J\\cdot\\mathbf A\\right)d^3x\\,dt$ 出发，对标势 $\\varphi$ 作变分，导出高斯定律。",
+    "options": [],
+    "answer": "取 $\\mathbf E=-\\nabla\\varphi-\\partial_t\\mathbf A$，得 $\\delta S=\\int\\left(\\nabla\\cdot(\\varepsilon_0\\mathbf E)-\\rho\\right)\\delta\\varphi\\,d^3x\\,dt=0\\Rightarrow\\nabla\\cdot\\mathbf E=\\rho/\\varepsilon_0$",
+    "hint": "只对 $\\varphi$ 变分，$\\delta\\mathbf E=-\\nabla\\delta\\varphi$；分部积分把梯度移到 $\\mathbf E$ 上，并用边界处 $\\delta\\varphi=0$。",
+    "explanation": "对 $\\varphi$ 变分：$\\delta S=\\int\\left[\\varepsilon_0\\mathbf E\\cdot(-\\nabla\\delta\\varphi)-\\rho\\,\\delta\\varphi\\right]d^3x\\,dt$。由 $\\mathbf E=-\\nabla\\varphi-\\partial_t\\mathbf A$ 得 $\\delta\\mathbf E=-\\nabla\\delta\\varphi$。分部积分 $\\int\\mathbf E\\cdot\\nabla\\delta\\varphi\\,d^3x=\\oint\\delta\\varphi\\,\\mathbf E\\cdot d\\mathbf S-\\int(\\nabla\\cdot\\mathbf E)\\delta\\varphi\\,d^3x$，边界项为零，于是 $\\delta S=\\int\\left[\\varepsilon_0\\nabla\\cdot\\mathbf E-\\rho\\right]\\delta\\varphi\\,d^3x\\,dt$。由 $\\delta\\varphi$ 任意得 $\\nabla\\cdot\\mathbf E=\\rho/\\varepsilon_0$，即高斯定律。类似地对 $\\mathbf A$ 变分得 Ampere–Maxwell 方程；对 $A_0$ 变分也直接给出高斯定律，说明 $\\varphi$ 是约束的乘子。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#3",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 4,
+    "type": "short",
+    "question": "用 Noether 定理说明：作用量在时间平移下的不变性对应什么守恒律？作用量在全局 $U(1)$ 相位变换 $\\psi\\to e^{i\\alpha}\\psi$ 下不变对应什么守恒律？",
+    "options": [],
+    "answer": "时间平移不变（$\\mathcal L$ 不显含 $t$）对应能量–动量守恒（Noether 流为能量–动量张量 $T^{\\mu\\nu}$）；全局 $U(1)$ 不变对应电荷守恒 $\\partial_\\mu j^\\mu=0$（总电荷 $Q=\\int j^0d^3x$ 守恒）",
+    "hint": "Noether 定理：连续对称性 ⇒ 守恒流。时间平移生成元是 $H$；$U(1)$ 相位对应的守恒量是电荷。",
+    "explanation": "时间平移对称性使作用量不变，Noether 定理给出守恒流，其对应守恒荷是场的哈密顿量（能量）；进一步与空间平移组合得到能量–动量张量 $T^{\\mu\\nu}$ 的守恒 $\\partial_\\mu T^{\\mu\\nu}=0$。全局 $U(1)$（整体相位）变换 $\\psi\\to e^{i\\alpha}\\psi$ 下 Dirac 拉格朗日密度不变，Noether 流即电磁电流 $j^\\mu$，满足 $\\partial_\\mu j^\\mu=0$，对应总电荷 $Q=\\int j^0d^3x$ 守恒。局部（依赖 $x$）$U(1)$ 不变则要求引入规范场 $A_\\mu$，并导出 $A_\\mu$ 与物质的耦合方式——这是“规范原理决定相互作用形式”的出发点。"
+  }
+]

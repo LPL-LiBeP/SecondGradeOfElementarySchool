@@ -1,0 +1,24 @@
+[
+  {
+    "id": "subject/course-slug/node-slug#1",
+    "node": "subject/course-slug/node-slug",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "题干。",
+    "options": ["A. 选项一", "B. 选项二", "C. 选项三", "D. 选项四"],
+    "answer": "B",
+    "hint": "可选提示",
+    "explanation": "解析：为什么选 B，其他选项错在哪。"
+  },
+  {
+    "id": "subject/course-slug/node-slug#2",
+    "node": "subject/course-slug/node-slug",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "计算题题干。",
+    "options": [],
+    "answer": "最终答案",
+    "hint": "",
+    "explanation": "完整解答过程。"
+  }
+]

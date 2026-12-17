@@ -1,0 +1,542 @@
+[
+  {
+    "id": "chemistry/analytical/error-data#1",
+    "node": "chemistry/analytical/error-data",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于准确度与精密度的关系，下列叙述正确的是：",
+    "options": [
+      "A. 精密度高，准确度一定高",
+      "B. 准确度高，精密度不一定高，因为准确度只取决于系统误差",
+      "C. 精密度高是准确度高的必要条件，但精密度高不等于准确度高",
+      "D. 随机误差可通过校正消除，系统误差只能用统计方法处理"
+    ],
+    "answer": "C",
+    "hint": "准确度反映与真值的接近程度，精密度反映平行测定结果的相互接近程度。",
+    "explanation": "A 错：精密度高只说明随机误差小，若存在未察觉的系统误差，结果可能始终偏离真值，准确度仍低（例如滴定管刻度未校正）。B 错：准确度综合受系统误差和随机误差影响，准确度高一般需要精密度作保证，不能说准确度只取决于系统误差。C 对：精密度高是准确度高的前提条件，但还必须消除系统误差才能准确。D 错：随机误差不能通过简单校正消除，只能通过增加平行测定次数减小其影响；系统误差应通过校准仪器、空白试验、对照试验等针对性措施消除，而不是仅靠统计处理。"
+  },
+  {
+    "id": "chemistry/analytical/error-data#2",
+    "node": "chemistry/analytical/error-data",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列数值中，有效数字为 4 位的是：",
+    "options": [
+      "A. 0.0250",
+      "B. 1.050",
+      "C. 2.5×10^3",
+      "D. 0.00400"
+    ],
+    "answer": "B",
+    "hint": "有效数字从第一个非零数字算起；乘方写法的有效数字只看前面的系数。",
+    "explanation": "A 中 0.0250 的有效数字为 2、5、0，共 3 位；B 中 1.050 的 1、0、5、0 均有效，共 4 位；C 中 2.5×10^3 的有效数字只有 2.5 的 2 位；D 中 0.00400 的有效数字为 4、0、0，共 3 位。前导零不计入有效数字，末尾零在小数中计为有效数字。"
+  },
+  {
+    "id": "chemistry/analytical/error-data#3",
+    "node": "chemistry/analytical/error-data",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对某样品中待测组分平行测定 4 次，得平均值 25.42%，标准差 $s=0.12\\%$。已知 $t_{0.95,3}=3.182$，求平均值的 95% 置信区间。",
+    "options": [],
+    "answer": "25.42% ± 0.19%，即置信区间约 (25.23%, 25.61%)。",
+    "hint": "置信区间公式为 $\\bar{x}\\pm t_{p,f}s/\\sqrt{n}$，此处自由度 $f=n-1=3$。",
+    "explanation": "置信限 $=t_{0.95,3}s/\\sqrt{n}=3.182\\times0.12\\%/\\sqrt{4}=3.182\\times0.06\\%\\approx0.191\\%$。因此 95% 置信区间为 $25.42\\%\\pm0.19\\%$，即 $(25.23\\%,25.61\\%)$。置信区间的正确解释是：按同样方法重复抽样并构造区间，约 95% 的这类区间会包含总体均值，而不是总体均值落入该区间的概率为 95%；它不是数据的离散范围；$n$ 增大或 $t$ 减小都会使区间变窄。"
+  },
+  {
+    "id": "chemistry/analytical/error-data#4",
+    "node": "chemistry/analytical/error-data",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某分光光度法空白溶液的标准差 $s_b=0.0015$，标准曲线斜率 $k=0.25$（吸光度/浓度单位）。按 $LOD=3s_b/k$、$LOQ=10s_b/k$ 估算该方法的检出限与定量限。",
+    "options": [],
+    "answer": "LOD=0.018，LOQ=0.060（浓度单位）。",
+    "hint": "直接代入公式，注意 $s_b$ 与 $k$ 的单位必须匹配。",
+    "explanation": "$LOD=3s_b/k=3\\times0.0015/0.25=0.018$；$LOQ=10s_b/k=10\\times0.0015/0.25=0.060$。检出限是能以一定置信度检出待测物的最低浓度，定量限是能可靠定量测定的最低浓度。实际报告中还应结合空白测定次数、置信因子及方法回收率，并说明所用定义。"
+  },
+  {
+    "id": "chemistry/analytical/error-data#5",
+    "node": "chemistry/analytical/error-data",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么“增加平行测定次数只能降低随机误差的影响，不能消除系统误差”？请说明误差的分类以及检验系统误差的常用方法。",
+    "options": [],
+    "answer": "随机误差服从统计规律，随测定次数增加，正负抵消，平均值随机误差减小（按 $1/\\sqrt{n}$ 减小精密度指标的离散），但系统误差方向恒定，不因平均次数增加而抵消。检验系统误差可用对照试验（标准物质）、加标回收试验、空白试验以及残差/显著性检验与不同方法比对，并可校准仪器。",
+    "hint": "从系统误差“方向恒定”与随机误差“正负无规”的本质出发，再联系标准物质、加标回收、空白等实验。",
+    "explanation": "误差分为系统误差（由仪器、试剂、方法、操作者等固定因素造成，具有单向性、可测性、重现性，可通过校准仪器、做空白、对照试验、改进方法等消除或校正）、随机误差（由难以控制的微小环境与操作波动造成，服从统计分布，增加平行次数只能减小其对平均值的影响，不能完全消除）和过失误差（粗心或错误操作引起，应剔除或重做）。增加平行测定不会改变系统误差的大小与方向，所以不能消除系统误差；检验系统误差通常用标准物质/标准方法比对、加标回收、空白试验、不同方法对比及统计检验等。"
+  },
+  {
+    "id": "chemistry/analytical/acid-base-titration#1",
+    "node": "chemistry/analytical/acid-base-titration",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用 0.1000 mol/L NaOH 滴定 0.1000 mol/L 乙酸（$K_a=1.8\\times10^{-5}$），计量点时溶液 pH 最接近：",
+    "options": [
+      "A. 7.00",
+      "B. 5.28",
+      "C. 8.72",
+      "D. 9.22"
+    ],
+    "answer": "C",
+    "hint": "计量点为弱酸根乙酸根的水解体系：先算 $K_b=K_w/K_a$，再用 $[\\mathrm{OH^-}]=\\sqrt{K_b c_{sp}}$。",
+    "explanation": "计量点时溶液体积加倍，$c_{sp}=0.0500$ mol/L，溶质为 $\\mathrm{CH_3COO^-}$。$K_b=K_w/K_a=1.0\\times10^{-14}/(1.8\\times10^{-5})=5.56\\times10^{-10}$，$[\\mathrm{OH^-}]=\\sqrt{K_b c_{sp}}=\\sqrt{5.56\\times10^{-10}\\times0.0500}=\\sqrt{2.78\\times10^{-11}}\\approx5.27\\times10^{-6}$ mol/L，$\\mathrm{pOH}=5.28$，$\\mathrm{pH}=14-5.28=8.72$。B 是 pOH 的值，D 偏碱过多；A 只在强酸强碱滴定成立。"
+  },
+  {
+    "id": "chemistry/analytical/acid-base-titration#2",
+    "node": "chemistry/analytical/acid-base-titration",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列弱酸或弱碱溶液，按 $cK_a\\ge10^{-8}$（或 $cK_b\\ge10^{-8}$）判据，可直接用强碱（强酸）准确滴定的是：",
+    "options": [
+      "A. 浓度 0.1 mol/L、$K_a=1.0\\times10^{-6}$ 的弱酸",
+      "B. 浓度 0.1 mol/L、$K_a=1.0\\times10^{-9}$ 的弱酸",
+      "C. 浓度 0.01 mol/L、$K_a=1.0\\times10^{-7}$ 的弱酸",
+      "D. 浓度 0.1 mol/L、$K_b=1.0\\times10^{-9}$ 的弱碱"
+    ],
+    "answer": "A",
+    "hint": "逐项计算 $cK_a$ 或 $cK_b$，与 $10^{-8}$ 比较。",
+    "explanation": "A：$cK_a=0.1\\times1.0\\times10^{-6}=1.0\\times10^{-7}\\ge10^{-8}$，可直接滴定。B：$cK_a=1.0\\times10^{-10}<10^{-8}$，不能。C：$cK_a=0.01\\times1.0\\times10^{-7}=1.0\\times10^{-9}<10^{-8}$，不能。D：$cK_b=0.1\\times1.0\\times10^{-9}=1.0\\times10^{-10}<10^{-8}$，不能。注意判据同时依赖平衡常数和浓度，稀释会使 $cK_a$ 减小、突跃变窄；不满足时可用电位滴定或返滴定。"
+  },
+  {
+    "id": "chemistry/analytical/acid-base-titration#3",
+    "node": "chemistry/analytical/acid-base-titration",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "称取含 $\\mathrm{NaOH}$ 与 $\\mathrm{Na_2CO_3}$ 的混合碱试样，溶解后以 0.1000 mol/L HCl 滴定。以酚酞为指示剂消耗 HCl $V_1=20.00$ mL；再以甲基橙为指示剂（从酚酞终点起继续滴定）又消耗 $V_2=10.00$ mL。求试样中 $\\mathrm{NaOH}$ 和 $\\mathrm{Na_2CO_3}$ 的物质的量。",
+    "options": [],
+    "answer": "NaOH：0.00100 mol；Na2CO3：0.00100 mol。",
+    "hint": "酚酞终点：NaOH 全部被中和，CO3^2- 只滴到 HCO3^-；甲基橙终点：HCO3^- 继续滴到 H2CO3。",
+    "explanation": "两次滴定中，酚酞终点对应 $\\mathrm{OH^-+H^+\\to H_2O}$ 和 $\\mathrm{CO_3^{2-}+H^+\\to HCO_3^-}$；甲基橙终点（继续滴定）对应 $\\mathrm{HCO_3^-+H^+\\to H_2CO_3}$。因 $V_1>V_2$，组成为 $\\mathrm{NaOH}+\\mathrm{Na_2CO_3}$。$\\mathrm{Na_2CO_3}$ 只贡献第二段且第一段中对应等量，故 $n(\\mathrm{Na_2CO_3})=cV_2=0.1000\\times0.01000=0.00100$ mol；NaOH 只贡献第一段中超出部分，$n(\\mathrm{NaOH})=c(V_1-V_2)=0.1000\\times0.01000=0.00100$ mol。"
+  },
+  {
+    "id": "chemistry/analytical/acid-base-titration#4",
+    "node": "chemistry/analytical/acid-base-titration",
+    "difficulty": 4,
+    "type": "short",
+    "question": "强酸滴定弱碱时，为什么通常不能选酚酞作指示剂，而应选甲基橙或甲基红？请结合计量点 pH 与滴定突跃说明。",
+    "options": [],
+    "answer": "强酸滴定弱碱的计量点产物为弱碱的共轭酸，水解显酸性，计量点 pH<7；其突跃发生在酸性区。酚酞变色范围约 8.0~10.0，在到达计量点之前就会变色（或不在突跃内），会提前指示终点；甲基橙（3.1~4.4）或甲基红（4.4~6.2）的变色范围落在酸性突跃内，能较准确指示终点。",
+    "hint": "先判断计量点酸碱性，再看指示剂变色范围是否落在突跃内。",
+    "explanation": "情形的对称面是弱酸被强碱滴定：计量点因弱酸根水解而偏碱，需选酚酞这类碱性区变色的指示剂。强酸滴定弱碱时，计量点生成 $\\mathrm{BH^+}$，它水解使溶液显酸性，$\\mathrm{pH}_{sp}<7$；突跃随弱碱 $K_b$ 减小而变窄并落在酸性区。酚酞在 pH 8~10 变色；滴定开始时溶液呈碱性、指示剂显红色，酸滴入至 pH 约 8 时即褪为无色，此时尚未到达计量点，终点提前、消耗酸偏少，结果偏低；甲基橙 3.1~4.4、甲基红 4.4~6.2 的变色区与酸性突跃匹配，故应选甲基橙或甲基红。指示剂选择的原则始终是变色范围落在突跃内且变色点尽量接近计量点。"
+  },
+  {
+    "id": "chemistry/analytical/acid-base-titration#5",
+    "node": "chemistry/analytical/acid-base-titration",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么 NaOH 标准溶液不能直接配制而需用邻苯二甲酸氢钾标定？HCl 标准溶液又用什么基准物质标定？",
+    "options": [],
+    "answer": "NaOH 固体易吸湿并吸收空气中的 CO2，难以准确称量，故先配近似浓度，再用邻苯二甲酸氢钾（KHP）标定。HCl 易挥发，只能用无水碳酸钠（或硼砂）等基准物质标定。",
+    "hint": "从 NaOH 和 HCl 的物理化学性质（吸湿、吸收 CO2、挥发性）考虑。",
+    "explanation": "NaOH 具有强吸湿性，表面还会吸收空气中的 $\\mathrm{CO_2}$ 生成 $\\mathrm{Na_2CO_3}$，使其组成不确定，无法通过直接称量准确配制标准溶液，只能先配成近似浓度，再用基准物质邻苯二甲酸氢钾标定，反应为 $\\mathrm{KHC_8H_4O_4+NaOH\\to KNaC_8H_4O_4+H_2O}$。HCl 是挥发性酸，准确浓度同样不能直接配制，需用无水 $\\mathrm{Na_2CO_3}$（或硼砂 $\\mathrm{Na_2B_4O_7\\cdot10H_2O}$）等基准物质标定。邻苯二甲酸氢钾纯度高、稳定、摩尔质量较大，是标定碱的良好基准物质。"
+  },
+  {
+    "id": "chemistry/analytical/complex-redox-precipitation-titration#1",
+    "node": "chemistry/analytical/complex-redox-precipitation-titration",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "已知某金属离子与 EDTA 的 $\\lg K_{MY}=16.0$，在选定酸度下 $\\lg\\alpha_{Y(H)}=8.0$，忽略金属副反应，$c=0.010$ mol/L。按 $\\lg(cK')=6$ 的判据，该条件下：",
+    "options": [
+      "A. $\\lg K'=8.0$，可准确滴定但判据无意义",
+      "B. $\\lg K'=8.0$，$\\lg(cK')=6.0$，恰满足准确滴定判据",
+      "C. $\\lg K'=24.0$，可准确滴定",
+      "D. $\\lg K'=8.0$，$\\lg(cK')=4.0$，不能准确滴定"
+    ],
+    "answer": "B",
+    "hint": "$K'_{MY}=K_{MY}/\\alpha_{Y(H)}$（忽略 $\\alpha_M$），再取对数并乘以浓度后取对数。",
+    "explanation": "$K'=K_{MY}/\\alpha_{Y(H)}=10^{16.0}/10^{8.0}=10^{8.0}$，故 $\\lg K'=8.0$。$\\lg(cK')=\\lg(0.010\\times10^{8.0})=\\lg(10^{6.0})=6.0$，刚好达到常用判据 $\\lg(cK')\\ge6$，可认为能准确滴定。A 错在把恰好满足判据说成无意义；C 错在把 $\\alpha$ 当成乘以 $K$；D 错在 $\\lg(cK')$ 应为 $\\lg c+\\lg K'=-2+8=6$，不是 4。"
+  },
+  {
+    "id": "chemistry/analytical/complex-redox-precipitation-titration#2",
+    "node": "chemistry/analytical/complex-redox-precipitation-titration",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用 $\\mathrm{KMnO_4}$ 标准溶液在酸性介质中滴定 $\\mathrm{Fe^{2+}}$，通常选 $\\mathrm{H_2SO_4}$ 而不用 $\\mathrm{HCl}$ 或 $\\mathrm{HNO_3}$，主要原因是：",
+    "options": [
+      "A. $\\mathrm{HCl}$ 中 $\\mathrm{Cl^-}$ 会被 $\\mathrm{MnO_4^-}$ 氧化产生正误差，$\\mathrm{HNO_3}$ 具有氧化性会氧化 $\\mathrm{Fe^{2+}}$",
+      "B. $\\mathrm{HCl}$ 会与 $\\mathrm{Fe^{2+}}$ 生成配合物，使终点提前",
+      "C. $\\mathrm{HNO_3}$ 会降低 $\\mathrm{MnO_4^-}$ 的氧化能力",
+      "D. $\\mathrm{H_2SO_4}$ 是唯一能与 $\\mathrm{MnO_4^-}$ 反应生成 $\\mathrm{Mn^{2+}}$ 的酸"
+    ],
+    "answer": "A",
+    "hint": "从 $\\mathrm{Cl^-}$ 的还原性和 $\\mathrm{HNO_3}$ 的氧化性分析干扰。",
+    "explanation": "酸性高锰酸钾法中 $\\mathrm{MnO_4^-}$ 被还原为 $\\mathrm{Mn^{2+}}$，需要介质不被氧化。$\\mathrm{Cl^-}$ 具有还原性，可被 $\\mathrm{MnO_4^-}$ 氧化为 $\\mathrm{Cl_2}$，额外消耗滴定剂，导致结果偏高（正误差）；$\\mathrm{HNO_3}$ 本身有氧化性，会氧化部分 $\\mathrm{Fe^{2+}}$，使结果偏低。$\\mathrm{H_2SO_4}$ 既提供酸性又无氧化还原干扰，故常用。D 明显错误，酸只提供 $\\mathrm{H^+}$；B、C 均不符合主要机理。"
+  },
+  {
+    "id": "chemistry/analytical/complex-redox-precipitation-titration#3",
+    "node": "chemistry/analytical/complex-redox-precipitation-titration",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "称取基准物质 $\\mathrm{Na_2C_2O_4}$ 0.1000 g（$M=134.00$ g/mol），溶解后在酸性介质中用 $\\mathrm{KMnO_4}$ 溶液滴定，消耗 20.00 mL。求 $\\mathrm{KMnO_4}$ 溶液的浓度。反应：$2\\mathrm{MnO_4^-}+5\\mathrm{C_2O_4^{2-}}+16\\mathrm{H^+}\\to2\\mathrm{Mn^{2+}}+10\\mathrm{CO_2}+8\\mathrm{H_2O}$。",
+    "options": [],
+    "answer": "约 0.01493 mol/L。",
+    "hint": "先算草酸根的物质的量，再由化学计量比 $n(\\mathrm{MnO_4^-})=\\frac{2}{5}n(\\mathrm{C_2O_4^{2-}})$ 求浓度。",
+    "explanation": "$n(\\mathrm{Na_2C_2O_4})=n(\\mathrm{C_2O_4^{2-}})=0.1000/134.00=7.463\\times10^{-4}$ mol。由反应计量关系，$n(\\mathrm{MnO_4^-})=\\frac{2}{5}\\times7.463\\times10^{-4}=2.985\\times10^{-4}$ mol。$c(\\mathrm{KMnO_4})=2.985\\times10^{-4}/0.02000\\approx0.01493$ mol/L。标定需在酸性并加热（70~80°C）条件下进行，但温度不宜过高，以免草酸分解；滴至微红色半分钟不褪为终点。"
+  },
+  {
+    "id": "chemistry/analytical/complex-redox-precipitation-titration#4",
+    "node": "chemistry/analytical/complex-redox-precipitation-titration",
+    "difficulty": 4,
+    "type": "short",
+    "question": "Volhard 法测定 $\\mathrm{Cl^-}$ 时，若不过滤 $\\mathrm{AgCl}$ 沉淀也不加硝基苯包裹，会对结果产生什么影响？为什么？应如何避免？",
+    "options": [],
+    "answer": "结果偏低。因为 $\\mathrm{AgCl}$ 可与回滴用的 $\\mathrm{SCN^-}$ 发生沉淀转化 $\\mathrm{AgCl+SCN^-\\to AgSCN+Cl^-}$，额外消耗 $\\mathrm{SCN^-}$，使回滴体积偏大、计算的剩余 $\\mathrm{Ag^+}$ 偏多，从而与 $\\mathrm{Cl^-}$ 反应的 $\\mathrm{Ag^+}$ 偏少，测得 $\\mathrm{Cl^-}$ 偏低。应在近终点前过滤除去 $\\mathrm{AgCl}$，或加入硝基苯等将 $\\mathrm{AgCl}$ 沉淀包裹隔离后再回滴。",
+    "hint": "注意 $\\mathrm{AgCl}$ 与 $\\mathrm{AgSCN}$ 的溶性差异以及回滴法的计算逻辑。",
+    "explanation": "Volhard 法是先加过量 $\\mathrm{AgNO_3}$ 使 $\\mathrm{Cl^-}$ 沉淀，再用 KSCN 回滴剩余 $\\mathrm{Ag^+}$，$\\mathrm{Fe^{3+}}$ 为指示剂。因 $K_{sp}(\\mathrm{AgCl})>K_{sp}(\\mathrm{AgSCN})$，$\\mathrm{SCN^-}$ 可使 $\\mathrm{AgCl}$ 转化为 $\\mathrm{AgSCN}$ 并释放 $\\mathrm{Cl^-}$；这会消耗本应用来滴定剩余 $\\mathrm{Ag^+}$ 的 $\\mathrm{SCN^-}$，使回滴体积偏大。计算中 $n(\\mathrm{Cl^-})=n(\\mathrm{Ag^+})_total-n(\\mathrm{Ag^+})_{excess}}$，剩余量被高估则 $\\mathrm{Cl^-}$ 被低估。避免方法：过滤除去 $\\mathrm{AgCl}$ 沉淀后滴定滤液，或加入硝基苯、邻苯二甲酸二丁酯等有机溶剂把 $\\mathrm{AgCl}$ 包围，阻止其与 $\\mathrm{SCN^-}$ 接触。"
+  },
+  {
+    "id": "chemistry/analytical/complex-redox-precipitation-titration#5",
+    "node": "chemistry/analytical/complex-redox-precipitation-titration",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Mohr 法用 $\\mathrm{K_2CrO_4}$ 作指示剂滴定 $\\mathrm{Cl^-}$。若 $\\mathrm{K_2CrO_4}$ 加入过多，则：",
+    "options": [
+      "A. 终点提前，结果偏低",
+      "B. 终点拖后，结果偏高",
+      "C. 对终点和结果无影响",
+      "D. 砖红色沉淀不再出现"
+    ],
+    "answer": "A",
+    "hint": "指示剂浓度增大使 $\\mathrm{Ag_2CrO_4}$ 在更低的 $[\\mathrm{Ag^+}]$ 下即达到溶度积。",
+    "explanation": "Mohr 法中 $\\mathrm{AgCl}$ 先沉淀，计量点附近 $[\\mathrm{Ag^+}]\\approx\\sqrt{K_{sp}(\\mathrm{AgCl})}\\approx1.3\\times10^{-5}$ mol/L，此时要求 $[\\mathrm{CrO_4^{2-}}]\\approx K_{sp}(\\mathrm{Ag_2CrO_4})/[\\mathrm{Ag^+}]^2\\approx1\\times10^{-12}/(1.7\\times10^{-10})\\approx6\\times10^{-3}$ mol/L，砖红色沉淀才恰好开始析出。若 $\\mathrm{K_2CrO_4}$ 加得过多，$[\\mathrm{CrO_4^{2-}}]$ 提前达到所需值，$\\mathrm{Ag_2CrO_4}$ 在 $\\mathrm{Cl^-}$ 尚未沉淀完全时就析出，终点提前、消耗 $\\mathrm{AgNO_3}$ 体积偏小，结果偏低；反之指示剂不足则终点拖后、结果偏高。"
+  },
+  {
+    "id": "chemistry/analytical/gravimetric#1",
+    "node": "chemistry/analytical/gravimetric",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "重量分析中，晶形沉淀（如 $\\mathrm{BaSO_4}$）的适宜沉淀条件是：",
+    "options": [
+      "A. 稀溶液、热溶液、缓慢加入沉淀剂、充分搅拌、陈化",
+      "B. 浓溶液、冷溶液、快速加入沉淀剂、不陈化",
+      "C. 浓溶液、热溶液、缓慢加入沉淀剂、加入大量电解质",
+      "D. 稀溶液、冷溶液、快速加入沉淀剂、立即过滤"
+    ],
+    "answer": "A",
+    "hint": "从降低相对过饱和度 $S=(Q-s)/s$ 出发：稀释、加热、慢加、搅拌都能减小 $S$，陈化利于大晶生长。",
+    "explanation": "晶形沉淀希望形成粗大、易过滤的晶粒，应使成核速率小、晶体生长占优势，即降低相对过饱和度 $S=(Q-s)/s$：在稀溶液中进行（降低 $Q$）、加热（增大溶解度 $s$）、缓慢加入沉淀剂并搅拌（避免局部过浓）、沉淀后陈化（使小晶溶解、大晶生长，减少包藏）。B、C 的“浓、快”会使 $S$ 很大，易成细晶甚至无定形并包藏杂质；无定形沉淀才采用浓、快、热、加电解质、不陈化。D 立即过滤会使晶体不完全、杂质多。"
+  },
+  {
+    "id": "chemistry/analytical/gravimetric#2",
+    "node": "chemistry/analytical/gravimetric",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列共沉淀现象中，一般不能通过洗涤或陈化除去的是：",
+    "options": [
+      "A. 表面吸附",
+      "B. 混晶",
+      "C. 吸留",
+      "D. 机械包藏"
+    ],
+    "answer": "B",
+    "hint": "混晶是杂质离子进入晶格、取代构晶离子形成的固溶体，与表面吸附和包藏不同。",
+    "explanation": "表面吸附的杂质在沉淀表面，可通过洗涤除去；吸留和机械包藏是母液或杂质被包在晶体内部，可通过陈化（重结晶）有所减少或通过洗涤部分除去。混晶是杂质离子因半径和电荷与构晶离子相近而进入晶格形成固溶体，洗涤和陈化都不能除去，只能预先分离干扰离子、改用其他沉淀剂或选择不同沉淀条件。故 B 符合题意。"
+  },
+  {
+    "id": "chemistry/analytical/gravimetric#3",
+    "node": "chemistry/analytical/gravimetric",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某试样经沉淀、灼烧后得到 $\\mathrm{Fe_2O_3}$ 0.5000 g。已知 $M(\\mathrm{Fe})=55.85$ g/mol，$M(\\mathrm{Fe_2O_3})=159.69$ g/mol，求试样中铁的质量。",
+    "options": [],
+    "answer": "0.3497 g。",
+    "hint": "换算因数 $F=2M(\\mathrm{Fe})/M(\\mathrm{Fe_2O_3})$；1 mol $\\mathrm{Fe_2O_3}$ 含 2 mol Fe。",
+    "explanation": "称量形式为 $\\mathrm{Fe_2O_3}$。换算因数 $F=\\frac{2M(\\mathrm{Fe})}{M(\\mathrm{Fe_2O_3})}=\\frac{2\\times55.85}{159.69}=0.69948$。$m(\\mathrm{Fe})=0.5000\\times0.69948=0.3497$ g。系数 2 来源于每 1 mol $\\mathrm{Fe_2O_3}$ 中有 2 mol Fe，必须按物质的量守恒确定；若目标组分为 $\\mathrm{FeO}$ 或 $\\mathrm{Fe}$，换算因数与化学式要一一对应。"
+  },
+  {
+    "id": "chemistry/analytical/gravimetric#4",
+    "node": "chemistry/analytical/gravimetric",
+    "difficulty": 4,
+    "type": "short",
+    "question": "比较晶形沉淀与无定形沉淀的沉淀条件，并用相对过饱和度解释二者为何相反。",
+    "options": [],
+    "answer": "晶形沉淀：稀、热、慢加、搅拌、陈化；无定形沉淀：浓、热、快加、加电解质、不陈化。晶形沉淀需降低相对过饱和度 $S=(Q-s)/s$ 以利于晶体生长、得到粗晶；无定形沉淀本身聚集体积大、含水高，需要加快凝聚、破坏胶体、促使其迅速聚集析出，防止已形成的胶体重新分散及吸附过多杂质。",
+    "hint": "先写出 $S=(Q-s)/s$，再说明稀释、加热、慢加如何影响 $Q$ 与 $s$。",
+    "explanation": "相对过饱和度 $S=(Q-s)/s$（$Q$ 为沉淀剂加入瞬间构晶离子浓度积，$s$ 为溶解度）越大，成核速率越占优势，越易得到细小晶粒或无定形沉淀。晶形沉淀（$\\mathrm{BaSO_4}$、$\\mathrm{CaC_2O_4}$）需要粗大晶粒、易过滤且杂质少，故降低 $S$：稀释降低 $Q$，加热增大 $s$，缓慢加入并搅拌避免局部过浓，陈化使小晶溶解、大晶长大。无定形沉淀（$\\mathrm{Fe(OH)_3}$、$\\mathrm{Al(OH)_3}$）由胶体聚集形成，含水多、比表面大、易吸附杂质，若也缓慢陈化反而会使胶体老化、吸附更多杂质且难过滤，所以要浓、热、快加沉淀剂并加入电解质促凝，尽快析出并趁热过滤洗涤。"
+  },
+  {
+    "id": "chemistry/analytical/gravimetric#5",
+    "node": "chemistry/analytical/gravimetric",
+    "difficulty": 3,
+    "type": "short",
+    "question": "重量法以 $\\mathrm{BaSO_4}$ 形式测定 $\\mathrm{Ba^{2+}}$ 时，为什么通常要在稀盐酸介质中沉淀？",
+    "options": [],
+    "answer": "在稀盐酸介质中可防止 $\\mathrm{Ba^{2+}}$ 与 $\\mathrm{CO_3^{2-}}$、$\\mathrm{PO_4^{3-}}$、$\\mathrm{OH^-}$ 等形成 $\\mathrm{BaCO_3}$、$\\mathrm{Ba_3(PO_4)_2}$、$\\mathrm{Ba(OH)_2}$ 等共沉淀或沉淀，使得到的 $\\mathrm{BaSO_4}$ 更纯；同时可抑制胶体形成、得到较粗大的晶形沉淀。但酸度不宜过高，以免 $\\mathrm{BaSO_4}$ 溶解度因 $\\mathrm{SO_4^{2-}}$ 质子化而增大。",
+    "hint": "考虑 $\\mathrm{Ba^{2+}}$ 除了 $\\mathrm{BaSO_4}$ 外还能形成哪些难溶物，以及 $\\mathrm{SO_4^{2-}}$ 在强酸中的质子化。",
+    "explanation": "$\\mathrm{BaSO_4}$ 本身不溶于酸，但在中性或碱性介质中，若溶液含有 $\\mathrm{CO_3^{2-}}$、$\\mathrm{PO_4^{3-}}$、$\\mathrm{OH^-}$ 等，会与 $\\mathrm{Ba^{2+}}$ 形成 $\\mathrm{BaCO_3}$、$\\mathrm{Ba_3(PO_4)_2}$ 等难溶物共沉淀，干扰结果。酸化可使这些弱酸盐溶解，减少共沉淀；同时酸性条件下 $\\mathrm{BaSO_4}$ 形成的胶体可在加热和陈化后凝聚，得到易于过滤和洗涤的沉淀。酸度应保持适当，若 $\\mathrm{H^+}$ 浓度过高，$\\mathrm{SO_4^{2-}}$ 部分转化为 $\\mathrm{HSO_4^-}$，使 $\\mathrm{BaSO_4}$ 溶解度增大、沉淀不完全，且需控制在 $\\mathrm{HCl}$ 介质中以引入易挥发的酸（$\\mathrm{HNO_3}$ 也可能带来氧化/共沉淀问题）。"
+  },
+  {
+    "id": "chemistry/analytical/electroanalytical#1",
+    "node": "chemistry/analytical/electroanalytical",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列电极中，常用作电位分析中参比电极的是：",
+    "options": [
+      "A. 玻璃电极",
+      "B. 饱和甘汞电极",
+      "C. 铂电极",
+      "D. 铜电极"
+    ],
+    "answer": "B",
+    "hint": "参比电极要求电位稳定、已知且不随待测液组成改变。",
+    "explanation": "参比电极用于提供一个稳定已知的电位基准，常用饱和甘汞电极（SCE）或 $\\mathrm{Ag/AgCl}$ 电极；其电位不随待测溶液组成改变。玻璃电极是氢离子指示电极，电位随 pH 改变；铂电极、铜电极可作为指示电极或工作电极，但电位随溶液组成变化，不能作为参比电极。"
+  },
+  {
+    "id": "chemistry/analytical/electroanalytical#2",
+    "node": "chemistry/analytical/electroanalytical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "25°C 下用玻璃电极测定溶液 pH，若 pH 计已按理论斜率校正，则 pH 每改变 1 个单位，玻璃电极的电位变化约为：",
+    "options": [
+      "A. 14.0 mV",
+      "B. 59.2 mV",
+      "C. 118 mV",
+      "D. 0.059 mV"
+    ],
+    "answer": "B",
+    "hint": "斜率 $S=2.303RT/F$，代入 $T=298$ K、$R=8.314$、$F=96485$。",
+    "explanation": "$S=2.303RT/F=2.303\\times8.314\\times298/96485\\approx0.05916$ V $=59.2$ mV。因此 pH 改变 1 个单位，$\\mathrm{H^+}$ 活度改变 10 倍，玻璃电极电位变化约 59.2 mV（25°C）。温度升高会使斜率增大（与 $T$ 成正比），所以 pH 计需温度补偿；实际测量还要用标准缓冲溶液校准斜率与零点。"
+  },
+  {
+    "id": "chemistry/analytical/electroanalytical#3",
+    "node": "chemistry/analytical/electroanalytical",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "恒电流库仑分析中，以 0.100 A 电流电解 $\\mathrm{Ag^+}$ 溶液 1000 s，阴极析出银的质量是多少？已知 $M(\\mathrm{Ag})=107.9$ g/mol，$F=96485$ C/mol。",
+    "options": [],
+    "answer": "约 0.1118 g。",
+    "hint": "先由 $Q=It$ 求电荷量，再由 $n=Q/(zF)$、$z=1$ 求物质的量，最后求质量。",
+    "explanation": "$Q=It=0.100\\times1000=100$ C；$\\mathrm{Ag^+}+\\mathrm{e}\\to\\mathrm{Ag}$，$z=1$，$n=Q/(zF)=100/96485=1.036\\times10^{-3}$ mol；$m=nM=1.036\\times10^{-3}\\times107.9\\approx0.1118$ g。前提是电流效率为 100%，无其他阴极反应（如 $\\mathrm{H^+}$ 还原、溶解氧还原）消耗电荷，否则结果偏高。"
+  },
+  {
+    "id": "chemistry/analytical/electroanalytical#4",
+    "node": "chemistry/analytical/electroanalytical",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "以强碱滴定强酸时，溶液电导随滴定体积变化曲线的大致形状是：",
+    "options": [
+      "A. 先下降至最低点，再上升",
+      "B. 一直上升",
+      "C. 一直下降",
+      "D. 先上升后下降"
+    ],
+    "answer": "A",
+    "hint": "比较 $\\mathrm{H^+}$ 与 $\\mathrm{Na^+}$ 的极限摩尔电导率，以及计量点后过量 $\\mathrm{OH^-}$ 的作用。",
+    "explanation": "滴定过程中 $\\mathrm{H^+}$ 被 $\\mathrm{Na^+}$ 取代，而 $\\mathrm{H^+}$ 的极限摩尔电导率远大于 $\\mathrm{Na^+}$，故电导下降；至计量点时 $\\mathrm{H^+}$ 基本被中和，电导达最低。计量点后过量 $\\mathrm{OH^-}$ 的迁移率也很大，电导随其浓度增加而上升。因此曲线呈 V 形，最低点附近对应终点。电导滴定利用这一特征，且可用于有色、浑浊溶液；但电导受温度、离子强度影响，需恒温校正。"
+  },
+  {
+    "id": "chemistry/analytical/electroanalytical#5",
+    "node": "chemistry/analytical/electroanalytical",
+    "difficulty": 4,
+    "type": "short",
+    "question": "极谱分析中为什么要加入大量支持电解质并预先除去溶解氧？",
+    "options": [],
+    "answer": "加入大量支持电解质可提高溶液电导、减小 $iR$ 降，并使待测离子的电迁移（迁移电流）可忽略，从而保证极限电流仅由扩散控制、与浓度成正比。预先除氧（通入 $\\mathrm{N_2}$）是为防止溶解氧在滴汞电极上还原产生还原电流，干扰极谱波和定量结果。",
+    "hint": "从电流的组成部分（迁移电流、扩散电流、残余电流）和氧的电化学活性考虑。",
+    "explanation": "极谱法中待测离子向电极表面的传质包括扩散、迁移和对流。加入大量支持电解质（如 $\\mathrm{KCl}$、$\\mathrm{KNO_3}$，其浓度远大于待测物）可增强导电性、降低溶液电阻，并因大量离子的迁移承担电流，使待测离子的迁移电流可忽略，电流与浓度关系符合扩散控制的 Ilkovic 方程 $i_d=607nD^{1/2}m^{2/3}t^{1/6}c$。溶解氧在滴汞电极上可发生多步还原（如先生成 $\\mathrm{H_2O_2}$ 或 $\\mathrm{OH^-}$），产生干扰的极谱波与残余电流，故需通入高纯氮气或加亚硫酸钠除氧。"
+  },
+  {
+    "id": "chemistry/analytical/optical-analysis#1",
+    "node": "chemistry/analytical/optical-analysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某溶液透光率 $T=0.10$，其吸光度 $A$ 为：",
+    "options": [
+      "A. 0.10",
+      "B. 1.00",
+      "C. 2.00",
+      "D. 10.0"
+    ],
+    "answer": "B",
+    "hint": "吸光度定义为 $A=-\\lg T=\\lg(I_0/I)$。",
+    "explanation": "$A=-\\lg T=-\\lg0.10=1.00$。注意 $A$ 与 $T$ 不是线性关系：$T=0.10$ 时 $A=1.00$，$T=0.01$ 时 $A=2.00$。透光率越低，吸光度越大；吸光度具有加和性（同一溶液各组分或多层可相加），而透光率相乘，这是用 $A$ 定量的便利之处。"
+  },
+  {
+    "id": "chemistry/analytical/optical-analysis#2",
+    "node": "chemistry/analytical/optical-analysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在紫外-可见分光光度法中，测定 250 nm 附近的吸收光谱时，比色皿应选：",
+    "options": [
+      "A. 玻璃比色皿",
+      "B. 石英比色皿",
+      "C. 塑料比色皿",
+      "D. 任何材质均可"
+    ],
+    "answer": "B",
+    "hint": "玻璃在约 350 nm 以下的紫外区有强烈吸收。",
+    "explanation": "玻璃会在紫外区（约 350 nm 以下）产生强烈吸收，若用于 250 nm 测定会截断入射光，导致结果错误；石英在紫外区透光良好，因此紫外区测量必须使用石英比色皿。可见光区（约 400~760 nm）可用玻璃比色皿；塑料比色皿透紫外能力也差，不能用于该波长。比色皿还需配对、清洁、手持毛面。"
+  },
+  {
+    "id": "chemistry/analytical/optical-analysis#3",
+    "node": "chemistry/analytical/optical-analysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某有色化合物在某一波长下 $\\varepsilon=1.0\\times10^4$ L·mol⁻¹·cm⁻¹，用 1.0 cm 比色皿测得吸光度 $A=0.500$。求该溶液的浓度；若将比色皿换成 2.0 cm，吸光度为多少？",
+    "options": [],
+    "answer": "c=5.0×10⁻⁵ mol/L；换用 2.0 cm 比色皿时 A=1.00。",
+    "hint": "由朗伯-比尔定律 $A=\\varepsilon b c$ 求浓度；光程加倍则吸光度加倍。",
+    "explanation": "由 $A=\\varepsilon b c$ 得 $c=A/(\\varepsilon b)=0.500/(1.0\\times10^4\\times1.0)=5.0\\times10^{-5}$ mol/L。若 $b$ 变为 2.0 cm，浓度不变，$A'=1.0\\times10^4\\times2.0\\times5.0\\times10^{-5}=1.00$。此时 $A=1.00$ 已接近吸光度测量的较不利区间（透光率 $T=0.10$），实际应稀释或换用 1.0 cm 的比色皿，使 $A$ 落在约 0.2~0.8 内。"
+  },
+  {
+    "id": "chemistry/analytical/optical-analysis#4",
+    "node": "chemistry/analytical/optical-analysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用火焰原子吸收光谱法测定 Ca 时，若试液中存在大量磷酸根，可导致吸光度偏低。这种干扰属于：",
+    "options": [
+      "A. 光谱干扰",
+      "B. 化学干扰",
+      "C. 电离干扰",
+      "D. 物理干扰"
+    ],
+    "answer": "B",
+    "hint": "磷酸根与 Ca²⁺ 生成难挥发、难解离的化合物，影响原子化效率。",
+    "explanation": "化学干扰指被测元素与共存组分形成难挥发、难解离的化合物（如 $\\mathrm{PO_4^{3-}}$ 与 Ca 生成难挥发的磷酸钙），使进入火焰的基态原子数减少、吸光度降低。它与光谱干扰（谱线重叠、背景散射）、电离干扰（易电离元素失去电子生成离子）、物理干扰（黏度、表面张力、雾化效率差异）不同。消除化学干扰可加入释放剂（如镧、锶盐与磷酸根结合）、保护剂（与 Ca 形成易挥发配合物）或提高火焰温度（$\\mathrm{N_2O}$-乙炔火焰）。"
+  },
+  {
+    "id": "chemistry/analytical/optical-analysis#5",
+    "node": "chemistry/analytical/optical-analysis",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么荧光定量通常要求在稀溶液中进行？高浓度时可能出现哪些效应使荧光强度偏离线性？",
+    "options": [],
+    "answer": "荧光定量要求荧光强度与浓度成正比（$I_f\\propto \\varepsilon b c\\Phi_f$）。高浓度时可能出现内滤效应（激发光或发射光被溶液本身吸收）、自吸收、浓度猝灭、分子聚集等，使荧光强度不再与浓度成正比，甚至下降。因此应在较稀溶液（吸光度较小）下测量；同时需扣除溶剂和试剂的空白、散射等干扰。",
+    "hint": "比较荧光测量与吸收测量的光路：荧光检测的是发射光，高浓度时激发光在溶液前部即被吸收、发射光又被再吸收。",
+    "explanation": "低浓度时，吸收的光子数与浓度（和吸光度）成正比，发射的荧光强度 $I_f\\propto\\varepsilon b c\\Phi_f$。浓度升高后，入射激发光在进入溶液中时就被表层分子强烈吸收，深处分子接收到的激发光减少；发射的荧光在射出时还可能被其他分子再吸收，即内滤效应；高浓度还会发生分子间碰撞引起的浓度猝灭、聚集体形成改变量子效率等。这些效应使 $I_f$–$c$ 关系向下弯曲甚至出现最大值，所以荧光测定常选在低吸光度（如 $A<0.05$）的稀溶液，并做空白与校正。"
+  },
+  {
+    "id": "chemistry/analytical/chromatography-mass#1",
+    "node": "chemistry/analytical/chromatography-mass",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某组分在色谱柱上的保留时间 $t_R=5.0$ min，死时间 $t_0=1.0$ min，其容量因子 $k'$ 为：",
+    "options": [
+      "A. 5.0",
+      "B. 4.0",
+      "C. 0.2",
+      "D. 6.0"
+    ],
+    "answer": "B",
+    "hint": "容量因子定义 $k'=(t_R-t_0)/t_0=(t_R-t_0)/t_0$，其中 $t_R-t_0$ 为调整保留时间。",
+    "explanation": "$k'=(t_R-t_0)/t_0=(5.0-1.0)/1.0=4.0$。A 是把 $t_R/t_0$ 或 $t_R$ 本身当成 $k'$；C 是 $t_0/t_R$；D 是 $t_R+t_0$。容量因子反映组分在固定相与流动相中的分配比例，$k'$ 越大保留越强、保留时间越长；一般适宜范围约为 1~10，过大则分析时间长、峰展宽。"
+  },
+  {
+    "id": "chemistry/analytical/chromatography-mass#2",
+    "node": "chemistry/analytical/chromatography-mass",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "其他色谱条件不变，仅将色谱柱长加倍，理论塔板数也加倍，则两相邻峰的分离度 $R_s$ 约为原来的：",
+    "options": [
+      "A. 2.00 倍",
+      "B. 1.41 倍",
+      "C. 1.00 倍",
+      "D. 0.71 倍"
+    ],
+    "answer": "B",
+    "hint": "分离度方程中 $R_s\\propto\\sqrt{N}$。",
+    "explanation": "由 $R_s=\\frac{\\sqrt{N}}{4}\\cdot\\frac{\\alpha-1}{\\alpha}\\cdot\\frac{k'_2}{1+k'_2}$，在选择性 $\\alpha$ 和容量因子 $k'$ 不变时 $R_s\\propto\\sqrt{N}$。柱长加倍使 $N$ 加倍，故 $R_s$ 变为 $\\sqrt{2}\\approx1.41$ 倍，而不是 2 倍；这体现了用加长柱提高分离度的效率较低（柱长翻倍仅提高约 41%），实际方法开发常优先改变选择性（流动相组成、固定相）或优化 $k'$。"
+  },
+  {
+    "id": "chemistry/analytical/chromatography-mass#3",
+    "node": "chemistry/analytical/chromatography-mass",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某色谱柱长 25.0 cm，某组分 $t_R=5.00$ min，基线峰宽 $W_b=0.500$ min。求该柱的理论塔板数 $N$ 与理论塔板高度 $H$。",
+    "options": [],
+    "answer": "N=1600；H=0.0156 cm（约 0.156 mm）。",
+    "hint": "$N=16(t_R/W_b)^2$，$H=L/N$。",
+    "explanation": "$N=16(t_R/W_b)^2=16\\times(5.00/0.500)^2=16\\times100=1600$。$H=L/N=25.0\\ \\mathrm{cm}/1600=0.0156$ cm $=0.156$ mm。$N$ 越大、$H$ 越小，柱效越高、峰越窄；也可以用半峰宽 $W_{1/2}$ 或 $\\sigma$ 计算（$N=5.54(t_R/W_{1/2})^2=16(t_R/W_b)^2$）。注意 $t_R$ 与 $W_b$ 应使用相同时间单位。"
+  },
+  {
+    "id": "chemistry/analytical/chromatography-mass#4",
+    "node": "chemistry/analytical/chromatography-mass",
+    "difficulty": 4,
+    "type": "short",
+    "question": "比较 EI 与 ESI 两种离子源在电离方式、谱图特征和适用样品上的差别，并解释为什么 ESI 适合蛋白质等生物大分子。",
+    "options": [],
+    "answer": "EI 以 70 eV 高能电子轰击，属硬电离，碎片离子丰富、谱图重复性好、可检索数据库，但要求样品可挥发且热稳定，分子离子常较弱；ESI 在常压下通过电喷雾产生多电荷准分子离子，属软电离，碎片少，适用于极性、热不稳定及大分子。ESI 产生多电荷离子 $[M+nH]^{n+}$，使大分子的 $m/z$ 落在常见质量分析器范围内，并可由相邻电荷态的峰求出分子量。",
+    "hint": "关键词：硬电离/软电离、碎片、挥发性、多电荷离子、$m/z=(M+nH)/n$。",
+    "explanation": "EI 用 70 eV 高能电子撞击气态分子，剩余能量大，除分子离子外会产生大量碎裂，谱图具有指纹性、可与标准谱库比对，适合挥发性、热稳定的小分子；但大分子、极性分子难以气化且易热分解，分子离子峰可能很弱。ESI 先将分析物在电场中雾化带电，经去溶剂化产生准分子离子，通常为软电离，保留分子完整性，适合极性、热不稳定、大分子；同时可形成多电荷离子，$m/z=(M+nH)/n$（质子化时），使质量可达数万道尔顿的蛋白质也可被 $m/z$ 范围有限的质量分析器检测，并由多电荷峰列解出真实分子量。"
+  },
+  {
+    "id": "chemistry/analytical/chromatography-mass#5",
+    "node": "chemistry/analytical/chromatography-mass",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某质谱图中分子离子峰区域出现强度比约为 3:1 的 M 与 M+2 峰，最可能说明分子中含：",
+    "options": [
+      "A. 一个氯原子",
+      "B. 一个溴原子",
+      "C. 一个硫原子",
+      "D. 两个氯原子"
+    ],
+    "answer": "A",
+    "hint": "利用 $^{35}\\mathrm{Cl}:^{37}\\mathrm{Cl}\\approx3:1$、$^{79}\\mathrm{Br}:^{81}\\mathrm{Br}\\approx1:1$ 的同位素丰度。",
+    "explanation": "氯有两种稳定同位素 $^{35}\\mathrm{Cl}$（约 75.8%）与 $^{37}\\mathrm{Cl}$（约 24.2%），相差 2 个质量单位，故含一个 Cl 的化合物分子离子区 M 与 M+2 的强度比约为 3:1。一个 Br 呈约 1:1；两个 Cl 呈约 9:6:1（M:M+2:M+4）；硫因 $^{34}\\mathrm{S}$ 约 4.2% 丰度，主要使 M+2 很弱（约 4%），不符合 3:1。"
+  },
+  {
+    "id": "chemistry/analytical/sample-prep#1",
+    "node": "chemistry/analytical/sample-prep",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "已知待测物在有机相与水相中的分配比 $D=10$，用等体积有机溶剂对等体积水相作一次萃取，萃取率为：",
+    "options": [
+      "A. 50%",
+      "B. 90.9%",
+      "C. 99%",
+      "D. 10%"
+    ],
+    "answer": "B",
+    "hint": "一次萃取的萃取率 $E=DV_{org}/(DV_{org}+V_{aq})$，等体积时可按 $D/(D+1)$ 计算。",
+    "explanation": "$E=\\frac{DV_{org}}{DV_{org}+V_{aq}}=\\frac{10}{10+1}=0.909$，即 90.9%。D=10 表示平衡时有机相浓度是水相的 10 倍，但两相体积相等，所以萃取率约 90.9%。剩余在水相中的分数为 $1/(D+1)=1/11\\approx9.1\\%$。若要提高回收率，应采用多次等体积萃取。"
+  },
+  {
+    "id": "chemistry/analytical/sample-prep#2",
+    "node": "chemistry/analytical/sample-prep",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "条件同上（$D=10$），若所用有机溶剂总体积与水相体积相同，但分成 2 等份，分两次萃取，计算两次萃取后水相中剩余待测物的百分数以及总萃取率。",
+    "options": [],
+    "answer": "剩余约 2.78%（即 $1/36$），总萃取率约 97.2%。",
+    "hint": "每次有机相体积为水相的一半，单次萃取后水相剩余分数为 $V_{aq}/(DV_{org}+V_{aq})$。",
+    "explanation": "以水相体积为 $V$，每次有机相体积为 $V/2$。一次萃取后水相剩余分数为 $\\frac{V_{aq}}{DV_{org}+V_{aq}}=\\frac{V}{10\\times(V/2)+V}=\\frac{V}{6V}=\\frac{1}{6}$。两次萃取后剩余 $\\left(\\frac{1}{6}\\right)^2=\\frac{1}{36}\\approx2.78\\%$，萃取率约 97.2%。注意本题是“总有机相体积与水相相等后分成 2 等份”，每份 $V/2$，不能把每次萃取都当作 $V_{org}=V_{aq}$；若每次都用一份与水相等体积的溶剂，单次剩余分数才是 $1/(D+1)$。建议作答时明确每次有机相体积。"
+  },
+  {
+    "id": "chemistry/analytical/sample-prep#3",
+    "node": "chemistry/analytical/sample-prep",
+    "difficulty": 3,
+    "type": "short",
+    "question": "简述固相萃取（SPE）的一般步骤及各步目的，并说明如何避免待测物在上样时穿透。",
+    "options": [],
+    "answer": "一般步骤：活化/平衡（用溶剂润湿并溶剂化固定相）→上样（待测物保留于小柱）→淋洗（用适当强度溶剂洗去杂质而保留待测物）→洗脱（用强溶剂把待测物洗脱下来并收集）。避免穿透：控制上样体积与浓度不超过柱容量，选择对目标物保留强的固定相与合适 pH，上样流速不宜过快，必要时浓缩、稀释、减少上样量或改用容量更大的小柱。",
+    "hint": "SPE 相当于把色谱的保留、淋洗、洗脱过程放在小柱上完成；穿透指目标物未保留而随流出液流失。",
+    "explanation": "固相萃取（SPE）利用固定相（如 C18 反相、离子交换、亲水亲脂平衡等）对目标物与杂质的保留差异进行分离富集。活化/平衡是用甲醇、水等溶剂润湿并溶剂化固定相，使其与样品接触时能有效保留；上样时目标物被保留而部分基体流出；淋洗用较弱溶剂洗去弱保留杂质而不洗脱目标物；洗脱用强洗脱剂将目标物从小柱上洗下，得到小体积、较纯的富集液。穿透（breakthrough）指上样时目标物超过柱容量或保留太弱而随流出液流失，会导致回收率偏低。应选择对目标物保留足够强的固定相，使容量因子较大；控制 pH 使目标物处于合适形态；减小上样体积或稀释样品以降低目标物总量；控制流速使分配平衡充分；必要时减少样品量或改用更大规格小柱。"
+  },
+  {
+    "id": "chemistry/analytical/sample-prep#4",
+    "node": "chemistry/analytical/sample-prep",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于干法灰化，下列说法正确的是：",
+    "options": [
+      "A. 温度越高越好，可加快有机物破坏",
+      "B. 高温下 Hg、As、Se 等易挥发损失，需控制温度并做回收率验证",
+      "C. 干法灰化不会造成待测元素损失",
+      "D. 灰化后残留物可直接称量，无需酸溶解"
+    ],
+    "answer": "B",
+    "hint": "考虑挥发性元素和温度控制，以及灰化残留物的后续处理。",
+    "explanation": "干法灰化需在适宜温度（常为 450~550°C）下灼烧有机物，温度过高会导致 Hg、As、Se、Cd 等挥发性元素损失，也可能使部分金属形成难溶氧化物，故要控制温度、时间及灰化助剂，并通过加标回收率验证。灰化后残留物通常需用酸溶解后定容测定，不能直接称量就代表元素含量（重量法灰化除外，但也要按规定处理）。A 错在温度过高，C 错在绝对化，D 忽略灰化残留物需经酸溶/后续测定。"
+  },
+  {
+    "id": "chemistry/analytical/sample-prep#5",
+    "node": "chemistry/analytical/sample-prep",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么形态分析样品前处理强调“保持原有化学形态”？举例说明前处理不当可能造成的影响。",
+    "options": [],
+    "answer": "同一元素的不同化学形态毒性、迁移性和生物可利用性可能完全不同，如 Cr(VI) 毒性远高于 Cr(III)，As(III)/As(V)、无机汞/甲基汞性质也不同。前处理中若使用强氧化剂、强酸、加热或长时间放置，可能使形态发生氧化、还原或甲基化转化，导致测得的总量或各形态含量失真，甚至毒性评价错误。因此应低温、避光、惰性气氛、尽快分析，并验证提取过程不改变形态。",
+    "hint": "关键词：毒性/迁移性随形态而异；氧化还原、配位、光照、温度都可能改变形态；用温和提取和形态分析联用。",
+    "explanation": "元素总量相同不代表毒性或环境行为相同。例如铬的 Cr(VI) 是强氧化剂、致癌，Cr(III) 相对低毒；砷的 As(III)、As(V)、甲基砷的毒性也各异；汞的无机形态与甲基汞在生物累积和神经毒性上差异极大。形态分析必须保证采样后“形态不变”：防止氧化还原（如 Cr(III) 被氧化为 Cr(VI)、As(III) 被氧化为 As(V)）、避免光照导致光化学转化、低温保存、通惰性气体、缩短保存时间；提取采用温和条件（如稀酸、酶解、超声），并通过加标形态回收率和不同提取方式比对验证未发生形态互换。若前处理使用强氧化性酸高温消解，就只能测总元素量，不能用于形态分析，且可能把所有形态转化为同一种氧化态，使各形态结果失去意义。"
+  }
+]

@@ -1,0 +1,419 @@
+[
+  {
+    "id": "physics/mechanics/kinematics#1",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一质点沿半径为 $R$ 的半圆弧从 A 点运动到对径的 B 点，历时 $\\Delta t$。下列关系正确的是：",
+    "options": [
+      "A. 位移大小为 $\\pi R$，路程为 $2R$",
+      "B. 位移大小为 $2R$，路程为 $\\pi R$",
+      "C. 平均速度大小为 $\\pi R/\\Delta t$，平均速率为 $2R/\\Delta t$",
+      "D. 平均速度的大小一定等于平均速率"
+    ],
+    "answer": "B",
+    "hint": "位移是初末位置的有向线段，路程是轨迹长度；平均速度用位移除以时间，平均速率用路程除以时间。",
+    "explanation": "从 A 到 B 的位移矢量大小为直径 $2R$，路程为半圆弧长 $\\pi R$，故 B 对；平均速度大小为 $2R/\\Delta t$，平均速率为 $\\pi R/\\Delta t$，C 正好把二者颠倒。D 只在单向直线运动时成立。位移是矢量、路程是标量，平均速度是矢量、平均速率是标量，这两对概念不能混用。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#2",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于加速度与速度的关系，下列说法正确的是：",
+    "options": [
+      "A. 质点速度为零时，加速度一定为零",
+      "B. 加速度方向总与速度方向相同",
+      "C. 加速度与速度方向相反时质点做减速运动；曲线运动中加速度与速度成一定夹角",
+      "D. 加速度只改变速度的方向，不改变速度的大小"
+    ],
+    "answer": "C",
+    "hint": "分别考察竖直上抛的最高点与曲线运动中加速度的切向、法向分量。",
+    "explanation": "竖直上抛到最高点时 $v=0$，但 $a=g\\ne0$，A 错。减速时 $a$ 与 $v$ 反向，曲线运动中 $a$ 指向轨迹凹侧、与 $v$ 成一定夹角，B 错。加速度的切向分量改变速率大小、法向分量改变速度方向，D 错。C 正确处理了直线减速与曲线运动两种情形。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#3",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一质点沿 $x$ 轴运动，其加速度 $a=-kv$，其中 $k>0$ 为常量。$t=0$ 时 $x=0$、$v=v_0>0$。求 $v(t)$ 与 $x(t)$，并判断质点速度能否在有限时间内减为零。",
+    "options": [],
+    "answer": "$v(t)=v_0e^{-kt}$，$x(t)=\\frac{v_0}{k}(1-e^{-kt})$；速度只在 $t\\to\\infty$ 时趋于零，有限时刻不为零",
+    "hint": "由 $a=\\mathrm dv/\\mathrm dt=-kv$ 分离变量积分，再对 $v(t)$ 积分求 $x(t)$；这是变加速运动，不能用 $v^2-v_0^2=2ax$。",
+    "explanation": "由 $\\mathrm dv/\\mathrm dt=-kv$ 得 $\\mathrm dv/v=-k\\,\\mathrm dt$，积分得 $\\ln(v/v_0)=-kt$，即 $v=v_0e^{-kt}$。再积分 $x=\\int_0^t v_0e^{-kt'}\\,\\mathrm dt'=\\frac{v_0}{k}(1-e^{-kt})$。对任意有限 $t$，指数因子大于零，故 $v>0$，速度不会在有限时间内变为零；$t\\to\\infty$ 时 $v\\to0$，总位移趋近 $v_0/k$。该过程加速度随时间变化，匀变速公式 $v^2-v_0^2=2ax$ 不适用。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#4",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用自然坐标系证明：曲线运动中加速度可分解为切向加速度 $a_t=\\mathrm dv/\\mathrm dt$ 与法向加速度 $a_n=v^2/\\rho$（$\\rho$ 为曲率半径），并说明两者的作用。",
+    "options": [],
+    "answer": "$\\mathbf a=\\frac{\\mathrm dv}{\\mathrm dt}\\hat{\\boldsymbol\\tau}+\\frac{v^2}{\\rho}\\hat{\\mathbf n}$；$a_t$ 改变速率大小，$a_n$ 改变速度方向",
+    "hint": "把速度写成 $\\mathbf v=v\\hat{\\boldsymbol\\tau}$ 对时间求导；单位切矢的变化由它转过 $\\Delta\\theta$ 给出，而 $\\Delta\\theta=\\Delta s/\\rho$。",
+    "explanation": "设 $\\mathbf v=v\\hat{\\boldsymbol\\tau}$，对时间求导得 $\\mathbf a=\\frac{\\mathrm dv}{\\mathrm dt}\\hat{\\boldsymbol\\tau}+v\\frac{\\mathrm d\\hat{\\boldsymbol\\tau}}{\\mathrm dt}$。第一项 $\\frac{\\mathrm dv}{\\mathrm dt}$ 是切向加速度。第二项中，$\\hat{\\boldsymbol\\tau}$ 是单位矢量，其变化垂直于 $\\hat{\\boldsymbol\\tau}$，大小为 $|\\mathrm d\\theta|$（$\\mathrm d\\theta$ 为切线方向转过的角度）。由弧长关系 $\\mathrm ds=\\rho\\,\\mathrm d\\theta$ 与 $v=\\mathrm ds/\\mathrm dt$，得 $|\\mathrm d\\hat{\\boldsymbol\\tau}/\\mathrm dt|=|\\mathrm d\\theta/\\mathrm dt|=v/\\rho$，于是第二项大小为 $v\\cdot v/\\rho=v^2/\\rho$，方向指向轨迹凹侧（曲率中心），即法向加速度。故 $\\mathbf a=a_t\\hat{\\boldsymbol\\tau}+a_n\\hat{\\mathbf n}$，其中 $a_t$ 改变速率大小，$a_n$ 改变速度方向。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#1",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于牛顿第一定律，下列说法正确的是：",
+    "options": [
+      "A. 力是维持物体运动的原因，物体受力才能运动",
+      "B. 物体所受合外力为零时一定静止",
+      "C. 第一定律指出力是改变物体运动状态的原因，并定义了惯性参考系",
+      "D. 惯性的大小由物体的速度决定"
+    ],
+    "answer": "C",
+    "hint": "第一定律包含“惯性”与“惯性参考系”两层含义。",
+    "explanation": "第一定律表明合外力为零时物体保持静止或匀速直线运动，故 B 错；它说明力是改变运动状态的原因而非维持运动的原因，A 错。它还定义了惯性参考系（第一定律成立的参考系），C 对。惯性大小由质量决定，与速度无关，D 错。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#2",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用长为 $L$ 的轻绳拴住质量为 $m$ 的小球，在光滑水平面上做半径为 $L$ 的匀速圆周运动，绳中张力为 $T$。下列说法正确的是：",
+    "options": [
+      "A. 小球受到重力、支持力、绳拉力和一个额外的向心力",
+      "B. 绳的拉力提供向心加速度，$T=mv^2/L$",
+      "C. 若绳突然断开，小球将沿半径方向向外飞出",
+      "D. 小球所受合外力为零，因为速率不变"
+    ],
+    "answer": "B",
+    "hint": "向心力不是新的性质力；绳断开后小球沿切线方向运动。",
+    "explanation": "向心力是现有力的合力或分量，由绳的拉力提供，不是额外的力，A 错；在惯性系中 $T=mv^2/L=mL\\omega^2$，B 对。绳断后小球沿断开瞬间的切线方向做匀速直线运动，而不是沿半径向外，C 错。匀速圆周运动速率不变但速度方向不断变化，向心加速度不为零，合外力也不为零，D 错。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#3",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "光滑水平面上，质量 $m_1=2\\,\\mathrm{kg}$ 的物块 A 与质量 $m_2=3\\,\\mathrm{kg}$ 的物块 B 用轻绳相连，水平拉力 $F=10\\,\\mathrm{N}$ 作用在 B 上，绳始终绷直。求：(1) 系统加速度大小；(2) 绳中张力。",
+    "options": [],
+    "answer": "$a=2\\,\\mathrm{m/s^2}$，$T=4\\,\\mathrm{N}$",
+    "hint": "整体法求加速度（只看外力、用总质量），再隔离 A 求绳张力。",
+    "explanation": "整体法：以 A、B 为系统，水平方向外力只有 $F$，$a=F/(m_1+m_2)=10/(2+3)=2\\,\\mathrm{m/s^2}$。隔离 A：光滑水平面上 A 水平方向只受绳张力，$T=m_1a=2\\times2=4\\,\\mathrm{N}$。验证对 B：$F-T=m_2a=10-4=6\\,\\mathrm{N}=3\\times2\\,\\mathrm{N}$，一致。整体加速度相同依赖轻绳不可伸长且绷直的约束。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#4",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设惯性系 S' 相对惯性系 S 以恒定加速度 $\\mathbf a_0$ 平动。证明：在 S' 中若仍想保留牛顿第二定律的形式，必须对质量为 $m$ 的质点附加惯性力 $\\mathbf F_{\\text{惯}}=-m\\mathbf a_0$。",
+    "options": [],
+    "answer": "由 $\\mathbf a=\\mathbf a'+\\mathbf a_0$ 代入 $\\mathbf F=m\\mathbf a$ 得 $m\\mathbf a'=\\mathbf F-m\\mathbf a_0=\\mathbf F+\\mathbf F_{\\text{惯}}$",
+    "hint": "设质点在 S 中的加速度为 $\\mathbf a$、在 S' 中为 $\\mathbf a'$，则 $\\mathbf a=\\mathbf a'+\\mathbf a_0$；再代入惯性系中的 $\\mathbf F=m\\mathbf a$。",
+    "explanation": "两系只作平动，质点相对 S 的加速度与相对 S' 的加速度满足 $\\mathbf a=\\mathbf a'+\\mathbf a_0$。在惯性系 S 中 $\\mathbf F=m\\mathbf a$（$\\mathbf F$ 为真实力的合力）。代入得 $\\mathbf F=m(\\mathbf a'+\\mathbf a_0)$，即 $m\\mathbf a'=\\mathbf F-m\\mathbf a_0=\\mathbf F+\\mathbf F_{\\text{惯}}$，其中 $\\mathbf F_{\\text{惯}}\\equiv-m\\mathbf a_0$。因此只要在非惯性系中给每个质点附加与质量成正比、方向与 $\\mathbf a_0$ 相反的惯性力，就可沿用 $m\\mathbf a'=\\mathbf F_{\\text{真实}}+\\mathbf F_{\\text{惯}}$ 的形式。惯性力没有对应施力物体，不是物体间的真实相互作用，它来源于参考系本身的加速。"
+  },
+  {
+    "id": "physics/mechanics/momentum#1",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于动量守恒与碰撞，下列说法正确的是：",
+    "options": [
+      "A. 系统动量守恒时机械能一定守恒",
+      "B. 完全非弹性碰撞中动量守恒，但动能减少",
+      "C. 碰撞时间极短，所以碰撞过程中系统所受合外力的冲量严格为零",
+      "D. 爆炸过程中内力很大，系统动量不守恒"
+    ],
+    "answer": "B",
+    "hint": "动量守恒的条件是合外力为零（或外力的冲量可忽略），它与动能是否守恒相互独立。",
+    "explanation": "动量守恒只要求合外力为零（或外力冲量可忽略），机械能守恒还要求非保守内力不做功；完全非弹性碰撞中两物体碰后共速，动量守恒但部分动能转化为内能，B 对、A 错。碰撞时间极短时重力等有限外力的冲量远小于碰撞冲量，可以近似忽略，但这是近似而非严格为零，C 错。爆炸中内力成对抵消，合外力可忽略时系统动量守恒，D 错。"
+  },
+  {
+    "id": "physics/mechanics/momentum#2",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 2,
+    "type": "short",
+    "question": "跳远运动员落地时要落入沙坑而不能直接落在硬地上。用冲量-动量定理说明原因。",
+    "options": [],
+    "answer": "落地前后动量变化 $\\Delta\\mathbf p$ 一定；沙坑延长缓冲时间 $\\Delta t$，由 $\\bar{\\mathbf F}=\\Delta\\mathbf p/\\Delta t$ 可知平均冲击力减小，从而保护身体",
+    "hint": "动量定理 $\\mathbf I=\\Delta\\mathbf p$；把 $\\Delta\\mathbf p$ 看作固定量，比较作用时间。",
+    "explanation": "运动员从同一高度落地，末速度基本相同，从接触地面到速度减为零所需的动量变化大小基本固定。由动量定理，地面对人的冲量大小等于动量变化（考虑重力时重力冲量相对较小），而平均作用力 $\\bar F=\\Delta p/\\Delta t$。沙坑使减速过程的时间 $\\Delta t$ 大幅延长，从而 $\\bar F$ 显著减小；硬地上 $\\Delta t$ 很短，$\\bar F$ 很大，容易造成伤害。这就是缓冲的原理：在动量变化一定时延长作用时间以减小冲击力。"
+  },
+  {
+    "id": "physics/mechanics/momentum#3",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m_1=1\\,\\mathrm{kg}$ 的小球以 $v_1=3\\,\\mathrm{m/s}$ 沿光滑水平面运动，与静止的 $m_2=2\\,\\mathrm{kg}$ 小球发生一维弹性碰撞。求碰后两球速度，并验证动能守恒。",
+    "options": [],
+    "answer": "$v_1'=-1\\,\\mathrm{m/s}$（反向），$v_2'=2\\,\\mathrm{m/s}$；碰前后总动能均为 $4.5\\,\\mathrm{J}$",
+    "hint": "弹性碰撞同时满足动量守恒与动能守恒；一维碰后速度公式 $v_1'=\\frac{m_1-m_2}{m_1+m_2}v_1$，$v_2'=\\frac{2m_1}{m_1+m_2}v_1$。",
+    "explanation": "由弹性碰撞公式 $v_1'=\\frac{1-2}{1+2}\\times3=-1\\,\\mathrm{m/s}$，$v_2'=\\frac{2\\times1}{1+2}\\times3=2\\,\\mathrm{m/s}$。动量验证：初动量 $p=1\\times3=3\\,\\mathrm{kg\\cdot m/s}$，末动量 $p=1\\times(-1)+2\\times2=3\\,\\mathrm{kg\\cdot m/s}$。动能：初 $E_k=\\frac12\\times1\\times3^2=4.5\\,\\mathrm{J}$，末 $E_k=\\frac12\\times1\\times(-1)^2+\\frac12\\times2\\times2^2=0.5+4=4.5\\,\\mathrm{J}$。碰后 $m_1$ 反弹，符合轻球撞重球的预期。"
+  },
+  {
+    "id": "physics/mechanics/momentum#4",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "质量为 $m$ 的质点只受指向固定力心 O 的中心力 $\\mathbf F=f(r)\\hat{\\mathbf r}$ 作用。证明质点对 O 的角动量守恒，并由此导出“矢径在相等时间内扫过相等面积”（开普勒第二定律）。",
+    "options": [],
+    "answer": "$\\mathbf M=\\mathbf r\\times\\mathbf F=0\\Rightarrow \\mathrm d\\mathbf L/\\mathrm dt=0$；$L=mr^2\\dot\\theta=\\text{常量}$，面积速度 $\\mathrm dA/\\mathrm dt=\\frac12r^2\\dot\\theta=L/(2m)=\\text{常量}$",
+    "hint": "角动量变化率等于合力矩 $\\mathbf M=\\mathbf r\\times\\mathbf F$；中心力与 $\\mathbf r$ 共线，叉积为零；再用极坐标计算面积速度 $\\frac12r^2\\dot\\theta$。",
+    "explanation": "角动量定理给出 $\\mathrm d\\mathbf L/\\mathrm dt=\\mathbf M=\\mathbf r\\times\\mathbf F$。中心力 $\\mathbf F=f(r)\\hat{\\mathbf r}$ 沿矢径方向，与 $\\mathbf r$ 共线，故 $\\mathbf r\\times\\mathbf F=0$，$\\mathrm d\\mathbf L/\\mathrm dt=0$，角动量守恒。在运动平面内用极坐标，$L=mr^2\\dot\\theta$（乘恒定方向单位矢量），故 $r^2\\dot\\theta=L/m=\\text{常量}$。在 $\\mathrm dt$ 内矢径扫过的面积 $\\mathrm dA=\\frac12r^2\\mathrm d\\theta$，所以面积速度 $\\mathrm dA/\\mathrm dt=\\frac12r^2\\dot\\theta=L/(2m)$ 为常量，即相等时间扫过相等面积。注意角动量守恒只要求力矩为零，并不要求合外力为零。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#1",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于一对滑动摩擦力做的功，下列说法正确的是：",
+    "options": [
+      "A. 总是为零，因为作用力与反作用力大小相等、方向相反",
+      "B. 恒为负，其绝对值等于这对摩擦力产生的热量",
+      "C. 恒为正",
+      "D. 可正可负，取决于物体运动方向"
+    ],
+    "answer": "B",
+    "hint": "作用力与反作用力作用在两个物体上，两者位移一般不同，总功取决于相对位移。",
+    "explanation": "一对滑动摩擦力 $\\mathbf f$ 与 $-\\mathbf f$ 作用在两个相互滑动的物体上，总功为 $-f\\cdot s_{\\text{相对}}=-Q$（$Q$ 为摩擦产生的热量），恒为负，B 对。A 错在误以为两个物体的位移相同，只有无相对位移的静摩擦对总功才为零。单个摩擦力可以对某物体做正功（如传送带对物块的摩擦力），但这一对力的总功仍为负，故 C、D 错。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#2",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于机械能守恒，下列说法正确的是：",
+    "options": [
+      "A. 物体所受合外力为零时机械能一定守恒",
+      "B. 系统内存在摩擦力时机械能一定不守恒",
+      "C. 只有重力（和弹簧弹力）做功、其他力不做功或做功为零时，系统机械能守恒",
+      "D. 机械能守恒时，动能和势能各自保持不变"
+    ],
+    "answer": "C",
+    "hint": "机械能守恒的条件是除重力、弹力等保守内力外，其他力不做功（或总功为零）；动能与势能可以相互转化。",
+    "explanation": "合外力为零只保证动能不变，例如起重机匀速提升物体时拉力做正功、重力势能增加，机械能增加，A 错。静摩擦力不做功时机械能可以守恒，B 错。机械能守恒的条件是只有重力、弹簧弹力做功，其他力不做功或代数和为零，C 对。守恒时动能与势能此消彼长、总和不变，各自并不保持不变，D 错。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#3",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m=2\\,\\mathrm{kg}$ 的质点沿 $x$ 轴运动，所受合力 $F=4x\\,\\mathrm{N}$（$x$ 以 m 计），在 $x=0$ 处速度为零。求质点到达 $x=2\\,\\mathrm{m}$ 时的速度。",
+    "options": [],
+    "answer": "$v=2\\sqrt2\\,\\mathrm{m/s}\\approx2.83\\,\\mathrm{m/s}$",
+    "hint": "变力做功用积分 $W=\\int F\\,\\mathrm dx$，再用动能定理 $W=\\frac12mv^2$。",
+    "explanation": "变力做功 $W=\\int_0^2 4x\\,\\mathrm dx=\\left.2x^2\\right|_0^2=8\\,\\mathrm{J}$。由动能定理 $W=\\frac12mv^2-0$，得 $8=\\frac12\\times2\\times v^2=v^2$，故 $v=2\\sqrt2\\,\\mathrm{m/s}\\approx2.83\\,\\mathrm{m/s}$。此处力随位置变化，不能用恒力功 $Fx$ 或匀变速公式直接求，积分是必要的。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#4",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“物体所受合外力为零，则其机械能一定守恒。”",
+    "options": [],
+    "answer": "错误。合外力为零只说明动能不变；若其他力（非重力、弹力的外力）做功，或非保守内力做功，机械能仍可改变。",
+    "hint": "举“起重机匀速提升物体”的反例，并说明机械能守恒的真正条件。",
+    "explanation": "以起重机将物体匀速提升为例，物体所受合外力为零（拉力与重力平衡），动能不变，但拉力做正功使重力势能增加，机械能增加，所以机械能不一定守恒。机械能守恒的条件是：系统只有重力、弹簧弹力等保守内力做功，其他外力与其他内力不做功（或其总功为零）。合外力为零只保证加速度为零、动能不变，无法控制势能，因此不是充分条件。此外，即使合外力不做功，非保守内力（如摩擦）也可使机械能转化为内能。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#1",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "刚体绕固定轴转动时，下列说法正确的是：",
+    "options": [
+      "A. 刚体上各点的线速度相同",
+      "B. 各点角速度相同，线速度大小与到转轴的距离成正比",
+      "C. 各点角速度大小与到转轴的距离成反比",
+      "D. 各点的向心加速度相同"
+    ],
+    "answer": "B",
+    "hint": "定轴转动时整个刚体共用一个角速度；线量 $v=\\omega r$、$a_n=\\omega^2r$ 随半径变化。",
+    "explanation": "定轴转动时刚体上各点在同一时间内转过相同角度，故角速度、角加速度相同，A、C 错。线速度大小 $v=\\omega r$，与到转轴的距离 $r$ 成正比，方向沿各自圆周切线，B 对。向心加速度大小 $a_n=\\omega^2r$ 也随 $r$ 变化、方向指向各自圆周的圆心，D 错。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#2",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $M=2\\,\\mathrm{kg}$、长 $L=1\\,\\mathrm{m}$ 的均匀细杆，一端通过光滑水平轴固定，杆从水平位置由静止释放，绕该轴在竖直平面内下摆。取 $g=10\\,\\mathrm{m/s^2}$，求杆到达竖直位置时的角速度及末端线速度。",
+    "options": [],
+    "answer": "$\\omega=\\sqrt{30}\\,\\mathrm{rad/s}\\approx5.48\\,\\mathrm{rad/s}$，$v=\\sqrt{30}\\,\\mathrm{m/s}\\approx5.48\\,\\mathrm{m/s}$",
+    "hint": "机械能守恒：质心下降 $L/2$，重力势能减少 $MgL/2$，转化为 $\\frac12J\\omega^2$；绕端点细杆 $J=\\frac13ML^2$。",
+    "explanation": "绕端点轴 $J=\\frac13ML^2=\\frac23\\,\\mathrm{kg\\cdot m^2}$。下摆过程只有重力做功，机械能守恒：$Mg\\frac L2=\\frac12J\\omega^2$。代入 $MgL/2=2\\times10\\times0.5=10\\,\\mathrm{J}$，得 $10=\\frac12\\times\\frac23\\omega^2$，即 $\\omega^2=30$，$\\omega=\\sqrt{30}\\,\\mathrm{rad/s}\\approx5.48\\,\\mathrm{rad/s}$。末端线速度 $v=\\omega L=\\sqrt{30}\\,\\mathrm{m/s}$。注意不能把杆当成质点用 $v=\\sqrt{2gL}$，也不能只计平动动能。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#3",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明平行轴定理：若刚体质量为 $M$，绕通过质心 C 的某轴转动惯量为 $J_C$，则绕与它平行、相距 $d$ 的另一轴的转动惯量为 $J=J_C+Md^2$。并说明该定理的几何意义。",
+    "options": [],
+    "answer": "$J=\\sum m_i|\\mathbf r_i'+\\mathbf d|^2=J_C+2\\mathbf d\\cdot\\sum m_i\\mathbf r_i'+Md^2=J_C+Md^2$，因 $\\sum m_i\\mathbf r_i'=0$；过质心的平行轴转动惯量最小",
+    "hint": "以质心为原点，把每个质元相对新轴的位置写成 $\\mathbf r_i=\\mathbf r_i'+\\mathbf d$，其中 $\\mathbf r_i'$ 相对质心轴、$\\mathbf d$ 为两轴间的垂直位移；展开平方并用质心定义 $\\sum m_i\\mathbf r_i'=0$。",
+    "explanation": "取质心 C 为原点，设新轴相对质心轴的垂直位移矢量为 $\\mathbf d$（大小 $d$）。第 $i$ 个质元相对新轴的垂直位矢为 $\\mathbf r_i=\\mathbf r_i'+\\mathbf d$。按转动惯量定义 $J=\\sum m_i|\\mathbf r_i|^2=\\sum m_i(|\\mathbf r_i'|^2+2\\mathbf r_i'\\cdot\\mathbf d+d^2)=\\sum m_i|\\mathbf r_i'|^2+2\\mathbf d\\cdot\\sum m_i\\mathbf r_i'+Md^2$。由质心定义 $\\sum m_i\\mathbf r_i'=M\\mathbf r_C'=0$，交叉项消失，得 $J=J_C+Md^2$。几何意义：离质心轴越远（$d$ 越大），转动惯量越大，因此通过质心的平行轴转动惯量最小。这也解释了细杆绕中心 $\\frac{1}{12}ML^2$ 与绕端点 $\\frac13ML^2=\\frac{1}{12}ML^2+M(L/2)^2$ 的差异。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#4",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "转台上的人以一定角速度随台转动，突然把两臂收拢后转速增大。有人说：“角动量守恒使转动动能也守恒，所以这不可能。”判断该说法并说明理由。",
+    "options": [],
+    "answer": "错误。角动量守恒使 $J\\omega$ 不变，收臂后 $J$ 减小、$\\omega$ 增大，转动动能 $E_k=\\frac{L^2}{2J}$ 增大；增加的能量来自人体肌肉克服惯性离心力做的功（消耗化学能），不违反能量守恒。",
+    "hint": "角动量守恒给出 $J_1\\omega_1=J_2\\omega_2$；用 $E_k=\\frac12J\\omega^2=\\frac{L^2}{2J}$ 比较收臂前后的动能。",
+    "explanation": "若系统相对转轴的合外力矩为零（轴处摩擦可忽略），则 $L=J\\omega$ 守恒。收臂后 $J_2<J_1$，故 $\\omega_2=(J_1/J_2)\\omega_1>\\omega_1$，转速增大。转动动能 $E_k=\\frac{L^2}{2J}$，$J$ 减小使 $E_k$ 增大，所以动能并不守恒。这部分能量来自人收臂时肌肉克服惯性离心力所做的正功，是人体化学能转化为机械能；角动量守恒与能量守恒各自成立，并不矛盾。若人体不做功（例如被锁定的刚性系统），则 $J$ 无法改变，$\\omega$ 也不会增大。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#1",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一质点做简谐运动 $x=A\\cos(\\omega t+\\varphi)$。关于其速度与加速度，下列说法正确的是：",
+    "options": [
+      "A. 位移最大时，速度和加速度都最大",
+      "B. 通过平衡位置时，速度最大、加速度为零",
+      "C. 通过平衡位置时，加速度最大",
+      "D. 位移最大时，加速度为零"
+    ],
+    "answer": "B",
+    "hint": "$v=-A\\omega\\sin(\\omega t+\\varphi)$，$a=-\\omega^2x$。",
+    "explanation": "由 $a=-\\omega^2x$，加速度大小与位移大小成正比、方向相反；位移最大（端点）时 $v=0$、$|a|$ 最大，故 A、D 错。平衡位置 $x=0$ 时 $a=0$，而 $|v|=A\\omega$ 取最大值，B 对、C 错。速度比位移相位超前 $\\pi/2$，加速度与位移反相（相位差 $\\pi$）。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#2",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于单摆（摆长 $l$，摆球质量 $m$），下列说法正确的是：",
+    "options": [
+      "A. 周期与摆球质量有关，质量越大周期越长",
+      "B. 周期与振幅有关，振幅越大周期越长，且任意振幅下都是简谐运动",
+      "C. 小角近似下周期 $T=2\\pi\\sqrt{l/g}$，与摆球质量和振幅无关",
+      "D. 小角近似的条件是摆角小于 $45^\\circ$"
+    ],
+    "answer": "C",
+    "hint": "小角近似 $\\sin\\theta\\approx\\theta$ 给出 $\\ddot\\theta=-g\\theta/l$；单摆周期与质量无关是因为惯性质量与引力质量同时出现并消去。",
+    "explanation": "小角时摆球运动方程为 $\\ddot\\theta=-\\frac gl\\theta$，$\\omega=\\sqrt{g/l}$，$T=2\\pi\\sqrt{l/g}$，与摆球质量和振幅无关（等时性），C 对、A、B 错。小角近似通常要求摆角不超过约 $5^\\circ$，大角时周期随振幅增大、运动不再严格简谐，故 B 后半句与 D 都错。周期与质量无关的原因：恢复力与惯性都正比于 $m$，$m$ 在方程中被消去。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#3",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一弹簧振子质量 $m=0.2\\,\\mathrm{kg}$，弹簧劲度系数 $k=20\\,\\mathrm{N/m}$。$t=0$ 时振子位于 $x_0=0.1\\,\\mathrm{m}$ 处且速度为零。求：(1) 角频率与周期；(2) 振幅与初相；(3) 总机械能；(4) 运动方程。",
+    "options": [],
+    "answer": "$\\omega=10\\,\\mathrm{rad/s}$，$T=\\frac{\\pi}{5}\\,\\mathrm{s}\\approx0.628\\,\\mathrm{s}$；$A=0.1\\,\\mathrm{m}$，$\\varphi=0$；$E=0.1\\,\\mathrm{J}$；$x=0.1\\cos(10t)\\,\\mathrm{m}$",
+    "hint": "$\\omega=\\sqrt{k/m}$，$T=2\\pi/\\omega$；由初始条件 $x_0=A\\cos\\varphi$、$v_0=-A\\omega\\sin\\varphi$ 定 $A$ 与 $\\varphi$；$E=\\frac12kA^2$。",
+    "explanation": "$\\omega=\\sqrt{k/m}=\\sqrt{20/0.2}=10\\,\\mathrm{rad/s}$，$T=2\\pi/\\omega=\\pi/5\\,\\mathrm{s}\\approx0.628\\,\\mathrm{s}$。由 $v_0=0$ 得 $\\sin\\varphi=0$，结合 $x_0>0$ 得 $\\varphi=0$，振幅 $A=x_0=0.1\\,\\mathrm{m}$。总能量 $E=\\frac12kA^2=\\frac12\\times20\\times0.1^2=0.1\\,\\mathrm{J}$。故运动方程为 $x(t)=0.1\\cos(10t)\\,\\mathrm{m}$。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#4",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：做简谐运动的质点机械能守恒，且总能量 $E=\\frac12kA^2$；再说明动能与势能随时间变化的角频率是振动角频率的 $2\\omega$。",
+    "options": [],
+    "answer": "$E=\\frac12kx^2+\\frac12mv^2$，$\\mathrm dE/\\mathrm dt=v(kx+ma)=0$；由 $x=A\\cos(\\omega t+\\varphi)$ 得 $E_k=\\frac{kA^2}{4}[1-\\cos2(\\omega t+\\varphi)]$，$E_p=\\frac{kA^2}{4}[1+\\cos2(\\omega t+\\varphi)]$，均以 $2\\omega$ 变化",
+    "hint": "利用 $a=-\\omega^2x$ 与 $m\\omega^2=k$ 对总能量求导；再用 $\\sin^2u=\\frac12(1-\\cos2u)$ 判断变化频率。",
+    "explanation": "总机械能 $E=\\frac12kx^2+\\frac12mv^2$。对时间求导：$\\mathrm dE/\\mathrm dt=kx\\frac{\\mathrm dx}{\\mathrm dt}+mv\\frac{\\mathrm dv}{\\mathrm dt}=kxv+mva=v(kx+ma)$。由简谐运动动力学方程 $ma=-kx$（即 $a=-\\omega^2x$，$\\omega^2=k/m$），有 $kx+ma=0$，故 $\\mathrm dE/\\mathrm dt=0$，机械能守恒。在最大位移处 $v=0$、$x=A$，故 $E=\\frac12kA^2$（也等于 $\\frac12m\\omega^2A^2$）。动能 $E_k=\\frac12mv^2=\\frac12kA^2\\sin^2(\\omega t+\\varphi)=\\frac{kA^2}{4}[1-\\cos2(\\omega t+\\varphi)]$，势能 $E_p=\\frac12kx^2=\\frac12kA^2\\cos^2(\\omega t+\\varphi)=\\frac{kA^2}{4}[1+\\cos2(\\omega t+\\varphi)]$，二者都以角频率 $2\\omega$（周期 $T/2$）变化，总和保持不变。"
+  },
+  {
+    "id": "physics/mechanics/waves#1",
+    "node": "physics/mechanics/waves",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于机械波，下列说法正确的是：",
+    "options": [
+      "A. 介质中的质点随波一起向前迁移，传播的是物质",
+      "B. 波的传播速度与质点振动速度是同一个量",
+      "C. 波从空气进入水中时频率不变，波速和波长改变",
+      "D. 波的频率由介质的性质决定"
+    ],
+    "answer": "C",
+    "hint": "频率由波源决定，波速由介质决定；质点只在平衡位置附近振动。",
+    "explanation": "机械波传播的是振动的形式和能量，介质质点只在平衡位置附近振动而不随波迁移，A 错。波速 $u$ 是相位推进速度，由介质决定；质点振动速度 $v_y=\\partial y/\\partial t$ 由波源振幅和频率决定，二者不同，B 错。频率由波源决定，进入不同介质不变，波速改变使 $\\lambda=u/f$ 改变，C 对、D 错。"
+  },
+  {
+    "id": "physics/mechanics/waves#2",
+    "node": "physics/mechanics/waves",
+    "difficulty": 2,
+    "type": "short",
+    "question": "分别说明多普勒效应中“波源靠近观察者”与“观察者靠近波源”引起频率升高的机制有何不同，并写出两者同时运动时的频率公式（波源、观察者相对介质的速度分别为 $v_S$、$v_O$，相互接近取正）。",
+    "options": [],
+    "answer": "波源靠近时波长被压缩为 $(u-v_S)/f$，每周期内波前被推近；观察者靠近时波长不变，但单位时间扫过的波数增多。公式 $f'=f\\frac{u+v_O}{u-v_S}$。",
+    "hint": "从 $f'=u/\\lambda'$ 与观察者迎波运动时相对波速 $u+v_O$ 两方面考虑。",
+    "explanation": "波源相对介质以 $v_S$ 靠近时，每个周期内波源向前移动 $v_ST$，使前方波长压缩为 $\\lambda'=(u-v_S)/f$（$f$ 为波源频率）；在介质参考系中波速仍为 $u$，故观察者接收频率 $f'=u/\\lambda'=fu/(u-v_S)$。观察者以 $v_O$ 迎波运动时，介质中波长仍为 $\\lambda=u/f$，但观察者相对波的速度为 $u+v_O$，单位时间扫过的波数为 $(u+v_O)/\\lambda=f(u+v_O)/u$。两者同时发生时 $f'=f\\frac{u+v_O}{u-v_S}$。区别在于：波源运动改变波长（空间分布），观察者运动改变接收者扫过波的速率。"
+  },
+  {
+    "id": "physics/mechanics/waves#3",
+    "node": "physics/mechanics/waves",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一列沿 $x$ 轴正方向传播的平面简谐波的波函数为 $y=0.02\\cos(20\\pi t-2\\pi x)$（SI 单位）。求振幅、波长、周期、频率、波速，以及介质质点的最大振动速度。",
+    "options": [],
+    "answer": "$A=0.02\\,\\mathrm m$，$\\lambda=1\\,\\mathrm m$，$T=0.1\\,\\mathrm s$，$f=10\\,\\mathrm{Hz}$，$u=10\\,\\mathrm{m/s}$，$v_{y,\\max}=0.4\\pi\\,\\mathrm{m/s}\\approx1.26\\,\\mathrm{m/s}$",
+    "hint": "与标准形式 $y=A\\cos(\\omega t-kx+\\varphi_0)$ 比较；$k=2\\pi/\\lambda$，$\\omega=2\\pi/T=2\\pi f$，$u=\\omega/k=\\lambda f$，质点速度 $v_y=\\partial y/\\partial t$。",
+    "explanation": "对比标准式得 $A=0.02\\,\\mathrm m$，$\\omega=20\\pi\\,\\mathrm{rad/s}$，$k=2\\pi\\,\\mathrm{rad/m}$。于是 $T=2\\pi/\\omega=0.1\\,\\mathrm s$，$f=1/T=10\\,\\mathrm{Hz}$，$\\lambda=2\\pi/k=1\\,\\mathrm m$，$u=\\lambda f=10\\,\\mathrm{m/s}$（也可用 $u=\\omega/k$）。因余弦中含 $(\\omega t-kx)$，$\\omega t$ 与 $kx$ 异号，波沿 $+x$ 方向传播。质点振动速度 $v_y=\\partial y/\\partial t=-A\\omega\\sin(\\omega t-kx)=-0.4\\pi\\sin(\\omega t-kx)\\,\\mathrm{m/s}$，最大值为 $A\\omega=0.02\\times20\\pi=0.4\\pi\\,\\mathrm{m/s}\\approx1.26\\,\\mathrm{m/s}$。注意质点振动速度与波速 $u=10\\,\\mathrm{m/s}$ 是不同概念。"
+  },
+  {
+    "id": "physics/mechanics/waves#4",
+    "node": "physics/mechanics/waves",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "两列振幅和频率相同、沿相反方向传播的简谐波 $y_1=A\\cos(\\omega t-kx)$ 与 $y_2=A\\cos(\\omega t+kx)$ 叠加。求合成波、波节与波腹的位置，并说明为什么驻波不传播能量。",
+    "options": [],
+    "answer": "$y=2A\\cos kx\\cos\\omega t$；波节 $x=(2n+1)\\lambda/4$，波腹 $x=n\\lambda/2$；相邻波节间距 $\\lambda/2$，相邻波节与波腹间距 $\\lambda/4$；两列反向能流抵消，平均能流为零",
+    "hint": "用和差化积 $\\cos\\alpha+\\cos\\beta=2\\cos\\frac{\\alpha+\\beta}{2}\\cos\\frac{\\alpha-\\beta}{2}$；振幅因子 $|2A\\cos kx|$ 为零或最大的位置即波节、波腹。",
+    "explanation": "$y=y_1+y_2=A[\\cos(\\omega t-kx)+\\cos(\\omega t+kx)]=2A\\cos kx\\cos\\omega t$。时间因子 $\\cos\\omega t$ 与空间因子 $\\cos kx$ 分离，各点以同一频率 $\\omega$ 振动，振幅为 $2A|\\cos kx|$，只与位置有关。波节满足 $\\cos kx=0$，即 $kx=(2n+1)\\pi/2$，$x=(2n+1)\\lambda/4$（$n$ 为整数）；波腹满足 $|\\cos kx|=1$，即 $kx=n\\pi$，$x=n\\lambda/2$。相邻波节间距 $\\lambda/2$，相邻波节与波腹间距 $\\lambda/4$。两列波传播方向相反，各自的能流密度大小相等、方向相反，合成波的平均能流为零；能量只在相邻波节之间的区域内来回转化，不沿 $x$ 方向输运，故驻波不传播能量。"
+  },
+  {
+    "id": "physics/mechanics/fluids#1",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "不可压缩流体在水平变截面管中做稳定流动。若粗处截面积为 $S_1$、细处为 $S_2$，且 $S_1>S_2$，则：",
+    "options": [
+      "A. 粗处流速大，因为截面积大",
+      "B. 细处流速大，满足 $S_1v_1=S_2v_2$",
+      "C. 两处流速相等",
+      "D. 细处流速大，因为该处压强一定更大"
+    ],
+    "answer": "B",
+    "hint": "连续性方程来自质量守恒（定常、不可压缩），单位时间通过各截面的体积相等。",
+    "explanation": "不可压缩流体稳定流动时，同一流管中各截面的体积流量相同：$S_1v_1=S_2v_2$。因 $S_1>S_2$，故 $v_2>v_1$，细处流速大，B 对、A、C 错。流速与压强的关系由伯努利方程给出（同一高度时流速大处静压小），故 D 错。连续性方程本质是质量守恒，不涉及压强。"
+  },
+  {
+    "id": "physics/mechanics/fluids#2",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列情形中，可以直接应用伯努利方程 $p+\\frac12\\rho v^2+\\rho gh=\\text{常量}$ 的是：",
+    "options": [
+      "A. 实际流体在粗糙管中的湍流",
+      "B. 理想（不可压缩、无粘滞）流体在同一流线上的定常流动",
+      "C. 有粘滞损耗的流体管道",
+      "D. 任意不同流线之间的两点"
+    ],
+    "answer": "B",
+    "hint": "伯努利方程的本质是理想流体稳定流动沿同一流线的机械能守恒，需满足不可压缩、无粘滞、无能量损耗、同一条流线。",
+    "explanation": "伯努利方程由理想流体稳定流动（定常）沿同一流管的机械能守恒导出，适用条件是：不可压缩、无粘滞、稳定流动、同一条流线（同一流管）、无外功与能量损耗，B 对。湍流和粘滞流体会发生显著能量耗散，需加上损失项，A、C 不适用；不同流线上总压不一定相同，不能共用一个常量，D 错。"
+  },
+  {
+    "id": "physics/mechanics/fluids#3",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "水在水平圆管内做稳定层流流动（视为理想流体），粗处截面积 $S_1=4\\,\\mathrm{cm^2}$、流速 $v_1=1\\,\\mathrm{m/s}$，细处截面积 $S_2=1\\,\\mathrm{cm^2}$。水的密度 $\\rho=1000\\,\\mathrm{kg/m^3}$。求细处流速及两处静压差 $p_1-p_2$。",
+    "options": [],
+    "answer": "$v_2=4\\,\\mathrm{m/s}$，$p_1-p_2=7500\\,\\mathrm{Pa}$",
+    "hint": "先由连续性方程 $S_1v_1=S_2v_2$ 求 $v_2$，再对同一水平流线用伯努利方程（$h_1=h_2$）。",
+    "explanation": "连续性方程：$S_1v_1=4\\times10^{-4}\\times1=4\\times10^{-4}\\,\\mathrm{m^3/s}$，故 $v_2=S_1v_1/S_2=4\\,\\mathrm{m/s}$。水平管 $h_1=h_2$，伯努利方程给出 $p_1+\\frac12\\rho v_1^2=p_2+\\frac12\\rho v_2^2$，所以 $p_1-p_2=\\frac12\\rho(v_2^2-v_1^2)=\\frac12\\times1000\\times(16-1)=7500\\,\\mathrm{Pa}$。可见细处流速大、静压小。"
+  },
+  {
+    "id": "physics/mechanics/fluids#4",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“由泊肃叶定律，圆管流量与半径平方成正比，所以管径减半时流量减半。”",
+    "options": [],
+    "answer": "错误。泊肃叶定律 $Q=\\frac{\\pi R^4\\Delta p}{8\\eta L}$，流量与半径的四次方成正比；在压差和管长不变时，半径减半会使流量变为原来的 $1/16$。",
+    "hint": "回忆 $Q=\\frac{\\pi R^4\\Delta p}{8\\eta L}$ 的幂次，并注意是半径还是直径。",
+    "explanation": "泊肃叶定律 $Q=\\frac{\\pi R^4\\Delta p}{8\\eta L}$。$R$ 的四次方来自截面积（$R^2$）与速度剖面（最大速度正比于 $R^2$）两部分的组合。若半径减半，$Q'=(R/2)^4/R^4\\cdot Q=Q/16$，流量变为原来的 $1/16$ 而不是 $1/2$。若题中是“管径减半”，半径同样减半，结论仍是 $1/16$。该定律适用于粘滞流体的层流稳定流动（圆管、牛顿流体，$\\Delta p$ 为两端压差）。"
+  }
+]

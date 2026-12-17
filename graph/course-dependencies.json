@@ -1,0 +1,1360 @@
+{
+  "generatedAt": "2026-12-17T16:24:46.214Z",
+  "note": "课程级先修关系：source 必须先于 target 修读。课程内部节点级依赖见 graph/graph.json。",
+  "courses": [
+    {
+      "id": "math/analysis",
+      "name": "数学分析",
+      "subject": "math",
+      "order": 1,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "math/algebra",
+      "name": "高等代数",
+      "subject": "math",
+      "order": 2,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "math/abstract-algebra",
+      "name": "抽象代数",
+      "subject": "math",
+      "order": 3,
+      "prereq": [
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/complex-analysis",
+      "name": "复变函数",
+      "subject": "math",
+      "order": 4,
+      "prereq": [
+        "math/analysis"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/probability",
+      "name": "概率论与数理统计",
+      "subject": "math",
+      "order": 5,
+      "prereq": [
+        "math/analysis"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/real-analysis",
+      "name": "实变函数",
+      "subject": "math",
+      "order": 6,
+      "prereq": [
+        "math/analysis"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/analytic-geometry",
+      "name": "解析几何",
+      "subject": "math",
+      "order": 7,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "math/ode",
+      "name": "常微分方程",
+      "subject": "math",
+      "order": 8,
+      "prereq": [
+        "math/analysis",
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/pde",
+      "name": "偏微分方程",
+      "subject": "math",
+      "order": 9,
+      "prereq": [
+        "math/analysis",
+        "math/ode"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/differential-geometry",
+      "name": "微分几何",
+      "subject": "math",
+      "order": 10,
+      "prereq": [
+        "math/analysis",
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/topology",
+      "name": "拓扑学",
+      "subject": "math",
+      "order": 11,
+      "prereq": [
+        "math/analysis"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/functional-analysis",
+      "name": "泛函分析",
+      "subject": "math",
+      "order": 12,
+      "prereq": [
+        "math/analysis",
+        "math/real-analysis"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/numerical-analysis",
+      "name": "数值分析",
+      "subject": "math",
+      "order": 13,
+      "prereq": [
+        "math/analysis",
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/mathematical-modeling",
+      "name": "数学建模",
+      "subject": "math",
+      "order": 14,
+      "prereq": [
+        "math/analysis",
+        "math/algebra",
+        "math/probability"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/operations-research",
+      "name": "运筹学与最优化",
+      "subject": "math",
+      "order": 15,
+      "prereq": [
+        "math/analysis",
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/number-theory",
+      "name": "初等数论",
+      "subject": "math",
+      "order": 16,
+      "prereq": [
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/combinatorics",
+      "name": "组合数学",
+      "subject": "math",
+      "order": 17,
+      "prereq": [
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "math/graph-theory",
+      "name": "图论",
+      "subject": "math",
+      "order": 18,
+      "prereq": [
+        "math/combinatorics",
+        "math/algebra"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/mathematical-logic",
+      "name": "数理逻辑",
+      "subject": "math",
+      "order": 19,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "math/stochastic-processes",
+      "name": "随机过程",
+      "subject": "math",
+      "order": 20,
+      "prereq": [
+        "math/probability",
+        "math/real-analysis"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/multivariate-statistics",
+      "name": "多元统计分析",
+      "subject": "math",
+      "order": 21,
+      "prereq": [
+        "math/probability",
+        "math/algebra"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/time-series",
+      "name": "时间序列分析",
+      "subject": "math",
+      "order": 22,
+      "prereq": [
+        "math/probability"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/manifolds",
+      "name": "微分流形",
+      "subject": "math",
+      "order": 23,
+      "prereq": [
+        "math/analysis",
+        "math/topology",
+        "math/differential-geometry"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/algebraic-topology",
+      "name": "代数拓扑",
+      "subject": "math",
+      "order": 24,
+      "prereq": [
+        "math/topology",
+        "math/abstract-algebra"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/harmonic-analysis",
+      "name": "调和分析",
+      "subject": "math",
+      "order": 25,
+      "prereq": [
+        "math/real-analysis",
+        "math/functional-analysis"
+      ],
+      "level": 3
+    },
+    {
+      "id": "math/dynamical-systems",
+      "name": "动力系统",
+      "subject": "math",
+      "order": 26,
+      "prereq": [
+        "math/analysis",
+        "math/ode"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/mechanics",
+      "name": "力学",
+      "subject": "physics",
+      "order": 1,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "physics/thermology",
+      "name": "热学",
+      "subject": "physics",
+      "order": 2,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "physics/electromagnetism",
+      "name": "电磁学",
+      "subject": "physics",
+      "order": 3,
+      "prereq": [
+        "physics/mechanics",
+        "physics/thermology"
+      ],
+      "level": 1
+    },
+    {
+      "id": "physics/optics",
+      "name": "光学",
+      "subject": "physics",
+      "order": 4,
+      "prereq": [
+        "physics/electromagnetism"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/theoretical-mechanics",
+      "name": "理论力学",
+      "subject": "physics",
+      "order": 5,
+      "prereq": [
+        "physics/mechanics",
+        "math/analysis",
+        "math/ode"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/electrodynamics",
+      "name": "电动力学",
+      "subject": "physics",
+      "order": 6,
+      "prereq": [
+        "physics/electromagnetism",
+        "math/analysis",
+        "math/ode"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/quantum-mechanics",
+      "name": "量子力学",
+      "subject": "physics",
+      "order": 7,
+      "prereq": [
+        "physics/theoretical-mechanics",
+        "math/analysis",
+        "math/ode"
+      ],
+      "level": 3
+    },
+    {
+      "id": "physics/statistical-mechanics",
+      "name": "热力学与统计物理",
+      "subject": "physics",
+      "order": 8,
+      "prereq": [
+        "physics/thermology",
+        "math/analysis"
+      ],
+      "level": 1
+    },
+    {
+      "id": "physics/atomic-physics",
+      "name": "原子物理学",
+      "subject": "physics",
+      "order": 9,
+      "prereq": [
+        "physics/electromagnetism",
+        "physics/quantum-mechanics"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/mathematical-physics-methods",
+      "name": "数学物理方法",
+      "subject": "physics",
+      "order": 10,
+      "prereq": [
+        "math/analysis",
+        "math/ode"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/solid-state-physics",
+      "name": "固体物理",
+      "subject": "physics",
+      "order": 11,
+      "prereq": [
+        "physics/quantum-mechanics",
+        "physics/statistical-mechanics"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/computational-physics",
+      "name": "计算物理",
+      "subject": "physics",
+      "order": 12,
+      "prereq": [
+        "physics/mechanics",
+        "math/numerical-analysis"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/physics-experiment",
+      "name": "物理实验",
+      "subject": "physics",
+      "order": 13,
+      "prereq": [
+        "physics/mechanics"
+      ],
+      "level": 1
+    },
+    {
+      "id": "physics/modern-physics-experiment",
+      "name": "近代物理实验",
+      "subject": "physics",
+      "order": 14,
+      "prereq": [
+        "physics/physics-experiment",
+        "physics/atomic-physics"
+      ],
+      "level": 5
+    },
+    {
+      "id": "physics/astrophysics",
+      "name": "天体物理",
+      "subject": "physics",
+      "order": 15,
+      "prereq": [
+        "physics/mechanics",
+        "physics/thermology",
+        "physics/optics"
+      ],
+      "level": 3
+    },
+    {
+      "id": "physics/general-relativity",
+      "name": "广义相对论",
+      "subject": "physics",
+      "order": 16,
+      "prereq": [
+        "physics/electrodynamics",
+        "physics/theoretical-mechanics",
+        "math/differential-geometry"
+      ],
+      "level": 3
+    },
+    {
+      "id": "physics/particle-nuclear-physics",
+      "name": "粒子物理与核物理",
+      "subject": "physics",
+      "order": 17,
+      "prereq": [
+        "physics/quantum-mechanics",
+        "physics/electrodynamics"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/quantum-information",
+      "name": "量子信息与量子计算",
+      "subject": "physics",
+      "order": 18,
+      "prereq": [
+        "physics/quantum-mechanics",
+        "math/algebra"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/plasma-physics",
+      "name": "等离子体物理",
+      "subject": "physics",
+      "order": 19,
+      "prereq": [
+        "physics/electromagnetism",
+        "physics/statistical-mechanics"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/semiconductor-physics",
+      "name": "半导体物理",
+      "subject": "physics",
+      "order": 20,
+      "prereq": [
+        "physics/solid-state-physics",
+        "physics/quantum-mechanics"
+      ],
+      "level": 5
+    },
+    {
+      "id": "chemistry/inorganic",
+      "name": "无机化学",
+      "subject": "chemistry",
+      "order": 1,
+      "prereq": [
+        "chemistry/general-chemistry"
+      ],
+      "level": 1
+    },
+    {
+      "id": "chemistry/organic",
+      "name": "有机化学",
+      "subject": "chemistry",
+      "order": 2,
+      "prereq": [
+        "chemistry/general-chemistry"
+      ],
+      "level": 1
+    },
+    {
+      "id": "chemistry/analytical",
+      "name": "分析化学",
+      "subject": "chemistry",
+      "order": 3,
+      "prereq": [
+        "chemistry/general-chemistry"
+      ],
+      "level": 1
+    },
+    {
+      "id": "chemistry/physical-chem",
+      "name": "物理化学",
+      "subject": "chemistry",
+      "order": 4,
+      "prereq": [
+        "chemistry/general-chemistry",
+        "physics/thermology"
+      ],
+      "level": 1
+    },
+    {
+      "id": "chemistry/general-chemistry",
+      "name": "普通化学",
+      "subject": "chemistry",
+      "order": 5,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "chemistry/structural-chemistry",
+      "name": "结构化学",
+      "subject": "chemistry",
+      "order": 6,
+      "prereq": [
+        "chemistry/general-chemistry",
+        "physics/quantum-mechanics"
+      ],
+      "level": 4
+    },
+    {
+      "id": "chemistry/instrumental-analysis",
+      "name": "仪器分析",
+      "subject": "chemistry",
+      "order": 7,
+      "prereq": [
+        "chemistry/analytical",
+        "chemistry/physical-chem"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/polymer-chemistry",
+      "name": "高分子化学",
+      "subject": "chemistry",
+      "order": 8,
+      "prereq": [
+        "chemistry/organic",
+        "chemistry/physical-chem"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/polymer-physics",
+      "name": "高分子物理",
+      "subject": "chemistry",
+      "order": 9,
+      "prereq": [
+        "chemistry/polymer-chemistry",
+        "chemistry/physical-chem"
+      ],
+      "level": 3
+    },
+    {
+      "id": "chemistry/biochemistry",
+      "name": "生物化学",
+      "subject": "chemistry",
+      "order": 10,
+      "prereq": [
+        "chemistry/organic"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/chemical-engineering-basics",
+      "name": "化工基础",
+      "subject": "chemistry",
+      "order": 11,
+      "prereq": [
+        "chemistry/physical-chem",
+        "physics/mechanics",
+        "physics/thermology"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/computational-chemistry",
+      "name": "计算化学",
+      "subject": "chemistry",
+      "order": 12,
+      "prereq": [
+        "chemistry/structural-chemistry",
+        "chemistry/physical-chem"
+      ],
+      "level": 5
+    },
+    {
+      "id": "chemistry/materials-chemistry",
+      "name": "材料化学",
+      "subject": "chemistry",
+      "order": 13,
+      "prereq": [
+        "chemistry/inorganic",
+        "chemistry/physical-chem"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/environmental-chemistry",
+      "name": "环境化学",
+      "subject": "chemistry",
+      "order": 14,
+      "prereq": [
+        "chemistry/analytical",
+        "chemistry/inorganic"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/chemical-experiments",
+      "name": "化学实验",
+      "subject": "chemistry",
+      "order": 15,
+      "prereq": [
+        "chemistry/inorganic",
+        "chemistry/organic",
+        "chemistry/analytical"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/computer-organization",
+      "name": "计算机组成原理",
+      "subject": "cs",
+      "order": 1,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "cs/data-structures",
+      "name": "数据结构",
+      "subject": "cs",
+      "order": 2,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "cs/networks",
+      "name": "计算机网络",
+      "subject": "cs",
+      "order": 3,
+      "prereq": [
+        "cs/computer-organization"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/operating-systems",
+      "name": "操作系统",
+      "subject": "cs",
+      "order": 4,
+      "prereq": [
+        "cs/computer-organization",
+        "cs/data-structures"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/discrete-math",
+      "name": "离散数学",
+      "subject": "cs",
+      "order": 5,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "cs/algorithm-design",
+      "name": "算法设计与分析",
+      "subject": "cs",
+      "order": 6,
+      "prereq": [
+        "cs/data-structures",
+        "cs/discrete-math"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/digital-logic",
+      "name": "数字逻辑",
+      "subject": "cs",
+      "order": 7,
+      "prereq": [
+        "cs/computer-organization"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/database-systems",
+      "name": "数据库系统",
+      "subject": "cs",
+      "order": 8,
+      "prereq": [
+        "cs/data-structures"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/compilers",
+      "name": "编译原理",
+      "subject": "cs",
+      "order": 9,
+      "prereq": [
+        "cs/data-structures",
+        "cs/computer-organization"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/software-engineering",
+      "name": "软件工程",
+      "subject": "cs",
+      "order": 10,
+      "prereq": [
+        "cs/data-structures"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/computer-graphics",
+      "name": "计算机图形学",
+      "subject": "cs",
+      "order": 11,
+      "prereq": [
+        "cs/data-structures",
+        "math/algebra"
+      ],
+      "level": 1
+    },
+    {
+      "id": "cs/artificial-intelligence",
+      "name": "人工智能导论",
+      "subject": "cs",
+      "order": 12,
+      "prereq": [
+        "cs/data-structures",
+        "cs/discrete-math",
+        "math/probability"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/machine-learning",
+      "name": "机器学习",
+      "subject": "cs",
+      "order": 13,
+      "prereq": [
+        "cs/algorithm-design",
+        "math/probability",
+        "math/algebra"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/theory-of-computation",
+      "name": "计算理论",
+      "subject": "cs",
+      "order": 14,
+      "prereq": [
+        "cs/discrete-math"
+      ],
+      "level": 1
+    }
+  ],
+  "edges": [
+    {
+      "source": "math/algebra",
+      "target": "math/abstract-algebra"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/complex-analysis"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/probability"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/real-analysis"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/ode"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/ode"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/pde"
+    },
+    {
+      "source": "math/ode",
+      "target": "math/pde"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/differential-geometry"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/differential-geometry"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/topology"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/functional-analysis"
+    },
+    {
+      "source": "math/real-analysis",
+      "target": "math/functional-analysis"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/numerical-analysis"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/numerical-analysis"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/mathematical-modeling"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/mathematical-modeling"
+    },
+    {
+      "source": "math/probability",
+      "target": "math/mathematical-modeling"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/operations-research"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/operations-research"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/number-theory"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/combinatorics"
+    },
+    {
+      "source": "math/combinatorics",
+      "target": "math/graph-theory"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/graph-theory"
+    },
+    {
+      "source": "math/probability",
+      "target": "math/stochastic-processes"
+    },
+    {
+      "source": "math/real-analysis",
+      "target": "math/stochastic-processes"
+    },
+    {
+      "source": "math/probability",
+      "target": "math/multivariate-statistics"
+    },
+    {
+      "source": "math/algebra",
+      "target": "math/multivariate-statistics"
+    },
+    {
+      "source": "math/probability",
+      "target": "math/time-series"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/manifolds"
+    },
+    {
+      "source": "math/topology",
+      "target": "math/manifolds"
+    },
+    {
+      "source": "math/differential-geometry",
+      "target": "math/manifolds"
+    },
+    {
+      "source": "math/topology",
+      "target": "math/algebraic-topology"
+    },
+    {
+      "source": "math/abstract-algebra",
+      "target": "math/algebraic-topology"
+    },
+    {
+      "source": "math/real-analysis",
+      "target": "math/harmonic-analysis"
+    },
+    {
+      "source": "math/functional-analysis",
+      "target": "math/harmonic-analysis"
+    },
+    {
+      "source": "math/analysis",
+      "target": "math/dynamical-systems"
+    },
+    {
+      "source": "math/ode",
+      "target": "math/dynamical-systems"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "physics/electromagnetism"
+    },
+    {
+      "source": "physics/thermology",
+      "target": "physics/electromagnetism"
+    },
+    {
+      "source": "physics/electromagnetism",
+      "target": "physics/optics"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "physics/theoretical-mechanics"
+    },
+    {
+      "source": "math/analysis",
+      "target": "physics/theoretical-mechanics"
+    },
+    {
+      "source": "math/ode",
+      "target": "physics/theoretical-mechanics"
+    },
+    {
+      "source": "physics/electromagnetism",
+      "target": "physics/electrodynamics"
+    },
+    {
+      "source": "math/analysis",
+      "target": "physics/electrodynamics"
+    },
+    {
+      "source": "math/ode",
+      "target": "physics/electrodynamics"
+    },
+    {
+      "source": "physics/theoretical-mechanics",
+      "target": "physics/quantum-mechanics"
+    },
+    {
+      "source": "math/analysis",
+      "target": "physics/quantum-mechanics"
+    },
+    {
+      "source": "math/ode",
+      "target": "physics/quantum-mechanics"
+    },
+    {
+      "source": "physics/thermology",
+      "target": "physics/statistical-mechanics"
+    },
+    {
+      "source": "math/analysis",
+      "target": "physics/statistical-mechanics"
+    },
+    {
+      "source": "physics/electromagnetism",
+      "target": "physics/atomic-physics"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/atomic-physics"
+    },
+    {
+      "source": "math/analysis",
+      "target": "physics/mathematical-physics-methods"
+    },
+    {
+      "source": "math/ode",
+      "target": "physics/mathematical-physics-methods"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/solid-state-physics"
+    },
+    {
+      "source": "physics/statistical-mechanics",
+      "target": "physics/solid-state-physics"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "physics/computational-physics"
+    },
+    {
+      "source": "math/numerical-analysis",
+      "target": "physics/computational-physics"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "physics/physics-experiment"
+    },
+    {
+      "source": "physics/physics-experiment",
+      "target": "physics/modern-physics-experiment"
+    },
+    {
+      "source": "physics/atomic-physics",
+      "target": "physics/modern-physics-experiment"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "physics/astrophysics"
+    },
+    {
+      "source": "physics/thermology",
+      "target": "physics/astrophysics"
+    },
+    {
+      "source": "physics/optics",
+      "target": "physics/astrophysics"
+    },
+    {
+      "source": "physics/electrodynamics",
+      "target": "physics/general-relativity"
+    },
+    {
+      "source": "physics/theoretical-mechanics",
+      "target": "physics/general-relativity"
+    },
+    {
+      "source": "math/differential-geometry",
+      "target": "physics/general-relativity"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/particle-nuclear-physics"
+    },
+    {
+      "source": "physics/electrodynamics",
+      "target": "physics/particle-nuclear-physics"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/quantum-information"
+    },
+    {
+      "source": "math/algebra",
+      "target": "physics/quantum-information"
+    },
+    {
+      "source": "physics/electromagnetism",
+      "target": "physics/plasma-physics"
+    },
+    {
+      "source": "physics/statistical-mechanics",
+      "target": "physics/plasma-physics"
+    },
+    {
+      "source": "physics/solid-state-physics",
+      "target": "physics/semiconductor-physics"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/semiconductor-physics"
+    },
+    {
+      "source": "chemistry/general-chemistry",
+      "target": "chemistry/inorganic"
+    },
+    {
+      "source": "chemistry/general-chemistry",
+      "target": "chemistry/organic"
+    },
+    {
+      "source": "chemistry/general-chemistry",
+      "target": "chemistry/analytical"
+    },
+    {
+      "source": "chemistry/general-chemistry",
+      "target": "chemistry/physical-chem"
+    },
+    {
+      "source": "physics/thermology",
+      "target": "chemistry/physical-chem"
+    },
+    {
+      "source": "chemistry/general-chemistry",
+      "target": "chemistry/structural-chemistry"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "chemistry/structural-chemistry"
+    },
+    {
+      "source": "chemistry/analytical",
+      "target": "chemistry/instrumental-analysis"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/instrumental-analysis"
+    },
+    {
+      "source": "chemistry/organic",
+      "target": "chemistry/polymer-chemistry"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/polymer-chemistry"
+    },
+    {
+      "source": "chemistry/polymer-chemistry",
+      "target": "chemistry/polymer-physics"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/polymer-physics"
+    },
+    {
+      "source": "chemistry/organic",
+      "target": "chemistry/biochemistry"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/chemical-engineering-basics"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "chemistry/chemical-engineering-basics"
+    },
+    {
+      "source": "physics/thermology",
+      "target": "chemistry/chemical-engineering-basics"
+    },
+    {
+      "source": "chemistry/structural-chemistry",
+      "target": "chemistry/computational-chemistry"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/computational-chemistry"
+    },
+    {
+      "source": "chemistry/inorganic",
+      "target": "chemistry/materials-chemistry"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/materials-chemistry"
+    },
+    {
+      "source": "chemistry/analytical",
+      "target": "chemistry/environmental-chemistry"
+    },
+    {
+      "source": "chemistry/inorganic",
+      "target": "chemistry/environmental-chemistry"
+    },
+    {
+      "source": "chemistry/inorganic",
+      "target": "chemistry/chemical-experiments"
+    },
+    {
+      "source": "chemistry/organic",
+      "target": "chemistry/chemical-experiments"
+    },
+    {
+      "source": "chemistry/analytical",
+      "target": "chemistry/chemical-experiments"
+    },
+    {
+      "source": "cs/computer-organization",
+      "target": "cs/networks"
+    },
+    {
+      "source": "cs/computer-organization",
+      "target": "cs/operating-systems"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/operating-systems"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/algorithm-design"
+    },
+    {
+      "source": "cs/discrete-math",
+      "target": "cs/algorithm-design"
+    },
+    {
+      "source": "cs/computer-organization",
+      "target": "cs/digital-logic"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/database-systems"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/compilers"
+    },
+    {
+      "source": "cs/computer-organization",
+      "target": "cs/compilers"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/software-engineering"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/computer-graphics"
+    },
+    {
+      "source": "math/algebra",
+      "target": "cs/computer-graphics"
+    },
+    {
+      "source": "cs/data-structures",
+      "target": "cs/artificial-intelligence"
+    },
+    {
+      "source": "cs/discrete-math",
+      "target": "cs/artificial-intelligence"
+    },
+    {
+      "source": "math/probability",
+      "target": "cs/artificial-intelligence"
+    },
+    {
+      "source": "cs/algorithm-design",
+      "target": "cs/machine-learning"
+    },
+    {
+      "source": "math/probability",
+      "target": "cs/machine-learning"
+    },
+    {
+      "source": "math/algebra",
+      "target": "cs/machine-learning"
+    },
+    {
+      "source": "cs/discrete-math",
+      "target": "cs/theory-of-computation"
+    }
+  ],
+  "topoOrder": [
+    "math/analysis",
+    "math/algebra",
+    "math/analytic-geometry",
+    "math/mathematical-logic",
+    "physics/mechanics",
+    "physics/thermology",
+    "chemistry/general-chemistry",
+    "cs/computer-organization",
+    "cs/data-structures",
+    "cs/discrete-math",
+    "math/complex-analysis",
+    "math/probability",
+    "math/real-analysis",
+    "math/topology",
+    "math/abstract-algebra",
+    "math/ode",
+    "math/differential-geometry",
+    "math/numerical-analysis",
+    "math/operations-research",
+    "math/number-theory",
+    "math/combinatorics",
+    "physics/physics-experiment",
+    "physics/electromagnetism",
+    "physics/statistical-mechanics",
+    "chemistry/inorganic",
+    "chemistry/organic",
+    "chemistry/analytical",
+    "chemistry/physical-chem",
+    "cs/networks",
+    "cs/digital-logic",
+    "cs/operating-systems",
+    "cs/database-systems",
+    "cs/compilers",
+    "cs/software-engineering",
+    "cs/computer-graphics",
+    "cs/algorithm-design",
+    "cs/theory-of-computation",
+    "math/mathematical-modeling",
+    "math/multivariate-statistics",
+    "math/time-series",
+    "cs/artificial-intelligence",
+    "math/functional-analysis",
+    "math/stochastic-processes",
+    "math/algebraic-topology",
+    "math/pde",
+    "math/dynamical-systems",
+    "physics/theoretical-mechanics",
+    "physics/mathematical-physics-methods",
+    "math/manifolds",
+    "physics/computational-physics",
+    "math/graph-theory",
+    "physics/optics",
+    "physics/electrodynamics",
+    "physics/plasma-physics",
+    "chemistry/biochemistry",
+    "chemistry/environmental-chemistry",
+    "chemistry/chemical-experiments",
+    "chemistry/instrumental-analysis",
+    "chemistry/polymer-chemistry",
+    "chemistry/chemical-engineering-basics",
+    "chemistry/materials-chemistry",
+    "cs/machine-learning",
+    "math/harmonic-analysis",
+    "physics/quantum-mechanics",
+    "physics/astrophysics",
+    "physics/general-relativity",
+    "chemistry/polymer-physics",
+    "physics/atomic-physics",
+    "physics/solid-state-physics",
+    "physics/particle-nuclear-physics",
+    "physics/quantum-information",
+    "chemistry/structural-chemistry",
+    "physics/modern-physics-experiment",
+    "physics/semiconductor-physics",
+    "chemistry/computational-chemistry"
+  ]
+}

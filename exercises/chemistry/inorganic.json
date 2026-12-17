@@ -1,0 +1,454 @@
+[
+  {
+    "id": "chemistry/inorganic/atomic-structure#1",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "铬（Cr，Z=24）基态原子的电子排布式是：",
+    "options": [
+      "A. [Ar]3d4 4s2",
+      "B. [Ar]3d5 4s1",
+      "C. [Ar]3d5 4s2",
+      "D. [Ar]3d6 4s0"
+    ],
+    "answer": "B",
+    "hint": "考虑半满的额外稳定性，以及构造原理中 4s 先填。",
+    "explanation": "按构造原理 4s 先于 3d 填充，VIB 族若按常规则为 3d4 4s2；但 3d5 4s1 为半满（3d5）构型，能量更低，因此 Cr 的基态排布为 [Ar]3d5 4s1。注意电子排布式中习惯按 n 递增把 3d 写在 4s 前面，但电离时仍先失去 4s 电子。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#2",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列第一电离能大小关系中，正确的是：",
+    "options": [
+      "A. N > O",
+      "B. O > N",
+      "C. Be < B",
+      "D. Mg < Al"
+    ],
+    "answer": "A",
+    "hint": "关注 2p5 中 p 电子的成对排斥，以及 2s→2p 处的下降。",
+    "explanation": "N 为 2p3 半满，额外稳定；O 为 2p4，第四个 p 电子与原来电子成对，排斥使体系能量升高，故 N 的第一电离能大于 O（N 约 1402 kJ/mol，O 约 1314 kJ/mol），A 正确、B 错误。第二周期在 Be→B、Mg→Al 处电离能下降（新电子进入受屏蔽的 p 轨道），所以 Be > B、Mg > Al，C、D 均错。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#3",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 Fe2+ 的基态电子排布式，并解释：既然填充时 4s 先于 3d，为什么 Fe 电离时失去的却是 4s 电子？",
+    "options": [],
+    "answer": "Fe2+ 为 [Ar]3d6。填充时 4s 钻穿强、能量低于 3d，故先填；但填充后 4s 成为最外层，受内层屏蔽小、能量升高，电离时先失去能量更高的 4s 电子，因此 Fe 先失 4s 两个电子得 Fe2+，再失 3d 得到 Fe3+。",
+    "hint": "从屏蔽和钻穿对轨道能量的影响作答，区分“填充顺序”和“电离顺序”。",
+    "explanation": "Fe 的基态为 [Ar]3d6 4s2，先失去 4s2 得 Fe2+ [Ar]3d6。4s 先填是因为它钻穿到近核处、受屏蔽小、能级低于 3d；填充后 4s 位于最外层，能量反而高于 3d，故电离时先失 4s。这是“填充顺序不等于电离顺序”的经典例子。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#4",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 3,
+    "type": "short",
+    "question": "什么是镧系收缩？它对 5d 过渡元素（如 Zr 与 Hf 的半径、性质）有什么影响？",
+    "options": [],
+    "answer": "镧系收缩指镧系元素（4f 填充）随原子序数增大，4f 电子屏蔽不完全，有效核电荷增大，使原子/离子半径缓慢而持续减小。其结果是 5d 元素（Hf、Ta 等）半径与 4d 对应元素（Zr、Nb 等）几乎相等，性质极为相似，分离困难。",
+    "hint": "关键词：4f 屏蔽不完全、半径接近、化学性质相似。",
+    "explanation": "镧系 15 个元素原子半径总共缩小不多，但累积效应明显；结合 5d 填充，Hf 的半径与 Zr 非常接近（约 1.59 Å 与 1.60 Å），Hf 的密度却因质量大得多而显著更大（这是核素质量差异，不是体积增大）。因外层电子结构相同、半径相近，Zr/Hf、Nb/Ta 化学性质非常相似，工业上分离它们困难。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#1",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列分子中，基态具有顺磁性的是：",
+    "options": [
+      "A. N2",
+      "B. O2",
+      "C. F2",
+      "D. CO"
+    ],
+    "answer": "B",
+    "hint": "用分子轨道理论看反键轨道上是否有未成对电子。",
+    "explanation": "O2 的分子轨道中 2 个 π* 反键轨道各占 1 个自旋平行电子，键级为 2，具有顺磁性；N2、F2、CO 的价电子全部成对，为抗磁性。VBT 无法解释 O2 的顺磁性，这正是分子轨道理论的经典证据。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#2",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用 VSEPR 判断，XeF4 的分子几何构型是：",
+    "options": [
+      "A. 四面体",
+      "B. 平面正方形",
+      "C. 三角锥",
+      "D. 跷跷板形"
+    ],
+    "answer": "B",
+    "hint": "Xe 有 8 个价电子，与 4 个 F 成键后还剩 2 对孤对，孤对占据赤道位置/反位以减小排斥。",
+    "explanation": "Xe 的价电子对数为 4（成键对）+ 2（孤对）= 6，电子对构型为八面体；两对孤对占据反位（上下），4 个 F 位于同一平面四角，分子几何为平面正方形。三角锥对应 3 键 + 1 孤对，跷跷板形对应 4 键 + 1 孤对的三角双锥体系（如 SF4）。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#3",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用分子轨道理论计算 NO 的键级，并判断其磁性（价电子总数按 N(5)+O(6)=11 计）。",
+    "options": [],
+    "answer": "NO 的电子排布为 (σ2s)2(σ*2s)2(σ2pz)2(π2p)4(π*2p)1，键级 = (8−3)/2 = 2.5；π* 上有 1 个未成对电子，故为顺磁性。",
+    "hint": "数成键电子与反键电子，键级 = (N_成键 − N_反键)/2；单电子在 π* 上。",
+    "explanation": "NO 有 11 个价电子，按 O2 型能级顺序填充：σ2s、σ*2s 各 2 个；σ2pz 2 个；π2p 4 个；最后 1 个进入 π*2p，得到 2.5 键级和 1 个未成对电子，故顺磁。NO 容易失去该 π* 电子形成 NO+（键级 3，与 N2 等电子），也可得电子形成 NO−（键级 2）。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#4",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 2,
+    "type": "short",
+    "question": "NH3 与 H2O 的中心原子均为 sp3 不等性杂化，为什么 H2O 的键角（约 104.5°）比 NH3（约 107°）小？",
+    "options": [],
+    "answer": "两者都接近四面体电子构型，但 NH3 有 1 对孤对、H2O 有 2 对孤对。孤对排斥 > 孤对-成键对 > 成键对-成键对，孤对越多，对成键对的压缩越强，故 H2O 键角小于 NH3，均小于 109.5°。",
+    "hint": "数孤对数目并用 VSEPR 排斥顺序解释。",
+    "explanation": "NH3 中心 N 有 3 成键对 + 1 孤对；H2O 中心 O 有 2 成键对 + 2 孤对。孤对电子云只受一个核束缚、更“胖”，排斥成键对使其键角压缩；孤对越多压缩越明显，故键角 NH3(107°) > H2O(104.5°)，两者都小于理想四面体的 109.5°。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#1",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "NaCl 型晶胞（面心立方）中，每个晶胞实际包含的 NaCl 化学式单元数为：",
+    "options": [
+      "A. 1",
+      "B. 2",
+      "C. 4",
+      "D. 8"
+    ],
+    "answer": "C",
+    "hint": "Na+ 与 Cl− 各占不同位置：Cl− 在顶点+面心，Na+ 在棱心+体心。",
+    "explanation": "Cl−：8 个顶点×1/8 + 6 个面心×1/2 = 1+3 = 4；Na+：12 条棱×1/4 + 1 个体心 = 3+1 = 4。两者各 4 个，即 4 个 NaCl 单元。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#2",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "写出面心立方（fcc）与体心立方（bcc）金属堆积的配位数和空间利用率。",
+    "options": [],
+    "answer": "fcc：配位数 12，空间利用率约 74%；bcc：配位数 8，空间利用率约 68%。",
+    "hint": "fcc 为最密堆积（ABCABC…），bcc 体心原子与 8 个顶点原子相邻。",
+    "explanation": "fcc 中每个原子有 12 个最近邻（同层 6 + 上下层各 3），堆积效率为 π/(3√2)≈74%；bcc 中体心原子周围 8 个最近邻顶点原子（次近邻 6 个，距离为 a），空间利用率为 √3π/8≈68%。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#3",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 3,
+    "type": "short",
+    "question": "分别解释 Schottky 缺陷与 Frenkel 缺陷，并各举一例。",
+    "options": [],
+    "answer": "Schottky 缺陷：晶体中阴、阳离子同时出现空位，以保持电中性，如 NaCl 晶体中的 Na+、Cl− 成对空位。Frenkel 缺陷：离子离开正常格点进入间隙位置形成间隙离子与空位对，如 AgCl 中 Ag+ 进入间隙。两者都是本征点缺陷。",
+    "hint": "区分“成对空位”与“空位+间隙离子”，并注意电中性。",
+    "explanation": "Schottky 缺陷移走的是等电荷的离子对到晶体表面，晶体内留下空位；Frenkel 缺陷是同一离子从格点移到间隙，总粒子数不变。两者都保持晶体电中性，并影响离子导电性；相对密度测量常用来判断缺陷类型（Schottky 使密度下降，Frenkel 基本不变）。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#4",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用晶体结构与晶格能的观点比较 MgO 与 NaCl 的熔点、硬度，并说明理由。",
+    "options": [],
+    "answer": "MgO 熔点、硬度均高于 NaCl。MgO 为 NaCl 型结构但离子电荷为 ±2（NaCl 为 ±1），且 Mg2+、O2− 半径较小，按 Born-Landé 晶格能 U ∝ |z+z−|/(r+ + r−)，MgO 晶格能明显更大，故熔点更高、硬度更大。",
+    "hint": "Born-Landé 公式：电荷乘积与离子半径两个因素，MgO 两个因素都是“更强”。",
+    "explanation": "MgO 与 NaCl 同为 6:6 配位的 NaCl 型结构；但 MgO 的电荷乘积 4 倍于 NaCl，且 Mg2+/O2− 半径之和更小（阴、阳离子半径均小于 Na+/Cl−），晶格能显著更大（约 3900 与 780 kJ/mol 量级），因此熔点（约 2852°C 与 801°C）、硬度都大得多。注意这只是定性比较，实际还受极化、共价成分等影响。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#1",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "0.10 mol/L 的 NH3 水溶液（Kb = 1.8×10−5，25°C）的 pH 是多少？",
+    "options": [],
+    "answer": "pOH = 1/2(pKb − lg c) ≈ 2.87，pH ≈ 11.13。",
+    "hint": "用 [OH−] ≈ √(Kb·c)，再换算 pH。",
+    "explanation": "c/Kb = 0.1/(1.8×10−5) ≈ 5.6×10^3 >> 500，可用近似式 [OH−] ≈ √(1.8×10−5 × 0.1) = √(1.8×10−6) ≈ 1.34×10−3 mol/L，pOH ≈ 2.87，pH = 14 − 2.87 ≈ 11.13。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#2",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列物质中，属于 Lewis 酸但不是 Brønsted 酸的是：",
+    "options": [
+      "A. BF3",
+      "B. HCl",
+      "C. H2O",
+      "D. NH3"
+    ],
+    "answer": "A",
+    "hint": "没有质子可给出、但有空轨道可接受电子对的物种。",
+    "explanation": "BF3 中心 B 为缺电子原子（价层只有 6 电子），有空轨道，是 Lewis 酸，但无质子可给，不是 Brønsted 酸；HCl 是 Brønsted 酸；H2O 既是 Brønsted 酸又是碱（两性）；NH3 是 Lewis 碱/Brønsted 碱，不是酸。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#3",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "AgCl 的 Ksp = 1.8×10−10（25°C）。求 AgCl 在纯水中的溶解度 s₁ 与在 0.010 mol/L NaCl 溶液中的溶解度 s₂，并说明原因。",
+    "options": [],
+    "answer": "纯水中 s₁ = √Ksp ≈ 1.3×10−5 mol/L；0.010 mol/L NaCl 中 s₂ ≈ Ksp/0.010 = 1.8×10−8 mol/L。原因是同离子效应（Cl− 浓度提高使溶解平衡左移）。",
+    "hint": "纯水 s=√Ksp；有 Cl− 时用 Ksp/s2 与 Cl− 浓度关系，注意 Cl− 主要来自 NaCl。",
+    "explanation": "纯水：[Ag+]=[Cl−]=s，s²=Ksp，s≈1.3×10−5 mol/L。0.010 mol/L NaCl 中 [Cl−]≈0.010（AgCl 溶解贡献可忽略），[Ag+][Cl−]=Ksp，s₂≈Ksp/0.010=1.8×10−8 mol/L，比纯水小得多。注意此时活度系数近似为 1，高浓度下需修正。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#4",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么 AgCl 能溶于氨水，而 AgI 几乎不溶？写出相关的平衡。",
+    "options": [],
+    "answer": "AgCl 溶于氨水是因为 Ag+ 与 NH3 形成稳定的 [Ag(NH3)2]+，使溶解平衡右移；涉及的平衡为 AgCl(s) ⇌ Ag+ + Cl− 与 Ag+ + 2NH3 ⇌ [Ag(NH3)2]+。AgI 的 Ksp 远小于 AgCl（更难溶），平衡右移不足以使其显著溶解，故几乎不溶。",
+    "hint": "沉淀溶解平衡与配位平衡的耦合；比较 AgCl 与 AgI 的 Ksp。",
+    "explanation": "AgCl 的 Ksp 约 1.8×10−10，AgI 约 8.3×10−17，相差近 6 个数量级。氨配位能显著降低游离 Ag+，但对 AgI 而言需要极低的游离 Ag+ 才能溶解，氨配位不足以补偿；需更强的配体（如 CN−、S2O3^2−）才能溶解 AgI。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#1",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "已知 E°(Cu2+/Cu+) = 0.153 V，E°(Cu+/Cu) = 0.521 V。通过计算判断 Cu+ 能否自发歧化，并写出反应式。",
+    "options": [],
+    "answer": "能。2Cu+ → Cu2+ + Cu 的 E° = E°(Cu+/Cu) − E°(Cu2+/Cu+) = 0.521 − 0.153 = 0.368 V > 0，ΔG° = −nFE° < 0，故 Cu+ 在水中自发歧化。",
+    "hint": "歧化反应中 Cu+ 既作氧化剂又作还原剂；用“右侧电势 − 左侧电势”判断。",
+    "explanation": "正极（还原）：Cu+ + e− → Cu，E° = 0.521 V；负极（氧化）：Cu+ → Cu2+ + e−，即 Cu2+/Cu+ 电对的逆过程，E° = 0.153 V。E°cell = 0.521 − 0.153 = 0.368 V > 0，n=1，ΔG° < 0。故 Cu+ 在水中不稳定；但 CuI、CuCl、Cu2O 等难溶物可降低游离 Cu+ 浓度而稳定存在。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#2",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "25°C 时，已知 E°(Ag+/Ag) = 0.80 V，求 [Ag+] = 1.0×10−4 mol/L 时银电极的电极电势（其余按标准状态）。",
+    "options": [],
+    "answer": "E = E° + (0.0592/1)·lg[Ag+] = 0.80 + 0.0592×(−4) ≈ 0.563 V。",
+    "hint": "半反应 Ag+ + e− → Ag，还原态为 Ag（固相），用 Nernst 方程 E = E° + 0.0592 lg[Ag+]。",
+    "explanation": "对 Ag+ + e− ⇌ Ag(s)，n=1，Ag 为纯固体活度为 1。E = 0.80 + 0.0592 lg(10−4) = 0.80 − 0.2368 ≈ 0.563 V，比标准电势低，说明 Ag+ 浓度降低使氧化态还原能力下降。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#3",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在碱性介质中配平：CrO2− + ClO− → CrO4^2− + Cl−。",
+    "options": [],
+    "answer": "2CrO2− + 3ClO− + 2OH− → 2CrO4^2− + 3Cl− + H2O。",
+    "hint": "分别写氧化、还原半反应，用 OH−/H2O 配平氧、氢，再按电子数相等合并。",
+    "explanation": "氧化：CrO2− + 4OH− → CrO4^2− + 2H2O + 3e−（Cr 由 +3 到 +6，失 3e−）；还原：ClO− + H2O + 2e− → Cl− + 2OH−（Cl 由 +1 到 −1，得 2e−）。最小公倍数 6e−：×2 与 ×3 后相加得 2CrO2− + 8OH− + 3ClO− + 3H2O → 2CrO4^2− + 4H2O + 3Cl− + 6OH−，整理即得 2CrO2− + 3ClO− + 2OH− → 2CrO4^2− + 3Cl− + H2O。检查：Cr、Cl、O（左 4+3+2=9，右 8+1=9）、H（左 2，右 2）、电荷（左 −2−3−2=−7，右 −4−3=−7）均守恒。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#4",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 2,
+    "type": "short",
+    "question": "原电池与电解池的“正极/负极”“阳极/阴极”如何对应？写出各自电极上发生的半反应类型。",
+    "options": [],
+    "answer": "原电池：负极=阳极，发生氧化；正极=阴极，发生还原（自发反应，化学能→电能）。电解池：阳极（接电源正极）发生氧化，阴极（接电源负极）发生还原（非自发，电能→化学能）。",
+    "hint": "“阳氧化、阴还原”是共同记忆；关键是电源极性与电池极性的区别。",
+    "explanation": "无论原电池还是电解池，阳极都是发生氧化的电极、阴极都是发生还原的电极。原电池中负极即阳极（活泼金属失去电子）、正极即阴极（如 Cu2+ 得电子）；电解池中阳极接外电源正极，被强制氧化（活性阳极自身溶解，或惰性电极上阴离子放电），阴极接外电源负极被强制还原。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#1",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 2,
+    "type": "short",
+    "question": "命名 K3[Fe(CN)6]，指出其中的中心离子、配体、配位原子与配位数。",
+    "options": [],
+    "answer": "六氰合铁(III)酸钾。中心离子 Fe3+，配体 CN−（配位原子 C），配位数 6；外界为 K+（3 个）。",
+    "hint": "先写外界名，内界按“配体数+配体名+中心离子(氧化数)”命名；CN− 通常以 C 配位。",
+    "explanation": "内界为 [Fe(CN)6]3−，Fe 的氧化数：6×(−1) + x = −3 → x = +3。命名“六氰合铁(III)酸钾”（配位数用“六”、配体为氰、中心铁为 +3 价、外界钾离子）。整个配合物电中性需 3 个 K+，故化学式为 K3[Fe(CN)6]。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#2",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用晶体场理论写出 [Fe(H2O)6]2+ 与 [Fe(CN)6]4− 的 d 电子排布（八面体场）、未成对电子数与磁性差异，并说明高低自旋原因。",
+    "options": [],
+    "answer": "两者中心均为 Fe2+（d6）。[Fe(H2O)6]2+：H2O 为弱场，高自旋 t2g4 eg2，4 个未成对电子，顺磁性（μ≈√24≈4.9 BM）；[Fe(CN)6]4−：CN− 为强场，低自旋 t2g6，0 个未成对电子，抗磁性。原因：CN− 分裂能 Δo 大于成对能 P，而 H2O 的 Δo 小于 P。",
+    "hint": "八面体 d6 有高自旋与低自旋两种；配体场强顺序与水/氰的强弱对比。",
+    "explanation": "d6 在八面体场：高自旋为 t2g4 eg2（4 个单电子），低自旋为 t2g6（全成对）。H2O 位于光谱化学序列较弱位置（Δo 较小），电子优先分占 eg，成高自旋；CN− 是强场配体，Δo 大，电子宁愿成对占据 t2g，成为低自旋抗磁配合物。两者颜色也不同（浅绿/浅黄至近无色）。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#3",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列配合物中，在水溶液中通常最可能呈现无色（无明显 d–d 跃迁）的是：",
+    "options": [
+      "A. [Cu(NH3)4]2+",
+      "B. [Ni(H2O)6]2+",
+      "C. [Fe(CN)6]3−",
+      "D. [Zn(NH3)4]2+"
+    ],
+    "answer": "D",
+    "hint": "颜色通常来自未充满 d 轨道上的 d–d 跃迁；d10 无此跃迁。",
+    "explanation": "Zn2+ 为 d10（d 轨道全充满），不存在 d–d 跃迁，[Zn(NH3)4]2+ 无色。Cu2+（d9）蓝色、Ni2+（d8）绿色、Fe3+（d5，CN− 配位 d–d 允许且颜色深黄）均有可见区吸收。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#4",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 3,
+    "type": "short",
+    "question": "请用平衡耦合法解释：AgCl 能溶于氨水，向所得溶液中加入 KI 又会重新产生黄色沉淀。",
+    "options": [],
+    "answer": "AgCl 溶解平衡 AgCl(s) ⇌ Ag+ + Cl−（Ksp≈1.8×10−10）与配位平衡 Ag+ + 2NH3 ⇌ [Ag(NH3)2]+（Kf 较大）耦合，总反应 AgCl + 2NH3 ⇌ [Ag(NH3)2]+ + Cl− 平衡常数 = Ksp·Kf 较大，故 AgCl 溶解。加入 KI 后，Ag+ 与 I− 生成更难溶的 AgI（Ksp≈8.3×10−17），使 [Ag+] 大幅降低，配离子解离、AgCl/AgI 沉淀转化，黄色 AgI 析出。",
+    "hint": "总反应 = 溶解 + 配位（或沉淀）；比较 Ksp 与 Kf 的大小。",
+    "explanation": "AgCl + 2NH3 ⇌ [Ag(NH3)2]+ + Cl− 的 K = Ksp(AgCl)·β2 ≈ 1.8×10−10 × 1.6×10^7 ≈ 2.9×10−3，数量级上能溶解一定量 AgCl（氨水浓度高时更明显）。加 KI 后 Ag+ + I− → AgI↓（Ksp 极小），[Ag+] 被压低，银氨配离子解离提供 Ag+，总反应 AgCl + I− → AgI + Cl− 的 K = Ksp(AgCl)/Ksp(AgI) ≈ 2×10^6，故转化彻底，AgI 黄色沉淀生成。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#1",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 2,
+    "type": "short",
+    "question": "分别写出 NaNO3、Cu(NO3)2、AgNO3 受热分解的化学方程式，并归纳硝酸盐热分解的三类规律。",
+    "options": [],
+    "answer": "2NaNO3 → 2NaNO2 + O2↑；2Cu(NO3)2 → 2CuO + 4NO2↑ + O2↑；2AgNO3 → 2Ag + 2NO2↑ + O2↑。规律：①活泼金属（K、Na、Ca 等）硝酸盐 → 亚硝酸盐 + O2；②较不活泼金属（Mg–Cu 等）→ 氧化物 + NO2 + O2；③更不活泼金属（Hg、Ag 等）→ 金属单质 + NO2 + O2。",
+    "hint": "按阳离子的极化能力（金属活动性）分类：“亚硝酸盐 → 氧化物 → 单质”。",
+    "explanation": "硝酸盐热分解产物取决于阳离子碱性/极化能力：活泼金属阳离子极化能力弱，只能使硝酸根部分还原为亚硝酸根并放氧；Mg–Cu 的阳离子极化能力强，使硝酸根分解为氧化物 + NO2 + O2；Ag、Hg 的阳离子极化能力更强（且对应氧化物不稳定），分解到金属单质。注意碱金属硝酸盐分解温度较高（如 NaNO3 需加热到约 380°C 以上）。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#2",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 H3PO3，下列说法正确的是：",
+    "options": [
+      "A. 它是三元酸，可与 3 个 NaOH 完全中和",
+      "B. 它是二元酸，因为只有两个与氧相连的 H 可电离",
+      "C. 它是一元酸",
+      "D. 它是强酸（K1 > 1）"
+    ],
+    "answer": "B",
+    "hint": "画出 H3PO3 结构：P 上 1 个 P–H、2 个 P–OH；只有 O–H 可电离。",
+    "explanation": "H3PO3（亚磷酸）结构为 HPO(OH)2，P 上有一个 P–H 键，其中的 H 不解离；只有 2 个 O–H 上的 H 可电离，故为二元中强酸。H3PO2（次磷酸）结构 H2PO(OH)，为一元酸。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#3",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 2,
+    "type": "short",
+    "question": "实验室能否用 NaI 与浓硫酸反应制取 HI？为什么？应改用哪种酸？",
+    "options": [],
+    "answer": "不能。浓硫酸有强氧化性，会将生成的 HI 氧化为 I2：2HI + H2SO4(浓) → I2 + SO2 + 2H2O，得不到纯净 HI。应改用难挥发、非氧化性的浓磷酸（H3PO4）与 NaI 反应制取 HI。",
+    "hint": "比较 H2SO4 与 HI 的氧化还原性：H2SO4 能把 I− 氧化。",
+    "explanation": "由电极电势，E°(SO4^2−/SO2)≈0.17 V，E°(I2/I−)≈0.54 V，看似 SO4^2− 不能氧化 I−，但浓硫酸条件下 H+ 与 SO4^2− 的还原电势升高、且反应生成 SO2 逸出推动，实际浓 H2SO4 能氧化 HI 为 I2。同理 HBr 也不能用浓硫酸干燥/制备，而用较浓磷酸可避免氧化（磷酸无氧化性且难挥发）。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#4",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 3,
+    "type": "short",
+    "question": "什么是惰性电子对效应？请以 Pb 和 Bi 为例说明其对价态稳定性的影响。",
+    "options": [],
+    "answer": "惰性电子对效应：p 区较重元素（第 5、6 周期）最外层的 ns2 电子对因相对论收缩与屏蔽不完全而较难参与成键，使“ns2 保留”的低价态比最高价态更稳定。Pb 的 Pb(II) 比 Pb(IV) 稳定（PbO2 为强氧化剂）；Bi 的 Bi(III) 比 Bi(V) 稳定（NaBiO3 为强氧化剂）。",
+    "hint": "关键词：第 6 周期、ns2 惰性、低价态稳定、高价态强氧化性。",
+    "explanation": "第 6 周期 p 区元素的 6s2 电子因相对论效应（s 轨道收缩）能量降低、难以参与成键；同时 d/f 电子的屏蔽不完全使 6p 电子更易参与成键，结果 +2/+3 价稳定，+4/+5 价不稳定且具有强氧化性。例如 PbO2、NaBiO3 都能将 Mn2+ 氧化为 MnO4−，这是“高价态强氧化性”的典型。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#1",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出 KMnO4 在酸性、中性（或弱碱性）、强碱性介质中与还原剂作用时的主要还原产物（以锰的物种表示），并配平酸性介质中 MnO4− 与 C2O4^2− 的反应。",
+    "options": [],
+    "answer": "酸性：Mn2+；中性/弱碱性：MnO2；强碱性：MnO4^2−。酸性反应：2MnO4− + 5C2O4^2− + 16H+ → 2Mn2+ + 10CO2↑ + 8H2O。",
+    "hint": "介质酸度决定 Mn 的还原产物价态；配平时注意电荷守恒。",
+    "explanation": "酸性条件下 MnO4− 半反应：MnO4− + 8H+ + 5e− → Mn2+ + 4H2O（E°≈1.51 V，强氧化剂）；中/弱碱性：MnO4− + 2H2O + 3e− → MnO2 + 4OH−；强碱性可只还原到 MnO4^2−（MnO4− + e− → MnO4^2−）。与草酸根（C2O4^2− → 2CO2 + 2e−）配平，电子数 10：2×5e− 与 5×2e−，得 2MnO4− + 5C2O4^2− + 16H+ → 2Mn2+ + 10CO2 + 8H2O（O：左 8+20=28，右 2×4? Mn2+无O，10CO2=20 O，8H2O=8 O → 28 ✓；H：16 / 16 ✓；电荷：左 −2−10+16=+4，右 2×(+2)=+4 ✓）。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#2",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 Fe3+ 与 I− 反应的离子方程式，并用标准电极电势判断其能否自发进行。",
+    "options": [],
+    "answer": "2Fe3+ + 2I− → 2Fe2+ + I2。E°(Fe3+/Fe2+)≈0.77 V，E°(I2/I−)≈0.54 V，E°cell≈0.23 V > 0，自发。",
+    "hint": "Fe3+ 作氧化剂（还原为 Fe2+），I− 作还原剂（氧化为 I2）；比较两个电对的 E°。",
+    "explanation": "正极：2Fe3+ + 2e− → 2Fe2+，E°=0.77 V；负极：2I− → I2 + 2e−，E°(I2/I−)=0.54 V。E°cell=0.77−0.54=0.23 V>0，ΔG°<0，反应自发。这也是碘量法中 Fe3+ 干扰 I− 滴定的原因；可用 F− 将 Fe3+ 配位掩蔽以降低其电位。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#3",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Cu2+ 与过量 I− 反应生成什么？为什么没有 CuI2？写出离子方程式并解释沉淀的作用。",
+    "options": [],
+    "answer": "2Cu2+ + 4I− → 2CuI↓(白) + I2。Cu(I) 不稳定易歧化，也不存在稳定的 CuI2；生成的 CuI 难溶，降低游离 Cu+ 浓度，使 Cu2+ 被 I− 还原生成 Cu+ 后立即以 CuI 沉淀析出，同时 I− 被氧化为 I2。",
+    "hint": "从 Cu+ 的歧化与 CuI 的 Ksp 很小两方面说明。",
+    "explanation": "Cu2+ 与 I− 反应：2Cu2+ + 4I− → 2CuI↓ + I2（白色沉淀，溶液因 I2 呈棕色，可加 S2O3^2− 褪色）。若生成 CuI2，则 Cu2+ 被还原为 Cu+，而 Cu+ 在水中歧化（2Cu+ → Cu2+ + Cu），CuI2 不稳定。CuI 的 Ksp 极小，把 Cu+ “锁定”为固体，抑制歧化并推动反应进行；定量上析出的 I2 可用硫代硫酸钠滴定，是碘量法测铜的基础。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#4",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "水溶液中 Co3+ 很不稳定（能把水氧化），但 [Co(NH3)6]3+ 却能稳定存在，原因是：",
+    "options": [
+      "A. Co3+ 与 NH3 形成沉淀",
+      "B. NH3 配位降低了 Co3+/Co2+ 的电极电势，使 Co(III) 配合物稳定",
+      "C. NH3 是还原剂，把 Co3+ 还原为 Co2+",
+      "D. [Co(NH3)6]3+ 中 Co 变成 Co2+"
+    ],
+    "answer": "B",
+    "hint": "配位化学中的“配位稳定高价态”：NH3 强场、与 Co3+ 结合强，使氧化还原电势改变。",
+    "explanation": "Co3+ 配合物中配位场强、配位键稳定，配位能大幅稳定氧化态；[Co(NH3)6]3+ 的 Co(III)/Co(II) 还原电势比水合离子低得多（更难被还原），且对水的氧化动力学慢，故稳定存在。NH3 在常温配合物中不被氧化为 Co2+，故 C 错误。配位改变电极电势还能用 E 与 Kf 的关系定量描述（相同配体时，配合物总生成常数大者高价态更稳定）。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#5",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设计两种实验方法区分 Fe2+ 与 Fe3+ 溶液，写出现象与相关离子方程式。",
+    "options": [],
+    "answer": "① 加 KSCN 溶液：Fe3+ 变血红色（[Fe(SCN)]2+），Fe2+ 无明显变化；② 加 NaOH 溶液：Fe2+ 生成白色沉淀迅速变灰绿最后变红棕色（Fe(OH)2 被氧化为 Fe(OH)3），Fe3+ 直接生成红棕色 Fe(OH)3 沉淀；也可用 K3[Fe(CN)6]（Fe2+ 生成滕氏蓝）或 K4[Fe(CN)6]（Fe3+ 生成普鲁士蓝）区分。",
+    "hint": "从配位显色与氢氧化物颜色两方面设计。",
+    "explanation": "KSCN 是 Fe3+ 的特征检验（血红色配合物），对 Fe2+ 不灵敏（若加氧化剂可先氧化再检验）。NaOH：Fe(OH)2 白色且易被空气中 O2 氧化，颜色变化“白→绿→红棕”；Fe(OH)3 直接红棕。铁氰化钾/亚铁氰化钾分别与 Fe2+/Fe3+ 生成特征蓝色沉淀，灵敏且特异。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#1",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某放射性核素的半衰期为 6 小时。经过 24 小时后，剩余的放射性核素占初始量的比例是多少？",
+    "options": [],
+    "answer": "24/6 = 4 个半衰期，剩余 (1/2)^4 = 1/16 = 6.25%。",
+    "hint": "每过一个半衰期剩一半。",
+    "explanation": "t1/2 = 6 h，经过 4 个半衰期：N/N0 = (1/2)^4 = 1/16 = 6.25%。半衰期由核种类决定，属于核过程，通常不受温度、压力、化学状态影响（放射性活度 A=λN 才会随化学环境中的原子数变化而变，但衰变速率常数不变）。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#2",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 14C 的 β− 衰变方程，并指出 β− 粒子的来源。为什么 14C 测年只适用于数万年内样品？",
+    "options": [],
+    "answer": "14C → 14N + β− + 反中微子（质量数 14 不变，Z 由 6 增至 7）。β− 粒子来自核内中子转化为质子：n → p + e− + 反中微子，并非来自核外电子。测年适用范围受半衰期约 5730 年限制：约 5–6 万年后剩余量不足 1%，难以测准。",
+    "hint": "A 守恒、Z 守恒；半衰期约 5730 年。",
+    "explanation": "14C 的 β− 衰变：14C → 14N + e− + ν̄e。测年假设：样品与大气交换时 14C/12C 比例恒定；埋藏后不再交换，14C 按一级衰变减少；据此由残留比例反推年代。由于 t1/2≈5730 年，约 5–6 个半衰期后残留低于初始的约 1%，测量误差大，故通常用于几万年内的样品；更老样品需用其他更长半衰期的方法（如 40K-40Ar、14C 加速器质谱可略扩展，但原理相同）。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#3",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 3,
+    "type": "short",
+    "question": "一氧化碳中毒的分子机制是什么？为什么它与血红蛋白的结合比氧气更“致命”？",
+    "options": [],
+    "answer": "CO 与血红蛋白中血红素的 Fe(II) 配位结合，与 O2 竞争同一结合位点；CO 与 Fe(II) 的结合亲和力远高于 O2（约数百倍），且 CO 结合后稳定 R 态，使血红蛋白不能携氧并影响氧的释放，导致组织缺氧。同时 CO 也抑制线粒体细胞色素 c 氧化酶，阻碍细胞呼吸。",
+    "hint": "从 Fe(II) 的配位位点竞争、构象（R 态）与 CO 的毒性两方面说明。",
+    "explanation": "血红蛋白氧合是 Fe(II) 的空配位位点与 O2 的可逆配位；CO 占据同一位置，结合常数约为 O2 的 200–250 倍，且促血红蛋白构象趋向高亲和 R 态，使氧合曲线左移、组织释氧受阻。高浓度 CO 还抑制细胞色素 c 氧化酶，抑制氧化磷酸化。治疗为立即脱离环境、吸氧（高浓度 O2 或高压氧）以竞争置换 CO。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#4",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 3,
+    "type": "short",
+    "question": "铅中毒的分子机制有哪些？为什么螯合剂（如 EDTA、DMSA）可用于治疗？",
+    "options": [],
+    "answer": "Pb2+ 与 Ca2+ 半径/电荷相似，干扰 Ca2+ 信号与神经发育；与蛋白巯基结合抑制酶；抑制血红素合成途径中的 ALA 脱水酶和亚铁螯合酶；影响骨代谢（替代 Ca2+沉淀于骨）。螯合剂如 EDTA、DMSA 提供多个配位原子（N、O 或 S），与 Pb2+ 形成稳定水溶性配合物经尿排出，降低游离 Pb2+ 浓度、促其从组织解离；但需注意金属选择性与必要元素（Zn、Ca）的流失。",
+    "hint": "从 Pb2+ 模拟 Ca2+/Zn2+、结合巯基、血红素合成抑制，以及螯合配位原理作答。",
+    "explanation": "铅对巯基高亲和，抑制 ALAD（ALA 脱水酶）与亚铁螯合酶，导致血红素合成障碍、贫血；Pb2+ 结构上类似 Ca2+，可竞争钙结合位点、损伤神经与骨骼。螯合剂如 CaNa2EDTA（六齿配体）、DMSA（二巯基丁二酸，多个 -SH/羧基）与 Pb2+ 形成稳定水溶性螯合物排出。治疗时监测肾功能并补充锌等，避免“再分布”与必需金属流失。"
+  }
+]

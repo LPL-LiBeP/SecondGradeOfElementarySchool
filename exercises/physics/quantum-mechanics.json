@@ -1,0 +1,542 @@
+[
+  {
+    "id": "physics/quantum-mechanics/wave-function#1",
+    "node": "physics/quantum-mechanics/wave-function",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于波函数 $\\psi(\\mathbf r,t)$ 的统计诠释，下列说法正确的是：",
+    "options": [
+      "A. $|\\psi|$ 是在 $\\mathbf r$ 附近发现粒子的概率密度",
+      "B. $|\\psi|^2$ 是概率密度，$\\psi$ 本身是概率幅，测量时必然在局域点发现粒子",
+      "C. $\\psi$ 是可以直接测量的物质波振幅，电子像水波一样在空间摊开",
+      "D. 归一化后 $\\psi$ 完全确定，整体相位 $e^{i\\alpha}$ 的改变会改变物理结果"
+    ],
+    "answer": "B",
+    "hint": "Born 规则：概率密度是模方；整体相位不影响概率密度。",
+    "explanation": "Born 规则给出概率密度 $\\rho=|\\psi|^2$，故 A 错、B 对。$\\psi$ 是复值概率幅，不是可直接测量的经典物质波场；测量电子总会在某个局域点发现它，$|\\psi|^2$ 只给出该点的概率密度，因此 C 错。归一化只把 $\\psi$ 确定到整体相位，$\\psi$ 与 $e^{i\\alpha}\\psi$ 给出相同的所有概率，D 错；但不同态之间的相对相位会影响干涉。"
+  },
+  {
+    "id": "physics/quantum-mechanics/wave-function#2",
+    "node": "physics/quantum-mechanics/wave-function",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一维态 $\\psi(x)=A e^{-|x|/a}$（$a>0$）。求归一化常数 $A$，并求粒子出现在 $|x|<a$ 内的概率。",
+    "options": [],
+    "answer": "$A=\\frac{1}{\\sqrt a}$，$P(|x|<a)=1-e^{-2}\\approx0.865$",
+    "hint": "$|\\psi|^2$ 是偶函数，先对 $x\\ge0$ 积分再乘 2。",
+    "explanation": "归一化：$1=A^2\\int_{-\\infty}^{\\infty}e^{-2|x|/a}dx=2A^2\\int_0^{\\infty}e^{-2x/a}dx=A^2 a$，故 $A=a^{-1/2}$。概率 $P=\\int_{-a}^{a}\\frac1a e^{-2|x|/a}dx=\\frac2a\\int_0^a e^{-2x/a}dx=1-e^{-2}\\approx0.865$。注意归一化确定的是 $|A|$，整体相位仍不影响物理结果。"
+  },
+  {
+    "id": "physics/quantum-mechanics/wave-function#3",
+    "node": "physics/quantum-mechanics/wave-function",
+    "difficulty": 3,
+    "type": "short",
+    "question": "势能 $V(\\mathbf r)$ 不显含时间。解释为什么定态 $\\psi(\\mathbf r,t)=\\phi(\\mathbf r)e^{-iEt/\\hbar}$ 的概率密度不随时间变化；若 $\\psi$ 是若干个不同能量定态的叠加，概率密度又如何随时间变化？",
+    "options": [],
+    "answer": "单个定态：$|\\psi|^2=|\\phi|^2$，相位模为 1，故不随时间变化；叠加态：$|\\psi|^2$ 含以 $(E_m-E_n)/\\hbar$ 振荡的干涉项，一般随时间变化（拍频）。",
+    "hint": "写出叠加态 $\\psi=\\sum_n c_n\\phi_n e^{-iE_nt/\\hbar}$ 后展开 $|\\psi|^2$。",
+    "explanation": "定态中 $|\\psi|^2=|\\phi|^2|e^{-iEt/\\hbar}|^2=|\\phi|^2$ 与 $t$ 无关，所以称“定态”，只有波函数的整体相位在转。对叠加态 $\\psi=\\sum_n c_n\\phi_n e^{-iE_nt/\\hbar}$，$|\\psi|^2=\\sum_n|c_n|^2|\\phi_n|^2+2\\mathrm{Re}\\sum_{m<n}c_m^*c_n\\phi_m^*\\phi_n e^{i(E_m-E_n)t/\\hbar}$；只要存在两个不同能量且都有非零权重，交叉项就以角频率 $|E_m-E_n|/\\hbar$ 振荡，概率密度不再定常。这也说明分离变量 $e^{-iEt/\\hbar}$ 只对能量本征态成立，一般含时解是定态的叠加。"
+  },
+  {
+    "id": "physics/quantum-mechanics/wave-function#4",
+    "node": "physics/quantum-mechanics/wave-function",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从含时 Schrödinger 方程 $i\\hbar\\partial_t\\psi=-\\frac{\\hbar^2}{2m}\\nabla^2\\psi+V\\psi$（$V$ 为实数）出发，证明 $\\rho=\\psi^*\\psi$ 满足连续性方程 $\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$，其中 $\\mathbf j=\\frac{\\hbar}{2mi}(\\psi^*\\nabla\\psi-\\psi\\nabla\\psi^*)$。由此说明总概率守恒需要什么条件。",
+    "options": [],
+    "answer": "见解析；总概率守恒要求 $\\psi$ 在无穷远足够快衰减（归一化且边界概率流为零）。",
+    "hint": "用 $\\psi^*$ 乘原方程，取其复共轭后用 $\\psi$ 乘，两式相减。",
+    "explanation": "原方程乘 $\\psi^*$ 得 $i\\hbar\\psi^*\\partial_t\\psi=-\\frac{\\hbar^2}{2m}\\psi^*\\nabla^2\\psi+V|\\psi|^2$。取复共轭（$V$ 实）得 $-i\\hbar\\psi\\partial_t\\psi^*=-\\frac{\\hbar^2}{2m}\\psi\\nabla^2\\psi^*+V|\\psi|^2$。第一式减第二式：$i\\hbar\\partial_t(\\psi^*\\psi)=-\\frac{\\hbar^2}{2m}\\nabla\\cdot(\\psi^*\\nabla\\psi-\\psi\\nabla\\psi^*)$。两边除以 $i\\hbar$ 并整理即得 $\\partial_t\\rho+\\nabla\\cdot\\mathbf j=0$，其中 $\\mathbf j$ 如题所给。对全空间积分并用散度定理，$\\frac{d}{dt}\\int|\\psi|^2d^3r=-\\oint\\mathbf j\\cdot d\\mathbf S$；若 $\\psi$ 为平方可积且无穷远衰减足够快，使边界面积分趋于零，则总概率守恒，归一化不随时间改变。"
+  },
+  {
+    "id": "physics/quantum-mechanics/wave-function#5",
+    "node": "physics/quantum-mechanics/wave-function",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：“$\\Delta x\\Delta p_x\\ge\\hbar/2$ 是因为测量仪器不够精确、测量会扰动粒子；而 $\\Delta E\\Delta t\\gtrsim\\hbar$ 中的 $\\Delta t$ 就是进行一次能量测量所需的时间。”",
+    "options": [],
+    "answer": "说法错误。前者的 $\\Delta$ 是同一量子态下重复测量结果的标准差，源于态本身的波动结构与 $[\\hat x,\\hat p]=i\\hbar$，与仪器精度无关；$\\Delta t$ 不是时间测量误差，标准量子力学中没有时间算符，它应理解为状态变化、衰变或跃迁的特征时间尺度。",
+    "hint": "从“同态重复测量的统计标准差”和“时间不是可观测量”两点辨析。",
+    "explanation": "不确定性关系中的 $\\Delta A=\\sqrt{\\langle \\hat A^2\\rangle-\\langle\\hat A\\rangle^2}$ 是状态本身的统计标准差：对大量相同制备的副本重复测量，结果围绕期望值展宽；即使使用理想仪器也成立。它来自 $[\\hat A,\\hat B]$ 与 Cauchy–Schwarz 不等式，例如 $[\\hat x,\\hat p_x]=i\\hbar$ 给出 $\\Delta x\\Delta p_x\\ge\\hbar/2$，本质上是波函数在坐标空间与动量空间之间的傅里叶互补性。反之，说法把 $\\Delta$ 当成仪器误差，是错误的物理解释。至于能量-时间关系，时间在标准量子力学中不是厄米算符，不存在与 $\\hat H$ 构成对易关系的“时间算符”；$\\Delta t$ 只能定义为状态显著改变、寿命或跃迁过程的特征时间，因此 $\\Delta E\\Delta t\\gtrsim\\hbar$ 是能级宽度与寿命关系（或跃迁速率）的半定量表述，不能与 $\\Delta x\\Delta p_x$ 完全平行地理解。"
+  },
+  {
+    "id": "physics/quantum-mechanics/operators#1",
+    "node": "physics/quantum-mechanics/operators",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于厄米算符（可观测量）的性质，下列说法错误的是：",
+    "options": [
+      "A. 本征值均为实数",
+      "B. 属于不同本征值的本征矢相互正交",
+      "C. 本征矢可以构成完备正交基，用来展开任意态",
+      "D. 任意两个不同的可观测量都有共同本征态，因而可以同时确定"
+    ],
+    "answer": "D",
+    "hint": "对易关系决定是否能同时确定。",
+    "explanation": "厄米算符 $\\hat A^\\dagger=\\hat A$ 保证本征值为实数、不同本征值的本征矢正交，并可取完备正交本征基（谱定理），故 A、B、C 均正确。D 错：两个厄米算符有共同本征基当且仅当它们对易；$\\hat x$ 与 $\\hat p_x$ 满足 $[\\hat x,\\hat p_x]=i\\hbar\\ne 0$，不能同时有确定值，只有 $[\\hat L^2,\\hat L_z]=0$ 这类对易算符才可同时对角化。"
+  },
+  {
+    "id": "physics/quantum-mechanics/operators#2",
+    "node": "physics/quantum-mechanics/operators",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么量子力学中可观测量要对应线性厄米算符？厄米性带来哪些关键性质，使概率诠释得以自洽？",
+    "options": [],
+    "answer": "测量结果必须为实数：任意态下期望值 $\\langle\\psi|\\hat A|\\psi\\rangle$ 为实等价于 $\\hat A=\\hat A^\\dagger$；线性保证叠加原理。厄米性带来实本征值、不同本征值本征矢正交、完备本征基，使任意态可按本征态展开且展开系数模方和为 1。",
+    "hint": "从“期望值必须为实数”和“本征基完备性”两方面回答。",
+    "explanation": "经典测量结果是实数，量子的统计平均 $\\langle A\\rangle=\\langle\\psi|\\hat A|\\psi\\rangle$ 也应为实数；若 $\\hat A^\\dagger=\\hat A$，则 $\\langle A\\rangle^*=\\langle\\psi|\\hat A^\\dagger|\\psi\\rangle=\\langle A\\rangle$，反之用极化恒等式可证对所有 $\\psi$ 期望值为实蕴含 $\\hat A$ 厄米。线性保证 $\\hat A(\\alpha|\\psi_1\\rangle+\\beta|\\psi_2\\rangle)$ 与叠加原理相容。厄米算符有实谱、不同本征值本征矢正交且本征矢完备，于是任意归一态可展开 $|\\psi\\rangle=\\sum_i c_i|a_i\\rangle$，概率 $|c_i|^2$ 求和为 1，期望值 $\\sum_i a_i|c_i|^2=\\langle\\psi|\\hat A|\\psi\\rangle$；若没有厄米性，谱可能为复数、本征矢未必完备，概率诠释就失去基础。"
+  },
+  {
+    "id": "physics/quantum-mechanics/operators#3",
+    "node": "physics/quantum-mechanics/operators",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "厄米算符 $\\hat A$ 满足 $\\hat A|a_1\\rangle=a|a_1\\rangle$、$\\hat A|a_2\\rangle=-a|a_2\\rangle$（$a>0$，$|a_1\\rangle$、$|a_2\\rangle$ 正交归一）。体系处于 $|\\psi\\rangle=\\frac{1}{\\sqrt3}|a_1\\rangle+i\\sqrt{\\frac23}|a_2\\rangle$。求测得 $a$、$-a$ 的概率及 $\\langle A\\rangle$。",
+    "options": [],
+    "answer": "$P(a)=\\frac13$，$P(-a)=\\frac23$，$\\langle A\\rangle=-\\frac a3$",
+    "hint": "概率等于展开系数模方；期望值可用概率加权。",
+    "explanation": "由 $|a_1\\rangle,|a_2\\rangle$ 正交归一，$c_1=\\langle a_1|\\psi\\rangle=1/\\sqrt3$，概率 $P(a)=|c_1|^2=1/3$；$c_2=\\langle a_2|\\psi\\rangle=i\\sqrt{2/3}$，$P(-a)=|c_2|^2=2/3$。归一性 $1/3+2/3=1$。$\\langle A\\rangle=P(a)a+P(-a)(-a)=a/3-2a/3=-a/3$，也可直接算 $\\langle\\psi|\\hat A|\\psi\\rangle$。注意 $c_2$ 的相位不进入概率，但会进入干涉物理量。"
+  },
+  {
+    "id": "physics/quantum-mechanics/operators#4",
+    "node": "physics/quantum-mechanics/operators",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“一个可观测量的期望值 $\\langle A\\rangle$ 就是单次测量最可能得到的结果；若体系原本处于 $\\hat A$ 的本征态，测量不会改变它，若不在本征态，测量后也仍保持原态。”",
+    "options": [],
+    "answer": "错误。期望值是大量相同制备体系上测量结果的统计平均，不是单次测量值，也一般不等于最可能值；理想测量后体系坍缩到所测本征值对应的本征子空间（非简并时即对应本征态），不再保持原态。",
+    "hint": "区分期望值、最可能值和单次测量结果；回顾测量假设。",
+    "explanation": "对 $|\\psi\\rangle=\\sum_i c_i|a_i\\rangle$，单次测量只得到某个本征值 $a_i$，概率 $|c_i|^2$；期望值 $\\langle A\\rangle=\\sum_i a_i|c_i|^2$ 是重复测量的统计平均，一般不等于概率最大的 $a_i$，也不一定等于某个本征值（例如两能级各以 $1/2$ 概率测得 $\\pm a$ 时期望值为 0，而 0 不是 $A$ 的本征值）。这正是“期望值不是最可能值、也不是算符自身的值”。测量假设还规定：若 $\\hat A$ 非简并，测得 $a_i$ 后态投影为 $|a_i\\rangle$（相差相位）；若简并，投影到对应本征子空间并按投影重新归一化，连续谱则需用归一化波包或 $\\delta$ 归一化处理。因此在非本征态上测量一般改变状态，不会保持原态；只有本来处于 $\\hat A$ 的本征态且测量其本征值时态才不改变。"
+  },
+  {
+    "id": "physics/quantum-mechanics/operators#5",
+    "node": "physics/quantum-mechanics/operators",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对不显含时间的厄米算符 $\\hat A$，从含时 Schrödinger 方程推导 Ehrenfest 定理 $\\frac{d}{dt}\\langle A\\rangle=\\frac{1}{i\\hbar}\\langle[\\hat A,\\hat H]\\rangle+\\langle\\frac{\\partial\\hat A}{\\partial t}\\rangle$，并据此给出 $\\hat A$ 为守恒量的条件。",
+    "options": [],
+    "answer": "见解析；$\\hat A$ 不显含时间且 $[\\hat A,\\hat H]=0$ 时 $\\langle A\\rangle$ 守恒。",
+    "hint": "对 $\\langle\\psi|\\hat A|\\psi\\rangle$ 求导，用 $i\\hbar\\partial_t|\\psi\\rangle=\\hat H|\\psi\\rangle$ 及其厄米共轭。",
+    "explanation": "设 $|\\psi(t)\\rangle$ 满足 $i\\hbar\\partial_t|\\psi\\rangle=\\hat H|\\psi\\rangle$。则 $\\frac d{dt}\\langle A\\rangle=(\\partial_t\\langle\\psi|)\\hat A|\\psi\\rangle+\\langle\\psi|\\partial_t\\hat A|\\psi\\rangle+\\langle\\psi|\\hat A(\\partial_t|\\psi\\rangle)$。由 $\\partial_t|\\psi\\rangle=\\frac{1}{i\\hbar}\\hat H|\\psi\\rangle=-\\frac{i}{\\hbar}\\hat H|\\psi\\rangle$，取共轭（$\\hat H$ 厄米）得 $\\partial_t\\langle\\psi|=\\frac{i}{\\hbar}\\langle\\psi|\\hat H$。代入前两项：$\\frac{i}{\\hbar}\\langle\\psi|\\hat H\\hat A|\\psi\\rangle-\\frac{i}{\\hbar}\\langle\\psi|\\hat A\\hat H|\\psi\\rangle=\\frac{i}{\\hbar}\\langle[\\hat H,\\hat A]\\rangle=\\frac{1}{i\\hbar}\\langle[\\hat A,\\hat H]\\rangle$。再加上显含时的 $\\langle\\partial_t\\hat A\\rangle$ 即得定理。若 $\\partial_t\\hat A=0$（不显含时间）且 $[\\hat A,\\hat H]=0$，则 $d\\langle A\\rangle/dt=0$，$\\langle A\\rangle$ 为守恒量；注意若 $\\hat A$ 显含时间，即使 $[\\hat A,\\hat H]=0$ 也未必守恒，必须同时满足两项。"
+  },
+  {
+    "id": "physics/quantum-mechanics/one-dim-potentials#1",
+    "node": "physics/quantum-mechanics/one-dim-potentials",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于一维无限深势阱（$0<x<L$，阱外 $V=\\infty$），下列说法正确的是：",
+    "options": [
+      "A. 基态能量为零，粒子可以静止在阱底",
+      "B. 阱壁处波函数的一阶导数也必须连续",
+      "C. 能级 $E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$，基态有零点能，$n$ 越大内部节点越多",
+      "D. 阱宽 $L\\to0$ 时能级间隔趋于零"
+    ],
+    "answer": "C",
+    "hint": "边界条件 $\\phi(0)=\\phi(L)=0$；无穷大势跃变处导数可以不连续。",
+    "explanation": "C 对：解定态方程并施加 $\\phi(0)=\\phi(L)=0$ 得 $\\phi_n=\\sqrt{2/L}\\sin(n\\pi x/L)$、$E_n=n^2\\pi^2\\hbar^2/(2mL^2)$，$n=1$ 的基态能量大于零（零点能），$n-1$ 是内部节点数。A 错：$E=0$ 时 $\\phi''=0$ 且边界条件迫使 $\\phi\\equiv0$，不能归一化。B 错：在 $V\\to\\infty$ 的跃变处只要求 $\\phi$ 连续（$\\phi=0$），$\\phi'$ 不需要连续；只有势能有限跃变处才要求 $\\phi'$ 连续。D 错：$E_n\\propto L^{-2}$，$L\\to0$ 时能级与间隔都发散；$L\\to\\infty$ 时间隔才趋于零。"
+  },
+  {
+    "id": "physics/quantum-mechanics/one-dim-potentials#2",
+    "node": "physics/quantum-mechanics/one-dim-potentials",
+    "difficulty": 2,
+    "type": "short",
+    "question": "简谐振子 $V=\\frac12m\\omega^2x^2$ 的能级为 $E_n=(n+\\frac12)\\hbar\\omega$。解释为什么能级等间距、零点能为何不为零，并说明升降算符 $\\hat a,\\hat a^\\dagger$ 在其中起什么作用。",
+    "options": [],
+    "answer": "因为哈密顿量可写成 $\\hat H=\\hbar\\omega(\\hat a^\\dagger\\hat a+\\frac12)$，升降算符每次改变能量 $\\hbar\\omega$；能谱有下界迫使存在最低态 $\\hat a|0\\rangle=0$，给出 $E_0=\\frac12\\hbar\\omega$；再由 $\\hat a^\\dagger$ 逐级激发得到等间距能谱。",
+    "hint": "$[\\hat H,\\hat a^\\dagger]=\\hbar\\omega\\hat a^\\dagger$，$[\\hat H,\\hat a]=-\\hbar\\omega\\hat a$；$\\hat a^\\dagger\\hat a$ 的本征值非负。",
+    "explanation": "由 $\\hat a=\\sqrt{\\frac{m\\omega}{2\\hbar}}(\\hat x+\\frac{i}{m\\omega}\\hat p)$、$[\\hat a,\\hat a^\\dagger]=1$，可直接验证 $\\hat H=\\hbar\\omega(\\hat a^\\dagger\\hat a+\\frac12)$。对易关系给出 $[\\hat H,\\hat a^\\dagger]=\\hbar\\omega\\hat a^\\dagger$、$[\\hat H,\\hat a]=-\\hbar\\omega\\hat a$，所以 $\\hat a^\\dagger$ 把能量升高 $\\hbar\\omega$，$\\hat a$ 降低 $\\hbar\\omega$。由于 $\\hat H=\\frac{\\hat p^2}{2m}+\\frac12m\\omega^2\\hat x^2\\ge0$，能谱有下界，必存在不能被继续降低的态，即 $\\hat a|0\\rangle=0$。用 $\\hat H=\\hbar\\omega(\\hat a^\\dagger\\hat a+\\frac12)$ 作用得 $E_0=\\frac12\\hbar\\omega$；再反复作用 $\\hat a^\\dagger$ 得 $E_n=(n+\\frac12)\\hbar\\omega$，相邻间隔恒为 $\\hbar\\omega$。零点能 $\\frac12\\hbar\\omega$ 正是 $\\hat x$ 与 $\\hat p$ 不对易、不能同时为零的结果。"
+  },
+  {
+    "id": "physics/quantum-mechanics/one-dim-potentials#3",
+    "node": "physics/quantum-mechanics/one-dim-potentials",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“有限深势阱越浅越窄，束缚态越少，但一维对称势阱可能一个束缚态也没有；另外，$E<V_0$ 的粒子不能进入势垒，所以透射系数严格为零。”",
+    "options": [],
+    "answer": "两点都错误。一维对称有限深势阱无论多浅多窄都至少存在一个束缚态（偶宇称）；束缚态总数有限。$E<V_0$ 时势垒内波函数指数衰减但不为零，透射系数 $T>0$，即量子隧穿。",
+    "hint": "有限深势阱的偶宇称超越方程总有小 $k$ 解；注意波函数在经典禁区不为零。",
+    "explanation": "有限深势阱的束缚态满足偶支 $k\\tan(ka)=\\kappa$ 与奇支 $-k\\cot(ka)=\\kappa$，其中 $k=\\sqrt{2mE}/\\hbar$、$\\kappa=\\sqrt{2m(V_0-E)}/\\hbar$、阱宽 $2a$。偶支方程在 $k\\to0$ 时左右两侧均趋于 0，交点总存在，故一维对称势阱至少有一个（偶宇称）束缚态。束缚态数目有限，因为 $E<V_0$ 使 $k$ 有上界，能穿过条件 $k$ 的支只有有限个；势阱越浅越窄，束缚态越少，最后一个束缚态越靠近阱顶，波函数向阱外延伸越远。至于透射：对 $E<V_0$，势垒内解为指数衰减的实组合，波函数并不恒为零；在有限宽势垒下匹配后 $T\\approx\\frac{16E(V_0-E)}{V_0^2}e^{-2\\kappa a}>0$。这正是量子隧穿，能量守恒下仍可穿透；$E>V_0$ 时也仍有反射，并在共振条件下可出现 $T=1$。"
+  },
+  {
+    "id": "physics/quantum-mechanics/one-dim-potentials#4",
+    "node": "physics/quantum-mechanics/one-dim-potentials",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从一维无限深势阱的定态方程 $-\\frac{\\hbar^2}{2m}\\phi''=E\\phi$（$0<x<L$）与边界条件 $\\phi(0)=\\phi(L)=0$ 出发，推导允许的能量 $E_n$ 与归一化本征函数 $\\phi_n$，并说明为什么 $E=0$ 不是允许的能量。",
+    "options": [],
+    "answer": "$\\phi_n(x)=\\sqrt{\\frac2L}\\sin\\frac{n\\pi x}{L}$，$E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$，$n=1,2,\\dots$；$E=0$ 时通解为线性函数，边界条件迫使 $\\phi\\equiv0$，无法归一化。",
+    "hint": "令 $k=\\sqrt{2mE}/\\hbar$，通解 $A\\sin kx+B\\cos kx$，用两端边界条件。",
+    "explanation": "在阱内 $V=0$，令 $k=\\sqrt{2mE}/\\hbar>0$，通解 $\\phi=A\\sin kx+B\\cos kx$。$\\phi(0)=0$ 给出 $B=0$；$\\phi(L)=A\\sin kL=0$。非平凡解要求 $A\\ne0$，故 $kL=n\\pi$（$n=1,2,\\dots$；$n=0$ 给出 $\\phi\\equiv0$ 舍去）。于是 $E_n=\\frac{\\hbar^2k_n^2}{2m}=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$，$\\phi_n=A\\sin(n\\pi x/L)$；由 $\\int_0^L|\\phi_n|^2dx=|A|^2L/2=1$ 得 $A=\\sqrt{2/L}$，即归一化形式（相差整体相位）。若 $E=0$，方程化为 $\\phi''=0$，通解 $\\phi=Cx+D$，$\\phi(0)=0\\Rightarrow D=0$，$\\phi(L)=0\\Rightarrow C=0$，只能得到零解，不能归一化，所以 $E=0$ 不是允许态；最低允许能量 $E_1>0$ 即零点能。"
+  },
+  {
+    "id": "physics/quantum-mechanics/one-dim-potentials#5",
+    "node": "physics/quantum-mechanics/one-dim-potentials",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "电子能量 $E=1.0\\,\\mathrm{eV}$，入射到高 $V_0=2.0\\,\\mathrm{eV}$、宽 $a=0.50\\,\\mathrm{nm}$ 的矩形势垒。取 $T\\approx\\frac{16E(V_0-E)}{V_0^2}e^{-2\\kappa a}$，其中 $\\kappa=\\sqrt{2m(V_0-E)}/\\hbar$。用 $m_ec^2=0.511\\,\\mathrm{MeV}$、$\\hbar c=197.3\\,\\mathrm{eV\\cdot nm}$ 估算透射系数 $T$。",
+    "options": [],
+    "answer": "$T\\approx2.4\\times10^{-2}$（约 $2.4\\%$）",
+    "hint": "$\\kappa=\\sqrt{2m_ec^2(V_0-E)}/(\\hbar c)$，注意把能量单位统一为 eV、长度用 nm。",
+    "explanation": "先算 $\\kappa$：$\\kappa=\\frac{\\sqrt{2m_ec^2(V_0-E)}}{\\hbar c}=\\frac{\\sqrt{2\\times0.511\\times10^6\\,\\mathrm{eV}\\times1.0\\,\\mathrm{eV}}}{197.3\\,\\mathrm{eV\\cdot nm}}=\\frac{1011}{197.3}\\,\\mathrm{nm}^{-1}\\approx5.12\\,\\mathrm{nm}^{-1}$。于是 $2\\kappa a=2\\times5.12\\times0.50\\approx5.12$，$e^{-2\\kappa a}\\approx5.95\\times10^{-3}$。前因子 $\\frac{16E(V_0-E)}{V_0^2}=\\frac{16\\times1\\times1}{4}=4$，所以 $T\\approx4\\times5.95\\times10^{-3}\\approx2.4\\times10^{-2}$。可见即使 $E<V_0$，透射并不为零；$T$ 对势垒宽度 $a$ 呈指数敏感，这是扫描隧道显微镜和 $\\alpha$ 衰变能量敏感性的来源。"
+  },
+  {
+    "id": "physics/quantum-mechanics/angular-momentum#1",
+    "node": "physics/quantum-mechanics/angular-momentum",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "氢原子中电子的量子数 $(n,l,m)$ 取值满足：",
+    "options": [
+      "A. $n=1,2,\\dots$，$l=0,1,\\dots,n-1$，$m=-l,\\dots,l$",
+      "B. $n=1,2,\\dots$，$l=0,1,\\dots,n$，$m=-l,\\dots,l$",
+      "C. $n=0,1,\\dots$，$l=0,1,\\dots,n-1$，$m=0,\\dots,l$",
+      "D. $n=1,2,\\dots$，$l=1,2,\\dots,n$，$m=-l,\\dots,l$"
+    ],
+    "answer": "A",
+    "hint": "$n=n_r+l+1\\ge l+1$。",
+    "explanation": "$n=n_r+l+1$，$n_r=0,1,\\dots$，故 $l\\le n-1$，且 $l=0,1,\\dots,n-1$；对给定 $l$，$m=-l,-l+1,\\dots,l$ 共 $2l+1$ 个。B 允许 $l=n$，C 让 $n$ 从 0 开始且限制 $m\\ge0$，D 把 $l=0$ 漏掉，均错。"
+  },
+  {
+    "id": "physics/quantum-mechanics/angular-momentum#2",
+    "node": "physics/quantum-mechanics/angular-momentum",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "不计自旋，氢原子 $n=3$ 能级的能量是多少 eV？该能级有多少个简并态？列出对应的 $(l,m)$。",
+    "options": [],
+    "answer": "$E_3=-13.6/9\\,\\mathrm{eV}\\approx-1.51\\,\\mathrm{eV}$；$9$ 个简并态：$(0,0)$、$(1,-1),(1,0),(1,1)$、$(2,-2),(2,-1),(2,0),(2,1),(2,2)$。",
+    "hint": "$E_n=-13.6\\,\\mathrm{eV}/n^2$；简并度 $\\sum_{l=0}^{n-1}(2l+1)=n^2$。",
+    "explanation": "$E_n=-13.6\\,\\mathrm{eV}/n^2$，代入 $n=3$ 得 $E_3=-13.6/9\\approx-1.51\\,\\mathrm{eV}$。不计自旋的简并度为 $\\sum_{l=0}^{2}(2l+1)=1+3+5=9=n^2$：$l=0$ 只有 $m=0$；$l=1$ 有 $m=-1,0,1$；$l=2$ 有 $m=-2,-1,0,1,2$。若计入电子自旋 $m_s=\\pm\\frac12$，每个轨道态再乘 2，简并度为 $2n^2=18$。"
+  },
+  {
+    "id": "physics/quantum-mechanics/angular-momentum#3",
+    "node": "physics/quantum-mechanics/angular-momentum",
+    "difficulty": 3,
+    "type": "short",
+    "question": "中心力场径向方程中离心势垒 $\\frac{\\hbar^2l(l+1)}{2mr^2}$ 如何影响不同 $l$ 的径向行为？为什么束缚态在原点附近要求 $R(r)\\sim r^l$？",
+    "options": [],
+    "answer": "离心势垒在 $r\\to0$ 时发散，$l$ 越大排斥越强；径向函数 $R$ 在原点附近被压低，行为 $R\\sim r^l$、$u=rR\\sim r^{l+1}$。另一支 $r^{-l}$ 会发散，不满足归一化/有限性要求，故舍去。",
+    "hint": "令 $u(r)=rR(r)$，在 $r\\to0$ 保留离心项主导的方程 $u''=l(l+1)u/r^2$，试幂次解。",
+    "explanation": "中心力场分离变量 $\\psi=R(r)Y_{lm}$，令 $u=rR$，径向方程为 $-\\frac{\\hbar^2}{2m}u''+[V(r)+\\frac{\\hbar^2l(l+1)}{2mr^2}]u=Eu$。当 $r\\to0$ 时离心项 $\\propto r^{-2}$ 主导（对 $V$ 不如其奇异的情形），方程近似为 $u''=l(l+1)u/r^2$，试 $u\\sim r^p$ 得 $p(p-1)=l(l+1)$，即 $p=l+1$ 或 $p=-l$。$p=-l$ 给出 $u\\sim r^{-l}$、$R\\sim r^{-l-1}$，在原点发散且不可归一化，须舍去；正规解 $u\\sim r^{l+1}$，即 $R\\sim r^l$。因此 $l$ 越大，离心势垒越强，粒子在原点附近被压制得越厉害，径向行为越“扁平”；这也使不同 $l$ 在一般中心势下的径向能量不同。"
+  },
+  {
+    "id": "physics/quantum-mechanics/angular-momentum#4",
+    "node": "physics/quantum-mechanics/angular-momentum",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么氢原子的能级只依赖于主量子数 $n$、与 $l$ 无关？是否所有中心力势都有这种简并？请举例说明这种简并如何被解除。",
+    "options": [],
+    "answer": "库仑势具有额外的隐藏对称性（Runge–Lenz 矢量、$SO(4)$），使能量只由 $n=n_r+l+1$ 决定，产生 $l$ 简并；一般中心势没有这种“偶然”简并，能量依赖 $n,l$。例如碱金属价电子因内层电子屏蔽，势偏离库仑形式，能级依赖 $n,l$；自旋-轨道耦合与相对论修正会解除 $l$ 简并，产生精细结构；外场也会解除简并。",
+    "hint": "从库仑势的特殊对称性与一般中心势的径向方程对比；考虑自旋-轨道耦合。",
+    "explanation": "对库仑势 $V(r)=-e^2/(4\\pi\\varepsilon_0r)$，径向方程可严格求解，能级 $E_n=-13.6\\,\\mathrm{eV}/n^2$ 只依赖 $n$，而 $n=n_r+l+1$：不同的 $n_r$ 与 $l$ 组合可给出相同 $n$，所以同一 $n$ 下不同 $l$ 简并。这种简并源于库仑势额外的隐藏对称性（经典中 Runge–Lenz 矢量守恒，量子中对应 $SO(4)$ 对称性），并非所有中心势都有。一般短程或屏蔽中心势的径向方程中离心项对 $l$ 敏感，能量依赖 $n,l$；例如碱金属价电子感受到内层电子的屏蔽，有效势偏离 $1/r$，能级随 $l$ 分裂。进一步，自旋-轨道耦合 $\\propto\\hat{\\mathbf L}\\cdot\\hat{\\mathbf S}$ 与相对论修正使 $l$ 简并部分解除，形成 $2P_{1/2}$、$2P_{3/2}$ 等精细结构；外电场或磁场也会解除简并。"
+  },
+  {
+    "id": "physics/quantum-mechanics/angular-momentum#5",
+    "node": "physics/quantum-mechanics/angular-momentum",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "利用对易关系 $[\\hat L_z,\\hat L_\\pm]=\\pm\\hbar\\hat L_\\pm$、$[\\hat L^2,\\hat L_\\pm]=0$ 及 $\\hat L^2=\\hat L_-\\hat L_++\\hat L_z^2+\\hbar\\hat L_z$，说明为什么 $\\hat L^2$ 的本征值为 $l(l+1)\\hbar^2$、$\\hat L_z$ 的本征值为 $m\\hbar$ 且 $m=-l,-l+1,\\dots,l$（轨道角动量时 $l$ 为非负整数）。",
+    "options": [],
+    "answer": "见解析；升降算符在不改变 $L^2$ 的情况下使 $m$ 上下移动 1，$L_z^2\\le L^2$ 迫使阶梯在两端终止，端点条件给出 $l(l+1)=m_{\\max}(m_{\\max}+1)$；单值性要求 $m$ 为整数，从而 $l$ 为整数且 $m=-l,\\dots,l$，共 $2l+1$ 个。",
+    "hint": "设 $|l,m\\rangle$ 是共同本征态，考察 $\\hat L_\\pm|l,m\\rangle$；用 $\\langle L_x^2+L_y^2\\rangle\\ge0$ 得 $m$ 有界。",
+    "explanation": "设 $|l,m\\rangle$ 满足 $\\hat L^2|\\cdot\\rangle=\\hbar^2\\lambda|\\cdot\\rangle$、$\\hat L_z|\\cdot\\rangle=m\\hbar|\\cdot\\rangle$。由 $[\\hat L_z,\\hat L_\\pm]=\\pm\\hbar\\hat L_\\pm$ 得 $\\hat L_z(\\hat L_\\pm|\\cdot\\rangle)=(m\\pm1)\\hbar(\\hat L_\\pm|\\cdot\\rangle)$，而 $[\\hat L^2,\\hat L_\\pm]=0$ 保证 $\\lambda$ 不变，因此 $\\hat L_\\pm$ 使 $m$ 增减 1、形成阶梯。又 $\\hat L_x^2+\\hat L_y^2=\\hat L^2-\\hat L_z^2$，其期望值非负，故 $m^2\\le\\lambda$，阶梯必须在两端终止：存在最大 $m_{\\max}$ 使 $\\hat L_+|l,m_{\\max}\\rangle=0$，最小 $m_{\\min}$ 使 $\\hat L_-|l,m_{\\min}\\rangle=0$。用 $\\hat L^2=\\hat L_-\\hat L_++\\hat L_z^2+\\hbar\\hat L_z$ 作用在上端态，因 $\\hat L_+$ 项为零，得 $\\lambda=m_{\\max}^2+m_{\\max}=m_{\\max}(m_{\\max}+1)$，故可取 $l=m_{\\max}\\ge0$，$\\lambda=l(l+1)$。同理在下端态用 $\\hat L^2=\\hat L_+\\hat L_-+\\hat L_z^2-\\hbar\\hat L_z$ 得 $\\lambda=m_{\\min}^2-m_{\\min}$，与 $l(l+1)$ 比较得 $m_{\\min}=-l$。于是 $\\hat L_z$ 的本征值取 $-l\\hbar,\\dots,l\\hbar$，共 $2l+1$ 个。仅从对易关系还允许半整数 $l$（如自旋）；对轨道角动量，波函数在绕 $z$ 轴转 $2\\pi$ 后必须回到自身（单值性要求 $e^{i2\\pi m}=1$），故 $m$ 为整数，从而 $m_{\\max}=l$ 也为整数，$l$ 为非负整数。"
+  },
+  {
+    "id": "physics/quantum-mechanics/spin#1",
+    "node": "physics/quantum-mechanics/spin",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对自旋为 $1/2$ 的电子，$\\hat S_z$ 的本征值与对应的归一化本征旋量（$S_z$ 表象）是：",
+    "options": [
+      "A. $\\pm\\hbar$，$(1,0)^T$ 与 $(0,1)^T$",
+      "B. $\\pm\\hbar/2$，$(1,0)^T$ 与 $(0,1)^T$",
+      "C. $0,\\pm\\hbar$，$(1,0)^T$ 等",
+      "D. $\\pm\\hbar/2$，$(1,1)^T/\\sqrt2$ 与 $(1,-1)^T/\\sqrt2$"
+    ],
+    "answer": "B",
+    "hint": "$\\hat{\\mathbf S}=\\frac{\\hbar}{2}\\boldsymbol\\sigma$，$\\sigma_z=\\mathrm{diag}(1,-1)$。",
+    "explanation": "自旋 $1/2$ 的 $m_s=\\pm1/2$，故 $S_z=m_s\\hbar=\\pm\\hbar/2$。$\\hat S_z=\\frac\\hbar2\\sigma_z=\\frac\\hbar2\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，本征矢 $(1,0)^T$（本征值 $+\\hbar/2$）与 $(0,1)^T$（本征值 $-\\hbar/2$），即 $|\\uparrow\\rangle,|\\downarrow\\rangle$，B 对。D 中的组合是 $S_x$ 的本征态而不是 $S_z$ 的。"
+  },
+  {
+    "id": "physics/quantum-mechanics/spin#2",
+    "node": "physics/quantum-mechanics/spin",
+    "difficulty": 2,
+    "type": "short",
+    "question": "两个自旋 $1/2$ 粒子的耦合空间是 4 维的。写出总自旋单态与三重态的四个标准耦合态，并说明哪些在粒子交换下对称、哪些反对称。",
+    "options": [],
+    "answer": "三重态：$|1,1\\rangle=|\\uparrow\\uparrow\\rangle$，$|1,0\\rangle=(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)/\\sqrt2$，$|1,-1\\rangle=|\\downarrow\\downarrow\\rangle$，交换对称；单态：$|0,0\\rangle=(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)/\\sqrt2$，交换反对称。",
+    "hint": "交换对称/反对称是对两个粒子的全部标签（含自旋）交换；三重态总自旋 $s=1$ 为对称。",
+    "explanation": "由角动量加法 $s=|s_1-s_2|,\\dots,s_1+s_2$ 得 $s=0$ 与 $s=1$。$s=1$ 有 $m=1,0,-1$：$|1,1\\rangle=|\\uparrow\\uparrow\\rangle$、$|1,-1\\rangle=|\\downarrow\\downarrow\\rangle$，而 $m=0$ 的对称组合为 $(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)/\\sqrt2$，它们交换两粒子后不变，是三重态。$s=0,m=0$ 的态与它正交，为 $(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)/\\sqrt2$，交换时变号，是反对称单态。四个态构成完整基；其中总自旋 $\\hat{\\mathbf S}=\\hat{\\mathbf S}_1+\\hat{\\mathbf S}_2$ 守恒，$\\hat{\\mathbf S}^2$ 在三重态为 $2\\hbar^2$、单态为 0。"
+  },
+  {
+    "id": "physics/quantum-mechanics/spin#3",
+    "node": "physics/quantum-mechanics/spin",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两个自旋 $1/2$ 粒子耦合。已知 $\\hat{\\mathbf S}=\\hat{\\mathbf S}_1+\\hat{\\mathbf S}_2$、$\\hat S_i^2=\\frac34\\hbar^2$。求总自旋单态（$s=0$）和三重态（$s=1$）下 $\\langle\\hat{\\mathbf S}_1\\cdot\\hat{\\mathbf S}_2\\rangle$ 的值。",
+    "options": [],
+    "answer": "单态：$-\\frac34\\hbar^2$；三重态：$+\\frac14\\hbar^2$",
+    "hint": "$\\hat S^2=\\hat S_1^2+\\hat S_2^2+2\\hat{\\mathbf S}_1\\cdot\\hat{\\mathbf S}_2$，$\\hat S^2$ 本征值 $s(s+1)\\hbar^2$。",
+    "explanation": "由 $\\hat S^2=\\hat S_1^2+\\hat S_2^2+2\\hat{\\mathbf S}_1\\cdot\\hat{\\mathbf S}_2$ 得 $\\hat{\\mathbf S}_1\\cdot\\hat{\\mathbf S}_2=\\frac12(\\hat S^2-\\hat S_1^2-\\hat S_2^2)$。对两自旋 $1/2$，$\\hat S_1^2=\\hat S_2^2=\\frac34\\hbar^2$。单态 $s=0$：$\\hat S^2=0$，故 $\\langle\\hat{\\mathbf S}_1\\cdot\\hat{\\mathbf S}_2\\rangle=\\frac12(0-\\frac32)\\hbar^2=-\\frac34\\hbar^2$。三重态 $s=1$：$\\hat S^2=2\\hbar^2$，故 $\\langle\\cdot\\rangle=\\frac12(2-\\frac32)\\hbar^2=+\\frac14\\hbar^2$。负值表示单态中两自旋有反平行倾向，正值表示三重态有平行倾向。"
+  },
+  {
+    "id": "physics/quantum-mechanics/spin#4",
+    "node": "physics/quantum-mechanics/spin",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“电子自旋是电子绕自身轴自转，因此其自旋磁矩的 $g$ 因子应为 1；Stern–Gerlach 实验中银原子束的分裂是磁场对银原子整体电荷的洛伦兹力造成的。”",
+    "options": [],
+    "answer": "两点都错误。自旋是内禀自由度，没有经典“自转”对应，电子 $g\\approx2$ 来自相对论量子力学与 QED 修正；Stern–Gerlach 中银原子整体电中性，束流分裂来自磁矩在非均匀磁场中受力 $\\mathbf F=\\nabla(\\boldsymbol\\mu\\cdot\\mathbf B)$ 且磁矩只有两个空间取向，直接体现自旋量子化。",
+    "hint": "考虑经典自转所需表面速度、Dirac 方程的 $g=2$ 以及银原子的电中性。",
+    "explanation": "自旋是粒子的内禀角动量自由度，不能理解为电荷绕轴转动：若把电子当成半径约 $10^{-15}\\,\\mathrm m$ 的均匀小球自转，为得到 $S\\sim\\hbar/2$ 所需表面速度将远超光速。电子自旋磁矩的大小约为 $g\\mu_B S/\\hbar$，$g\\approx2$ 由 Dirac 方程自然给出，QED 进一步给出 $g-2$ 的微小修正；经典电荷转动的 $g$ 才约为 1。Stern–Gerlach 实验中银原子整体电中性，磁场对其净电荷的整体洛伦兹力为零；分裂来自原子磁矩 $\\boldsymbol\\mu$ 在非均匀磁场中的能量 $-\\boldsymbol\\mu\\cdot\\mathbf B$ 及力 $\\mathbf F=\\nabla(\\boldsymbol\\mu\\cdot\\mathbf B)$。若磁矩可取任意连续取向，应得到连续分布；实验只看到两束，正说明自旋 $1/2$ 的 $2s+1=2$ 个空间取向量子化。"
+  },
+  {
+    "id": "physics/quantum-mechanics/spin#5",
+    "node": "physics/quantum-mechanics/spin",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "利用 Pauli 矩阵 $\\sigma_i^2=1$、$\\{\\sigma_i,\\sigma_j\\}=2\\delta_{ij}$ 证明 $(\\boldsymbol\\sigma\\cdot\\mathbf a)(\\boldsymbol\\sigma\\cdot\\mathbf b)=\\mathbf a\\cdot\\mathbf b+i\\boldsymbol\\sigma\\cdot(\\mathbf a\\times\\mathbf b)$（$\\mathbf a,\\mathbf b$ 与 $\\sigma$ 对易），并说明 Pauli 方程 $\\hat H=\\frac{1}{2m}(\\boldsymbol\\sigma\\cdot\\hat{\\boldsymbol\\pi})^2+q\\phi$ 中如何出现电子自旋与磁场的耦合。",
+    "options": [],
+    "answer": "见解析；$(\\boldsymbol\\sigma\\cdot\\hat{\\boldsymbol\\pi})^2=\\hat{\\boldsymbol\\pi}^2+i\\boldsymbol\\sigma\\cdot(\\hat{\\boldsymbol\\pi}\\times\\hat{\\boldsymbol\\pi})=\\hat{\\boldsymbol\\pi}^2-q\\hbar\\boldsymbol\\sigma\\cdot\\mathbf B$，除以 $2m$ 后对电子 $q=-e$ 给出 $\\frac{e\\hbar}{2m}\\boldsymbol\\sigma\\cdot\\mathbf B$ 的自旋磁耦合（对应 $g\\approx2$）。",
+    "hint": "把 $(\\sigma\\cdot a)(\\sigma\\cdot b)$ 写成 $\\sum_{ij}a_ib_j\\sigma_i\\sigma_j$，用 $\\sigma_i\\sigma_j=\\delta_{ij}+i\\varepsilon_{ijk}\\sigma_k$；再算 $\\hat{\\boldsymbol\\pi}\\times\\hat{\\boldsymbol\\pi}$。",
+    "explanation": "由 $\\sigma_i^2=1$ 与 $\\{\\sigma_i,\\sigma_j\\}=2\\delta_{ij}$ 得 $\\sigma_i\\sigma_j=\\delta_{ij}+i\\varepsilon_{ijk}\\sigma_k$。于是 $(\\boldsymbol\\sigma\\cdot\\mathbf a)(\\boldsymbol\\sigma\\cdot\\mathbf b)=\\sum_{i,j}a_ib_j\\sigma_i\\sigma_j=\\sum_i a_ib_i+i\\sum_{i,j}\\varepsilon_{ijk}a_ib_j\\sigma_k=\\mathbf a\\cdot\\mathbf b+i\\boldsymbol\\sigma\\cdot(\\mathbf a\\times\\mathbf b)$。令 $\\hat{\\boldsymbol\\pi}=\\hat{\\mathbf p}-q\\mathbf A$，则 $(\\boldsymbol\\sigma\\cdot\\hat{\\boldsymbol\\pi})^2=\\hat{\\boldsymbol\\pi}^2+i\\boldsymbol\\sigma\\cdot(\\hat{\\boldsymbol\\pi}\\times\\hat{\\boldsymbol\\pi})$。由 $\\hat{\\boldsymbol\\pi}\\times\\hat{\\boldsymbol\\pi}=i q\\hbar\\mathbf B$（$\\mathbf B=\\nabla\\times\\mathbf A$）得 $(\\boldsymbol\\sigma\\cdot\\hat{\\boldsymbol\\pi})^2=\\hat{\\boldsymbol\\pi}^2-q\\hbar\\boldsymbol\\sigma\\cdot\\mathbf B$。代入 $\\hat H=\\frac1{2m}(\\boldsymbol\\sigma\\cdot\\hat{\\boldsymbol\\pi})^2+q\\phi$，对电子 $q=-e$ 有 $\\frac1{2m}\\hat{\\boldsymbol\\pi}^2+\\frac{e\\hbar}{2m}\\boldsymbol\\sigma\\cdot\\mathbf B+e\\phi$。电子磁矩 $\\boldsymbol\\mu=-\\frac{e}{m}\\hat{\\mathbf S}$（$\\hat{\\mathbf S}=\\frac\\hbar2\\boldsymbol\\sigma$），故 $-\\boldsymbol\\mu\\cdot\\mathbf B=\\frac{e\\hbar}{2m}\\boldsymbol\\sigma\\cdot\\mathbf B$，与展开所得的自旋磁耦合一致，对应 $g=2$；Pauli 方程是 Dirac 方程的非相对论极限，自旋在此作为内禀自由度自然出现。"
+  },
+  {
+    "id": "physics/quantum-mechanics/perturbation#1",
+    "node": "physics/quantum-mechanics/perturbation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "非简并定态微扰论中，一阶能量修正 $E_n^{(1)}$ 等于：",
+    "options": [
+      "A. $\\langle n^{(0)}|\\hat V|n^{(0)}\\rangle$",
+      "B. $\\sum_{k\\ne n}\\frac{|\\langle k^{(0)}|\\hat V|n^{(0)}\\rangle|^2}{E_n^{(0)}-E_k^{(0)}}$",
+      "C. $\\hat V$ 在任意一组基下的任意对角元",
+      "D. $\\langle n^{(0)}|\\hat H|n^{(0)}\\rangle$"
+    ],
+    "answer": "A",
+    "hint": "一阶能量修正只是微扰在未扰动态中的期望值。",
+    "explanation": "对 $\\hat H=\\hat H_0+\\lambda\\hat V$ 与 $\\hat H_0$ 的非简并本征态 $|n^{(0)}\\rangle$，一阶修正 $E_n^{(1)}=\\langle n^{(0)}|\\hat V|n^{(0)}\\rangle$（题中记法略去 λ），A 对。B 是二阶能量修正 $E_n^{(2)}$ 的表达式；C 错，只有未扰动态自身的对角元才是一阶修正，任意基下的对角元不对应确定能级；D 中 $\\langle n^{(0)}|\\hat H|n^{(0)}\\rangle=E_n^{(0)}+E_n^{(1)}$，把它当作一阶修正会多出未扰能量。"
+  },
+  {
+    "id": "physics/quantum-mechanics/perturbation#2",
+    "node": "physics/quantum-mechanics/perturbation",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出非简并定态微扰论的适用条件，并解释为什么当出现近简并（$|E_n^{(0)}-E_k^{(0)}|$ 很小）或微扰很强时，非简并公式会失效。",
+    "options": [],
+    "answer": "适用条件：对所有与 $|n^{(0)}\\rangle$ 有耦合的 $k\\ne n$，$|\\langle k^{(0)}|\\hat V|n^{(0)}\\rangle|\\ll|E_n^{(0)}-E_k^{(0)}|$（微扰矩阵元远小于能级间距）。近简并/强微扰时分母很小，二阶及高阶项发散或级数不收敛，零级态的选择也不再唯一（简并子空间内任意组合都是零级态），必须改用简并微扰、变分法或数值方法。",
+    "hint": "从二阶修正的求和项 $|V_{kn}|^2/(E_n-E_k)$ 与零级本征态的选取非唯一性说明。",
+    "explanation": "微扰展开按 $\\lambda$ 的幂次逐阶匹配，要求 $|\\langle k^{(0)}|\\hat V|n^{(0)}\\rangle|\\ll|E_n^{(0)}-E_k^{(0)}|$ 对所有耦合态成立，这样二阶项 $E_n^{(2)}=\\sum_{k\\ne n}\\frac{|V_{kn}|^2}{E_n^{(0)}-E_k^{(0)}}$ 才可控。若 $E_k^{(0)}\\to E_n^{(0)}$，分母趋于零而分子一般非零，二阶项发散，高阶项也不再逐阶更小，级数失效；此时在简并子空间内任意线性组合都是 $\\hat H_0$ 的零级本征态，微扰 $\\hat V$ 会把这些组合混合起来，一阶就得解久期方程，不能把某个选定的 $|n^{(0)}\\rangle$ 当作唯一零级态。若微扰本身很强（$|V|$ 与能级间距同量级），则微扰论作为渐近展开也不可靠，需要变分法、WKB、数值对角化等非微扰方法。"
+  },
+  {
+    "id": "physics/quantum-mechanics/perturbation#3",
+    "node": "physics/quantum-mechanics/perturbation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一维谐振子 $\\hat H_0=\\frac{\\hat p^2}{2m}+\\frac12m\\omega^2\\hat x^2$ 加上微扰 $\\hat V=\\lambda\\hat x^2$（$\\lambda$ 为小量）。已知 $\\langle n|\\hat x^2|n\\rangle=\\frac{\\hbar}{2m\\omega}(2n+1)$。求一阶能量修正 $E_n^{(1)}$，并与“频率变为 $\\omega'=\\sqrt{\\omega^2+2\\lambda/m}$”的精确解一阶展开比较。",
+    "options": [],
+    "answer": "$E_n^{(1)}=\\frac{\\lambda\\hbar}{2m\\omega}(2n+1)$；与 $E_n=\\left(n+\\frac12\\right)\\hbar\\sqrt{\\omega^2+2\\lambda/m}$ 对 λ 的一阶展开一致。",
+    "hint": "一阶修正就是对 $n$ 态取 $\\langle\\hat V\\rangle$；精确解中 $\\lambda$ 只改频率。",
+    "explanation": "一阶修正 $E_n^{(1)}=\\langle n|\\lambda\\hat x^2|n\\rangle=\\frac{\\lambda\\hbar}{2m\\omega}(2n+1)$。精确观点：$\\hat H=\\frac{\\hat p^2}{2m}+\\frac12m(\\omega^2+\\frac{2\\lambda}{m})\\hat x^2$ 仍是谐振子，频率 $\\omega'=\\sqrt{\\omega^2+2\\lambda/m}$，能级 $E_n=(n+\\frac12)\\hbar\\omega'$。对小 λ 展开 $\\omega'\\approx\\omega(1+\\lambda/(m\\omega^2))$，于是 $E_n\\approx(n+\\frac12)\\hbar\\omega+(n+\\frac12)\\frac{\\hbar\\lambda}{m\\omega}$。同阶系数比较即得 $E_n^{(1)}=(n+\\frac12)\\frac{\\hbar\\lambda}{m\\omega}=\\frac{\\lambda\\hbar}{2m\\omega}(2n+1)$，与上述一致。注意微扰 $\\lambda\\hat x^2$ 的对角元非零（因此一阶非零），但它没有非对角元，故不混合不同 $n$ 态。"
+  },
+  {
+    "id": "physics/quantum-mechanics/perturbation#4",
+    "node": "physics/quantum-mechanics/perturbation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“如果某能级无微扰时是 $g$ 重简并的，只要取这个简并子空间中的任意一个零级本征态，就可以用 $E_n^{(1)}=\\langle n^{(0)}|\\hat V|n^{(0)}\\rangle$ 直接得到该能级的一阶修正。”",
+    "options": [],
+    "answer": "错误。简并时零级本征态不唯一，简并子空间内任意组合都是 $\\hat H_0$ 的零级本征态。必须先在简并子空间内将 $\\hat V$ 对角化（解久期方程 $\\det(V_{ab}-\\epsilon\\delta_{ab})=0$），得到 $g$ 个一阶修正 $\\epsilon_\\alpha$ 及对应的“好”零级态，才能正确描述简并如何解除或保留；任取组合得到的对角元一般不是物理解，且会使微扰矩阵仍有非对角元。",
+    "hint": "回顾简并微扰为何必须解久期方程；$V_{ab}=\\langle a|\\hat V|b\\rangle$。",
+    "explanation": "若 $\\hat H_0$ 的一个本征值 $E_n^{(0)}$ 是 $g$ 重简并，简并子空间 $\\{|a\\rangle\\}_{a=1}^g$ 中任何组合都是零级态；非简并公式的分母 $E_n^{(0)}-E_k^{(0)}$ 在子空间内为零，说明方案必须修正。正确做法是在该子空间内计算 $\\hat V$ 的 $g\\times g$ 矩阵 $V_{ab}=\\langle a|\\hat V|b\\rangle$ 并解久期方程 $\\det(V_{ab}-\\epsilon\\delta_{ab})=0$。其 $g$ 个本征值 $\\epsilon_\\alpha$ 是一阶能量修正，相应本征矢组合 $\\sum_a c_a|a\\rangle$ 是使 $\\hat V$ 在一阶对角化的“好”零级态。若 $\\hat V$ 在该子空间正比于单位矩阵，则 $\\epsilon_\\alpha$ 全相等，简并保留；否则简并被一阶微扰解除。任取一个 $|a\\rangle$ 计算 $\\langle a|\\hat V|a\\rangle$ 只是 $V_{ab}$ 的一个对角元，在不当基底下它不是 $\\hat V$ 的本征值，一般不能代表能级的一阶移动。"
+  },
+  {
+    "id": "physics/quantum-mechanics/perturbation#5",
+    "node": "physics/quantum-mechanics/perturbation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：对非简并基态，二阶能量修正满足 $E_0^{(2)}\\le0$，并说明这一结论与变分原理的关系。",
+    "options": [],
+    "answer": "见解析；基态各激发态能量 $E_k^{(0)}>E_0^{(0)}$，故 $E_0^{(0)}-E_k^{(0)}<0$，而分子 $|V_{k0}|^2\\ge0$，所以求和各项非正，$E_0^{(2)}\\le0$。变分原理同样说明真实基态能量不高于任何试探态，引入激发态混合的波函数一阶修正只能把二级能量降低。",
+    "hint": "写出 $E_0^{(2)}=\\sum_{k\\ne0}|V_{k0}|^2/(E_0^{(0)}-E_k^{(0)})$，逐项判号。",
+    "explanation": "非简并基态 $|0^{(0)}\\rangle$ 满足 $E_k^{(0)}>E_0^{(0)}$（$k\\ne0$）。二阶修正 $E_0^{(2)}=\\sum_{k\\ne0}\\frac{|\\langle k^{(0)}|\\hat V|0^{(0)}\\rangle|^2}{E_0^{(0)}-E_k^{(0)}}$：每一项的分子 $|V_{k0}|^2\\ge0$，分母 $E_0^{(0)}-E_k^{(0)}<0$，因此每项 $\\le0$，求和得 $E_0^{(2)}\\le0$。物理上，一阶波函数修正 $|0^{(1)}\\rangle$ 是把激发态混入基态的线性组合，它把能量在 $\\lambda^2$ 阶进一步优化降低；Rayleigh–Ritz 原理指出对任意归一化试探态 $\\langle\\psi|\\hat H|\\psi\\rangle\\ge E_0$（$E_0$ 为真实基态能量），用一阶修正态作试探态时，能量期望值在 $\\lambda^2$ 阶的修正必取极小，不可能升高，否则与变分上界的性质矛盾。所以变分法给出上界、微扰论给出小 λ 下的展开，两者在“基态是能量最低态”这一点上一致。"
+  },
+  {
+    "id": "physics/quantum-mechanics/variational-wkb#1",
+    "node": "physics/quantum-mechanics/variational-wkb",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 Rayleigh–Ritz 变分法，下列说法正确的是：",
+    "options": [
+      "A. 对任意归一化试探态 $|\\psi\\rangle$，$E[\\psi]=\\langle\\psi|\\hat H|\\psi\\rangle$ 总是不低于真实基态能量 $E_0$",
+      "B. 试探态参数越多，变分结果越接近真实能量，且参数足够多时必能给出精确值",
+      "C. 变分法可直接给出任意激发态的精确能量，无需与低能态正交",
+      "D. 变分法必须先解出精确的 Schrödinger 方程才能使用"
+    ],
+    "answer": "A",
+    "hint": "把试探态按真实本征基展开，$E[\\psi]$ 是能级的加权平均。",
+    "explanation": "A 对：$|\\psi\\rangle=\\sum_n c_n|n\\rangle$、$\\sum_n|c_n|^2=1$ 时 $E[\\psi]=\\sum_n|c_n|^2E_n\\ge E_0$，这是变分原理的核心方向，故结果只能是基态能量的上界。B 错：参数增加通常使上界更紧，但不保证得到精确值（除非试探空间包含真实基态）；C 错：激发态需约束试探态与所有更低态正交，或利用同一矩阵的较高本征值，否则得不到激发态上界；D 错：变分法正是不必解微分方程、只用积分计算来估计能量的方法。"
+  },
+  {
+    "id": "physics/quantum-mechanics/variational-wkb#2",
+    "node": "physics/quantum-mechanics/variational-wkb",
+    "difficulty": 2,
+    "type": "short",
+    "question": "WKB 近似的适用条件是什么？为什么在经典转折点附近失效，需要怎样处理？写出两个软转折点情形的 WKB 量子化条件及 Maslov 修正的来源。",
+    "options": [],
+    "answer": "适用条件：德布罗意波长随位置变化缓慢，$|d\\lambda_{\\rm dB}/dx|\\ll1$（等价于 $|p'|\\ll p^2/\\hbar$），势能在波长尺度上缓变。经典转折点处 $E=V$，$p\\to0$、$\\lambda_{\\rm dB}\\to\\infty$，上述条件失效，且允许区振荡解与禁区指数解必须衔接；做法是在转折点附近把势能线性化，解 Airy 方程并作渐近匹配，每个软转折点贡献 $\\pi/4$ 相位。两个软转折点合计 $1/2$，故 $\\oint p\\,dx=2\\pi\\hbar(n+\\frac12)$；一边是硬墙时只贡献 $\\pi/4$，条件变为 $(n+\\frac34)$。",
+    "hint": "从 WKB 展开的“缓慢变化”条件出发，考虑 $p\\to0$ 的转折点；Airy 函数渐近相位给出 $\\pi/4$。",
+    "explanation": "WKB 展开把 $\\psi=Ae^{iS/\\hbar}$ 按 $\\hbar$ 展开，要求相位变化快、振幅变化慢，即势能在德布罗意波长尺度上近似常数。定量地，$\\lambda_{\\rm dB}=2\\pi\\hbar/p$，条件为 $|d\\lambda_{\\rm dB}/dx|\\ll1$，等价于 $\\hbar|p'|\\ll p^2$。在经典转折点 $E=V(x)$ 处 $p=0$，$\\lambda_{\\rm dB}\\to\\infty$，$p'$ 未必小，WKB 解失效；同时两侧解（允许区振荡、禁区衰减）需匹配。将 $V$ 在转折点附近线性化，定态方程化为 Airy 方程，其渐近解在转折点两侧给出带 $\\pi/4$ 相移的衔接，这就是每个软转折点的 Maslov 贡献 $\\pi/4$。两个软转折点的束缚态，两次单程积分（往返）给出 $\\oint p\\,dx=2\\pi\\hbar(n+\\frac12)$；硬墙（无限高势垒）只产生一个 $\\pi/4$，故条件为 $(n+\\frac34)$，例如一边硬墙一边软转折点时使用。WKB 一般对高 $n$ 渐近精确，低 $n$ 误差较大。"
+  },
+  {
+    "id": "physics/quantum-mechanics/variational-wkb#3",
+    "node": "physics/quantum-mechanics/variational-wkb",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对氢原子基态取试探波函数 $\\psi_\\alpha(\\mathbf r)=A e^{-\\alpha r}$（已归一），能量泛函为 $E(\\alpha)=\\frac{\\hbar^2\\alpha^2}{2m}-\\frac{e^2\\alpha}{4\\pi\\varepsilon_0}$。求使 $E$ 极小的 $\\alpha$ 与 $E_{\\min}$，并与精确基态比较。已知 $a_0=\\frac{4\\pi\\varepsilon_0\\hbar^2}{me^2}$、$E_1=-13.6\\,\\mathrm{eV}$。",
+    "options": [],
+    "answer": "$\\alpha=1/a_0=\\frac{me^2}{4\\pi\\varepsilon_0\\hbar^2}$，$E_{\\min}=-\\frac{me^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}=-13.6\\,\\mathrm{eV}$，恰等于精确基态能量。",
+    "hint": "对 $\\alpha$ 求导令 $dE/d\\alpha=0$；用 $e^2/(4\\pi\\varepsilon_0)=\\hbar^2/(ma_0)$ 化简。",
+    "explanation": "$\\frac{dE}{d\\alpha}=\\frac{\\hbar^2\\alpha}{m}-\\frac{e^2}{4\\pi\\varepsilon_0}=0$，得 $\\alpha=\\frac{me^2}{4\\pi\\varepsilon_0\\hbar^2}=\\frac1{a_0}$。代回：$E_{\\min}=\\frac{\\hbar^2}{2ma_0^2}-\\frac{e^2}{4\\pi\\varepsilon_0a_0}$。利用 $\\frac{e^2}{4\\pi\\varepsilon_0}=\\frac{\\hbar^2}{ma_0}$，第一项为 $\\frac12\\frac{e^2}{4\\pi\\varepsilon_0a_0}$，所以 $E_{\\min}=-\\frac{e^2}{8\\pi\\varepsilon_0a_0}=-\\frac{me^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2}\\approx-13.6\\,\\mathrm{eV}$。这恰好等于精确基态能量，原因是试探函数 $e^{-\\alpha r}$ 与真实氢基态波函数 $e^{-r/a_0}$ 的函数形式相同，变分只是在参数空间中找到真实基态；若改用高斯型试探函数，只能得到高于 $-13.6\\,\\mathrm{eV}$ 的上界（约百分之几的误差），这体现了变分法“不低估基态能量”的方向性。"
+  },
+  {
+    "id": "physics/quantum-mechanics/variational-wkb#4",
+    "node": "physics/quantum-mechanics/variational-wkb",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\hat H$ 的本征态 $|n\\rangle$ 与本征值 $E_n$ 满足 $E_0\\le E_1\\le\\cdots$。证明对任意归一化态 $|\\psi\\rangle$，能量泛函 $E[\\psi]=\\langle\\psi|\\hat H|\\psi\\rangle\\ge E_0$，并指出等号成立的条件。",
+    "options": [],
+    "answer": "见解析；等号成立当且仅当 $|\\psi\\rangle$ 完全位于基态本征子空间（非简并时即 $|\\psi\\rangle\\propto|0\\rangle$）。",
+    "hint": "按本征基展开 $|\\psi\\rangle=\\sum_nc_n|n\\rangle$，用 $\\sum_n|c_n|^2=1$ 和 $E_n\\ge E_0$。",
+    "explanation": "把 $|\\psi\\rangle$ 按 $\\hat H$ 的正交归一完备本征基展开：$|\\psi\\rangle=\\sum_nc_n|n\\rangle$。归一化给出 $\\sum_n|c_n|^2=1$。于是 $E[\\psi]=\\langle\\psi|\\hat H|\\psi\\rangle=\\sum_n|c_n|^2E_n$；由于 $E_n\\ge E_0$ 且 $|c_n|^2\\ge0$，有 $E[\\psi]\\ge E_0\\sum_n|c_n|^2=E_0$。等号成立当且仅当所有满足 $E_n>E_0$ 的项的 $|c_n|^2=0$，即 $|\\psi\\rangle$ 的全部成分都在基态本征子空间内（基态简并时允许该子空间内任意组合；非简并时 $|\\psi\\rangle\\propto|0\\rangle$）。这个证明只用谱展开与能级排序，不依赖试探态的具体形式，因此变分法给出的总是基态能量的上界；如果能量最低的几个态之间的耦合没有被试探函数捕捉到，上界就会偏松。"
+  },
+  {
+    "id": "physics/quantum-mechanics/variational-wkb#5",
+    "node": "physics/quantum-mechanics/variational-wkb",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：“WKB 近似对任意势场、任意能级都适用，其量子化条件为 $\\oint p\\,dx=2\\pi n\\hbar$，不需要 Maslov 修正；WKB 隧穿公式也能给出透射系数的全部信息。”",
+    "options": [],
+    "answer": "全部说法都不准确。WKB 只适用于势场缓变、$|p'|\\ll p^2/\\hbar$ 的情形，转折点附近失效需 Airy 匹配；正确的束缚态量子化含 Maslov 修正 $\\oint p\\,dx=2\\pi\\hbar(n+\\frac12)$（两个软转折点各 $\\pi/4$；硬墙情形不同）。WKB 隧穿只给出指数因子 $\\exp[-\\frac2\\hbar\\int\\sqrt{2m(V-E)}dx]$，不含前因子，精确透射系数还依赖势垒形状与匹配前因子，并可能有共振等干涉效应；WKB 对低 $n$ 能级误差也较大。",
+    "hint": "分别从适用条件、Maslov 修正、透射系数前因子三方面检查这句话。",
+    "explanation": "WKB 展开要求 $\\hbar$ 小或德布罗意波长相对势能变化尺度缓慢，即 $|p'|\\ll p^2/\\hbar$ 或 $|d\\lambda_{\\rm dB}/dx|\\ll1$；在经典转折点 $p=0$ 附近失效，必须将势能线性化后用 Airy 函数匹配。匹配给出两个软转折点各 $\\pi/4$ 的相位修正，因此束缚态量子化 $\\oint p\\,dx=2\\pi\\hbar(n+\\frac12)$，而不是 $2\\pi n\\hbar$；若一端是硬墙，只贡献一个 $\\pi/4$，条件改为 $(n+\\frac34)$，例如对称势阱两个硬墙则得到接近整数条件的形式。对 $E<V$ 的势垒，WKB 透射系数的主指数为 $T\\sim\\exp[-\\frac2\\hbar\\int_{x_1}^{x_2}\\sqrt{2m(V-E)}dx]$；它只给出指数级依赖，前因子需解匹配问题（如矩形势垒的 $16E(V_0-E)/V_0^2$），且 $E>V$ 时 WKB 还可能出现共振透射与反射的干涉结构。WKB 是 $n$ 大或半经典的渐近近似，低量子数时误差可能较大，谐振子的 $E_0=\\frac12\\hbar\\omega$ 与精确值一致是特殊情形。"
+  },
+  {
+    "id": "physics/quantum-mechanics/scattering#1",
+    "node": "physics/quantum-mechanics/scattering",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于散射振幅 $f(\\theta)$ 与散射截面，下列说法正确的是：",
+    "options": [
+      "A. 微分截面 $\\frac{d\\sigma}{d\\Omega}=|f(\\theta)|^2$，总截面 $\\sigma_{\\rm tot}=\\int|f(\\theta)|^2d\\Omega$",
+      "B. 微分截面等于 $|f(\\theta)|$，因为 $f$ 就是概率",
+      "C. 总截面等于 $f(0)$",
+      "D. $f(\\theta)$ 的量纲是面积，与截面相同"
+    ],
+    "answer": "A",
+    "hint": "远场出射球面波 $\\propto f(\\theta)e^{ikr}/r$，对 $1/r^2$ 通量积分得 $|f|^2$。",
+    "explanation": "A 对：$d\\sigma/d\\Omega=|f(\\theta)|^2$，总截面由对所有立体角积分得到。B 错：$f$ 是概率幅，不是概率，截面是模方；C 错：$f(0)$ 是前向散射振幅，由光学定理总截面与 $\\mathrm{Im}f(0)$ 有关（$\\sigma_{\\rm tot}=\\frac{4\\pi}{k}\\mathrm{Im}f(0)$），不等于 $f(0)$ 本身；D 错：$f$ 量纲为长度，而截面的量纲为面积（长度平方），$\\frac{d\\sigma}{d\\Omega}=|f|^2$ 量纲才是面积。"
+  },
+  {
+    "id": "physics/quantum-mechanics/scattering#2",
+    "node": "physics/quantum-mechanics/scattering",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出球对称势散射的远场渐近波函数 $\\psi(\\mathbf r)$（$r\\to\\infty$），说明 $f(\\theta)$ 的物理意义、量纲，并解释为什么出射球面波必须带 $1/r$ 因子。",
+    "options": [],
+    "answer": "$\\psi\\to e^{ikz}+f(\\theta)\\frac{e^{ikr}}{r}$，第一项为入射平面波，第二项为出射球面波；$f(\\theta)$ 是散射振幅，满足 $\\frac{d\\sigma}{d\\Omega}=|f(\\theta)|^2$，量纲为长度。$1/r$ 因子使球面波的概率流密度按 $1/r^2$ 衰减，穿过半径 $r$ 的球面的总通量（乘 $r^2d\\Omega$）与 $r$ 无关，对应不随距离损失的粒子流，从而可用单位立体角的通量定义截面。",
+    "hint": "从概率流守恒与球面积 $4\\pi r^2$ 的 $r^2$ 因子考虑。",
+    "explanation": "散射定态在 $r\\to\\infty$ 处为 $\\psi\\to e^{ikz}+f(\\theta)e^{ikr}/r$。入射平面波沿 $z$ 方向、概率流密度 $j_{\\rm in}=\\hbar k/m$；出射项 $f e^{ikr}/r$ 的径向流密度 $j_{\\rm out}=\\frac{\\hbar k}{m}\\frac{|f|^2}{r^2}$。在立体角 $d\\Omega$ 内、半径 $r$ 的球面上单位时间通过的粒子数为 $j_{\\rm out}r^2d\\Omega=\\frac{\\hbar k}{m}|f|^2d\\Omega$，除以入射通量 $\\hbar k/m$ 得 $|f|^2d\\Omega$，故 $d\\sigma/d\\Omega=|f|^2$，$f$ 量纲为长度。若没有 $1/r$，出射通量随 $r^2$ 发散，无法描述稳态散射；正是 $1/r$ 使每个立体角的通量与 $r$ 无关，保证 $f$ 只反映相互作用出射振幅。球对称势下 $f$ 只依赖 $\\theta$，与方位角无关。"
+  },
+  {
+    "id": "physics/quantum-mechanics/scattering#3",
+    "node": "physics/quantum-mechanics/scattering",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "低能 $s$ 波散射（$kR\\ll1$）下，散射长度 $a_s=2.0\\,\\mathrm{fm}$。求低能极限的总截面；并说明它与硬球经典几何截面 $\\pi R^2$ 的关系。若相移 $|\\delta_0|\\ll1$，写出 $\\sigma_{\\rm tot}$ 的近似表达式。",
+    "options": [],
+    "answer": "$\\sigma_{\\rm tot}\\approx4\\pi a_s^2=16\\pi\\,\\mathrm{fm}^2\\approx50.3\\,\\mathrm{fm}^2$；$|\\delta_0|\\ll1$ 时 $\\sigma_{\\rm tot}\\approx\\frac{4\\pi}{k^2}\\delta_0^2$，且 $a_s\\approx-\\delta_0/k$。低能结果趋于常数 $4\\pi a_s^2$，不随 $k$ 趋于零；对硬球（$a_s=R$）它等于 $4\\pi R^2$，是经典几何截面 $\\pi R^2$ 的 4 倍，体现波长 $\\gtrsim R$ 时的衍射效应。",
+    "hint": "直接用 $\\sigma_{\\rm tot}\\to4\\pi a_s^2$；注意截面的单位 $1\\,\\mathrm{fm}^2=10^{-30}\\,\\mathrm{m}^2$。",
+    "explanation": "低能极限下只有 $l=0$（$s$ 波）有贡献，$\\sigma_{\\rm tot}\\approx\\frac{4\\pi}{k^2}\\sin^2\\delta_0\\to4\\pi a_s^2$，其中 $a_s=-\\lim_{k\\to0}\\tan\\delta_0/k$。代入 $a_s=2.0\\,\\mathrm{fm}$：$\\sigma_{\\rm tot}=4\\pi\\times4\\,\\mathrm{fm}^2=16\\pi\\,\\mathrm{fm}^2\\approx50.3\\,\\mathrm{fm}^2$。若 $|\\delta_0|\\ll1$，则 $\\sin\\delta_0\\approx\\delta_0$，$\\sigma\\approx\\frac{4\\pi}{k^2}\\delta_0^2$，又可写成 $4\\pi a_s^2$（$a_s\\approx-\\delta_0/k$）。这个低能极限是有限常数而不是零：当 $k\\to0$ 时波长 $\\lambda=2\\pi/k$ 远大于势程 $R$，波的衍射使截面由 $s$ 波主导；对硬球 $a_s=R$，$\\sigma=4\\pi R^2$，正好是经典几何截面 $\\pi R^2$ 的 4 倍。"
+  },
+  {
+    "id": "physics/quantum-mechanics/scattering#4",
+    "node": "physics/quantum-mechanics/scattering",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“玻恩近似对任何强弱、任何能量的势都有效；全同粒子的散射截面总等于 $|f(\\theta)+f(\\pi-\\theta)|^2$。”",
+    "options": [],
+    "answer": "两点都错误。玻恩近似要求势足够弱，粗略判据 $m|V|R^2/\\hbar^2\\ll1$（高能时可放宽为 $|V|\\ll E$），强吸引势、出现束缚态或低能时失效，需高阶 Born、分波精确解或数值解。全同粒子散射要区分统计与自旋：自旋单态（自旋反对称）对应空间对称，取 $f(\\theta)+f(\\pi-\\theta)$；自旋三重态（自旋对称）对应空间反对称，取 $f(\\theta)-f(\\pi-\\theta)$；自旋为零的玻色子空间对称，取加号。不能无条件用“加号”。",
+    "hint": "回顾 Born 展开的收敛条件，以及全同粒子空间波函数对玻色子/费米子的对称性要求。",
+    "explanation": "玻恩近似把势场区内的波函数近似为入射平面波，散射振幅为势的傅里叶变换 $f_B(\\theta)=-\\frac{m}{2\\pi\\hbar^2}\\int e^{-i\\mathbf q\\cdot\\mathbf r'}V(\\mathbf r')d^3r'$；它要求 $|V|$ 相对动能足够小，使一阶迭代即可，粗略条件 $m|V|R^2/\\hbar^2\\ll1$（$R$ 为势程），高能 $|V|\\ll E$ 时条件可放宽。低能时高阶项相对放大，势强或存在束缚态时 Born 失效，应改用未扰分波方程的解或更高阶近似。全同粒子方面：初末态不可区分，总振幅需按交换对称性组合。对自旋为零的玻色子，空间波函数对称，振幅 $f_{\\rm sym}=f(\\theta)+f(\\pi-\\theta)$；对自旋 $1/2$ 费米子，总波函数须反对称：自旋单态是反对称的，故空间部分对称，取加号；自旋三重态是交换对称的，故空间部分反对称，取 $f(\\theta)-f(\\pi-\\theta)$。实验常对自旋不作分辨，需按各总自旋通道的截面加权平均。因此“总是加号”不对，必须看粒子的统计与自旋态。"
+  },
+  {
+    "id": "physics/quantum-mechanics/scattering#5",
+    "node": "physics/quantum-mechanics/scattering",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "由分波展开 $f(\\theta)=\\frac1k\\sum_{l=0}^{\\infty}(2l+1)e^{i\\delta_l}\\sin\\delta_l P_l(\\cos\\theta)$ 与 $\\sigma_{\\rm tot}=\\frac{4\\pi}{k^2}\\sum_{l=0}^{\\infty}(2l+1)\\sin^2\\delta_l$，证明光学定理 $\\sigma_{\\rm tot}=\\frac{4\\pi}{k}\\mathrm{Im}\\,f(0)$，并说明其物理来源。",
+    "options": [],
+    "answer": "见解析；由 $P_l(1)=1$ 及 $\\mathrm{Im}(e^{i\\delta_l}\\sin\\delta_l)=\\sin^2\\delta_l$，得 $\\mathrm{Im}f(0)=\\frac1k\\sum(2l+1)\\sin^2\\delta_l$，乘以 $4\\pi/k$ 即为总截面。它来源于概率守恒（幺正性），是一般 $S$ 矩阵幺正性的结果，不依赖势的具体形状。",
+    "hint": "取 $\\theta=0$，$P_l(1)=1$；把 $e^{i\\delta}\\sin\\delta$ 的实部与虚部拆开。",
+    "explanation": "在 $\\theta=0$ 处 $P_l(\\cos0)=P_l(1)=1$，故 $f(0)=\\frac1k\\sum_l(2l+1)e^{i\\delta_l}\\sin\\delta_l$。利用 $e^{i\\delta}\\sin\\delta=\\sin\\delta\\cos\\delta+i\\sin^2\\delta$，取虚部得 $\\mathrm{Im}f(0)=\\frac1k\\sum_l(2l+1)\\sin^2\\delta_l$。两边乘以 $\\frac{4\\pi}{k}$：$\\frac{4\\pi}{k}\\mathrm{Im}f(0)=\\frac{4\\pi}{k^2}\\sum_l(2l+1)\\sin^2\\delta_l=\\sigma_{\\rm tot}$，即光学定理。物理上，它是概率流守恒（散射 $S$ 矩阵幺正）的体现：入射波在向前方向被散射出去的部分必须在弹性散射通道中补回来，前向散射振幅的虚部恰好量度了从入射平面波中被“移出”的粒子数；只要散射由幺正 $S$ 矩阵描述，光学定理一般成立，可推广到多通道与高能散射。若存在吸收（非弹性过程），总截面 $\\sigma_{\\rm tot}$ 应理解为包括所有过程的总截面。"
+  },
+  {
+    "id": "physics/quantum-mechanics/identical-particles#1",
+    "node": "physics/quantum-mechanics/identical-particles",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于全同粒子的交换对称性与自旋统计，下列说法正确的是：",
+    "options": [
+      "A. 全同粒子的波函数交换任意两个粒子后只能变号",
+      "B. 交换两个全同粒子，波函数或不变或变号，分别对应玻色子和费米子；自旋统计定理指出半整数自旋粒子为费米子，整数自旋粒子为玻色子",
+      "C. 交换后波函数可以相差任意相位 $e^{i\\phi}$，$\\phi$ 连续可调",
+      "D. 同一单粒子空间轨道最多只能容纳一个电子，不论自旋如何"
+    ],
+    "answer": "B",
+    "hint": "交换算符平方为恒等算符；交换两次必须回到原态。",
+    "explanation": "交换算符 $\\hat P_{12}^2=1$，本征值只有 $\\pm1$，故交换后波函数只能不变（对称，玻色子）或变号（反对称，费米子），A 只说出费米子情形态，C 与两值性矛盾。自旋统计定理：半整数自旋粒子（电子、质子、中子等）是费米子，整数自旋粒子（光子、氦-4 原子核、声子等）是玻色子，B 对。D 错：电子是费米子，但同一空间轨道可以容纳自旋相反的两个电子（如 $1s^2$），因为它们处于不同的单粒子态（自旋不同）；Pauli 原理禁止的是两个费米子占据完全相同的单粒子态（含自旋）。"
+  },
+  {
+    "id": "physics/quantum-mechanics/identical-particles#2",
+    "node": "physics/quantum-mechanics/identical-particles",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出两个无相互作用全同粒子的对称组合与反对称组合（单粒子态为 $\\phi_a,\\phi_b$），并说明玻色子、费米子各取哪一种。当 $a=b$ 时，两种组合分别等于什么？",
+    "options": [],
+    "answer": "$\\Psi_{\\rm sym}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_b(2)+\\phi_b(1)\\phi_a(2)]$，$\\Psi_{\\rm anti}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_b(2)-\\phi_b(1)\\phi_a(2)]$；玻色子取对称、费米子取反对称（均指标签交换下）。$a=b$ 时反对称组合恒为零，对称组合正比于 $\\phi_a(1)\\phi_a(2)$（需重新归一化为 $\\phi_a(1)\\phi_a(2)$）。",
+    "hint": "把两个单粒子态作交换组合；$a=b$ 时注意两式是否相消。",
+    "explanation": "全同粒子体系的波函数在交换两粒子的全部标签（空间与自旋）时只能对称或反对称。对两个无相互作用粒子，$\\Psi_{\\rm sym}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_b(2)+\\phi_b(1)\\phi_a(2)]$、$\\Psi_{\\rm anti}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_b(2)-\\phi_b(1)\\phi_a(2)]$（$a\\ne b$、$\\phi_a\\perp\\phi_b$ 时归一化正确）。玻色子取对称组合，费米子取反对称组合。若 $a=b$，$\\Psi_{\\rm anti}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_a(2)-\\phi_a(1)\\phi_a(2)]\\equiv0$，即两个费米子不能占据同一单粒子态，这正是 Pauli 不相容原理；而 $\\Psi_{\\rm sym}=\\sqrt2\\,\\phi_a(1)\\phi_a(2)$ 不为零，归一化后为 $\\phi_a(1)\\phi_a(2)$，说明多个玻色子可以占据同一状态（如玻色-爱因斯坦凝聚的基础）。"
+  },
+  {
+    "id": "physics/quantum-mechanics/identical-particles#3",
+    "node": "physics/quantum-mechanics/identical-particles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "氦原子 $1s2s$ 激发组态，计入电子-电子库仑排斥的一阶微扰后，空间对称（自旋单态）与空间反对称（自旋三重态）的能量修正分别为 $\\Delta E_{\\rm sym}=J+K$ 与 $\\Delta E_{\\rm anti}=J-K$，其中 $J=\\langle\\phi_a\\phi_b|\\frac{e^2}{4\\pi\\varepsilon_0r_{12}}|\\phi_a\\phi_b\\rangle$、$K=\\langle\\phi_a\\phi_b|\\frac{e^2}{4\\pi\\varepsilon_0r_{12}}|\\phi_b\\phi_a\\rangle>0$。哪个态能量更低？说明物理原因。",
+    "options": [],
+    "answer": "空间反对称的自旋三重态能量更低（修正 $J-K<J+K$）。反对称空间波函数在 $r_1=r_2$ 处为零，两电子相互靠近的概率被压低，库仑排斥更小；对称空间波函数在两电子靠近时不为零，排斥更大。",
+    "hint": "比较 $J-K$ 与 $J+K$；考虑空间波函数在 $r_1=r_2$ 的取值与库仑排斥。",
+    "explanation": "两个电子的总波函数必须是反对称的。空间对称 $\\Rightarrow$ 自旋反对称（单态）；空间反对称 $\\Rightarrow$ 自旋对称（三重态）。计入库仑排斥 $V_{ee}=\\frac{e^2}{4\\pi\\varepsilon_0r_{12}}$ 的一阶修正：对空间对称组合得到 $J+K$，对空间反对称组合得到 $J-K$，其中 $J$ 是直接积分、$K$ 是交换积分且 $K>0$。所以三重态修正 $J-K$ 比单态 $J+K$ 小 $2K$，能量更低。原因是：空间反对称波函数 $\\propto\\phi_a(1)\\phi_b(2)-\\phi_b(1)\\phi_a(2)$ 在 $r_1=r_2$ 时恒为零，两电子在原子的同一位置出现的概率被压制，平均库仑排斥减小；空间对称波函数在 $r_1=r_2$ 处不为零，电子更易靠近，排斥增大。注意对氦原子基态 $1s^2$，空间部分是对称的 $1s(1)1s(2)$，自旋必须反对称（单态），因为两个电子都在最低轨道更有利；$1s2s$ 的激发组态中三重态才是更低的（洪特第一规则），两种结论并不矛盾。"
+  },
+  {
+    "id": "physics/quantum-mechanics/identical-particles#4",
+    "node": "physics/quantum-mechanics/identical-particles",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“Pauli 不相容原理是一种新的基本排斥力；交换相互作用本质上就是电子自旋磁矩之间的磁相互作用。”",
+    "options": [],
+    "answer": "两点都错误。Pauli 原理是费米子波函数交换反对称性的直接结果，不是一种新的基本力，而是单粒子态占据空间的限制（运动学/统计效应），其宏观表现（简并压）不需要引入额外相互作用。交换相互作用来自库仑相互作用与不可分辨性/交换对称性的联合效应，不是自旋磁矩间的经典磁作用；真实磁偶极作用远弱于交换能（约 $10^{-4}\\,\\mathrm{eV}$ 对 eV 量级）。",
+    "hint": "从“反对称性导致的态占据限制”和“交换积分来自库仑势而非磁偶极作用”两方面辨析。",
+    "explanation": "全同费米子的总波函数在交换任意两粒子时变号；若两个费米子占据同一单粒子态，反对称组合恒为零，故不允许。这不是某种新的排斥力，而是波函数对称性（Pauli 原理）对态占据的限制，没有引入任何新的基本相互作用；在宏观上表现为费米气体的简并压，支撑白矮星与中子星。交换相互作用则来自电子-电子库仑排斥与交换对称性的结合：$\\Delta E=J\\pm K$ 中的交换积分 $K$ 的分子来自库仑势 $V_{ee}$ 的交换矩阵元，空间波函数对称性被迫与自旋单态/三重态配对，才表现为“自旋平行/反平行”的能量差。电子的真实磁偶极相互作用能约 $\\mu_0\\mu_B^2/(4\\pi r^3)$ 量级，典型约 $10^{-4}\\,\\mathrm{eV}$，而交换能可达 eV 量级，相差多个数量级；把交换能说成磁力或“自旋磁体吸引”是常见错误。"
+  },
+  {
+    "id": "physics/quantum-mechanics/identical-particles#5",
+    "node": "physics/quantum-mechanics/identical-particles",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：（1）交换算符 $\\hat P_{12}$ 的本征值只能是 $+1$ 或 $-1$，由此说明全同粒子波函数只能是对称或反对称的；（2）两个全同费米子的反对称组合 $\\Psi_{\\rm anti}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_b(2)-\\phi_b(1)\\phi_a(2)]$ 在 $a=b$ 时恒为零，并说明其与 Slater 行列式及 Pauli 原理的关系。",
+    "options": [],
+    "answer": "见解析。",
+    "hint": "$\\hat P_{12}^2=\\hat I$，故本征值满足 $\\lambda^2=1$；反对称组合中令 $a=b$ 直接相消。",
+    "explanation": "（1）交换算符作用两次等于没有交换，故 $\\hat P_{12}^2=\\hat I$。若 $\\hat P_{12}\\Psi=\\lambda\\Psi$，则 $\\lambda^2\\Psi=\\Psi$，对非零波函数得 $\\lambda=\\pm1$；物理上粒子不可分辨要求 $|\\Psi|^2$ 在交换下不变，因此 $\\Psi$ 只能按 $\\lambda=\\pm1$ 变换，即对称或反对称。（等价地，允许 $\\Psi(2,1)=e^{i\\alpha}\\Psi(1,2)$ 时，再交换一次得 $e^{2i\\alpha}=1$，仍只能 $e^{i\\alpha}=\\pm1$。）（2）若 $a=b$，则 $\\Psi_{\\rm anti}=\\frac1{\\sqrt2}[\\phi_a(1)\\phi_a(2)-\\phi_a(1)\\phi_a(2)]=0$，所以两个费米子不能占据同一单粒子态，这就是 Pauli 不相容原理。对 $N$ 个费米子，反对称波函数可写为 Slater 行列式 $\\Psi=\\frac1{\\sqrt{N!}}\\det[\\phi_j(i)]$：交换任意两行（粒子）行列式变号，故自动反对称；两粒子占据同一单粒子态会使两列相同，行列式为零，直接编码 Pauli 原理；每一对全同费米子的交换对称性统一为反对称，这也是原子壳层 $1s^22s^22p^6\\cdots$ 结构（每个空间轨道最多容纳自旋相反的两个电子，每个单粒子态最多一个电子）的根源。"
+  }
+]

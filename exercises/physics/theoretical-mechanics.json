@@ -1,0 +1,306 @@
+[
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#1",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "单摆（摆长 $l$、摆锤质量 $m$，取摆角 $\\theta$ 为广义坐标）的拉格朗日量 $L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta$。与 $\\theta$ 共轭的广义动量是：",
+    "options": [
+      "A. $ml^2\\dot\\theta$",
+      "B. $ml\\dot\\theta$",
+      "C. $\\frac12ml^2\\dot\\theta^2$",
+      "D. $mgl\\sin\\theta$"
+    ],
+    "answer": "A",
+    "hint": "广义动量定义为 $p=\\partial L/\\partial\\dot q$，只对速度求偏导。",
+    "explanation": "$p_\\theta=\\partial L/\\partial\\dot\\theta=ml^2\\dot\\theta$，即关于悬点的角动量；A 对。B 少乘一个 $l$；C 是动能本身而不是对速度的偏导；D 是势能对角度导数的量级，与广义动量无关。注意广义动量未必是 $m\\dot q$，对转动坐标应为角动量。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#2",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量为 $m$ 的珠子穿在半径为 $R$ 的光滑竖直圆环上，圆环固定。取珠子相对圆环最低点的角位置为 $\\theta$，写出拉格朗日量，并导出运动方程。",
+    "options": [],
+    "answer": "$L=\\frac12mR^2\\dot\\theta^2-mgR(1-\\cos\\theta)$；$\\ddot\\theta+\\frac{g}{R}\\sin\\theta=0$",
+    "hint": "重力势能以圆环最低点为零点；高度为 $R(1-\\cos\\theta)$。",
+    "explanation": "珠子的速率 $v=R\\dot\\theta$，动能 $T=\\frac12mR^2\\dot\\theta^2$；取最低点为零势能，高度 $R(1-\\cos\\theta)$，故 $V=mgR(1-\\cos\\theta)$，$L=T-V=\\frac12mR^2\\dot\\theta^2-mgR(1-\\cos\\theta)$。拉格朗日方程 $\\frac{d}{dt}(mR^2\\dot\\theta)+mgR\\sin\\theta=0$，即 $\\ddot\\theta+\\frac{g}{R}\\sin\\theta=0$。约束反力（法向力）因理想约束自动不出现。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#3",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $L$ 不显含时间，则系统机械能 $T+V$ 一定守恒。”",
+    "options": [],
+    "answer": "错误；$L$ 不显含时间只保证哈密顿量 $H=\\sum\\dot q_ip_i-L$ 守恒，$H=T+V$ 还需附加条件",
+    "hint": "考察 $H$ 的定义以及 $T$ 对速度的依赖方式（是否二次齐次）。",
+    "explanation": "$L$ 不显含时间时 $\\frac{dH}{dt}=0$，守恒的是 $H=\\sum\\dot q_ip_i-L$。对 $L=T(\\dot q)-V(q)$ 且 $T$ 为广义速度的二次齐次函数、$V$ 不依赖速度的标准系统，才有 $H=T+V$。若 $T$ 不是二次齐次（如相对论粒子 $T=\\sqrt{p^2c^2+m^2c^4}-mc^2$ 在 $L$ 中不呈二次型），或势显含速度（如电磁场中的广义势），则 $H\\ne T+V$。所以原命题缺少“$T$ 二次齐次、势不依赖速度”的条件。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#1",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Hamilton 原理（最小作用量原理），下列说法正确的是：",
+    "options": [
+      "A. 真实轨道使作用量取全局最小值",
+      "B. 真实轨道使作用量的一阶变分为零（取驻值）",
+      "C. 变分时两端点的位置可以任意变化",
+      "D. 作用量只对单个时刻定义"
+    ],
+    "answer": "B",
+    "hint": "回顾 $\\delta S=0$ 的含义与固定端点条件。",
+    "explanation": "Hamilton 原理要求 $\\delta S=0$，即作用量取驻值（一阶变分为零），并非总是全局最小；A 错。变分固定两端点 $q(t_1),q(t_2)$，C 错。作用量是整段轨道上 $L$ 的时间积分，D 错。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#2",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：把拉格朗日量换成 $L'=L+\\frac{d}{dt}F(q,t)$，在固定端点变分下给出相同的运动方程。",
+    "options": [],
+    "answer": "作用量只多出端点常数 $F(q_2,t_2)-F(q_1,t_1)$，其变分为零",
+    "hint": "先对 $dF/dt$ 积分，再用固定端点条件。",
+    "explanation": "相应作用量为 $S'=S+\\int_{t_1}^{t_2}\\frac{dF}{dt}dt=S+F(q_2,t_2)-F(q_1,t_1)$。由于 $q(t_1),q(t_2)$ 固定，附加项与轨道形状无关，其变分为零，故 $\\delta S'=\\delta S$；由变分法基本引理得到的 Euler–Lagrange 方程相同。这说明拉格朗日量只在相差全导数的意义下确定。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#3",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求使泛函 $S[x]=\\int_0^1\\left(\\dot x^2+2x\\right)dt$ 取驻值、且满足 $x(0)=0$、$x(1)=1$ 的轨道。",
+    "options": [],
+    "answer": "$x(t)=\\frac12(t^2+t)$",
+    "hint": "写出 Euler–Lagrange 方程 $\\partial L/\\partial x-\\frac{d}{dt}\\partial L/\\partial\\dot x=0$。",
+    "explanation": "$L=\\dot x^2+2x$，$\\partial L/\\partial x=2$，$\\partial L/\\partial\\dot x=2\\dot x$，Euler–Lagrange 方程为 $2-2\\ddot x=0$，即 $\\ddot x=1$。积分得 $x=\\frac12t^2+ct+d$；由 $x(0)=0$ 得 $d=0$，由 $x(1)=1$ 得 $\\frac12+c=1$，$c=\\frac12$，故 $x(t)=\\frac12(t^2+t)$。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#1",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "中心力场中有效势 $V_{\\rm eff}(r)=V(r)+\\frac{L^2}{2\\mu r^2}$ 的离心项来源是：",
+    "options": [
+      "A. 一个额外的排斥型中心力",
+      "B. 角向动能 $\\frac12\\mu r^2\\dot\\varphi^2$，用角动量守恒写成 $L^2/(2\\mu r^2)$",
+      "C. 引力势能的相对论修正",
+      "D. 势能零点选择带来的常数"
+    ],
+    "answer": "B",
+    "hint": "在平面极坐标中写出总动能，再把 $\\dot\\varphi$ 换成 $L/(\\mu r^2)$。",
+    "explanation": "平面极坐标总动能 $T=\\frac12\\mu\\dot r^2+\\frac12\\mu r^2\\dot\\varphi^2$。由角动量守恒 $L=\\mu r^2\\dot\\varphi$，角向部分成为 $L^2/(2\\mu r^2)$，移项到势能一侧即得离心项。它不是新的相互作用，而是角动量守恒下单自由度约化的几何项；A、C、D 均不对。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#2",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量为 $\\mu$ 的粒子在势能 $V(r)=-k/r$（$k>0$）中做半径为 $r_0$ 的圆轨道运动。求其角动量 $L$ 与总能量 $E$。",
+    "options": [],
+    "answer": "$L=\\sqrt{\\mu k r_0}$，$E=-\\frac{k}{2r_0}$",
+    "hint": "圆轨道条件：径向加速度 $r_0\\dot\\varphi^2=k/(\\mu r_0^2)$；或用 $\\partial V_{\\rm eff}/\\partial r=0$。",
+    "explanation": "圆轨道 $r=r_0$ 时 $\\ddot r=0$，径向方程 $\\mu r_0\\dot\\varphi^2=k/r_0^2$；又 $L=\\mu r_0^2\\dot\\varphi$，故 $L^2/(\\mu r_0^3)=k/r_0^2$，$L=\\sqrt{\\mu k r_0}$。总能量 $E=\\frac12\\mu r_0^2\\dot\\varphi^2-k/r_0=\\frac12\\cdot\\frac{k}{r_0}-\\frac{k}{r_0}=-\\frac{k}{2r_0}$。也可用有效势极小值条件验证。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#3",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对 $V(r)=-k/r$ 的中心力场，由 Binet 方程证明轨道为圆锥曲线，并写出偏心率 $e$ 与能量 $E$ 的关系。",
+    "options": [],
+    "answer": "$r=\\frac{p}{1+e\\cos(\\varphi-\\varphi_0)}$，$p=\\frac{L^2}{\\mu k}$，$e=\\sqrt{1+\\frac{2EL^2}{\\mu k^2}}$",
+    "hint": "令 $u=1/r$，证明 $u''+u=\\frac{\\mu k}{L^2}$；注意 $E<0$ 对应束缚轨道。",
+    "explanation": "Binet 方程为 $u''+u=\\frac{\\mu}{L^2u^2}\\frac{dV}{dr}\\big|_{r=1/u}=\\frac{\\mu k}{L^2}$。通解 $u=A\\cos(\\varphi-\\varphi_0)+\\frac{\\mu k}{L^2}$，即 $r=\\frac{p}{1+e\\cos(\\varphi-\\varphi_0)}$，其中 $p=L^2/(\\mu k)$、$e=A p$ 是待定常数。由能量守恒与 $\\dot r=-\\frac{L}{\\mu}u'$ 可得 $E=\\frac{L^2}{2\\mu}(e^2-1)\\frac{\\mu^2k^2}{L^4}-\\frac{\\mu k^2}{L^2}$ 化简为 $e^2=1+\\frac{2EL^2}{\\mu k^2}$。$E<0$ 时 $e<1$ 为椭圆，$E=0$ 为抛物线，$E>0$ 为双曲线。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#1",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一维谐振子（$H=\\frac{p^2}{2m}+\\frac12m\\omega^2q^2$）在相空间中的轨迹形状是：",
+    "options": [
+      "A. 抛物线",
+      "B. 双曲线",
+      "C. 椭圆",
+      "D. 直线"
+    ],
+    "answer": "C",
+    "hint": "由 $\\frac{dH}{dt}=0$ 得 $\\frac{p^2}{2m}+\\frac12m\\omega^2q^2=E$，配方成标准形式。",
+    "explanation": "能量守恒得 $\\frac{p^2}{2mE}+\\frac{q^2}{2E/(m\\omega^2)}=1$，在 $(q,p)$ 平面上是以原点为中心的椭圆（能量不同则椭圆大小不同）。$H$ 为正定二次型，故轨迹只能是有界闭曲线；抛物线、双曲线无界，直线不满足二次型方程。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#2",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一维谐振子 $H=\\frac{p^2}{2m}+\\frac12m\\omega^2q^2$。写出正则方程，求 $q(t)$，并说明 $H$ 的意义。",
+    "options": [],
+    "answer": "$\\dot q=p/m$，$\\dot p=-m\\omega^2q$，$q=A\\cos(\\omega t+\\varphi)$，$H$ 为总机械能且守恒",
+    "hint": "由 $\\dot q=\\partial H/\\partial p$、$\\dot p=-\\partial H/\\partial q$ 得到二阶方程后求解。",
+    "explanation": "正则方程 $\\dot q=p/m$、$\\dot p=-m\\omega^2q$。消去 $p$ 得 $\\ddot q+\\omega^2q=0$，故 $q=A\\cos(\\omega t+\\varphi)$，$p=-mA\\omega\\sin(\\omega t+\\varphi)$。$H=\\frac12m\\dot q^2+\\frac12m\\omega^2q^2=\\frac12m\\omega^2A^2$ 是常数，等于系统总机械能。相轨迹为椭圆，能量由振幅决定。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#3",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么在哈密顿框架下“$H$ 不显含时间则能量守恒”的证明比拉格朗日框架更直接？请写出关键的一步。",
+    "options": [],
+    "answer": "$\\frac{dH}{dt}=\\sum(\\partial H/\\partial q\\cdot\\dot q+\\partial H/\\partial p\\cdot\\dot p)+\\partial H/\\partial t=\\partial H/\\partial t$，代入正则方程后两项相消",
+    "hint": "把 $H(q(t),p(t),t)$ 对时间求全导数，再代入正则方程。",
+    "explanation": "全导数 $\\frac{dH}{dt}=\\sum_i(\\frac{\\partial H}{\\partial q_i}\\dot q_i+\\frac{\\partial H}{\\partial p_i}\\dot p_i)+\\frac{\\partial H}{\\partial t}$。代入 $\\dot q_i=\\partial H/\\partial p_i$、$\\dot p_i=-\\partial H/\\partial q_i$，求和项逐项相消，只剩 $\\partial H/\\partial t$。故 $H$ 不显含时间时守恒。对比拉格朗日框架：$L$ 不显含时间时能量守恒还需 $T$ 为速度二次齐次等附加条件，因为哈密顿量的定义已用 $p=\\partial L/\\partial\\dot q$ 消去了速度依赖。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#1",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列变换（单自由度，原有正则变量 $(q,p)$）中，属于正则变换的是：",
+    "options": [
+      "A. $Q=q^2,\\ P=p/(2q)$",
+      "B. $Q=p,\\ P=-q$",
+      "C. $Q=q,\\ P=p+1$",
+      "D. $Q=q+p,\\ P=p$"
+    ],
+    "answer": "B",
+    "hint": "检验辛条件 $\\partial Q/\\partial q\\,\\partial P/\\partial p-\\partial Q/\\partial p\\,\\partial P/\\partial q=1$。",
+    "explanation": "对 B：$\\partial Q/\\partial q=0,\\partial Q/\\partial p=1,\\partial P/\\partial q=-1,\\partial P/\\partial p=0$，括号 $=0-1\\cdot(-1)=1$，是正则变换（相当于相空间转 $90^\\circ$）。A 的括号为 $\\partial Q/\\partial q\\cdot0-\\partial Q/\\partial p\\cdot\\dots$ 算得 $0\\ne1$（且 $q=0$ 处奇异）；C、D 的括号均为 0，不是正则变换。只检验 $\\{Q,P\\}=1$ 还不够，还应检查 $\\{Q,Q\\}=\\{P,P\\}=0$；单自由度时自动满足。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#2",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "取第二类生成函数 $F_2(q,P,t)=qP+\\frac12\\varepsilon P^2$（$\\varepsilon$ 为小常数）。求新变量 $(Q,P)$ 与原变量 $(q,p)$ 的关系，并判断它对应什么变换。",
+    "options": [],
+    "answer": "$p=P$，$Q=q+\\varepsilon p$；即 $Q=q+\\varepsilon p,\\ P=p$（小剪切变换）",
+    "hint": "用 $p=\\partial F_2/\\partial q$、$Q=\\partial F_2/\\partial P$。",
+    "explanation": "由 $p=\\partial F_2/\\partial q=P$ 得 $P=p$；由 $Q=\\partial F_2/\\partial P=q+\\varepsilon P=q+\\varepsilon p$。因此 $Q=q+\\varepsilon p,\\ P=p$，是相空间中的小剪切变换，保持辛结构（$\\{Q,P\\}=1$）。若生成函数写成 $\\varepsilon G$ 的形式，则它是生成元 $G=\\frac12p^2$ 的无穷小正则变换，对应 $\\delta q=\\varepsilon p$、$\\delta p=0$，正是“沿 $q$ 方向的平移”型变换。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#3",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明哈密顿流在相空间中的散度为零，从而说明 Liouville 定理（相空间体积守恒）。",
+    "options": [],
+    "answer": "$\\nabla\\cdot\\mathbf v=\\sum_i\\left(\\frac{\\partial\\dot q_i}{\\partial q_i}+\\frac{\\partial\\dot p_i}{\\partial p_i}\\right)=\\sum_i\\left(\\frac{\\partial^2H}{\\partial q_i\\partial p_i}-\\frac{\\partial^2H}{\\partial p_i\\partial q_i}\\right)=0$",
+    "hint": "用正则方程把 $\\dot q_i,\\dot p_i$ 写成 $H$ 的偏导，再用混合偏导相等。",
+    "explanation": "相空间流速分量为 $\\dot q_i=\\partial H/\\partial p_i$、$\\dot p_i=-\\partial H/\\partial q_i$，故散度 $\\nabla\\cdot\\mathbf v=\\sum_i(\\frac{\\partial^2H}{\\partial q_i\\partial p_i}-\\frac{\\partial^2H}{\\partial p_i\\partial q_i})$。$H$ 光滑时混合偏导可交换，每一项为零，所以散度为零。由输运方程，相空间体积元随流保持（不可压缩流），即 Liouville 定理；它保证了相空间中概率/系综密度的守恒。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#1",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于无力矩自由刚体绕主惯量轴的匀速转动，下列说法正确的是：",
+    "options": [
+      "A. 绕最大、最小主惯量轴的转动稳定，绕中间轴不稳定",
+      "B. 绕任意主惯量轴的转动都稳定",
+      "C. 绕中间主惯量轴的转动稳定，绕最大轴不稳定",
+      "D. 稳定性与主惯量大小无关"
+    ],
+    "answer": "A",
+    "hint": "对横向小扰动线性化欧拉方程，考察特征值符号 $(I_i-I_j)(I_i-I_k)$。",
+    "explanation": "令 $\\boldsymbol\\omega$ 沿某一主轴，对横向分量线性化，本征频率平方正比于 $(I_i-I_j)(I_i-I_k)/(I_jI_k)$。对最大与最小主惯量轴，两因子同号，扰动为振荡（稳定）；对中间轴两因子异号，扰动指数增长（不稳定）。这是经典“网球拍定理”，也是 $I_1+I_2\\ge I_3$ 等约束下的几何结果。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#2",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "质量为 $M$、长为 $l$ 的均匀细杆，求它绕过一端的垂直轴以及与质心平行的轴的转动惯量。",
+    "options": [],
+    "answer": "过一端：$I=\\frac13Ml^2$；过质心：$I_C=\\frac1{12}Ml^2$",
+    "hint": "均匀细杆线密度 $\\lambda=M/l$，先算质心轴的 $I_C$，再用平行轴定理。",
+    "explanation": "过质心、垂直杆的轴：$I_C=\\int_{-l/2}^{l/2}\\lambda x^2dx=\\lambda l^3/12=Ml^2/12$。平行轴定理 $I=I_C+Md^2$，一端到质心距离 $d=l/2$，故 $I=Ml^2/12+Ml^2/4=Ml^2/3$。可直接积分 $\\int_0^l\\lambda x^2dx=Ml^2/3$ 验证。注意平行轴定理要求新轴与质心轴平行。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#3",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "刚体的角动量 $\\mathbf L$ 与角速度 $\\boldsymbol\\omega$ 何时平行？为什么一般情况下不平行？",
+    "options": [],
+    "answer": "只有 $\\boldsymbol\\omega$ 沿惯量主轴时 $\\mathbf L=I\\boldsymbol\\omega$ 才与 $\\boldsymbol\\omega$ 平行；一般情形质量分布不对称，$\\mathbf L$ 与 $\\boldsymbol\\omega$ 有夹角",
+    "hint": "写出 $\\mathbf L=I\\boldsymbol\\omega$，考虑惯量张量是否标量矩阵。",
+    "explanation": "$\\mathbf L=I\\boldsymbol\\omega$。惯量张量本征值为主惯量、本征矢为主轴；只有当 $\\boldsymbol\\omega$ 是 $I$ 的本征矢（沿主轴）时，$I\\boldsymbol\\omega$ 才与 $\\boldsymbol\\omega$ 同向。若质量分布对转轴不对称（$I_1\\ne I_2$），转动时各部分向心加速度所需力矩不同，须由非纯轴向的角动量描述，于是 $\\mathbf L$ 与 $\\boldsymbol\\omega$ 不平行，需要外力矩来维持，这类转动会因“不平衡”而颤动。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#1",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "两个相同的单摆（摆长 $l$、摆锤质量 $m$）在摆锤处用劲度系数为 $k$ 的弹簧相连。系统的小振动简正模及其频率是：",
+    "options": [
+      "A. 同相模 $\\omega=\\sqrt{g/l}$，反相模 $\\omega=\\sqrt{g/l+2k/m}$",
+      "B. 同相模 $\\omega=\\sqrt{g/l+2k/m}$，反相模 $\\omega=\\sqrt{g/l}$",
+      "C. 两个模频率相同 $\\sqrt{g/l}$",
+      "D. 同相模 $\\omega=\\sqrt{g/l+k/m}$，反相模 $\\omega=\\sqrt{g/l}$"
+    ],
+    "answer": "A",
+    "hint": "同相运动时弹簧不伸缩；反相运动时弹簧伸长量是单摆位移的两倍。",
+    "explanation": "设两摆位移 $x_1,x_2$。同相 $x_1=x_2$ 时弹簧无形变，每个摆只受重力恢复力，$\\omega_1=\\sqrt{g/l}$。反相 $x_1=-x_2=x$ 时弹簧伸长 $2x$，每个摆受弹簧力 $-2kx$，方程 $m\\ddot x=-\\frac{mg}{l}x-2kx$，故 $\\omega_2=\\sqrt{g/l+2k/m}>\\omega_1$。所以 A 对；B 把两个模对调了，C、D 不对。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#2",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一维单原子链：质量为 $m$ 的原子间距 $a$、相邻原子由劲度系数 $\\kappa$ 的弹簧连接。设位移 $u_n=Ae^{i(kna-\\omega t)}$，求色散关系，并求长波极限下的声速。",
+    "options": [],
+    "answer": "$\\omega(k)=2\\sqrt{\\kappa/m}\\,|\\sin(ka/2)|$；长波极限 $\\omega\\approx\\sqrt{\\kappa/m}\\,a|k|$，声速 $v_s=a\\sqrt{\\kappa/m}$",
+    "hint": "对第 $n$ 个原子写出 $m\\ddot u_n=\\kappa(u_{n+1}+u_{n-1}-2u_n)$，代入行波。",
+    "explanation": "运动方程 $m\\ddot u_n=\\kappa(u_{n+1}+u_{n-1}-2u_n)$，代入 $u_n=Ae^{i(kna-\\omega t)}$ 得 $-m\\omega^2=\\kappa(e^{ika}+e^{-ika}-2)=2\\kappa(\\cos ka-1)=-4\\kappa\\sin^2(ka/2)$，故 $\\omega=2\\sqrt{\\kappa/m}|\\sin(ka/2)|$。长波 $ka\\ll1$ 时 $\\sin(ka/2)\\approx ka/2$，$\\omega\\approx a\\sqrt{\\kappa/m}|k|$，群速度 $v_s=a\\sqrt{\\kappa/m}$ 为常数，与连续弹性波一致。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#3",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“平衡点处势能的一阶导数为零，因此该平衡点稳定。”",
+    "options": [],
+    "answer": "错误；还需势能二阶导矩阵（刚度矩阵）正定；若为负则不稳定，若为零需考察高阶项",
+    "hint": "用小振动近似的 $K$ 矩阵本征值判断稳定性。",
+    "explanation": "$\\partial V/\\partial q=0$ 只是平衡的必要条件。稳定平衡要求势能在该点取局部极小，即 Hessian 矩阵 $K_{ij}=\\partial^2V/\\partial q_i\\partial q_j$ 正定（或半正定且高阶项保证稳定）。若 $K$ 有负本征值，小位移导致势能下降，运动指数增长（不稳定）；若 $K$ 有零本征值（零模），需看三阶、四阶项，可能是中性平衡或不确定。例如鞍点满足一阶导数为零但不稳定。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#1",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "含时 Hamilton–Jacobi 方程的形式是：",
+    "options": [
+      "A. $\\frac{\\partial S}{\\partial t}-H(q,\\frac{\\partial S}{\\partial q},t)=0$",
+      "B. $\\frac{\\partial S}{\\partial t}+H(q,\\frac{\\partial S}{\\partial q},t)=0$",
+      "C. $\\frac{\\partial S}{\\partial t}+H(q,\\frac{\\partial S}{\\partial p},t)=0$",
+      "D. $\\frac{dS}{dt}=H$ 且 $S$ 只依赖 $q$"
+    ],
+    "answer": "B",
+    "hint": "要求生成函数使 $K=H+\\partial F_2/\\partial t=0$，且 $p=\\partial S/\\partial q$。",
+    "explanation": "取 $S=F_2(q,P,t)$，要求 $K=H+\\partial S/\\partial t=0$；又 $p_i=\\partial S/\\partial q_i$，故 $\\frac{\\partial S}{\\partial t}+H(q,\\frac{\\partial S}{\\partial q},t)=0$，即 B。A 符号错；C 中把 $p$ 留在 $H$ 里（应写成 $\\partial S/\\partial q$）；D 不是 H–J 方程的形式（$S$ 一般含积分常数 $P$）。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#2",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "自由粒子 $H=p^2/(2m)$（一维）。用 Hamilton–Jacobi 方程求其完整积分 $S$，并由此得到运动 $x(t)$。",
+    "options": [],
+    "answer": "$S=\\sqrt{2mE}\\,x-Et$；$x=\\sqrt{2E/m}\\,t+x_0$",
+    "hint": "设 $S=W(x)-Et$ 分离变量，$W'=\\pm\\sqrt{2mE}$。",
+    "explanation": "$S=W(x)-Et$ 代入得 $\\frac{1}{2m}(W')^2=E$，故 $W'=\\pm\\sqrt{2mE}$，$S=\\pm\\sqrt{2mE}\\,x-Et$（取正号）。由 $p=\\partial S/\\partial x=\\sqrt{2mE}$，且 $Q=\\partial S/\\partial E=\\frac{1}{2}\\sqrt{2m/E}\\,x-t=$ 常数，得 $x=\\sqrt{2E/m}\\,t+x_0$，这正是匀速运动，$p=\\sqrt{2mE}$ 为动量。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#3",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 5,
+    "type": "short",
+    "question": "说明为什么 Hamilton–Jacobi 方程可以看作 Schrödinger 方程的经典极限，并说明“可积性”在此框架中意味着什么。",
+    "options": [],
+    "answer": "令 $\\psi\\sim e^{iS/\\hbar}$ 代入 Schrödinger 方程，$\\hbar\\to0$ 时振幅项可忽略，得到 $\\partial S/\\partial t+H=0$；可积性指能找到足够多独立、对易的守恒量使系统可用作用量–角变量描述",
+    "hint": "把 $\\psi=Ae^{iS/\\hbar}$ 代入含时 Schrödinger 方程，比较实部/虚部中量级最高项。",
+    "explanation": "把 $\\psi=A\\,e^{iS/\\hbar}$ 代入 Schrödinger 方程 $i\\hbar\\partial_t\\psi=\\hat H\\psi$，实部最高阶给出 $\\partial_tS+H(q,\\partial_qS)=0$，正是 H–J 方程；$\\hbar$ 阶项给出传播方程。因此 $S$ 是经典作用量、$e^{iS/\\hbar}$ 是波动相位，H–J 方程为“几何光学极限”，解释光学与力学的对应。可积性指存在 $s$ 个独立且泊松括号两两为零的运动积分（或 H–J 方程可完全分离变量），此时用作用量–角变量可把运动描述为准周期运动；不可积系统（如三体问题一般情形）无此全局描述，可能出现混沌。"
+  }
+]

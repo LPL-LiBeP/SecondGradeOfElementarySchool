@@ -1,0 +1,482 @@
+[
+  {
+    "id": "physics/electromagnetism/electrostatic-field#1",
+    "node": "physics/electromagnetism/electrostatic-field",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于静电场的电场线与等势面，下列说法正确的是：",
+    "options": [
+      "A. 电场线可以相交，只要交点处场强方向相同",
+      "B. 电场线从正电荷出发，止于负电荷或无穷远，在静电情形下不闭合",
+      "C. 等势面与电场线平行",
+      "D. 电场线的疏密与场强大小无关"
+    ],
+    "answer": "B",
+    "hint": "回顾电场线的切线方向、起止与疏密含义，以及等势面与电场线的几何关系。",
+    "explanation": "电场线上每点的切线方向就是该点场强方向；若两条电场线相交，交点处将出现两个场强方向，与场强的唯一性矛盾，故电场线不相交，A 错。静电场是保守场（环路积分为零），电场线不能闭合；静电情形下从正电荷出发、止于负电荷或延伸到无穷远，B 对。等势面处处与电场线垂直，C 错。电场线的疏密反映场强大小，D 错。"
+  },
+  {
+    "id": "physics/electromagnetism/electrostatic-field#2",
+    "node": "physics/electromagnetism/electrostatic-field",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出真空中库仑定律的表达式并说明其适用条件。为什么在一般介质中不能简单把 $\\varepsilon_0$ 换成 $\\varepsilon_0\\varepsilon_r$ 来求点电荷间的力？",
+    "options": [],
+    "answer": "真空中 $\\mathbf F_{12}=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^2}\\hat{\\mathbf r}_{12}$，适用于真空中的静止点电荷（或电荷分布球对称、均匀的情形）；只有无限大均匀介质中的点电荷才可直接把 $\\varepsilon_0$ 换成 $\\varepsilon_0\\varepsilon_r$，有限介质与界面情形须考虑极化电荷和边界条件。",
+    "hint": "回忆点电荷模型的要求（静止、真空、距离远大于带电体线度），以及介质极化对场的反作用。",
+    "explanation": "库仑定律 $\\mathbf F_{12}=k\\dfrac{q_1q_2}{r^2}\\hat{\\mathbf r}_{12}$，其中 $k=1/(4\\pi\\varepsilon_0)$。适用条件：真空中、静止的点电荷（带电体线度远小于间距），或电荷分布具有球对称/均匀性从而可等效为点电荷的情形。在无限大均匀线性介质中，极化电荷使场按 $1/\\varepsilon_r$ 减弱，点电荷间力只需把 $\\varepsilon_0$ 换成 $\\varepsilon_0\\varepsilon_r$；但对有限大小介质、点电荷靠近界面或非均匀介质，极化电荷的分布由边界决定，不能视为无限大均匀介质，必须结合边界条件（如镜像法）求解。所以“$\\varepsilon_0\\to\\varepsilon_0\\varepsilon_r$”的替换只在无限大均匀介质中成立。"
+  },
+  {
+    "id": "physics/electromagnetism/electrostatic-field#3",
+    "node": "physics/electromagnetism/electrostatic-field",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一半径为 $R$、总电荷为 $Q$ 的均匀带电细圆环位于 $yz$ 平面内，环心为坐标原点。求轴线上距环心 $x$ 处的场强 $E_x$；并求 $E_x$ 取最大值的位置 $x$ 与最大值 $E_{\\max}$。",
+    "options": [],
+    "answer": "$E_x=\\dfrac{kQx}{(R^2+x^2)^{3/2}}$；$x=\\dfrac{R}{\\sqrt2}$ 时 $E_{\\max}=\\dfrac{2kQ}{3\\sqrt3\\,R^2}$",
+    "hint": "由对称性，各电荷元在轴线上的垂直分量相互抵消，只需对轴向分量积分；也可先求电势再取梯度。",
+    "explanation": "取电荷元 $\\mathrm dq=Q\\,\\mathrm dl/(2\\pi R)$，它在轴线上距环心 $x$ 处产生的场强沿轴分量 $\\mathrm dE_x=\\dfrac{k\\,\\mathrm dq\\,x}{(R^2+x^2)^{3/2}}$，垂直轴分量由对称性相消。积分得 $E_x=\\dfrac{kQx}{(R^2+x^2)^{3/2}}$，方向背离圆环（$Q>0,\\ x>0$）。令 $\\mathrm dE_x/\\mathrm dx=0$：$$\\frac{\\mathrm d}{\\mathrm dx}\\frac{x}{(R^2+x^2)^{3/2}}=\\frac{(R^2+x^2)-3x^2}{(R^2+x^2)^{5/2}}=0$$ 得 $x=R/\\sqrt2$。代回：$E_{\\max}=\\dfrac{kQ(R/\\sqrt2)}{(3R^2/2)^{3/2}}=\\dfrac{2kQ}{3\\sqrt3\\,R^2}$。检验极限：$x\\to0$ 时 $E\\to0$（对称性）；$x\\to\\infty$ 时 $E\\sim kQ/x^2$，恢复点电荷场。"
+  },
+  {
+    "id": "physics/electromagnetism/electrostatic-field#4",
+    "node": "physics/electromagnetism/electrostatic-field",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "电偶极子由相距 $l$、电荷 $\\pm q$ 的一对点电荷构成，电偶极矩大小 $p=ql$，方向由负电荷指向正电荷。判断并说明：在 $r\\gg l$ 的中垂线上（$\\theta=90^\\circ$），电势 $\\varphi=0$ 而场强 $\\mathbf E\\neq\\mathbf 0$，场强大小为 $kp/r^3$、方向与 $\\mathbf p$ 相反。",
+    "options": [],
+    "answer": "说法正确。远场电势 $\\varphi=kp\\cos\\theta/r^2$，中垂线上 $\\cos90^\\circ=0$ 故 $\\varphi=0$；但 $E_\\theta=kp\\sin\\theta/r^3=kp/r^3\\neq0$，方向与 $\\mathbf p$ 相反。",
+    "hint": "中垂线上到正负电荷等距，两电荷电势贡献等值异号；场强叠加时纵向分量相消/相加要分清，注意偶极矩由负电荷指向正电荷。",
+    "explanation": "远场 $r\\gg l$ 时，偶极子电势 $\\varphi=\\dfrac{kp\\cos\\theta}{r^2}$。中垂线上 $\\theta=90^\\circ$，$\\varphi=0$；而场强由电势梯度决定：$E_r=\\dfrac{2kp\\cos\\theta}{r^3}=0$，$E_\\theta=\\dfrac{kp\\sin\\theta}{r^3}=\\dfrac{kp}{r^3}\\neq0$。方向沿 $\\theta$ 增大反方向，即与 $\\mathbf p$ 相反（在赤道面上场强垂直偶极轴指向负电荷一侧）。这说明 $\\varphi=0$ 不等于 $\\mathbf E=0$，$\\varphi$ 是标量叠加、$E$ 是矢量叠加。偶极子远场比点电荷多衰减一个 $1/r$：正负电荷的点电荷场一阶相消，剩下正比于 $l/r$ 的偶极项，所以 $\\varphi\\propto1/r^2$、$E\\propto1/r^3$。"
+  },
+  {
+    "id": "physics/electromagnetism/electrostatic-field#5",
+    "node": "physics/electromagnetism/electrostatic-field",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "电偶极子由相距 $l$、电荷 $\\pm q$ 的一对点电荷构成，$r\\gg l$。以偶极子中点为原点、极矩方向为极轴，证明远场电势 $\\varphi\\approx\\dfrac{kp\\cos\\theta}{r^2}$，并由此求出场强的径向分量 $E_r$ 与横向分量 $E_\\theta$。",
+    "options": [],
+    "answer": "$\\varphi\\approx\\dfrac{kp\\cos\\theta}{r^2}$；$E_r=\\dfrac{2kp\\cos\\theta}{r^3}$，$E_\\theta=\\dfrac{kp\\sin\\theta}{r^3}$",
+    "hint": "在场点写出到两电荷的距离 $r_\\pm$，在 $l/r\\ll1$ 下展开 $1/r_\\pm$ 到 $l/r$ 的一阶，再相加；最后用 $\\mathbf E=-\\nabla\\varphi$ 的球坐标分量。",
+    "explanation": "设 $+q$ 在 $+z$ 方向距中心 $l/2$，$-q$ 在 $-z$ 方向距中心 $l/2$。场点 $(r,\\theta)$ 到两电荷的距离近似为 $r_+\\approx r-\\dfrac{l}{2}\\cos\\theta$，$r_-\\approx r+\\dfrac{l}{2}\\cos\\theta$（展开到 $l/r$ 一阶）。于是 $$\\varphi=kq\\left(\\frac1{r_+}-\\frac1{r_-}\\right)\\approx\\frac{kql\\cos\\theta}{r^2}=\\frac{kp\\cos\\theta}{r^2}.$$ 由球坐标下的 $\\mathbf E=-\\nabla\\varphi$：$E_r=-\\dfrac{\\partial\\varphi}{\\partial r}=\\dfrac{2kp\\cos\\theta}{r^3}$，$E_\\theta=-\\dfrac1r\\dfrac{\\partial\\varphi}{\\partial\\theta}=\\dfrac{kp\\sin\\theta}{r^3}$，$E_\\varphi=0$（轴对称）。在 $\\theta=90^\\circ$ 中垂线上 $\\varphi=0$ 但 $E_\\theta=kp/r^3\\neq0$；在 $\\theta=0$ 轴线上 $E_r=2kp/r^3$。偶极子两项 $1/r$ 相消，只剩 $1/r^2$ 的偶极项，这是它场强按 $1/r^3$ 衰减的原因。"
+  },
+  {
+    "id": "physics/electromagnetism/gauss-law#1",
+    "node": "physics/electromagnetism/gauss-law",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于真空中高斯定理 $\\oint_S\\mathbf E\\cdot\\mathrm d\\mathbf S=\\dfrac{q_{\\text{内}}}{\\varepsilon_0}$，下列说法正确的是：",
+    "options": [
+      "A. 右端的 $q_{\\text{内}}$ 是高斯面内外全部电荷的代数和",
+      "B. 右端的 $q_{\\text{内}}$ 是高斯面所包围的电荷的代数和，面外电荷对净通量无贡献",
+      "C. $q_{\\text{内}}$ 必须为正电荷",
+      "D. 高斯定理只对球对称电场成立"
+    ],
+    "answer": "B",
+    "hint": "注意“包围”二字，以及电荷可正可负；高斯定理对任意闭合曲面都成立。",
+    "explanation": "高斯定理中 $q_{\\text{内}}$ 只计闭合曲面内部的电荷（代数代数和，可正可负），面外电荷对净通量贡献为零，故 A 错、B 对、C 错。定理由库仑平方反比律与叠加原理推出，对任意闭合曲面、任意静电场都成立，D 错；对称性只是用它求场强时能方便计算的附加条件。"
+  },
+  {
+    "id": "physics/electromagnetism/gauss-law#2",
+    "node": "physics/electromagnetism/gauss-law",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "取一高斯面，其外有一点电荷 $q$。关于该面外电荷对高斯面的贡献，判断并说明：(1) 它对净电通量有无贡献？(2) 它对面上各点的场强有无贡献？(3) 高斯面上处处场强为零能否推出面内一定没有电荷？",
+    "options": [],
+    "answer": "(1) 净电通量贡献为零；(2) 对面上各点场强有贡献，面上总场强是全部电荷共同产生的；(3) 不能，只能推出面内电荷代数和为零，面内可以有等量异号电荷。",
+    "hint": "面外电荷的电场线穿入高斯面又穿出，通量正负抵消；但它在面上产生的场强不为零。",
+    "explanation": "面外电荷 $q$ 的电场线若穿过闭合曲面，必然一侧穿入、另一侧穿出，进入与穿出的电通量大小相等、符号相反，净贡献为零（等效于它对曲面所张立体角为零）。但 $q$ 在高斯面上各点产生的场强一般不为零，它与面内电荷的场叠加成总场。因此通量为零不能推出场强为零（例如面外有电荷时通量仍为零，但面上场强不为零）。若高斯面上处处 $\\mathbf E=0$，由 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf S=0$ 只能得 $q_{\\text{内}}=0$——面内可以有等量异号电荷，例如均匀带电球壳内部 $E=0$ 且 $q_{\\text{内}}=0$，但“总电荷为零”不等于“没有电荷”。"
+  },
+  {
+    "id": "physics/electromagnetism/gauss-law#3",
+    "node": "physics/electromagnetism/gauss-law",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "半径为 $R$、总电荷为 $Q$ 的均匀带电实心球，求 $r<R$ 处的场强 $E(r)$，并计算 $r=R/2$ 处的场强大小。",
+    "options": [],
+    "answer": "$E(r)=\\dfrac{kQr}{R^3}$；$E(R/2)=\\dfrac{kQ}{2R^2}$",
+    "hint": "取半径 $r<R$ 的同心球面为高斯面，先求面内电荷 $q_{\\text{内}}=Q(r/R)^3$。",
+    "explanation": "电荷分布球对称，选半径 $r$ 的同心球面为高斯面，由对称性 $\\mathbf E$ 沿径向且在同一球面上大小恒定，故 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf S=E\\cdot4\\pi r^2$。体电荷密度 $\\rho=\\dfrac{Q}{\\frac43\\pi R^3}=\\dfrac{3Q}{4\\pi R^3}$，面内电荷 $q_{\\text{内}}=\\rho\\cdot\\frac43\\pi r^3=Q\\dfrac{r^3}{R^3}$。代入高斯定理：$E\\cdot4\\pi r^2=\\dfrac{q_{\\text{内}}}{\\varepsilon_0}$，得 $E=\\dfrac{kQr}{R^3}$。内部场强随 $r$ 线性增加，球心处为零；$r=R$ 处为 $kQ/R^2$，与外部 $kQ/r^2$ 衔接。$r=R/2$ 时 $E=\\dfrac{kQ}{2R^2}$。注意不能对实心球内部直接用 $E=kQ/r^2$——那只对球外（或全部电荷集中于球心的等效情形）成立。"
+  },
+  {
+    "id": "physics/electromagnetism/gauss-law#4",
+    "node": "physics/electromagnetism/gauss-law",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用高斯定理证明：半径为 $R$、电荷 $Q$ 均匀分布的球面，其内部 $r<R$ 处场强为零；并说明该结论为什么需要“球对称”条件。",
+    "options": [],
+    "answer": "取同心球面高斯面，$q_{\\text{内}}=0$ 且球对称保证 $\\mathbf E$ 沿径向、同一球面上大小相同，于是 $E\\cdot4\\pi r^2=0\\Rightarrow E=0$；若分布非球对称，$\\mathbf E$ 不能从面积分中提出，不能推出 $E=0$。",
+    "hint": "先说明对称性给出 $\\mathbf E$ 的方向与大小分布，再用 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf S=E\\cdot4\\pi r^2$。",
+    "explanation": "均匀带电球面在绕球心的任意转动下保持不变，因此场强只能沿径向，且大小只依赖 $r$。对 $r<R$ 取同心球面为高斯面：面上 $\\mathbf E$ 与 $\\mathrm d\\mathbf S$ 同向、大小恒定，故 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf S=E\\cdot4\\pi r^2$；球面内部不含电荷，$q_{\\text{内}}=0$，于是 $E\\cdot4\\pi r^2=0\\Rightarrow E=0$。关键两步：$q_{\\text{内}}=0$ 使右端为零，球对称使 $E$ 能从积分中提出。若电荷分布非球对称（如球壳厚薄不均），高斯面上 $\\mathbf E$ 的大小或方向不再一致，就不能由通量为零推出处处 $E=0$。这说明“高斯定理对方程普遍成立”与“能用它求出场强需要对称性”是两回事。"
+  },
+  {
+    "id": "physics/electromagnetism/gauss-law#5",
+    "node": "physics/electromagnetism/gauss-law",
+    "difficulty": 5,
+    "type": "short",
+    "question": "若库仑力不是严格的平方反比律，而是 $F\\propto1/r^{2+\\delta}$（$\\delta\\neq0$ 为小量），高斯定理 $\\oint_S\\mathbf E\\cdot\\mathrm d\\mathbf S=q_{\\text{内}}/\\varepsilon_0$ 是否还成立？请从高斯定理的推导依据说明其物理含义。",
+    "options": [],
+    "answer": "一般不成立。高斯定理的成立依赖平方反比律（$\\delta=0$）：此时点电荷场穿过任意闭合曲面的通量只由 $q_{\\text{内}}$ 决定、与曲面形状和位置无关。$\\delta\\neq0$ 时通量会依赖半径/形状，不再是与高斯面无关的普适关系。",
+    "hint": "对以点电荷为球心、半径 $r$ 的球面计算通量，看结果是否与 $r$ 有关。",
+    "explanation": "若 $E\\propto1/r^{2+\\delta}$，以点电荷 $q$ 为球心、半径 $r$ 的球面上 $E=kq/r^{2+\\delta}$，通量为 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf S=\\dfrac{kq}{r^{2+\\delta}}\\cdot4\\pi r^2=4\\pi kq\\,r^{-\\delta}$，随 $r$ 变化，不再与半径无关；对非球形闭合曲面，各面元的场强与立体角关系也失去同一个常量，通量将依赖曲面形状和位置。因此高斯定理“通量只由 $q_{\\text{内}}$ 决定”本质上是平方反比律（三维空间中场线通量守恒、场线数守恒）的体现。反过来，在球对称下由高斯定理微分形式 $\\nabla\\cdot\\mathbf E=\\rho/\\varepsilon_0$ 积分也能恢复库仑定律，二者在静电场范围内等价。实验对库仑定律偏离（以及光子质量）给出极严格的限制，说明平方反比律在极高精度上成立。"
+  },
+  {
+    "id": "physics/electromagnetism/conductors-dielectrics#1",
+    "node": "physics/electromagnetism/conductors-dielectrics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "处于静电平衡的导体具有下列性质，其中正确的是：",
+    "options": [
+      "A. 导体内部各处电势为零",
+      "B. 导体内部场强为零，整个导体是一个等势体，表面是等势面",
+      "C. 导体内部可以有净电荷，只是场强为零",
+      "D. 导体表面的场强方向可以沿表面切线方向"
+    ],
+    "answer": "B",
+    "hint": "从导体内部自由电荷会移动直到不再移动的条件出发，并注意电势零点是人为选定的。",
+    "explanation": "静电平衡时导体内部 $\\mathbf E=0$，自由电荷不再定向移动；沿导体内任意路径 $\\mathbf E\\cdot\\mathrm d\\mathbf l=0$，故导体是等势体、表面是等势面，B 对。电势的绝对零点可任取，只有接地导体电势才为零，A 错。电荷只分布在导体表面，内部无净电荷，C 错。表面场强垂直于表面（否则自由电荷会沿表面移动），D 错。"
+  },
+  {
+    "id": "physics/electromagnetism/conductors-dielectrics#2",
+    "node": "physics/electromagnetism/conductors-dielectrics",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "闭合导体空腔内部放有电荷 $q$。判断并说明：(1) 腔内无电荷时，空腔能否屏蔽外部电场对腔内的影响？接地与否有何区别？(2) 腔内有电荷 $q$ 时，空腔能否屏蔽 $q$ 对腔外的影响？接地与否有何区别？",
+    "options": [],
+    "answer": "(1) 能屏蔽外场对腔内的影响，接地与否均可，接地只是把导体电势固定为零；(2) 不接地时外表面带 $+q$，外部仍有电场，不能屏蔽 $q$ 对外部的影响；外壳接地后外表面感应电荷入地，外部场消失，才能屏蔽 $q$ 对外部的影响。",
+    "hint": "分别从内表面与外表面的感应电荷讨论；注意屏蔽的方向（外对内 vs 内对外）。",
+    "explanation": "(1) 腔内无带电体时，静电平衡要求导体内 $\\mathbf E=0$，空腔内表面不带电，外场在导体表面上感应出的电荷产生的附加场恰好抵消外场，腔内 $\\mathbf E=0$，与外场无关；这一效果来自导体上自由电荷的重新分布，与接地与否无关——接地只把整个导体电势固定为零，不改变“腔内无场”。(2) 腔内有 $q$ 时，内表面感应出 $-q$，由电荷守恒外表面出现 $+q$（不接地），它在导体内外产生电场，故外部能“看到”$q$；外壳接地后外表面电荷流入大地，外表面不再带电，外部场消失，于是屏蔽了 $q$ 对外部的影响。无论接地与否，内表面电荷分布由腔内电荷决定、不受外场影响。注意屏蔽效果来自自由电荷重分布而非“电场被导体吸收”，孔缝会降低屏蔽效果。"
+  },
+  {
+    "id": "physics/electromagnetism/conductors-dielectrics#3",
+    "node": "physics/electromagnetism/conductors-dielectrics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "平行板电容器极板面积 $S$、间距 $d$，充电后极板电荷为 $Q$ 并断开电源（$Q$ 不变）。若在板间充满相对电容率 $\\varepsilon_r$ 的均匀线性介质，求介质中的场强 $E$、两极板电压 $U$、电容器能量 $W$ 分别与真空时 $E_0,U_0,W_0$ 的比值。",
+    "options": [],
+    "answer": "$E=\\dfrac{E_0}{\\varepsilon_r}$，$U=\\dfrac{U_0}{\\varepsilon_r}$，$W=\\dfrac{W_0}{\\varepsilon_r}$",
+    "hint": "自由电荷面密度不变，$\\sigma_f=Q/S$；由 $\\oint\\mathbf D\\cdot\\mathrm d\\mathbf S=q_{\\text{自由内}}$ 得 $D=\\sigma_f$ 不变，再 $E=D/(\\varepsilon_0\\varepsilon_r)$。",
+    "explanation": "忽略边缘效应，电容器内 $D=\\sigma_f=Q/S$ 不变（因为极板自由电荷不变），而 $E=\\dfrac{D}{\\varepsilon_0\\varepsilon_r}=\\dfrac{\\sigma_f}{\\varepsilon_0\\varepsilon_r}$，真空时 $E_0=\\dfrac{\\sigma_f}{\\varepsilon_0}$，故 $E=\\dfrac{E_0}{\\varepsilon_r}$。$U=Ed$ 且 $d$ 不变，所以 $U=\\dfrac{U_0}{\\varepsilon_r}$。电容 $C=\\dfrac{\\varepsilon_0\\varepsilon_rS}{d}=\\varepsilon_rC_0$，由 $W=\\dfrac{Q^2}{2C}$ 得 $W=\\dfrac{W_0}{\\varepsilon_r}$（也可由 $W=\\frac12QU$ 得到相同结果）。注意另一常见情形：若极板保持与电压为 $U$ 的电源相连（$U$ 不变），插入介质后 $E=U/d$ 不变，自由电荷与电容均增至 $\\varepsilon_r$ 倍，能量 $W=\\frac12CU^2$ 增至 $\\varepsilon_r$ 倍。两种情形结论不同，必须先判断“$Q$ 不变”还是“$U$ 不变”再列式。"
+  },
+  {
+    "id": "physics/electromagnetism/conductors-dielectrics#4",
+    "node": "physics/electromagnetism/conductors-dielectrics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用高斯定理推导静电平衡导体表面附近的场强满足 $E=\\sigma/\\varepsilon_0$（$\\sigma$ 为当地面电荷密度），并说明为何高斯盒只计一个顶面的通量。",
+    "options": [],
+    "answer": "$E=\\sigma/\\varepsilon_0$；高斯盒底面在导体内部 $\\mathbf E=0$，侧面 $\\mathbf E\\perp$ 侧面法向，通量仅由导体外侧顶面贡献。",
+    "hint": "取一小柱形高斯盒，一个底面在导体内部，另一个底面紧贴表面外侧且与表面平行；侧壁与表面场强垂直。",
+    "explanation": "在导体表面取小柱形高斯盒：顶面在导体外紧贴表面，面积 $\\Delta S$，外法向沿表面外法向；底面在导体内部，$\\mathbf E_{\\text{内}}=0$，通量为零；侧壁法向沿表面切向，而表面场强垂直于表面，$\\mathbf E\\perp$ 侧壁法向，故侧面通量也为零。导体表面场强方向沿外法向，与顶面法向一致。导体内部无净电荷，只有顶面下方的表面电荷 $\\sigma\\Delta S$ 在面内，故 $q_{\\text{内}}=\\sigma\\Delta S$。高斯定理：$E\\Delta S=\\dfrac{\\sigma\\Delta S}{\\varepsilon_0}\\Rightarrow E=\\dfrac{\\sigma}{\\varepsilon_0}$。对比无限大均匀带电平面（非导体）：那里两侧都有场，通量为 $2E\\Delta S$，得 $E=\\sigma/(2\\varepsilon_0)$。系数不同的根源在于导体内部 $\\mathbf E=0$，高斯盒只有一个面贡献通量；且对导体表面，$\\sigma$ 是当地面电荷密度，随曲率变化。"
+  },
+  {
+    "id": "physics/electromagnetism/conductors-dielectrics#5",
+    "node": "physics/electromagnetism/conductors-dielectrics",
+    "difficulty": 5,
+    "type": "short",
+    "question": "有介质时的高斯定理 $\\oint_S\\mathbf D\\cdot\\mathrm d\\mathbf S=q_{\\text{自由内}}$ 是否意味着电位移矢量 $\\mathbf D$ 的局部值只由自由电荷决定？请说明理由并举例。",
+    "options": [],
+    "answer": "不是。高斯定理只说明 $\\mathbf D$ 的闭合曲面积分（总通量）等于面内自由电荷；局部 $\\mathbf D$ 还依赖介质分布、形状与边界条件。只有当自由电荷分布与介质满足高度对称（如均匀充满介质的无限大平行板、同轴或球形电容器）时，才可由自由电荷直接得到简单的 $\\mathbf D$ 分布。",
+    "hint": "区分“通量由自由电荷决定”与“每一点的 $\\mathbf D$ 由自由电荷决定”；考虑有介质分界面或非均匀介质的情形。",
+    "explanation": "由 $\\oint\\mathbf D\\cdot\\mathrm d\\mathbf S=q_{\\text{自由内}}$ 可得微分形式 $\\nabla\\cdot\\mathbf D=\\rho_{\\text{自由}}$，但这只约束 $\\mathbf D$ 的总通量/散度。在介质分界面上还须满足边界条件（无自由面电荷时 $D_{1n}=D_{2n}$、$E_{1t}=E_{2t}$ 等），$\\mathbf D$ 的方向和大小由整个边值问题决定。例如电容器中只部分填充介质、或介质块放入带电体附近，介质边界上的极化电荷通过 $\\varepsilon_r$ 与边界条件改变局部分布，$\\mathbf D$ 不等于“自由电荷单独产生的场”。只有高度对称且介质均匀充满时（无限大平板电容器 $D=\\sigma_f$、均匀介质的同轴/球形电容器），才能直接用自由电荷算出 $\\mathbf D$。这与定义 $\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P$ 一致：极化电荷被吸收进 $\\mathbf P$，但 $\\mathbf P=\\varepsilon_0\\chi_e\\mathbf E$ 仍由实际场与介质几何决定。"
+  },
+  {
+    "id": "physics/electromagnetism/current-circuits#1",
+    "node": "physics/electromagnetism/current-circuits",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于电流与电阻，下列说法正确的是：",
+    "options": [
+      "A. 金属中自由电子定向移动的速度就是电流的传播速度，接近光速",
+      "B. 电阻率是材料属性，由材料和温度决定，与导体长度、横截面积无关",
+      "C. 由 $R=\\rho_e L/S$ 可知电阻率与导体长度成正比",
+      "D. 电流越大，电子的漂移速度一定越大"
+    ],
+    "answer": "B",
+    "hint": "分清电流的信号速度（电场建立速度）与载流子的漂移速度；分清电阻率与电阻。",
+    "explanation": "电场（电流信号）以接近光速在导线中建立，而金属中电子的漂移速度通常只有 $10^{-4}\\sim10^{-3}\\,\\mathrm{m/s}$ 量级，A 错。电阻率 $\\rho_e$ 是材料的属性，由材料、温度、杂质等决定；$R=\\rho_eL/S$ 才是几何尺寸与材料共同决定的电阻，C 把电阻率与电阻混淆，错。由 $I=nqv_dS$，电流大不一定漂移速度大，还与载流子密度与截面积有关，D 错。B 正确。"
+  },
+  {
+    "id": "physics/electromagnetism/current-circuits#2",
+    "node": "physics/electromagnetism/current-circuits",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "一台正常工作的电动机两端电压为 $U$、电流为 $I$、线圈电阻为 $r$。判断并说明：(1) 是否有 $U=Ir$？(2) 其输入功率、发热功率、输出机械功率分别如何表示？(3) 能否用 $P=U^2/r$ 计算总功率？",
+    "options": [],
+    "answer": "(1) 否，$U>Ir$；(2) 输入功率 $P_{\\text{入}}=UI$，发热功率 $P_{\\text{热}}=I^2r$，机械输出功率 $P_{\\text{机}}=UI-I^2r$；(3) 不能，$U^2/r$ 是电能全部转化为内能时的公式，电动机中大部分电能转化为机械能。",
+    "hint": "区分“非纯电阻元件”与“纯电阻”；$I^2r$ 是线圈的焦耳热、$UI$ 是总电功率，电动机要克服反电动势。",
+    "explanation": "电动机线圈有电阻 $r$，电流通过时发热功率 $I^2r$；但电动机把大部分电能转化为机械能，不是纯电阻。欧姆定律 $U=IR$ 只适用于纯电阻电路段（电能全部转化为内能），电动机还要克服反电动势，故 $U=Ir+E_{\\text{反}}>Ir$。输入电功率 $P_{\\text{入}}=UI$，发热功率 $P_{\\text{热}}=I^2r$（焦耳定律的普遍形式），机械输出功率 $P_{\\text{机}}=UI-I^2r$，效率 $\\eta=P_{\\text{机}}/P_{\\text{入}}$。若误用 $P=U^2/r$，会得到远大于实际输入功率的错误结果，因为 $U^2/r$ 仅在 $U=Ir$ 的纯电阻情形才等于 $UI$。"
+  },
+  {
+    "id": "physics/electromagnetism/current-circuits#3",
+    "node": "physics/electromagnetism/current-circuits",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一电源电动势 $\\varepsilon=12\\,\\mathrm V$、内阻 $r=1\\,\\Omega$，外接电阻 $R=5\\,\\Omega$。求：(1) 电路电流 $I$；(2) 路端电压 $U$；(3) 电源效率 $\\eta$。",
+    "options": [],
+    "answer": "$I=2\\,\\mathrm A$，$U=10\\,\\mathrm V$，$\\eta=\\dfrac56\\approx83.3\\%$",
+    "hint": "闭合电路欧姆定律 $I=\\varepsilon/(R+r)$；路端电压 $U=\\varepsilon-Ir=IR$；效率 $\\eta=UI/(\\varepsilon I)=R/(R+r)$。",
+    "explanation": "(1) $I=\\dfrac{\\varepsilon}{R+r}=\\dfrac{12}{5+1}=2\\,\\mathrm A$。(2) $U=IR=2\\times5=10\\,\\mathrm V$（也等于 $\\varepsilon-Ir=12-2\\times1=10\\,\\mathrm V$）。(3) $\\eta=\\dfrac{P_{\\text{外}}}{P_{\\text{总}}}=\\dfrac{I^2R}{\\varepsilon I}=\\dfrac{R}{R+r}=\\dfrac{5}{6}\\approx83.3\\%$。检验能量：电源总功率 $\\varepsilon I=24\\,\\mathrm W$，内部损耗 $I^2r=4\\,\\mathrm W$，外电路 $I^2R=20\\,\\mathrm W$，$4+20=24$，符合能量守恒。注意路端电压 $10\\,\\mathrm V$ 小于电动势 $12\\,\\mathrm V$，二者只在开路（$I=0$）时相等。"
+  },
+  {
+    "id": "physics/electromagnetism/current-circuits#4",
+    "node": "physics/electromagnetism/current-circuits",
+    "difficulty": 4,
+    "type": "short",
+    "question": "分别说明基尔霍夫节点定律与回路定律的物理基础；为什么在有变化磁场的回路中回路定律不再成立？",
+    "options": [],
+    "answer": "节点定律源于稳恒条件下的电荷守恒（电流连续性，流入等于流出）；回路定律源于稳恒电场的保守性与环路定理 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf l=0$（电势单值）。有变化磁场时 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf l=-\\mathrm d\\Phi_B/\\mathrm dt$，电场不再保守，回路定律须改为含感应电动势/磁通变化项（法拉第定律）。",
+    "hint": "KCL 对应 $\\nabla\\cdot\\mathbf j=0$；KVL 对应稳恒电场的 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf l=0$，并区分静电场与非静电力（电源）。",
+    "explanation": "KCL：稳恒时任意闭合面内电荷量不变，$\\oint\\mathbf j\\cdot\\mathrm d\\mathbf S=0$；对围绕节点的小闭合面即流入等于流出，其本质是电荷守恒加稳恒条件。KVL：稳恒电场 $\\mathbf E$ 满足 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf l=0$（保守场），故沿闭合回路电势降的代数和为零；电源内部的非静电力不是静电场，其做功能力被单列为电动势项，这正是 $\\sum IR=\\sum\\varepsilon$ 中右边出现 $\\varepsilon$ 的原因。若回路中有变化磁场，法拉第定律给出 $\\oint\\mathbf E\\cdot\\mathrm d\\mathbf l=-\\mathrm d\\Phi_B/\\mathrm dt\\neq0$，此时不能再用单值电势描述整个回路，KVL 的静电形式失效，必须加入感应电动势项 $\\varepsilon_{\\text{感}}=-\\mathrm d\\Phi_B/\\mathrm dt$。所以 KVL 是稳恒/准静态近似下的定律。"
+  },
+  {
+    "id": "physics/electromagnetism/current-circuits#5",
+    "node": "physics/electromagnetism/current-circuits",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "惠斯通电桥中，四个电阻臂按 $R_1$（A–C）、$R_2$（C–B）、$R_3$（A–D）、$R_4$（D–B）连接，电源接在 A、B 之间，检流计接在 C、D 之间。证明电桥平衡（检流计无电流）时满足 $\\dfrac{R_1}{R_2}=\\dfrac{R_3}{R_4}$。",
+    "options": [],
+    "answer": "平衡时 $I_g=0$，C、D 等势；$R_1$ 与 $R_2$ 中电流相同、$R_3$ 与 $R_4$ 中电流相同，两条支路的电压比相同，故 $R_1/R_2=R_3/R_4$。",
+    "hint": "检流计无电流时 C、D 等势；对 A–C–B 和 A–D–B 两条支路分别写分压比。",
+    "explanation": "平衡时检流计支路电流为零，故节点 C 处流入 $R_1$ 的电流全部流向 $R_2$，即 $I_{R_1}=I_{R_2}=I_a$；同理 $I_{R_3}=I_{R_4}=I_b$。又因检流计无电流，两端无电势差，$V_C=V_D$。沿 A–C–B：$V_A-V_C=I_aR_1$，$V_C-V_B=I_aR_2$，故 $\\dfrac{V_A-V_C}{V_C-V_B}=\\dfrac{R_1}{R_2}$。沿 A–D–B：$\\dfrac{V_A-V_D}{V_D-V_B}=\\dfrac{R_3}{R_4}$。因 $V_C=V_D$，两比值的分子分母对应同一对电压，故 $\\dfrac{R_1}{R_2}=\\dfrac{R_3}{R_4}$。逆命题也成立：若该条件成立，则 C、D 等势，检流计无电流。电桥法测电阻正是利用平衡条件，由三个已知电阻求出未知电阻；平衡时无电流分流，测量精度高、对电源稳定度不敏感。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-field#1",
+    "node": "physics/electromagnetism/magnetic-field",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于洛伦兹力，下列说法正确的是：",
+    "options": [
+      "A. 洛伦兹力可以对带电粒子做正功使其动能增加",
+      "B. 静止电荷在磁场中也会受到洛伦兹力",
+      "C. 洛伦兹力始终垂直于粒子的速度，故不做功，只改变速度方向",
+      "D. 当粒子速度与磁感应强度平行时，洛伦兹力最大"
+    ],
+    "answer": "C",
+    "hint": "看 $\\mathbf F=q\\mathbf v\\times\\mathbf B$ 的方向与速率的关系，以及 $v=0$、$\\mathbf v\\parallel\\mathbf B$ 的特殊情形。",
+    "explanation": "洛伦兹力 $\\mathbf F=q\\mathbf v\\times\\mathbf B$ 始终垂直于速度 $\\mathbf v$，故对粒子做功恒为零，只能改变速度方向、不能改变速率（动能），A 错、C 对。$\\mathbf v=0$ 时 $\\mathbf F=0$，B 错。$\\mathbf v\\parallel\\mathbf B$ 时 $\\sin\\theta=0$，洛伦兹力为零，D 错。改变动能要靠电场力等其他力。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-field#2",
+    "node": "physics/electromagnetism/magnetic-field",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "关于安培环路定理 $\\oint_L\\mathbf B\\cdot\\mathrm d\\mathbf l=\\mu_0\\sum I_{\\text{内}}$，判断并说明：(1) 不穿过回路所围曲面的电流在回路上各点产生的磁场是否为零？(2) 回路上各点 $\\mathbf B$ 由哪些电流产生？(3) 若某回路环流为零，能否推出回路上 $\\mathbf B$ 处处为零？",
+    "options": [],
+    "answer": "(1) 一般不为零；(2) 由全部电流（面内与面外）共同产生；(3) 不能，环流为零可由正负贡献抵消，只能得穿过回路所围面的电流代数和为零。",
+    "hint": "区分“环流”与“每点的场”；把定理中的 $\\mathbf B$ 理解为总场，而右端只计回路所围曲面的电流代数和。",
+    "explanation": "安培环路定理中的 $\\mathbf B$ 是所有电流（包括未穿过回路所围曲面的电流）产生的总磁场；未穿过回路的电流对环流 $\\oint\\mathbf B\\cdot\\mathrm d\\mathbf l$ 的贡献为零（相当于电荷在高斯面外时电通量为零），但它在回路上各点产生的磁场一般不为零，例如长直导线旁的闭合回路若不包围该导线，$\\oint\\mathbf B\\cdot\\mathrm d\\mathbf l=0$ 而各处 $\\mathbf B\\neq0$。同理，环流为零可由多个穿过回路的电流正负抵消造成，不能推出 $\\mathbf B$ 处处为零。用安培环路定理求场强还需要对称性（场点在回路上、$\\mathbf B$ 沿切向大小恒定等），使 $B$ 能从积分中提出，不能用于任意形状电流。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-field#3",
+    "node": "physics/electromagnetism/magnetic-field",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一电子以速率 $v=1.0\\times10^{6}\\,\\mathrm{m/s}$ 垂直射入磁感应强度 $B=0.010\\,\\mathrm T$ 的匀强磁场。已知电子质量 $m=9.11\\times10^{-31}\\,\\mathrm{kg}$、电荷量 $e=1.60\\times10^{-19}\\,\\mathrm C$。求它做匀速圆周运动的半径 $r$ 与周期 $T$，并说明 $T$ 为何与速率无关。",
+    "options": [],
+    "answer": "$r=\\dfrac{mv}{eB}\\approx5.7\\times10^{-4}\\,\\mathrm m$；$T=\\dfrac{2\\pi m}{eB}\\approx3.6\\times10^{-9}\\,\\mathrm s$；$T$ 的表达式中不含 $v$。",
+    "hint": "向心力由洛伦兹力提供：$evB=mv^2/r$；一周时间 $T=2\\pi r/v$。",
+    "explanation": "洛伦兹力提供向心力：$evB=\\dfrac{mv^2}{r}$，故 $r=\\dfrac{mv}{eB}=\\dfrac{9.11\\times10^{-31}\\times1.0\\times10^6}{1.60\\times10^{-19}\\times0.010}\\approx5.7\\times10^{-4}\\,\\mathrm m$。周期 $T=\\dfrac{2\\pi r}{v}=\\dfrac{2\\pi m}{eB}=\\dfrac{2\\pi\\times9.11\\times10^{-31}}{1.60\\times10^{-21}}\\approx3.6\\times10^{-9}\\,\\mathrm s$。$T$ 的表达式不含 $v$：速率增大时半径 $r$ 同比例增大，圆周长也同比例增大，与速率增大恰好抵消。这正是回旋加速器可用固定频率电场反复加速粒子的依据。注意速度远小于光速，非相对论公式成立。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-field#4",
+    "node": "physics/electromagnetism/magnetic-field",
+    "difficulty": 4,
+    "type": "short",
+    "question": "两条平行的长直导线通以同向电流。(1) 判断两导线相互吸引还是排斥，并写出单位长度作用力；(2) 单个运动电荷所受洛伦兹力不做功，而安培力能使导线运动做功，二者是否矛盾？",
+    "options": [],
+    "answer": "(1) 同向电流相互吸引，单位长度作用力 $\\dfrac{F}{L}=\\dfrac{\\mu_0I_1I_2}{2\\pi d}$；(2) 不矛盾。安培力是大量载流子所受洛伦兹力的宏观表现；洛伦兹力不做功，安培力做宏观功时伴随电源（或感应电动势）的能量转换，能量来自电源而非洛伦兹力做功。",
+    "hint": "(1) 先求导线 1 在导线 2 处的磁场，再用 $\\mathrm d\\mathbf F=I_2\\mathrm d\\mathbf l\\times\\mathbf B$ 判断方向；(2) 从维持电流与电源做功的角度分析。",
+    "explanation": "(1) 导线 1 在距其 $d$ 处的导线 2 位置产生 $B_1=\\dfrac{\\mu_0I_1}{2\\pi d}$，方向由右手螺旋定则给出；对导线 2 中同向电流元用 $\\mathrm d\\mathbf F=I_2\\mathrm d\\mathbf l\\times\\mathbf B_1$，得指向导线 1 的力，故同向吸引（反向排斥）。单位长度 $\\dfrac{F}{L}=\\dfrac{\\mu_0I_1I_2}{2\\pi d}$。(2) 洛伦兹力 $\\mathbf F=q\\mathbf v\\times\\mathbf B$ 始终垂直于载流子的定向速度，不做功；但维持电流时电源需做功，其宏观表现就是安培力对导线做的机械功（也可用感应电动势的起源理解）。因此能量守恒账目中机械能来自电源的电能（或磁场能），是电场力推动载流子再通过碰撞/约束传递给晶格的结果，并非单个洛伦兹力凭空做功，二者不矛盾。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-field#5",
+    "node": "physics/electromagnetism/magnetic-field",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "由毕奥—萨伐尔定律出发，证明无限长载流直导线外距导线 $a$ 处的磁感应强度大小为 $B=\\dfrac{\\mu_0I}{2\\pi a}$，并说明方向如何由右手定则判断。",
+    "options": [],
+    "answer": "$B=\\dfrac{\\mu_0I}{2\\pi a}$",
+    "hint": "设导线沿 $x$ 轴、场点在 $y$ 轴上距导线 $a$，写出 $\\mathrm dB=\\dfrac{\\mu_0I\\,\\mathrm dx}{4\\pi r^2}\\sin\\theta$，利用 $r=a/\\sin\\theta$、$x=a\\cot\\theta$ 换元后积分。",
+    "explanation": "设导线沿 $x$ 轴，场点 P 在 $y$ 轴上距导线 $a$。电流元 $I\\,\\mathrm dx$ 在 P 产生的 $\\mathrm dB=\\dfrac{\\mu_0I\\,\\mathrm dx}{4\\pi r^2}\\sin\\theta$，方向由 $\\mathrm d\\mathbf l\\times\\hat{\\mathbf r}$ 确定，整段电流元的 $\\mathrm dB$ 同向（垂直纸面）。由几何关系 $r=a/\\sin\\theta$，$x=a\\cot\\theta$，$\\mathrm dx=-a\\,\\mathrm d\\theta/\\sin^2\\theta$，代入得 $\\mathrm dB=\\dfrac{\\mu_0I}{4\\pi a}\\sin\\theta\\,\\mathrm d\\theta$。整个无限长导线对应 $\\theta:0\\to\\pi$（从右远端到左远端），故 $B=\\dfrac{\\mu_0I}{4\\pi a}\\int_0^{\\pi}\\sin\\theta\\,\\mathrm d\\theta=\\dfrac{\\mu_0I}{4\\pi a}\\cdot2=\\dfrac{\\mu_0I}{2\\pi a}$。方向：右手螺旋定则——拇指指向电流方向，四指弯曲方向为磁感线绕向，磁感线是以导线为轴的同心圆，其切线方向即 $\\mathbf B$ 方向。注意有限长导线的结果含两端角度因子，只有无限长（或场点距导线远小于线长而可忽略端点效应）时才化简为 $\\mu_0I/(2\\pi a)$。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-media#1",
+    "node": "physics/electromagnetism/magnetic-media",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于三类磁介质的相对磁导率 $\\mu_r$，下列对应正确的是：",
+    "options": [
+      "A. 顺磁质 $\\mu_r<1$，抗磁质 $\\mu_r>1$，铁磁质 $\\mu_r\\approx1$",
+      "B. 顺磁质 $\\mu_r$ 略大于 1，抗磁质 $\\mu_r$ 略小于 1，铁磁质 $\\mu_r\\gg1$ 且非线性、有磁滞",
+      "C. 抗磁质 $\\mu_r=0$",
+      "D. 铁磁质的 $\\mu_r$ 是很大的常数"
+    ],
+    "answer": "B",
+    "hint": "由 $\\mu_r=1+\\chi_m$ 判断符号；铁磁质还有饱和与磁滞。",
+    "explanation": "顺磁质 $\\chi_m>0$、$\\mu_r$ 略大于 1；抗磁质 $\\chi_m<0$、$\\mu_r$ 略小于 1（超导完全抗磁是 $\\chi_m=-1$ 的极端情形）；铁磁质 $\\mu_r\\gg1$ 且 $B$–$H$ 关系非线性、存在磁滞，并非常数。故选 B；A、C、D 均错。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-media#2",
+    "node": "physics/electromagnetism/magnetic-media",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：铁磁质的相对磁导率 $\\mu_r$ 是一个很大的常数，因此 $\\mathbf B=\\mu_0\\mu_r\\mathbf H$ 对所有铁磁质、所有磁场强度都成立。",
+    "options": [],
+    "answer": "错误。铁磁质的 $B$–$H$ 关系非线性且存在磁滞，$\\mu_r$ 随工作点（$H$ 的大小与磁化历史）变化，不是常数；只有对确定的磁化状态/小信号，或在线性介质近似下才可把 $\\mu_r$ 当常数。",
+    "hint": "考虑铁磁质的磁化曲线、磁滞回线、饱和以及居里温度。",
+    "explanation": "铁磁质的 $B$–$H$ 关系非线性且存在磁滞，$\\mu_r$ 随 $H$（工作点）变化，不能当常数：磁化初期 $\\mu_r$ 随 $H$ 增大而增大，接近饱和后 $\\mu_r$ 又减小；撤去外场后还会有剩磁，反向磁化形成磁滞回线。只有在线性介质（顺磁、抗磁近似）或对确定的磁化状态/小信号才可谈常数 $\\mu_r$。铁磁质存在饱和磁感应强度 $B_s$，超过居里温度后铁磁性消失、转为顺磁质（铁的居里温度约 $1043\\,\\mathrm K$）。所以“很大的常数”的说法错误，写 $\\mu_r$ 时必须注意工作点。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-media#3",
+    "node": "physics/electromagnetism/magnetic-media",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一无限长密绕螺线管每米 1000 匝（$n=1000\\,\\mathrm{m^{-1}}$），通以电流 $I=1.0\\,\\mathrm A$，管内充满相对磁导率 $\\mu_r=1000$ 的线性磁介质（未饱和）。求：(1) 管内磁场强度 $H$；(2) 管内磁感应强度 $B$；(3) 若撤去铁芯（真空），$H$ 与 $B$ 又各是多少？",
+    "options": [],
+    "answer": "(1) $H=nI=1000\\,\\mathrm{A/m}$；(2) $B=\\mu_0\\mu_rH\\approx1.26\\,\\mathrm T$；(3) 撤去铁芯后 $H$ 仍为 $1000\\,\\mathrm{A/m}$，$B=\\mu_0H\\approx1.26\\times10^{-3}\\,\\mathrm T$。",
+    "hint": "由 $\\oint\\mathbf H\\cdot\\mathrm d\\mathbf l=NI$ 得 $H=nI$，与介质无关；再由 $B=\\mu_0\\mu_rH$ 求 $B$。",
+    "explanation": "取沿管轴的矩形回路（一边在管内、一边在管外远处），由有介质时的安培环路定理 $\\oint\\mathbf H\\cdot\\mathrm d\\mathbf l=I_{\\text{自由}}$ 得 $Hl=NI$，故 $H=nI=1000\\times1.0=1000\\,\\mathrm A/m$；该式只含自由电流，与有无铁芯无关。线性介质中 $B=\\mu_0\\mu_rH=4\\pi\\times10^{-7}\\times1000\\times1000=4\\pi\\times10^{-1}\\approx1.26\\,\\mathrm T$。撤去铁芯后 $H$ 仍为 $nI=1000\\,\\mathrm A/m$，$B=\\mu_0H=4\\pi\\times10^{-7}\\times1000\\approx1.26\\times10^{-3}\\,\\mathrm T$。铁芯使 $B$ 增强约 $\\mu_r=1000$ 倍，而 $H$ 不变，增强来自磁化电流产生的附加磁场。注意实际铁磁质 $\\mu_r$ 随 $B$ 变化且会饱和，本题按线性未饱和处理。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-media#4",
+    "node": "physics/electromagnetism/magnetic-media",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从有介质的安培环路定理 $\\oint_L\\mathbf B\\cdot\\mathrm d\\mathbf l=\\mu_0(I_{\\text{自由}}+I_{\\text{磁化}})$ 出发，利用磁化电流与磁化强度的关系，导出 $\\oint_L\\mathbf H\\cdot\\mathrm d\\mathbf l=I_{\\text{自由内}}$，并写出 $\\mathbf H$ 的定义。",
+    "options": [],
+    "answer": "由 $I_{\\text{磁化}}=\\oint_L\\mathbf M\\cdot\\mathrm d\\mathbf l$ 代入，得 $\\oint(\\mathbf B/\\mu_0-\\mathbf M)\\cdot\\mathrm d\\mathbf l=I_{\\text{自由}}$；定义 $\\mathbf H=\\mathbf B/\\mu_0-\\mathbf M$ 即得 $\\oint\\mathbf H\\cdot\\mathrm d\\mathbf l=I_{\\text{自由内}}$。",
+    "hint": "磁化体内电流密度 $\\mathbf j_m=\\nabla\\times\\mathbf M$（面电流 $\\mathbf K_m=\\mathbf M\\times\\hat{\\mathbf n}$）；用斯托克斯定理把磁化电流的曲面积分化为回路线积分。",
+    "explanation": "介质中的总磁场由传导电流（自由电流）与磁化电流共同产生：$\\oint\\mathbf B\\cdot\\mathrm d\\mathbf l=\\mu_0(I_{\\text{自由}}+I_{\\text{磁化}})$。均匀磁化时体内 $\\mathbf j_m=0$，磁化电流只出现在表面；一般地 $\\mathbf j_m=\\nabla\\times\\mathbf M$，穿过回路所围曲面 $S$ 的磁化电流 $I_{\\text{磁化}}=\\int_S(\\nabla\\times\\mathbf M)\\cdot\\mathrm d\\mathbf S=\\oint_L\\mathbf M\\cdot\\mathrm d\\mathbf l$（斯托克斯定理；界面上的磁化面电流也统一包含在此结果中）。代入得 $\\oint\\mathbf B\\cdot\\mathrm d\\mathbf l=\\mu_0I_{\\text{自由}}+\\mu_0\\oint\\mathbf M\\cdot\\mathrm d\\mathbf l$，移项得 $\\oint\\left(\\dfrac{\\mathbf B}{\\mu_0}-\\mathbf M\\right)\\cdot\\mathrm d\\mathbf l=I_{\\text{自由}}$。令 $\\mathbf H=\\dfrac{\\mathbf B}{\\mu_0}-\\mathbf M$，即得 $\\oint\\mathbf H\\cdot\\mathrm d\\mathbf l=I_{\\text{自由内}}$。这说明 $\\mathbf H$ 的引入是一次“移项整理”：把难以测量的磁化电流吸收进 $\\mathbf M$，留下可控制的自由电流；对线性各向同性介质 $\\mathbf M=\\chi_m\\mathbf H$、$\\mathbf B=\\mu_0\\mu_r\\mathbf H$。注意这只是环流关系，$\\mathbf H$ 的局部值仍受介质分布与边界影响。"
+  },
+  {
+    "id": "physics/electromagnetism/magnetic-media#5",
+    "node": "physics/electromagnetism/magnetic-media",
+    "difficulty": 5,
+    "type": "short",
+    "question": "一铁芯磁路截面积 $S=1.0\\times10^{-4}\\,\\mathrm{m^2}$、平均磁路长 $l=0.50\\,\\mathrm m$、相对磁导率 $\\mu_r=1000$，铁芯上开一长 $g=1.0\\,\\mathrm{mm}$ 的气隙，线圈匝数 $N=1000$、电流 $I=0.50\\,\\mathrm A$。忽略漏磁与边缘效应，求气隙磁阻与铁芯磁阻之比及磁通 $\\Phi$，并说明为什么气隙影响显著。",
+    "options": [],
+    "answer": "磁阻比 $\\dfrac{\\mathcal R_g}{\\mathcal R_c}=\\dfrac{\\mu_r g}{l}=2$；$\\mathcal F=NI=500\\,\\mathrm A$，总磁阻约 $1.19\\times10^7\\,\\mathrm{A/Wb}$，$\\Phi\\approx4.2\\times10^{-5}\\,\\mathrm{Wb}$。气隙虽短，但其 $\\mu$ 比铁芯小约 1000 倍，磁阻反而占主导。",
+    "hint": "磁阻 $\\mathcal R=l/(\\mu S)$；气隙用 $\\mu_0$，铁芯用 $\\mu_0\\mu_r$；$\\Phi=\\mathcal F/\\mathcal R$。",
+    "explanation": "$\\mathcal R_c=\\dfrac{l}{\\mu_0\\mu_rS}=\\dfrac{0.50}{4\\pi\\times10^{-7}\\times1000\\times1.0\\times10^{-4}}=\\dfrac{0.50}{4\\pi\\times10^{-8}}\\approx3.98\\times10^6\\,\\mathrm{A/Wb}$。$\\mathcal R_g=\\dfrac{g}{\\mu_0S}=\\dfrac{1.0\\times10^{-3}}{4\\pi\\times10^{-7}\\times1.0\\times10^{-4}}=\\dfrac{1.0\\times10^{-3}}{4\\pi\\times10^{-11}}\\approx7.96\\times10^6\\,\\mathrm{A/Wb}$。比值 $\\mathcal R_g/\\mathcal R_c=\\dfrac{g}{l}\\cdot\\mu_r=1000\\times\\dfrac{1.0\\times10^{-3}}{0.50}=2$。总磁阻 $\\mathcal R=\\mathcal R_c+\\mathcal R_g\\approx1.194\\times10^7\\,\\mathrm{A/Wb}$，磁动势 $\\mathcal F=NI=500\\,\\mathrm A$，$\\Phi=\\dfrac{\\mathcal F}{\\mathcal R}=\\dfrac{500}{1.194\\times10^7}\\approx4.19\\times10^{-5}\\,\\mathrm{Wb}$。要点：气隙虽只有 $1\\,\\mathrm{mm}$（仅铁芯长的 $1/500$），但 $\\mu$ 小约 1000 倍，磁阻反而约为铁芯的 2 倍，成为磁路瓶颈。因此变压器、电磁铁要尽量减小气隙、避免漏磁；有意开小气隙则可用于防止铁芯饱和、稳定电感。"
+  },
+  {
+    "id": "physics/electromagnetism/electromagnetic-induction#1",
+    "node": "physics/electromagnetism/electromagnetic-induction",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于法拉第电磁感应定律 $\\varepsilon=-N\\dfrac{\\mathrm d\\Phi}{\\mathrm dt}$，下列说法正确的是：",
+    "options": [
+      "A. 回路中磁通越大，感应电动势越大",
+      "B. 回路中磁通恒定（即使很大）时，感应电动势为零",
+      "C. 感应电动势的大小与回路电阻成正比",
+      "D. 感应电动势只在回路闭合时存在"
+    ],
+    "answer": "B",
+    "hint": "感应电动势取决于磁通的变化率而非磁通本身；区分电动势与感应电流。",
+    "explanation": "感应电动势大小正比于磁通的变化率 $\\mathrm d\\Phi/\\mathrm dt$，而不是磁通本身；磁通恒定（$\\mathrm d\\Phi/\\mathrm dt=0$）时 $\\varepsilon=0$，故 A 错、B 对。$\\varepsilon$ 由磁通变化率与匝数决定，与回路电阻无关——电阻只影响感应电流 $I=\\varepsilon/R$，C 错。电动势的产生不要求回路闭合（如开路导体棒在磁场中平动，两端仍有电势差），闭合与否只决定有无感应电流，D 错。"
+  },
+  {
+    "id": "physics/electromagnetism/electromagnetic-induction#2",
+    "node": "physics/electromagnetism/electromagnetic-induction",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "关于楞次定律与自感电动势，判断并说明：(1) 感应电流的磁场是否一定与原磁场反向？(2) 楞次定律的“阻碍”是否意味着感应效应能阻止磁通变化？(3) 自感电动势的方向总与电流方向相反吗？",
+    "options": [],
+    "answer": "(1) 不一定：原磁通增加时反向，减少时同向；(2) 不是，“阻碍”只减缓变化、不能阻止；(3) 不是：电流增大时自感电动势与电流反向，电流减小时与电流同向，它阻碍的是电流的变化。",
+    "hint": "楞次定律判断的是感应磁场如何“阻碍原磁通的变化”，关键在于原磁通在增大还是减小；自感电动势看 $\\mathrm dI/\\mathrm dt$ 的符号。",
+    "explanation": "(1) 楞次定律：感应电流的磁场阻碍原磁通的变化。原磁通增加时感应磁场与原磁场反向，原磁通减少时同向，故不是“总是反向”。(2) “阻碍”意味着减缓变化：原磁通仍在变化，只是变化率受到影响；若感应效应能“阻止”变化，将导致能量不守恒的自反馈。(3) $\\varepsilon_L=-L\\dfrac{\\mathrm dI}{\\mathrm dt}$，电流增大（$\\mathrm dI/\\mathrm dt>0$）时 $\\varepsilon_L$ 与电流反向，阻碍其增大；电流减小（$\\mathrm dI/\\mathrm dt<0$）时 $\\varepsilon_L$ 与电流同向，试图维持电流。若总与电流反向，电流将无法减小。楞次定律的物理本质是能量守恒。"
+  },
+  {
+    "id": "physics/electromagnetism/electromagnetic-induction#3",
+    "node": "physics/electromagnetism/electromagnetic-induction",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一单匝回路面积为 $S=0.020\\,\\mathrm{m^2}$，置于匀强磁场中，磁场方向垂直回路平面。若磁感应强度在 $\\Delta t=0.010\\,\\mathrm s$ 内由 $0.10\\,\\mathrm T$ 均匀增至 $0.50\\,\\mathrm T$，求回路中的感应电动势大小与方向判断方法；若回路电阻 $R=2.0\\,\\Omega$，感应电流多大？",
+    "options": [],
+    "answer": "$|\\varepsilon|=\\dfrac{S\\,\\Delta B}{\\Delta t}=0.80\\,\\mathrm V$；$I=0.40\\,\\mathrm A$；方向由楞次定律：感应电流的磁场阻碍原磁通增加，故与原磁场反向。",
+    "hint": "$\\varepsilon=-\\Delta\\Phi/\\Delta t=-S\\,\\Delta B/\\Delta t$；注意单匝、面积不变，只需 $B$ 的变化。",
+    "explanation": "$\\Phi=BS$，$S$ 不变，故 $\\Delta\\Phi=S\\Delta B=0.020\\times(0.50-0.10)=8.0\\times10^{-3}\\,\\mathrm{Wb}$；$|\\varepsilon|=\\dfrac{|\\Delta\\Phi|}{\\Delta t}=\\dfrac{8.0\\times10^{-3}}{0.010}=0.80\\,\\mathrm V$。$I=\\dfrac{|\\varepsilon|}{R}=\\dfrac{0.80}{2.0}=0.40\\,\\mathrm A$。方向：原磁通（垂直平面）在增大，由楞次定律感应电流的磁场应与其反向，再由右手螺旋定则确定电流绕向。注意感应电动势大小与回路电阻无关（由磁通变化率决定），电阻只决定感应电流；若回路电阻更大，$\\varepsilon$ 不变、$I$ 减小。"
+  },
+  {
+    "id": "physics/electromagnetism/electromagnetic-induction#4",
+    "node": "physics/electromagnetism/electromagnetic-induction",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "长直密绕螺线管长 $l$、横截面积 $S$、总匝数 $N$，内充满磁导率 $\\mu$ 的线性介质。证明其自感系数 $L=\\mu N^2S/l=\\mu n^2Sl$（$n=N/l$），并由磁能密度 $w_m=B^2/(2\\mu)$ 验证 $W=\\tfrac12LI^2$。",
+    "options": [],
+    "answer": "由 $B=\\mu nI$、$\\Phi=BS$、$\\Psi=N\\Phi$ 得 $L=\\dfrac{\\Psi}{I}=\\dfrac{\\mu N^2S}{l}$；由 $W=w_mSl=\\dfrac{B^2}{2\\mu}Sl=\\dfrac12\\mu n^2SlI^2=\\dfrac12LI^2$，二者一致。",
+    "hint": "自感定义 $L=\\Psi/I=N\\Phi/I$；螺线管内部 $B=\\mu nI$；磁通链 $\\Psi=N\\Phi$。",
+    "explanation": "密绕长螺线管内部 $B=\\mu nI=\\mu\\dfrac{NI}{l}$（忽略端部效应），穿过每匝的磁通 $\\Phi=BS=\\dfrac{\\mu NIS}{l}$，磁通链 $\\Psi=N\\Phi=\\dfrac{\\mu N^2IS}{l}$，故 $L=\\dfrac{\\Psi}{I}=\\dfrac{\\mu N^2S}{l}=\\mu n^2Sl$。磁能密度 $w_m=\\dfrac{B^2}{2\\mu}$，总磁能 $W=w_m\\cdot Sl=\\dfrac{(\\mu nI)^2}{2\\mu}Sl=\\dfrac12\\mu n^2SlI^2=\\dfrac12LI^2$，与自感储能公式完全一致。这说明“自感储能”与“磁场储能”是同一物理内容的两种描述：能量储存在螺线管内的磁场中。适用条件：密绕、长直（$l\\gg\\sqrt S$，忽略端部效应）、线性介质（$\\mu$ 不随场强变化）。"
+  },
+  {
+    "id": "physics/electromagnetism/electromagnetic-induction#5",
+    "node": "physics/electromagnetism/electromagnetic-induction",
+    "difficulty": 5,
+    "type": "short",
+    "question": "一 $RL$ 电路由电动势 $\\varepsilon$ 的电源、电阻 $R$ 与电感 $L$ 串联组成（接通瞬间 $I=0$）。说明为什么电流不能突变，写出接通后电流的表达式与时间常数 $\\tau$，并讨论 $L$ 很大时断开电路可能出现火花的物理原因。",
+    "options": [],
+    "answer": "接通瞬间电感两端电压 $L\\,\\mathrm dI/\\mathrm dt=\\varepsilon$，自感电动势阻碍电流骤增，故 $I$ 不能突变；$I(t)=\\dfrac{\\varepsilon}{R}(1-e^{-t/\\tau})$，$\\tau=L/R$。断开时自感电动势 $\\varepsilon_L=-L\\,\\mathrm dI/\\mathrm dt$ 试图维持原电流，$L$ 大或断得越快，感应高压越大，可使空气击穿形成火花。",
+    "hint": "由 $L\\,\\mathrm dI/\\mathrm dt+RI=\\varepsilon$ 分析初态；断开时 $\\mathrm dI/\\mathrm dt$ 很大，$\\varepsilon_L$ 与电流变化率成正比。",
+    "explanation": "接通瞬间 $I=0$，由回路方程 $L\\dfrac{\\mathrm dI}{\\mathrm dt}+RI=\\varepsilon$ 得 $\\dfrac{\\mathrm dI}{\\mathrm dt}=\\dfrac{\\varepsilon}{L}$ 有限，电流从零连续增长而不能阶跃——电感的“惯性”对应磁场能量不能突变，自感电动势阻碍电流增大。解一阶方程得 $I(t)=\\dfrac{\\varepsilon}{R}\\left(1-e^{-Rt/L}\\right)=\\dfrac{\\varepsilon}{R}(1-e^{-t/\\tau})$，$\\tau=\\dfrac LR$ 是电流达到稳态值 $63.2\\%$ 所需时间；$L$ 越大或 $R$ 越小，建流越慢。断开电源时若没有续流路径，电流在极短时间内趋于零，$\\dfrac{\\mathrm dI}{\\mathrm dt}$ 极大，$\\varepsilon_L=-L\\dfrac{\\mathrm dI}{\\mathrm dt}$ 可产生远高于电源电压的高压，击穿开关空气隙形成火花；实际用续流二极管、灭弧电路或并联电阻保护。注意电感阻碍的是电流的“变化”而非电流本身，与楞次定律一致。"
+  },
+  {
+    "id": "physics/electromagnetism/maxwell-equations#1",
+    "node": "physics/electromagnetism/maxwell-equations",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于位移电流，下列说法正确的是：",
+    "options": [
+      "A. 位移电流由电荷的定向移动形成，也会产生焦耳热",
+      "B. 位移电流是变化电场的等效，其磁效应与传导电流等效，但不伴随电荷迁移",
+      "C. 真空电容器的板间不存在位移电流",
+      "D. 位移电流只能在导体中流动"
+    ],
+    "answer": "B",
+    "hint": "位移电流的物理来源是变化的电场，而不是电荷运动；它只在激发磁场的意义上与传导电流等效。",
+    "explanation": "位移电流是变化电场的等效电流，不伴随电荷的定向移动，在真空或理想介质中不产生焦耳热，A 错、B 对。真空电容器充电时板间电场变化，存在位移电流 $I_d=\\varepsilon_0\\,\\mathrm d\\Phi_E/\\mathrm dt$，C 错。位移电流并不需要导体，D 错。位移电流由麦克斯韦为保证电荷守恒与高斯定理自洽而引入，满足全电流连续性。"
+  },
+  {
+    "id": "physics/electromagnetism/maxwell-equations#2",
+    "node": "physics/electromagnetism/maxwell-equations",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "真空中的平面简谐电磁波沿 $z$ 轴传播，电场沿 $x$ 方向振荡。判断并说明：(1) 它是不是横波，$\\mathbf E$、$\\mathbf B$ 与传播方向是什么关系？(2) $\\mathbf E$ 与 $\\mathbf B$ 的相位差是多少，能量是否在电场与磁场之间来回转换？(3) 振幅关系如何？",
+    "options": [],
+    "answer": "(1) 是横波，$\\mathbf E\\perp\\mathbf B\\perp$ 传播方向，$\\mathbf E\\times\\mathbf B$ 指向传播方向；(2) 真空中同相位（相位差为 0），电场能密度与磁场能密度相等并同步变化，不是相互转换；(3) $E_0=cB_0$（真空中）。",
+    "hint": "由真空中 $\\nabla\\times\\mathbf E=-\\partial\\mathbf B/\\partial t$ 与 $\\nabla\\times\\mathbf B=\\mu_0\\varepsilon_0\\partial\\mathbf E/\\partial t$ 分析方向与相位；注意能量密度两项的关系。",
+    "explanation": "设 $\\mathbf E=E_0\\hat{\\mathbf x}\\cos(kz-\\omega t)$。由 $\\nabla\\times\\mathbf E=-\\partial\\mathbf B/\\partial t$ 可得 $\\mathbf B=B_0\\hat{\\mathbf y}\\cos(kz-\\omega t)$，其中 $B_0=E_0/c$：$\\mathbf E$、$\\mathbf B$ 与传播方向 $+z$ 两两垂直，是横波，且 $\\mathbf E\\times\\mathbf B$ 指向 $+z$ 传播方向；两者同相位、同步振荡。能量密度 $w=\\frac12\\varepsilon_0E^2+\\dfrac{B^2}{2\\mu_0}$，真空中 $B=E/c$ 且 $1/\\mu_0=\\varepsilon_0c^2$，故两项相等（各占一半），随 $\\cos^2$ 同步变化，总能量并非在电场与磁场之间来回转换。所以 (2) 中“相位差 $90^\\circ$、能量相互转换”是常见错误。振幅关系 $E_0=cB_0$（一般介质 $E_0=vB_0$）。"
+  },
+  {
+    "id": "physics/electromagnetism/maxwell-equations#3",
+    "node": "physics/electromagnetism/maxwell-equations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一真空平行板电容器极板面积 $S=100\\,\\mathrm{cm^2}$，充电电流 $I=0.10\\,\\mathrm A$。忽略边缘效应，求板间电场变化率 $\\mathrm dE/\\mathrm dt$ 以及位移电流密度 $J_d$，并说明位移电流与导线中传导电流的关系。",
+    "options": [],
+    "answer": "$J_d=\\dfrac IS=10\\,\\mathrm{A/m^2}$，$\\dfrac{\\mathrm dE}{\\mathrm dt}=\\dfrac{J_d}{\\varepsilon_0}\\approx1.1\\times10^{12}\\,\\mathrm{V/(m\\cdot s)}$；位移电流 $I_d=J_dS=I$，与传导电流相等。",
+    "hint": "$S=100\\,\\mathrm{cm^2}=1.0\\times10^{-2}\\,\\mathrm{m^2}$；$I_d=\\varepsilon_0S\\,\\mathrm dE/\\mathrm dt$，板间位移电流等于板上传导电流。",
+    "explanation": "$S=100\\,\\mathrm{cm^2}=100\\times10^{-4}\\,\\mathrm{m^2}=1.0\\times10^{-2}\\,\\mathrm{m^2}$。充电时位移电流在两板之间“接续”传导电流，$I_d=I=0.10\\,\\mathrm A$，故 $J_d=\\dfrac{I_d}{S}=\\dfrac{0.10}{1.0\\times10^{-2}}=10\\,\\mathrm{A/m^2}$。由 $J_d=\\varepsilon_0\\dfrac{\\mathrm dE}{\\mathrm dt}$ 得 $\\dfrac{\\mathrm dE}{\\mathrm dt}=\\dfrac{J_d}{\\varepsilon_0}=\\dfrac{10}{8.854\\times10^{-12}}\\approx1.13\\times10^{12}\\,\\mathrm{V/(m\\cdot s)}$。传导电流进入极板使极板电荷增加，板间电场随时间增大，位移电流 $I_d=\\varepsilon_0\\dfrac{\\mathrm d\\Phi_E}{\\mathrm dt}=\\varepsilon_0S\\dfrac{\\mathrm dE}{\\mathrm dt}=I$ 与传导电流相等，保证全电流连续——这正是麦克斯韦引入位移电流、把安培环路定理推广为全电流定律的出发点。"
+  },
+  {
+    "id": "physics/electromagnetism/maxwell-equations#4",
+    "node": "physics/electromagnetism/maxwell-equations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "由真空无源（$\\rho=0$、$\\mathbf J=0$）的麦克斯韦方程组出发，导出电场满足的波动方程，并写出电磁波在真空中的传播速度与 $\\mu_0,\\varepsilon_0$ 的关系。",
+    "options": [],
+    "answer": "$\\nabla^2\\mathbf E=\\mu_0\\varepsilon_0\\dfrac{\\partial^2\\mathbf E}{\\partial t^2}$，$c=\\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}}\\approx3.0\\times10^8\\,\\mathrm{m/s}$",
+    "hint": "对 $\\nabla\\times\\mathbf E=-\\partial\\mathbf B/\\partial t$ 两边取旋度，代入 $\\nabla\\times\\mathbf B=\\mu_0\\varepsilon_0\\partial\\mathbf E/\\partial t$，并用 $\\nabla\\times\\nabla\\times\\mathbf E=\\nabla(\\nabla\\cdot\\mathbf E)-\\nabla^2\\mathbf E$。",
+    "explanation": "无源真空方程组：$\\nabla\\cdot\\mathbf E=0$，$\\nabla\\cdot\\mathbf B=0$，$\\nabla\\times\\mathbf E=-\\dfrac{\\partial\\mathbf B}{\\partial t}$，$\\nabla\\times\\mathbf B=\\mu_0\\varepsilon_0\\dfrac{\\partial\\mathbf E}{\\partial t}$。对第三式取旋度：$\\nabla\\times(\\nabla\\times\\mathbf E)=-\\dfrac{\\partial}{\\partial t}(\\nabla\\times\\mathbf B)=-\\mu_0\\varepsilon_0\\dfrac{\\partial^2\\mathbf E}{\\partial t^2}$。左边由矢量恒等式 $\\nabla\\times(\\nabla\\times\\mathbf E)=\\nabla(\\nabla\\cdot\\mathbf E)-\\nabla^2\\mathbf E=-\\nabla^2\\mathbf E$（因 $\\nabla\\cdot\\mathbf E=0$）。于是 $-\\nabla^2\\mathbf E=-\\mu_0\\varepsilon_0\\dfrac{\\partial^2\\mathbf E}{\\partial t^2}$，即 $\\nabla^2\\mathbf E=\\mu_0\\varepsilon_0\\dfrac{\\partial^2\\mathbf E}{\\partial t^2}$。对比标准波动方程 $\\nabla^2\\mathbf E=\\dfrac1{v^2}\\dfrac{\\partial^2\\mathbf E}{\\partial t^2}$ 得 $v=\\dfrac{1}{\\sqrt{\\mu_0\\varepsilon_0}}$。同理 $\\mathbf B$ 满足同样方程。代入 $\\mu_0=4\\pi\\times10^{-7}$、$\\varepsilon_0\\approx8.854\\times10^{-12}$ 得 $v\\approx2.998\\times10^8\\,\\mathrm{m/s}$，与光速吻合，麦克斯韦由此断定光是电磁波。推导用到真空无源条件；有介质时 $v=1/\\sqrt{\\varepsilon\\mu}=c/n$。"
+  },
+  {
+    "id": "physics/electromagnetism/maxwell-equations#5",
+    "node": "physics/electromagnetism/maxwell-equations",
+    "difficulty": 5,
+    "type": "short",
+    "question": "真空中一平面电磁波沿 $z$ 轴传播，电场振幅 $E_0=100\\,\\mathrm{V/m}$。求：(1) 平均能流密度（波的强度）$I$；(2) 完全吸收的黑色表面上受到的辐射压 $p$；(3) 完全反射面上的辐射压 $p'$。",
+    "options": [],
+    "answer": "(1) $I=\\frac12\\varepsilon_0cE_0^2\\approx13\\,\\mathrm{W/m^2}$；(2) $p=I/c\\approx4.4\\times10^{-8}\\,\\mathrm{Pa}$；(3) $p'=2I/c\\approx8.9\\times10^{-8}\\,\\mathrm{Pa}$。",
+    "hint": "真空中平面波 $B_0=E_0/c$，平均强度 $I=\\bar S=\\frac12\\varepsilon_0cE_0^2$；吸收面动量通量 $I/c$，反射面动量变化反向而加倍。",
+    "explanation": "真空中 $B_0=E_0/c$，电场能密度与磁场能密度两项相等，平均总能量密度 $\\bar w=\\frac12\\varepsilon_0E_0^2$。平均强度 $I=\\bar S=\\frac12\\varepsilon_0cE_0^2=\\frac12\\times8.854\\times10^{-12}\\times2.998\\times10^8\\times100^2\\approx13.3\\,\\mathrm{W/m^2}$。注意 $E_0$ 是振幅，取时间平均要带因子 $1/2$，不能丢。完全吸收面：单位时间单位面积传给面的动量为 $I/c$，故 $p=I/c=\\dfrac{13.3}{2.998\\times10^8}\\approx4.4\\times10^{-8}\\,\\mathrm{Pa}$。完全反射面：波反射后动量反向，表面获得动量变化加倍，$p'=2I/c\\approx8.9\\times10^{-8}\\,\\mathrm{Pa}$。一般表面的辐射压介于两者之间，取决于吸收率与反射率。辐射压数值很小，但对精密测量、太阳帆与光镊等有实际意义。"
+  }
+]

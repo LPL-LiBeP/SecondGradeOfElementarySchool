@@ -1,0 +1,470 @@
+[
+  {
+    "id": "cs/computer-organization/overview#1",
+    "node": "cs/computer-organization/overview",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "冯·诺依曼计算机的核心特征是（ ）。",
+    "options": [
+      "A. 采用电子管作为逻辑元件",
+      "B. 存储程序，指令和数据以二进制形式存放在同一存储器中",
+      "C. 指令由硬件直接译码，不需要程序计数器",
+      "D. 计算机由 CPU、内存和显示器组成"
+    ],
+    "answer": "B",
+    "hint": "回忆冯·诺依曼结构的两大要点：二进制与存储程序。",
+    "explanation": "冯·诺依曼结构的核心是存储程序：程序与数据同样以二进制编码存放在存储器中，计算机按地址取指并自动逐条执行。A 描述的是器件类型，不是结构特征；C 错误，取指与顺序执行都依赖程序计数器 PC；D 只是常见的外形组成，没有触及核心思想。"
+  },
+  {
+    "id": "cs/computer-organization/overview#2",
+    "node": "cs/computer-organization/overview",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某 CPU 的主频为 2 GHz。某程序共需执行 10^9 条指令，平均 CPI 为 4。求该程序的执行时间。",
+    "options": [],
+    "answer": "2 s",
+    "hint": "T = IC × CPI / f，注意 1 GHz = 10^9 Hz。",
+    "explanation": "时钟周期 T = 1/(2×10^9 Hz) = 0.5 ns。执行时间 = IC × CPI × T = 10^9 × 4 × 0.5 ns = 2×10^9 ns = 2 s。也可直接算 T = (IC × CPI)/f = (10^9 × 4)/(2×10^9) s = 2 s。"
+  },
+  {
+    "id": "cs/computer-organization/overview#3",
+    "node": "cs/computer-organization/overview",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某程序的运行时间中，60% 的部分可以并行化，其余 40% 不可并行。若将该可并行部分放到 4 个处理单元上并行处理，使其加速 4 倍，求整体加速比；再求并行加速比趋于无穷大时整体加速比的上限。",
+    "options": [],
+    "answer": "整体加速比约 1.82（20/11），上限 2.5。",
+    "hint": "套用 Amdahl 定律 S = 1/[(1-p)+p/k]。",
+    "explanation": "取 p = 0.6、k = 4：S = 1/(0.4 + 0.6/4) = 1/0.55 = 20/11 ≈ 1.82。当 k → ∞ 时，S → 1/(1-0.6) = 2.5。可见不可并行的 40% 决定了整体加速比的上限，只优化局部而串行部分不变时收益有限。"
+  },
+  {
+    "id": "cs/computer-organization/overview#4",
+    "node": "cs/computer-organization/overview",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "有同学认为：甲的 CPU 主频为 4 GHz、MIPS 为 8000，乙的 CPU 主频为 3 GHz、MIPS 为 6000，所以甲一定更快。请评价这一说法。",
+    "options": [],
+    "answer": "不能仅凭主频和 MIPS 断定甲更快；若两者指令集不同，MIPS 不可直接比较，应统一用基准程序测得的执行时间来比较。",
+    "hint": "从执行时间公式 T = IC × CPI / f 与 MIPS 的定义出发。",
+    "explanation": "执行时间 T = IC × CPI / f。甲主频高，但完成同一任务所需的指令条数可能更多，CPI 也可能不同。MIPS = f/(CPI×10^6) 只统计每秒执行多少条指令，而不同指令集单条指令完成的工作量不同，因此跨指令集比较 MIPS 没有意义，甚至可能因该指令集的指令更简单、单条工作量更少而虚高。公平比较应在相同输入与编译条件下，用基准程序（如 SPEC）测得的实际执行时间来判断。"
+  },
+  {
+    "id": "cs/computer-organization/data-representation#1",
+    "node": "cs/computer-organization/data-representation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "8 位二进制补码能表示的整数范围是（ ）。",
+    "options": [
+      "A. -128 ~ +127",
+      "B. -127 ~ +127",
+      "C. -128 ~ +128",
+      "D. -127 ~ +128"
+    ],
+    "answer": "A",
+    "hint": "补码的 0 只有一个编码，因此负数侧比正数侧多一个最小值。",
+    "explanation": "n 位补码的表示范围为 -2^(n-1) ~ 2^(n-1)-1，n = 8 时为 -128 ~ +127。编码 10000000 表示 -128，11111111 表示 -1。原码和反码的范围才是 -127 ~ +127，所以 B 错误；C、D 中的 +128 无法用 8 位补码表示。"
+  },
+  {
+    "id": "cs/computer-organization/data-representation#2",
+    "node": "cs/computer-organization/data-representation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "写出十进制数 -37 的 8 位原码、反码和补码（均用二进制表示）。",
+    "options": [],
+    "answer": "原码 10100101；反码 11011010；补码 11011011。",
+    "hint": "先写出 +37 的 8 位二进制，再按定义处理符号位与数值位。",
+    "explanation": "37 = 32 + 4 + 1，8 位二进制为 00100101。原码的符号位为 1，得 10100101；负数的反码符号位不变、数值位逐位取反，得 11011010；补码等于反码末位加 1，得 11011011（十六进制 0xDB）。验证：对 11011011 取反加一得 00100101 = 37，故其真值为 -37。"
+  },
+  {
+    "id": "cs/computer-organization/data-representation#3",
+    "node": "cs/computer-organization/data-representation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "将十进制数 0.15625 表示为 IEEE 754 单精度（32 位）浮点数，写出其十六进制机器码，并说明阶码偏移量的作用。",
+    "options": [],
+    "answer": "0x3E200000（符号位 0，阶码 124，尾数 0.25）。",
+    "hint": "0.15625 = 1.25 × 2^(-3)，阶码 E = -3 + 127。",
+    "explanation": "0.15625 = 5/32 = 1.25 × 2^(-3)。符号位 s = 0；真实阶码 -3，移码阶码 E = -3 + 127 = 124 = 01111100(B)；尾数字段 M = 0.25 = 0100…0（23 位，整数位的 1 是隐藏位，不存）。拼接为 0 01111100 01000000000000000000000(B)，按 4 位分组得 0011 1110 0010 0000 0000 0000 0000 0000(B) = 0x3E200000。偏移量 127 把正负阶码映射成一个无符号数，使阶码按大小顺序编码，便于比较浮点数大小，同时把全 0、全 1 编码保留给 0、非规格化数、无穷与 NaN。"
+  },
+  {
+    "id": "cs/computer-organization/data-representation#4",
+    "node": "cs/computer-organization/data-representation",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "说明补码加法中如何用双符号位判断溢出，并解释进位标志 CF 与溢出标志 OF 的区别。",
+    "options": [],
+    "answer": "双符号位 01 表示正溢出、10 表示负溢出，00/11 无溢出；CF 反映无符号数运算的进位/借位，OF 反映有符号数结果是否溢出。",
+    "hint": "变形补码的两位符号位；也可用最高数值位进位与符号位进位异或判断。",
+    "explanation": "采用双符号位（变形补码）时，结果最高两位符号位为 01 表示两正数相加超出正范围（正溢出），10 表示两负数相加超出负范围（负溢出），00 与 11 表示无溢出。单符号位时可用 C(n-1) 异或 Cn 判断：最高数值位向符号位的进位与符号位向外的进位不同则溢出。CF 是最高位向外的进位，针对无符号数的进位/借位；OF 判断有符号数结果是否超出表示范围，二者可由同一次加法同时产生且取值可能不同，不可混为一谈。"
+  },
+  {
+    "id": "cs/computer-organization/data-representation#5",
+    "node": "cs/computer-organization/data-representation",
+    "difficulty": 2,
+    "type": "short",
+    "question": "以 8 位为例说明移码与补码的关系，并解释浮点数阶码为什么采用移码表示。",
+    "options": [],
+    "answer": "移码与补码数值位相同、符号位相反（移码等于真值加偏移量 2^(n-1)）；移码把阶码映射为无符号数，便于比较大小。",
+    "hint": "比较 +3 与 -3 的 8 位补码和移码。",
+    "explanation": "8 位补码与移码的关系是：数值位完全相同，仅符号位相反，即移码的符号位由补码符号位取反得到。例如 +3：补码 00000011，移码 10000011；-3：补码 11111101，移码 01111101。移码等于真值加上偏移量 128，把 -128 ~ +127 一一映射为 0 ~ 255。浮点数阶码采用移码，是因为阶码大小比较借此化为无符号数比较，且便于把全 0 与全 1 编码留给 0、非规格化数、无穷与 NaN 等特殊值。"
+  },
+  {
+    "id": "cs/computer-organization/memory-system#1",
+    "node": "cs/computer-organization/memory-system",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某机按字节编址，采用 32 位物理地址。Cache 数据容量为 16 KB，块大小为 32 B，采用 4 路组相联映射。该 Cache 的标记（tag）字段位数为（ ）。",
+    "options": [
+      "A. 17",
+      "B. 18",
+      "C. 19",
+      "D. 20"
+    ],
+    "answer": "D",
+    "hint": "先求行数、组数，再划分偏移、索引与标记。",
+    "explanation": "行数 = 16KB/32B = 512；4 路组相联，组数 = 512/4 = 128。块内偏移位数 = log2(32) = 5，组索引位数 = log2(128) = 7，标记位数 = 32 - 5 - 7 = 20。"
+  },
+  {
+    "id": "cs/computer-organization/memory-system#2",
+    "node": "cs/computer-organization/memory-system",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某 Cache 命中时访问时间为 2 ns，缺失处理总时间（从主存取块并装入 Cache 的整个开销）为 40 ns。若要使其平均访问时间 AMAT 不超过 5 ns，命中率至少应达到多少？",
+    "options": [],
+    "answer": "约 92.1%（35/38）。",
+    "hint": "列出不等式 h×2 + (1-h)×40 ≤ 5。",
+    "explanation": "AMAT = h×2 + (1-h)×40 ≤ 5，即 40 - 38h ≤ 5，38h ≥ 35，h ≥ 35/38 ≈ 0.9211。所以命中率至少约 92.1%。注意题中 T_m 按缺失总开销（已包含本次访问本身的耗时）给出，直接代入公式即可。"
+  },
+  {
+    "id": "cs/computer-organization/memory-system#3",
+    "node": "cs/computer-organization/memory-system",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某机按字节编址，地址 32 位。Cache 采用直接映射、写回与写分配策略，数据容量 8 KB，块大小 16 B。每个 Cache 行包含有效位 1 位、脏位 1 位和数据块。求每行的标记位数及整个 Cache 的总存储位数（含数据、标记、有效位与脏位）。",
+    "options": [],
+    "answer": "标记 19 位；总存储 76 288 位（9 536 字节）。",
+    "hint": "行数 = 8KB/16B = 512；块内偏移 4 位、索引 9 位。",
+    "explanation": "行数 = 8192/16 = 512，故偏移位 = log2(16) = 4，索引位 = log2(512) = 9，标记位 = 32 - 4 - 9 = 19。每行存储：数据 16×8 = 128 位，标记 19 位，有效位 1 位，脏位 1 位，共 128+19+1+1 = 149 位。总存储 = 512×149 = 76 288 位 = 9 536 字节 ≈ 9.31 KB。注意数据容量 8 KB 只统计数据部分，硬件总容量还包括标记与控制位。"
+  },
+  {
+    "id": "cs/computer-organization/memory-system#4",
+    "node": "cs/computer-organization/memory-system",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "说明写直达（write-through）与写回（write-back）两种写策略的含义，并指出它们通常分别配合写分配还是非写分配，以及脏位的作用。",
+    "options": [],
+    "answer": "写直达每次都更新 Cache 与主存，常配非写分配；写回只写 Cache 并置脏位，替换时写回主存，常配写分配；脏位标记该行与主存不一致。",
+    "hint": "从写流量大小与写缺失时是否调块考虑。",
+    "explanation": "写直达：每次写操作同时更新 Cache 和主存，Cache 始终与主存保持一致；写缺失时通常直接把数据写主存而不调块（非写分配），避免为不一定再次访问的数据付出调块代价；缺点是写主存次数多。写回：写操作只修改 Cache 并置脏位，等到该块被替换时才把脏数据写回主存；写缺失时常先把块调入 Cache 再修改（写分配），符合时间与空间局部性，减少主存写流量。脏位用于记录该行自装入后是否被修改，写回策略替换块时必须检查它，决定是否写回主存；写直达不需要脏位。"
+  },
+  {
+    "id": "cs/computer-organization/memory-system#5",
+    "node": "cs/computer-organization/memory-system",
+    "difficulty": 4,
+    "type": "short",
+    "question": "一程序按行优先与按列优先两种方式遍历一个较大的二维数组（数组按行存放）。哪一种方式 Cache 命中率更高？请用局部性原理说明，并给出一种优化方法。",
+    "options": [],
+    "answer": "按行优先遍历命中率更高（空间局部性）；可采用分块（tiling）遍历或调整块大小等优化。",
+    "hint": "数组按行存放时，按列遍历相邻访问的地址相距多远？",
+    "explanation": "数组按行存放时，按行优先遍历访问的地址相邻。一个 Cache 块装入后可以满足后续多个元素的访问，空间局部性好，因此命中率高。按列优先时相邻两次访问的地址相隔一整行；若行长大于 Cache 块大小，每次访问都可能缺失，甚至把刚装入的块又替换出去。优化方法：采用分块（tiling）方式，让一个块大小左右的子矩阵在 Cache 中被重复使用；也可适当增大 Cache 块大小以匹配访问步长。块过大又会增加缺失时的传输时间，需要权衡。"
+  },
+  {
+    "id": "cs/computer-organization/instruction-set#1",
+    "node": "cs/computer-organization/instruction-set",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某机指令字长 16 位，按字节编址。一条采用相对寻址的转移指令存放在地址 2000H 处，指令中偏移量字段为 +08H（十进制 8），则该指令的目标有效地址为（ ）。",
+    "options": [
+      "A. 2008H",
+      "B. 200AH",
+      "C. 2010H",
+      "D. 2000H"
+    ],
+    "answer": "B",
+    "hint": "指令长 2 字节，取指后 PC 已经变为 2002H。",
+    "explanation": "指令占 2 个字节，取指后程序计数器自动变为 2000H + 2 = 2002H。相对寻址以取指后的 PC 为基址，EA = 2002H + 0008H = 200AH。偏移量为负时按补码符号扩展后相加，基址同样是下一条指令地址。"
+  },
+  {
+    "id": "cs/computer-organization/instruction-set#2",
+    "node": "cs/computer-organization/instruction-set",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某计算机指令字长 16 位，地址字段长 4 位，采用扩展操作码技术。若三地址指令有 15 条、二地址指令有 12 条、一地址指令有 60 条，则零地址指令最多有多少条？写出推算过程。",
+    "options": [],
+    "answer": "64 条。",
+    "hint": "逐层求剩余扩展前缀数，每减少一个地址字段，操作码增加 4 位。",
+    "explanation": "三地址指令操作码 4 位，共 16 个编码，用去 15 个，剩 1 个扩展前缀。二地址指令操作码 8 位，该前缀下有 16 个编码，用去 12 个，剩 4 个前缀。一地址指令操作码 12 位，4 个前缀下共有 4×16 = 64 个编码，用去 60 个，剩 4 个前缀。零地址指令操作码 16 位，每个剩余的 12 位前缀可再扩展出 16 个 16 位编码，故最多 4×16 = 64 条。关键是不能只数剩余前缀，还要把最后一次扩展的 4 位算进去。"
+  },
+  {
+    "id": "cs/computer-organization/instruction-set#3",
+    "node": "cs/computer-organization/instruction-set",
+    "difficulty": 2,
+    "type": "short",
+    "question": "比较立即寻址、直接寻址、间接寻址、寄存器间接寻址四种方式：各需访问几次主存才能取得操作数（不含取指）？各自有什么特点？",
+    "options": [],
+    "answer": "立即寻址 0 次；直接寻址 1 次；间接寻址 2 次；寄存器间接寻址 1 次（需先访问寄存器取得有效地址）。",
+    "hint": "立即数在指令中；间接寻址要先从主存读出地址。",
+    "explanation": "立即寻址：操作数直接编码在指令中，取指后即可使用，无需访存，速度快，但操作数大小受指令字长限制。直接寻址：指令中的地址字段就是有效地址，访存 1 次取操作数，寻址范围受地址字段位数限制。间接寻址：指令给出的是存放操作数地址的主存单元地址，需访存 1 次得到有效地址，再访存 1 次取得操作数，共 2 次，寻址范围大但速度慢。寄存器间接寻址：有效地址在寄存器中，即 EA = (R)，再访存 1 次取操作数；访问寄存器很快，适合指针、数组等间接访问。"
+  },
+  {
+    "id": "cs/computer-organization/instruction-set#4",
+    "node": "cs/computer-organization/instruction-set",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "从指令系统设计角度比较 RISC 与 CISC 的主要区别，并说明为什么 RISC 更有利于流水线实现。",
+    "options": [],
+    "answer": "RISC 指令少、长度固定、格式规整、仅 Load/Store 访存、寻址方式少、通用寄存器多；CISC 指令多且复杂、变长、寻址方式丰富。RISC 的规整性使各阶段延迟相近、控制简单，便于流水线化。",
+    "hint": "从指令数量与长度、寻址方式、访存限制、通用寄存器数量、流水线友好性展开。",
+    "explanation": "CISC 追求单条指令功能强：指令数量多、格式变长、寻址方式丰富，一条指令可能完成取数、运算、存数等操作；优点是代码密度高，但译码复杂、指令周期长短不一，给流水线带来困难。RISC 采用精简指令集：指令数量少且常用、长度固定、格式规整，只有 Load/Store 指令可访问主存，运算在寄存器之间完成，寻址方式少，通用寄存器多；它把复杂性交给编译器，使各阶段延迟相近、控制逻辑简单，因而便于流水线化并提高主频。注意 RISC 的优势来自整体规整性与流水化配合，不能简单说单条指令更快。"
+  },
+  {
+    "id": "cs/computer-organization/cpu-datapath#1",
+    "node": "cs/computer-organization/cpu-datapath",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在单总线 CPU 数据通路中，执行一条加法指令通常需要多个时钟周期，其根本原因是（ ）。",
+    "options": [
+      "A. 主存的存取速度远低于 CPU",
+      "B. 同一时刻总线上只能有一个数据传送，ALU 的两个输入与结果必须分时使用总线",
+      "C. 控制器必须用微程序实现",
+      "D. 通用寄存器数量不足"
+    ],
+    "answer": "B",
+    "hint": "单总线一次只能有一个部件向总线发送数据。",
+    "explanation": "单总线结构下同一时刻只能有一个部件向总线发送数据，ALU 的两个源操作数不能同时经总线上送，必须先后送入暂存器锁存，运算结果也要再分时写回寄存器，因此一条加法指令需要多个时钟周期。A 是访存慢的原因，并非单总线多周期的根本原因；C 错误，硬布线控制器同样面临单总线限制；D 与多周期无直接关系。多总线结构能同时送出两个操作数，可缩短周期数。"
+  },
+  {
+    "id": "cs/computer-organization/cpu-datapath#2",
+    "node": "cs/computer-organization/cpu-datapath",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某 CPU 主频为 500 MHz，每个机器周期包含 2 个时钟周期。某指令的取指周期占 1 个机器周期，执行周期占 2 个机器周期。执行这条指令需要多少时间？",
+    "options": [],
+    "answer": "12 ns。",
+    "hint": "先算一个时钟周期，再按机器周期的层次换算。",
+    "explanation": "时钟周期 = 1/(500×10^6) s = 2 ns。总机器周期数 = 1 + 2 = 3，对应时钟周期数 = 3×2 = 6，执行时间 = 6×2 ns = 12 ns。也可写成 3×2/500 MHz = 12 ns。"
+  },
+  {
+    "id": "cs/computer-organization/cpu-datapath#3",
+    "node": "cs/computer-organization/cpu-datapath",
+    "difficulty": 3,
+    "type": "short",
+    "question": "比较硬布线（组合逻辑）控制器与微程序控制器在速度、设计难度、灵活性与适用场合上的差异。",
+    "options": [],
+    "answer": "硬布线速度快、无访存微指令的开销，但逻辑复杂、修改困难；微程序结构规整、易设计扩展修改，但需逐条取微指令，速度较慢，适合复杂指令集。",
+    "hint": "从控制信号的产生方式（逻辑门网络 vs 控制存储器）入手。",
+    "explanation": "硬布线控制器把操作码、时序状态与标志位作为输入，用组合逻辑门直接产生控制信号，控制信号在一拍内形成，速度快；但指令系统一旦复杂，逻辑设计、验证与修改都很困难。微程序控制器把每条机器指令的执行过程编成由微指令组成的微程序，存放在 CPU 内的控制存储器（通常为 ROM）中，逐条取出并产生微命令，结构规整、易于设计、扩充和修改指令功能；缺点是每条微指令都要访问控制存储器，执行速度较慢。通常 CISC 采用微程序控制器，规整的 RISC 更倾向于硬布线或二者结合。"
+  },
+  {
+    "id": "cs/computer-organization/cpu-datapath#4",
+    "node": "cs/computer-organization/cpu-datapath",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于微程序控制器，下列说法正确的是（ ）。",
+    "options": [
+      "A. 微程序存放在主存中，与用户程序一起装入",
+      "B. 一条机器指令对应一条微命令",
+      "C. 微程序由微指令组成，存放在 CPU 的控制存储器中，用于解释执行机器指令",
+      "D. 微程序控制器的执行速度一定快于硬布线控制器"
+    ],
+    "answer": "C",
+    "hint": "区分微指令、微程序、微命令与机器指令的层次关系。",
+    "explanation": "微程序控制器把机器指令的执行过程编码为若干微指令，组成微程序存放在 CPU 内部控制存储器（通常为 ROM）中，逐条取出执行并产生微命令。A 错在存放位置，控制存储器不是主存；B 错在层次：一条机器指令通常对应一段微程序，一段微程序含多条微指令，一条微指令又含若干微命令；D 错，微程序控制器因需逐条访问控制存储器，速度一般慢于硬布线控制器。"
+  },
+  {
+    "id": "cs/computer-organization/cpu-datapath#5",
+    "node": "cs/computer-organization/cpu-datapath",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出取指周期的寄存器传输（微操作）序列，并说明 PC、MAR、MDR、IR 在其中的作用。",
+    "options": [],
+    "answer": "MAR ← PC；MDR ← M[MAR]，同时 PC ← PC + 指令长度；IR ← MDR。PC 提供指令地址，MAR 锁存访存地址，MDR 缓冲读出的指令，IR 保存当前指令供译码。",
+    "hint": "注意读取指令与 PC 自增的先后关系，以及指令进入 IR 前经过的寄存器。",
+    "explanation": "取指周期的基本序列为：① MAR ← PC，把当前指令地址送入地址寄存器；② MDR ← M[MAR]，发出读命令从主存读出指令送入 MDR，同时 PC ← PC + 指令长度（以字节数计），指向下一条指令；③ IR ← MDR，把指令送入指令寄存器供译码。PC 提供指令地址并负责顺序推进；MAR 与 MDR 位于 CPU 与主存接口处，分别暂存访存地址和读出数据，起缓冲与同步作用；IR 保存当前指令，供控制器译码并产生控制信号。"
+  },
+  {
+    "id": "cs/computer-organization/pipeline#1",
+    "node": "cs/computer-organization/pipeline",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一条 5 段流水线执行 10 条指令。若无任何冒险且流水线初始为空，完成全部 10 条指令共需（ ）个时钟周期。",
+    "options": [
+      "A. 10",
+      "B. 14",
+      "C. 15",
+      "D. 50"
+    ],
+    "answer": "B",
+    "hint": "k 段流水线执行 n 条指令：k + n - 1。",
+    "explanation": "首条指令需 5 个时钟周期填满流水线，此后每个周期完成一条指令。总周期数 = 5 + 10 - 1 = 14。10 忽略了启动开销，15 是误按 n + k 或首条也按一条周期计的错误结果，50 是每条串行执行 5 个周期时的总周期数。"
+  },
+  {
+    "id": "cs/computer-organization/pipeline#2",
+    "node": "cs/computer-organization/pipeline",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某 5 段流水线每段耗时 2 ns，连续执行 100 条指令且无任何冒险。求：（1）总执行时间；（2）吞吐率（以 MIPS 表示）；（3）相对非流水线（每条 5×2 ns）的加速比。",
+    "options": [],
+    "answer": "（1）208 ns；（2）约 480.8 MIPS；（3）约 4.81。",
+    "hint": "T = (k+n-1)Δt；吞吐率 = n/T；加速比 = nk/(k+n-1)。",
+    "explanation": "（1）T = (5 + 100 - 1)×2 ns = 104×2 ns = 208 ns。（2）吞吐率 = 100/208 ns ≈ 0.4808 条/ns = 4.808×10^8 条/秒 ≈ 480.8 MIPS。（3）非流水线执行时间 = 100×5×2 ns = 1000 ns，加速比 = 1000/208 = 500/104 ≈ 4.81，也可直接由 S = nk/(k+n-1) = 500/104 得到。理想加速比上限为流水线段数 5。"
+  },
+  {
+    "id": "cs/computer-organization/pipeline#3",
+    "node": "cs/computer-organization/pipeline",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某程序共有 1000 条指令，其中 20% 是 load 指令。统计表明，load 指令中有 25% 的后面紧跟着一条立即使用其结果的指令。该处理器采用 5 段流水线，转发可解决其余数据冒险，但每次 load-use 冒险必须插入 1 个气泡。CPU 主频为 2 GHz。求该程序的 CPI 与实际执行时间。",
+    "options": [],
+    "answer": "CPI = 1.05；执行时间 = 525 ns。",
+    "hint": "每条指令平均产生的 load-use 停顿数 = load 比例 × 其中依赖比例。",
+    "explanation": "load-use 停顿的平均次数为 0.20×0.25 = 0.05 次/条，每次 1 周期。若无其他冒险，CPI = 1 + 0.05 = 1.05。时钟周期 = 1/(2×10^9 Hz) = 0.5 ns，执行时间 = 1000×1.05×0.5 ns = 525 ns。"
+  },
+  {
+    "id": "cs/computer-organization/pipeline#4",
+    "node": "cs/computer-organization/pipeline",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设一条 k 段流水线、每段耗时均为 Δt，连续执行 n 条指令且无冒险。（1）求总执行时间与理想加速比；（2）证明该加速比严格小于 k（n 为有限值），并求 n → ∞ 时的极限与吞吐率。",
+    "options": [],
+    "answer": "T = (k+n-1)Δt；S = nk/(k+n-1) < k；n→∞ 时 S→k，吞吐率 TP→1/Δt。",
+    "hint": "非流水线执行时间为 nkΔt；比较 n 与 k+n-1 的大小。",
+    "explanation": "（1）非流水线执行 n 条指令的时间为 n·k·Δt。流水线首条指令需 k 个周期进入并完成，之后每个周期完成一条，总时间 T = (k+n-1)Δt，故 S = nkΔt / [(k+n-1)Δt] = nk/(k+n-1)。（2）当 k > 1 时 k+n-1 > n，所以 nk/(k+n-1) < nk/n = k，对有限 n 严格小于 k；n → ∞ 时 (k-1)/n → 0，S → k。吞吐率 TP = n/T = n/[(k+n-1)Δt] → 1/Δt，即理想情况下每个时钟周期完成一条指令。"
+  },
+  {
+    "id": "cs/computer-organization/pipeline#5",
+    "node": "cs/computer-organization/pipeline",
+    "difficulty": 4,
+    "type": "short",
+    "question": "什么是控制冒险？列举至少三种处理控制冒险的方法并简述其原理；为什么深流水线更需要准确的分支预测？",
+    "options": [],
+    "answer": "控制冒险是因分支改变 PC 而取到错误指令；处理方法有延迟分支、静态预测、动态预测（BHT/BTB）与推测执行；深流水线预测错误的冲刷代价更大。",
+    "hint": "分支目标地址何时确定？按顺序已取入的指令如何处理？",
+    "explanation": "控制冒险（分支冒险）源于分支指令改变取指方向，但目标地址往往要到译码或执行阶段才确定，已按顺序取入流水线的后续指令可能无效。处理方法：① 延迟分支：把分支指令后的若干指令槽作为延迟槽，无论是否跳转都执行，由编译器填入有用指令；② 静态预测：固定预测跳转或不跳转；③ 动态预测：用分支历史表（BHT，两位饱和计数器等）记录并预测方向，用分支目标缓冲器（BTB）缓存目标地址，使预测与取指并行；④ 推测执行：沿预测方向继续执行，预测错误时冲刷流水线并从正确地址重新取指。深流水线中分支确定得更晚、误取的指令更多，预测错误的冲刷损失与流水线深度成正比，因此更需要准确的分支预测。"
+  },
+  {
+    "id": "cs/computer-organization/bus-io#1",
+    "node": "cs/computer-organization/bus-io",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某计算机采用 32 位数据总线，总线时钟频率为 100 MHz，每个时钟周期可传送一次数据。该总线的理论峰值带宽为（ ）。",
+    "options": [
+      "A. 400 MB/s",
+      "B. 100 MB/s",
+      "C. 800 MB/s",
+      "D. 32 MB/s"
+    ],
+    "answer": "A",
+    "hint": "32 位 = 4 字节；带宽 = 每次传送字节数 × 每秒传送次数。",
+    "explanation": "数据总线宽度 32 位 = 4 字节，每个时钟周期传送一次，带宽 = 4 B × 100×10^6 次/秒 = 400×10^6 B/s = 400 MB/s（即 3.2 Gb/s）。实际有效带宽还要扣除总线仲裁、握手与等待等开销，低于该峰值。"
+  },
+  {
+    "id": "cs/computer-organization/bus-io#2",
+    "node": "cs/computer-organization/bus-io",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某外设的数据传输率为 20 MB/s，CPU 主频为 500 MHz。程序查询方式下每传送一个字（32 位）需 100 个时钟周期；DMA 方式下每传送一个 4 KB 数据块，预处理与传送结束后中断处理共需 1500 个时钟周期，数据搬移由 DMA 完成、不占 CPU 周期。分别计算两种方式下 CPU 用于 I/O 的时间占比。",
+    "options": [],
+    "answer": "程序查询方式约 100%；DMA 方式约 1.46%。",
+    "hint": "先算一个 4 KB 块的传输时间及其间 CPU 的总时钟周期数，再比较 CPU 开销周期数。",
+    "explanation": "一个 4 KB 块有 4096/4 = 1024 个字，传输时间 = 4096 B / (20×10^6 B/s) = 204.8 μs。该时间内 CPU 共有 204.8×10^-6 s × 500×10^6 Hz = 102 400 个时钟周期。程序查询方式每字 100 周期，共 1024×100 = 102 400 周期，占比 = 102400/102400 = 100%。DMA 方式 CPU 开销为 1500 周期，占比 = 1500/102400 ≈ 1.46%。可见 DMA 把 CPU 从逐字传送中解放出来。"
+  },
+  {
+    "id": "cs/computer-organization/bus-io#3",
+    "node": "cs/computer-organization/bus-io",
+    "difficulty": 3,
+    "type": "short",
+    "question": "简述一次中断处理的全过程，并说明中断隐指令（由硬件自动完成的操作）包括哪些内容。",
+    "options": [],
+    "answer": "中断请求 → 判优 → 响应 → 隐指令（关中断、保存断点 PC 与 PSW、形成入口地址）→ 保护现场 → 执行中断服务程序 → 恢复现场 → 开中断返回。",
+    "hint": "区分 CPU 硬件自动完成的响应动作与软件完成的服务程序动作。",
+    "explanation": "中断处理过程：外设发出中断请求；CPU 在每条指令执行结束时检查并按优先级判优；满足响应条件（CPU 开中断、有未被屏蔽的请求、当前指令执行完毕）时响应中断。响应时由硬件执行中断隐指令：关中断、保存程序断点（PC 与 PSW）、根据中断源形成中断服务程序入口地址并转入。随后执行中断服务程序：保护通用寄存器现场、开中断（允许多重中断）、执行具体服务、关中断、恢复现场、开中断，最后中断返回（恢复 PC 与 PSW）。中断屏蔽字可屏蔽某些中断源，实现优先级与多重中断控制。"
+  },
+  {
+    "id": "cs/computer-organization/bus-io#4",
+    "node": "cs/computer-organization/bus-io",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "比较程序查询、程序中断、DMA 三种 I/O 控制方式的特点与适用场合，并说明为什么 DMA 方式下仍需要 CPU 参与。",
+    "options": [],
+    "answer": "查询：CPU 忙等并逐字传送，最简单但效率最低；中断：设备就绪时打断 CPU，适合低速随机设备；DMA：成块直接传送，适合高速设备。DMA 仍需要 CPU 进行初始化与结束处理。",
+    "hint": "CPU 是否忙等、是否逐字参与数据传送。",
+    "explanation": "程序查询：CPU 循环读状态并逐字传送，设备未就绪时忙等，实现简单但浪费 CPU，适合简单系统或设备初始化阶段。程序中断：设备准备好后发中断请求，CPU 响应后执行服务程序逐字传送，避免了忙等，适合键盘、打印机等低速随机外设，但每次传送仍需 CPU 干预。DMA：CPU 只需设置传送方向、主存始址、设备地址与字数字并启动 DMA 控制器，之后 DMA 控制器直接在主存与设备之间搬运整块数据，传送结束后以中断通知 CPU；适合磁盘等高速成块设备。DMA 并非完全不需要 CPU：初始化配置与结束中断处理必须由 CPU 完成，只是数据搬移过程不再由 CPU 逐字参与。"
+  },
+  {
+    "id": "cs/computer-organization/bus-io#5",
+    "node": "cs/computer-organization/bus-io",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "与同步总线相比，异步总线采用握手信号进行定时，其主要优点是（ ）。",
+    "options": [
+      "A. 每次传输一定比同步总线快",
+      "B. 能适应不同速度的设备，灵活性和可扩展性好",
+      "C. 不需要总线仲裁",
+      "D. 不需要任何控制信号"
+    ],
+    "answer": "B",
+    "hint": "异步传输依靠请求与应答信号协调，按设备的实际准备情况传送。",
+    "explanation": "同步总线按统一时钟划分时隙，时钟周期必须适应最慢的设备；异步总线用请求—应答握手信号，发送方发出请求，接收方准备好后应答，传输节奏由设备实际速度决定，因此能适应不同速度的设备，灵活性与可扩展性好。代价是握手带来额外延迟，单次传输不一定比理想同步总线快。异步总线仍需要总线仲裁，也需要请求、应答等控制信号，故 A、C、D 错误。"
+  },
+  {
+    "id": "cs/computer-organization/multiprocessor#1",
+    "node": "cs/computer-organization/multiprocessor",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "按 Flynn 分类，向量处理机（向量流水线）属于（ ）。",
+    "options": [
+      "A. SISD",
+      "B. SIMD",
+      "C. MISD",
+      "D. MIMD"
+    ],
+    "answer": "B",
+    "hint": "向量机用一条向量指令同时对多个数据元素进行操作。",
+    "explanation": "向量处理机执行向量指令时，一条指令对向量中的多个数据元素进行运算，属于单指令流多数据流（SIMD）。SISD 是传统单处理器；MISD（多指令流单数据流）实际很少使用；MIMD 是多个处理器各自执行不同指令流（多核处理器、集群等）。"
+  },
+  {
+    "id": "cs/computer-organization/multiprocessor#2",
+    "node": "cs/computer-organization/multiprocessor",
+    "difficulty": 3,
+    "type": "short",
+    "question": "比较 UMA 与 NUMA 两种共享存储多处理器结构，并说明 SMP 与 CC-NUMA 各自的特点及一致性维护方式。",
+    "options": [],
+    "answer": "UMA 所有处理器访问主存的延迟相同（SMP 的典型特征，靠共享总线与监听协议）；NUMA 访问本地存储快、远程存储慢；CC-NUMA 在 NUMA 上用目录等硬件机制维护缓存一致性。",
+    "hint": "从访问延迟是否均匀、存储如何分布、缓存一致性协议三方面说明。",
+    "explanation": "UMA（均匀存储器访问）：所有处理器共享同一主存，访问任意地址的延迟相同；对称多处理器 SMP 是典型代表，处理器通常通过总线连接，使用监听式缓存一致性协议。NUMA（非均匀存储器访问）：主存分布在各节点，处理器访问本地存储器快、访问其他节点的存储器慢；CC-NUMA 在 NUMA 基础上由硬件维护缓存一致性（常用目录协议），既扩展了处理器数量与存储容量，又保持统一的共享地址空间。NUMA 系统需要关注数据局部性，以减少远程访问开销。"
+  },
+  {
+    "id": "cs/computer-organization/multiprocessor#3",
+    "node": "cs/computer-organization/multiprocessor",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某程序的执行时间中有 90% 可并行化，其余 10% 必须串行执行。（1）按 Amdahl 定律，使用 8 个处理器时的理论加速比与并行效率各是多少？（2）若按 Gustafson 定律的假设（在并行机上固定执行时间，串行部分占 α = 10%），8 个处理器时的加速比是多少？（3）简要说明两者差异的原因。",
+    "options": [],
+    "answer": "（1）约 4.71，并行效率约 58.9%；（2）7.3；（3）Amdahl 固定问题规模，Gustafson 固定执行时间并随处理器数扩大问题规模。",
+    "hint": "Amdahl：S = 1/[(1-p)+p/k]；Gustafson：S = α+(1-α)k。",
+    "explanation": "（1）p = 0.9、k = 8：S = 1/(0.1 + 0.9/8) = 1/0.2125 ≈ 4.706，E = S/8 ≈ 0.588 = 58.9%。（2）Gustafson：S = α + (1-α)k = 0.1 + 0.9×8 = 7.3（等价于 k - α(k-1) = 8 - 0.1×7 = 7.3）。（3）Amdahl 固定问题规模，串行部分不随处理器数减少，整体加速比上限为 1/0.1 = 10；Gustafson 固定并行执行时间，处理器增多后运行更大的问题，串行部分按并行执行时间的比例 α 计，所以加速比近似随处理器数线性增长。两者假设不同，不能直接比较，应根据实际场景选用。"
+  },
+  {
+    "id": "cs/computer-organization/multiprocessor#4",
+    "node": "cs/computer-organization/multiprocessor",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出 MESI 协议中 M、E、S、I 四个状态的含义，并说明当处理器要写一个处于 S 状态的 Cache 行时会发生什么。",
+    "options": [],
+    "answer": "M：修改且仅本 Cache 有该行、与主存不一致；E：独占且干净；S：共享且干净；I：无效。写 S 行时需先使其他 Cache 中的副本无效，再修改并把本行转为 M。",
+    "hint": "从写传播与写串行化的要求出发思考。",
+    "explanation": "M（Modified）：该行只在本 Cache 中且已被修改，与主存不一致，替换时必须写回主存。E（Exclusive）：该行只在本 Cache 中且与主存一致（干净），处理器可直接写入而不必通知其他 Cache（E→M）。S（Shared）：该行可能同时存在于多个 Cache 中且都是干净的。I（Invalid）：该行无效、不可使用。当处理器写 S 状态的行时，需要先在总线上发出使无效请求，把其他 Cache 中的副本置为 I，并等待确认，然后完成本地写入并将本行状态转为 M。这样保证其他处理器不会读到旧值，体现了写传播与写串行化的要求。"
+  },
+  {
+    "id": "cs/computer-organization/multiprocessor#5",
+    "node": "cs/computer-organization/multiprocessor",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "说明缓存一致性（cache coherence）与存储一致性（memory consistency）的区别，并解释为什么实际多核系统常采用较弱的一致性模型并借助内存栅栏（fence）保证正确性。",
+    "options": [],
+    "answer": "缓存一致性关注单个地址的多个副本是否正确、写是否可见且有序；存储一致性关注多个地址的访存在不同处理器间呈现的全局顺序。弱模型允许重排以提高性能，栅栏在关键位置强制顺序。",
+    "hint": "单地址副本问题 vs 多地址访存的全局顺序问题。",
+    "explanation": "缓存一致性解决单个地址的副本问题：多个 Cache 对同一地址的读写必须表现为一致的单一数据，写操作要传播到其他副本并保证写串行化，典型实现是 MESI 等协议。存储一致性解决多个地址的访存在不同处理器视角下应遵循什么顺序：最强的是顺序一致性，要求存在一个所有处理器按各自程序顺序交错执行的全局全序。弱一致性模型（如释放一致性）允许编译器和硬件对普通访存重排，以隐藏延迟、提高并行度；但程序员必须在临界区或共享数据访问前后插入内存栅栏（fence）或使用原子操作、acquire/release 语义，强制跨地址的可见顺序。没有栅栏时，一个处理器写入数据与标志后，另一处理器可能先看到标志而看不到数据，导致并发错误。"
+  }
+]

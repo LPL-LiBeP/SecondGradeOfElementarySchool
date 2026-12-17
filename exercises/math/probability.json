@@ -1,0 +1,527 @@
+[
+  {
+    "id": "math/probability/probability-space#1",
+    "node": "math/probability/probability-space",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "同时抛掷两枚均匀硬币，样本空间为 $\\Omega=\\{HH,HT,TH,TT\\}$（$H$ 表示正面，$T$ 表示反面）。事件「恰有一枚正面」的概率为（ ）。",
+    "options": ["A. $\\frac14$", "B. $\\frac12$", "C. $\\frac34$", "D. $\\frac23$"],
+    "answer": "B",
+    "hint": "先数出有利样本点的个数，再确认 4 个样本点是否等可能。",
+    "explanation": "恰有一枚正面对应样本点 $HT$ 与 $TH$ 共 2 个，且 4 个样本点等可能，故 $P=\\frac{2}{4}=\\frac12$，选 B。A 对应两枚都正面，C 对应至少一枚正面，D 是错误计数（样本点总数为 4 而非 3）。"
+  },
+  {
+    "id": "math/probability/probability-space#2",
+    "node": "math/probability/probability-space",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设 $A,B$ 为随机事件且 $P(A)>0,P(B)>0$。说明 $P(A|B)$ 与 $P(B|A)$ 的区别与联系，并指出二者相等的充要条件。",
+    "options": [],
+    "answer": "$P(A|B)=\\frac{P(AB)}{P(B)}$，$P(B|A)=\\frac{P(AB)}{P(A)}$；当 $P(AB)>0$ 时二者相等当且仅当 $P(A)=P(B)$（若 $P(AB)=0$ 则二者均为 0）。",
+    "hint": "写出两个条件概率的分母，比较二者的表达式。",
+    "explanation": "条件概率把样本空间缩小到条件事件并重新归一化，所以分母是条件事件的概率。$P(A|B)$ 以 $B$ 为条件、分母为 $P(B)$；$P(B|A)$ 以 $A$ 为条件、分母为 $P(A)$。当 $P(AB)>0$ 时，二者相等 $\\iff \\frac{P(AB)}{P(B)}=\\frac{P(AB)}{P(A)}\\iff P(A)=P(B)$。它们一般并不相等；例如患病率很低的疾病检测中，$P(\\text{患病}|\\text{阳性})$ 与 $P(\\text{阳性}|\\text{患病})$ 可以相差很大。"
+  },
+  {
+    "id": "math/probability/probability-space#3",
+    "node": "math/probability/probability-space",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某疾病在人群中的患病率为 $0.1\\%$。检测的灵敏度为 $99\\%$（患者检测阳性的概率），特异度为 $99\\%$（非患者检测阴性的概率）。若某人检测结果为阳性，求其确实患病的概率（写成最简分数或百分数）。",
+    "options": [],
+    "answer": "$\\frac{11}{122}\\approx 9.02\\%$",
+    "hint": "先用全概率公式求 $P(+)$，再用贝叶斯公式。",
+    "explanation": "设事件 $D$ 为患病，$+$ 为检测阳性。已知 $P(D)=0.001$，$P(+|D)=0.99$，$P(+|D^c)=0.01$。由全概率公式，$P(+)=0.001\\times0.99+0.999\\times0.01=0.00099+0.00999=0.01098$。由贝叶斯公式，$P(D|+)=\\frac{0.00099}{0.01098}=\\frac{99}{1098}=\\frac{11}{122}\\approx9.02\\%$。可见即使检测很准，患病率很低时阳性后的真实患病概率仍然不高，原因在于分母中大量被误判的健康人。"
+  },
+  {
+    "id": "math/probability/probability-space#4",
+    "node": "math/probability/probability-space",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设事件 $A,B$ 相互独立。证明 $\\bar A$ 与 $\\bar B$ 也相互独立。",
+    "options": [],
+    "answer": "$P(\\bar A\\bar B)=P(\\bar A)P(\\bar B)$",
+    "hint": "利用 De Morgan 律 $\\bar A\\bar B=\\overline{A\\cup B}$ 与加法公式，并代入 $P(AB)=P(A)P(B)$。",
+    "explanation": "由 De Morgan 律，$P(\\bar A\\bar B)=P(\\overline{A\\cup B})=1-P(A\\cup B)$。再用加法公式 $P(A\\cup B)=P(A)+P(B)-P(AB)$，并代入独立性 $P(AB)=P(A)P(B)$，得 $P(\\bar A\\bar B)=1-P(A)-P(B)+P(A)P(B)=(1-P(A))(1-P(B))=P(\\bar A)P(\\bar B)$。故 $\\bar A$ 与 $\\bar B$ 相互独立。"
+  },
+  {
+    "id": "math/probability/probability-space#5",
+    "node": "math/probability/probability-space",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：若事件 $A,B,C$ 两两独立，则 $A,B,C$ 一定相互独立。",
+    "options": [],
+    "answer": "错误；两两独立不能推出 $P(ABC)=P(A)P(B)P(C)$。",
+    "hint": "考虑抛两枚均匀硬币：$A$={第一枚正面}，$B$={第二枚正面}，$C$={两枚结果相同}。",
+    "explanation": "反例：抛两枚均匀硬币，令 $A$ 为第一枚正面、$B$ 为第二枚正面、$C$ 为两枚结果相同。则 $P(A)=P(B)=P(C)=\\frac12$，$P(AB)=P(AC)=P(BC)=\\frac14$，故三者两两独立。但 $P(ABC)=P(\\text{两枚都正})=\\frac14$，而 $P(A)P(B)P(C)=\\frac18$，二者不等，因此 $A,B,C$ 不相互独立。相互独立要求四个等式同时成立。"
+  },
+  {
+    "id": "math/probability/random-variables#1",
+    "node": "math/probability/random-variables",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $X\\sim N(\\mu,\\sigma^2)$，则 $P(X\\le\\mu)$ 等于（ ）。",
+    "options": ["A. $0$", "B. $\\frac12$", "C. $1$", "D. $\\Phi(1)$"],
+    "answer": "B",
+    "hint": "正态密度关于 $x=\\mu$ 对称，或标准化后计算 $\\Phi(0)$。",
+    "explanation": "正态分布关于 $x=\\mu$ 对称，故 $P(X\\le\\mu)=P(X\\ge\\mu)=\\frac12$。也可标准化：$P(X\\le\\mu)=P\\left(\\frac{X-\\mu}{\\sigma}\\le0\\right)=\\Phi(0)=\\frac12$。A、C 是退化或极端情形，D 把 $\\mu$ 误当作 $\\mu+\\sigma$。"
+  },
+  {
+    "id": "math/probability/random-variables#2",
+    "node": "math/probability/random-variables",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出分布函数 $F(x)=P(X\\le x)$ 的基本性质（至少四条），并说明 $P(X=x)$ 与 $F$ 的关系。",
+    "options": [],
+    "answer": "单调不减；右连续；$\\lim_{x\\to-\\infty}F(x)=0$，$\\lim_{x\\to+\\infty}F(x)=1$；$0\\le F(x)\\le1$，且 $P(X=x)=F(x)-F(x-0)$。",
+    "hint": "注意是右连续而非左连续；单点概率等于 $F$ 在该点的跳跃高度。",
+    "explanation": "分布函数满足：(1) 单调不减；(2) 右连续，即 $F(x+0)=F(x)$；(3) $\\lim_{x\\to-\\infty}F(x)=0$，$\\lim_{x\\to+\\infty}F(x)=1$，且 $0\\le F(x)\\le1$；(4) $P(a<X\\le b)=F(b)-F(a)$，单点概率 $P(X=x)=F(x)-F(x-0)$。若把定义改成 $F(x)=P(X<x)$，则函数变为左连续，记号与公式都要相应改变，不能混用。"
+  },
+  {
+    "id": "math/probability/random-variables#3",
+    "node": "math/probability/random-variables",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X\\sim U(0,1)$，求 $Y=X^2$ 的概率密度。",
+    "options": [],
+    "answer": "$f_Y(y)=\\frac{1}{2\\sqrt y}$（$0<y<1$），其余为 $0$。",
+    "hint": "用分布函数法，$F_Y(y)=P(X^2\\le y)$，注意只对 $y>0$ 讨论，并注意 $X\\in(0,1)$ 时 $X^2$ 单调。",
+    "explanation": "当 $y\\le0$ 时 $F_Y(y)=0$；当 $0<y<1$ 时，$F_Y(y)=P(X^2\\le y)=P(-\\sqrt y\\le X\\le\\sqrt y)=P(0<X\\le\\sqrt y)=\\sqrt y$；当 $y\\ge1$ 时 $F_Y(y)=1$。对 $y$ 求导得 $f_Y(y)=\\frac{1}{2\\sqrt y}$（$0<y<1$），其余为 $0$。也可直接用单调变换公式 $f_Y(y)=f_X(\\sqrt y)\\cdot\\frac{1}{2\\sqrt y}$，这里 $g$ 在 $(0,1)$ 上单调，无需分两支。"
+  },
+  {
+    "id": "math/probability/random-variables#4",
+    "node": "math/probability/random-variables",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：若随机变量的分布函数 $F(x)$ 是连续函数，则该随机变量一定是连续型随机变量。",
+    "options": [],
+    "answer": "错误。",
+    "hint": "连续型还要求存在非负密度 $f$ 使 $F(x)=\\int_{-\\infty}^{x}f(t)\\,dt$，分布函数连续只是必要条件。",
+    "explanation": "分布函数连续只说明没有跳跃、没有离散概率质量，并不保证能写成非负密度的积分。存在奇异型分布，其分布函数连续且几乎处处导数为 0，却不存在概率密度（例如 Cantor 分布的分布函数），它既不是离散型也不是连续型。因此「$F$ 连续」不能推出「$X$ 为连续型」；本课程通常只讨论离散型与连续型两类。"
+  },
+  {
+    "id": "math/probability/random-variables#5",
+    "node": "math/probability/random-variables",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $F(x)=P(X\\le x)$ 为随机变量 $X$ 的分布函数。利用概率的连续性证明 $F$ 右连续，即对任意 $x$ 及满足 $x_n\\downarrow x$ 的数列，有 $F(x_n)\\to F(x)$。",
+    "options": [],
+    "answer": "由 $\\{X\\le x_n\\}\\downarrow\\{X\\le x\\}$ 及概率的上连续性可得。",
+    "hint": "取 $x_n\\ge x$ 且 $x_n\\to x$，令 $A_n=\\{X\\le x_n\\}$，则 $A_n$ 单调递减且 $\\bigcap_nA_n=\\{X\\le x\\}$。",
+    "explanation": "令 $A_n=\\{X\\le x_n\\}$。由 $x_n\\downarrow x$ 知 $A_1\\supset A_2\\supset\\cdots$，且 $\\bigcap_{n=1}^{\\infty}A_n=\\{X\\le x\\}$。由可列可加性可推出概率的上连续性：$P(A_n)\\to P\\left(\\bigcap_nA_n\\right)$。因此 $P(X\\le x_n)=F(x_n)\\to P(X\\le x)=F(x)$，即 $F$ 在 $x$ 处右连续。该证明表明右连续性是概率公理（可列可加性）的推论。"
+  },
+  {
+    "id": "math/probability/expectation-variance#1",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设随机变量 $X$ 服从参数为 $p$ 的 0-1 分布，即 $P(X=1)=p$，$P(X=0)=1-p$。则 $E(X)$ 与 $\\operatorname{Var}(X)$ 分别为（ ）。",
+    "options": ["A. $p,\\ p(1-p)$", "B. $p,\\ p^2$", "C. $p(1-p),\\ p$", "D. $p,\\ 1-p$"],
+    "answer": "A",
+    "hint": "先由定义求 $E(X)$，再算 $E(X^2)$，用 $\\operatorname{Var}(X)=E(X^2)-[E(X)]^2$。",
+    "explanation": "由定义 $E(X)=1\\cdot p+0\\cdot(1-p)=p$。又 $X^2=X$，故 $E(X^2)=p$，于是 $\\operatorname{Var}(X)=E(X^2)-[E(X)]^2=p-p^2=p(1-p)$。选 A。B 把方差误当 $p^2$，C 颠倒了期望与方差，D 忽略了平方的展开。"
+  },
+  {
+    "id": "math/probability/expectation-variance#2",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述数学期望的线性性质与方差的性质，并说明在什么条件下 $\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)$ 成立。",
+    "options": [],
+    "answer": "$E(aX+bY+c)=aE(X)+bE(Y)+c$；$\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)$；当 $X,Y$ 相互独立（或至少不相关）时 $\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)$。",
+    "hint": "一般情形应在方差可加性中补上 $2\\operatorname{Cov}(X,Y)$ 这一项。",
+    "explanation": "期望是线性的，对任意期望存在的随机变量都有 $E(aX+bY+c)=aE(X)+bE(Y)+c$，不要求独立。方差对线性变换满足 $\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)$。一般情形下 $\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)+2\\operatorname{Cov}(X,Y)$；当 $X,Y$ 独立时 $\\operatorname{Cov}(X,Y)=0$，从而方差可加。注意不相关（$\\operatorname{Cov}=0$）已足够，独立是更强的条件。"
+  },
+  {
+    "id": "math/probability/expectation-variance#3",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X\\sim B(10,\\frac16)$。求 $E(X)$ 与 $\\operatorname{Var}(X)$。",
+    "options": [],
+    "answer": "$E(X)=\\frac53$，$\\operatorname{Var}(X)=\\frac{25}{18}$。",
+    "hint": "把二项变量写成 10 个独立 0-1 变量之和，利用 $E=p$、$\\operatorname{Var}=p(1-p)$ 与可加性。",
+    "explanation": "设 $X=\\sum_{i=1}^{10}X_i$，其中 $X_i$ 独立同服从 $B(1,\\frac16)$。则 $E(X_i)=\\frac16$，$\\operatorname{Var}(X_i)=\\frac16\\cdot\\frac56=\\frac{5}{36}$。由期望线性与独立变量方差可加，$E(X)=10\\cdot\\frac16=\\frac53$，$\\operatorname{Var}(X)=10\\cdot\\frac{5}{36}=\\frac{50}{36}=\\frac{25}{18}$。"
+  },
+  {
+    "id": "math/probability/expectation-variance#4",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：「若 $\\operatorname{Cov}(X,Y)=0$，则 $X$ 与 $Y$ 相互独立。」",
+    "options": [],
+    "answer": "错误；不相关只说明没有线性相关，不能排除非线性依赖。",
+    "hint": "取 $X\\sim U(-1,1)$，$Y=X^2$，计算 $\\operatorname{Cov}(X,Y)$，再检验独立性。",
+    "explanation": "反例：设 $X\\sim U(-1,1)$，$Y=X^2$。则 $E(X)=0$，$E(X^3)=0$，故 $E(XY)=E(X^3)=0=E(X)E(Y)$，所以 $\\operatorname{Cov}(X,Y)=0$。但 $Y$ 完全由 $X$ 决定：$P(X\\ge\\frac12)=\\frac14$，$P(Y\\ge\\frac14)=P(|X|\\ge\\frac12)=\\frac12$，而 $P(X\\ge\\frac12,Y\\ge\\frac14)=P(X\\ge\\frac12)=\\frac14\\ne\\frac14\\cdot\\frac12$，故不独立。独立一定推出不相关（二阶矩存在时），反之不成立。"
+  },
+  {
+    "id": "math/probability/expectation-variance#5",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $X,Y$ 的二阶矩均有限，$\\sigma_X>0,\\sigma_Y>0$，相关系数 $\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sigma_X\\sigma_Y}$。证明 $|\\rho_{XY}|\\le1$，并指出等号成立的条件。",
+    "options": [],
+    "answer": "$|\\rho_{XY}|\\le1$；等号成立当且仅当 $Y=aX+b$ 几乎处处成立（$a\\ne0$）。",
+    "hint": "对任意实数 $t$ 考虑 $\\operatorname{Var}(tX+Y)\\ge0$，或对 $X-E X$ 与 $Y-E Y$ 用 Cauchy–Schwarz 不等式。",
+    "explanation": "令 $\\tilde X=X-E X$，$\\tilde Y=Y-E Y$。对任意实数 $t$，$0\\le\\operatorname{Var}(\\tilde Y+t\\tilde X)=E(\\tilde Y+t\\tilde X)^2=\\operatorname{Var}(Y)+2t\\operatorname{Cov}(X,Y)+t^2\\operatorname{Var}(X)$。这是关于 $t$ 的非负二次式，判别式 $4[\\operatorname{Cov}(X,Y)]^2-4\\operatorname{Var}(X)\\operatorname{Var}(Y)\\le0$，即 $|\\rho_{XY}|\\le1$。等号成立等价于存在 $t$ 使 $\\operatorname{Var}(\\tilde Y+t\\tilde X)=0$，即 $\\tilde Y=-t\\tilde X$ 几乎处处成立，也就是 $Y=aX+b$ 几乎处处成立（$a=-t\\ne0$）。这正是「完全线性相关」。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#1",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $(X,Y)$ 为二维随机变量。关于联合分布与边缘分布，下列说法正确的是（ ）。",
+    "options": [
+      "A. 由 $X,Y$ 的边缘分布可以唯一确定 $(X,Y)$ 的联合分布",
+      "B. 联合分布可以确定边缘分布，但边缘分布一般不能唯一确定联合分布",
+      "C. 若 $X,Y$ 不相关，则它们一定相互独立",
+      "D. 联合分布函数对每个变量都只需左连续"
+    ],
+    "answer": "B",
+    "hint": "边缘分布由联合分布对另一变量求极限或积分得到，会丢掉变量间的联动信息。",
+    "explanation": "由联合分布可通过对另一变量求极限/积分得到边缘分布，即 $F_X(x)=F(x,+\\infty)$、$f_X(x)=\\int f(x,y)\\,dy$。反过来，不同的联合分布可以有相同的两个边缘分布（例如不同的相关性结构），所以边缘分布一般不能唯一确定联合分布，B 正确，A 错误。不相关只排除线性关系，不推出独立，C 错误。联合分布函数对每个变量都是右连续的，D 错误。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#2",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出两个连续型随机变量 $X,Y$ 相互独立的等价判别条件（用联合密度与边缘密度表示），并说明卷积公式 $f_{X+Y}(z)=\\int_{-\\infty}^{\\infty}f_X(x)f_Y(z-x)\\,dx$ 为什么需要独立性。",
+    "options": [],
+    "answer": "$X,Y$ 独立 $\\iff f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立；卷积公式是把一般公式 $f_{X+Y}(z)=\\int f(x,z-x)\\,dx$ 中的 $f(x,z-x)$ 用 $f_X(x)f_Y(z-x)$ 替代得到的，故需要独立性。",
+    "hint": "一般公式只用联合密度；卷积公式的被积函数是边缘密度的乘积。",
+    "explanation": "连续型情形下，独立性的等价条件是 $f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立。两变量之和的密度一般公式为 $f_{X+Y}(z)=\\int_{-\\infty}^{\\infty}f(x,z-x)\\,dx$，它只需要联合密度；当 $X,Y$ 独立时，才有 $f(x,z-x)=f_X(x)f_Y(z-x)$，从而化为卷积公式。若不独立，联合密度不能拆成边缘乘积，套用卷积公式会得到错误结果。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#3",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $(X,Y)$ 的联合概率密度为 $f(x,y)=2$（$0<x<y<1$），其他处为 $0$。（1）求边缘密度 $f_X(x)$ 与 $f_Y(y)$；（2）判断 $X,Y$ 是否独立。",
+    "options": [],
+    "answer": "$f_X(x)=2(1-x)$（$0<x<1$），$f_Y(y)=2y$（$0<y<1$），其他为 $0$；$X,Y$ 不独立。",
+    "hint": "先画出区域 $0<x<y<1$：对给定 $x$，$y$ 从 $x$ 到 1；对给定 $y$，$x$ 从 0 到 $y$。",
+    "explanation": "$f_X(x)=\\int_{-\\infty}^{\\infty}f(x,y)\\,dy=\\int_x^1 2\\,dy=2(1-x)$（$0<x<1$），其他为 0；$f_Y(y)=\\int_{-\\infty}^{\\infty}f(x,y)\\,dx=\\int_0^y 2\\,dx=2y$（$0<y<1$），其他为 0。在 $0<x<y<1$ 内 $f_X(x)f_Y(y)=4y(1-x)\\ne2=f(x,y)$，所以不独立。从支撑也可以看出：联合密度的非零区域是三角形，而不是两个边缘支撑的矩形 $(0,1)\\times(0,1)$。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#4",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：「若 $X,Y$ 都服从正态分布，则 $(X,Y)$ 服从二维正态分布；并且在二维正态分布中，$\\rho=0$ 等价于 $X,Y$ 相互独立。」",
+    "options": [],
+    "answer": "前半句错误，后半句正确。",
+    "hint": "边缘正态不保证联合正态；二维正态的联合密度在 $\\rho=0$ 时可分离成两个边缘密度的乘积。",
+    "explanation": "各自服从正态分布不能推出联合分布是二维正态。例如取 $X\\sim N(0,1)$，$S$ 与 $X$ 独立且 $P(S=1)=P(S=-1)=\\frac12$，令 $Y=SX$，则 $Y\\sim N(0,1)$，但 $(X,Y)$ 只落在两条直线 $y=\\pm x$ 上，不存在二维密度，因而不是二维正态。另一方面，若 $(X,Y)$ 确实服从二维正态，其联合密度中当且仅当 $\\rho=0$ 时交叉项消失，密度可分解为 $f_X(x)f_Y(y)$，故 $\\rho=0$ 等价于独立。对一般分布，不相关不能推出独立。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#5",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $X\\sim N(\\mu_1,\\sigma_1^2)$、$Y\\sim N(\\mu_2,\\sigma_2^2)$ 且相互独立。用卷积公式证明 $Z=X+Y\\sim N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$。",
+    "options": [],
+    "answer": "$f_Z(z)=\\frac{1}{\\sqrt{2\\pi(\\sigma_1^2+\\sigma_2^2)}}\\exp\\left\\{-\\frac{(z-\\mu_1-\\mu_2)^2}{2(\\sigma_1^2+\\sigma_2^2)}\\right\\}$",
+    "hint": "写出 $f_Z(z)=\\int f_X(x)f_Y(z-x)\\,dx$，令 $u=x-\\mu_1$、$w=z-\\mu_1-\\mu_2$，对 $u$ 配方后作高斯积分。",
+    "explanation": "由卷积公式 $f_Z(z)=\\int_{-\\infty}^{+\\infty}f_X(x)f_Y(z-x)\\,dx$。令 $u=x-\\mu_1$，$w=z-\\mu_1-\\mu_2$，则指数部分为 $-\\frac12\\left[\\frac{u^2}{\\sigma_1^2}+\\frac{(w-u)^2}{\\sigma_2^2}\\right]$。配方得 $\\frac{u^2}{\\sigma_1^2}+\\frac{(w-u)^2}{\\sigma_2^2}=\\left(\\frac{1}{\\sigma_1^2}+\\frac{1}{\\sigma_2^2}\\right)(u-c)^2+\\frac{w^2}{\\sigma_1^2+\\sigma_2^2}$，其中 $c=\\frac{\\sigma_1^2w}{\\sigma_1^2+\\sigma_2^2}$。对 $u$ 积分得 $\\sqrt{2\\pi}\\left(\\frac{1}{\\sigma_1^2}+\\frac{1}{\\sigma_2^2}\\right)^{-1/2}=\\frac{\\sqrt{2\\pi}\\,\\sigma_1\\sigma_2}{\\sqrt{\\sigma_1^2+\\sigma_2^2}}$。代回并整理得 $f_Z(z)=\\frac{1}{\\sqrt{2\\pi(\\sigma_1^2+\\sigma_2^2)}}\\exp\\left\\{-\\frac{(z-\\mu_1-\\mu_2)^2}{2(\\sigma_1^2+\\sigma_2^2)}\\right\\}$，这正是 $N(\\mu_1+\\mu_2,\\sigma_1^2+\\sigma_2^2)$ 的密度。"
+  },
+  {
+    "id": "math/probability/limit-theorems#1",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设随机变量序列 $X_n$ 与随机变量 $X$ 定义在同一概率空间上。下列命题正确的是（ ）。",
+    "options": [
+      "A. 依分布收敛一定推出依概率收敛",
+      "B. 依概率收敛一定推出依分布收敛",
+      "C. 几乎必然收敛不一定推出依概率收敛",
+      "D. $L^2$ 收敛不一定推出依概率收敛"
+    ],
+    "answer": "B",
+    "hint": "记住基本关系：几乎必然收敛 $\\Rightarrow$ 依概率收敛 $\\Rightarrow$ 依分布收敛；$L^p$ 收敛 $\\Rightarrow$ 依概率收敛，逆命题一般都不成立。",
+    "explanation": "由关系链：$X_n\\xrightarrow{a.s.}X\\Rightarrow X_n\\xrightarrow{P}X\\Rightarrow X_n\\xrightarrow{d}X$，以及 $X_n\\xrightarrow{L^p}X\\Rightarrow X_n\\xrightarrow{P}X$（用 Markov 不等式），可知 B 正确，C、D 错误。A 一般错误：依分布收敛不能保证样本点层面的接近；但若极限是常数，则依分布收敛可推出依概率收敛。"
+  },
+  {
+    "id": "math/probability/limit-theorems#2",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 2,
+    "type": "short",
+    "question": "分别写出伯努利大数定律和 Lindeberg–Lévy 中心极限定理的结论（含条件），并说明二者所回答的问题有何不同。",
+    "options": [],
+    "answer": "伯努利大数定律：$n$ 次独立重复试验中事件 $A$ 发生 $n_A$ 次、每次 $P(A)=p$，则 $\\frac{n_A}{n}\\xrightarrow{P}p$。Lindeberg–Lévy 定理：$X_1,X_2,\\dots$ 独立同分布，$E X_i=\\mu$，$0<\\operatorname{Var}(X_i)=\\sigma^2<\\infty$，则 $\\frac{\\sum_{i=1}^nX_i-n\\mu}{\\sigma\\sqrt n}\\xrightarrow{d}N(0,1)$。前者说明样本均值趋近总体均值（位置），后者说明标准化的波动近似正态分布（波动尺度与形状）。",
+    "hint": "大数定律关注 $\\bar X_n-\\mu$ 趋于 0；中心极限定理关注 $\\sqrt n(\\bar X_n-\\mu)$ 的分布。",
+    "explanation": "伯努利大数定律给出频率对概率的依概率收敛，是「频率稳定于概率」的严格化；Lindeberg–Lévy 定理要求在独立同分布且均值、方差有限的条件下，标准化和依分布收敛到标准正态。大数定律只给出位置层面的收敛 $\\bar X_n\\xrightarrow{P}\\mu$；中心极限定理进一步给出波动 $\\bar X_n-\\mu$ 的量级为 $\\frac{\\sigma}{\\sqrt n}$ 且形状趋于正态，信息更丰富。"
+  },
+  {
+    "id": "math/probability/limit-theorems#3",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_{100}$ 独立同服从 $U(0,1)$，$\\bar X=\\frac1{100}\\sum_{i=1}^{100}X_i$。用中心极限定理近似计算 $P(0.45<\\bar X<0.55)$（已知 $\\Phi(1.73)\\approx0.9582$）。",
+    "options": [],
+    "answer": "约为 $0.916$。",
+    "hint": "$E\\bar X=\\frac12$，$\\operatorname{Var}(\\bar X)=\\frac{1}{12\\cdot100}$，再对 $\\bar X$ 标准化。",
+    "explanation": "对 $U(0,1)$，$E(X_i)=\\frac12$，$\\operatorname{Var}(X_i)=\\frac1{12}$。于是 $E\\bar X=\\frac12$，$\\operatorname{Var}(\\bar X)=\\frac{1}{12\\cdot100}=\\frac1{1200}$，标准差 $\\sigma_{\\bar X}=\\frac1{\\sqrt{1200}}\\approx0.02887$。由中心极限定理，$\\bar X$ 近似服从 $N\\left(\\frac12,\\frac1{1200}\\right)$。标准化的端点 $z=\\frac{0.05}{0.02887}\\approx1.732$，故 $P(0.45<\\bar X<0.55)\\approx\\Phi(1.732)-\\Phi(-1.732)=2\\Phi(1.732)-1\\approx2\\times0.9582-1=0.9164\\approx0.916$。"
+  },
+  {
+    "id": "math/probability/limit-theorems#4",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：「由中心极限定理，只要样本量 $n\\ge30$，标准化后的样本均值就近似服从标准正态分布。」",
+    "options": [],
+    "answer": "错误；$n\\ge30$ 只是经验说法，不是定理。",
+    "hint": "Lindeberg–Lévy 定理的条件是独立同分布、均值方差有限，结论是 $n\\to\\infty$ 时的极限；有限 $n$ 的近似效果取决于分布形状。",
+    "explanation": "中心极限定理是 $n\\to\\infty$ 的极限定理，并没有给出对所有分布都适用的样本量阈值。「$n\\ge30$」是常用经验规则，对近似对称、尾部不重的分布往往够用；若总体严重偏斜、重尾或方差不存在，$n=30$ 远不够，而有些分布 $n=10$ 已很好。此外定理针对的是标准化后的和或样本均值，不是原始和近似正态。"
+  },
+  {
+    "id": "math/probability/limit-theorems#5",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $X_1,X_2,\\dots$ 相互独立，$E(X_i)=\\mu$，且存在常数 $\\sigma^2$ 使 $\\operatorname{Var}(X_i)\\le\\sigma^2$ 对一切 $i$ 成立。用 Chebyshev 不等式证明 $\\bar X_n=\\frac1n\\sum_{i=1}^nX_i\\xrightarrow{P}\\mu$。",
+    "options": [],
+    "answer": "$P(|\\bar X_n-\\mu|\\ge\\varepsilon)\\le\\frac{\\sigma^2}{n\\varepsilon^2}\\to0$，故 $\\bar X_n\\xrightarrow{P}\\mu$。",
+    "hint": "先由独立性与期望线性算出 $E(\\bar X_n)=\\mu$、$\\operatorname{Var}(\\bar X_n)\\le\\frac{\\sigma^2}{n}$，再对任意 $\\varepsilon>0$ 用 Chebyshev 不等式。",
+    "explanation": "由期望线性 $E(\\bar X_n)=\\frac1n\\sum E(X_i)=\\mu$。由独立性，$\\operatorname{Var}(\\bar X_n)=\\frac1{n^2}\\sum\\operatorname{Var}(X_i)\\le\\frac{n\\sigma^2}{n^2}=\\frac{\\sigma^2}{n}$。对任意 $\\varepsilon>0$，由 Chebyshev 不等式，$P(|\\bar X_n-\\mu|\\ge\\varepsilon)\\le\\frac{\\operatorname{Var}(\\bar X_n)}{\\varepsilon^2}\\le\\frac{\\sigma^2}{n\\varepsilon^2}\\to0$（$n\\to\\infty$）。故 $\\bar X_n\\xrightarrow{P}\\mu$。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#1",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X_1,\\dots,X_n$ 是来自总体 $X\\sim N(\\mu,\\sigma^2)$ 的简单随机样本，其中 $\\mu,\\sigma^2$ 均未知。下列表达式是统计量的是（ ）。",
+    "options": [
+      "A. $\\bar X-\\mu$",
+      "B. $\\frac{X_1-\\mu}{\\sigma}$",
+      "C. $S^2=\\frac{1}{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$",
+      "D. $\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$"
+    ],
+    "answer": "C",
+    "hint": "统计量是样本的函数，不能含任何未知参数。",
+    "explanation": "统计量只由样本构成，不含未知参数。A、B、D 都含未知的 $\\mu$ 或 $\\sigma$，不是统计量；C 只由样本 $X_1,\\dots,X_n$ 计算，是统计量。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#2",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述统计量的定义，并说明为什么样本均值 $\\bar X$ 与样本方差 $S^2$ 是统计量，而 $\\bar X-\\mu$ 不是。",
+    "options": [],
+    "answer": "统计量是样本的函数且不含未知参数。$\\bar X$ 与 $S^2$ 只依赖样本；$\\bar X-\\mu$ 含总体未知参数 $\\mu$，不是统计量。",
+    "hint": "检查表达式中是否出现未知的总体参数。",
+    "explanation": "统计量 $T(X_1,\\dots,X_n)$ 是完全由样本决定、不含未知参数的函数（观测前是随机变量，观测后是数值）。$\\bar X=\\frac1n\\sum X_i$ 与 $S^2=\\frac1{n-1}\\sum(X_i-\\bar X)^2$ 都只由样本计算，是统计量。$\\bar X-\\mu$ 依赖未知的总体均值 $\\mu$，无法只由样本算出，故不是统计量。统计量的分布称为抽样分布。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#3",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_{25}$ 是来自 $N(10,4)$ 的简单随机样本，$\\bar X$ 为样本均值。求 $P(|\\bar X-10|\\le0.784)$（已知标准正态分布满足 $\\Phi(1.96)=0.975$）。",
+    "options": [],
+    "answer": "约为 $0.95$。",
+    "hint": "$\\bar X\\sim N\\left(10,\\frac4{25}\\right)$，其标准差为 $\\frac25=0.4$。",
+    "explanation": "正态总体下 $\\bar X\\sim N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)=N(10,0.16)$，标准差为 $0.4$。于是 $P(|\\bar X-10|\\le0.784)=P\\left(\\left|\\frac{\\bar X-10}{0.4}\\right|\\le\\frac{0.784}{0.4}\\right)=P(|Z|\\le1.96)=2\\Phi(1.96)-1=2\\times0.975-1=0.95$。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#4",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：「设 $X_1,\\dots,X_n$ 是来自总体 $X$ 的简单随机样本，则样本均值 $\\bar X$ 与样本方差 $S^2$ 一定相互独立；当总体方差 $\\sigma^2$ 未知时，仍可用 $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ 作区间估计。」",
+    "options": [],
+    "answer": "两句话都错误。",
+    "hint": "$\\bar X$ 与 $S^2$ 独立是正态总体的特殊性质；$\\sigma$ 未知时 $Z$ 含未知参数，应改用 $T$ 统计量。",
+    "explanation": "$\\bar X$ 与 $S^2$ 相互独立只在正态总体下成立；一般总体不成立，例如 0-1 总体有 $S^2=\\frac{n}{n-1}\\bar X(1-\\bar X)$，二者明显不独立。$\\sigma$ 未知时 $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}$ 含未知参数 $\\sigma$，不能作为枢轴量使用；应改用 $T=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t(n-1)$。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#5",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $X_1,\\dots,X_n$ 独立同服从 $N(\\mu,\\sigma^2)$。证明 $\\bar X$ 与 $S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$ 相互独立。",
+    "options": [],
+    "answer": "通过正交变换化为独立正态变量，$\\bar X$ 只依赖第一个分量、$S^2$ 只依赖其余分量。",
+    "hint": "取正交矩阵 $A$，第一行为 $\\frac1{\\sqrt n}(1,\\dots,1)$，令 $Y=AX$。",
+    "explanation": "取 $n$ 阶正交矩阵 $A$，其第一行为 $\\frac1{\\sqrt n}(1,\\dots,1)$，令 $Y=AX$。由于 $A$ 正交且 $X$ 的各分量独立同服从 $N(\\mu,\\sigma^2)$，$Y$ 的各分量仍独立，且 $Y_1=\\frac1{\\sqrt n}\\sum X_i=\\sqrt n\\bar X\\sim N(\\sqrt n\\mu,\\sigma^2)$，而 $Y_2,\\dots,Y_n$ 独立同服从 $N(0,\\sigma^2)$。又由正交性，$\\sum_{i=1}^n(X_i-\\bar X)^2=\\sum_{i=1}^nX_i^2-n\\bar X^2=\\sum_{i=1}^nY_i^2-Y_1^2=\\sum_{i=2}^nY_i^2$。因此 $\\bar X=Y_1/\\sqrt n$ 只依赖 $Y_1$，而 $S^2=\\frac1{n-1}\\sum_{i=2}^nY_i^2$ 只依赖 $Y_2,\\dots,Y_n$，二者相互独立。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#1",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X_1,\\dots,X_n$ 是来自 $N(\\mu,\\sigma^2)$ 的简单随机样本。关于 $\\sigma^2$ 的估计，下列说法正确的是（ ）。",
+    "options": [
+      "A. $\\hat\\sigma^2=\\frac1n\\sum_{i=1}^n(X_i-\\bar X)^2$ 是 $\\sigma^2$ 的无偏估计",
+      "B. $S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$ 是 $\\sigma^2$ 的无偏估计",
+      "C. $S^2$ 是 $\\sigma$ 的无偏估计",
+      "D. $E(S^2)=\\frac{n}{n-1}\\sigma^2$"
+    ],
+    "answer": "B",
+    "hint": "回忆 $E\\sum_{i=1}^n(X_i-\\bar X)^2=(n-1)\\sigma^2$。",
+    "explanation": "由 $E\\sum(X_i-\\bar X)^2=(n-1)\\sigma^2$ 得 $E(S^2)=\\sigma^2$，B 正确，D 错误。A 中的 $\\hat\\sigma^2$ 是极大似然估计，其期望为 $\\frac{n-1}{n}\\sigma^2$，有偏。C 中 $S$ 不是 $\\sigma$ 的无偏估计（由 Jensen 不等式 $E S<E\\sqrt{S^2}=\\sigma$）。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#2",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述估计量的无偏性、有效性和一致性（相合性）的含义，并说明 $S^2$ 与 $\\frac1n\\sum_{i=1}^n(X_i-\\bar X)^2$ 在估计 $\\sigma^2$ 时各有什么特点。",
+    "options": [],
+    "answer": "无偏性：$E_\\theta(\\hat\\theta)=\\theta$ 对一切 $\\theta$ 成立；有效性：同为无偏估计时方差小者更有效；一致性：$\\hat\\theta_n\\xrightarrow{P}\\theta$。$\\frac1n\\sum(X_i-\\bar X)^2$ 是 $\\sigma^2$ 的极大似然估计但有偏（期望 $\\frac{n-1}{n}\\sigma^2$），大样本下一致；$S^2$ 无偏，二者在大样本时差别趋于 0。",
+    "hint": "从期望、方差、依概率收敛三个方面回答；再回忆正态总体下两个方差估计的期望。",
+    "explanation": "无偏性要求估计量的期望等于被估参数；有效性是在无偏估计中比较方差，方差越小越有效；一致性要求样本量增大时估计量依概率收敛到真参数。正态总体下，$\\hat\\sigma^2=\\frac1n\\sum(X_i-\\bar X)^2$ 是 $\\sigma^2$ 的极大似然估计，但 $E\\hat\\sigma^2=\\frac{n-1}{n}\\sigma^2$，有偏；$S^2$ 用 $n-1$ 作分母，满足 $E S^2=\\sigma^2$。两者都是 $\\sigma^2$ 的一致估计，且 $n\\to\\infty$ 时 $\\frac{\\hat\\sigma^2}{S^2}=\\frac{n-1}{n}\\to1$，差异可忽略。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#3",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_n$ 来自指数总体 $E(\\lambda)$，其密度为 $f(x;\\lambda)=\\lambda e^{-\\lambda x}$（$x>0$）。给定样本观测值满足 $n=5$，$\\sum_{i=1}^5 x_i=20$。求 $\\lambda$ 的极大似然估计值。",
+    "options": [],
+    "answer": "$\\hat\\lambda=\\frac{n}{\\sum x_i}=\\frac14=0.25$。",
+    "hint": "似然函数 $L(\\lambda)=\\lambda^n e^{-\\lambda\\sum x_i}$，取对数后对 $\\lambda$ 求导。",
+    "explanation": "似然函数 $L(\\lambda)=\\prod_{i=1}^n\\lambda e^{-\\lambda x_i}=\\lambda^n e^{-\\lambda\\sum x_i}$，对数似然 $\\ell(\\lambda)=n\\ln\\lambda-\\lambda\\sum x_i$。令 $\\ell'(\\lambda)=\\frac n\\lambda-\\sum x_i=0$，得 $\\hat\\lambda=\\frac n{\\sum x_i}=\\frac5{20}=\\frac14=0.25$。又 $\\ell''(\\lambda)=-\\frac{n}{\\lambda^2}<0$，确为最大值。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#4",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：「参数 $\\theta$ 的置信水平为 $95\\%$ 的置信区间 $[L,U]$，其含义是 $P(L\\le\\theta\\le U)=0.95$。」",
+    "options": [],
+    "answer": "错误；置信水平是重复抽样下区间覆盖真值的频率。",
+    "hint": "对给定样本，$L,U$ 已是确定的数，而 $\\theta$ 是未知常数，不能再谈「$\\theta$ 落在区间内的概率」。",
+    "explanation": "置信区间由样本构造，$L,U$ 是随机变量；一旦样本观测值给定，$[L,U]$ 就是确定的区间，而真参数 $\\theta$ 是固定但未知的常数，因此「$\\theta$ 落在该区间内的概率为 $0.95$」这种说法不成立（随机的是区间，不是参数）。置信水平 $95\\%$ 的正确含义是：在大量重复抽样中，按同一方法构造的区间约有 $95\\%$ 会覆盖真值 $\\theta$。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#5",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设总体 $X\\sim U(0,\\theta)$，$\\theta>0$ 未知，$X_1,\\dots,X_n$ 是简单随机样本，记 $X_{(n)}=\\max_{1\\le i\\le n}X_i$。（1）求 $\\theta$ 的极大似然估计；（2）证明 $X_{(n)}$ 是 $\\theta$ 的有偏估计，并构造一个无偏估计。",
+    "options": [],
+    "answer": "（1）$\\hat\\theta=X_{(n)}$；（2）$E X_{(n)}=\\frac{n}{n+1}\\theta$，故有偏，无偏估计为 $\\frac{n+1}{n}X_{(n)}$。",
+    "hint": "似然函数在 $\\theta\\ge X_{(n)}$ 时为 $\\theta^{-n}$，它随 $\\theta$ 增大而减小；$X_{(n)}$ 的密度为 $f_{X_{(n)}}(x)=\\frac{nx^{n-1}}{\\theta^n}$（$0<x<\\theta$）。",
+    "explanation": "总体密度 $f(x;\\theta)=\\frac1\\theta$（$0<x<\\theta$）。样本落入 $(0,\\theta)$ 内时，似然函数 $L(\\theta)=\\theta^{-n}$（要求 $\\theta\\ge X_{(n)}$），否则 $L(\\theta)=0$。$\\theta^{-n}$ 关于 $\\theta$ 严格递减，故最大值在可行的最小 $\\theta=X_{(n)}$ 处取得，$\\hat\\theta=X_{(n)}$。$X_{(n)}$ 的分布函数为 $P(X_{(n)}\\le x)=\\left(\\frac x\\theta\\right)^n$（$0<x<\\theta$），密度 $n x^{n-1}/\\theta^n$。于是 $E X_{(n)}=\\int_0^{\\theta}x\\frac{nx^{n-1}}{\\theta^n}\\,dx=\\frac{n}{\\theta^n}\\cdot\\frac{\\theta^{n+1}}{n+1}=\\frac{n}{n+1}\\theta\\ne\\theta$，故有偏。令 $T=\\frac{n+1}{n}X_{(n)}$，则 $E T=\\theta$，为无偏估计。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#1",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于假设检验中的 $p$ 值，下列说法正确的是（ ）。",
+    "options": [
+      "A. $p$ 值是原假设 $H_0$ 为真的概率",
+      "B. $p$ 值是在 $H_0$ 为真的条件下，检验统计量取到当前观测值或更极端值的概率",
+      "C. $p$ 值越小，说明备择假设 $H_1$ 为真的概率越大",
+      "D. 给定显著性水平 $\\alpha$，若 $p>\\alpha$ 则拒绝 $H_0$"
+    ],
+    "answer": "B",
+    "hint": "$p$ 值是一个在 $H_0$ 成立条件下计算的尾部概率；决策规则是 $p\\le\\alpha$ 时拒绝 $H_0$。",
+    "explanation": "$p$ 值定义为在 $H_0$ 成立时，检验统计量取到当前观测值或更极端值的概率（双侧按双侧计算，单侧按相应方向计算），B 正确。它不是 $H_0$ 为真的概率，也不是 $H_1$ 为真的概率（后者需要先验，属于贝叶斯框架），故 A、C 错误。决策规则是 $p\\le\\alpha$ 时拒绝 $H_0$，故 D 错误。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#2",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述假设检验的基本步骤，并说明第一类错误与第二类错误的定义以及它们在样本量固定时为何不能同时减小。",
+    "options": [],
+    "answer": "步骤：提出 $H_0,H_1$；选定显著性水平 $\\alpha$；构造在 $H_0$ 下分布已知的检验统计量并确定拒绝域；用样本计算统计量并作出判断。第一类错误：$H_0$ 为真时拒绝 $H_0$，概率 $\\alpha$；第二类错误：$H_0$ 为假时未拒绝 $H_0$，概率 $\\beta$。固定样本量下，缩小拒绝域会减小 $\\alpha$ 但增大 $\\beta$，反之亦然，只有增大样本量才能同时减小二者。",
+    "hint": "结合拒绝域大小、显著性水平 $\\alpha$ 与功效 $1-\\beta$ 来理解权衡。",
+    "explanation": "基本步骤为：根据问题提出原假设 $H_0$ 与备择假设 $H_1$；选定显著性水平 $\\alpha$；选取在 $H_0$ 下分布完全已知的检验统计量，并依据 $\\alpha$ 确定拒绝域；由样本观测值计算统计量，按是否落入拒绝域作出判断。第一类错误（弃真）是 $H_0$ 为真却拒绝它，概率 $P(\\text{拒绝 }H_0\\mid H_0\\text{ 真})=\\alpha$；第二类错误（取伪）是 $H_0$ 为假却未拒绝它，概率 $\\beta$，$1-\\beta$ 称为功效。样本量固定时，拒绝域越大则 $\\alpha$ 越大、$\\beta$ 越小；缩小拒绝域则 $\\alpha$ 减小而 $\\beta$ 增大，因此不能同时减小两者。只有增大样本量或提高测量精度，才能在控制 $\\alpha$ 的同时降低 $\\beta$。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#3",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设总体 $X\\sim N(\\mu,\\sigma^2)$，$\\sigma$ 未知。抽取容量 $n=16$ 的样本，得 $\\bar x=4.2$，$s=1.2$。检验 $H_0:\\mu=3.5$，$H_1:\\mu\\ne3.5$，取显著性水平 $\\alpha=0.05$，已知 $t_{0.025}(15)=2.131$。写出检验统计量，计算其值并作出结论。",
+    "options": [],
+    "answer": "$T=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}=\\frac{0.7}{0.3}\\approx2.333$；$|T|>2.131$，拒绝 $H_0$。",
+    "hint": "使用 $t(n-1)$ 统计量，双侧拒绝域为 $|T|\\ge t_{\\alpha/2}(n-1)$。",
+    "explanation": "在 $H_0$ 下 $T=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}\\sim t(n-1)$，此处 $n-1=15$。代入得 $s/\\sqrt n=1.2/4=0.3$，$T=\\frac{4.2-3.5}{0.3}=\\frac{0.7}{0.3}\\approx2.333$。双侧拒绝域为 $|T|\\ge t_{0.025}(15)=2.131$，由于 $2.333>2.131$，落入拒绝域，故在 $\\alpha=0.05$ 下拒绝 $H_0$，认为总体均值与 $3.5$ 有显著差异。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#4",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：「假设检验中，不拒绝 $H_0$ 就意味着 $H_0$ 为真；显著性水平 $\\alpha$ 就是 $H_0$ 为真的概率。」",
+    "options": [],
+    "answer": "两种说法都错误。",
+    "hint": "区分「不拒绝」与「接受」；$\\alpha$ 是 $H_0$ 为真时拒绝 $H_0$ 的条件概率。",
+    "explanation": "不拒绝 $H_0$ 只说明在当前样本与检验水平下，数据不足以否定 $H_0$，可能是 $H_0$ 确实成立，也可能是样本量不足、效应较小而未能检出，因此不能断言 $H_0$ 为真。$\\alpha=P(\\text{拒绝 }H_0\\mid H_0\\text{ 为真})$，是 $H_0$ 为真这个条件下犯第一类错误的概率，由研究者事先设定，并非 $P(H_0\\text{ 为真})$。后者需要先验信息，在经典（频率）检验框架中不讨论。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#5",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设总体 $X\\sim N(\\mu,\\sigma^2)$，$\\sigma$ 未知。证明：显著性水平为 $\\alpha$ 的双侧 $t$ 检验「不拒绝 $H_0:\\mu=\\mu_0$」与「$\\mu_0$ 落在置信水平 $1-\\alpha$ 的置信区间 $\\bar x\\pm t_{\\alpha/2}(n-1)\\frac{s}{\\sqrt n}$ 内」等价。",
+    "options": [],
+    "answer": "「不拒绝」$\\iff|T|<t_{\\alpha/2}(n-1)\\iff\\mu_0$ 落在该置信区间内。",
+    "hint": "把「不拒绝」写成 $|T|<t_{\\alpha/2}(n-1)$，再对不等式关于 $\\mu_0$ 变形。",
+    "explanation": "记 $c=t_{\\alpha/2}(n-1)$，$T=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}$。双侧检验不拒绝 $H_0$ 等价于 $|T|<c$，即 $\\frac{|\\bar x-\\mu_0|}{s/\\sqrt n}<c$，等价于 $|\\bar x-\\mu_0|<c\\frac{s}{\\sqrt n}$，也就是 $\\mu_0\\in\\left(\\bar x-c\\frac{s}{\\sqrt n},\\ \\bar x+c\\frac{s}{\\sqrt n}\\right)$。这正是置信水平 $1-\\alpha$ 的 $t$ 置信区间。因此「$\\mu_0$ 落在置信区间内」与「不拒绝 $H_0$」等价，置信区间包含所有不会被拒绝的 $\\mu_0$ 值。"
+  },
+  {
+    "id": "math/probability/regression#1",
+    "node": "math/probability/regression",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在一元线性回归中，样本相关系数 $r$、斜率的最小二乘估计 $\\hat\\beta_1$ 与决定系数 $R^2$ 满足（ ）。",
+    "options": [
+      "A. $\\hat\\beta_1=r\\frac{\\sqrt{L_{yy}}}{\\sqrt{L_{xx}}}$，且 $R^2=r^2$",
+      "B. $\\hat\\beta_1=r\\frac{\\sqrt{L_{xx}}}{\\sqrt{L_{yy}}}$，且 $R^2=r$",
+      "C. $\\hat\\beta_1$ 与 $r$ 符号可以相反，且 $R^2=r^2$",
+      "D. $R^2=r$，且 $\\hat\\beta_1$ 与 $r$ 同号"
+    ],
+    "answer": "A",
+    "hint": "用 $r=\\frac{L_{xy}}{\\sqrt{L_{xx}L_{yy}}}$ 与 $\\hat\\beta_1=\\frac{L_{xy}}{L_{xx}}$ 比较。",
+    "explanation": "由 $\\hat\\beta_1=\\frac{L_{xy}}{L_{xx}}$ 与 $r=\\frac{L_{xy}}{\\sqrt{L_{xx}L_{yy}}}$ 得 $\\hat\\beta_1=r\\frac{\\sqrt{L_{yy}}}{\\sqrt{L_{xx}}}$，二者同号；且 $R^2=\\frac{SSR}{SST}=r^2$。故 A 正确，B、C、D 错误。"
+  },
+  {
+    "id": "math/probability/regression#2",
+    "node": "math/probability/regression",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出一元线性回归模型 $Y=\\beta_0+\\beta_1x+\\varepsilon$ 的基本假设，并说明 $\\beta_1$ 的含义；为什么不能仅凭决定系数 $R^2$ 很高就得出因果关系？",
+    "options": [],
+    "answer": "基本假设：$E(\\varepsilon)=0$，$\\operatorname{Var}(\\varepsilon)=\\sigma^2$，各次误差相互独立（做区间估计与检验时还假定误差服从正态分布）；$\\beta_1$ 表示 $x$ 每增加一个单位时 $E(Y)$ 的平均变化量；高 $R^2$ 只说明样本拟合程度高，不能排除混杂因素，不能证明因果关系。",
+    "hint": "从误差的条件与回归系数的解释入手，再区分统计关联与因果。",
+    "explanation": "一元线性回归模型假设误差零均值、同方差、相互独立，且做检验时要求正态性；在这些条件下 $E(Y)=\\beta_0+\\beta_1x$，$\\beta_1$ 刻画给定 $x$ 时 $Y$ 的条件均值随 $x$ 的平均变化率。$R^2$ 衡量 $Y$ 的样本变异中被回归解释的比例，高 $R^2$ 不能排除遗漏变量、混杂因素或反向因果，也不能说明模型设定正确（$R^2$ 随自变量增加而不减，容易虚高）。因果结论需要随机化实验、控制混杂或因果模型的支持。"
+  },
+  {
+    "id": "math/probability/regression#3",
+    "node": "math/probability/regression",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对 10 组数据作一元线性回归，得 $\\bar x=2$，$\\bar y=5$，$L_{xx}=20$，$L_{xy}=15$，$L_{yy}=30$。求经验回归方程以及决定系数 $R^2$。",
+    "options": [],
+    "answer": "$\\hat y=3.5+0.75x$，$R^2=0.375$。",
+    "hint": "$\\hat\\beta_1=\\frac{L_{xy}}{L_{xx}}$，$\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x$，$r=\\frac{L_{xy}}{\\sqrt{L_{xx}L_{yy}}}$，$R^2=r^2$。",
+    "explanation": "$\\hat\\beta_1=\\frac{L_{xy}}{L_{xx}}=\\frac{15}{20}=0.75$，$\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x=5-0.75\\times2=3.5$，故经验回归方程为 $\\hat y=3.5+0.75x$。又 $r=\\frac{15}{\\sqrt{20\\times30}}=\\frac{15}{\\sqrt{600}}\\approx0.6124$，$R^2=r^2=\\frac{225}{600}=0.375$。"
+  },
+  {
+    "id": "math/probability/regression#4",
+    "node": "math/probability/regression",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：「给定 $x_0$ 时，均值响应 $E(Y|x_0)$ 的置信区间与新观测值 $Y_0$ 的预测区间都以点预测 $\\hat y_0$ 为中心，因此两者相同。」",
+    "options": [],
+    "answer": "错误；预测区间还要包含新观测自身误差，因而更宽。",
+    "hint": "比较 $\\operatorname{Var}(\\hat y_0)=\\sigma^2\\left(\\frac1n+\\frac{(x_0-\\bar x)^2}{L_{xx}}\\right)$ 与 $\\sigma^2+\\operatorname{Var}(\\hat y_0)$。",
+    "explanation": "对给定 $x_0$，点预测 $\\hat y_0=\\hat\\beta_0+\\hat\\beta_1x_0$ 是 $E(Y|x_0)=\\beta_0+\\beta_1x_0$ 的无偏估计，均值响应的置信区间基于 $\\operatorname{Var}(\\hat y_0)=\\sigma^2\\left(\\frac1n+\\frac{(x_0-\\bar x)^2}{L_{xx}}\\right)$。新观测值 $Y_0=\\beta_0+\\beta_1x_0+\\varepsilon_0$ 还含独立的随机误差 $\\varepsilon_0$，故预测区间基于 $\\sigma^2+\\operatorname{Var}(\\hat y_0)$，方差更大，区间更宽。两者中心相同，但宽度与用途不同；$x_0$ 离 $\\bar x$ 越远，两者都越宽。"
+  },
+  {
+    "id": "math/probability/regression#5",
+    "node": "math/probability/regression",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设一元线性回归模型 $Y_i=\\beta_0+\\beta_1x_i+\\varepsilon_i$ 含截距项，$\\hat\\beta_0,\\hat\\beta_1$ 为最小二乘估计，残差 $e_i=y_i-\\hat y_i$。证明平方和分解 $SST=SSR+SSE$ 成立。",
+    "options": [],
+    "answer": "$\\sum_{i=1}^n(y_i-\\bar y)^2=\\sum_{i=1}^n(\\hat y_i-\\bar y)^2+\\sum_{i=1}^ne_i^2$",
+    "hint": "把 $y_i-\\bar y=(\\hat y_i-\\bar y)+e_i$ 平方求和，再用正规方程说明交叉项 $\\sum e_i(\\hat y_i-\\bar y)=0$。",
+    "explanation": "由最小二乘的正规方程可得 $\\sum e_i=0$ 与 $\\sum x_ie_i=0$。因此 $\\sum e_i(\\hat y_i-\\bar y)=\\sum e_i(\\hat\\beta_0+\\hat\\beta_1x_i-\\bar y)=(\\hat\\beta_0-\\bar y)\\sum e_i+\\hat\\beta_1\\sum x_ie_i=0$。又 $y_i-\\bar y=(\\hat y_i-\\bar y)+e_i$，两边平方并对 $i$ 求和：$SST=\\sum(\\hat y_i-\\bar y)^2+2\\sum e_i(\\hat y_i-\\bar y)+\\sum e_i^2=SSR+SSE$。注意该分解依赖模型含截距项；无截距时一般不再成立。"
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "physics/thermology/temperature-state#1",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于温度和热力学第零定律，下列说法正确的是：",
+    "options": [
+      "A. 温度越高的物体所含的“热量”越多",
+      "B. 热平衡具有传递性，第零定律保证了温度计可以间接测量温度",
+      "C. 摄氏温度 $t$ 可以直接代入 $pV=\\nu RT$",
+      "D. 温度相同、物质的量相同的不同理想气体，内能一定相同"
+    ],
+    "answer": "B",
+    "hint": "回顾温度是热平衡的强度量、热平衡的传递性，以及状态方程对温标的要求。",
+    "explanation": "第零定律指出：两个系统分别与第三个系统达到热平衡，则这两个系统彼此也达到热平衡。热平衡的传递性使温度（热平衡的标号）得以定义，温度计正是以同一标准系统为中介来比较温度，B 正确。温度是强度量，不是系统“含有的热量”，A 错。状态方程中的 $T$ 必须是热力学温度，需由 $T/\\mathrm K=t/\\mathrm{^\\circ C}+273.15$ 换算，C 错。理想气体内能还与分子自由度 $i$ 有关，$U=\\nu\\frac{i}{2}RT$，同温同物质的量时单原子气体与双原子气体的内能不同，D 错。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#2",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一定量的理想气体在 $27^\\circ\\mathrm C$、$100\\ \\mathrm{kPa}$ 下体积为 $2.0\\ \\mathrm L$。保持气体量不变，将其温度升至 $127^\\circ\\mathrm C$、压强变为 $200\\ \\mathrm{kPa}$，求此时的体积。",
+    "options": [],
+    "answer": "约 $1.33\\ \\mathrm L$",
+    "hint": "一定质量理想气体有 $pV/T=\\text{常量}$；温度必须先换成开尔文，$27^\\circ\\mathrm C=300.15\\ \\mathrm K$，$127^\\circ\\mathrm C=400.15\\ \\mathrm K$。",
+    "explanation": "由 $p_1V_1/T_1=p_2V_2/T_2$ 得 $V_2=\\frac{p_1V_1T_2}{p_2T_1}=\\frac{100\\times2.0\\times400.15}{200\\times300.15}\\approx1.33\\ \\mathrm L$。若误把摄氏温度直接代入（用 $27$ 和 $127$），会得到约 $1.07\\ \\mathrm L$ 的错误结果，可见状态方程中的 $T$ 必须用热力学温标。这里压强、体积单位只需在比例式中保持一致。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#3",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出道尔顿分压定律的表达式，说明其适用条件，并说明它对理想混合气体成立的理由。",
+    "options": [],
+    "answer": "$p=\\sum_i p_i$，$p_i=\\nu_iRT/V$；对各组分互不反应、可视为理想气体（压强不太大、温度不太低）的混合气体成立",
+    "hint": "分压强的定义是“该组分单独占据同一容器、同一温度时的压强”；理想气体分子间除弹性碰撞外无相互作用。",
+    "explanation": "设混合气体总体积为 $V$、温度为 $T$，第 $i$ 种气体的物质的量为 $\\nu_i$。该组分单独占据体积 $V$、温度 $T$ 时的分压为 $p_i=\\nu_iRT/V$。理想气体分子间除弹性碰撞外没有相互作用，各组分对器壁压强的贡献彼此独立、可以叠加，故总压强 $p=\\sum_i p_i=\\frac{(\\sum_i\\nu_i)RT}{V}$，即 $p=\\nu RT/V$。适用条件是：各组分互不发生化学反应，且混合气体可视为理想气体（压强不太大、温度不太低）。同温同容时 $p_i\\propto\\nu_i$，分压之比等于物质的量之比。真实气体因存在分子间作用力，该定律只是近似成立。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#4",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：范德瓦尔斯方程 $(p+\\frac{a\\nu^2}{V^2})(V-\\nu b)=\\nu RT$ 中的 $b$ 就是每个分子自身的体积，$a$ 修正的是分子体积效应，理想气体是 $a\\to0$、$b\\to0$ 的极限。",
+    "options": [],
+    "answer": "错误；$b$ 是每摩尔分子占有体积的修正（不是单个分子体积），$a$ 修正的是分子间引力造成的压强减小，只有“理想气体是 $a\\to0$、$b\\to0$ 的极限”正确",
+    "hint": "分别看 $(p+a\\nu^2/V^2)$ 中修正项 $a\\nu^2/V^2$ 与 $(V-\\nu b)$ 中修正项 $\\nu b$ 的量纲和物理意义。",
+    "explanation": "$a\\nu^2/V^2$ 与压强同量纲，用于修正分子间引力使实际压强比理想气体小的效应（内压力），所以 $a$ 反映引力。$(V-\\nu b)$ 修正分子本身占据的总体积：$b$ 是每摩尔物质的排除体积修正，$\\nu b$ 才是对总体积的修正量，因此 $b$ 不是单个分子的体积（其数值约为每摩尔分子自身体积的 4 倍量级）。题中“$a$ 修正体积、$b$ 修正引力”的说法颠倒。当 $a\\to0$、$b\\to0$ 时方程退化为 $pV=\\nu RT$，这一部分正确。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#5",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "由玻意耳定律、查理定律和盖-吕萨克定律（均为一定质量气体）出发，导出 $pV/T=\\text{常量}$，并进一步说明如何过渡到 $pV=\\nu RT$。",
+    "options": [],
+    "answer": "取参考态 $(p_0,V_0,T_0)$，先等温再等容分步计算得 $pV/T=p_0V_0/T_0$；常量与气体量成正比，写为 $\\nu R$，即 $pV=\\nu RT$",
+    "hint": "从 $(p_0,V_0,T_0)$ 出发：第一步保持 $T_0$ 变成 $V$，第二步保持 $V$ 把温度从 $T_0$ 变成 $T$，两次都使用热力学温度。",
+    "explanation": "设初态为 $(p_0,V_0,T_0)$。第一步保持温度 $T_0$，由玻意耳定律 $pV=\\text{常量}$，体积变到 $V$ 时中间压强 $p'=p_0V_0/V$。第二步保持体积 $V$，由查理定律 $p\\propto T$，温度从 $T_0$ 变到 $T$ 时 $p=p'\\,T/T_0$。代入得 $p=\\frac{p_0V_0}{T_0}\\cdot\\frac{T}{V}$，即 $pV/T=p_0V_0/T_0=\\text{常量}$（对一定质量气体）。三条定律分别在等温、等容、等压条件下成立，联立后消去过程细节，说明一定质量理想气体只有两个独立状态参量。再注意到常量与气体量有关：同 $T$、$V$ 下，物质的量 $\\nu$ 增大时 $p$ 按比例增大，故写成 $pV/T=\\nu R$，即 $pV=\\nu RT$，其中 $R=8.314\\ \\mathrm{J/(mol\\cdot K)}$ 为普适气体常量。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#1",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于气体分子动理论的压强与温度，下列说法正确的是：",
+    "options": [
+      "A. 温度是单个分子平均平动动能的量度，分子越重温度越高",
+      "B. 同温度下，不同种类气体分子的平均平动动能相同，但方均根速率不同",
+      "C. 压强公式 $p=\\frac13nm\\overline{v^2}$ 中的 $\\overline{v^2}$ 就是分子平均速率 $\\overline v$ 的平方",
+      "D. 同温度下，双原子分子与单原子分子的平均平动动能不相等"
+    ],
+    "answer": "B",
+    "hint": "温度是大量分子统计平均的量度；区分 $\\overline v$ 与 $\\sqrt{\\overline{v^2}}$；$\\overline{\\varepsilon_k}=\\frac32kT$。",
+    "explanation": "由 $p=nkT$ 与 $p=\\frac13nm\\overline{v^2}$ 比较得 $\\overline{\\varepsilon_k}=\\frac12m\\overline{v^2}=\\frac32kT$，它只由 $T$ 决定，对单原子、双原子分子都一样，故 B 对、D 错。温度是大量分子平均平动动能的统计量度，对单个分子没有意义，也与分子质量无关，A 错。压强公式中出现的是方均速率 $\\overline{v^2}$，一般 $\\overline{v^2}\\ne\\overline v^2$（速率分布的方差非零），C 错。方均根速率 $v_{\\mathrm{rms}}=\\sqrt{3kT/m}$ 与质量的平方根成反比，所以同温下重分子速率小。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#2",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "$2\\ \\mathrm{mol}$ 刚性双原子理想气体，温度由 $300\\ \\mathrm K$ 升高到 $400\\ \\mathrm K$，求其内能变化 $\\Delta U$ 及定容摩尔热容 $C_{V,m}$。",
+    "options": [],
+    "answer": "$C_{V,m}=\\frac52R\\approx20.8\\ \\mathrm{J/(mol\\cdot K)}$，$\\Delta U=\\nu\\frac52R\\Delta T\\approx4.16\\times10^3\\ \\mathrm J$",
+    "hint": "刚性双原子分子 $i=5$，$U=\\nu\\frac{i}{2}RT$，$C_{V,m}=\\frac{i}{2}R$。",
+    "explanation": "刚性双原子分子有 3 个平动自由度和 2 个转动自由度，$i=5$，故 $C_{V,m}=\\frac52R=\\frac52\\times8.314\\approx20.79\\ \\mathrm{J/(mol\\cdot K)}$。理想气体内能 $U=\\nu\\frac52RT$ 只与 $T$ 有关，温度升高 $100\\ \\mathrm K$ 时 $\\Delta U=\\nu\\frac52R\\Delta T=2\\times2.5\\times8.314\\times100\\approx4.157\\times10^3\\ \\mathrm J\\approx4.16\\ \\mathrm{kJ}$。这里用定容热容系数是因为 $\\Delta U$ 与路径无关、对任何过程都等于 $\\nu C_{V,m}\\Delta T$，并不意味着过程等容。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#3",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出气体分子平均自由程 $\\overline\\lambda$ 的表达式，说明它为什么在温度一定时与压强成反比；并指出平均自由程与平均碰撞频率中哪一个还直接依赖温度（分子速率）。",
+    "options": [],
+    "answer": "$\\overline\\lambda=\\frac{1}{\\sqrt2\\pi d^2n}=\\frac{kT}{\\sqrt2\\pi d^2p}$；同温下 $n\\propto p$，故 $\\overline\\lambda\\propto1/p$；平均碰撞频率 $\\overline Z=\\overline v/\\overline\\lambda$ 还与 $\\overline v\\propto\\sqrt T$ 有关",
+    "hint": "由 $p=nkT$ 把 $n$ 换成 $p/(kT)$；平均碰撞频率等于平均速率除以平均自由程。",
+    "explanation": "平均自由程 $\\overline\\lambda=1/(\\sqrt2\\pi d^2n)$，其中 $d$ 为分子有效直径、$n=N/V$ 为分子数密度，$\\sqrt2$ 来自对相对速率的修正。利用 $n=p/(kT)$ 得 $\\overline\\lambda=\\frac{kT}{\\sqrt2\\pi d^2p}$。同温度下 $\\overline\\lambda\\propto1/p$：压强越大分子越密、越容易被撞，自由程越短；同压强下温度升高时 $n$ 减小，故 $\\overline\\lambda\\propto T$。平均碰撞频率 $\\overline Z=\\overline v/\\overline\\lambda$，其中 $\\overline v\\propto\\sqrt T$，因此同温同压下 $\\overline Z\\propto\\sqrt T$，既依赖数密度也依赖速率。常温常压下空气的 $\\overline\\lambda$ 约为 $10^{-7}\\ \\mathrm m$ 量级。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#4",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“刚性双原子分子的自由度总是 5，所以用能量均分定理算出它的内能总是 $U=\\nu\\frac52RT$；单原子分子的 3 个自由度中包括转动。”",
+    "options": [],
+    "answer": "错误；双原子分子在常温下可按刚性模型取 $i=5$，但高温时振动自由度会被激发、$i$ 改变；单原子分子只有 3 个平动自由度，没有转动自由度",
+    "hint": "能量均分定理说每个二次型自由度平均分得 $\\frac12kT$；注意“刚性”是常温近似，且单原子分子没有转动自由度。",
+    "explanation": "能量均分定理指出，平衡态下分子每个二次型自由度（平动、转动、振动中的平方项）平均贡献 $\\frac12kT$。单原子分子可视为质点，只有 3 个平动自由度，转动惯量极小、转动自由度不参与，故 $i=3$、$U=\\nu\\frac32RT$，题中“包括转动”错误。双原子分子在常温下振动自由度因量子效应被“冻结”，可按刚性双原子 $i=5$（3 平动 + 2 转动）处理；温度足够高时振动被激发，$i$ 增大，内能不再固定为 $\\frac52RT$，这正是经典能量均分定理的局限。因此“总是 5”不成立。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#5",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设理想气体共有 $N$ 个质量为 $m$ 的分子，体积为 $V$，处于平衡态。由动量定理推导气体压强公式 $p=\\frac13nm\\overline{v^2}$，并说明因子 $\\frac13$ 的来源。",
+    "options": [],
+    "answer": "$p=\\frac13nm\\overline{v^2}=\\frac23n\\overline{\\varepsilon_k}$；$\\frac13$ 来自三维各向同性 $\\overline{v_x^2}=\\frac13\\overline{v^2}$",
+    "hint": "取垂直于 $x$ 轴的面元 $\\mathrm dS$，计算 $\\mathrm dt$ 内撞上去的分子数与每次碰撞的动量改变 $2mv_x$，再除以 $\\mathrm dS\\,\\mathrm dt$ 并对分布平均。",
+    "explanation": "取器壁上垂直于 $x$ 轴的面元 $\\mathrm dS$。设分子的速度分布为 $f(\\boldsymbol v)$（归一化为 1），在 $\\mathrm dt$ 内能撞到该面且 $v_x>0$ 的分子位于柱体 $v_x\\mathrm dS\\mathrm dt$ 内，数目为 $n f(\\boldsymbol v)v_x\\,\\mathrm dS\\,\\mathrm dt$。每个分子与壁弹性碰撞，动量改变 $2mv_x$，故冲量为 $2mv_x\\cdot n f(\\boldsymbol v)v_x\\,\\mathrm dS\\,\\mathrm dt$。对 $v_x>0$ 的全部速度积分：$\\mathrm dI=\\mathrm dS\\,\\mathrm dt\\cdot2nm\\int_{v_x>0}v_x^2 f(\\boldsymbol v)\\,\\mathrm d^3v$。因分布关于 $v_x=0$ 对称，$\\int_{v_x>0}v_x^2 f\\,\\mathrm d^3v=\\frac12\\overline{v_x^2}$，于是 $p=\\frac{\\mathrm dI}{\\mathrm dS\\,\\mathrm dt}=nm\\overline{v_x^2}$。平衡态下速度各向同性，$\\overline{v_x^2}=\\overline{v_y^2}=\\overline{v_z^2}=\\frac13\\overline{v^2}$，故 $p=\\frac13nm\\overline{v^2}$。再与 $p=nkT$ 比较，得 $\\frac12m\\overline{v^2}=\\frac32kT$，即温度是分子平均平动动能的量度。$\\frac13$ 是三维空间各向同性的直接结果，也说明只有垂直器壁的速度分量提供动量通量。"
+  },
+  {
+    "id": "physics/thermology/first-law#1",
+    "node": "physics/thermology/first-law",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于内能、热量、功和热力学第一定律，下列说法正确的是：",
+    "options": [
+      "A. 等容过程体积功为零，故 $Q=\\Delta U$",
+      "B. 系统“含有”热量，吸热后热量就变成了内能",
+      "C. 内能是过程量，其变化与路径有关",
+      "D. 绝热过程不吸热也不做功，因此温度不变"
+    ],
+    "answer": "A",
+    "hint": "区分状态量（内能）与过程量（热量、功）；绝热只表示 $Q=0$，系统仍可通过做功改变内能。",
+    "explanation": "内能是状态量，$\\Delta U$ 只取决于始末态；热量和功都是过程量，热量不是系统“含有”的，B、C 错。等容过程 $\\mathrm dV=0$，体积功为零，由第一定律 $\\Delta U=Q+W_{\\text{外}}$ 且 $W_{\\text{外}}=0$，得 $Q=\\Delta U=\\nu C_{V,m}\\Delta T$，A 对。绝热过程 $Q=0$ 但可有体积功 $W$，由 $\\Delta U=W_{\\text{外}}$，绝热膨胀降温、绝热压缩升温，D 错。"
+  },
+  {
+    "id": "physics/thermology/first-law#2",
+    "node": "physics/thermology/first-law",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "$1\\ \\mathrm{mol}$ 单原子理想气体在等压过程中温度升高 $100\\ \\mathrm K$，求系统对外做的功 $W_{\\text{对外}}$、内能变化 $\\Delta U$ 和吸收的热量 $Q$。",
+    "options": [],
+    "answer": "$W_{\\text{对外}}=\\nu R\\Delta T\\approx831\\ \\mathrm J$，$\\Delta U=\\nu\\frac32R\\Delta T\\approx1.25\\times10^3\\ \\mathrm J$，$Q=\\nu\\frac52R\\Delta T\\approx2.08\\times10^3\\ \\mathrm J$",
+    "hint": "等压 $W_{\\text{对外}}=p\\Delta V=\\nu R\\Delta T$；单原子 $C_{V,m}=\\frac32R$，$C_{p,m}=\\frac52R$；也可用第一定律 $Q=\\Delta U+W$ 验算。",
+    "explanation": "单原子理想气体 $i=3$，$C_{V,m}=\\frac32R\\approx12.47\\ \\mathrm{J/(mol\\cdot K)}$，$C_{p,m}=\\frac52R\\approx20.79\\ \\mathrm{J/(mol\\cdot K)}$。$\\nu=1\\ \\mathrm{mol}$，$\\Delta T=100\\ \\mathrm K$。等压过程 $W_{\\text{对外}}=p\\Delta V=\\nu R\\Delta T=1\\times8.314\\times100=831.4\\ \\mathrm J$；$\\Delta U=\\nu C_{V,m}\\Delta T=1\\times\\frac32\\times8.314\\times100=1247.1\\ \\mathrm J$；$Q=\\nu C_{p,m}\\Delta T=2078.5\\ \\mathrm J$。验算：$\\Delta U+W_{\\text{对外}}=1247.1+831.4=2078.5\\ \\mathrm J=Q$，满足第一定律；可见等压升温时吸热一部分用于增加内能、一部分用于对外膨胀做功。"
+  },
+  {
+    "id": "physics/thermology/first-law#3",
+    "node": "physics/thermology/first-law",
+    "difficulty": 3,
+    "type": "short",
+    "question": "由热力学第一定律导出迈耶公式 $C_{p,m}-C_{V,m}=R$，并说明它为什么只适用于理想气体。",
+    "options": [],
+    "answer": "定容时 $Q_V=\\Delta U=\\nu C_{V,m}\\Delta T$；定压时 $Q_p=\\Delta U+p\\Delta V=\\nu(C_{V,m}+R)\\Delta T$，故 $C_{p,m}-C_{V,m}=R$；推导用到 $pV=\\nu RT$ 与内能只依赖 $T$",
+    "hint": "分别写定容和定压过程的热量，利用等压过程 $p\\Delta V=\\nu R\\Delta T$；再检查这两个条件分别对应理想气体的哪条性质。",
+    "explanation": "定容过程 $\\mathrm dV=0$，体积功为零，由第一定律 $Q_V=\\Delta U$；对理想气体 $U=\\nu C_{V,m}T$（内能只由 $T$ 决定），故 $Q_V=\\nu C_{V,m}\\Delta T$，定义得 $C_{V,m}$。定压过程中 $Q_p=\\Delta U+W_{\\text{对外}}=\\Delta U+p\\Delta V$。由理想气体状态方程 $pV=\\nu RT$，等压时 $p\\Delta V=\\nu R\\Delta T$；又 $\\Delta U=\\nu C_{V,m}\\Delta T$，于是 $Q_p=\\nu(C_{V,m}+R)\\Delta T$，与 $Q_p=\\nu C_{p,m}\\Delta T$ 比较得 $C_{p,m}=C_{V,m}+R$。推导中用到两点理想气体性质：内能只依赖温度（$U=\\nu C_{V,m}T$）以及 $pV=\\nu RT$。真实气体的内能还与体积有关（存在分子间势能），$C_p-C_V$ 不等于 $R$；液体和固体也不适用。"
+  },
+  {
+    "id": "physics/thermology/first-law#4",
+    "node": "physics/thermology/first-law",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“理想气体绝热自由膨胀后温度不变；所以绝热过程总是等温过程；真实气体绝热自由膨胀后温度也不变。”",
+    "options": [],
+    "answer": "错误；理想气体绝热自由膨胀满足 $Q=0$、$W=0$，故 $\\Delta U=0$，由 $U$ 只依赖 $T$ 得 $T$ 不变；但一般绝热过程 $Q=0$ 而 $W\\ne0$，温度会变；真实气体分子间有引力，自由膨胀后温度下降",
+    "hint": "分别检查“绝热自由膨胀”中 $Q$ 与 $W$ 各是多少；再思考真实气体内能是否只由温度决定。",
+    "explanation": "自由膨胀时气体向真空膨胀、不受外界压强，故 $W_{\\text{外}}=0$；绝热又 $Q=0$，由第一定律 $\\Delta U=0$。对理想气体，内能只由 $T$ 决定（分子间无势能），所以 $T$ 不变。这是理想气体模型的结果，并非“绝热”本身导致。一般绝热过程（如准静态绝热压缩或膨胀）$Q=0$ 但有体积功，$\\Delta U=W_{\\text{外}}\\ne0$，温度必然变化，所以说“绝热=等温”错误。真实气体分子间存在引力，体积增大时分子间势能增加，在 $\\Delta U=0$ 的条件下分子动能减少，温度下降。"
+  },
+  {
+    "id": "physics/thermology/first-law#5",
+    "node": "physics/thermology/first-law",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对 $\\nu\\ \\mathrm{mol}$ 理想气体，从 $\\mathrm dQ=\\nu C_{V,m}\\mathrm dT+p\\,\\mathrm dV=0$ 出发，导出准静态绝热过程方程 $pV^\\gamma=\\text{常量}$，并说明 $\\gamma$ 的物理意义。",
+    "options": [],
+    "answer": "$\\gamma=C_{p,m}/C_{V,m}$；由 $p\\,\\mathrm dV+\\nu C_{V,m}\\mathrm dT=0$ 与 $pV=\\nu RT$ 消去 $\\mathrm dT$，积分得 $TV^{\\gamma-1}=\\text{常量}$，即 $pV^\\gamma=\\text{常量}$",
+    "hint": "对 $pV=\\nu RT$ 微分得 $p\\,\\mathrm dV+V\\,\\mathrm dp=\\nu R\\,\\mathrm dT$；消去 $\\mathrm dT$ 后分离变量，并利用迈耶公式 $C_{p,m}-C_{V,m}=R$。",
+    "explanation": "绝热准静态过程 $\\mathrm dQ=0$，取 $\\mathrm dQ=\\nu C_{V,m}\\mathrm dT+p\\,\\mathrm dV$（第一定律用于可逆过程，$\\mathrm dW_{\\text{对外}}=p\\,\\mathrm dV$），得 $\\nu C_{V,m}\\mathrm dT=-p\\,\\mathrm dV$。对 $pV=\\nu RT$ 求微分：$p\\,\\mathrm dV+V\\,\\mathrm dp=\\nu R\\,\\mathrm dT$。代入 $\\mathrm dT$ 消去：$p\\,\\mathrm dV+V\\,\\mathrm dp=-\\frac{R}{C_{V,m}}p\\,\\mathrm dV$，即 $V\\,\\mathrm dp=-\\left(1+\\frac{R}{C_{V,m}}\\right)p\\,\\mathrm dV=-\\gamma p\\,\\mathrm dV$，其中 $\\gamma=1+R/C_{V,m}=(C_{V,m}+R)/C_{V,m}=C_{p,m}/C_{V,m}$（用了迈耶公式）。分离变量 $\\frac{\\mathrm dp}{p}=-\\gamma\\frac{\\mathrm dV}{V}$，积分得 $\\ln p=-\\gamma\\ln V+\\text{常量}$，即 $pV^\\gamma=\\text{常量}$。结合 $pV=\\nu RT$ 可改写为 $TV^{\\gamma-1}=\\text{常量}$ 和 $p^{1-\\gamma}T^\\gamma=\\text{常量}$。$\\gamma=C_{p,m}/C_{V,m}>1$ 是绝热指数，单原子气体 $5/3$，刚性双原子气体 $7/5$，刚性多原子气体 $4/3$；$p-V$ 图上绝热线比等温线陡。"
+  },
+  {
+    "id": "physics/thermology/second-law#1",
+    "node": "physics/thermology/second-law",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于热力学第二定律，下列说法正确的是：",
+    "options": [
+      "A. 第二定律禁止热量从低温物体传到高温物体",
+      "B. 冰箱把热量从低温搬到高温，代价是外界对它做功，因此不违反第二定律",
+      "C. 等温膨胀中吸收的热全部变成功，违反了开尔文表述",
+      "D. 可逆过程可以在实际中严格实现"
+    ],
+    "answer": "B",
+    "hint": "注意两种表述中的“不产生其他影响”；等温膨胀伴随体积变化；可逆过程是理想极限。",
+    "explanation": "第二定律的克劳修斯表述禁止的是“把热量从低温传到高温而不产生其他影响”；冰箱依靠外界做功实现逆向传热，属于“产生其他影响”，故不违反，B 对、A 错。开尔文表述禁止的是“从单一热源吸热使之完全变功而不产生其他影响”；等温膨胀虽然 $Q=W$，但系统体积增大、对外做体积功，产生了“其他影响”，所以不违反，C 错。可逆过程要求无限缓慢、无耗散，实际过程总有摩擦或有限温差传热，只能近似，D 错。"
+  },
+  {
+    "id": "physics/thermology/second-law#2",
+    "node": "physics/thermology/second-law",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一可逆卡诺热机工作在 $500\\ \\mathrm K$ 的高温热源与 $300\\ \\mathrm K$ 的低温热源之间。若每循环从高温热源吸热 $1000\\ \\mathrm J$，求：（1）卡诺效率；（2）每循环对外做的净功；（3）向低温热源放出的热量。",
+    "options": [],
+    "answer": "（1）$\\eta_C=1-\\frac{300}{500}=40\\%$；（2）$W_{\\text{净}}=400\\ \\mathrm J$；（3）$Q_2=600\\ \\mathrm J$",
+    "hint": "$\\eta_C=1-T_2/T_1$ 使用热力学温度；$W=\\eta Q_1$；再由 $Q_1-Q_2=W$ 求放热。",
+    "explanation": "卡诺效率只由热源温度决定：$\\eta_C=1-T_2/T_1=1-300/500=0.4=40\\%$。每循环吸热 $Q_1=1000\\ \\mathrm J$，净功 $W_{\\text{净}}=\\eta_C Q_1=400\\ \\mathrm J$。由循环中 $\\Delta U=0$ 得 $Q_1-Q_2=W_{\\text{净}}$，故放热 $Q_2=Q_1-W_{\\text{净}}=1000-400=600\\ \\mathrm J$。也可由 $Q_2/Q_1=T_2/T_1=3/5$ 得 $Q_2=600\\ \\mathrm J$。注意 $T_1,T_2$ 必须用开尔文温度。"
+  },
+  {
+    "id": "physics/thermology/second-law#3",
+    "node": "physics/thermology/second-law",
+    "difficulty": 3,
+    "type": "short",
+    "question": "$\\nu\\ \\mathrm{mol}$ 理想气体先经绝热自由膨胀由体积 $V$ 变为 $2V$，初末温度相同。求该过程的熵变 $\\Delta S$，并判断过程是否可逆。",
+    "options": [],
+    "answer": "$\\Delta S=\\nu R\\ln2>0$；绝热自由膨胀是实际不可逆过程，$\\Delta S>0$ 符合熵增原理",
+    "hint": "熵是状态函数；初末温度相同、体积加倍，设计一条等温可逆路径计算 $\\Delta S=\\int\\mathrm dQ_{\\text{rev}}/T$。",
+    "explanation": "绝热自由膨胀 $Q=0$、$W_{\\text{外}}=0$，由第一定律 $\\Delta U=0$；理想气体 $U$ 只依赖 $T$，故初末 $T$ 相同。熵是状态函数，$\\Delta S$ 只由始末态决定，可在相同的始末态之间设计一条等温可逆膨胀路径：$\\mathrm dQ_{\\text{rev}}=p\\,\\mathrm dV=\\nu RT\\,\\mathrm dV/V$，于是 $\\Delta S=\\int_V^{2V}\\frac{\\nu RT\\,\\mathrm dV/V}{T}=\\nu R\\ln\\frac{2V}{V}=\\nu R\\ln2>0$。该过程绝热且无外功，是自发进行的不可逆过程，熵增加与孤立系统熵增原理（$\\Delta S\\ge0$）一致。注意不能把实际绝热自由膨胀的 $Q=0$ 直接代入 $\\Delta S=\\int\\mathrm dQ/T$；该公式只对可逆过程成立，那样会错误地得到 $\\Delta S=0$。"
+  },
+  {
+    "id": "physics/thermology/second-law#4",
+    "node": "physics/thermology/second-law",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明热力学第二定律的开尔文表述与克劳修斯表述等价。",
+    "options": [],
+    "answer": "用反证法：若违反克劳修斯表述，可让热量从低温传到高温，再与热机组合成从单一高温热源取热全部变功的装置，违反开尔文表述；反之，若违反开尔文表述，则用其功驱动制冷机把热量从低温送到高温，净效果为无其他影响地逆向传热，违反克劳修斯表述",
+    "hint": "证明两个方向：设一条表述被违反，借助热机或制冷机组合，构造出直接违反另一条表述的装置；注意组合装置的“净效果”。",
+    "explanation": "（1）证明“克劳修斯表述成立则开尔文表述成立”。假设违反开尔文表述：存在一台热机从单一高温热源 $T_1$ 吸热 $Q$ 全部变成功 $W=Q$、不留其他影响。用这功 $W$ 驱动一台制冷机，让它从低温热源 $T_2$ 吸热 $Q_2$、向高温热源 $T_1$ 放热 $Q+Q_2$。组合装置的净效果是：从低温热源净取热 $Q_2$ 送到高温热源，外界无净功输入、无其他变化，违反克劳修斯表述。（2）证明“开尔文表述成立则克劳修斯表述成立”。假设存在装置能从低温 $T_2$ 吸热 $Q_2$ 送到高温 $T_1$ 而不产生其他影响。在 $T_1,T_2$ 之间放一台可逆热机，从 $T_1$ 吸热 $Q_1$、对外做功 $W$、向 $T_2$ 放热 $Q_2'$；调节循环使其满足 $Q_2'=Q_2$，则低温热源净效果为零。组合装置从单一高温热源 $T_1$ 净吸热 $Q_1-Q_2$ 并全部变为净功 $W=Q_1-Q_2$，无其他影响，违反开尔文表述。因此两种表述等价，本质上都是第二类永动机不可能实现的表述。"
+  },
+  {
+    "id": "physics/thermology/second-law#5",
+    "node": "physics/thermology/second-law",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：“熵增就是能量增加；只有可逆过程才满足 $\\Delta S=0$，所以孤立系统的熵不可能自发增加；卡诺热机的效率为 100%，因为它是可逆循环。”",
+    "options": [],
+    "answer": "全部错误；熵是状态函数，量纲 $\\mathrm{J/K}$，不是能量；孤立系统实际自发过程不可逆且 $\\Delta S>0$，可逆过程 $\\Delta S=0$ 只是理想极限；卡诺效率 $\\eta_C=1-T_2/T_1<1$（$T_2>0$）",
+    "hint": "检查熵的量纲和物理意义；熵增原理对孤立系统（绝热封闭系统）成立且对应实际不可逆过程；$T_2=0\\ \\mathrm K$ 不可达到。",
+    "explanation": "熵的量纲是 $\\mathrm J/\\mathrm K$，由 $\\mathrm dS=\\mathrm dQ_{\\text{rev}}/T$ 定义，是状态函数和微观状态数（混乱度）的量度，与能量是不同物理量；能量守恒由第一定律保证，方向性由第二定律保证，故“熵增=能量增加”错误。熵增原理指出：孤立系统中所发生的一切过程总有 $\\Delta S\\ge0$，其中等号对应可逆过程（理想极限），大于号对应不可逆过程。实际自发过程总是不可逆的，因此孤立系统的熵自发增加；题中“不可能自发增加”说反了。卡诺效率 $\\eta_C=1-T_2/T_1$，只要 $T_2>0\\ \\mathrm K$ 就小于 1；可逆只意味着在给定两个热源之间效率最大，不意味着 100%。另外，熵增原理只适用于孤立系统；非孤立系统的熵可以减少，但系统与环境的总熵不减。"
+  },
+  {
+    "id": "physics/thermology/processes#1",
+    "node": "physics/thermology/processes",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于等容、等压、等温、绝热四种准静态过程（理想气体，无其他功），下列说法正确的是：",
+    "options": [
+      "A. 等温过程内能不变，所以既不吸热也不放热",
+      "B. 绝热过程 $Q=0$，所以温度一定不变",
+      "C. 等容过程体积功为零，故 $Q=\\Delta U$",
+      "D. 等压过程 $Q=\\Delta U$，因为压强不变"
+    ],
+    "answer": "C",
+    "hint": "对每种过程写出 $W_{\\text{对外}}=\\int p\\,\\mathrm dV$，再代入 $Q=\\Delta U+W_{\\text{对外}}$。",
+    "explanation": "等温过程 $\\Delta T=0$，理想气体 $\\Delta U=0$，但 $W_{\\text{对外}}=\\nu RT\\ln(V_2/V_1)$ 一般不为零，由第一定律 $Q=W_{\\text{对外}}$，等温膨胀吸热、压缩放热，A 错。绝热只表示 $Q=0$，准静态绝热过程有体积功，$\\Delta U=-W_{\\text{对外}}\\ne0$，膨胀降温、压缩升温，B 错。等容过程 $\\mathrm dV=0$，$W_{\\text{对外}}=0$，故 $Q=\\Delta U=\\nu C_{V,m}\\Delta T$，C 对。等压过程 $W_{\\text{对外}}=p\\Delta V=\\nu R\\Delta T$，$Q=\\Delta U+W=\\nu C_{p,m}\\Delta T\\ne\\Delta U$，D 错。"
+  },
+  {
+    "id": "physics/thermology/processes#2",
+    "node": "physics/thermology/processes",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "$1\\ \\mathrm{mol}$ 理想气体在 $300\\ \\mathrm K$ 下等温可逆膨胀，体积由 $V$ 变为 $2V$。求系统对外做的功 $W_{\\text{对外}}$ 与吸收的热量 $Q$。",
+    "options": [],
+    "answer": "$W_{\\text{对外}}=Q=\\nu RT\\ln2\\approx1.73\\times10^3\\ \\mathrm J$",
+    "hint": "等温过程 $\\Delta U=0$，$Q=W_{\\text{对外}}$；$W_{\\text{对外}}=\\int p\\,\\mathrm dV=\\nu RT\\ln(V_2/V_1)$。",
+    "explanation": "理想气体等温过程 $\\Delta T=0$，$\\Delta U=0$；由第一定律 $Q=W_{\\text{对外}}$。体积功 $W_{\\text{对外}}=\\int_V^{2V}\\frac{\\nu RT}{V}\\,\\mathrm dV=\\nu RT\\ln\\frac{2V}{V}=\\nu RT\\ln2=1\\times8.314\\times300\\times0.6931\\approx1728\\ \\mathrm J\\approx1.73\\times10^3\\ \\mathrm J$。所以 $Q\\approx1.73\\ \\mathrm{kJ}>0$，系统吸热并全部用于对外做功。这并不违反热力学第二定律，因为系统体积增大了（产生了其他影响）。"
+  },
+  {
+    "id": "physics/thermology/processes#3",
+    "node": "physics/thermology/processes",
+    "difficulty": 3,
+    "type": "short",
+    "question": "制冷机从低温热源 $T_2=273\\ \\mathrm K$ 吸热、向高温热源 $T_1=300\\ \\mathrm K$ 放热。说明为什么制冷系数 $\\varepsilon=Q_2/W$ 可以大于 1 而不违反能量守恒；并求逆卡诺循环的制冷系数。",
+    "options": [],
+    "answer": "$\\varepsilon=Q_2/W$ 中 $W$ 只是外界输入的净功，而 $Q_2$ 是从低温热源搬运的热量，二者不是“产生”关系；逆卡诺 $\\varepsilon_C=\\frac{T_2}{T_1-T_2}=\\frac{273}{27}\\approx10.1$",
+    "hint": "制冷机中能量关系为 $Q_1=Q_2+W$（向高温放热 $Q_1$），$Q_2$ 来自低温热源而非凭空产生；逆卡诺循环的 $\\varepsilon_C=T_2/(T_1-T_2)$。",
+    "explanation": "制冷机（逆循环）中，外界输入净功 $W$，从低温热源吸热 $Q_2$，向高温热源放热 $Q_1$。循环一周 $\\Delta U=0$，故 $Q_1=Q_2+W$（这里 $Q_1$ 是放热大小）。制冷系数 $\\varepsilon=Q_2/W$ 衡量“用多少功可搬走多少低温热量”，$Q_2$ 不是由功创造的，而是从低温热源抽取的，所以 $\\varepsilon>1$ 不违反能量守恒：能量只是在搬运过程中重新分配。对逆卡诺循环（可逆），$Q_2/T_2=Q_1/T_1$ 且 $W=Q_1-Q_2$，得 $\\varepsilon_C=T_2/(T_1-T_2)$。代入 $T_2=273\\ \\mathrm K$、$T_1=300\\ \\mathrm K$：$\\varepsilon_C=273/(300-273)=273/27\\approx10.1$。这说明在温差不大时，制冷设备从低温吸走的热量可远大于耗功，但热量总量守恒、总熵不减少。"
+  },
+  {
+    "id": "physics/thermology/processes#4",
+    "node": "physics/thermology/processes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某循环中系统从高温热源净吸热 $800\\ \\mathrm J$、向低温热源放热 $600\\ \\mathrm J$。甲同学写 $Q_{\\text{吸}}=800-600=200\\ \\mathrm J$，$\\eta=W/Q_{\\text{吸}}=1$；乙同学写 $Q_{\\text{吸}}=800\\ \\mathrm J$，$\\eta=200/800=25\\%$。判断谁正确并说明理由。",
+    "options": [],
+    "answer": "乙正确，$\\eta=W_{\\text{净}}/Q_{\\text{吸}}=200/800=25\\%$；$Q_{\\text{吸}}$ 只计各吸热过程之和，不能把放热与之相消",
+    "hint": "循环中 $\\Delta U=0$，$W_{\\text{净}}=Q_{\\text{吸}}-Q_{\\text{放}}=200\\ \\mathrm J$；效率定义中分母是总吸热而非净吸热。",
+    "explanation": "循环一周回到初态，$\\Delta U=0$，由第一定律 $Q_{\\text{吸}}-Q_{\\text{放}}=W_{\\text{净}}$，故 $W_{\\text{净}}=800-600=200\\ \\mathrm J$。热机效率定义为 $\\eta=W_{\\text{净}}/Q_{\\text{吸}}$，其中 $Q_{\\text{吸}}$ 是循环中各吸热过程吸热量之和，本题为 $800\\ \\mathrm J$；放热 $600\\ \\mathrm J$ 单独计，不能与吸热相消来算 $Q_{\\text{吸}}$。因此 $\\eta=200/800=25\\%$，乙正确。甲把 $Q_{\\text{吸}}$ 误当成净吸热，且得到 $\\eta=1$，等于宣称热机把吸热全部变成功，这违反第二定律；对有限温度的热源，卡诺效率 $\\eta_C=1-T_2/T_1<1$。"
+  },
+  {
+    "id": "physics/thermology/processes#5",
+    "node": "physics/thermology/processes",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "以理想气体为工作物质，证明可逆卡诺循环的效率为 $\\eta=1-T_2/T_1$，并说明为什么该结果与工作物质无关。",
+    "options": [],
+    "answer": "两等温过程的吸、放热满足 $Q_1=\\nu RT_1\\ln(V_B/V_A)$、$Q_2=\\nu RT_2\\ln(V_C/V_D)$，由两段绝热过程得 $V_B/V_A=V_C/V_D$，故 $Q_1/T_1=Q_2/T_2$，$\\eta=1-Q_2/Q_1=1-T_2/T_1$；卡诺定理保证任意可逆循环同此",
+    "hint": "依次分析 $A\\to B$ 等温膨胀、$B\\to C$ 绝热膨胀、$C\\to D$ 等温压缩、$D\\to A$ 绝热压缩；两段绝热联系体积比。",
+    "explanation": "卡诺循环由 $A\\to B$（$T_1$ 等温膨胀，吸热 $Q_1$）、$B\\to C$（绝热膨胀，降温至 $T_2$）、$C\\to D$（$T_2$ 等温压缩，放热 $Q_2$）、$D\\to A$（绝热压缩，升温至 $T_1$）组成。等温过程中 $\\Delta U=0$，故 $Q_1=W_{AB}=\\nu RT_1\\ln(V_B/V_A)$，$Q_2=|W_{CD}|=\\nu RT_2\\ln(V_C/V_D)$。两段绝热满足 $T_1V_B^{\\gamma-1}=T_2V_C^{\\gamma-1}$ 与 $T_1V_A^{\\gamma-1}=T_2V_D^{\\gamma-1}$，两式相除得 $(V_B/V_A)^{\\gamma-1}=(V_C/V_D)^{\\gamma-1}$，即 $V_B/V_A=V_C/V_D$。于是 $Q_1/T_1=Q_2/T_2$，$\\eta=\\frac{W_{\\text{净}}}{Q_1}=\\frac{Q_1-Q_2}{Q_1}=1-\\frac{Q_2}{Q_1}=1-\\frac{T_2}{T_1}$。结果只含 $T_1,T_2$，不含 $\\nu$、$\\gamma$ 或分子自由度，所以与工作物质无关；卡诺定理进一步指出，任何工作于相同两热源间的可逆热机效率都等于该值，不可逆热机效率更低。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#1",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于相变与潜热，下列说法正确的是：",
+    "options": [
+      "A. 饱和蒸汽压只与液体种类和温度有关，与蒸汽体积无关",
+      "B. 晶体熔化过程中吸收热量，温度不断升高",
+      "C. 水的沸点随外界压强升高而降低",
+      "D. 相对湿度为 100% 时空气中没有水蒸气"
+    ],
+    "answer": "A",
+    "hint": "相变时吸收的潜热用于改变分子间势能而非平均动能；饱和蒸汽压的定义；沸点与外界压强的关系；相对湿度的定义。",
+    "explanation": "饱和蒸汽压是在给定温度下与液体成动态平衡的蒸汽压强，只取决于液体种类和温度，与蒸汽体积以及是否有其他气体无关；体积变化时部分蒸汽凝结或液体蒸发以维持饱和，压强不变，A 对。晶体熔化时温度保持在熔点不变，吸收的熔化潜热用于破坏晶格、增加分子间势能，B 错。沸点是饱和蒸汽压等于外界压强时的温度，外界压强升高沸点升高（高压锅），降低则沸点降低（高原），C 错。相对湿度 100% 表示水蒸气已达该温度下的饱和含量，并非没有水蒸气，D 错。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#2",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "将 $0.5\\ \\mathrm{kg}$、$0^\\circ\\mathrm C$ 的冰全部熔化并加热到 $100^\\circ\\mathrm C$ 的水，已知冰的熔化热 $L_f=3.34\\times10^5\\ \\mathrm{J/kg}$，水的比热容 $c=4.18\\times10^3\\ \\mathrm{J/(kg\\cdot K)}$。求总共需要吸收的热量，并说明熔化阶段温度为何不变。",
+    "options": [],
+    "answer": "$Q_1=mL_f=1.67\\times10^5\\ \\mathrm J$，$Q_2=mc\\Delta T=2.09\\times10^5\\ \\mathrm J$，$Q_{\\text{总}}\\approx3.76\\times10^5\\ \\mathrm J$",
+    "hint": "分两段：$0^\\circ\\mathrm C$ 冰熔化成 $0^\\circ\\mathrm C$ 水用 $Q=mL_f$；再升温 $100\\ \\mathrm K$ 用 $Q=mc\\Delta T$。熔化时潜热转化为分子间势能。",
+    "explanation": "第一阶段熔化：$Q_1=mL_f=0.5\\times3.34\\times10^5=1.67\\times10^5\\ \\mathrm J$。此阶段温度恒为 $0^\\circ\\mathrm C$，因为吸收的热量用于破坏冰的晶格结构、增大分子间势能，分子平均动能（温度）不增。第二阶段把 $0^\\circ\\mathrm C$ 的水加热到 $100^\\circ\\mathrm C$：$Q_2=mc\\Delta T=0.5\\times4.18\\times10^3\\times100=2.09\\times10^5\\ \\mathrm J$。总吸热 $Q=Q_1+Q_2=1.67\\times10^5+2.09\\times10^5=3.76\\times10^5\\ \\mathrm J\\approx3.8\\times10^5\\ \\mathrm J$。注意热力学温标温差与摄氏温差数值相同，故 $\\Delta T=100\\ \\mathrm K$。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#3",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 3,
+    "type": "short",
+    "question": "比较蒸发与沸腾的异同；说明为什么高原地区水的沸点低于 $100^\\circ\\mathrm C$，以及沸腾的必要条件。",
+    "options": [],
+    "answer": "蒸发在任何温度下、仅在液体表面进行；沸腾在沸点、液体内部和表面同时进行的剧烈汽化。沸腾条件：饱和蒸汽压等于外界压强。高原气压低，饱和蒸汽压只需达到较低值即可等于外压，故沸点降低",
+    "hint": "从发生温度、发生部位、剧烈程度比较；沸点是饱和蒸汽压等于外界压强时的温度。",
+    "explanation": "相同点：两者都是液体变为气体的汽化方式，都需要吸收汽化潜热（使分子间势能增加）。不同点：蒸发可在任何温度下发生，只在液体表面进行，是缓慢的汽化，速率受表面积、温度、液面附近空气流速和湿度影响；沸腾只在达到沸点时发生，在液体内部和表面同时进行，是剧烈汽化。沸腾的条件是液体的饱和蒸汽压等于外界压强（此时内部也能形成蒸汽泡并长大）。高原地区大气压低于标准大气压，水的饱和蒸汽压达到外界压强所需的温度较低，所以水的沸点低于 $100^\\circ\\mathrm C$；高压锅内压强高，沸点可高于 $100^\\circ\\mathrm C$。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#4",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "一定温度下，密闭容器内有不饱和水蒸气（无液态水）。判断并说明：若压缩容器体积而温度不变，（1）饱和蒸汽压如何变化；（2）相对湿度如何变化；（3）说明露点的含义。",
+    "options": [],
+    "answer": "（1）饱和蒸汽压只由温度决定，不变；（2）未饱和时缩小体积使水蒸气分压增大，相对湿度 $\\varphi=p_v/p_s$ 增大（若达饱和则多余水汽凝结，$\\varphi=100\\%$ 不再增大）；（3）露点是在水蒸气分压不变时使相对湿度达到 100% 的温度",
+    "hint": "区分饱和蒸汽压 $p_s(T)$（只与温度、液体种类有关）与实际水蒸气分压 $p_v$；相对湿度 $\\varphi=p_v/p_s\\times100\\%$；理想气体近似下等温压缩使 $p_v$ 增大。",
+    "explanation": "（1）饱和蒸汽压 $p_s$ 由液体种类和温度决定，与容器体积、是否有其他气体无关，所以等温压缩时 $p_s$ 不变。（2）在未饱和阶段，水蒸气可近似看作理想气体，等温压缩体积使水蒸气分压 $p_v$ 增大，而 $p_s$ 不变，故相对湿度 $\\varphi=p_v/p_s\\times100\\%$ 增大；当压缩到 $p_v=p_s$ 时达到饱和，之后继续压缩会有水蒸气凝结成水，$\\varphi$ 保持 100% 而 $p_v=p_s$ 不变。（3）露点是在水蒸气分压和总压强一定时，降温使 $\\varphi$ 达到 100% 的温度，即水蒸气刚开始凝结的温度；气温降到露点以下，空气中的水汽会凝结成露、霜或雾。露点越高，说明水蒸气分压越接近同温度下的饱和蒸汽压，空气越潮湿。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#5",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从克拉珀龙方程 $\\frac{\\mathrm dp}{\\mathrm dT}=\\frac{L_m}{T\\Delta V_m}$ 出发，对液-汽两相平衡作近似：蒸汽视为理想气体，且蒸汽摩尔体积远大于液体摩尔体积（忽略液体体积）。推导克劳修斯-克拉珀龙方程 $\\ln\\frac{p_2}{p_1}=\\frac{L_m}{R}\\left(\\frac1{T_1}-\\frac1{T_2}\\right)$，并说明 $L_m$ 近似为常数的条件。",
+    "options": [],
+    "answer": "$\\Delta V_m\\approx V_m^{g}=RT/p$，得 $\\frac{\\mathrm d\\ln p}{\\mathrm dT}=\\frac{L_m}{RT^2}$，在 $L_m$ 近似不变时积分即得；适用条件为远离临界点、蒸汽可视为理想气体",
+    "hint": "单位取每摩尔；$\\Delta V_m=V_m^{g}-V_m^{l}\\approx V_m^g$，再用理想气体 $V_m^g=RT/p$；分离变量 $\\frac{\\mathrm dp}{p}=\\frac{L_m}{R}\\frac{\\mathrm dT}{T^2}$ 后积分。",
+    "explanation": "取摩尔量：$L_m$ 为摩尔汽化热，$\\Delta V_m=V_m^g-V_m^l$。在远离临界点、蒸汽压强不太大时，$V_m^g\\gg V_m^l$，可忽略液相体积，且蒸汽近似服从 $V_m^g=RT/p$，于是 $\\Delta V_m\\approx RT/p$。代入克拉珀龙方程：$\\frac{\\mathrm dp}{\\mathrm dT}=\\frac{L_m}{T(RT/p)}=\\frac{L_m p}{RT^2}$，即 $\\frac{\\mathrm d\\ln p}{\\mathrm dT}=\\frac{L_m}{RT^2}$，或 $\\frac{\\mathrm dp}{p}=\\frac{L_m}{R}\\frac{\\mathrm dT}{T^2}$。若在温度区间 $T_1$ 到 $T_2$ 内把 $L_m$ 近似视为常数，积分 $\\int_{p_1}^{p_2}\\frac{\\mathrm dp}{p}=\\frac{L_m}{R}\\int_{T_1}^{T_2}T^{-2}\\mathrm dT$，得 $\\ln\\frac{p_2}{p_1}=-\\frac{L_m}{R}\\left(\\frac1{T_2}-\\frac1{T_1}\\right)=\\frac{L_m}{R}\\left(\\frac1{T_1}-\\frac1{T_2}\\right)$。该式说明饱和蒸汽压随温度按指数规律迅速增大。近似条件：温度远低于临界温度、蒸汽压强较低（可作理想气体）、$L_m$ 随温度变化可忽略（温度区间不宽）。"
+  },
+  {
+    "id": "physics/thermology/transport#1",
+    "node": "physics/thermology/transport",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于三种输运现象，下列说法正确的是：",
+    "options": [
+      "A. 热传导输运的是质量，驱动力是温度梯度",
+      "B. 扩散输运的是动量，驱动力是浓度梯度",
+      "C. 三种输运现象的驱动因素都是浓度梯度",
+      "D. 内摩擦（粘滞）输运的是动量，驱动力是速度梯度"
+    ],
+    "answer": "D",
+    "hint": "热传导—能量—温度梯度；扩散—质量—浓度梯度；内摩擦—动量—速度梯度。",
+    "explanation": "三种输运现象分别对应：热传导输运能量（内能），由温度梯度驱动，宏观定律为傅里叶定律 $\\Phi=-\\kappa A\\,\\mathrm dT/\\mathrm dx$；扩散输运质量，由浓度梯度驱动，宏观定律为菲克定律 $\\Phi_m=-DA\\,\\mathrm d\\rho/\\mathrm dx$；内摩擦输运动量，由速度梯度驱动，切应力 $\\tau=\\eta\\,\\mathrm du/\\mathrm dy$。因此 A、B 把输运量与驱动力配错，C 错；D 正确。"
+  },
+  {
+    "id": "physics/thermology/transport#2",
+    "node": "physics/thermology/transport",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一堵厚度 $d=0.10\\ \\mathrm m$、面积 $A=10\\ \\mathrm{m^2}$ 的平板墙，热导率 $\\kappa=0.60\\ \\mathrm{W/(m\\cdot K)}$，两侧温度分别保持 $20^\\circ\\mathrm C$ 和 $0^\\circ\\mathrm C$。求稳定传热时通过墙壁的热流功率 $\\Phi$ 和热阻 $R_{\\text{热}}$。",
+    "options": [],
+    "answer": "$R_{\\text{热}}=\\frac{d}{\\kappa A}=\\frac{0.10}{0.60\\times10}\\approx1.67\\times10^{-2}\\ \\mathrm{K/W}$，$\\Phi=\\frac{\\Delta T}{R_{\\text{热}}}=\\frac{20}{1.67\\times10^{-2}}\\approx1.2\\times10^3\\ \\mathrm W$",
+    "hint": "一维稳定传热 $\\Phi=\\kappa A\\Delta T/d$，热阻类比电阻 $R_{\\text{热}}=d/(\\kappa A)$；温差 $\\Delta T$ 用开尔文或摄氏度数值相同。",
+    "explanation": "稳定传热时 $\\Phi=\\kappa A\\frac{\\Delta T}{d}=0.60\\times10\\times\\frac{20}{0.10}=1200\\ \\mathrm W=1.2\\times10^3\\ \\mathrm W$。热阻 $R_{\\text{热}}=\\frac{d}{\\kappa A}=\\frac{0.10}{0.60\\times10}\\approx0.0167\\ \\mathrm{K/W}$，则 $\\Phi=\\Delta T/R_{\\text{热}}=20/0.0167\\approx1200\\ \\mathrm W$，两种算法一致。温差 $20^\\circ\\mathrm C$ 对应的开尔文温差也是 $20\\ \\mathrm K$，所以无需加 273.15。若墙由多层材料串联，各层热阻相加、总温差按热阻分配；增加隔热层即增大 $R_{\\text{热}}$、减小热流。"
+  },
+  {
+    "id": "physics/thermology/transport#3",
+    "node": "physics/thermology/transport",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么气体粘度随温度升高而增大，而液体粘度随温度升高而减小？为什么在中等压强范围内气体粘度近似与压强无关？",
+    "options": [],
+    "answer": "气体靠分子热运动跨层交换动量，$\\eta\\approx\\frac13\\rho\\overline v\\lambda$，温度升高 $\\overline v\\propto\\sqrt T$ 增大；$\\rho\\lambda\\propto mn\\cdot1/(\\sqrt2\\pi d^2 n)$ 中 $n$ 消去，故 $\\eta\\propto\\sqrt T$ 且与压强近似无关。液体靠分子间内聚力，升温使内聚力减弱，粘度减小",
+    "hint": "从 $\\eta\\approx\\frac13\\rho\\overline v\\lambda$ 入手，代入 $\\rho=mn$、$\\lambda\\propto1/(nd^2)$，观察 $n$ 是否消去；液体则考虑分子间作用力。",
+    "explanation": "气体粘度来源于分子热运动跨越流层交换动量：温度升高，分子平均速率 $\\overline v\\propto\\sqrt T$ 增大，动量输运能力增强，所以气体粘度增大。由 $\\eta\\approx\\frac13\\rho\\overline v\\lambda$，$\\rho=mn$，$\\lambda=1/(\\sqrt2\\pi d^2n)$，乘积 $\\rho\\lambda=\\frac{m}{\\sqrt2\\pi d^2}$ 与数密度 $n$ 无关，故 $\\eta\\approx\\frac{m\\overline v}{3\\sqrt2\\pi d^2}\\propto\\sqrt T$，在中等压强范围内（仍满足理想气体模型）几乎与压强无关。压强很低或很高时分子模型失效（$\\lambda$ 可与容器尺度比拟，或分子体积不可忽略），才会偏离。液体中分子间隙小、粘度主要由分子间内聚力决定；温度升高时内聚力减弱，粘度明显下降，所以油的粘度随温度升高而降低。"
+  },
+  {
+    "id": "physics/thermology/transport#4",
+    "node": "physics/thermology/transport",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“气体中的热传导是高温分子大规模迁移到低温区域的结果；扩散系数 $D$ 与浓度成正比；粘度就是流体的宏观流速。”",
+    "options": [],
+    "answer": "均错误；气体热传导主要靠分子碰撞逐级传递动能，宏观上无分子长程净迁移；$D$ 是物性参数，与浓度（在给定浓度、温度范围内）无关，通量才与浓度梯度成正比；粘度 $\\eta$ 是动量输运的度量，不是流速",
+    "hint": "对照三种输运的输运量；区分“通量”与“系数”；检查 $\\eta$ 的单位 $\\mathrm{Pa\\cdot s}$ 与流速单位的差别。",
+    "explanation": "气体热传导中，高温区分子平均动能大，它们与相邻分子碰撞把能量逐级传向低温区；虽然单个分子有热运动，宏观上并无从高温区到低温区的大规模质量净迁移，质量输运是扩散的特征，故第一句错。菲克定律 $\\Phi_m=-DA\\,\\mathrm d\\rho/\\mathrm dx$ 说明通量与浓度梯度成正比，而 $D$ 是扩散系数（单位 $\\mathrm{m^2/s}$），是物质/系统在给定条件下的输运物性参数，在给定浓度与温度范围内可视为与浓度无关，故第二句混淆了“通量”与“系数”。粘度 $\\eta$ 来自 $\\tau=\\eta\\,\\mathrm du/\\mathrm dy$，量纲是 $\\mathrm{Pa\\cdot s}$，反映相邻流层间因速度梯度产生的动量交换强弱；宏观流速 $u$ 的单位是 $\\mathrm{m/s}$，二者不是一回事，且分子尺度上气体粘度由 $\\overline v$、$\\lambda$ 决定，与宏观流速无关，故第三句错。"
+  },
+  {
+    "id": "physics/thermology/transport#5",
+    "node": "physics/thermology/transport",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从分子动理论的近似关系 $\\eta=\\frac13\\rho\\overline v\\lambda$ 出发，设气体分子质量为 $m$、有效直径为 $d$、数密度为 $n$、温度 $T$。证明在中等压强下气体粘度 $\\eta$ 近似与压强无关且 $\\eta\\propto\\sqrt T$。",
+    "options": [],
+    "answer": "$\\rho=mn$、$\\lambda=\\frac{1}{\\sqrt2\\pi d^2n}$，故 $\\rho\\lambda=\\frac{m}{\\sqrt2\\pi d^2}$ 与 $n$（从而与压强）无关；$\\overline v\\propto\\sqrt T$，所以 $\\eta\\propto\\sqrt T$",
+    "hint": "把 $\\rho=mn$ 与 $\\lambda=1/(\\sqrt2\\pi d^2n)$ 乘起来，观察数密度 $n$ 是否消去；再用 $p=nkT$ 理解“与压强无关”的适用范围。",
+    "explanation": "由 $\\rho=mn$、$\\lambda=\\frac{1}{\\sqrt2\\pi d^2n}$，得 $\\rho\\lambda=\\frac{m}{\\sqrt2\\pi d^2}$，其中数密度 $n$ 完全消去。因此 $\\eta=\\frac13\\rho\\overline v\\lambda=\\frac{m\\overline v}{3\\sqrt2\\pi d^2}$。分子平均速率 $\\overline v=\\sqrt{\\frac{8kT}{\\pi m}}\\propto\\sqrt T$，故 $\\eta\\propto\\sqrt T$，与压强（即 $n$）无关。物理图像：压强增大时分子数密度 $n$ 增大，同时平均自由程 $\\lambda\\propto1/n$ 减小，两者对动量输运的贡献相互抵消，所以中等压强范围内 $\\eta$ 不随 $p$ 改变。该结论的适用条件是：气体可视为理想气体、$\\lambda$ 远小于容器尺度但远大于分子尺寸（中等压强）；在极低压（$\\lambda$ 与容器尺寸可比）或高压（非理想气体、分子自身体积不可忽略）时失效。"
+  }
+]

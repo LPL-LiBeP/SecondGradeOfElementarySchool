@@ -1,0 +1,482 @@
+[
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#1",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "热力学基本关系 $dU=T\\,dS-p\\,dV+\\mu\\,dN$ 的适用条件是：",
+    "options": [
+      "A. 只适用于理想气体",
+      "B. 只适用于可逆过程",
+      "C. 均匀单组分封闭系统只做体积功时，任意两个相邻平衡态之间成立；不可逆过程初末态的内能变化也可借助可逆路径计算",
+      "D. 适用于任意非平衡系统、任意快速过程"
+    ],
+    "answer": "C",
+    "hint": "先回忆这个关系是如何从可逆过程的 $dQ=T\\,dS$ 与 $dW=p\\,dV$ 合并得到的，再思考它在不可逆过程中的意义。",
+    "explanation": "该关系本质上是状态函数 $U(S,V,N)$ 的全微分，把可逆过程中得到的 $dQ_{\\rm rev}=T\\,dS$、$dW_{\\rm rev}=p\\,dV$ 与 $dU=dQ-dW$ 结合即可得到；因此它不依赖气体种类（A 错），也不是“只有可逆过程才成立”的路径规律（B 错）。它要求系统处于（或局域处于）平衡态、只做体积功、无化学变化等；对经历非平衡过程的系统，初末态之间仍可用可逆路径连接来计算内能变化，但不能把实际过程当作这条可逆路径（C 对，D 错）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#2",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 2,
+    "type": "short",
+    "question": "两个有限子系统 A、B 组成总孤立系统，总体积与总粒子数固定、总能量 $E=E_A+E_B$ 固定。用熵极大原理说明热平衡条件为 $T_A=T_B$，并说明为什么该平衡是稳定的。",
+    "options": [],
+    "answer": "平衡时 $\\frac{\\partial S_A}{\\partial E_A}=\\frac{\\partial S_B}{\\partial E_B}$，即 $1/T_A=1/T_B$，故 $T_A=T_B$；且由于 $C_V>0$，熵的二阶导数为负，对应极大值，平衡稳定。",
+    "hint": "在总能量约束下对 $S_{\\rm tot}=S_A(E_A)+S_B(E_B)$ 求极值，并用 $1/T=(\\partial S/\\partial E)_{V,N}$；二阶导数可写成 $-(1/(C_A T_A^2)+1/(C_B T_B^2))$。",
+    "explanation": "孤立系统平衡时熵取极大。设 $E_B=E-E_A$，则 $\\partial S_{\\rm tot}/\\partial E_A=1/T_A-1/T_B$。极值条件给出 $T_A=T_B$。再看二阶导数：$\\partial^2 S_{\\rm tot}/\\partial E_A^2=-(1/(C_{V,A}T_A^2)+1/(C_{V,B}T_B^2))$，由热稳定性 $C_V>0$ 可知它严格小于零，因此该极值点是熵的极大值，能量交换方向的偏离会使熵减小，所以热平衡稳定。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#3",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "1 mol 单原子理想气体在 300 K 下经可逆绝热过程被压缩到原体积的 $1/8$。求末态温度与外界对气体所做的功（取 $\\gamma=5/3$，$R=8.314\\ \\mathrm{J\\,mol^{-1}K^{-1}}$）。",
+    "options": [],
+    "answer": "$T_2=1200\\ \\mathrm{K}$；外界对气体做功 $W_{\\rm on}\\approx 1.12\\times10^4\\ \\mathrm{J}$（气体对外做功为 $-1.12\\times10^4\\ \\mathrm{J}$）。",
+    "hint": "绝热可逆满足 $TV^{\\gamma-1}=\\mathrm{const}$；另由 $Q=0$，$\\Delta U=W_{\\rm on}$。",
+    "explanation": "可逆绝热过程满足 $T_1V_1^{\\gamma-1}=T_2V_2^{\\gamma-1}$，所以 $T_2=T_1(V_1/V_2)^{\\gamma-1}=300\\times 8^{2/3}=300\\times4=1200\\ \\mathrm{K}$。单原子理想气体 $C_V=\\frac32R$，$\\Delta U=nC_V\\Delta T=1\\times\\frac32\\times8.314\\times900\\approx1.12\\times10^4\\ \\mathrm{J}$。绝热过程 $Q=0$，由第一定律 $\\Delta U=W_{\\rm on}$，故外界对气体做功约 $1.12\\times10^4\\ \\mathrm{J}$，气体对外做功的相反数为负值。注意不能误用 $pV^{\\gamma}$ 时把等温条件混入。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#4",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从 Euler 关系 $U=TS-pV+\\sum_i\\mu_iN_i$ 出发，证明多组分简单系统的 Gibbs–Duhem 关系 $S\\,dT-V\\,dp+\\sum_iN_i\\,d\\mu_i=0$。",
+    "options": [],
+    "answer": "对 Euler 关系取全微分并与基本关系 $dU=T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dN_i$ 比较，消去 $T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dN_i$ 即得。",
+    "hint": "Euler 关系中 $S,V,N_i$ 都是独立变量，微分时乘积每一项都要微；基本关系中把 $\\mu_i$ 前的 $dN_i$ 与 Euler 微分中的 $N_i\\,d\\mu_i$ 对比。",
+    "explanation": "对 $U=TS-pV+\\sum_i\\mu_iN_i$ 取全微分：$dU=T\\,dS+S\\,dT-p\\,dV-V\\,dp+\\sum_i\\mu_i\\,dN_i+\\sum_iN_i\\,d\\mu_i$。另一方面，基本关系对平衡态的可逆微变化给出 $dU=T\\,dS-p\\,dV+\\sum_i\\mu_i\\,dN_i$。两式相减并消去相同项，得到 $S\\,dT-V\\,dp+\\sum_iN_i\\,d\\mu_i=0$，即 Gibbs–Duhem 关系。它说明强度量 $T,p,\\mu_i$ 并不相互独立：单组分时 $S\\,dT-V\\,dp+N\\,d\\mu=0$，常用于从状态方程推化学势或检验热力学一致性。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#5",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "理想气体向真空绝热自由膨胀后温度不变，但熵增加。请从热力学基本关系和熵的统计意义两方面说明：为什么不能仅凭 $\\Delta U=0$ 断定过程可逆或平衡？$\\Delta U=0$ 与熵增、不可逆性之间的关系是什么？",
+    "options": [],
+    "answer": "自由膨胀中 $Q=0$、$W=0$，故 $\\Delta U=0$；理想气体 $U$ 只依赖 $T$，所以初末态温度相同。但过程没有经过平衡中间态，不能用 $T\\,dS-p\\,dV$ 沿实际路径积分；总熵变为 $nR\\ln(V_2/V_1)>0$，微观上可及微观态数目增加（$\\Omega_2>\\Omega_1$），故 $S=k_B\\ln\\Omega$ 增加。内能不变不意味着熵不变，也不意味着过程可逆。",
+    "hint": "把初末态之间的内能差与“过程是否可逆”分开；可逆性看能否在保持孤立条件不产生熵，而理想气体的 $U(T)$ 只看温度。",
+    "explanation": "自由膨胀满足 $Q=0$、$W=0$，由第一定律仍有 $\\Delta U=0$；理想气体 $U$ 仅是温度的函数，故 $T_2=T_1$。然而该过程不可逆：没有平衡的中间态，无法沿实际路径用 $dU=T\\,dS-p\\,dV$ 积分。处理初末态时只能另选可逆等温路径连接它们，得到 $\\Delta S=nR\\ln(V_2/V_1)>0$。从统计角度，膨胀使分子可占据的空间增大，可及微观态数由 $\\Omega_1$ 增至 $\\Omega_2>\\Omega_1$，所以 $S=k_B\\ln\\Omega$ 增加。若把过程误当成可逆绝热，会得 $\\Delta S=0$，这与“孤立系统自由膨胀不可逆、熵增”矛盾。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#1",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "由 Helmholtz 自由能微分 $dF=-S\\,dT-p\\,dV$ 可得到的 Maxwell 关系是：",
+    "options": [
+      "A. $(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V$",
+      "B. $(\\partial S/\\partial V)_T=-(\\partial p/\\partial T)_V$",
+      "C. $(\\partial S/\\partial p)_T=(\\partial V/\\partial T)_p$",
+      "D. $(\\partial T/\\partial V)_S=(\\partial p/\\partial S)_V$"
+    ],
+    "answer": "A",
+    "hint": "先确认 $F$ 的自然变量是 $(T,V)$，并注意 $S=-\\partial F/\\partial T$、$p=-\\partial F/\\partial V$。",
+    "explanation": "对 $dF=-S\\,dT-p\\,dV$，混合偏导相等要求 $\\partial(-S)/\\partial V\\big|_T=\\partial(-p)/\\partial T\\big|_V$，约去负号得 $(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V$，A 正确，B 符号错。C 是 $G(T,p)$ 的 Maxwell 关系的错误版本：由 $dG=-S\\,dT+V\\,dp$ 应得 $(\\partial S/\\partial p)_T=-(\\partial V/\\partial T)_p$。D 的正确对应关系由 $dH=T\\,dS+V\\,dp$ 给出 $(\\partial T/\\partial p)_S=(\\partial V/\\partial S)_p$，与 D 的变量配对不符。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#2",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 2,
+    "type": "short",
+    "question": "在恒温恒压且不做非体积功的条件下，为什么平衡的稳定判据是 Gibbs 自由能 $G$ 取极小？写出 $G=H-TS$，并说明该条件下为什么不选 Helmholtz 自由能 $F$。",
+    "options": [],
+    "answer": "该条件下可逆过程 $dG=-S\\,dT+V\\,dp=0$，不可逆过程 $dG<0$，故系统自发向 $G$ 減小的方向进行，平衡时 $G$ 取极小（在约束下）且 $d^2G>0$。$F$ 的自然变量是 $(T,V)$，对应恒温恒容条件；恒压时体积可变，环境还要接受体积功，必须用 $Legendre$ 变换 $G=F+pV=H-TS$。",
+    "hint": "从 $dG=-S\\,dT+V\\,dp$ 出发；再看两个势的自然变量与约束条件是否匹配。",
+    "explanation": "Gibbs 自由能定义为 $G=U-TS+pV=H-TS$；在恒 $T$、恒 $p$ 且无其他功时，$dG=-S\\,dT+V\\,dp=0$ 对可逆过程成立，而不可逆过程由第二定律得 $dG<0$，因此系统只能沿 $G$ 減小的方向演化，平衡时 $G$ 在给定约束下取极小，且稳定平衡要求二阶变分正定。$F=U-TS$ 的微分是 $dF=-S\\,dT-p\\,dV$，其自然变量为 $(T,V)$，适用于恒温恒容；在恒压条件下 $V$ 可改变，$F$ 不再是被约束的极小量，需改用 $G=F+pV$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#3",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某热力学系统的 Helmholtz 自由能为 $F(T,V)=-aT^2V$，其中 $a>0$ 为常数。求熵 $S$、压强 $p$、内能 $U$ 与定容热容 $C_V$，并说明其物态方程的特点。",
+    "options": [],
+    "answer": "$S=2aTV$，$p=aT^2$，$U=aT^2V$，$C_V=2aTV$；压强与体积无关而与温度的平方成正比，不是理想气体。",
+    "hint": "用 $S=-\\partial F/\\partial T$、$p=-\\partial F/\\partial V$、$U=F+TS$，最后对 $U$ 在固定 $V$ 下对 $T$ 求导。",
+    "explanation": "由 $dF=-S\\,dT-p\\,dV$：$S=-(\\partial F/\\partial T)_V=2aTV$；$p=-(\\partial F/\\partial V)_T=aT^2$。于是 $U=F+TS=-aT^2V+2aT^2V=aT^2V$。定容热容 $C_V=(\\partial U/\\partial T)_V=2aTV>0$，满足热稳定性。由于 $p=aT^2$ 不含 $V$，等温压缩时压强不变、体积可以任意改变，说明该物态方程在高温或低压区域可能不稳定；它显然不是 $pV=nRT$ 的理想气体。同时 $S$ 随 $V$ 线性增加符合广延性，$U$ 与 $V$ 成正比也体现势能与体积的耦合。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#4",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "有人写 $F=U-TS$，于是认为“对任何过程都有 $\\Delta F=\\Delta U-T\\Delta S$”。请辨析这一说法，说明 $F$ 作为状态函数的正确理解以及它在不可逆过程中的用法。",
+    "options": [],
+    "answer": "该说法不成立。$F=U-TS$ 定义的是处于平衡态的热力学势，$\\Delta F=\\Delta U-(T_2S_2-T_1S_1)$ 是两个平衡态之间的差，不能把过程中的 $T$ 当成常数随意提出；只有在等温过程初末态温度相同且取同一 $T$ 时，才有 $\\Delta F=\\Delta U-T\\Delta S$。对不可逆过程只能用初末态计算 $F$，不能沿实际路径把 $dF=-S\\,dT-p\\,dV$ 直接套用。",
+    "hint": "注意 $F$ 是状态函数，但 $T\\Delta S$ 不是某个状态函数的差；再看 $F$ 的自然变量是不是 $(T,V)$。",
+    "explanation": "定义式 $F=U-TS$ 中的 $T$、$S$ 是对同一平衡态而言的；对不同温度的两个平衡态，$F_2-F_1=U_2-U_1-(T_2S_2-T_1S_1)$。要化成 $\\Delta U-T\\Delta S$，必须初末态 $T$ 相同且用该温度，或者整个过程保持等温；否则不能成立。更重要的是，$dF=-S\\,dT-p\\,dV$ 只在平衡态或局域平衡的可逆微变化中成立，不能对任意不可逆实际路径积分。但 $F$ 是状态函数，所以仍可由初末平衡态计算：选择连接初末态的可逆路径积分 $dF$ 即可；在恒 $T,V$ 下，$\\Delta F\\le W$ 还常用来判断不可逆程度。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#5",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明对于任意单组分各向同性系统，定压热容与定容热容之差满足 $C_p-C_V=TV\\alpha^2/\\kappa_T$，其中 $\\alpha=\\frac1V(\\partial V/\\partial T)_p$ 为体膨胀系数，$\\kappa_T=-\\frac1V(\\partial V/\\partial p)_T$ 为等温压缩率。",
+    "options": [],
+    "answer": "把 $S$ 看作 $(T,V)$ 的函数：$C_p-C_V=T(\\partial S/\\partial V)_T(\\partial V/\\partial T)_p=TV\\alpha(\\partial p/\\partial T)_V$；再由循环关系得 $(\\partial p/\\partial T)_V=\\alpha/\\kappa_T$，代入即得。",
+    "hint": "关键一步：$C_p=T(\\partial S/\\partial T)_p$ 展开为 $C_V+T(\\partial S/\\partial V)_T(\\partial V/\\partial T)_p$；再用 Maxwell 关系把 $(\\partial S/\\partial V)_T$ 换成 $(\\partial p/\\partial T)_V$。",
+    "explanation": "把 $S$ 看成 $T,V$ 的函数。$C_p=T(\\partial S/\\partial T)_p=T[(\\partial S/\\partial T)_V+(\\partial S/\\partial V)_T(\\partial V/\\partial T)_p]=C_V+T(\\partial S/\\partial V)_T(\\partial V/\\partial T)_p$。由 Maxwell 关系 $(\\partial S/\\partial V)_T=(\\partial p/\\partial T)_V$，且 $\\alpha=\\frac1V(\\partial V/\\partial T)_p$，所以 $C_p-C_V=TV\\alpha(\\partial p/\\partial T)_V$。再由循环关系 $(\\partial p/\\partial T)_V(\\partial T/\\partial V)_p(\\partial V/\\partial p)_T=-1$，有 $(\\partial p/\\partial T)_V=-(\\partial V/\\partial T)_p/(\\partial V/\\partial p)_T=\\alpha/\\kappa_T$。代入得 $C_p-C_V=TV\\alpha^2/\\kappa_T$。因 $\\kappa_T>0$（稳定性要求），故 $C_p\\ge C_V$，等号在 $\\alpha=0$ 时成立。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#1",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "单组分系统（$C=1$）中三相共存时，按 Gibbs 相律，自由度 $F$ 为：",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. 2",
+      "D. 3"
+    ],
+    "answer": "A",
+    "hint": "相律为 $F=C-P+2$；这里没有外加磁场、电场等其他自由度。",
+    "explanation": "Gibbs 相律为 $F=C-P+2$（$C$ 为独立组分数，$P$ 为共存相数，常数 2 对应温度和压强）。单组分三相共存 $F=1-3+2=0$，即没有自由度：三相共存只能在唯一确定的 $(T,p)$ 点出现，如水的三相点是 $T=273.16\\ \\mathrm{K}$、$p=611.7\\ \\mathrm{Pa}$。若只有两相共存（如气液），则 $F=1$，沿共存曲线温度或压强可独立变化。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#2",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 2,
+    "type": "short",
+    "question": "用 Maxwell 等面积构造说明：当 $T<T_c$ 时，van der Waals 等温线如何给出气液共存压强。",
+    "options": [],
+    "answer": "低于临界温度时，van der Waals 等温线呈非单调的 S 形；真实共存压强 $p_{\\rm coex}$ 取为一条水平线，使该直线在 $(v,p)$ 图上由 $v_l$ 到 $v_g$ 围出的上下两块面积相等，即 $\\int_{v_l}^{v_g}[p(v,T)-p_{\\rm coex}]\\,dv=0$；该条件等价于两相化学势相等。",
+    "hint": "等面积条件来自 $\\mu_g=\\mu_l$，利用 $\\mu$ 的积分 $\\int v\\,dp$ 或 $\\int p\\,dv$ 与自由能差的分段关系。",
+    "explanation": "van der Waals 方程在 $T<T_c$ 时给出的等温线中间有一段 $(\\partial p/\\partial v)_T>0$，对应机械不稳定区。实际上系统会分离为液体与气体两相，共存时两相化学势相等。沿两条分支分别积分 $\\mu$ 或通过 Helmholtz 自由能的切线构造，可得 $p_{\\rm coex}(v_g-v_l)=\\int_{v_l}^{v_g}p(v,T)\\,dv$，即水平线 $p=p_{\\rm coex}$ 与等温线之间在 $v_l$ 到 $v_g$ 区间内上下面积相等。这样定出的 $p_{\\rm coex}$ 使 $v_l$ 与 $v_g$ 两状态的化学势相同，曲线外侧的 $p(v)$ 在物理上不再对应稳定均匀相。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#3",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "水在 $100\\,^\\circ\\mathrm{C}$ 的汽化潜热为 $L=2.257\\times10^6\\ \\mathrm{J\\,kg^{-1}}$，该温度下饱和水蒸气与液态水的比体积差约为 $\\Delta v=1.672\\ \\mathrm{m^3\\,kg^{-1}}$。利用 Clausius–Clapeyron 方程估算 $100\\,^\\circ\\mathrm{C}$ 附近饱和蒸气压随温度的变化率 $dp/dT$。",
+    "options": [],
+    "answer": "$dp/dT=L/(T\\Delta v)\\approx 3.62\\times10^3\\ \\mathrm{Pa\\,K^{-1}}$（约 $3.62\\ \\mathrm{kPa\\,K^{-1}}$）。",
+    "hint": "注意单位：$L$ 给的是每千克的潜热，$\\Delta v$ 是每千克的体积差，$T$ 必须用热力学温度 373.15 K。",
+    "explanation": "Clausius–Clapeyron 方程 $dp/dT=L/(T\\Delta v)$。取 $T=373.15\\ \\mathrm{K}$，$\\Delta v\\approx1.672\\ \\mathrm{m^3\\,kg^{-1}}$，则 $dp/dT=2.257\\times10^6/(373.15\\times1.672)\\approx3.62\\times10^3\\ \\mathrm{Pa\\,K^{-1}}=3.62\\ \\mathrm{kPa\\,K^{-1}}$。这个量级与“压强每升高约 1 kPa 沸点约上升 0.28 K”的常识一致；注意不能把 $L$ 误作摩尔潜热而不统一单位。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#4",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "请比较一级相变与连续（二级）相变的特征：序参量、潜热、熵和比热分别有什么行为？为什么在临界点附近 Ehrenfest 分类会遇到困难？",
+    "options": [],
+    "answer": "一级相变中序参量在共存线上跳变，有非零潜热，熵和体积发生不连续跳变，比热有限或有不连续；二级（连续）相变中序参量连续趋于零，潜热为零，熵与体积连续，比热（二阶导数）出现不连续或发散。临界点处涨落尺度发散、响应函数如比热、磁化率发散，潜热趋于零，上述“二阶导数有限跳变”的简单图像不再适用，需要用临界指数与普适类描述，Ehrenfest 分类只是临界点附近的粗分类或平均场近似下的图像。",
+    "hint": "从自由能对温度、压强的导数阶数看：一阶导数（熵、体积）不连续是一级，二阶导数不连续是二级；再想想临界点为什么涨落重要。",
+    "explanation": "一级相变的特征是热力学势的一阶导数（熵、体积）不连续，对应序参量跳变和潜热 $L=T\\Delta s$，如冰、水、水蒸气之间的相变。二级相变（更广义的连续相变）的一阶导数连续，序参量连续变为零（如铁磁—顺磁在 $T_c$ 处自发磁化消失），没有潜热；比热、磁化率、压缩率等二阶导数发散或出现跳变。Ehrenfest 分类假设相变发生在平衡态且可将自由能按温度展开；但在临界点附近，关联长度发散、涨落不再是小修正，平均场标度不成立，比热等呈幂律发散，因此需要用临界指数 $\\alpha,\\beta,\\gamma,\\nu$ 与标度假设、普适类来分类，而不能只数“几阶导数不连续”。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#5",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从两相化学势相等出发，推导单组分一级相变的 Clausius–Clapeyron 方程 $\\frac{dp}{dT}=\\frac{L}{T\\Delta v}$，其中 $L=T\\Delta s$ 为相变潜热，$\\Delta v$ 为两相摩尔（或单位质量）体积差。",
+    "options": [],
+    "answer": "沿共存曲线 $\\mu_\\alpha(T,p)=\\mu_\\beta(T,p)$。对 $T$ 微分，$d\\mu=-s\\,dT+v\\,dp$，得 $-s_\\alpha dT+v_\\alpha dp=-s_\\beta dT+v_\\beta dp$，所以 $dp/dT=(s_\\beta-s_\\alpha)/(v_\\beta-v_\\alpha)=\\Delta s/\\Delta v$；代入 $L=T\\Delta s$ 即得。",
+    "hint": "单组分化学势的微分 $d\\mu=-s\\,dT+v\\,dp$；两相化学势相等不是只在一点成立，而是沿整个共存曲线成立，所以要沿曲线微分。",
+    "explanation": "在 $T$-$p$ 图上，两相共存曲线由 $\\mu_\\alpha(T,p)=\\mu_\\beta(T,p)$ 决定。沿这条曲线对 $T$ 求导，两边的微分相等：$d\\mu_\\alpha=d\\mu_\\beta$。对单组分均匀相，$d\\mu=-s\\,dT+v\\,dp$（$s,v$ 为每粒子的熵和体积），因此 $-s_\\alpha dT+v_\\alpha dp=-s_\\beta dT+v_\\beta dp$，整理得 $dp/dT=(s_\\beta-s_\\alpha)/(v_\\beta-v_\\alpha)=\\Delta s/\\Delta v$。一级相变中 $\\Delta s\\ne0$，且 $L=T\\Delta s$（$\\Delta s$ 与 $L$ 取同一单位制），代入即得 Clausius–Clapeyron 方程。它表明共存曲线斜率由熵差与体积差的比决定；对气液共存，$\\Delta v>0$、$L>0$，所以 $dp/dT>0$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#1",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "统计物理的等概率假设（微正则系综的基本假设）是指：",
+    "options": [
+      "A. 能量、体积、粒子数固定的孤立系统处于平衡时，其所有可及微观态出现的概率相等",
+      "B. 每个微观态的概率正比于 $e^{-E_i/(k_BT)}$",
+      "C. 系统温度固定，能量可以任意涨落",
+      "D. 每个微观态的概率正比于 $e^{-(E_i-\\mu N_i)/(k_BT)}$"
+    ],
+    "answer": "A",
+    "hint": "区分微正则、正则、巨正则三种系综分别固定什么量；等概率假设针对的是孤立系统。",
+    "explanation": "微正则系综描述孤立系统，固定能量 $E$、体积 $V$、粒子数 $N$，基本假设是：平衡时所有与约束相容的可及微观态出现概率相等，即 $p_i=1/\\Omega(E,V,N)$。B 是正则系综的 Boltzmann 分布（固定 $T$，能量涨落），D 是巨正则分布（固定 $T,\\mu$，能量和粒子数可涨落）；C 描述的是正则系综而非孤立微正则系综。等概率假设是统计力学的基本公设，不能由经典力学单独推出。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#2",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 2,
+    "type": "short",
+    "question": "什么是 Gibbs 佯谬？为什么经典理想气体的配分函数要除以 $N!$？请结合熵的表达式说明。",
+    "options": [],
+    "answer": "若把同种理想气体分子当作可分辨粒子，配分函数 $Z=z^N$（不含 $N!$）会导致熵含有 $\\ln V$ 而不是 $\\ln(V/N)$，混合两份同种温度、同压强的气体时得到一个非零的 $N k_B\\ln2$ 的附加熵，这与“同种气体混合没有宏观变化”矛盾，即 Gibbs 佯谬。将相空间按 $N!$ 除（全同粒子不可分辨）得到 $Z=z^N/N!$，熵变为 Sackur–Tetrode 形式中的 $\\ln(V/N)$，广延性与可加性恢复，混合同种气体熵变为零。",
+    "hint": "比较 $S=Nk_B[\\ln V+\\dots]$ 与 $S=Nk_B[\\ln(V/N)+\\dots]$ 在把体积分别为 $V/2$、$V/2$ 的两份同种气体合并时的差别。",
+    "explanation": "若忽略粒子全同性，单粒子配分函数 $z\\propto V$，$N$ 粒子 $Z=z^N$，得到 $S=Nk_B[\\ln(V/\\lambda^3)+3/2]$。把同温度同压强的两份同种气体各 $N/2$ 粒子、各占 $V/2$ 合并为 $N$ 粒子占 $V$，初末态压强、温度不变，按上述表达式熵增加 $Nk_B\\ln2$，但物理上混合后没有任何不可逆变化，矛盾。除以 $N!$ 后 $Z=z^N/N!$，熵变为 $S=Nk_B[\\ln(V/(N\\lambda^3))+5/2]$（Sackur–Tetrode），只依赖强度量 $V/N$ 与 $T$，具有广延性且同种气体混合的熵变为零。量子力学中全同粒子的交换对称性为 $1/N!$ 提供了更深的微观基础。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#3",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个由 $N=100$ 个可分辨二能级粒子组成的孤立系统，每个粒子能量为 0 或 $\\varepsilon$。某宏观态中有 $n=10$ 个粒子处于上能级。求该宏观态的微观态数 $\\Omega$、熵 $S$，并估算对应的温度 $T$。",
+    "options": [],
+    "answer": "$\\Omega=\\binom{100}{10}\\approx1.73\\times10^{13}$，$S=k_B\\ln\\Omega\\approx30.1\\,k_B$；由 $1/T=(\\partial S/\\partial E)\\approx\\frac{k_B}{\\varepsilon}\\ln\\frac{100-n}{n}$ 得 $T\\approx\\frac{\\varepsilon}{k_B\\ln 9}\\approx0.455\\,\\varepsilon/k_B$。",
+    "hint": "微观态数为从 100 个粒子中选出 10 个在上能级的组合数；温度用 $1/T=\\partial S/\\partial E$，把能量变化 $\\varepsilon$ 与 $n$ 的差分联系起来。",
+    "explanation": "选出处于上能级的 10 个粒子有 Ω=C(100,10)≈1.73×10^13 种方式，于是 S=kB lnΩ≈30.1 kB。总能量 E=nε。用热力学极限下的导数近似：∂S/∂n=kB ln((N−n)/n)，∂E/∂n=ε，故 1/T≈(kB/ε)ln(90/10)=(kB/ε)ln9，T≈ε/(kB ln9)≈0.455 ε/kB。若改用一步有限差分 S(n+1)−S(n)=kB ln(90/11)，则约得 0.476 ε/kB；两者在 N→∞ 时趋于一致。这里 n=10 小于 N/2，温度为正。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#4",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "考虑一个与大热库接触、平均能量为 $U$ 的宏子系统。证明：在正则系综中，系统能量 $E$ 的最概然值与微正则系综给出的能量相同，且能量的相对涨落随粒子数按 $N^{-1/2}$ 衰减，从而说明大数极限下微正则与正则系综等价。",
+    "options": [],
+    "answer": "取 $E$ 附近能量壳层概率 $P(E)\\propto\\Omega(E)e^{-\\beta E}$。令 $\\ln P=\\ln\\Omega(E)-\\beta E+\\mathrm{const}$，极值条件 $\\partial\\ln\\Omega/\\partial E=\\beta=1/(k_BT)$ 与微正则温度定义一致。展开到二阶得高斯分布，方差 $\\sigma_E^2=k_BT^2C_V$，而 $C_V$、$U$ 均为广延量，故 $\\sigma_E/U\\sim N^{-1/2}\\to0$，能量集中在 $U$ 附近，正则平均值与微正则能量相等，两种系综热力学极限下等价。",
+    "hint": "把热库与系统的乘积态数写成 $\\Omega_{\\rm tot}(E_{\\rm tot}-E)\\Omega_{\\rm sys}(E)$，对 $E$ 求极值；二阶导数用 $\\partial^2\\ln\\Omega/\\partial E^2=-1/(k_BT^2C_V)$。",
+    "explanation": "系统与热库总能量固定、总微观态数由 $\\Omega_{\\rm tot}\\propto\\Omega(E)\\Omega_{\\rm res}(E_{\\rm tot}-E)$ 给出。热库很大，其熵展开 $\\ln\\Omega_{\\rm res}\\approx\\ln\\Omega_{\\rm res}(E_{\\rm tot})-\\beta E$，于是 $P(E)\\propto\\Omega(E)e^{-\\beta E}$，其中 $\\beta$ 由热库温度决定。对 $\\ln P$ 求极值：$\\partial\\ln\\Omega/\\partial E-\\beta=0$，即 $1/(k_BT)=1/(k_BT_{\\rm res})$，最概然能量与微正则系综定义的温度一致；展开到二阶，利用 $\\partial^2\\ln\\Omega/\\partial E^2=-1/(k_BT^2C_V)$（来源于 $C_V>0$），得到 $P(E)\\propto\\exp[-(E-U)^2/(2k_BT^2C_V)]$，方差 $\\sigma_E^2=k_BT^2C_V$。对于 $N$ 个粒子的广延系统，$U\\propto N$、$C_V\\propto N$，故 $\\sigma_E/U\\propto N^{1/2}/N=N^{-1/2}\\to0$，能量分布越来越窄，平均能量即微正则能量；因此两者给出相同的热力学量。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#5",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "等概率假设与各态历经假设是一回事吗？请说明二者的内容、关系，以及在什么条件下“时间平均等于系综平均”可以作为统计力学的基础。",
+    "options": [],
+    "answer": "不是一回事。等概率假设是系综理论的公设：孤立平衡系统所有可及微观态等概率，决定了微正则平均；各态历经假设是关于动力学的陈述：足够长时间内，一条典型轨道的平均等于相空间系综平均。各态历经性可以为等概率分布提供动力学上的合理性（如果轨道遍历能量面），但并非等概率假设的必要条件，也不是对所有系统都严格成立（如可积系统、玻璃态有非遍历行为）；统计力学在平衡态下通常直接采用等概率公设，而不必先证明各态历经。",
+    "hint": "区分“分布是均匀的”（系综）与“时间上会走过所有态”（动力学）；想一想可积系统为什么不能各态历经。",
+    "explanation": "等概率假设（equal a priori probability）属于统计力学的基本假设：对处于平衡的孤立系统，在给定 $E,V,N$ 下所有可及微观态出现概率相等，由此定义微正则系综与熵 $S=k_B\\ln\\Omega$。各态历经假设（ergodic hypothesis）则是动力学命题：在足够长时间（趋于无穷）内，典型轨道的运动可以任意接近能量面上所有点，从而时间平均等于相应的相空间平均。若系统各态历经且动力学保测度，则长期轨道分布会遍历均匀测度，这为等概率假设提供了动力学解释；但许多实际系统并不满足（可积系统存在运动积分，玻璃、非遍历体系会停留在子空间），统计力学仍可通过“平衡系综描述可重复实验的平均”来使用等概率假设，而不依赖各态历经的逐系统证明。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#1",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对正则系综，配分函数为 $Z=\\sum_i e^{-\\beta E_i}$。下列关系正确的是：",
+    "options": [
+      "A. $U=-\\partial\\ln Z/\\partial\\beta$，$F=-k_BT\\ln Z$",
+      "B. $U=+\\partial\\ln Z/\\partial\\beta$，$F=+k_BT\\ln Z$",
+      "C. $F=-k_BT\\ln Z$，$S=k_B(\\ln Z-\\beta U)$",
+      "D. $p=-k_BT(\\partial\\ln Z/\\partial V)_T$，$S=k_B(\\ln Z+\\beta U)$"
+    ],
+    "answer": "A",
+    "hint": "由 $p_i=e^{-\\beta E_i}/Z$ 计算 $\\langle E\\rangle$；再回忆 $F=-k_BT\\ln Z$ 与 $S=k_B(\\ln Z+\\beta U)$。",
+    "explanation": "由 $\\langle E\\rangle=\\sum_i E_i e^{-\\beta E_i}/Z=-\\partial\\ln Z/\\partial\\beta$，得 $U=-\\partial\\ln Z/\\partial\\beta$；又 $F=-k_BT\\ln Z$，所以 A 正确。熵为 $S=k_B(\\ln Z+\\beta U)$，选项 C 的最后一项符号错（写成 $\\ln Z-\\beta U$）；B 的 $U$ 与 $F$ 符号都错；D 的熵表达式 $S=k_B(\\ln Z+\\beta U)$ 正确，但压强应为 $p=+k_BT(\\partial\\ln Z/\\partial V)_T$，D 中多了负号，故不能选。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#2",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出巨配分函数 $\\Xi$ 与正则配分函数 $Z_N$ 的关系，并说明为什么对于经典理想气体 $pV=k_BT\\ln\\Xi$（即 $\\Omega=-pV$）。",
+    "options": [],
+    "answer": "$\\Xi(\\mu,V,T)=\\sum_{N=0}^{\\infty}e^{\\beta\\mu N}Z_N$，巨势 $\\Omega=-k_BT\\ln\\Xi$。对理想气体 $Z_N=z^N/N!$（$z=V/\\lambda^3$），故 $\\Xi=\\exp(z e^{\\beta\\mu})$，$\\ln\\Xi=z e^{\\beta\\mu}$；由 $p=k_BT(\\partial\\ln\\Xi/\\partial V)_{T,\\mu}=k_BT z e^{\\beta\\mu}/V$，得 $\\ln\\Xi=pV/(k_BT)$，所以 $\\Omega=-pV$。",
+    "hint": "巨配分函数是对 $N$ 的求和；理想气体的 $Z_N$ 可写成单粒子配分函数的 $N$ 次方除以 $N!$，再用指数函数的级数。",
+    "explanation": "巨正则系综允许粒子数涨落，分布为 $p_{N,i}=e^{-\\beta(E_i-\\mu N)}/\\Xi$，配分函数 $\\Xi=\\sum_N\\sum_i e^{-\\beta E_i}e^{\\beta\\mu N}=\\sum_N e^{\\beta\\mu N}Z_N$。巨势 $\\Omega=-k_BT\\ln\\Xi$，而热力学中 $\\Omega=U-TS-\\mu N=-pV$，所以 $\\ln\\Xi=pV/(k_BT)$。对经典理想气体，$Z_N=(V/\\lambda^3)^N/N!$，求和得 $\\Xi=\\exp(V e^{\\beta\\mu}/\\lambda^3)$，因此 $\\ln\\Xi=V e^{\\beta\\mu}/\\lambda^3$；偏导 $k_BT\\partial\\ln\\Xi/\\partial V=k_BT e^{\\beta\\mu}/\\lambda^3=p$，正好是理想气体状态方程。其中 $\\mu$ 控制平均粒子数：$\\langle N\\rangle=k_BT\\partial\\ln\\Xi/\\partial\\mu=V e^{\\beta\\mu}/\\lambda^3$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#3",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个可分辨的两能级系统，能级为 0 与 $\\varepsilon$，与温度 $T$ 的热库平衡。写出配分函数、平均能量、定容热容，并讨论 $T\\to0$ 与 $T\\to\\infty$ 的极限。",
+    "options": [],
+    "answer": "$Z=1+e^{-\\beta\\varepsilon}$，$U=\\varepsilon/(e^{\\beta\\varepsilon}+1)$，$C_V=k_B(\\beta\\varepsilon)^2e^{\\beta\\varepsilon}/(e^{\\beta\\varepsilon}+1)^2$；$T\\to0$ 时 $U\\to0$、$C_V\\to0$；$T\\to\\infty$ 时 $U\\to\\varepsilon/2$、$C_V\\to0$。",
+    "hint": "用 $Z=1+e^{-\\beta\\varepsilon}$，$U=\\varepsilon e^{-\\beta\\varepsilon}/Z$；热容由 $C_V=\\partial U/\\partial T$ 或 $C_V=\\langle(\\Delta E)^2\\rangle/(k_BT^2)$，两步可互相校验。",
+    "explanation": "单粒子配分函数 $Z=1+e^{-\\beta\\varepsilon}$。上能级占据概率 $p_1=e^{-\\beta\\varepsilon}/(1+e^{-\\beta\\varepsilon})=1/(e^{\\beta\\varepsilon}+1)$，所以 $U=\\varepsilon p_1=\\varepsilon/(e^{\\beta\\varepsilon}+1)$。对 $T$ 求导：$C_V=\\partial U/\\partial T=k_B(\\beta\\varepsilon)^2 e^{\\beta\\varepsilon}/(e^{\\beta\\varepsilon}+1)^2$（也可由涨落公式得到）。低温 $\\beta\\varepsilon\\to\\infty$，上能级几乎不可及，$U\\approx\\varepsilon e^{-\\beta\\varepsilon}\\to0$，$C_V\\to0$（能隙使激发冻结）；高温 $\\beta\\varepsilon\\to0$，两能级几乎等占据，$U\\to\\varepsilon/2$，热容曲线在 $\\beta\\varepsilon\\sim2.4$ 附近有 Schottky 峰，随后 $C_V\\to0$。注意 $C_V$ 在 $T\\to\\infty$ 也趋于零，这不是经典能均分的结果，因为系统只有两个有限能级。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#4",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么说“系综等价”只在热力学极限下严格成立？对于单个小系统（如量子点、单个分子）正则系综中能量涨落不可忽略，这会对温度等热力学量的定义带来什么限制？",
+    "options": [],
+    "answer": "正则系综中能量方差 $\\langle(\\Delta E)^2\\rangle=k_BT^2C_V$，相对涨落 $\\sigma_E/U\\sim1/\\sqrt N$；$N$ 大时能量分布极窄，正则系综与微正则系综在热力学极限下有相同的热力学量和状态方程，称为系综等价。对小系统 $N$ 小，相对涨落大，能量并不集中，正则系综描述的是与大热库耦合后能量可涨落的分布，不再等同于固定能量的孤立系统；温度仍是热库参数而非小系统自身的确定量，需要区分“热库温度”与系统内能对应的有效温度，并考虑有限尺寸修正或使用更一般的系综。",
+    "hint": "从 $C_V=\\langle(\\Delta E)^2\\rangle/(k_BT^2)$ 看相对涨落如何随 $N$ 标度；再想想“温度”在正则系综中是外部参数还是随机变量的函数。",
+    "explanation": "对正则系综，能量涨落由 $C_V=\\langle(\\Delta E)^2\\rangle/(k_BT^2)$ 给出，即 $\\sigma_E=T\\sqrt{k_BC_V}$。广延量 $C_V\\propto N$、$U\\propto N$，所以 $\\sigma_E/U\\propto1/\\sqrt N$；当 $N\\to\\infty$ 时能量分布集中在平均能量附近，宏观上等价于固定能量的微正则系综（等价性还要求短程作用、粒子数大等条件）。对小系统，$N$ 很小，能量涨落比例大，单个正则系综的实现与孤立系统的固定能量状态差别显著，所谓“温度”是热库给定的参数；若要从系统内部定义温度，需对能量分布的峰值或微正则熵导数来定义，且存在有限尺寸修正。此时系综平均与单次测量差别大，实验上需通过重复准备/测量并按分布平均来比较理论。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#5",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从正则分布 $p_i=e^{-\\beta E_i}/Z$ 出发，证明 $C_V=\\langle(\\Delta E)^2\\rangle/(k_BT^2)$，并由此说明该方差表达式如何体现了热容与能量涨落之间的联系。",
+    "options": [],
+    "answer": "由 $U=\\langle E\\rangle=\\sum_i E_i e^{-\\beta E_i}/Z$，对 $\\beta$ 求导得 $\\partial U/\\partial\\beta=-\\langle E^2\\rangle+\\langle E\\rangle^2=-\\langle(\\Delta E)^2\\rangle$。又 $\\partial U/\\partial T=C_V$，且 $d\\beta/dT=-1/(k_BT^2)$，所以 $C_V=(\\partial U/\\partial\\beta)(d\\beta/dT)=\\langle(\\Delta E)^2\\rangle/(k_BT^2)$。",
+    "hint": "方法一：对 $U=\\langle E\\rangle$ 关于 $\\beta$ 求导，注意 $Z$ 也依赖 $\\beta$；方法二：用 $Z$ 的二阶导数 $\\partial^2\\ln Z/\\partial\\beta^2=\\langle(\\Delta E)^2\\rangle$。",
+    "explanation": "由 $p_i=e^{-\\beta E_i}/Z$，$U=\\langle E\\rangle=(1/Z)\\sum_i E_i e^{-\\beta E_i}$。对 $\\beta$ 求导：$\\partial U/\\partial\\beta=(1/Z)\\sum_i(-E_i^2)e^{-\\beta E_i}-(1/Z^2)(\\sum_iE_i e^{-\\beta E_i})(\\sum_i(-E_i)e^{-\\beta E_i})=-\\langle E^2\\rangle+\\langle E\\rangle^2=-\\langle(\\Delta E)^2\\rangle$。另一方面 $\\partial U/\\partial T=C_V$，且 $\\beta=1/(k_BT)$，$d\\beta/dT=-1/(k_BT^2)$，故 $C_V=(\\partial U/\\partial\\beta)(d\\beta/dT)=\\langle(\\Delta E)^2\\rangle/(k_BT^2)>0$。这个恒等式把热力学响应（热容）与微观统计量的涨落联系起来，是涨落–耗散关系在平衡统计中最简单的例子；它也直接说明 $C_V$ 必为正（能量方差非负），以及大系统中相对涨落随 $N$ 减小。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#1",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "光子气体的化学势 $\\mu$ 取零，其根本原因是：",
+    "options": [
+      "A. 光子是费米子",
+      "B. 光子数不守恒，可由壁面吸收或发射",
+      "C. 光子的静质量为零导致温度为零",
+      "D. 光子服从经典 Maxwell–Boltzmann 分布"
+    ],
+    "answer": "B",
+    "hint": "化学势是增加一个粒子所需自由能；对于可以被器壁吸收或放出的粒子，其数目不是独立约束。",
+    "explanation": "化学势 $\\mu$ 定义粒子数变化时的自由能变化；若粒子可由空腔壁吸收、发射，粒子的总数并不守恒，系统会自动调整到使自由能极小的光子数，满足 $\\partial F/\\partial N=0$，因此 $\\mu=0$。光子是玻色子（A 错），其分布为 Planck 分布（Bose–Einstein 形式但 $\\mu=0$），不是经典的 Maxwell–Boltzmann 分布，且静质量为零与温度无关（C、D 错）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#2",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 2,
+    "type": "short",
+    "question": "金属中的自由电子在室温（300 K）下常被说成“高度简并”，尽管温度远高于 0 K。请用判据 $n\\lambda^3$ 解释其含义，并估算室温下电子的 $\\lambda$ 与 $n\\lambda^3$ 的数量级。",
+    "options": [],
+    "answer": "热德布罗意波长 $\\lambda=h/\\sqrt{2\\pi m k_BT}$；当 $n\\lambda^3\\gg1$ 时，粒子间距离远小于热波长，波包显著重叠，必须使用量子统计。金属电子 $n\\sim8.5\\times10^{28}\\ \\mathrm{m^{-3}}$，300 K 时 $\\lambda\\approx4.3\\ \\mathrm{nm}$，$n\\lambda^3\\approx6.8\\times10^{3}\\gg1$，故高度简并；且 $T_F\\sim8\\times10^4\\ \\mathrm{K}\\gg300\\ \\mathrm{K}$，只有费米面附近 $k_BT$ 范围内的电子参与热激发。",
+    "hint": "$\\lambda\\approx h/\\sqrt{2\\pi m k_BT}$；先算电子的 $\\lambda$，再乘数密度。",
+    "explanation": "粒子的热德布罗意波长 $\\lambda=h/\\sqrt{2\\pi mk_BT}$。经典统计可用的条件是 $n\\lambda^3\\ll1$（平均每个热波包内远少于一个粒子）；$n\\lambda^3\\gtrsim1$ 时必须考虑全同性导致的量子统计。金属中自由电子 $n\\approx8.5\\times10^{28}\\ \\mathrm{m^{-3}}$，取 $m=9.11\\times10^{-31}\\ \\mathrm{kg}$，300 K 时 $\\lambda\\approx h/\\sqrt{2\\pi m k_BT}\\approx4.3\\times10^{-9}\\ \\mathrm{m}$，$\\lambda^3\\approx8.0\\times10^{-26}\\ \\mathrm{m^3}$，所以 $n\\lambda^3\\approx6.8\\times10^{3}\\gg1$；同量级地，费米温度 $T_F=\\varepsilon_F/k_B\\approx8.2\\times10^4\\ \\mathrm{K}$，远高于 300 K，电子气高度简并。热容因此只来自费米面附近约 $k_BT/\\varepsilon_F$ 比例的电子，电子热容很小且线性于 $T$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#3",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "已知铜中自由电子的数密度约为 $n=8.5\\times10^{28}\\ \\mathrm{m^{-3}}$，单个电子质量 $m=9.11\\times10^{-31}\\ \\mathrm{kg}$。求费米波矢 $k_F$、费米能 $\\varepsilon_F$（用 eV 表示）与费米温度 $T_F$。",
+    "options": [],
+    "answer": "$k_F=(3\\pi^2n)^{1/3}\\approx1.36\\times10^{10}\\ \\mathrm{m^{-1}}$，$\\varepsilon_F=\\hbar^2k_F^2/(2m)\\approx7.05\\ \\mathrm{eV}$，$T_F=\\varepsilon_F/k_B\\approx8.2\\times10^4\\ \\mathrm{K}$。",
+    "hint": "三维自由电子气 $k_F=(3\\pi^2 n)^{1/3}$；$\\varepsilon_F=\\hbar^2k_F^2/(2m)$；$T_F=\\varepsilon_F/k_B$。注意 $1\\ \\mathrm{eV}=1.602\\times10^{-19}\\ \\mathrm{J}$。",
+    "explanation": "对三维自由电子气（每个空间轨道允许两个自旋），动量空间中的态密度为 $V/(2\\pi\\hbar)^3$，自旋求和后 $k_F=(3\\pi^2n)^{1/3}$：$3\\pi^2\\times8.5\\times10^{28}\\approx2.517\\times10^{30}\\ \\mathrm{m^{-3}}$，开立方得 $k_F\\approx1.36\\times10^{10}\\ \\mathrm{m^{-1}}$。于是 $\\varepsilon_F=\\hbar^2k_F^2/(2m)=(1.055\\times10^{-34})^2(1.36\\times10^{10})^2/(2\\times9.11\\times10^{-31})\\approx1.13\\times10^{-18}\\ \\mathrm{J}\\approx7.05\\ \\mathrm{eV}$。$T_F=\\varepsilon_F/k_B=1.13\\times10^{-18}/(1.381\\times10^{-23})\\approx8.18\\times10^4\\ \\mathrm{K}$。该温度远高于室温，说明铜中电子气高度简并；注意 $k_F$ 由数密度唯一决定，与温度无关。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#4",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从巨正则系综出发，证明单个能量为 $\\varepsilon$ 的费米子能级上的平均占据数为 $f(\\varepsilon)=1/(e^{\\beta(\\varepsilon-\\mu)}+1)$。",
+    "options": [],
+    "answer": "费米子单态能级只能有 $n=0,1$ 两个占据数。单能级巨配分函数 $\\xi=\\sum_{n=0}^1 e^{-\\beta(\\varepsilon-\\mu)n}=1+e^{-\\beta(\\varepsilon-\\mu)}$；平均占据数 $\\langle n\\rangle=(1/\\xi)\\sum_n n e^{-\\beta(\\varepsilon-\\mu)n}=[1+e^{\\beta(\\varepsilon-\\mu)}]^{-1}$，即 Fermi–Dirac 分布。",
+    "hint": "关键在于泡利不相容原理把每个能级的占据数限制为 $n=0,1$；对 $n$ 求和只保留两项，再求平均值。",
+    "explanation": "费米子遵从泡利不相容原理，量子态（含自旋等量子数）的占据数只能是 0 或 1。对一个能量为 $\\varepsilon$ 的单粒子能级，巨正则权重为 $e^{-\\beta(\\varepsilon-\\mu)n}$，故单能级巨配分函数 $\\xi=1+e^{-\\beta(\\varepsilon-\\mu)}$。平均占据数 $\\langle n\\rangle=\\sum_{n=0}^1 n\\,e^{-\\beta(\\varepsilon-\\mu)n}/\\xi=e^{-\\beta(\\varepsilon-\\mu)}/[1+e^{-\\beta(\\varepsilon-\\mu)}]=1/[e^{\\beta(\\varepsilon-\\mu)}+1]$。这给出 Fermi–Dirac 分布：$\\varepsilon\\ll\\mu$ 时 $\\langle n\\rangle\\to1$，$\\varepsilon\\gg\\mu$ 时指数衰减；$T\\to0$ 时成为阶跃函数，$\\mu(T=0)=\\varepsilon_F$。若把占据数改为 $n=0,1,2,\\dots$ 并对玻色子求和，则得到 Bose–Einstein 分布。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#5",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "比较玻色–爱因斯坦凝聚与费米简并压：为什么理想玻色气体在低温下可以发生宏观占据，而费米气体即使在 $T=0$ 仍有非零压强？光子为什么不会发生玻色–爱因斯坦凝聚？",
+    "options": [],
+    "answer": "玻色子不受泡利限制，可以大量占据同一最低能级；当 $n\\lambda^3\\gtrsim\\zeta(3/2)$ 时，$\\mu\\to0^-$，基态宏观占据出现，即 BEC。费米子每个单粒子态只能占据一个，$T=0$ 时从最低能级填到 $\\varepsilon_F$，形成有限动量的费米海，简并压 $p\\propto n^{5/3}$ 不为零。光子是玻色子但粒子数不守恒，其平衡分布由 $\\mu=0$ 固定，光子数随温度自动调整，不能通过“增加基态粒子数”降低自由能，因此不发生常规 BEC。",
+    "hint": "抓住三件事：占据数是否受泡利限制、粒子数是否守恒、化学势在凝聚时趋向哪个值（光子 $\\mu=0$ 固定）。",
+    "explanation": "对理想玻色气体，基态能级 $\\varepsilon_0=0$ 的占据数为 $1/(e^{-\\beta\\mu}-1)$。当温度降低、粒子数固定时，化学势被推高到 $\\mu\\to0^-$（不能超过最低能级，否则占据数发散），基态占据数变为宏观量，剩余粒子分布在激发态中，形成 Bose–Einstein 凝聚；凝聚条件由 $n\\lambda^3=\\zeta(3/2)$ 决定。费米子则因每个量子态至多容纳一个粒子，$T=0$ 时填满动量空间中半径为 $k_F$ 的球，$p\\propto n^{5/3}$ 的简并压来自泡利排斥与不确定性原理，即使在 $T=0$ 也不为零。光子虽然也是玻色子，但空腔壁可吸收和发射光子，光子数不守恒，平衡时 $\\mu=0$；此时分布 $1/(e^{\\beta\\varepsilon}-1)$ 对任意温度都只给出有限的光子数，系统通过改变光子总数而非宏观占据基态来响应温度，所以没有常规 BEC。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#1",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于连续相变的普适性，下列说法正确的是：",
+    "options": [
+      "A. 临界指数依赖于材料的具体化学组成和微观晶格结构",
+      "B. 临界指数只依赖于空间维数、序参量对称性和相互作用程，与微观细节无关",
+      "C. 三维中所有连续相变的临界指数都相同",
+      "D. 平均场临界指数在二维和三维中都与实验精确符合"
+    ],
+    "answer": "B",
+    "hint": "普适性的核心是把微观细节“粗粒化”掉；不同系统若属于同一普适类，临界指数相同。",
+    "explanation": "普适性来源于临界点附近关联长度发散：系统的临界行为由大尺度涨落决定，短期相互作用细节被粗粒化，临界指数只取决于空间维数 $d$、序参量的对称性（如标量 Ising、矢量 Heisenberg、复序参量）和相互作用程等少数因素，A 错、B 对。三维中不同对称性的系统属于不同普适类，临界指数不同，C 错。平均场理论给出 $\\beta=1/2$、$\\gamma=1$、$\\delta=3$，只在 $d>4$ 的上临界维度以上或长程相互作用时精确，在 $d=2,3$ 与实验/精确解不符，D 错。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#2",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 2,
+    "type": "short",
+    "question": "什么是序参量？以 Ising 模型为例，说明零外场下序参量在临界温度上下如何行为，以及临界指数 $\\beta$ 的含义。",
+    "options": [],
+    "answer": "序参量是区分有序相与无序相的物理量；Ising 模型取平均磁化强度 $m=\\langle\\sigma_i\\rangle$（或自发磁化）。有限系统零场下严格 $\\langle m\\rangle=0$，但取热力学极限后，在 $T>T_c$ 有序相消失，$T<T_c$ 出现自发对称破缺 $m\\to\\pm m_0$，零场极限下 $m_0\\propto(T_c-T)^\\beta$；$\\beta$ 为临界指数。",
+    "hint": "注意有限尺寸与热力学极限的区别：零外场时有限系统磁化平均为零，但可以取 $|m|$ 的期望或先取 $N\\to\\infty$。",
+    "explanation": "序参量在无序相为零、有序相非零。对 Ising 模型（哈密顿量 $H=-J\\sum_{\\langle ij\\rangle}\\sigma_i\\sigma_j$，$\\sigma_i=\\pm1$），序参量是平均磁化 $m=N^{-1}\\sum_i\\langle\\sigma_i\\rangle$。有限系统在 $h=0$ 时因 $Z_2$ 对称性 $\\langle m\\rangle=0$，但 $N\\to\\infty$ 的热力学极限下可发生自发对称破缺：$T>T_c$ 时 $m=0$，$T<T_c$ 时 $m\\to\\pm m_0$，$m_0\\propto(-t)^\\beta$，$t=(T-T_c)/T_c$。临界指数 $\\beta$ 描述序参量趋于零的幂律；二维 Ising 的 $\\beta=1/8$，平均场理论给 $\\beta=1/2$，三维 Ising 约 $0.326$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#3",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Landau 自由能取 $f(m)=aT m^2+bm^4-hm$（$a,b>0$，$T$ 为约化温度参数，$h$ 为外场；这里仅讨论 $h=0$ 的零场极限）。求 $T>0$ 时的平衡序参量，以及在 $T<0$ 时自发序参量和零场磁化率 $\\chi=(\\partial m/\\partial h)_{h=0}$（$T>0$ 与 $T<0$ 分别讨论）。",
+    "options": [],
+    "answer": "$T>0$：$m=0$；$T<0$：$m=\\pm\\sqrt{a|T|/(2b)}$（取绝对值 $\\sqrt{-aT/(2b)}$）。$T>0$ 时 $\\chi=1/(2aT)$，$T<0$ 时 $\\chi=1/(4a|T|)$。",
+    "hint": "对 $m$ 求导：$2aTm+4bm^3-h=0$；$m=0$ 时用 $2aT+12bm^2$ 作为分母求 $\\partial m/\\partial h$。",
+    "explanation": "极小条件 $\\partial f/\\partial m=2aTm+4bm^3-h=0$。零场 $h=0$：$T>0$ 时 $m=0$ 是唯一极小；$T<0$ 时 $m\\ne0$ 的解为 $m^2=-aT/(2b)=a|T|/(2b)$，即 $m=\\pm\\sqrt{a|T|/(2b)}$，对应 $\\beta=1/2$，$m=0$ 此时变为不稳定极大。加外场 $h$，由 $2aTm+4bm^3=h$ 求导：$(2aT+12bm^2)(\\partial m/\\partial h)=1$。$T>0$ 在 $m=0$ 处 $\\chi=1/(2aT)$；$T<0$ 代入 $m^2=a|T|/(2b)$，$2aT+12b\\,a|T|/(2b)=-2a|T|+6a|T|=4a|T|$，故 $\\chi=1/(4a|T|)$。这里 $\\chi\\propto|T|^{-\\gamma}$ 给出 $\\gamma=1$，与平均场一致；注意 $T=0$ 附近平均场发散，但实际临界行为依赖涨落。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#4",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么一维短程 Ising 模型在任意有限温度下都没有相变，而二维 Ising 模型存在相变？平均场理论为什么在高维（$d>4$）更可能准确，却在低维失效？请结合序参量、畴壁和涨落说明。",
+    "options": [],
+    "answer": "一维短程 Ising 模型中，翻转一段自旋形成两个畴壁只需有限能量 $\\Delta E$，但畴壁位置有 O(N) 种选择，熵增益 $k_B\\ln N$ 在任意 $T>0$ 都压倒能量代价，因此长程序被破坏、$T_c=0$。二维 Ising 中畴壁是一维线，形成长度为 $L$ 的畴壁需 $\\propto L$ 的能量，熵增益只 $\\propto\\ln L$，故在低温有序，$T_c=2J/(k_B\\ln(1+\\sqrt2))\\approx2.269J/k_B$。平均场忽略涨落，把自旋感受的场替换为平均场；其 Ginzburg 判据表明涨落在高维短程相互作用下相对较小（$d>4$ 时平均场指数精确），低维时涨落重要、平均场失效。",
+    "hint": "数一数畴壁的能量与熵：一维翻一段只需两个壁、壁的位置有 O(N) 种；二维畴壁长度和能量线性增长；再联系 Ginzburg 上临界维度 $d_c=4$。",
+    "explanation": "一维 Ising 的基态是全上或全下；在零外场中翻转 $N$ 个自旋中的一段，只需付出两个畴壁的能量约 $4J$（每个壁 $2J$），而这段自旋的起点有 $O(N)$ 种选择，因此代价是有限的能量、收益是 $k_B\\ln N$ 的熵。任意 $T>0$ 时 $T\\ln N$ 总能超过 $4J$，所以没有长程序，$T_c=0$。二维时，畴壁是连接边界的线，长度为 $L$ 的壁能量 $\\sim2JL$，熵增益仅正比于 $\\ln(\\text{可能形状数})\\sim\\ln L$ 或 $\\ln N$，低温下能量压缩熵，故存在有限温相变；Onsager 精确解给出 $k_BT_c=2J/\\ln(1+\\sqrt2)$。平均场理论把每个自旋的邻居替换为平均磁化产生的“分子场”，忽略了关联与涨落；Ginzburg 判据比较热涨落与平均场序参量，发现在上临界维度 $d_c=4$ 以上（短程作用）涨落相对小，平均场临界指数精确；$d<4$ 时临界点附近涨落发散并改变临界指数（如二维 Ising 的 $\\beta=1/8$ 而非 $1/2$），平均场失效。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#5",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设临界点附近的奇异自由能密度（每个自旋）满足标度形式 $f_s(t,h)=|t|^{2-\\alpha}\\Phi\\!\\left(h/|t|^{\\beta\\delta}\\right)$（$t=(T-T_c)/T_c$）。由 $m=-\\partial f_s/\\partial h$、$\\chi=\\partial m/\\partial h$ 推出 Rushbrooke 标度关系 $\\alpha+2\\beta+\\gamma=2$。",
+    "options": [],
+    "answer": "由 $m=-|t|^{2-\\alpha-\\beta\\delta}\\Phi'(x)$，$x=h/|t|^{\\beta\\delta}$。令 $h\\to0$，$T<T_c$ 时 $m\\sim|t|^\\beta$ 给出 $2-\\alpha=\\beta(\\delta+1)$；再由 $\\chi=|t|^{2-\\alpha-2\\beta\\delta}\\Phi''(0)\\sim|t|^{-\\gamma}$ 得 $\\gamma=2\\beta\\delta-(2-\\alpha)=\\beta(\\delta-1)$。于是 $\\alpha+2\\beta+\\gamma=2$。",
+    "hint": "对 $f_s$ 先求一次导数得 $m$，再求一次得 $\\chi$；注意标度函数的自变量 $x=h/|t|^{\\beta\\delta}$。由 $t<0$、$h\\to0$ 时 $m\\sim|t|^\\beta$ 确定 $2-\\alpha$ 与 $\\beta,\\delta$ 的关系，再由 $\\chi\\sim|t|^{-\\gamma}$ 确定 $\\gamma$，最后消去 $\\delta$。",
+    "explanation": "由 $f_s=|t|^{2-\\alpha}\\Phi(x)$，$x=h/|t|^{\\beta\\delta}$，逐次求导：$m=-\\partial f_s/\\partial h=-|t|^{2-\\alpha-\\beta\\delta}\\Phi'(x)$；$\\chi=\\partial m/\\partial h=-|t|^{2-\\alpha-2\\beta\\delta}\\Phi''(x)$。要得到 $t<0$、$h\\to0$ 的 $m\\sim|t|^{\\beta}$，必须有 $2-\\alpha-\\beta\\delta=\\beta$，即 $2-\\alpha=\\beta(\\delta+1)$，于是 $2-\\alpha-2\\beta\\delta=\\beta-\\beta\\delta=-\\beta(\\delta-1)$，故 $\\chi\\sim|t|^{-\\gamma}$ 给出 $\\gamma=\\beta(\\delta-1)$。将其代入：$\\alpha+2\\beta+\\gamma=\\alpha+2\\beta+\\beta\\delta-\\beta=\\alpha+\\beta(\\delta+1)=\\alpha+(2-\\alpha)=2$。这里 $\\Phi''(0)$ 有限（非零）的假设对应 $\\chi$ 的系数；如果标度函数在某处有奇性，仍由匹配指数得到同一关系。该推导就是标度假设与临界指数定义结合的直接结果；类似地可推出 Widom 关系 $\\gamma=\\beta(\\delta-1)$ 与其他标度关系，但后者的“同位”推导需注意独立假设的选择。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#1",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 Boltzmann 输运方程的 H 定理中，$dH/dt=0$ 的充分必要条件（在分子混沌假设下）是：",
+    "options": [
+      "A. 分布函数任意，只要外场为零",
+      "B. 对每一对碰撞，碰撞前后分布满足 $f'f_2'=ff_2$，等价于细致平衡，解为 Maxwell–Boltzmann 分布",
+      "C. 系统处于任意稳态，不要求细致平衡",
+      "D. 碰撞截面为零"
+    ],
+    "answer": "B",
+    "hint": "回顾 $dH/dt$ 被写成 $(f'f_2'-ff_2)\\ln(ff_2/f'f_2')$ 的积分，它恒非正；等号条件是什么？",
+    "explanation": "在分子混沌近似下，Boltzmann 碰撞项使 $dH/dt=(1/4)\\int\\dots(f'f_2'-ff_2)\\ln(ff_2/f'f_2')\\,d^3p_1d^3p_2d\\Omega\\le0$。被积函数形如 $(x-y)\\ln(y/x)\\le0$（$x=ff_2$，$y=f'f_2'$），等号当且仅当 $x=y$，即 $f'f_2'=ff_2$。对所有碰撞成立就是细致平衡；取对数知 $\\ln f$ 是碰撞守恒量（1、动量、能量）的线性组合，故 $f$ 为 Maxwell–Boltzmann 分布。A 错（任意分布 $H$ 通常下降），C 错（稳态可以偏离平衡、无细致平衡，H 仍可能下降或不变仅在特殊情形），D 错（无碰撞时 $H$ 不变但不是热平衡的充分条件）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#2",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出涨落–耗散定理的一个经典形式，并以 Johnson–Nyquist 噪声为例说明：为什么电阻 $R$ 越大，电压噪声越大？这种噪声是否意味着平衡系统在“对外做功”？",
+    "options": [],
+    "answer": "经典涨落–耗散定理：平衡涨落谱与响应函数的耗散部分满足 $S_{AA}(\\omega)=2k_BT\\,\\chi''_{AA}(\\omega)/\\omega$（常数因子依赖傅里叶约定）；对电阻两端电压噪声的单边谱为 $S_V=4k_BTR$，电阻越大耗散越强，与之共轭的电压涨落也越大。噪声是平衡热涨落，不是对外做宏观功；它源于载流子热运动，统计平均的净功率为零。",
+    "hint": "FDT 把“平衡关联/噪声”与“耗散系数（如电阻、阻尼）”联系起来；电阻是耗散，噪声谱与 $R$ 成正比；注意平均功率与瞬时涨落的区别。",
+    "explanation": "经典 FDT 把平衡涨落谱 $S_{AA}(\\omega)$（关联函数的傅里叶变换）与线性响应函数的虚部（耗散）联系起来，$S_{AA}(\\omega)=(2k_BT/\\omega)\\chi''_{AA}(\\omega)$（不同归一化差因子）。其含义是：耗散越强，热噪声越大。Johnson–Nyquist 噪声是电阻两端电压的平衡热涨落，$S_V=4k_BTR$（单边谱，单位 $\\mathrm{V^2/Hz}$），来源于载流子热运动；$R$ 大意味着载流子散射/耗散强，涨落也强。接入负载后，电阻与负载之间双向交换功率，净平均功率为零，所以不能说电阻靠噪声对外做功；若只有电阻与电容，电压涨落的均方值为 $k_BT/C$，仍是平衡能量均分的表现。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#3",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Drude 模型估算铜在室温下的电导率。取自由电子数密度 $n=8.5\\times10^{28}\\ \\mathrm{m^{-3}}$，弛豫时间 $\\tau=2.5\\times10^{-14}\\ \\mathrm{s}$，电子质量 $m=9.11\\times10^{-31}\\ \\mathrm{kg}$，电子电荷 $e=1.6\\times10^{-19}\\ \\mathrm{C}$。",
+    "options": [],
+    "answer": "$\\sigma=ne^2\\tau/m\\approx6.0\\times10^7\\ \\mathrm{S\\,m^{-1}}$（即 $6.0\\times10^7\\ \\Omega^{-1}\\mathrm{m^{-1}}$）。",
+    "hint": "直接代入 $\\sigma=ne^2\\tau/m$；注意单位，$n\\tau e^2/m$ 中 $\\mathrm{C^2\\,s/(kg\\,m^3)}$ 化为 $\\mathrm{S/m}$。",
+    "explanation": "弛豫时间近似下，稳态电流密度 $\\mathbf j=ne^2\\tau\\mathbf E/m$，故 $\\sigma=ne^2\\tau/m$。代入：$n e^2\\tau/m=(8.5\\times10^{28})(1.6\\times10^{-19})^2(2.5\\times10^{-14})/(9.11\\times10^{-31})$。先算 $e^2=2.56\\times10^{-38}$，$n e^2=2.176\\times10^{-9}$，乘 $\\tau$ 得 $5.44\\times10^{-23}$，除以 $m$ 得 $5.97\\times10^{7}\\ \\mathrm{S/m}$，约 $6.0\\times10^7$。这与铜在 300 K 的实际电导率约 $5.96\\times10^7\\ \\mathrm{S/m}$ 同量级（Drude 模型在室温“碰巧”接近）。该模型把输运简单归因于自由电子在电场中加速并在 $\\tau$ 时间内碰撞弛豫，没有考虑量子统计和能带，因此温度依赖、霍尔系数等需更精确理论。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#4",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "请辨析“细致平衡”“稳态”与“热平衡”三个概念，并说明 Onsager 倒易关系的物理内容与成立条件。",
+    "options": [],
+    "answer": "稳态只要求各态概率不随时间变化，即净流入为零，允许不同态之间存在持续概率流（循环流）；细致平衡要求每一对态之间的双向跃迁流相抵，$W_{i\\to j}p_j=W_{j\\to i}p_i$，是比稳态更强的条件，不存在净循环流。热平衡是满足细致平衡（且分布为 Boltzmann 型）的特殊稳态，对应孤立/闭合系统的平衡态。Onsager 倒易关系 $L_{ij}=L_{ji}$ 说近平衡线性响应中，不同流与共轭力之间的交叉输运系数对称；它需要微观可逆性、线性响应、局域平衡等条件。有外磁场或转动时 $L_{ij}(B)=L_{ji}(-B)$（Onsager–Casimir）。",
+    "hint": "先列方程：稳态 $\\partial_t p_i=0$，细致平衡 $W_{i\\to j}p_j=W_{j\\to i}p_i$；比较两者强弱；再回忆 Onsager 关系从微观可逆性导出，需 $J=L X$ 在线性区。",
+    "explanation": "对 Markov 型跃迁，稳态方程为 $\\sum_j(W_{j\\to i}p_j-W_{i\\to j}p_i)=0$，即每个态的净流入为零；细致平衡要求括号中的每一项分别为零，$W_{i\\to j}p_j=W_{j\\to i}p_i$。显然细致平衡蕴含稳态，反之不成立：例如环上的概率流可以有稳态循环流。热平衡是一种特殊的稳态，其分布为 $p_i\\propto e^{-\\beta E_i}$ 并满足细致平衡；而一个外场驱动的非平衡稳态可以有恒定电流（循环流），不是热平衡。Onsager 关系来自微观可逆性（时间反演）与线性响应：在 $J_i=\\sum_jL_{ij}X_j$ 的线性区，交叉系数 $L_{ij}=L_{ji}$；有磁场时时间反演使场反向，故 $L_{ij}(B)=L_{ji}(-B)$。它把热电、热扩散等交叉输运联系起来，但只在近平衡、局域平衡成立。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#5",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "考虑电荷为 $q$ 的粒子在电场 $\\mathbf E$ 中的漂移与扩散。粒子在均匀力场中的漂移速度为 $\\mathbf v=\\mu\\mathbf E$，扩散流为 $-D\\nabla n$。平衡时净电流为零，且平衡分布满足 Boltzmann 因子。请由此推导 Einstein 关系 $D=\\mu k_BT/q$（电荷符号按 $q$ 的有符号约定处理），并说明它与涨落–耗散定理的关系。",
+    "options": [],
+    "answer": "$\\mathbf j=n\\mu\\mathbf E-D\\nabla n=0$；电场中 $n\\propto e^{-q\\varphi/(k_BT)}$，$\\mathbf E=-\\nabla\\varphi$，所以 $\\nabla n=(q/(k_BT))n\\mathbf E$；代入得 $n(\\mu-Dq/(k_BT))\\mathbf E=0$，故 $D=\\mu k_BT/q$。FDT 将扩散系数（涨落/耗散）与迁移率（响应）联系起来，Einstein 关系是它在经典漂移–扩散输运中的具体形式；两者都来自平衡统计。",
+    "hint": "静电力 $q\\mathbf E$ 的势能 $q\\varphi$，平衡粒子数密度 $n\\propto e^{-q\\varphi/(k_BT)}$；净电流/粒子流为零给出 $D$ 与 $\\mu$ 的关系。",
+    "explanation": "漂移流密度（粒子流）为 $\\mathbf j_{\\rm drift}=n\\mathbf v=n\\mu\\mathbf E$，扩散流为 $\\mathbf j_{\\rm diff}=-D\\nabla n$。平衡时净流为零：$n\\mu\\mathbf E-D\\nabla n=0$。在静电场中电势 $\\mathbf E=-\\nabla\\varphi$，Boltzmann 平衡分布给出 $n(\\mathbf r)\\propto e^{-q\\varphi(\\mathbf r)/(k_BT)}$，于是 $\\nabla n=-(q/(k_BT))n\\nabla\\varphi=(q/(k_BT))n\\mathbf E$。代回得 $n(\\mu-Dq/(k_BT))\\mathbf E=0$，对任意 $\\mathbf E$ 成立要求 $D=\\mu k_BT/q$。写电导率 $\\sigma=nq\\mu=nq^2D/(k_BT)$（$q$ 为载流子电荷，正负号由 $q$ 或带符号迁移率吸收）。这一关系同时体现迁移率（线性响应/耗散）与扩散（平衡涨落导致的空间扩散）由温度与电荷联系，是涨落–耗散定理在输运中的具体实例：由 Kubo 公式，扩散系数和迁移率都可用平衡速度关联函数表示，从而满足该关系。"
+  }
+]

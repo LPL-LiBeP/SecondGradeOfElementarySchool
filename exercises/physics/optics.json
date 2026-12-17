@@ -1,0 +1,362 @@
+[
+  {
+    "id": "physics/optics/geometric-optics#1",
+    "node": "physics/optics/geometric-optics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于全反射，下列说法正确的是：",
+    "options": [
+      "A. 光从光疏介质射向光密介质时，入射角足够大就可以发生全反射",
+      "B. 光从光密介质射向光疏介质，且入射角不小于临界角时发生全反射",
+      "C. 临界角满足 $\\sin\\theta_c=n_1/n_2$（$n_1$ 为光密介质，$n_2$ 为光疏介质）",
+      "D. 发生全反射时，光会有一部分渗入第二介质并传到远处"
+    ],
+    "answer": "B",
+    "hint": "全反射需要两个条件：从光密到光疏、入射角达到临界角；临界角由折射定律令折射角为 $90^\\circ$ 得到。",
+    "explanation": "全反射条件：光从光密介质射向光疏介质（$n_1>n_2$）且入射角 $\\theta_1\\ge\\theta_c$，B 对。A 方向说反；由 $n_1\\sin\\theta_c=n_2\\sin90^\\circ$ 得 $\\sin\\theta_c=n_2/n_1$，C 写反；全反射时第二介质中存在指数衰减的倏逝波，但不向远处传输能量，能量全部反射回第一介质，D 错。"
+  },
+  {
+    "id": "physics/optics/geometric-optics#2",
+    "node": "physics/optics/geometric-optics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一凸透镜焦距 $f=10\\ \\mathrm{cm}$，在其主光轴上距透镜 $30\\ \\mathrm{cm}$ 处放一实物。求像距、放大率，并说明像的性质。",
+    "options": [],
+    "answer": "$v=15\\ \\mathrm{cm}$，$m=-\\frac12$，成倒立、缩小的实像",
+    "hint": "薄透镜成像公式 $\\frac1u+\\frac1v=\\frac1f$；实像 $v>0$，放大率 $m=-v/u$。",
+    "explanation": "由 $\\frac1u+\\frac1v=\\frac1f$，$\\frac{1}{30}+\\frac1v=\\frac{1}{10}$，得 $\\frac1v=\\frac{2}{30}$，$v=15\\ \\mathrm{cm}$。像距为正、像在透镜异侧，是实像。$m=-\\frac vu=-\\frac{15}{30}=-\\frac12$，负号表示倒立，绝对值小于 1 表示缩小。故成倒立、缩小的实像，位于透镜另一侧 15 cm 处。$u>2f$ 时成缩小倒立实像，与结论一致。"
+  },
+  {
+    "id": "physics/optics/geometric-optics#3",
+    "node": "physics/optics/geometric-optics",
+    "difficulty": 2,
+    "type": "short",
+    "question": "近视眼应配什么透镜矫正？望远镜的角放大率由什么决定？为什么说望远镜并没有改变物体的大小？",
+    "options": [],
+    "answer": "近视眼配凹透镜（发散）；望远镜角放大率 $M=f_{\\text{物}}/f_{\\text{目}}$；它增大的是视角而非物体本身。",
+    "hint": "近视眼像成在视网膜前；望远镜物镜与目镜的焦距分别起什么作用？",
+    "explanation": "近视眼的晶状体折光能力过强（或眼轴过长），远处物体的像成在视网膜前，需要先用凹透镜把光线适当发散，使像后移到视网膜上。望远镜的物镜在焦平面成远处物体的倒立实像，目镜相当于放大镜观察该实像，角放大率为 $M=f_{\\text{物}}/f_{\\text{目}}$（开普勒式）。望远镜只是把物体对人眼所张的视角放大，使视网膜上的像变大；物体本身的实际尺寸和距离没有改变。望远镜也不能增加超出物镜口径与波长所限的分辨本领。"
+  },
+  {
+    "id": "physics/optics/geometric-optics#4",
+    "node": "physics/optics/geometric-optics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设平面镜位于 $x$ 轴，$A(0,a)$ 与 $B(d,b)$ 都在镜面上方（$a,b>0$），光从 $A$ 经镜面点 $P(x,0)$ 反射到 $B$。利用费马原理（光程取极小）证明反射定律 $\\theta_i=\\theta_r$。",
+    "options": [],
+    "answer": "光程 $L(x)=n\\sqrt{x^2+a^2}+n\\sqrt{(d-x)^2+b^2}$，由 $\\mathrm dL/\\mathrm dx=0$ 得 $\\sin\\theta_i=\\sin\\theta_r$，即 $\\theta_i=\\theta_r$。",
+    "hint": "写出经 $P$ 的两段光程之和，对 $x$ 求导并令其为零；注意 $\\sin\\theta_i=x/\\sqrt{x^2+a^2}$。",
+    "explanation": "两段光程之和为 $L(x)=n\\sqrt{x^2+a^2}+n\\sqrt{(d-x)^2+b^2}$。令 $\\mathrm dL/\\mathrm dx=0$，得 $n\\frac{x}{\\sqrt{x^2+a^2}}-n\\frac{d-x}{\\sqrt{(d-x)^2+b^2}}=0$。由几何关系，入射角正弦 $\\sin\\theta_i=\\frac{x}{\\sqrt{x^2+a^2}}$，反射角正弦 $\\sin\\theta_r=\\frac{d-x}{\\sqrt{(d-x)^2+b^2}}$，故 $\\sin\\theta_i=\\sin\\theta_r$；两角都在 $0$ 到 $\\pi/2$ 之间，得 $\\theta_i=\\theta_r$。该驻点二阶导数恒正，确为极小值。这就是反射定律，也说明反射光路是两点间经镜面反射的所有折线中光程最短的一条。"
+  },
+  {
+    "id": "physics/optics/geometric-optics#5",
+    "node": "physics/optics/geometric-optics",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“凸透镜所成的实像一定是放大的，所成的虚像一定是缩小的；凹透镜则总能成实像。”",
+    "options": [],
+    "answer": "错误。凸透镜的实像可放大也可缩小（取决于物距），虚像总是放大正立的；凹透镜对实物只成缩小正立虚像。",
+    "hint": "用 $\\frac1u+\\frac1v=\\frac1f$ 与放大率 $|m|=v/u$ 分物距区间讨论。",
+    "explanation": "凸透镜（$f>0$）对实物：$u>2f$ 时成倒立缩小实像（$|m|<1$）；$u=2f$ 时成等大倒立实像；$f<u<2f$ 时成倒立放大实像；$u<f$ 时成正立放大虚像。所以实像未必放大，虚像也未必缩小——凸透镜的虚像总是放大的。凹透镜（$f<0$）对实物总有 $\\frac1v=\\frac1f-\\frac1u<0$，即 $v<0$、像与物同侧成虚像，且 $|v|<u$，成正立缩小的虚像，不可能成实像。故原命题错误。"
+  },
+  {
+    "id": "physics/optics/interference#1",
+    "node": "physics/optics/interference",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "杨氏双缝干涉实验中，在双缝中的一条缝后放一薄玻璃片（厚度均匀、折射率大于空气），其他条件不变。屏上的干涉条纹将：",
+    "options": [
+      "A. 整体向放玻璃片的一侧移动",
+      "B. 整体向未放玻璃片的一侧移动",
+      "C. 间距变大，但中央明纹位置不动",
+      "D. 完全消失"
+    ],
+    "answer": "A",
+    "hint": "玻璃片使该路光程增加 $(n-1)t$；零级明纹要求两路光程差为零。",
+    "explanation": "玻璃片使通过它的那路光程增加 $(n-1)t>0$。零级明纹（中央明纹）对应两路光程差为零，现在必须让未放玻璃片的那路多走一段几何路程才能补偿，因此零级明纹向放玻璃片的一侧移动，整个条纹图样随之向该侧平移。条纹间距 $\\Delta x=D\\lambda/d$ 与是否放玻璃片无关，C 错；只要相干性仍满足，条纹不会消失，D 错。"
+  },
+  {
+    "id": "physics/optics/interference#2",
+    "node": "physics/optics/interference",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "杨氏双缝干涉装置中，两缝间距 $d=0.30\\ \\mathrm{mm}$，双缝到屏的距离 $D=1.0\\ \\mathrm m$，用波长 $\\lambda=600\\ \\mathrm{nm}$ 的单色光照明。求相邻明纹的间距。",
+    "options": [],
+    "answer": "$\\Delta x=2.0\\ \\mathrm{mm}$",
+    "hint": "$\\Delta x=D\\lambda/d$，注意统一为米。",
+    "explanation": "相邻明纹（或暗纹）间距 $\\Delta x=\\frac{D\\lambda}{d}=\\frac{1.0\\times600\\times10^{-9}}{0.30\\times10^{-3}}\\ \\mathrm m=2.0\\times10^{-3}\\ \\mathrm m=2.0\\ \\mathrm{mm}$。也可由 $x_k=kD\\lambda/d$ 直接取相邻级次之差得到。"
+  },
+  {
+    "id": "physics/optics/interference#3",
+    "node": "physics/optics/interference",
+    "difficulty": 3,
+    "type": "short",
+    "question": "增透膜为什么能使反射光相消？为什么其最小厚度常取 $d=\\lambda/(4n)$？为什么要求膜的折射率介于空气和玻璃之间？",
+    "options": [],
+    "answer": "上、下表面反射光各发生一次半波损失，相位突变相同而抵消；两束反射光的光程差约为 $2nd$，取 $2nd=\\lambda/2$ 即 $d=\\lambda/(4n)$ 使反射相消；折射率介于两者之间可保证两界面都是从光疏到光密，半波损失才对称。",
+    "hint": "分别判断空气→膜、膜→玻璃两个界面反射时是否有半波损失。",
+    "explanation": "空气—膜—玻璃且 $1<n_{\\text{膜}}<n_{\\text{玻}}$ 时，上表面（空气→膜）与下表面（膜→玻璃）都是从光疏射向光密，反射都有 $\\pi$ 相位突变，两次半波损失互相抵消，故两束反射光的光程差就是 $\\Delta=2nd$。垂直入射时反射光相消条件为 $2nd=(k+\\frac12)\\lambda$，取 $k=0$ 得最小厚度 $d=\\lambda/(4n)$。要求 $n_{\\text{空气}}<n_{\\text{膜}}<n_{\\text{玻}}$ 正是为了让两次反射的半波损失对称，从而得到上述相消条件；若膜折射率比玻璃还大，则只有上表面有半波损失，相消条件改变。实际增透膜还要在较宽波段与较大入射角范围内保持低反射，常采用多层膜。"
+  },
+  {
+    "id": "physics/optics/interference#4",
+    "node": "physics/optics/interference",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "在杨氏双缝干涉中，设缝间距为 $d$，双缝到屏的距离为 $D\\gg d$，屏上某点到中央明纹的距离为 $x$。证明小角度近似下该点两光的光程差为 $\\Delta L\\approx dx/D$，并由此导出相邻明纹间距 $\\Delta x=D\\lambda/d$。",
+    "options": [],
+    "answer": "光程差 $\\Delta L=d\\sin\\theta\\approx d\\tan\\theta=dx/D$；明纹条件 $\\Delta L=k\\lambda$ 得 $x_k=kD\\lambda/d$，故 $\\Delta x=D\\lambda/d$。",
+    "hint": "从缝中点到屏上点的连线可近似为平行光，角 $\\theta\\approx x/D$；缝间光程差为 $d\\sin\\theta$。",
+    "explanation": "两缝到屏上 $P$ 点的几何路径差（空气中即光程差）等于从一条缝向另一条缝到 $P$ 的连线作垂线所截出的 $d\\sin\\theta$，其中 $\\theta$ 为双缝指向 $P$ 的方向角。因 $D\\gg d$ 且 $x\\ll D$，有 $\\sin\\theta\\approx\\tan\\theta=x/D$，故 $\\Delta L\\approx dx/D$。明纹（干涉加强）条件 $\\Delta L=k\\lambda$（$k=0,\\pm1,\\pm2,\\ldots$），得 $x_k=kD\\lambda/d$，相邻明纹间距 $\\Delta x=x_{k+1}-x_k=D\\lambda/d$。因 $\\Delta x$ 与 $k$ 无关，条纹等间距。严格推导应保留 $\\sin\\theta$，当 $\\theta$ 不小时条纹略偏离等间距，故实验要求 $D\\gg d$ 并在靠近中央处观察。"
+  },
+  {
+    "id": "physics/optics/interference#5",
+    "node": "physics/optics/interference",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“牛顿环的接触点处薄膜厚度为零，两束反射光的光程差为零，所以中心应是亮斑。”",
+    "options": [],
+    "answer": "错误。接触点处几何光程差虽为零，但从空气层下表面（空气→玻璃）反射的光有半波损失、上表面（玻璃→空气）反射的光没有，总光程差为 $\\lambda/2$，反射光相消，中心是暗斑。",
+    "hint": "看清透镜—空气—玻璃各界面反射时的半波损失情况。",
+    "explanation": "牛顿环由平凸透镜与平玻璃板间空气薄层反射光干涉形成。接触点处空气层厚度 $d=0$。在空气层上表面（玻璃→空气）反射的光从光密到光疏，无半波损失；在下表面（空气→玻璃）反射的光从光疏到光密，有半波损失。故总光程差 $\\Delta=2nd+\\lambda/2$，$d=0$ 时 $\\Delta=\\lambda/2$，两反射光相消，中心为暗斑。暗环条件为 $\\Delta=(k+\\frac12)\\lambda$，即 $2nd=k\\lambda$（$k=0,1,2,\\ldots$），$d=0$ 对应 $k=0$；亮环条件为 $2nd=(k-\\frac12)\\lambda$。若改从透射光方向观察，半波损失情况相反，中心则为亮斑。"
+  },
+  {
+    "id": "physics/optics/diffraction#1",
+    "node": "physics/optics/diffraction",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "单缝夫琅禾费衍射中，单缝宽 $a$，衍射角 $\\theta$，入射光波长 $\\lambda$。暗纹条件是：",
+    "options": [
+      "A. $a\\sin\\theta=k\\lambda,\\ k=\\pm1,\\pm2,\\ldots$",
+      "B. $a\\sin\\theta=(k+\\frac12)\\lambda,\\ k=0,1,2,\\ldots$",
+      "C. $a\\sin\\theta=k\\lambda,\\ k=0,\\pm1,\\pm2,\\ldots$",
+      "D. $d\\sin\\theta=k\\lambda,\\ k=0,\\pm1,\\pm2,\\ldots$（$d$ 为光栅常数）"
+    ],
+    "answer": "A",
+    "hint": "单缝暗纹由把缝分成偶数个半波带、成对相消得到；$k=0$ 对应中央明纹，不是暗纹。",
+    "explanation": "把单缝分成 $2k$ 个半波带，相邻带光程差为 $\\lambda/2$、成对抵消，故暗纹条件为 $a\\sin\\theta=k\\lambda$，$k=\\pm1,\\pm2,\\ldots$，A 对。C 误把 $k=0$ 也算作暗纹，而 $\\theta=0$ 处各次波同相叠加，是中央明纹；B 是单缝次极大的近似条件；D 是光栅方程（主极大条件），不是单缝暗纹。"
+  },
+  {
+    "id": "physics/optics/diffraction#2",
+    "node": "physics/optics/diffraction",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单缝衍射实验中，缝宽 $a=0.20\\ \\mathrm{mm}$，所用光波长 $\\lambda=600\\ \\mathrm{nm}$，透镜焦距 $f=1.0\\ \\mathrm m$。求屏上中央明纹的宽度。",
+    "options": [],
+    "answer": "$\\Delta x_0=6.0\\ \\mathrm{mm}$",
+    "hint": "中央明纹两侧第一暗纹对应 $a\\sin\\theta=\\lambda$；屏上线宽 $\\Delta x_0=2f\\lambda/a$。",
+    "explanation": "第一暗纹满足 $a\\sin\\theta_1=\\lambda$，小角度下 $\\sin\\theta_1\\approx\\theta_1=\\lambda/a$。中央明纹位于两侧第一暗纹之间，角宽度 $2\\lambda/a$，屏上线宽 $\\Delta x_0=2f\\lambda/a=\\frac{2\\times1.0\\times600\\times10^{-9}}{0.20\\times10^{-3}}\\ \\mathrm m=6.0\\times10^{-3}\\ \\mathrm m=6.0\\ \\mathrm{mm}$。"
+  },
+  {
+    "id": "physics/optics/diffraction#3",
+    "node": "physics/optics/diffraction",
+    "difficulty": 3,
+    "type": "short",
+    "question": "什么是光栅的缺级？一光栅的光栅常数 $d=2.4\\ \\mathrm{\\mu m}$，透光缝宽 $a=0.80\\ \\mathrm{\\mu m}$，平行光垂直入射。哪些级次的主极大缺级？",
+    "options": [],
+    "answer": "缺级：某级主极大方向恰好同时满足单缝衍射暗纹条件，强度被衍射包络压为零；本题 $d/a=3$，$k=3,6,9,\\ldots$ 缺级。",
+    "hint": "缺级条件 $d\\sin\\theta=k\\lambda$ 与 $a\\sin\\theta=k'\\lambda$ 同时成立，消去 $\\sin\\theta$ 得 $k=(d/a)k'$。",
+    "explanation": "光栅主极大由多缝干涉给出 $d\\sin\\theta=k\\lambda$，其强度受单缝衍射因子包络调制；当同一方向上单缝衍射暗纹条件 $a\\sin\\theta=k'\\lambda$（$k'=\\pm1,\\pm2,\\ldots$）也成立时，该方向衍射因子为零，主极大缺失，称为缺级。两式消去 $\\sin\\theta$ 得 $k=\\frac da k'=\\frac{2.4}{0.8}k'=3k'$，故 $k=\\pm3,\\pm6,\\pm9,\\ldots$ 缺级（$k=0$ 中央主极大不在其中）。"
+  },
+  {
+    "id": "physics/optics/diffraction#4",
+    "node": "physics/optics/diffraction",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用菲涅耳半波带法证明：单缝夫琅禾费衍射的第一暗纹条件为 $a\\sin\\theta=\\lambda$，其中 $a$ 为缝宽，$\\theta$ 为衍射角。",
+    "options": [],
+    "answer": "当 $a\\sin\\theta=\\lambda$ 时，缝可分成两个半波带，相邻带对应点的光程差为 $\\lambda/2$、振动相反，成对抵消，总振幅为零。",
+    "hint": "半波带：把缝面沿宽度划分，使相邻带对应点到屏上点的光程差为 $\\lambda/2$；带数需为偶数。",
+    "explanation": "平行光垂直入射时，缝上不同位置发出的次波到屏上 $\\theta$ 方向点的最大光程差为 $a\\sin\\theta$。当 $a\\sin\\theta=2\\cdot(\\lambda/2)$ 时，把缝沿宽度等分为两个半波带，每带宽 $a/2$，上下边缘到该方向点的光程差为 $\\lambda/2$。对应位置（距上边缘相同比例处）的两带次波光程差也是 $\\lambda/2$，相位差为 $\\pi$，振动相反；积分叠加时两带贡献逐点抵消，总振幅为零，故该方向为暗纹。类似地，$a\\sin\\theta=k\\lambda$ 时可分为 $2k$ 个半波带、两两相消，都是暗纹。$k=1$ 即第一暗纹条件 $a\\sin\\theta=\\lambda$；$k=0$ 时无法这样划分，各次波同相叠加，是中央明纹。"
+  },
+  {
+    "id": "physics/optics/diffraction#5",
+    "node": "physics/optics/diffraction",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“使用放大倍数更高的显微镜，就一定能分辨更小的物体细节。”",
+    "options": [],
+    "answer": "错误。分辨本领受衍射限制，最小分辨距离由波长与数值孔径（或口径）决定；提高放大倍数只是把像放大，不能突破衍射极限。",
+    "hint": "回顾瑞利判据 $\\theta_{\\min}\\approx1.22\\lambda/D$ 与阿贝极限。",
+    "explanation": "显微镜的分辨本领由衍射决定：点光源的像不是几何点而是艾里斑，只有满足瑞利判据（一个艾里斑中心落在另一个的第一暗环之外）才能分辨。最小分辨距离 $d_{\\min}\\approx\\lambda/(2\\mathrm{NA})$（阿贝极限），$\\mathrm{NA}$ 为数值孔径；圆孔情况下最小分辨角 $\\theta_{\\min}\\approx1.22\\lambda/D$。提高放大倍数只是把已有限分辨的像放大，不会把两个重叠的艾里斑重新分开，超过衍射极限的“放大”不增加信息。要分辨更小结构，应减小波长（如紫外、电子显微镜）或增大数值孔径、采用超分辨技术；但足够的放大倍数仍是让人眼看清细节的必要条件。"
+  },
+  {
+    "id": "physics/optics/polarization#1",
+    "node": "physics/optics/polarization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "强度为 $I_0$ 的自然光垂直通过两个偏振片，两偏振片的透振方向夹角为 $60^\\circ$。透射光强为：",
+    "options": [
+      "A. $I_0/2$",
+      "B. $I_0/4$",
+      "C. $I_0/8$",
+      "D. $0$"
+    ],
+    "answer": "C",
+    "hint": "自然光经第一片后强度减半并变为线偏振光；再对第二片用马吕斯定律。",
+    "explanation": "自然光通过第一片后变为线偏振光，强度 $I_1=I_0/2$。再经与之成 $60^\\circ$ 的第二片，由马吕斯定律 $I_2=I_1\\cos^2 60^\\circ=\\frac{I_0}{2}\\times\\frac14=\\frac{I_0}{8}$。C 对。A 只考虑了第一片；B 是把 $\\cos^260^\\circ$ 误当成 $1/2$；D 只在两片正交（$90^\\circ$）时成立。"
+  },
+  {
+    "id": "physics/optics/polarization#2",
+    "node": "physics/optics/polarization",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "自然光从空气入射到折射率 $n=1.50$ 的玻璃表面。求布儒斯特角，并指出此时反射光的偏振状态。",
+    "options": [],
+    "answer": "$\\theta_B=\\arctan1.50\\approx56.3^\\circ$；反射光是线偏振光，振动方向垂直于入射面。",
+    "hint": "布儒斯特定律 $\\tan\\theta_B=n_2/n_1$；布儒斯特角下反射光与折射光互相垂直。",
+    "explanation": "空气 $n_1\\approx1$，玻璃 $n_2=1.50$，故 $\\tan\\theta_B=n_2/n_1=1.50$，$\\theta_B=\\arctan1.50\\approx56.3^\\circ$。此时反射光与折射光互相垂直，反射光中平行于入射面的 p 分量因偶极辐射方向限制而为零（相应地，反射光与介质中 p 偏振的方向有关），反射光成为完全线偏振光，其振动方向垂直于入射面（s 分量）。折射光仍是部分偏振光（p 分量占优）。"
+  },
+  {
+    "id": "physics/optics/polarization#3",
+    "node": "physics/optics/polarization",
+    "difficulty": 3,
+    "type": "short",
+    "question": "一束线偏振光垂直入射到半波片上，其振动方向与光轴成 $30^\\circ$ 角。出射光的偏振状态如何？振动方向相对入射方向转过多大角度？",
+    "options": [],
+    "answer": "出射光仍是线偏振光，振动方向相对入射方向转过 $2\\times30^\\circ=60^\\circ$。",
+    "hint": "半波片对 o、e 两分量产生 $\\pi$ 相位差，相当于其中一个分量反相；先把入射光分解为沿光轴和垂直光轴的分量。",
+    "explanation": "线偏振光可分解为沿光轴（e 光）与垂直光轴（o 光）的两个分量。半波片使两分量相位差为 $\\pi$，出射时一个分量相对另一个反号。设入射方向与光轴成 $\\alpha=30^\\circ$，分解得 $E_\\parallel=E\\cos\\alpha$、$E_\\perp=E\\sin\\alpha$；出射后 $E_\\perp$ 反号，合矢量相对光轴变为 $-\\alpha$，即相对入射方向转过了 $2\\alpha=60^\\circ$。两分量仍同相或反相（相位差 $\\pi$），因此出射光仍是线偏振光，不会变成圆偏振或椭圆偏振。注意转动的是偏振方向（振动面），传播方向不变。"
+  },
+  {
+    "id": "physics/optics/polarization#4",
+    "node": "physics/optics/polarization",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "强度为 $I_0$ 的自然光依次通过三块偏振片：第一块与第三块的透振方向互相垂直，第二块的透振方向与第一块成 $45^\\circ$。请计算并证明最终透射光强为 $I_0/8$。",
+    "options": [],
+    "answer": "第一片后 $I_0/2$；第二片后 $(I_0/2)\\cos^2 45^\\circ=I_0/4$；第三片后 $(I_0/4)\\cos^2 45^\\circ=I_0/8$。",
+    "hint": "自然光通过第一片强度减半；之后每一步都用马吕斯定律，注意每一步透振方向之间的夹角。",
+    "explanation": "自然光各方向振动均等，经第一片后成为线偏振光，偏振方向沿第一片透振方向，强度 $I_1=I_0/2$。第二片透振方向与第一片成 $45^\\circ$，由马吕斯定律 $I_2=I_1\\cos^2 45^\\circ=\\frac{I_0}{2}\\cdot\\frac12=\\frac{I_0}{4}$，且偏振方向转到第二片的透振方向。因第一、三片正交，第二片与第三片也成 $45^\\circ$，故 $I_3=I_2\\cos^2 45^\\circ=\\frac{I_0}{4}\\cdot\\frac12=\\frac{I_0}{8}$。若去掉第二片，第一、三片正交，出射为零；插入第二片后却有了光，说明偏振光经过偏振片后振动方向被“重设”，不能把两片正交的结论简单套用到三片情形。"
+  },
+  {
+    "id": "physics/optics/polarization#5",
+    "node": "physics/optics/polarization",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“线偏振光通过四分之一波片后一定变成圆偏振光。”",
+    "options": [],
+    "answer": "错误。只有入射偏振方向与光轴成 $45^\\circ$ 且该波片恰为该波长的 $\\lambda/4$ 波片时，o、e 分量振幅相等、相位差为 $\\pi/2$，才变成圆偏振光；否则为椭圆偏振光或仍为线偏振光。",
+    "hint": "圆偏振要求两个正交分量的振幅相等且相位差为 $\\pm\\pi/2$；检查这两个条件。",
+    "explanation": "线偏振光入射 $\\lambda/4$ 波片后，分解为沿光轴与垂直光轴的两个分量，二者相位差变为 $\\pi/2$。要得到圆偏振光，两分量振幅必须相等，这要求入射偏振方向与光轴成 $45^\\circ$。若夹角为其他值，两分量振幅不等，合成为椭圆偏振光；若夹角为 $0^\\circ$ 或 $90^\\circ$，只有一个分量，出射仍为线偏振光。此外波片的相位延迟与波长有关，只有对该波长（或其奇数倍关系）才是 $\\lambda/4$ 波片。"
+  },
+  {
+    "id": "physics/optics/dispersion-absorption#1",
+    "node": "physics/optics/dispersion-absorption",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在可见光波段的透明区内，大多数玻璃的折射率随波长增大而减小。下列说法正确的是：",
+    "options": [
+      "A. 这属于正常色散，紫光折射率大于红光",
+      "B. 这属于反常色散，紫光折射率大于红光",
+      "C. 这属于正常色散，红光折射率大于紫光",
+      "D. 色散与波长无关，只与介质有关"
+    ],
+    "answer": "A",
+    "hint": "透明区 $\\mathrm dn/\\mathrm d\\lambda<0$ 为正常色散；紫光波长短。",
+    "explanation": "透明区内折射率随波长增大而减小（$\\mathrm dn/\\mathrm d\\lambda<0$）称为正常色散，A 对、B 错。紫光波长比红光短，正常色散下紫光折射率大于红光，C 错。色散正是 $n$ 随波长变化，D 错。"
+  },
+  {
+    "id": "physics/optics/dispersion-absorption#2",
+    "node": "physics/optics/dispersion-absorption",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一束单色光通过某均匀吸收介质，测得透射率为 $25\\%$，介质厚度为 $10\\ \\mathrm{cm}$。求该介质的吸收系数 $\\alpha$（自然对数定义）及光深 $\\tau$。",
+    "options": [],
+    "answer": "$\\alpha=\\frac{\\ln4}{10\\ \\mathrm{cm}}\\approx0.139\\ \\mathrm{cm^{-1}}$，$\\tau=\\alpha l=\\ln4\\approx1.39$。",
+    "hint": "由 $T=I/I_0=\\mathrm e^{-\\alpha l}$，$T=0.25$ 得 $\\alpha l=-\\ln0.25=\\ln4$。",
+    "explanation": "由比尔–朗伯定律 $T=\\mathrm e^{-\\alpha l}$，取自然对数 $\\alpha l=-\\ln T=-\\ln0.25=\\ln4\\approx1.386$。$l=10\\ \\mathrm{cm}$，故 $\\alpha=\\ln4/10\\ \\mathrm{cm}\\approx0.139\\ \\mathrm{cm^{-1}}$；光深 $\\tau=\\alpha l=\\ln4\\approx1.39$。若用十进制吸光度 $A=-\\lg T=\\lg4\\approx0.60$，它与按自然对数定义的光深 $\\tau$ 不同，计算时不能混用。"
+  },
+  {
+    "id": "physics/optics/dispersion-absorption#3",
+    "node": "physics/optics/dispersion-absorption",
+    "difficulty": 3,
+    "type": "short",
+    "question": "说明相速度与群速度的区别。已知某介质的色散关系可写成 $n(\\lambda)=1.50+\\dfrac{3.0\\times10^{3}\\ \\mathrm{nm^2}}{\\lambda^{2}}$（$\\lambda$ 以 $\\mathrm{nm}$ 计），求 $\\lambda=600\\ \\mathrm{nm}$ 时的群折射率 $n_g$，并与 $n$ 比较。",
+    "options": [],
+    "answer": "相速度是单色波等相面的速度 $v_p=c/n$；群速度是波包整体速度 $v_g=\\mathrm d\\omega/\\mathrm dk=c/n_g$，$n_g=n-\\lambda\\,\\mathrm dn/\\mathrm d\\lambda$。$n\\approx1.508$，$n_g\\approx1.525$，故 $v_g<c/n=v_p$。",
+    "hint": "先求 $\\mathrm dn/\\mathrm d\\lambda$，再代入 $n_g=n-\\lambda\\,\\mathrm dn/\\mathrm d\\lambda$。",
+    "explanation": "相速度 $v_p=\\omega/k=c/n$ 描述单一频率等相位面的推进；群速度 $v_g=\\mathrm d\\omega/\\mathrm dk$ 描述波包包络（能量、信号）的传播，二者关系为 $n_g=n-\\lambda\\,\\mathrm dn/\\mathrm d\\lambda$。本题 $n(600)=1.50+\\frac{3.0\\times10^3}{600^2}=1.50+\\frac{3000}{360000}\\approx1.5083$。求导 $\\mathrm dn/\\mathrm d\\lambda=-\\frac{2\\times3.0\\times10^3}{\\lambda^3}$，在 $600\\ \\mathrm{nm}$ 处为 $-\\frac{6000}{2.16\\times10^8}\\ \\mathrm{nm^{-1}}\\approx-2.78\\times10^{-5}\\ \\mathrm{nm^{-1}}$。于是 $-\\lambda\\,\\mathrm dn/\\mathrm d\\lambda\\approx600\\times2.78\\times10^{-5}\\approx0.0167$，$n_g\\approx1.5083+0.0167\\approx1.525$。正常色散 $\\mathrm dn/\\mathrm d\\lambda<0$，故 $n_g>n$，$v_g=c/n_g<c/n=v_p$。"
+  },
+  {
+    "id": "physics/optics/dispersion-absorption#4",
+    "node": "physics/optics/dispersion-absorption",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从“厚 $\\mathrm dz$ 的薄层吸收的光强正比于入射光强和厚度”出发，推导比尔–朗伯定律 $I(l)=I_0\\mathrm e^{-\\alpha l}$，并说明 $\\alpha$ 的物理意义。",
+    "options": [],
+    "answer": "薄层内 $\\mathrm dI=-\\alpha I\\,\\mathrm dz$，分离变量积分得 $\\ln(I/I_0)=-\\alpha l$，即 $I=I_0\\mathrm e^{-\\alpha l}$；$\\alpha$ 为单位长度上光强衰减的相对速率，$\\alpha=N\\sigma$。",
+    "hint": "写出厚度为 $\\mathrm dz$ 的薄层引起的微小光强损失，注意它正比于该处光强 $I$。",
+    "explanation": "取厚 $\\mathrm dz$ 的薄层，设其中吸收粒子数密度为 $N$、单个粒子吸收截面为 $\\sigma$，则薄层内单位面积上的吸收粒子数为 $N\\sigma\\,\\mathrm dz$，光通过它损失的比例为 $N\\sigma\\,\\mathrm dz$，即 $\\mathrm dI=-N\\sigma I\\,\\mathrm dz=-\\alpha I\\,\\mathrm dz$，其中令 $\\alpha=N\\sigma$。分离变量 $\\frac{\\mathrm dI}{I}=-\\alpha\\,\\mathrm dz$，从 $z=0$（光强 $I_0$）积到 $z=l$（光强 $I$）：$\\ln I-\\ln I_0=-\\alpha l$，故 $I=I_0\\mathrm e^{-\\alpha l}$。$\\alpha$ 的物理意义：光在介质中传播单位长度时，光强因吸收而衰减的相对量（单位 $\\mathrm{m^{-1}}$），也可写成 $\\alpha=\\varepsilon c$（$c$ 为吸收物质浓度）。"
+  },
+  {
+    "id": "physics/optics/dispersion-absorption#5",
+    "node": "physics/optics/dispersion-absorption",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“天空呈蓝色是因为大气对蓝光的吸收比对红光强；云呈白色也是瑞利散射的结果。”",
+    "options": [],
+    "answer": "错误。蓝天是瑞利散射（$I\\propto\\lambda^{-4}$）使蓝光被散射到观察方向，大气在可见光波段吸收很弱；云中水滴尺度远大于波长，发生米氏散射，对各色光散射能力相近而呈白色。",
+    "hint": "比较瑞利散射（$a\\ll\\lambda$）与米氏散射（$a\\sim\\lambda$ 或更大）的适用条件和波长依赖。",
+    "explanation": "大气分子尺度远小于可见光波长，发生瑞利散射，散射强度与 $\\lambda^{-4}$ 成正比，蓝光波长短、散射强，因而天空呈蓝色。大气在可见光波段总体上吸收很弱（主要吸收在红外与紫外），蓝天并非吸收造成。云中水滴直径约微米量级，与可见光波长相当或更大，属于米氏散射，散射强度对波长的依赖很弱，各色光被近似同等散射，故云呈白色。晚霞红色则是因为阳光斜穿大气，蓝光沿途被大量散射掉，透射光以红橙光为主。"
+  },
+  {
+    "id": "physics/optics/laser-quantum-optics#1",
+    "node": "physics/optics/laser-quantum-optics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "激光产生的必要条件是：",
+    "options": [
+      "A. 增益介质处于热平衡，且上能级粒子数略少于下能级",
+      "B. 实现粒子数反转（$N_2/g_2>N_1/g_1$），并由光学谐振腔提供正反馈，使增益超过损耗",
+      "C. 只把原子激发到上能级，不需要任何反馈",
+      "D. 必须使用高能 X 射线作为抽运源"
+    ],
+    "answer": "B",
+    "hint": "激光 = 增益介质 + 抽运（粒子数反转）+ 谐振腔（正反馈），还要满足阈值条件。",
+    "explanation": "激光振荡需要三个要素：能实现粒子数反转的增益介质、持续抽运维持反转、光学谐振腔提供正反馈和模式选择；并且增益必须超过腔内损耗与输出耦合，即满足阈值条件。热平衡时 $N_2/g_2<N_1/g_1$，介质整体吸收，A 错；仅有上能级激发而无反转与反馈，只能产生自发辐射或弱放大，C 错；抽运方式与激光波长无关，X 射线并非必要条件，D 错。"
+  },
+  {
+    "id": "physics/optics/laser-quantum-optics#2",
+    "node": "physics/optics/laser-quantum-optics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "氦氖激光器输出波长 $\\lambda=632.8\\ \\mathrm{nm}$。求该激光光子的能量（以 $\\mathrm{eV}$ 表示）和动量。",
+    "options": [],
+    "answer": "$E=\\frac{hc}{\\lambda}\\approx1.96\\ \\mathrm{eV}$；$p=\\frac{h}{\\lambda}\\approx1.05\\times10^{-27}\\ \\mathrm{kg\\cdot m/s}$。",
+    "hint": "$E=h\\nu=hc/\\lambda$，$hc\\approx1240\\ \\mathrm{eV\\cdot nm}$；$p=h/\\lambda$。",
+    "explanation": "$E=\\frac{hc}{\\lambda}=\\frac{6.626\\times10^{-34}\\times3.00\\times10^8}{632.8\\times10^{-9}}\\ \\mathrm J\\approx3.14\\times10^{-19}\\ \\mathrm J$，换算为 $\\mathrm{eV}$：$\\frac{3.14\\times10^{-19}}{1.60\\times10^{-19}}\\approx1.96\\ \\mathrm{eV}$（也可用 $hc\\approx1240\\ \\mathrm{eV\\cdot nm}$，$1240/632.8\\approx1.96$）。动量 $p=\\frac{h}{\\lambda}=\\frac{6.626\\times10^{-34}}{632.8\\times10^{-9}}\\ \\mathrm{kg\\cdot m/s}\\approx1.05\\times10^{-27}\\ \\mathrm{kg\\cdot m/s}$。"
+  },
+  {
+    "id": "physics/optics/laser-quantum-optics#3",
+    "node": "physics/optics/laser-quantum-optics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么二能级系统不能实现稳定的粒子数反转，而三能级、四能级系统可以实现？实现反转还需要满足什么粒子数条件？",
+    "options": [],
+    "answer": "二能级中抽运与受激辐射是同一对能级跃迁，吸收与受激辐射竞争使强场下 $N_2/g_2\\to N_1/g_1$（饱和），无法净放大；三、四能级用第三个能级作抽运通道并快速排空激光下能级，才能维持 $N_2/g_2>N_1/g_1$。",
+    "hint": "把抽运过程与激光跃迁分开，并考虑激光下能级若堆积粒子会有什么后果。",
+    "explanation": "只有两个能级时，把原子从 1 抽运到 2 的同一跃迁也是受激辐射的通道：场越强，吸收与受激辐射越趋于相等，达到饱和后最多 $N_2/g_2=N_1/g_1$，净增益为零，故不能形成稳定反转。三能级系统（如红宝石）先用光把原子从基态 1 抽到高能级 3，3 快速无辐射衰变到亚稳态 2，在 $2\\to1$ 间形成反转；但下能级 1 是基态，需把一半以上粒子抽走，阈值高。四能级系统（如 Nd:YAG、He-Ne）的激光下能级不是基态且能迅速排空（衰变到基态），更容易维持反转、可连续运转。粒子数反转须计入统计权重，满足 $N_2/g_2>N_1/g_1$，非简并时即 $N_2>N_1$。"
+  },
+  {
+    "id": "physics/optics/laser-quantum-optics#4",
+    "node": "physics/optics/laser-quantum-optics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "利用热平衡细致平衡条件和普朗克黑体辐射公式，推导爱因斯坦系数关系 $g_1B_{12}=g_2B_{21}$ 与 $A_{21}/B_{21}=8\\pi h\\nu^3/c^3$。",
+    "options": [],
+    "answer": "由 $N_1B_{12}u=N_2[A_{21}+B_{21}u]$ 与 $N_2/N_1=(g_2/g_1)\\mathrm e^{-h\\nu/(k_BT)}$ 解出 $u(\\nu)$，再与普朗克谱比较分子、分母即得。",
+    "hint": "注意 $u(\\nu)$ 是单位频率间隔的能量密度；解出 $u$ 后与 $u(\\nu)=\\frac{8\\pi h\\nu^3}{c^3}\\frac{1}{\\mathrm e^{h\\nu/k_BT}-1}$ 逐项比较。",
+    "explanation": "热平衡时上、下能级间跃迁的细致平衡为 $N_1B_{12}u(\\nu)=N_2[A_{21}+B_{21}u(\\nu)]$。由玻尔兹曼分布 $N_2/N_1=(g_2/g_1)\\mathrm e^{-h\\nu/(k_BT)}$，代入并解出 $u(\\nu)=\\frac{A_{21}/B_{21}}{\\frac{g_1B_{12}}{g_2B_{21}}\\mathrm e^{h\\nu/(k_BT)}-1}$。另一方面，普朗克公式给出 $u(\\nu)=\\frac{8\\pi h\\nu^3}{c^3}\\frac{1}{\\mathrm e^{h\\nu/(k_BT)}-1}$。两式对任意温度 $T$ 都相等，要求分母中 $\\mathrm e$ 的系数一致：$\\frac{g_1B_{12}}{g_2B_{21}}=1$，即 $g_1B_{12}=g_2B_{21}$；分子一致：$A_{21}/B_{21}=8\\pi h\\nu^3/c^3$。故得证。"
+  },
+  {
+    "id": "physics/optics/laser-quantum-optics#5",
+    "node": "physics/optics/laser-quantum-optics",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“理想激光的光子数完全确定，所以它属于单光子 Fock 态；单光子源的光子数服从泊松分布。”",
+    "options": [],
+    "answer": "错误。理想激光接近相干态，光子数服从泊松分布、有涨落；单光子态 $|1\\rangle$ 是光子数确定的 Fock 态，其 $g^{(2)}(0)=0$，是反聚束的非经典光。",
+    "hint": "比较相干态、热光与 Fock 态的光子数分布及 $g^{(2)}(0)$。",
+    "explanation": "相干态 $|\\alpha\\rangle$ 的光子数服从泊松分布 $P(n)=\\mathrm e^{-\\bar n}\\bar n^n/n!$，方差 $\\sigma_n^2=\\bar n$，并不确定，$g^{(2)}(0)=1$；理想单模激光在阈值以上接近相干态。单光子 Fock 态 $|1\\rangle$ 的光子数恒为 1、方差为零，$g^{(2)}(0)=0$（反聚束），需要专门的非经典光源制备；热光服从玻色–爱因斯坦分布，方差大于泊松分布，$g^{(2)}(0)=2$。所以相干性与“光子数确定”不是一回事，激光的相干性来自受激辐射的相位锁定，而不是光子数固定。"
+  }
+]

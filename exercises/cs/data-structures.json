@@ -1,0 +1,627 @@
+[
+  {
+    "id": "cs/data-structures/complexity#1",
+    "node": "cs/data-structures/complexity",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列关于大 O、Ω、Θ 记号的说法中，正确的是：",
+    "options": [
+      "A. 若 f(n)=O(g(n))，则一定有 f(n)=Θ(g(n))",
+      "B. f(n)=Θ(g(n)) 当且仅当 f(n)=O(g(n)) 且 f(n)=Ω(g(n))",
+      "C. f(n)=O(g(n)) 说明 f(n) 的增长速度比 g(n) 更快",
+      "D. Θ 记号只能用来描述最坏情况下的时间复杂度"
+    ],
+    "answer": "B",
+    "hint": "回顾三种渐近记号分别给出上界、下界还是紧确界。",
+    "explanation": "A 错：O 只给出上界，例如 n=O(n²)，但 n 并不是 Θ(n²)。B 对：Θ 表示同时有上界和下界，即紧确界。C 错：O 表示增长“不快于”g，是上界而不是更快。D 错：Θ 描述紧确界，最好、平均、最坏情况都可以用它；O 常用于表示最坏情况的上界，但记号本身并不限定于最坏情况。"
+  },
+  {
+    "id": "cs/data-structures/complexity#2",
+    "node": "cs/data-structures/complexity",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "求递归式 T(n)=2T(n/2)+n（T(1)=1）的渐近紧确界。",
+    "options": [],
+    "answer": "Θ(n log n)",
+    "hint": "展开递推式，看每一层的总代价以及递归有多少层。",
+    "explanation": "直接展开：T(n)=2T(n/2)+n=4T(n/4)+2n=…。第 k 层有 2^k 个子问题，每个子问题规模为 n/2^k，所以该层总代价为 2^k·(n/2^k)=n，与层数无关。递归到规模 1 共约 log₂n 层，故 T(n)=n log₂n+O(n)=Θ(n log n)。也可用主定理：a=2、b=2，n^{log_b a}=n，而 f(n)=n 与之同阶，因此 T(n)=Θ(n log n)。"
+  },
+  {
+    "id": "cs/data-structures/complexity#3",
+    "node": "cs/data-structures/complexity",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "下列代码段的渐进时间复杂度是多少？\nfor (i = 1; i <= n; i *= 2)\n    for (j = 1; j <= n; j++)\n        sum += j;",
+    "options": [],
+    "answer": "O(n log n)",
+    "hint": "外层循环变量 i 每次乘以 2，循环次数是 log 级别。",
+    "explanation": "外层 i 依次取 1,2,4,…，直到不超过 n，共执行 ⌊log₂n⌋+1 次；内层 j 每次从 1 到 n，执行 n 次。总执行次数为 n(⌊log₂n⌋+1)=Θ(n log n)。循环只使用了常数个变量，辅助空间 O(1)。"
+  },
+  {
+    "id": "cs/data-structures/complexity#4",
+    "node": "cs/data-structures/complexity",
+    "difficulty": 4,
+    "type": "short",
+    "question": "动态数组在容量不足时把容量扩大为原来的 2 倍并复制全部元素。请解释为什么 push_back 操作的均摊时间复杂度是 O(1)。",
+    "options": [],
+    "answer": "n 次插入中扩容时复制的元素总数依次为 1+2+4+…，总复制次数小于 2n，均摊到每次插入不足 2 次复制，故均摊 O(1)；但触发扩容的那一次单次代价最坏为 O(n)。",
+    "hint": "计算 1+2+4+… 的等比数列之和，并区分均摊复杂度与单次最坏复杂度。",
+    "explanation": "容量为 c 时翻倍需要复制 c 个元素。从空表连续 push_back n 次，发生复制时的容量依次为 1,2,4,8,…，复制代价之和为 1+2+4+…+2^k<2n（最后一次复制后容量已不小于 n）。把这不超过 2n 的总代价均摊到 n 次插入上，平均每次不到 2 次复制，因此均摊时间复杂度为 O(1)。注意这不是“每次都是 O(1)”：若某次插入恰好触发扩容，当次操作确实需要复制 O(n) 个元素，所以最坏单次复杂度是 O(n)。均摊分析把少数昂贵操作的成本分摊到一长串便宜操作上。"
+  },
+  {
+    "id": "cs/data-structures/complexity#5",
+    "node": "cs/data-structures/complexity",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在渐近分析中，log₂n 与 log₁₀n 的关系是：",
+    "options": [
+      "A. 只相差一个常数倍，Θ 意义下属于同一量级",
+      "B. 前者比后者低一个数量级",
+      "C. 前者比后者高一个数量级",
+      "D. 两者无法比较"
+    ],
+    "answer": "A",
+    "hint": "使用换底公式把两个对数写成同一底数。",
+    "explanation": "由换底公式 log₂n = (log₂10)·log₁₀n，其中 log₂10≈3.32 是常数。渐近记号忽略常数因子，所以 log₂n 与 log₁₀n 同阶，都是 Θ(log n)。因此大 O、Θ 分析中通常不强调对数的底（默认常取 2）。"
+  },
+  {
+    "id": "cs/data-structures/linear-lists#1",
+    "node": "cs/data-structures/linear-lists",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在长度为 n 的顺序表中，在任意位置插入元素的概率相等，则插入一个元素平均需要移动多少个元素？",
+    "options": [
+      "A. n/2",
+      "B. (n+1)/2",
+      "C. (n-1)/2",
+      "D. n"
+    ],
+    "answer": "A",
+    "hint": "共有 n+1 个可插入位置，各位置需要后移的元素个数依次为 n,n-1,…,1,0。",
+    "explanation": "在第 i 个位置（i=1,2,…,n+1）插入时，需要把原来第 i 到第 n 个元素后移，移动次数为 n-i+1，即依次为 n,n-1,…,1,0。总和为 n(n+1)/2，除以等可能的 n+1 个位置，平均移动 n/2 个元素。注意删除操作的平均移动次数才是 (n-1)/2，因为删除位置只有 n 个。"
+  },
+  {
+    "id": "cs/data-structures/linear-lists#2",
+    "node": "cs/data-structures/linear-lists",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "已知单链表中指针 p 指向某结点，要在 p 所指结点之后插入新结点 s，下列语句顺序正确的是：",
+    "options": [
+      "A. s->next = p->next; p->next = s;",
+      "B. p->next = s; s->next = p->next;",
+      "C. s->next = p; p->next = s->next;",
+      "D. p->next = s->next; s->next = p;"
+    ],
+    "answer": "A",
+    "hint": "先保存 p 原来的后继，否则改指针后会丢失它后面的链表。",
+    "explanation": "正确顺序是先让新结点 s 接上 p 原来的后继：s->next = p->next；再让 p 的后继指向 s：p->next = s。若像 B 那样先执行 p->next = s，p 原来的后继就丢失了，s->next 拿到的是 s 自身，链表断裂并成环。C、D 把 p 与 s 的关系写反，同样破坏链表。"
+  },
+  {
+    "id": "cs/data-structures/linear-lists#3",
+    "node": "cs/data-structures/linear-lists",
+    "difficulty": 2,
+    "type": "short",
+    "question": "带头结点的单链表有什么作用？头结点与首元结点有何区别？",
+    "options": [],
+    "answer": "头结点是首元结点之前附加的结点，不存储有效数据（可存表长等），使空表与非空表、表头与其它位置的插入删除操作统一；首元结点是链表中第一个实际存放数据的结点。",
+    "hint": "考虑在表头插入、删除时，是否需要特判空表或修改头指针。",
+    "explanation": "不带头结点时，在第一个位置插入或删除首元结点需要修改头指针，空表插入还要单独处理。引入头结点后，头指针始终指向头结点：在表头插入只是在头结点之后插入，删除首元结点也只是删除头结点的后继，代码与中间位置一致，从而简化边界处理。头结点不存有效数据（有时用来保存表长或作为哨兵），首元结点是第一个真正存放数据的结点；空表时只有头结点，没有首元结点。"
+  },
+  {
+    "id": "cs/data-structures/linear-lists#4",
+    "node": "cs/data-structures/linear-lists",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用头插法将 1,2,3,4 依次插入一个空链表（带头结点，每次插入到头结点之后），写出最终链表从头到尾的元素序列。",
+    "options": [],
+    "answer": "4,3,2,1",
+    "hint": "每次插入后，新结点成为第一个数据结点。",
+    "explanation": "头插法总是在头结点之后插入新结点：插入 1 后链表为 1；插入 2 后为 2,1；插入 3 后为 3,2,1；插入 4 后为 4,3,2,1。因此头插法输入序列与最终序列顺序相反。若想保持原顺序，应使用尾插法（维护尾指针）。"
+  },
+  {
+    "id": "cs/data-structures/linear-lists#5",
+    "node": "cs/data-structures/linear-lists",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“单链表给定结点后的插入、删除都是 O(1)，所以带头结点的单链表一定比顺序表更适合所有场景。”",
+    "options": [],
+    "answer": "错误。链表按位查找或随机访问需 O(n)，顺序表是 O(1)；链表还有指针空间开销、存储密度较低、缓存局部性差。只有在线性表频繁插入删除且很少按位置随机访问时，链表才更合适。",
+    "hint": "比较两种存储结构在“按位置访问”“插入删除”“空间开销”三方面的差异。",
+    "explanation": "链表的 O(1) 插入删除有一个前提：已经拿到了要操作位置的指针。若要“在第 k 个位置插入”，仍需从头走 k-1 步找到前驱，成本 O(n)；而顺序表按位置访问 O(1)，但在中间插入删除平均要移动 O(n) 个元素。此外单链表每个结点额外保存指针，存储密度低于顺序表，结点分散导致缓存不友好。所以应根据操作分布选择：频繁随机访问、元素个数稳定的场景用顺序表；频繁在已知位置插入删除、很少随机访问的场景用链表。"
+  },
+  {
+    "id": "cs/data-structures/stacks-queues#1",
+    "node": "cs/data-structures/stacks-queues",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "栈和队列的基本区别是：",
+    "options": [
+      "A. 栈先进先出，队列后进先出",
+      "B. 栈后进先出，队列先进先出",
+      "C. 栈和队列都是先进先出",
+      "D. 栈和队列都是后进先出"
+    ],
+    "answer": "B",
+    "hint": "栈的插入删除都在同一端进行，队列在两端进行。",
+    "explanation": "栈只允许在栈顶进行插入和删除，最后入栈的元素最先出栈，即后进先出（LIFO）；队列在队尾插入、队头删除，最先入队的元素最先出队，即先进先出（FIFO）。二者都是操作受限的线性表。"
+  },
+  {
+    "id": "cs/data-structures/stacks-queues#2",
+    "node": "cs/data-structures/stacks-queues",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "循环队列容量 M=10，约定 front 指向队头元素、rear 指向队尾元素的下一个位置。若 front=3、rear=7，则当前队列中有多少个元素？",
+    "options": [],
+    "answer": "4",
+    "hint": "循环队列元素个数为 (rear - front + M) % M。",
+    "explanation": "元素个数 = (rear - front + M) % M = (7 - 3 + 10) % 10 = 14 % 10 = 4。也可以从队头位置 3 数到 6：下标 3、4、5、6 共 4 个元素，rear=7 指向下一个空位。"
+  },
+  {
+    "id": "cs/data-structures/stacks-queues#3",
+    "node": "cs/data-structures/stacks-queues",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "将中缀表达式 (a+b)*c-d 转换为后缀（逆波兰）表达式。",
+    "options": [],
+    "answer": "ab+c*d-",
+    "hint": "先处理括号内的加法，再按乘除优先于加减、同级从左到右的顺序。",
+    "explanation": "(a+b) 先转换为 ab+，整体作为乘法左操作数；再与 c 相乘，得到 ab+c*；最后减 d，得到 ab+c*d-。转换时可借助栈：遇到操作数直接输出，遇到运算符时弹出栈中优先级不低于它的运算符，括号作为一个整体处理。"
+  },
+  {
+    "id": "cs/data-structures/stacks-queues#4",
+    "node": "cs/data-structures/stacks-queues",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "4 个元素按 1,2,3,4 的顺序依次入栈，每个元素入栈后可在任意时刻出栈，则合法的出栈序列共有多少个？",
+    "options": [],
+    "answer": "14",
+    "hint": "合法出栈序列的个数是卡特兰数 C₄。",
+    "explanation": "n 个元素依次入栈、任意时刻可出栈，合法出栈序列数为卡特兰数 C_n = 1/(n+1)·C(2n,n)。n=4 时 C(8,4)=70，70/5=14，所以共有 14 种合法序列。也可用出入栈操作序列计数：4 次入栈、4 次出栈，且任意前缀中出栈次数不超过入栈次数，同样得到 14。"
+  },
+  {
+    "id": "cs/data-structures/stacks-queues#5",
+    "node": "cs/data-structures/stacks-queues",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：在循环队列中，只凭 front==rear 就能断定队列为空。",
+    "options": [],
+    "answer": "错误。front==rear 既可能是队空，也可能是队满（取决于约定），需要额外区分：常用做法是牺牲一个存储单元，约定队空为 front==rear、队满为 (rear+1)%M==front；也可以另设计数器或队满标志位。",
+    "hint": "循环队列中队满与队空时，队头、队尾指针的关系可能相同。",
+    "explanation": "在循环队列中，入队队尾指针后移、出队队头指针后移，因此 front==rear 既可能是元素全部出完（队空），也可能是指针绕了一圈回到同一位置（队满）。若不区分，就无法判断。教材常用“牺牲一个存储单元”的约定：队空保持 front==rear，队满判 (rear+1)%M==front；也可以用 count 记录元素个数，或设置 flag 标记最近一次操作是入队还是出队。"
+  },
+  {
+    "id": "cs/data-structures/trees#1",
+    "node": "cs/data-structures/trees",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一棵二叉树中度为 2 的结点数为 10，则叶子结点（度为 0）的个数为：",
+    "options": [
+      "A. 9",
+      "B. 10",
+      "C. 11",
+      "D. 12"
+    ],
+    "answer": "C",
+    "hint": "利用二叉树的性质 n0 = n2 + 1。",
+    "explanation": "对任意非空二叉树，设叶子结点数为 n0、度为 1 的结点数为 n1、度为 2 的结点数为 n2，则 n0+n1+n2=n。再由边数关系：除根外每个结点都有一条入边，总边数为 n-1，同时总边数也等于 n1+2n2，故 n-1=n1+2n2。两式联立得 n0=n2+1。代入 n2=10，得 n0=11。"
+  },
+  {
+    "id": "cs/data-structures/trees#2",
+    "node": "cs/data-structures/trees",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知一棵二叉树的前序遍历序列为 ABDECF，中序遍历序列为 DBEAFC，求它的后序遍历序列。",
+    "options": [],
+    "answer": "DEBFCA",
+    "hint": "前序的第一个元素是根；在中序中找到根可划分左右子树。",
+    "explanation": "前序首元素 A 是根。在中序 DBEAFC 中 A 左边是 DBE（左子树）、右边是 FC（右子树）。左子树前序 BDE、中序 DBE：B 为根，D 为左孩子、E 为右孩子，后序为 DEB。右子树前序 CF、中序 FC：C 为根，F 为左孩子，后序为 FC。按“左—右—根”合并，得后序 DEBFCA。"
+  },
+  {
+    "id": "cs/data-structures/trees#3",
+    "node": "cs/data-structures/trees",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "前序遍历和中序遍历能否唯一确定一棵二叉树？前序遍历和后序遍历呢？请说明理由。",
+    "options": [],
+    "answer": "前序+中序可以唯一确定；前序+后序一般不能唯一确定（无法判断只有一个孩子时该孩子是左还是右）；对每个非叶结点都有两个孩子的满二叉树，前序+后序可以唯一确定。",
+    "hint": "中序遍历能确定根的左右子树各含哪些结点；前序和后序都只把子树连续放在一起，无法区分单孩子的左右。",
+    "explanation": "前序第一个是根，在中序中找到根即可切分左右子树，再对子树递归，因此前序+中序能唯一还原。前序是“根—左—右”，后序是“左—右—根”；若某结点只有一个孩子，前序中孩子紧跟根，后序中孩子紧邻根之前，但两种情况都无法判断孩子是左还是右，例如前序 AB、后序 BA 可以对应 A 的左孩子 B，也可以对应 A 的右孩子 B，所以一般不唯一。若限定为满二叉树（每个内部结点有两个孩子），由前序中根的左子树根在后序中的位置可唯一划分，所以能唯一确定。"
+  },
+  {
+    "id": "cs/data-structures/trees#4",
+    "node": "cs/data-structures/trees",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "给定权值集合 {1,2,3,4,5}，构造哈夫曼树，求其带权路径长度 WPL 和平均码长。",
+    "options": [],
+    "answer": "WPL=33，平均码长=2.2",
+    "hint": "每次合并权值最小的两个结点；WPL 等于所有合并后新结点权值之和。",
+    "explanation": "构造过程：取 1、2 合并为 3；此时权值为 3、3、4、5，取 3、3 合并为 6（两个 3 任选，和相同）；取 4、5 合并为 9；最后取 6、9 合并为 15。WPL 等于每次合并产生的新结点权值之和：3+6+9+15=33。也可按叶子深度计算：1、2 的深度为 3，1 到 2 合并后再参与 3+3→6、6+9→15 两次合并；原权值 3 的深度为 2；4、5 的深度为 2，因此 WPL=1×3+2×3+3×2+4×2+5×2=3+6+6+8+10=33。总权值为 1+2+3+4+5=15，故平均码长 = WPL/总权值 = 33/15 = 2.2。"
+  },
+  {
+    "id": "cs/data-structures/trees#5",
+    "node": "cs/data-structures/trees",
+    "difficulty": 3,
+    "type": "short",
+    "question": "含 n 个结点的二叉链表中共有多少个空指针域？线索二叉树中的“线索”是什么？",
+    "options": [],
+    "answer": "空指针域有 n+1 个；线索是利用这些空指针域存放该结点在某种遍历序列中的前驱或后继信息，并用标志位（如 ltag、rtag）区分“孩子指针”与“线索”。",
+    "hint": "每个结点有两个指针域，除根外每个结点被且仅被一个指针指向。",
+    "explanation": "n 个结点的二叉链表共有 2n 个指针域，其中有 n-1 个指向孩子（每个非根结点恰被一个指针指向），因此空指针域为 2n-(n-1)=n+1。线索二叉树正是利用这些空域：若某结点左孩子为空，则存放其遍历前驱；若右孩子为空，则存放其遍历后继，并用 ltag/rtag 标记该指针是孩子还是线索。线索化后可在 O(1) 时间内找到前驱或后继，便于不用栈和递归地遍历。"
+  },
+  {
+    "id": "cs/data-structures/heaps#1",
+    "node": "cs/data-structures/heaps",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于大顶堆，下列说法正确的是：",
+    "options": [
+      "A. 每个结点的值都不小于其左右孩子（若存在）",
+      "B. 任意结点的左孩子都小于右孩子",
+      "C. 堆的数组按从前往后递减",
+      "D. 堆中任意两棵子树之间有严格的大小关系"
+    ],
+    "answer": "A",
+    "hint": "堆序性只限制父子之间，不限制兄弟或不同子树。",
+    "explanation": "大顶堆的定义是完全二叉树，且每个结点的值都不小于其左右孩子，因此 A 正确。堆不要求兄弟有序，B 错；数组按层序存储，并非整体递减，C 错；不同子树之间没有全局大小关系，D 错。只有堆顶是整个堆的最大值。"
+  },
+  {
+    "id": "cs/data-structures/heaps#2",
+    "node": "cs/data-structures/heaps",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "向空的大顶堆依次插入 5、3、8、1、2，写出最终堆的数组表示（从下标 1 开始）。",
+    "options": [],
+    "answer": "[8,3,5,1,2]",
+    "hint": "每次把新元素放到末尾，再不断与双亲比较并上浮。",
+    "explanation": "插入 5：[5]。插入 3：放在下标 2，父结点 5≥3，不交换，得 [5,3]。插入 8：放在下标 3，父结点 5<8，交换，得 [8,3,5]。插入 1：放在下标 4，父结点 3≥1，不交换，得 [8,3,5,1]。插入 2：放在下标 5，父结点下标 2 的值是 3≥2，不交换，得 [8,3,5,1,2]。"
+  },
+  {
+    "id": "cs/data-structures/heaps#3",
+    "node": "cs/data-structures/heaps",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对数组 [4, 10, 3, 5, 1, 8] 自底向上建小顶堆，写出最终的数组表示（从下标 1 开始）及堆顶。",
+    "options": [],
+    "answer": "[1,4,3,5,10,8]，堆顶为 1",
+    "hint": "从最后一个非叶结点（下标 ⌊n/2⌋）开始向前依次下沉；每次与较小的孩子交换。",
+    "explanation": "n=6，最后一个非叶结点下标为 3。i=3：结点 3，孩子为下标 6 的 8，3≤8，不交换。i=2：结点 10，孩子为 5 和 1，较小孩子是 1，交换后数组为 [4,1,3,5,10,8]。i=1：结点 4，孩子为 1 和 3，较小孩子是 1，交换得 [1,4,3,5,10,8]；继续检查结点 4（下标 2），其孩子为 5 和 10，4≤5，停止。最终数组为 [1,4,3,5,10,8]，堆顶为 1。"
+  },
+  {
+    "id": "cs/data-structures/heaps#4",
+    "node": "cs/data-structures/heaps",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明自底向上建堆（从最后一个非叶结点向前依次下沉）的时间复杂度为 O(n)，而不是逐个插入建堆的 O(n log n)。",
+    "options": [],
+    "answer": "高度为 h 的结点至多有 n/2^{h+1} 个，每个这样的结点下沉代价为 O(h)，总代价为 Σ_{h=0}^{⌊log₂n⌋} O(h·n/2^{h+1}) = O(n)·Σ h/2^h = O(n)，因为级数 Σ_{h≥0} h/2^h 收敛于 2。",
+    "hint": "按结点的高度（而非深度）分组统计：大部分结点在底层，高度小，下沉代价也小。",
+    "explanation": "设结点的高度为它到叶子的最长路径长度。完全二叉树中高度为 h 的结点至多有 ⌈n/2^{h+1}⌉ 个：叶子（高度 0）约 n/2 个，高度 1 的约 n/4 个，依此类推。一个高度为 h 的结点，siftDown 至多走 h 层，每层做常数次比较与可能的交换，代价 O(h)。因此总代价为 Σ_{h=0}^{⌊log₂n⌋} O(h·n/2^{h+1}) = O(n)·Σ_{h=0}^{∞} h/2^h。由等比数列求和公式，Σ h/2^h = 2（收敛），故总代价为 O(n)。相比之下，逐个插入需要 n 次插入，每次上浮最坏 O(log n)，只能得到 O(n log n)。关键原因是自底向上方式在结点高度小、数量多时只付小代价，在高度大的根处只付一次大代价。"
+  },
+  {
+    "id": "cs/data-structures/heaps#5",
+    "node": "cs/data-structures/heaps",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在大顶堆中查找一个任意给定值的元素，最坏时间复杂度是：",
+    "options": [
+      "A. O(1)",
+      "B. O(log n)",
+      "C. O(n)",
+      "D. O(n log n)"
+    ],
+    "answer": "C",
+    "hint": "堆只保证父结点不小于孩子，并没有二叉搜索树那样的左右次序。",
+    "explanation": "堆只维护父子之间的偏序，任意给定值可能出现在任何位置，最坏情况下需要检查所有结点，因此是 O(n)。只有查找最大元素（堆顶）是 O(1)。若需要 O(log n) 的任意值查找，应使用平衡二叉搜索树或散列表，而不是堆。"
+  },
+  {
+    "id": "cs/data-structures/graphs#1",
+    "node": "cs/data-structures/graphs",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "含有 5 个顶点的无向连通图至少有多少条边？",
+    "options": [
+      "A. 3",
+      "B. 4",
+      "C. 5",
+      "D. 10"
+    ],
+    "answer": "B",
+    "hint": "连通图的极小连通子图是生成树。",
+    "explanation": "一个含 n 个顶点的无向连通图至少有 n-1 条边，因为它的生成树有 n-1 条边；若边数少于 n-1，必然无法连通。n=5 时至少 4 条边（例如一棵树）。10 是无向完全图的边数 5×4/2，是“至多”而不是“至少”。"
+  },
+  {
+    "id": "cs/data-structures/graphs#2",
+    "node": "cs/data-structures/graphs",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "8 个顶点的无向完全图共有多少条边？",
+    "options": [],
+    "answer": "28",
+    "hint": "任意两点之间都有一条边，用组合数计算。",
+    "explanation": "无向完全图中每两个不同顶点之间恰有一条边，边数为 C(8,2)=8×7/2=28。一般地，n 个顶点的无向完全图有 n(n-1)/2 条边；有向完全图有 n(n-1) 条弧。"
+  },
+  {
+    "id": "cs/data-structures/graphs#3",
+    "node": "cs/data-structures/graphs",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "有向带权图的边为 A→B(2)、A→C(5)、B→C(1)、C→D(3)、B→D(7)。从 A 出发使用 Dijkstra 算法，求 A 到 D 的最短距离。",
+    "options": [],
+    "answer": "6",
+    "hint": "每次从未确定的顶点中选当前距离最小者，再用它松弛邻接点。",
+    "explanation": "初始 dist：A=0，其余为 ∞。选 A，松弛 B=2、C=5；选 B（距离 2），松弛 C：2+1=3<5，更新 C=3；D：2+7=9；选 C（距离 3），松弛 D：3+3=6<9，更新 D=6；最后选 D。A 到 D 的最短距离为 6，对应路径 A→B→C→D。注意直接边 A→C 权值 5 不如 A→B→C 的 3。"
+  },
+  {
+    "id": "cs/data-structures/graphs#4",
+    "node": "cs/data-structures/graphs",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "什么情况下有向图存在拓扑排序？Kahn 算法结束时输出的顶点数少于顶点总数说明什么？",
+    "options": [],
+    "answer": "有向图存在拓扑排序当且仅当它是有向无环图（DAG）。Kahn 算法输出顶点数少于顶点总数，说明剩余的顶点处于有向环上或为环的后继，图中存在环，因此不存在拓扑排序。",
+    "hint": "拓扑排序要求每条有向边的起点排在终点之前；回忆 Kahn 算法如何通过入度递减发现环。",
+    "explanation": "拓扑排序把顶点排成线性序列，使每条弧 u→v 中 u 都排在 v 前面，这等价于图中没有有向环，因此存在拓扑排序的充要条件是图为 DAG。Kahn 算法反复取入度为 0 的顶点并删除其出边；如果图中有环，环上所有顶点入度都不为 0（或被环影响的顶点无法降到 0），算法会提前停止，输出数小于顶点总数。因此输出数可以判断环是否存在。也可以用 DFS：对 DAG，按 DFS 完成时间的逆序输出即得拓扑序。"
+  },
+  {
+    "id": "cs/data-structures/graphs#5",
+    "node": "cs/data-structures/graphs",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "有同学说：“Dijkstra 算法也能处理含负权边的图，只要图中没有负环。”请判断并说明理由。",
+    "options": [],
+    "answer": "错误。Dijkstra 依赖贪心：一个顶点一旦被选出确定，就认为它的距离不会再减小。负权边可能使已确定顶点的距离在后面被更短路径改进，从而得到错误结果。含负权边（无负环）应使用 Bellman-Ford 或 Floyd 算法。",
+    "hint": "构造一个反例：某个顶点先被 Dijkstra 确定，之后通过另一条负权边可得到更短距离。",
+    "explanation": "反例：s→a 权为 2，s→b 权为 3，b→a 权为 -2。Dijkstra 第一步选 a（距离 2），把它标记为确定；随后选 b（距离 3），松弛 b→a 得到 3-2=1<2，但 a 已被确定，算法不会再更新它，最终返回 a 的最短距离为 2，而真实最短路径是 s→b→a，长度为 1。该图没有负环，但 Dijkstra 出错了，因为负权边破坏了“已选顶点距离不再变小”的单调性。Bellman-Ford 对所有边做 |V|-1 轮松弛，能正确处理负权边并检测负环，代价是 O(VE)。"
+  },
+  {
+    "id": "cs/data-structures/searching#1",
+    "node": "cs/data-structures/searching",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "折半（二分）查找的适用条件是：",
+    "options": [
+      "A. 有序链表",
+      "B. 有序顺序表",
+      "C. 任意顺序表",
+      "D. 任意链表"
+    ],
+    "answer": "B",
+    "hint": "折半查找需要反复取中间位置，必须能 O(1) 随机访问，且表按关键字有序。",
+    "explanation": "折半查找要求表按关键字有序，并且必须用顺序存储（数组）以支持 O(1) 随机访问中间元素。若用链表，虽然也可以保持有序，但每次取中间元素需要走 O(n) 步，查找反而退化为 O(n)。因此 C、D、A 都不对。"
+  },
+  {
+    "id": "cs/data-structures/searching#2",
+    "node": "cs/data-structures/searching",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "对长度为 12 的有序顺序表进行折半查找，最多需要比较多少次关键字？",
+    "options": [],
+    "answer": "4",
+    "hint": "比较次数等于折半查找判定树的高度，高度为 ⌊log₂n⌋+1。",
+    "explanation": "折半查找的判定树高度（层数）为 ⌊log₂n⌋+1。n=12 时，⌊log₂12⌋+1=3+1=4，故最多比较 4 次。直观地，第 1 次比较排除一半，最多经过 4 次区间长度缩小到 1。"
+  },
+  {
+    "id": "cs/data-structures/searching#3",
+    "node": "cs/data-structures/searching",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对长度为 7 的有序顺序表进行折半查找，等概率下查找成功的平均查找长度 ASL 是多少？",
+    "options": [],
+    "answer": "17/7",
+    "hint": "画出 7 个元素的折半查找判定树（满二叉树），统计每层结点数与比较次数。",
+    "explanation": "7=2³-1，折半查找判定树是 3 层满二叉树：第 1 层 1 个结点（比较 1 次），第 2 层 2 个结点（比较 2 次），第 3 层 4 个结点（比较 3 次）。因此成功 ASL = (1×1+2×2+4×3)/7 = (1+4+12)/7 = 17/7 ≈ 2.43。"
+  },
+  {
+    "id": "cs/data-structures/searching#4",
+    "node": "cs/data-structures/searching",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "依次向空的 AVL 树插入 3、2、1、5、4，插入完成后根结点的右孩子是谁？",
+    "options": [],
+    "answer": "4",
+    "hint": "插入 1 时发生 LL 型右单旋；插入 4 后出现 RL 型失衡，需先右旋再左旋。",
+    "explanation": "插入 3 得根 3；插入 2 成为 3 的左孩子；插入 1 后 3 的平衡因子为 2，且新结点在 3 的左孩子的左子树，属 LL 型，对 3 右单旋，得到根 2、左孩子 1、右孩子 3。插入 5：成为 3 的右孩子。插入 4：4 小于 5、大于 3，成为 5 的左孩子。此时结点 3 左子树为空、右子树高度为 2，平衡因子为 -2，属 RL 型；先对右孩子 5 右旋使 4 上升，再对 3 左旋，子树变为以 4 为根、3 为左、5 为右。整棵树根为 2，其右孩子为 4。"
+  },
+  {
+    "id": "cs/data-structures/searching#5",
+    "node": "cs/data-structures/searching",
+    "difficulty": 4,
+    "type": "short",
+    "question": "与 B 树相比，B+ 树为什么更适合做数据库索引？请至少说明两点。",
+    "options": [],
+    "answer": "B+ 树非叶结点只存索引、不存记录，分支因子更大，树更矮，磁盘 I/O 更少；所有关键字和记录指针都在叶结点，且叶结点有序链表相连，范围查询和顺序扫描只需找到起点后沿链表进行；每次查询都到叶子，性能稳定。",
+    "hint": "从“非叶结点存不存记录”“叶子是否相连”“范围查询”三方面比较。",
+    "explanation": "B 树的每个结点既存关键字又存记录（或记录指针），而 B+ 树把记录全部放到叶结点，非叶结点只起索引作用。这样每个结点能容纳更多关键字，分支因子更大、树高更低，磁盘 I/O 次数更少。同时 B+ 树的所有叶结点按关键字有序并用指针串成链表，做范围查询或全表顺序扫描时，定位到范围起点后沿链表依次读取即可；B 树则需要在树中反复回溯。并且 B+ 树每次查找都走到叶结点，路径长度稳定，查询性能可预测。因此数据库索引（如 MySQL 的 InnoDB）常用 B+ 树。"
+  },
+  {
+    "id": "cs/data-structures/hash#1",
+    "node": "cs/data-structures/hash",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "散列表查找的平均时间复杂度是：",
+    "options": [
+      "A. O(1)",
+      "B. O(log n)",
+      "C. O(n)",
+      "D. O(n log n)"
+    ],
+    "answer": "A",
+    "hint": "散列表通过散列函数直接计算地址，不依赖比较；注意是平均情况。",
+    "explanation": "在散列函数分布均匀、装填因子受控、冲突处理得当的前提下，散列表的平均查找时间为 O(1)。但最坏情况下所有关键字冲突，会退化为 O(n)，因此 O(1) 是平均结论而不是最坏保证。"
+  },
+  {
+    "id": "cs/data-structures/hash#2",
+    "node": "cs/data-structures/hash",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知散列函数 H(k)=k mod 11，用线性探测法处理冲突，依次插入 22、41、53、46、30。求 30 最终存放的位置下标。",
+    "options": [],
+    "answer": "10",
+    "hint": "线性探测冲突时依次检查下一个位置（下标加 1 并对表长取模）。",
+    "explanation": "22 mod 11=0，存 0；41 mod 11=8，存 8；53 mod 11=9，存 9；46 mod 11=2，存 2。30 mod 11=8，位置 8 已被 41 占用，探测 9 也被 53 占用，再探测 10 为空，因此 30 存到下标 10。"
+  },
+  {
+    "id": "cs/data-structures/hash#3",
+    "node": "cs/data-structures/hash",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "采用链地址法，表长 m=4，已插入 n=8 个关键字，且散列均匀。求等概率下查找成功的平均查找长度 ASL。",
+    "options": [],
+    "answer": "2",
+    "hint": "先算装填因子 α=n/m，再用链地址法的成功 ASL 近似公式 1+α/2。",
+    "explanation": "装填因子 α=n/m=8/4=2。链地址法在均匀散列下，成功查找的 ASL 近似为 1+α/2=1+2/2=2。可以理解为每条链平均长 2，查找目标平均比较链中约一半结点再加一次。作为对比，查找失败的 ASL 近似为 1+α=3。"
+  },
+  {
+    "id": "cs/data-structures/hash#4",
+    "node": "cs/data-structures/hash",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "开放定址法删除元素时，为什么不能直接把槽位清空？应该如何处理？",
+    "options": [],
+    "answer": "直接清空会截断探测序列：查找后续因冲突绕过该槽的元素时，会在空槽处提前停止并误判为不存在。处理方法是在被删槽位放一个 DELETED 墓碑标记：查找时把它视为“占用但不匹配”继续沿序列查找，插入时可以覆盖墓碑；墓碑过多导致性能下降时应重建散列表。",
+    "hint": "考虑线性探测中探测序列是连续的，清空一个槽会影响后面哪些元素的查找。",
+    "explanation": "例如三个关键字冲突在 d、d+1、d+2 依次存放，若删除 d+1 并直接置空，查找 d+2 时从 d 出发，比较 d 不相等后到 d+1 就遇到空槽，按开放定址规则会判定“不存在”，于是查不到实际存在的 d+2。因此被删位置必须保留一个标记（墓碑），查找时跳过它继续探测，插入时可以复用。墓碑累积会占用空槽、加长探测，需在适当时候对整个表再散列。链地址法则直接摘除链表结点即可，不需要墓碑。"
+  },
+  {
+    "id": "cs/data-structures/hash#5",
+    "node": "cs/data-structures/hash",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于散列表，下列说法错误的是：",
+    "options": [
+      "A. 散列表的平均查找时间与装填因子有关",
+      "B. 链地址法的装填因子可以大于 1",
+      "C. 散列表能高效支持范围查询和按关键字有序输出",
+      "D. 散列函数应尽量使关键字均匀分布到各个槽位"
+    ],
+    "answer": "C",
+    "hint": "散列打散了关键字的次序，范围查询需要“有序”结构。",
+    "explanation": "A 正确：装填因子越大，冲突概率越高，平均查找长度越大。B 正确：链地址法用链表存冲突元素，装填因子可以大于 1；只有开放定址法要求装填因子小于 1。C 错误：散列表只适合等值查找，关键字在表中无序存放，无法高效做范围查询、找最大最小或按序输出，需要借助平衡 BST、B+ 树等有序结构。D 正确：散列函数应均匀、简单。"
+  },
+  {
+    "id": "cs/data-structures/sorting#1",
+    "node": "cs/data-structures/sorting",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列排序算法中，稳定的是：",
+    "options": [
+      "A. 快速排序",
+      "B. 堆排序",
+      "C. 归并排序",
+      "D. 简单选择排序"
+    ],
+    "answer": "C",
+    "hint": "稳定排序在合并或比较相等元素时保持原有先后次序。",
+    "explanation": "归并排序合并时若相等优先取左半部分元素，即可保持相等元素的相对次序，是稳定的。快速排序划分时的交换、堆排序中堆顶与末尾元素的长距离交换、简单选择排序中最小元素与当前位置的交换，都会打乱相等元素的相对次序，都是不稳定的。"
+  },
+  {
+    "id": "cs/data-structures/sorting#2",
+    "node": "cs/data-structures/sorting",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "对序列 [5, 2, 9, 1, 3] 进行快速排序，以首个元素 5 为枢轴，采用课程中的 Lomuto 划分（遍历 j，若 a[j]<pivot 则与 a[i] 交换，最后把枢轴换到 i 处），第一趟划分后的数组是什么？",
+    "options": [],
+    "answer": "[3,2,1,5,9]",
+    "hint": "i 指向已处理的“小于枢轴”区域的末尾；逐个比较 2、9、1、3。",
+    "explanation": "初始 i=0，pivot=5。j=1（2<5），i=1，交换 a[1] 与自身；j=2（9>5），不动；j=3（1<5），i=2，交换 a[2]=9 与 a[3]=1，数组变为 [5,2,1,9,3]；j=4（3<5），i=3，交换 a[3]=9 与 a[4]=3，变为 [5,2,1,3,9]。最后交换 a[0] 与 a[3]，得到 [3,2,1,5,9]。此时枢轴 5 左边的元素都小于它、右边的都不小于它，枢轴已在最终位置。"
+  },
+  {
+    "id": "cs/data-structures/sorting#3",
+    "node": "cs/data-structures/sorting",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求序列 [8, 3, 5, 1] 的逆序对个数；并指出用直接插入排序对该序列进行排序时，需要移动元素的总次数。",
+    "options": [],
+    "answer": "5 个逆序对；需要移动 5 次元素",
+    "hint": "逆序对是满足 i<j 且 a[i]>a[j] 的数对；直接插入排序每后移一个元素恰好消去一个逆序对。",
+    "explanation": "逆序对为 (8,3)、(8,5)、(8,1)、(3,1)、(5,1)，共 5 个。直接插入排序过程：插入 3 时 8>3，8 后移 1 次；插入 5 时 8>5，8 后移 1 次；插入 1 时 8、3、5 都大于 1，依次后移共 3 次。总移动次数 1+1+3=5，正好等于逆序对数。"
+  },
+  {
+    "id": "cs/data-structures/sorting#4",
+    "node": "cs/data-structures/sorting",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明任何基于比较的排序算法在最坏情况下至少需要 Ω(n log n) 次比较。",
+    "options": [],
+    "answer": "把比较过程画成二叉决策树：n 个互异元素有 n! 种可能排列，每个叶子至多对应一种，故叶子数至少 n!；高度为 h 的二叉树叶子至多 2^h，于是 h≥log₂(n!)=Ω(n log n)，最坏情况至少需要这么多次比较。",
+    "hint": "每次比较只有两种结果，用二叉决策树的叶子数表示所有可能的排列。",
+    "explanation": "基于比较的排序只通过“小于/大于”决定次序。把一次运行中每次比较的结果画成二叉树：内部结点是一次比较，叶子是对应的一种输出排列。为了正确排序，对于 n 个互异元素，所有 n! 种输入排列都必须被区分，每个叶子至多对应一种排列，因此叶子数至少为 n!。高度为 h 的二叉树至多有 2^h 个叶子，所以 2^h≥n!，即 h≥log₂(n!)。由 log₂(n!)=Σ_{i=1}^{n}log₂i ≥ Σ_{i=n/2}^{n} log₂(n/2) ≥ (n/2)log₂(n/2)=Ω(n log n)，得 h=Ω(n log n)。最坏输入至少沿着一条这条路径，故比较次数下界为 Ω(n log n)。"
+  },
+  {
+    "id": "cs/data-structures/sorting#5",
+    "node": "cs/data-structures/sorting",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列排序算法中，最坏时间复杂度为 O(n log n) 且额外空间为 O(1) 的是：",
+    "options": [
+      "A. 归并排序",
+      "B. 快速排序",
+      "C. 堆排序",
+      "D. 冒泡排序"
+    ],
+    "answer": "C",
+    "hint": "比较各算法的最坏时间与辅助空间；注意归并需要辅助数组，快排最坏会退化。",
+    "explanation": "堆排序最好、平均、最坏时间均为 O(n log n)，且在原数组内完成，额外空间 O(1)，C 正确。归并排序时间 O(n log n) 但额外空间 O(n)；快速排序平均 O(n log n)，最坏 O(n²) 且递归栈空间 O(log n)~O(n)；冒泡排序最坏 O(n²)。"
+  },
+  {
+    "id": "cs/data-structures/advanced-structures#1",
+    "node": "cs/data-structures/advanced-structures",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "同时使用路径压缩和按秩合并的并查集，单次操作的均摊时间复杂度是：",
+    "options": [
+      "A. O(1)",
+      "B. O(log n)",
+      "C. O(α(n))",
+      "D. O(n)"
+    ],
+    "answer": "C",
+    "hint": "α 是反阿克曼函数，增长极慢；注意问的是均摊复杂度。",
+    "explanation": "路径压缩与按秩合并同时使用时，单次操作的均摊复杂度为 O(α(n))，其中 α 是反阿克曼函数，在通常规模内不超过 4，近似常数但不是严格的 O(1)。只有按秩合并时为 O(log n)；朴素实现可能达到 O(n)。"
+  },
+  {
+    "id": "cs/data-structures/advanced-structures#2",
+    "node": "cs/data-structures/advanced-structures",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "长度为 8 的树状数组（下标从 1 开始），执行 add(5, 1) 时，会依次更新哪些下标？",
+    "options": [],
+    "answer": "5, 6, 8",
+    "hint": "更新循环是 i += lowbit(i)；lowbit(i)=i&-i。",
+    "explanation": "从 i=5 开始：lowbit(5)=1，更新 5 后 i=5+1=6；lowbit(6)=2，更新 6 后 i=6+2=8；lowbit(8)=8，更新 8 后 i=8+8=16>8，停止。因此依次更新下标 5、6、8。"
+  },
+  {
+    "id": "cs/data-structures/advanced-structures#3",
+    "node": "cs/data-structures/advanced-structures",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对编号 1~5 的元素依次执行并查集操作 union(1,2)、union(3,4)、union(2,3)。采用按秩合并，且秩相等时把后一个根挂到前一个根下。执行完毕后 find(4) 返回哪个代表元？",
+    "options": [],
+    "answer": "1",
+    "hint": "逐次写出每个元素所在树的根与秩，注意秩相等时的约定。",
+    "explanation": "初始每个元素自成一棵树，秩均为 0。union(1,2)：两棵树秩相等，把根 2 挂到根 1 下，parent[2]=1，rank[1]=1。union(3,4)：同理 parent[4]=3，rank[3]=1。union(2,3)：find(2)=1、find(3)=3，两棵树秩都为 1，按约定把根 3 挂到根 1 下，parent[3]=1，rank[1]=2。此时 4 的父结点是 3、3 的父结点是 1，find(4) 沿路径到根 1 并压缩路径，返回 1。"
+  },
+  {
+    "id": "cs/data-structures/advanced-structures#4",
+    "node": "cs/data-structures/advanced-structures",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Trie（前缀树）与散列表都能查找字符串。Trie 在前缀查询场景下有什么优势？Trie 的结点数与什么有关？",
+    "options": [],
+    "answer": "Trie 沿根到结点的路径逐字符下降，判断一个字符串是否为前缀只需 O(L) 沿路径走一遍，并可在此基础上枚举所有以此为前缀的字符串、按字典序输出；散列表按完整字符串散列，难以做前缀枚举和有序遍历。Trie 的结点数不超过所有插入字符串的总长度加 1，与总字符数有关（共享公共前缀）。",
+    "hint": "比较“按前缀检索”“字典序输出”两种操作在 Trie 与哈希表中的代价；统计结点数时考虑公共前缀。",
+    "explanation": "Trie 用从根出发的路径表示字符串，公共前缀共用同一段路径。因此查询某个前缀是否存在只需沿字符走 L 步，若路径存在即可继续 DFS 枚举其所有后代，天然支持自动补全、前缀计数和字典序输出；散列表只能用完整字符串的哈希值定位，对前缀信息不敏感。Trie 的结点数取决于插入字符串的总长度（共享前缀不重复计结点），最多为总长度加 1；若每个结点用固定大小的孩子数组，空间还要乘以字符集大小，必要时可用压缩 Trie 节省空间。"
+  },
+  {
+    "id": "cs/data-structures/advanced-structures#5",
+    "node": "cs/data-structures/advanced-structures",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "解释树状数组的 add 操作为什么时间复杂度是 O(log n)：说明循环 i += lowbit(i) 的迭代次数上界。",
+    "options": [],
+    "answer": "每次 i += lowbit(i) 都会把 i 最低位的 1 向更高位推进（或在二进制中进位），使 i 至少增加其最低位 1 的值，而 i 不超过 n；经过至多 O(log₂n) 次这样的推进，i 就会超过 n，因此循环至多 O(log n) 次。同时每次更新的 bit[i] 恰好是包含被修改位置的那些区间。",
+    "hint": "把 i 写成二进制，观察每次加上 lowbit(i) 后最低位 1 的位置如何变化；lowbit(i) 是 i 中最低位 1 对应的权值。",
+    "explanation": "将 i 写成二进制，lowbit(i) 是 i 最低位 1 的值。执行 i += lowbit(i) 时，最低位的 1 与它右边所有 0 相加产生进位，1 的位置向更高位移动，因此每一步 i 都在按 2 的幂次向上“跳”。由于 i 每次至少增加 lowbit(i)，而 lowbit(i) 对应的位每次向更高位移动，经过至多 ⌊log₂n⌋+1 次就会超过 n。故 add 循环至多 O(log n) 次。数组 bit[i] 存储区间 (i-lowbit(i), i] 的和，更新位置 x 时，需要更新的正是所有覆盖 x 的 bit 下标，而循环恰好依次访问这些下标；因此单点修改 O(log n)。"
+  }
+]

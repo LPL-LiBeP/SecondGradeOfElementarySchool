@@ -1,0 +1,707 @@
+[
+  {
+    "id": "chemistry/organic/alkanes-stereochemistry#1",
+    "node": "chemistry/organic/alkanes-stereochemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "沿 C2–C3 键观察正丁烷的纽曼投影式，下列构象中最稳定的是：",
+    "options": [
+      "A. 全重叠式",
+      "B. 部分重叠式",
+      "C. 邻位交叉式（gauche）",
+      "D. 对位交叉式（anti）"
+    ],
+    "answer": "D",
+    "hint": "两个大基团（甲基）相距最远时空间排斥最小。",
+    "explanation": "正丁烷绕 C2–C3 键旋转时，对位交叉式的两个甲基二面角为 180°，距离最远，扭转张力与空间排斥最小，能量最低；邻位交叉式二面角 60°，比 anti 高约 3.8 kJ/mol；部分重叠式与全重叠式能量更高。注意“最稳定”指能量最低，室温下各构象仍快速互变、按能级统计分布。"
+  },
+  {
+    "id": "chemistry/organic/alkanes-stereochemistry#2",
+    "node": "chemistry/organic/alkanes-stereochemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "2-氯丁烷中，与手性碳相连的四个基团按 CIP 次序规则由高到低的顺序是：",
+    "options": [
+      "A. —Cl > —C2H5 > —CH3 > —H",
+      "B. —Cl > —CH3 > —C2H5 > —H",
+      "C. —C2H5 > —Cl > —CH3 > —H",
+      "D. —C2H5 > —CH3 > —Cl > —H"
+    ],
+    "answer": "A",
+    "hint": "先比较直接相连原子的原子序数；若相同再比较下一层。",
+    "explanation": "Cl（Z=17）优先于 C（Z=6）；两个碳比较下一层：乙基碳连 C、H、H，甲基碳连 H、H、H，故乙基优先于甲基；H 最低。所以顺序为 —Cl > —C2H5 > —CH3 > —H。判断 R/S 时把最低优先基团背对观察者，1→2→3 顺时针为 R、逆时针为 S。"
+  },
+  {
+    "id": "chemistry/organic/alkanes-stereochemistry#3",
+    "node": "chemistry/organic/alkanes-stereochemistry",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列化合物中，“含有手性中心但整体不具手性（无旋光性）”的是：",
+    "options": [
+      "A. (2R,3R)-酒石酸",
+      "B. 内消旋酒石酸（meso）",
+      "C. (R)-2-溴丁烷",
+      "D. (S)-乳酸"
+    ],
+    "answer": "B",
+    "hint": "看分子内是否存在对称面或对称中心。",
+    "explanation": "内消旋酒石酸（2R,3S）的两个手性中心构型相反，分子内存在对称面，是内消旋体，整体无手性、无旋光性。A 的 (2R,3R) 与 D 的 (S)-乳酸均为单一对映体，有旋光性；C 也是手性分子。关键：有手性中心不等于分子整体手性，含多个手性中心时还可能是内消旋体。"
+  },
+  {
+    "id": "chemistry/organic/alkanes-stereochemistry#4",
+    "node": "chemistry/organic/alkanes-stereochemistry",
+    "difficulty": 3,
+    "type": "short",
+    "question": "2-甲基丁烷与 Br2 在光照下反应，主要的一溴代产物是什么？为什么？",
+    "options": [],
+    "answer": "主要产物为 2-溴-2-甲基丁烷（叔氢被取代）。Br· 自由基取代选择性高、过渡态晚，活化能的差别主要反映自由基稳定性，叔自由基比伯、仲自由基稳定得多，故优先夺叔氢。",
+    "hint": "自由基稳定性 3° > 2° > 1°；溴代比氯代选择性高。",
+    "explanation": "2-甲基丁烷有叔氢（C2）、仲氢（C3）和多个伯氢。Br2/hν 经自由基链式机理，夺氢步生成烷基自由基，叔自由基最稳定、对应过渡态能量最低；溴代链增长第一步吸热、过渡态晚（Hammond 原理），对自由基稳定性更敏感，故选择叔位，主产物为 2-溴-2-甲基丁烷（继续溴代可得多溴代物，但一溴代主产物如此）。若用 Cl2，则选择性较差，多种一氯代物并存。"
+  },
+  {
+    "id": "chemistry/organic/alkanes-stereochemistry#5",
+    "node": "chemistry/organic/alkanes-stereochemistry",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "甲基环己烷的椅式构象中，甲基占平伏键（e）比占直立键（a）稳定，为什么？椅式翻转后甲基的键型如何变化？",
+    "options": [],
+    "answer": "甲基在 e 键时与环上同侧 1,3-位氢（1,3-二直立键排斥）相距较远、空间排斥小；在 a 键时与同侧 1,3-位轴向氢拥挤，能量较高。椅式翻转后每个碳上 a/e 键互换，原 e 键甲基变为 a 键，处于较高能量构象。",
+    "hint": "比较 a 键与 e 键上的取代基与同侧 1,3-位氢的距离；翻转使 a/e 互换。",
+    "explanation": "椅式环己烷中直立键（a）指向环的上下方向，平伏键（e）向四周伸展。取代基在 a 键时与同侧 1,3-位的直立氢发生 1,3-二直立键相互作用（空间拥挤），在 e 键时无此排斥。甲基环己烷平衡中甲基占 e 的构象占绝对优势（约 95% 以上）。椅式翻转（ring flip）使原来朝上的 a 键变成朝上的 e 键、原来朝下的 e 变成朝下的 a，故甲基在翻转后由 e 变 a，该构象能量高、比例很小。"
+  },
+  {
+    "id": "chemistry/organic/alkenes-alkynes#1",
+    "node": "chemistry/organic/alkenes-alkynes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "丙烯与 HBr 在过氧化物存在下反应，主要产物是：",
+    "options": [
+      "A. 1-溴丙烷",
+      "B. 2-溴丙烷",
+      "C. 1,2-二溴丙烷",
+      "D. 丙醇"
+    ],
+    "answer": "A",
+    "hint": "过氧化物引发自由基加成，Br· 加在含氢较多的碳上，得到反马氏产物。",
+    "explanation": "无过氧化物时按碳正离子机理得马氏产物 2-溴丙烷；有过氧化物时经 Br· 自由基加成：Br· 加到末端 CH2 上形成更稳定的仲碳自由基，再夺氢得 1-溴丙烷，即反马氏产物。两者机理不同、区域选择性相反。此“过氧化物效应”主要适用于 HBr，HCl、HI 不显著。"
+  },
+  {
+    "id": "chemistry/organic/alkenes-alkynes#2",
+    "node": "chemistry/organic/alkenes-alkynes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列试剂中，可用于区分丙炔与丙烯的是：",
+    "options": [
+      "A. 溴水",
+      "B. 酸性 KMnO4 溶液",
+      "C. 银氨溶液",
+      "D. 无水 CaCl2"
+    ],
+    "answer": "C",
+    "hint": "两者都使溴水和高锰酸钾褪色，端炔才有酸性炔氢。",
+    "explanation": "丙炔和丙烯都能与溴发生加成、都能被酸性 KMnO4 氧化而使溶液褪色，故 A、B 不能区分。丙炔为端炔，末端 C–H 显酸性（pKa 约 25），与银氨溶液生成白色的炔银沉淀；丙烯无此反应。也可用亚铜氨溶液生成砖红色炔亚铜沉淀。D 与二者均无特征反应。"
+  },
+  {
+    "id": "chemistry/organic/alkenes-alkynes#3",
+    "node": "chemistry/organic/alkenes-alkynes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "2-戊炔经 Lindlar 催化剂加氢（H2/Pd-CaCO3-喹啉）的主要产物是：",
+    "options": [
+      "A. 戊烷",
+      "B. (Z)-2-戊烯",
+      "C. (E)-2-戊烯",
+      "D. 2-戊醇"
+    ],
+    "answer": "B",
+    "hint": "Lindlar 催化剂使炔加到顺式烯；Na/NH3(液) 给反式烯。",
+    "explanation": "Lindlar 催化剂表面加氢为顺式（syn）加成，得 (Z)-2-戊烯；若用 Na/NH3(液) 则经自由基负离子机理得反式 (E)-2-戊烯。完全加氢需 H2 过量、较强催化剂，得戊烷；产物不是醇。记忆时注意 Lindlar 顺式、Na/NH3 反式，二者不可混淆。"
+  },
+  {
+    "id": "chemistry/organic/alkenes-alkynes#4",
+    "node": "chemistry/organic/alkenes-alkynes",
+    "difficulty": 3,
+    "type": "short",
+    "question": "分别写出 1-丁炔在酸催化 HgSO4/H2SO4 水合、以及硼氢化-氧化（1) BH3/THF，2) H2O2/OH-）条件下的主要产物，并说明两者的区域选择性差异。",
+    "options": [],
+    "answer": "酸催化水合（马氏）生成烯醇后互变为 2-丁酮；硼氢化-氧化（反马氏、顺式加成）得丁醛（正丁醛）。",
+    "hint": "羟基先连在双键碳上形成烯醇，再互变为羰基；硼氢化时 B 加到位阻较小的端碳。",
+    "explanation": "1-丁炔水合先生成烯醇，氧连在双键碳上，随后迅速互变为羰基化合物。酸催化按马氏规则，OH 加在取代较多的 C2，得 CH3C(OH)=CH2，互变为 CH3COCH2CH3（2-丁酮）。硼氢化时 B 加到位阻小、取代少的端碳 C1，氧化后羟基连在 C1，得烯醇 CH2=CH-CH2CH2OH，互变为丁醛。乙炔水合是特例，得乙醛。"
+  },
+  {
+    "id": "chemistry/organic/alkenes-alkynes#5",
+    "node": "chemistry/organic/alkenes-alkynes",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某烯烃 A 经臭氧化后还原水解（Zn/H2O），只得到等物质的量的丙酮与乙醛。推断 A 的结构简式与名称，并说明 A 是否存在顺反异构。",
+    "options": [],
+    "answer": "A 为 2-甲基-2-丁烯，结构简式 (CH3)2C=CHCH3。它不存在顺反（E/Z）异构，因为双键一端（C2）连有两个相同的甲基。",
+    "hint": "臭氧化断键后每个双键碳变成羰基；由产物反拼双键两侧的取代基。",
+    "explanation": "臭氧化断裂 C=C 后，每个双键碳变为 C=O：丙酮 (CH3)2C=O 说明原双键一端连两个 CH3；乙醛 CH3CHO 说明另一端连一个 CH3 和一个 H。拼回得 (CH3)2C=CHCH3，即 2-甲基-2-丁烯。因 C2 上两个取代基相同（两个甲基），双键两端不能形成 E/Z 区别，故无顺反异构。"
+  },
+  {
+    "id": "chemistry/organic/aromatic-hydrocarbons#1",
+    "node": "chemistry/organic/aromatic-hydrocarbons",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列微粒或分子中，具有芳香性的是：",
+    "options": [
+      "A. 环丁二烯",
+      "B. 环辛四烯",
+      "C. 环戊二烯负离子",
+      "D. 环庚三烯（中性）"
+    ],
+    "answer": "C",
+    "hint": "平面环状共轭体系 + (4n+2) 个 π 电子。",
+    "explanation": "环戊二烯负离子为五元环，每个碳参与共轭；负电荷对应 sp2 碳的孤对贡献 2 个 π 电子，共 6π（4n+2，n=1），平面离域，具芳香性。环丁二烯为 4π，反芳香；环辛四烯为 8π（非 4n+2）且取盆形非平面，非芳香；中性环庚三烯含一个 sp3 碳、不能完全共轭，非芳香（其正离子才芳香）。"
+  },
+  {
+    "id": "chemistry/organic/aromatic-hydrocarbons#2",
+    "node": "chemistry/organic/aromatic-hydrocarbons",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "硝基苯在浓 HNO3/浓 H2SO4、加热条件下继续硝化，主要产物是：",
+    "options": [
+      "A. 邻二硝基苯",
+      "B. 间二硝基苯",
+      "C. 对二硝基苯",
+      "D. 1,3,5-三硝基苯"
+    ],
+    "answer": "B",
+    "hint": "硝基是强吸电子基，钝化苯环且为间位定位基。",
+    "explanation": "–NO2 通过诱导和共轭吸电子，使邻、对位取代时的 σ 络合物正电荷更不稳定，间位取代时相对最稳定，故主要得间二硝基苯。同时苯环被强烈钝化，反应需要更强的条件；邻、对位产物极少。"
+  },
+  {
+    "id": "chemistry/organic/aromatic-hydrocarbons#3",
+    "node": "chemistry/organic/aromatic-hydrocarbons",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列取代基中，属于钝化的邻对位定位基的是：",
+    "options": [
+      "A. —NO2",
+      "B. —CH3",
+      "C. —Cl",
+      "D. —NH2"
+    ],
+    "answer": "C",
+    "hint": "卤素诱导吸电子、共轭给电子，二者并存。",
+    "explanation": "—Cl 的诱导效应（吸电子）强于共轭给电子效应，使苯环整体钝化，反应活性低于苯；但其孤对与苯环共轭可稳定邻、对位 σ 络合物，故为邻对位定位基。—NO2 是强钝化的间位定位基；—CH3、—NH2 是活化的邻对位定位基。"
+  },
+  {
+    "id": "chemistry/organic/aromatic-hydrocarbons#4",
+    "node": "chemistry/organic/aromatic-hydrocarbons",
+    "difficulty": 3,
+    "type": "short",
+    "question": "苯与 1-氯丙烷在 AlCl3 存在下发生 Friedel–Crafts 烷基化，主要产物是什么？为什么不是正丙基苯？",
+    "options": [],
+    "answer": "主要产物为异丙基苯（枯烯）。1-氯丙烷先与 AlCl3 作用生成正丙基碳正离子，随即经 1,2-氢迁移重排为更稳定的异丙基（二级）碳正离子，再进攻苯环，故主产物是异丙基苯。",
+    "hint": "碳正离子重排；二级碳正离子比一级稳定。",
+    "explanation": "F–C 烷基化中 Lewis 酸使卤代烷生成碳正离子；伯碳正离子不稳定，迅速发生 1,2-氢迁移生成仲碳正离子。异丙基正离子更稳定、生成更快，与苯反应得异丙基苯。若要得正丙基苯，可用苯与丙酰氯/AlCl3 先得苯丙酮，再用 Clemmensen 或 Wolff–Kishner 还原。"
+  },
+  {
+    "id": "chemistry/organic/aromatic-hydrocarbons#5",
+    "node": "chemistry/organic/aromatic-hydrocarbons",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "以苯为唯一有机原料（无机试剂任选），设计合成间硝基苯甲酸的路线，写出各步试剂与中间产物，并说明选择该顺序的理由。",
+    "options": [],
+    "answer": "苯 →(CH3Cl/AlCl3) 甲苯 →(KMnO4/H+) 苯甲酸 →(浓 HNO3/浓 H2SO4) 间硝基苯甲酸。",
+    "hint": "羧基是间位定位基；强钝化的硝基苯不能进行 F–C 反应。",
+    "explanation": "若先硝化得硝基苯，–NO2 强钝化使 F–C 烷基化/酰化无法进行。故先进行 F–C 烷基化引入甲基，再氧化为苯甲酸（–COOH 为间位定位基），最后硝化，由 –COOH 的间位定位作用得间硝基苯甲酸。每步需注意：烷基化易多取代，应控制量；氧化需使甲基完全变为羧基；硝化条件要足够强。"
+  },
+  {
+    "id": "chemistry/organic/haloalkanes#1",
+    "node": "chemistry/organic/haloalkanes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "(R)-2-溴丁烷在 NaOH 水溶液中（低温）发生亲核取代，若只按 SN2 机理进行，主要产物的构型是：",
+    "options": [
+      "A. (R)-2-丁醇",
+      "B. (S)-2-丁醇",
+      "C. 外消旋 2-丁醇",
+      "D. 2-丁烯"
+    ],
+    "answer": "B",
+    "hint": "SN2 背面进攻导致构型翻转。",
+    "explanation": "NaOH 水溶液提供亲核试剂 OH-，二级卤代烷在低温、弱碱条件下可走 SN2（题设限定只经 SN2）。背面进攻使手性碳构型翻转，得 (S)-2-丁醇。若反应走 SN1（如极性溶剂中加热），则经平面碳正离子得外消旋体；D 为消除产物。"
+  },
+  {
+    "id": "chemistry/organic/haloalkanes#2",
+    "node": "chemistry/organic/haloalkanes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列卤代烃中，与 AgNO3 的乙醇溶液反应生成沉淀最快的是：",
+    "options": [
+      "A. 1-氯丁烷",
+      "B. 2-氯丁烷",
+      "C. 2-氯-2-甲基丙烷",
+      "D. 氯苯"
+    ],
+    "answer": "C",
+    "hint": "该反应按 SN1 进行，碳正离子越稳定反应越快。",
+    "explanation": "AgNO3/乙醇中，Ag+ 与离去基团结合，反应倾向 SN1，速率由碳正离子稳定性决定。2-氯-2-甲基丙烷生成叔丁基碳正离子（3°），最快；2-氯丁烷得二级碳正离子，较慢；1-氯丁烷得一级碳正离子，很慢；氯苯的 C—Cl 连在 sp2 碳上，极难异裂，基本不反应。沉淀为 AgCl。"
+  },
+  {
+    "id": "chemistry/organic/haloalkanes#3",
+    "node": "chemistry/organic/haloalkanes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "2-溴丁烷与叔丁醇钾（t-BuOK）在加热条件下反应，主要产物是：",
+    "options": [
+      "A. 1-丁烯",
+      "B. 2-丁烯",
+      "C. 1-丁醇",
+      "D. 2-丁醇"
+    ],
+    "answer": "A",
+    "hint": "大位阻强碱使 β-H 进攻受阻，倾向 Hofmann 产物（少取代烯）。",
+    "explanation": "t-BuOK 是强而位阻大的碱，E2 消除时优先拔取位阻较小的末端 β-H（C1），生成 Hofmann 产物 1-丁烯为主。若用小位阻强碱如 NaOEt，则主要得热力学更稳定的 Zaitsev 产物 2-丁烯。C、D 为取代产物，强碱加热条件下消除为主。"
+  },
+  {
+    "id": "chemistry/organic/haloalkanes#4",
+    "node": "chemistry/organic/haloalkanes",
+    "difficulty": 3,
+    "type": "short",
+    "question": "2-溴-2-甲基丁烷与乙醇钠/乙醇加热反应，写出主要消除产物的结构并解释取向；该底物为何几乎不发生 SN2？",
+    "options": [],
+    "answer": "主要产物为 2-甲基-2-丁烯（Zaitsev 产物）。可拔取 C3 的 β-H 得三取代烯，比拔 C1 氢得二取代烯更稳定，故为主。底物是三级卤代烷，空间位阻大、背面进攻受阻，SN2 极慢，在强碱加热下主要走 E2。",
+    "hint": "E2 遵循 Zaitsev；三级卤代烷位阻大不利 SN2。",
+    "explanation": "2-溴-2-甲基丁烷的 β-H 有两种：C1 的甲基氢（消除得 2-甲基-1-丁烯，二取代）与 C3 的次甲基氢（消除得 2-甲基-2-丁烯，三取代）。三取代烯更稳定，为热力学主产物（Zaitsev）。三级底物背面被三个碳基团包围，SN2 过渡态极拥挤，故几乎不走 SN2；强碱加热条件下 E2 占优。"
+  },
+  {
+    "id": "chemistry/organic/haloalkanes#5",
+    "node": "chemistry/organic/haloalkanes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "比较叔丁基溴在甲醇中的反应与正丁基溴在甲醇/NaOMe 中的反应，说明反应类型、产物以及底物结构、亲核试剂/碱、溶剂如何决定 SN1、SN2、E1、E2 的竞争。",
+    "options": [],
+    "answer": "叔丁基溴（3°）在甲醇（弱亲核、极性质子溶剂）中主要按 SN1 溶剂解，得叔丁基甲醚并伴少量异丁烯（E1）；正丁基溴（1°）在 NaOMe/甲醇（强亲核、弱碱）中按 SN2 得正丁基甲醚。若用强碱（如 t-BuOK）加热，一级底物则走 E2 得末端烯。",
+    "hint": "三级→SN1/E1；一级→SN2；强碱加热→E2；极性质子溶剂有利 SN1。",
+    "explanation": "叔丁基溴易异裂生成稳定的叔碳正离子，极性质子溶剂稳定离子，甲醇弱亲核，故 SN1 溶剂解为主，同时 E1 副产异丁烯；其位阻大，SN2 不可能。正丁基溴为一级，碳正离子不稳定、SN1 慢；NaOMe 是强亲核弱碱，一级底物位阻小，故 SN2 得醚；若换强而位阻大的碱并加热，则消除占优（E2）。可见需综合底物级数、试剂的亲核性/碱性、位阻、溶剂与温度判断。"
+  },
+  {
+    "id": "chemistry/organic/alcohols-phenols-ethers#1",
+    "node": "chemistry/organic/alcohols-phenols-ethers",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列化合物酸性由强到弱的顺序正确的是：",
+    "options": [
+      "A. 对硝基苯酚 > 苯酚 > 水 > 乙醇",
+      "B. 苯酚 > 对硝基苯酚 > 乙醇 > 水",
+      "C. 水 > 乙醇 > 苯酚 > 对硝基苯酚",
+      "D. 乙醇 > 水 > 苯酚 > 对硝基苯酚"
+    ],
+    "answer": "A",
+    "hint": "共轭碱越稳定酸性越强；硝基吸电子增强酚的酸性。",
+    "explanation": "苯酚共轭碱的负电荷离域于苯环，酸性（pKa 约 10）强于水（15.7）和乙醇（15.9）；对硝基苯酚因吸电子硝基进一步稳定苯氧负离子，pKa 约 7.2，酸性最强。水略强于乙醇。故顺序为对硝基苯酚 > 苯酚 > 水 > 乙醇。"
+  },
+  {
+    "id": "chemistry/organic/alcohols-phenols-ethers#2",
+    "node": "chemistry/organic/alcohols-phenols-ethers",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列醇中，经 PCC/CH2Cl2 氧化后只得到醛的是：",
+    "options": [
+      "A. 2-丙醇",
+      "B. 1-丙醇",
+      "C. 2-甲基-2-丙醇",
+      "D. 2-甲基-2-丁醇"
+    ],
+    "answer": "B",
+    "hint": "只有一级醇能被氧化成醛；PCC 无水、温和，可使氧化停在醛。",
+    "explanation": "1-丙醇为一级醇，PCC 在无水条件下氧化到醛即停（丙醛）；若用 KMnO4/H+ 则继续氧化到丙酸。2-丙醇为二级醇，氧化得丙酮；叔醇（C、D）无 α-H，不被氧化。"
+  },
+  {
+    "id": "chemistry/organic/alcohols-phenols-ethers#3",
+    "node": "chemistry/organic/alcohols-phenols-ethers",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "1,2-环氧丙烷（甲基环氧乙烷）与 CH3ONa/CH3OH 反应，主要产物是：",
+    "options": [
+      "A. 1-甲氧基-2-丙醇",
+      "B. 2-甲氧基-1-丙醇",
+      "C. 丙二醇",
+      "D. 2-甲氧基丙烷"
+    ],
+    "answer": "A",
+    "hint": "碱性条件下亲核试剂按 SN2 进攻位阻较小的一端。",
+    "explanation": "碱性条件下 CH3O- 走 SN2 背面进攻环氧碳，优先攻位阻较小的端位 CH2（C1），开环后 OH 落在取代较多的 C2，得 1-甲氧基-2-丙醇。若在 CH3OH/H2SO4 酸性条件下，则优先进攻能稳定正电荷的取代较多碳（C2），得 2-甲氧基-1-丙醇。C 为水解产物，D 不是开环产物。"
+  },
+  {
+    "id": "chemistry/organic/alcohols-phenols-ethers#4",
+    "node": "chemistry/organic/alcohols-phenols-ethers",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用化学方法区分苯酚、苯甲酸与苯甲醇，写出所用试剂与现象（至少两组检验）。",
+    "options": [],
+    "answer": "① NaHCO3 溶液：苯甲酸溶解并放出 CO2 气泡，苯酚、苯甲醇不溶不冒泡；② FeCl3 水溶液：苯酚显蓝紫色，苯甲醇不显色；或溴水：苯酚立即生成白色 2,4,6-三溴苯酚沉淀。",
+    "hint": "酚的酸性弱于碳酸；酚与 FeCl3 显色、与溴水生成三溴苯酚。",
+    "explanation": "苯甲酸 pKa 约 4.2，能与 NaHCO3 反应放 CO2；苯酚 pKa 约 10，不能与 NaHCO3 反应，但能与 FeCl3 显蓝紫色或与溴水生成三溴苯酚白色沉淀；苯甲醇无上述反应。也可用酸性 KMnO4 氧化苯甲醇等辅助区分。"
+  },
+  {
+    "id": "chemistry/organic/alcohols-phenols-ethers#5",
+    "node": "chemistry/organic/alcohols-phenols-ethers",
+    "difficulty": 4,
+    "type": "short",
+    "question": "正丁醇、仲丁醇与叔丁醇分别与 Lucas 试剂（浓 HCl + 无水 ZnCl2）反应，现象与反应活性次序如何？解释原因。",
+    "options": [],
+    "answer": "叔丁醇立即浑浊/分层，仲丁醇约数分钟浑浊，正丁醇室温下长时间不浑浊（需加热）；活性次序 3° > 2° > 1°。",
+    "hint": "Lucas 试剂按 SN1 进行，碳正离子稳定性决定速率。",
+    "explanation": "Lucas 试剂提供质子使 OH 质子化，ZnCl2 结合水；限速步是生成碳正离子，稳定性 3° > 2° > 1°。三级醇生成叔丁基碳正离子极快，立即浑浊；二级较慢；一级走 SN2 或极慢 SN1，需加热/长时间。醇本身溶于浓 HCl 体系，生成氯代烷后出现浑浊/分层，故以浑浊快慢判断。"
+  },
+  {
+    "id": "chemistry/organic/carbonyl-compounds#1",
+    "node": "chemistry/organic/carbonyl-compounds",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列化合物中，不能被 NaBH4 还原为相应醇的是：",
+    "options": [
+      "A. 乙醛",
+      "B. 丙酮",
+      "C. 乙酸乙酯",
+      "D. 苯甲醛"
+    ],
+    "answer": "C",
+    "hint": "NaBH4 是温和还原剂，只还原醛、酮的羰基，不还原酯。",
+    "explanation": "NaBH4 选择性还原醛、酮为醇，不能还原酯、羧酸、酰胺与腈；乙酸乙酯需 LiAlH4 才能还原为乙醇。乙醛、苯甲醛得一级醇，丙酮得二级醇。"
+  },
+  {
+    "id": "chemistry/organic/carbonyl-compounds#2",
+    "node": "chemistry/organic/carbonyl-compounds",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某芳香族化合物使 Tollens 试剂生成银镜，但不使 Fehling 试剂生成砖红色沉淀，最可能的结构是：",
+    "options": [
+      "A. 乙醛",
+      "B. 苯甲醛",
+      "C. 苯乙酮",
+      "D. 苯甲酸"
+    ],
+    "answer": "B",
+    "hint": "Fehling 试剂不氧化芳香醛；Tollens 可氧化芳香醛。",
+    "explanation": "苯甲醛是芳香醛，能被 Tollens（银氨）溶液氧化成苯甲酸并析出银镜；Fehling 试剂在碱性条件下对芳香醛不显正反应，故不生成砖红色 Cu2O 沉淀。乙醛两者都正反应；苯乙酮是酮，Tollens 不反应；苯甲酸无醛基。"
+  },
+  {
+    "id": "chemistry/organic/carbonyl-compounds#3",
+    "node": "chemistry/organic/carbonyl-compounds",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列化合物中，不能发生自身羟醛缩合（aldol），但在浓碱中可发生 Cannizzaro 反应的是：",
+    "options": [
+      "A. 乙醛",
+      "B. 丙醛",
+      "C. 苯甲醛",
+      "D. 丙酮"
+    ],
+    "answer": "C",
+    "hint": "Cannizzaro 反应要求羰基化合物没有 α-H。",
+    "explanation": "苯甲醛没有 α-H，在浓 NaOH 中歧化得苯甲酸与苯甲醇（一分子被氧化、一分子被还原）；乙醛、丙醛、丙酮均有 α-H，在碱中主要生成烯醇负离子并发生羟醛缩合。故苯甲醛是唯一满足“无 α-H 且浓碱歧化”的选项。"
+  },
+  {
+    "id": "chemistry/organic/carbonyl-compounds#4",
+    "node": "chemistry/organic/carbonyl-compounds",
+    "difficulty": 3,
+    "type": "short",
+    "question": "下列化合物中，能发生碘仿反应（I2/NaOH，生成黄色 CHI3）的是哪些？乙醇、丙酮、3-戊酮、乙醛。写出判断依据。",
+    "options": [],
+    "answer": "能发生的是乙醇、丙酮、乙醛；3-戊酮不能。",
+    "hint": "碘仿反应底物为乙醛、甲基酮（CH3CO–）或能被氧化为甲基酮的 CH3CH(OH)–。",
+    "explanation": "丙酮（CH3COCH3）和乙醛（CH3CHO）含 CH3CO– 结构，先经碱催化三碘代，再断裂生成 CHI3；乙醇先被次碘酸钠氧化为乙醛，故正反应；3-戊酮为 CH3CH2COCH2CH3，羰基两侧都不是甲基，不能形成三碘代甲基酮中间体，负反应。"
+  },
+  {
+    "id": "chemistry/organic/carbonyl-compounds#5",
+    "node": "chemistry/organic/carbonyl-compounds",
+    "difficulty": 4,
+    "type": "short",
+    "question": "由乙酸乙酯出发，经乙酰乙酸乙酯合成 2-戊酮，写出关键步骤（试剂与中间体）。",
+    "options": [],
+    "answer": "① 两分子乙酸乙酯在乙醇钠/乙醇中经 Claisen 缩合得乙酰乙酸乙酯；② 乙醇钠拔 α-H 后与溴乙烷烷基化，得 α-乙基乙酰乙酸乙酯；③ 稀碱皂化得 β-酮酸盐，酸化得 β-酮酸；④ 加热脱羧得 2-戊酮。",
+    "hint": "乙酰乙酸乙酯的 α-H 酸性强；顺序为烷基化 → 水解 → 酸化 → 加热脱羧。",
+    "explanation": "Claisen 缩合需有 α-H 的酯，乙醇钠/乙醇条件下两分子乙酸乙酯缩合得乙酰乙酸乙酯（β-酮酸酯）。用恰好一当量乙醇钠拔 α-H，再与溴乙烷发生 SN2 烷基化，得 α-乙基取代物。稀碱水解酯基得 β-酮酸盐，酸化得 β-酮酸；β-酮酸加热易脱羧，生成 CH3COCH2CH2CH3（2-戊酮）。注意烷基化控制一当量碱，避免过烷基化；水解不宜用浓碱长时间加热，以免裂解。"
+  },
+  {
+    "id": "chemistry/organic/amines#1",
+    "node": "chemistry/organic/amines",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列化合物中，碱性最强的是：",
+    "options": [
+      "A. 苯胺",
+      "B. 氨",
+      "C. 甲胺",
+      "D. 吡啶"
+    ],
+    "answer": "C",
+    "hint": "脂肪胺的烷基给电子，增强氮上孤对的碱性。",
+    "explanation": "共轭酸 pKa：甲胺约 10.6 > 氨 9.25 > 吡啶 5.2 > 苯胺 4.6。甲胺的甲基给电子且共轭酸溶剂化好，碱性最强；苯胺氮孤对与苯环共轭，碱性最弱；吡啶氮孤对在 sp2 轨道、不参与芳香 π 体系，但碱性仍弱于脂肪胺。"
+  },
+  {
+    "id": "chemistry/organic/amines#2",
+    "node": "chemistry/organic/amines",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "苯胺与 NaNO2/浓 HCl 在 0–5 °C 反应，主要产物是：",
+    "options": [
+      "A. N-亚硝基苯胺",
+      "B. 重氮苯盐酸盐",
+      "C. 苯酚",
+      "D. 对亚硝基苯胺"
+    ],
+    "answer": "B",
+    "hint": "一级芳香胺低温重氮化；升高温度会水解。",
+    "explanation": "苯胺重氮化得重氮苯盐酸盐（PhN2+Cl-），在 0–5 °C 可暂时稳定；若加热水解则得苯酚。N-亚硝基苯胺是二级胺的亚硝化产物；对亚硝基苯胺来自三级芳香胺（N,N-二甲基苯胺）的亚硝化。重氮盐是 Sandmeyer 反应、偶联反应等的中间体。"
+  },
+  {
+    "id": "chemistry/organic/amines#3",
+    "node": "chemistry/organic/amines",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用 Hinsberg 试剂（苯磺酰氯 + NaOH）处理下列胺，生成不溶于 NaOH 的沉淀的是：",
+    "options": [
+      "A. 正丁胺",
+      "B. 二乙胺",
+      "C. 三乙胺",
+      "D. 氨"
+    ],
+    "answer": "B",
+    "hint": "伯胺生成的磺酰胺有 N–H，可溶于 NaOH 成盐；仲胺产物无 N–H，不溶；叔胺不反应。",
+    "explanation": "二乙胺（仲胺）与苯磺酰氯生成 N,N-二乙基苯磺酰胺，无 N–H，不溶于 NaOH，出现不溶物；正丁胺（伯胺）生成 N-正丁基苯磺酰胺，氮上还剩一个 H，可与 NaOH 成可溶盐；三乙胺（叔胺）无 N–H，不与苯磺酰氯反应；氨生成苯磺酰胺，可溶于 NaOH。因此选二乙胺。"
+  },
+  {
+    "id": "chemistry/organic/amines#4",
+    "node": "chemistry/organic/amines",
+    "difficulty": 3,
+    "type": "short",
+    "question": "以苯为原料合成间溴苯胺，写出路线（标明主要试剂和中间体），并说明为什么不能先将苯胺溴化。",
+    "options": [],
+    "answer": "苯 →(浓 HNO3/浓 H2SO4) 硝基苯 →(Br2/FeBr3) 间溴硝基苯 →(Fe/HCl 或 Sn/HCl) 间溴苯胺。不能先苯胺溴化：—NH2 是强活化邻对位定位基，直接溴化主要生成 2,4,6-三溴苯胺，得不到间位产物。",
+    "hint": "硝基是间位定位基；氨基需保护或由硝基还原得到。",
+    "explanation": "硝基苯中 –NO2 为间位定位基，溴化得间溴硝基苯；再还原硝基为氨基得间溴苯胺。若先溴化苯胺，–NH2 强活化邻、对位，且易多溴代/被氧化，无法定位到间位；即使将氨基乙酰化保护，乙酰氨基仍是邻对位定位基。因此必须先经过间位定位的硝基阶段。"
+  },
+  {
+    "id": "chemistry/organic/amines#5",
+    "node": "chemistry/organic/amines",
+    "difficulty": 4,
+    "type": "short",
+    "question": "用 Gabriel 合成由邻苯二甲酰亚胺钾制备正丁胺，说明基本步骤及该法的优缺点；为什么不能据此制备叔丁胺？",
+    "options": [],
+    "answer": "步骤：邻苯二甲酰亚胺钾与正溴丁烷（一级卤代烷）发生 SN2 烷基化 → N-正丁基邻苯二甲酰亚胺 → 肼解（或酸水解）得正丁胺 + 邻苯二甲酰肼。优点：氮上负电荷离域、亲核性弱，只发生一次烷基化，得纯净一级胺，避免氨解的多烷基化。不能制叔丁胺：叔丁基溴为三级卤代烷，背面进攻受阻、主要发生 E2 消除，不能有效 SN2 烷基化。",
+    "hint": "Gabriel 合成的关键步骤是 SN2；三级卤代烃走消除。",
+    "explanation": "邻苯二甲酰亚胺钾（氮负离子）亲核性较弱、只与一级（或甲基）卤代烷发生 SN2，且不能多烷基化；产物经肼解或酸水解得一级胺，是制备纯净一级胺的经典方法。缺点是步骤较多、肼解条件较特殊，且二级/三级卤代烷因消除或位阻不能有效反应，芳基卤也不反应，故不能用于制备叔丁胺。"
+  },
+  {
+    "id": "chemistry/organic/spectroscopy#1",
+    "node": "chemistry/organic/spectroscopy",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "分子式为 C8H8O 的化合物，其不饱和度（IHD）为：",
+    "options": [
+      "A. 4",
+      "B. 5",
+      "C. 6",
+      "D. 7"
+    ],
+    "answer": "B",
+    "hint": "IHD = (2C + 2 + N − H − X)/2，氧不计。",
+    "explanation": "(2×8 + 2 − 8)/2 = 10/2 = 5。5 个不饱和度常对应苯环（4）加一个双键/羰基（1），如苯乙酮、苯甲醛等；具体结构还需结合 IR 与 NMR 确定。"
+  },
+  {
+    "id": "chemistry/organic/spectroscopy#2",
+    "node": "chemistry/organic/spectroscopy",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列化合物中，红外光谱在约 2500–3300 cm-1 出现很宽的吸收带、同时在约 1710 cm-1 有强吸收的是：",
+    "options": [
+      "A. 乙醇",
+      "B. 乙酸",
+      "C. 乙酸乙酯",
+      "D. 乙醚"
+    ],
+    "answer": "B",
+    "hint": "羧酸的 O–H 极宽且与 C=O 共存；醇 O–H 较窄，酯有 C=O 但无 O–H。",
+    "explanation": "乙酸为羧酸，缔合 O–H 在 2500–3300 cm-1 形成极宽吸收带，同时 C=O 约 1710 cm-1 有强吸收。乙醇在约 3300 cm-1 有 O–H 但无 C=O；乙酸乙酯约 1740 cm-1 有 C=O 但无 O–H；乙醚只有 C–O（1000–1300 cm-1），无 O–H 与 C=O。"
+  },
+  {
+    "id": "chemistry/organic/spectroscopy#3",
+    "node": "chemistry/organic/spectroscopy",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "CH3CH2OCH2CH3（乙醚）的 1H NMR 谱中，有几组化学不等价的氢信号？",
+    "options": [
+      "A. 1",
+      "B. 2",
+      "C. 3",
+      "D. 4"
+    ],
+    "answer": "B",
+    "hint": "分子有对称面，两组 CH3 等价、两组 CH2 等价。",
+    "explanation": "乙醚结构对称：两个 CH3 化学等价，两个 CH2 化学等价，故只有两组信号。CH3 受邻位 CH2 影响裂分为三重峰，CH2 受邻位 CH3 影响裂分为四重峰，积分比 3:2（即 6H:4H）。不是每组氢都各算一组。"
+  },
+  {
+    "id": "chemistry/organic/spectroscopy#4",
+    "node": "chemistry/organic/spectroscopy",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某有机化合物的质谱中，分子离子峰 M 与 M+2 峰的强度比约为 1:1，该化合物最可能含有的元素是：",
+    "options": [
+      "A. 一个氯原子",
+      "B. 一个溴原子",
+      "C. 一个硫原子",
+      "D. 一个氮原子"
+    ],
+    "answer": "B",
+    "hint": "Cl 的 35Cl/37Cl 约 3:1；Br 的 79Br/81Br 约 1:1。",
+    "explanation": "溴有两种丰度近似相等的同位素 79Br 与 81Br，故含一个 Br 时 M:M+2 约 1:1；含一个 Cl 时为 3:1；S 的 M+2 约 4% 强度；N 不产生显著 M+2（15N 的 M+1 约 0.37%）。因此最可能含 Br。"
+  },
+  {
+    "id": "chemistry/organic/spectroscopy#5",
+    "node": "chemistry/organic/spectroscopy",
+    "difficulty": 4,
+    "type": "short",
+    "question": "某化合物分子式 C4H8O2，IR 在 1740 cm-1 有强吸收、无宽 O–H 吸收；1H NMR 为 δ 1.25（三重峰，3H）、2.05（单峰，3H）、4.12（四重峰，2H）。推断其结构并说明依据。",
+    "options": [],
+    "answer": "结构为乙酸乙酯 CH3COOCH2CH3。",
+    "hint": "不饱和度为 1，IR 提示酯羰基；NMR 中 CH3CO– 为单峰，OCH2CH3 给出乙基的四重/三重峰。",
+    "explanation": "IHD = (2×4 + 2 − 8)/2 = 1，对应一个 C=O；1740 cm-1 且无 O–H，提示酯。1H NMR：δ 2.05（3H，单峰）为 CH3CO– 甲基（邻位无氢）；δ 4.12（2H，四重峰）为 OCH2–，与 CH3 耦合；δ 1.25（3H，三重峰）为 –CH2CH3 的甲基；总氢数 3+3+2=8，与 C4H8O2 相符。若为丙酸甲酯，则有 CH3CH2CO– 的乙基信号与 OCH3 单峰，与图不符。"
+  },
+  {
+    "id": "chemistry/organic/pericyclic-reactions#1",
+    "node": "chemistry/organic/pericyclic-reactions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "1,3-丁二烯在热条件下电环化生成环丁烯，其旋转方式为：",
+    "options": [
+      "A. 顺旋（conrotatory）",
+      "B. 对旋（disrotatory）",
+      "C. 同面-异面环加成",
+      "D. 自由基机理"
+    ],
+    "answer": "A",
+    "hint": "4π 体系热允许顺旋；HOMO 两端相位相反。",
+    "explanation": "1,3-丁二烯为 4π（4n）体系，热反应中 HOMO（ψ2）两端相位相反，需要两个末端同向旋转（顺旋）才能使两端同相成键；光化学激发后规则反转为对旋。这是 Woodward–Hoffmann 规则最基础的例子。"
+  },
+  {
+    "id": "chemistry/organic/pericyclic-reactions#2",
+    "node": "chemistry/organic/pericyclic-reactions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "环戊二烯与马来酸酐在室温下发生 Diels–Alder 反应，下列说法正确的是：",
+    "options": [
+      "A. 主产物为 exo 异构体，因为热力学最稳定",
+      "B. 主产物为 endo 异构体，属动力学产物",
+      "C. 二烯必须取 s-trans 构象才能反应",
+      "D. 该反应经碳正离子中间体分步进行"
+    ],
+    "answer": "B",
+    "hint": "endo 过渡态有次级轨道相互作用；Diels–Alder 为协同反应、二烯需 s-cis。",
+    "explanation": "环戊二烯与马来酸酐的 Diels–Alder 反应经六元环过渡态，吸电子基在 endo 位时存在次级轨道相互作用，使过渡态能量更低，故 endo 为动力学主产物（内型降冰片烯二酸酐）；exo 可能热力学更稳定但生成慢。二烯需 s-cis（环戊二烯被环锁定），反应协同、无中间体，故 C、D 错。"
+  },
+  {
+    "id": "chemistry/organic/pericyclic-reactions#3",
+    "node": "chemistry/organic/pericyclic-reactions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列 σ 迁移反应中，热条件下同面（suprafacial）迁移被禁阻的是：",
+    "options": [
+      "A. [1,5]-H 迁移",
+      "B. [3,3]-Cope 重排",
+      "C. [1,3]-H 迁移",
+      "D. Claisen 重排"
+    ],
+    "answer": "C",
+    "hint": "[1,3]-H 为 4 电子体系，热同面禁阻、异面允许；[1,5]-H 与 [3,3] 为 6 电子，热同面允许。",
+    "explanation": "[1,3]-H 迁移涉及 4 个电子（4n），热同面-同面禁阻，只能异面（几何上难实现），光化学可同面；[1,5]-H 迁移与 Cope、Claisen（均为 [3,3]）涉及 6 电子（4n+2），热同面允许，分别经环状/椅式过渡态。"
+  },
+  {
+    "id": "chemistry/organic/pericyclic-reactions#4",
+    "node": "chemistry/organic/pericyclic-reactions",
+    "difficulty": 4,
+    "type": "short",
+    "question": "解释为什么环戊二烯比 1,3-丁二烯更容易发生 Diels–Alder 反应。",
+    "options": [],
+    "answer": "Diels–Alder 反应要求二烯取 s-cis 构象且两端能同时接近亲双烯体成环。环戊二烯为五元环，二烯被锁定在 s-cis；1,3-丁二烯主要以 s-trans 构象存在，需绕单键旋转成 s-cis 才能反应，且该构象比例不利，故反应较慢、常需加热。",
+    "hint": "从二烯的 s-cis 构象要求与环的构象约束出发。",
+    "explanation": "环戊二烯中两个双键由环固定，双烯体始终处于 s-cis 构象，两端 p 轨道方向合适、可直接与亲双烯体同时重叠；1,3-丁二烯在室温下 s-trans 构象更稳定，只有少量 s-cis，反应需先旋转到 s-cis，活化能较高，需加热较长时间，且易发生副反应。此外环戊二烯的二烯 HOMO 能量较高也有利，但主导因素是构象锁定。"
+  },
+  {
+    "id": "chemistry/organic/pericyclic-reactions#5",
+    "node": "chemistry/organic/pericyclic-reactions",
+    "difficulty": 4,
+    "type": "short",
+    "question": "顺式-3,4-二甲基环丁烯在加热下发生电环化开环，主要产物是 (E,E)- 还是 (E,Z)-己-2,4-二烯？说明旋转方式与轨道对称性依据。",
+    "options": [],
+    "answer": "主要产物为 (E,Z)-己-2,4-二烯（顺式异构体经热顺旋开环，两个甲基一个向外、一个向内，得一个 E 一个 Z）；反式-3,4-二甲基环丁烯热顺旋则给 (E,E)-己-2,4-二烯。",
+    "hint": "4π 体系热顺旋；顺式取代基同面，顺旋后一个向外、一个向内。",
+    "explanation": "环丁烯开环是 4π 电子体系（4n）的电环化，热条件下 HOMO 两端相位相反，必须顺旋（conrotatory）开环。顺式-3,4-二甲基的两个甲基同面，顺旋开环时一个甲基转向外侧、另一个转向内侧，产物在 C2、C4 两个双键上的相对构型一 E 一 Z，即 (E,Z)-己-2,4-二烯；反式的两个甲基异面，顺旋后都朝外，得 (E,E)-己-2,4-二烯。光化学条件反向（对旋），立体化学结果相反。"
+  },
+  {
+    "id": "chemistry/organic/biomolecules#1",
+    "node": "chemistry/organic/biomolecules",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列糖中，属于非还原糖的是：",
+    "options": [
+      "A. 麦芽糖",
+      "B. 乳糖",
+      "C. 蔗糖",
+      "D. 葡萄糖"
+    ],
+    "answer": "C",
+    "hint": "还原性取决于有无游离的半缩醛/半缩酮羟基。",
+    "explanation": "蔗糖由 α-D-葡萄糖的 C1 与 β-D-果糖的 C2 通过苷键连接，两个异头碳都参与成苷、无游离半缩醛/半缩酮羟基，不能开环变醛/酮，为非还原糖。麦芽糖、乳糖均有游离半缩醛，葡萄糖为单糖，属还原糖。"
+  },
+  {
+    "id": "chemistry/organic/biomolecules#2",
+    "node": "chemistry/organic/biomolecules",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "丙氨酸的 pKa1 = 2.34（–COOH）、pKa2 = 9.69（–NH3+），其等电点 pI 约为：",
+    "options": [
+      "A. 2.34",
+      "B. 6.02",
+      "C. 7.00",
+      "D. 9.69"
+    ],
+    "answer": "B",
+    "hint": "中性氨基酸 pI = (pKa1 + pKa2)/2。",
+    "explanation": "pI = (2.34 + 9.69)/2 = 6.015 ≈ 6.02。在 pI 时丙氨酸以两性离子存在、净电荷为零；pH < pI 时带正电、向阴极迁移，pH > pI 时带负电、向阳极迁移。中性氨基酸 pI 一般约 5–6.5，并非 7。"
+  },
+  {
+    "id": "chemistry/organic/biomolecules#3",
+    "node": "chemistry/organic/biomolecules",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于蛋白质 α-螺旋结构，下列叙述正确的是：",
+    "options": [
+      "A. 由侧链 R 基之间的氢键维持",
+      "B. 右手螺旋，每圈约 3.6 个氨基酸残基，主链 C=O 与第 n+4 位 N–H 形成链内氢键",
+      "C. 左手螺旋，每圈约 2 个残基",
+      "D. 脯氨酸有利于 α-螺旋的形成"
+    ],
+    "answer": "B",
+    "hint": "α-螺旋的氢键在主链之间；脯氨酸无 N–H。",
+    "explanation": "α-螺旋为右手螺旋，每圈约 3.6 个残基、螺距约 0.54 nm；由第 n 个残基的 C=O 与第 n+4 个残基的 N–H 形成链内氢键（13 元环）维持，与侧链无关。脯氨酸环状且 N 上无 H，是螺旋破坏者；侧链间作用属于三级结构维持因素。"
+  },
+  {
+    "id": "chemistry/organic/biomolecules#4",
+    "node": "chemistry/organic/biomolecules",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用化学方法区分葡萄糖、果糖、蔗糖与淀粉（至少写出三种检验及现象）。",
+    "options": [],
+    "answer": "① Fehling（或 Benedict）试剂：葡萄糖、果糖加热生成砖红色 Cu2O 沉淀，蔗糖不反应；② 溴水：葡萄糖（醛糖）使溴水褪色并被氧化为葡萄糖酸，果糖（酮糖）不褪色；③ 碘液：淀粉显蓝色，其余不显色。",
+    "hint": "还原糖看游离半缩醛；溴水区分醛糖与酮糖；碘液检验淀粉。",
+    "explanation": "葡萄糖、果糖均为还原糖（果糖经烯醇化可被碱性试剂氧化），蔗糖为非还原糖，故 Fehling/Benedict 可区分蔗糖；溴水能氧化醛糖但不氧化酮糖，故可区分葡萄糖与果糖；淀粉遇碘变蓝。组合这三组检验即可逐一区分四种物质。"
+  },
+  {
+    "id": "chemistry/organic/biomolecules#5",
+    "node": "chemistry/organic/biomolecules",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么 GC 含量高的 DNA 的 Tm 更高？DNA 变性时 260 nm 处的吸光度为什么增大？",
+    "options": [],
+    "answer": "G≡C 碱基对之间有三个氢键，A=T 只有两个，且 GC 碱基对的堆积作用更强，解链需更高温度，故 Tm 随 GC 含量升高。DNA 双链解开为单链后，碱基不再被双螺旋内的堆积作用屏蔽，π→π* 跃迁吸收增强，260 nm 吸光度升高（增色效应）。",
+    "hint": "氢键数目 + 碱基堆积；变性是双链解开、碱基暴露。",
+    "explanation": "Tm 是 260 nm 吸光度变化一半时的温度，与 GC 含量正相关（GC 多一个氢键，堆积更强）；增色效应来自双链中碱基紧密堆积使吸收降低（减色），解开后碱基暴露、吸收增强。DNA 变性只破坏氢键与堆积，不断裂磷酸二酯键，一级结构不变。"
+  }
+]
