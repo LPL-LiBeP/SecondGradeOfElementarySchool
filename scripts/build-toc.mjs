@@ -16,8 +16,10 @@ for (const node of CURRICULUM) {
 }
 for (const list of nodesByCourse.values()) list.sort((a, b) => a.order - b.order);
 
-const courseCount = new Map();
-for (const c of COURSES) courseCount.set(c.subject, (courseCount.get(c.subject) || 0) + 1);
+const gradCount = COURSES.filter((c) => c.level === 'graduate').length;
+const ugCount = COURSES.length - gradCount;
+const levelName = (c) => (c.level === 'graduate' ? '研究生' : '本科');
+const levelTag = (c) => (c.level === 'graduate' ? '（研）' : '');
 
 // ---------- 课程级依赖关系 ----------
 const courseById = new Map(COURSES.map((c) => [c.id, c]));
@@ -69,9 +71,9 @@ const maxLevel = Math.max(0, ...levelOf.values());
 const mermaidId = (id) => 'c_' + id.replace(/[^a-zA-Z0-9]/g, '_');
 
 const lines = [];
-lines.push('# 本科知识体系总目录（大致）');
+lines.push('# 知识体系总目录（本科 + 研究生）');
 lines.push('');
-lines.push('> 四大学科 · ' + COURSES.length + ' 门课程 · ' + CURRICULUM.length + ' 个节点。本文件由 `node scripts/build-toc.mjs` 自动生成，请勿手改。');
+lines.push('> 四大学科 · ' + COURSES.length + ' 门课程（本科 ' + ugCount + ' · 研究生 ' + gradCount + '） · ' + CURRICULUM.length + ' 个节点。本文件由 `node scripts/build-toc.mjs` 自动生成，请勿手改。');
 lines.push('> 每个节点包含定位、知识清单、核心内容、关键推导与直觉、常见误区、自查问题；');
 lines.push('> 交互式图谱见 `graph/knowledge-map.html`，按前置关系排好的详细大纲见 `graph/map.md`。');
 lines.push('');
@@ -79,7 +81,7 @@ lines.push('');
 lines.push('## 课程依赖关系');
 lines.push('');
 lines.push('> 箭头 A → B 表示「A 是 B 的先修课程」。这是**课程级**主线依赖；课程内部节点的更细前置关系写在 `knowledge/**/*.md` 的 `prerequisites` 中，由 `graph/knowledge-map.html` 展示。');
-lines.push('> 依赖数据定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`；JSON 版本见 `graph/course-dependencies.json`。');
+lines.push('> 依赖数据定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`（研究生课程见 `scripts/graduate-catalog.mjs`）；JSON 版本见 `graph/course-dependencies.json`。');
 lines.push('');
 for (const sid of ['math', 'physics', 'chemistry', 'cs']) {
   const subject = SUBJECTS[sid];
@@ -93,7 +95,7 @@ for (const sid of ['math', 'physics', 'chemistry', 'cs']) {
   lines.push('```mermaid');
   lines.push('graph LR');
   for (const id of shown) {
-    const name = courseById.get(id).name + (courseIds.has(id) ? '' : '（跨学科）');
+    const name = courseById.get(id).name + (courseIds.has(id) ? '' : '（跨学科）') + levelTag(courseById.get(id));
     lines.push('  ' + mermaidId(id) + '["' + name + '"]');
   }
   for (const c of courses) {
@@ -101,12 +103,12 @@ for (const sid of ['math', 'physics', 'chemistry', 'cs']) {
   }
   lines.push('```');
   lines.push('');
-  lines.push('| 课程 | 依赖层级 | 先修课程 |');
-  lines.push('|---|---|---|');
+  lines.push('| 课程 | 层次 | 依赖层级 | 先修课程 |');
+  lines.push('|---|---|---|---|');
   for (const c of courses) {
     const ps = prereqOf.get(c.id);
-    const psText = ps.length ? ps.map((p) => courseById.get(p).name).join('、') : '—';
-    lines.push('| ' + c.name + ' | L' + levelOf.get(c.id) + ' | ' + psText + ' |');
+    const psText = ps.length ? ps.map((p) => courseById.get(p).name + levelTag(courseById.get(p))).join('、') : '—';
+    lines.push('| ' + c.name + ' | ' + levelName(c) + ' | L' + levelOf.get(c.id) + ' | ' + psText + ' |');
   }
   lines.push('');
 }
@@ -117,7 +119,7 @@ lines.push('');
 for (let lv = 0; lv <= maxLevel; lv++) {
   const ids = COURSES.filter((c) => levelOf.get(c.id) === lv)
     .sort((a, b) => ['math', 'physics', 'chemistry', 'cs'].indexOf(a.subject) - ['math', 'physics', 'chemistry', 'cs'].indexOf(b.subject) || a.order - b.order)
-    .map((c) => courseById.get(c.id).name);
+    .map((c) => courseById.get(c.id).name + levelTag(c));
   if (ids.length) lines.push('- **L' + lv + '**：' + ids.join('、'));
 }
 lines.push('');
@@ -127,17 +129,30 @@ for (const sid of subjectOrder) {
   const subject = SUBJECTS[sid];
   const courses = COURSES.filter((c) => c.subject === sid).sort((a, b) => a.order - b.order);
   if (!courses.length) continue;
-  lines.push('## ' + subject.name + '（' + courseCount.get(sid) + ' 门）');
+  const gradCourses = courses.filter((c) => c.level === 'graduate');
+  const undergradCourses = courses.filter((c) => c.level !== 'graduate');
+  lines.push('## ' + subject.name + '（' + courses.length + ' 门：本科 ' + undergradCourses.length + ' · 研究生 ' + gradCourses.length + '）');
   lines.push('');
-  for (const course of courses) {
-    const nodes = nodesByCourse.get(course.id) || [];
-    lines.push('### ' + course.name + '（' + nodes.length + ' 节点）');
-    lines.push('');
-    for (const n of nodes) {
-      const rel = 'knowledge/' + n.id + '.md';
-      lines.push(n.order + '. [' + n.title + '](' + rel + ')');
+  const emitCourses = (list) => {
+    for (const course of list) {
+      const nodes = nodesByCourse.get(course.id) || [];
+      const suffix = course.level === 'graduate' ? '研究生，' : '';
+      lines.push('### ' + course.name + '（' + suffix + nodes.length + ' 节点）');
+      lines.push('');
+      for (const n of nodes) {
+        const rel = 'knowledge/' + n.id + '.md';
+        lines.push(n.order + '. [' + n.title + '](' + rel + ')');
+      }
+      lines.push('');
     }
+  };
+  emitCourses(undergradCourses);
+  if (gradCourses.length) {
+    lines.push('---');
     lines.push('');
+    lines.push('**研究生课程**');
+    lines.push('');
+    emitCourses(gradCourses);
   }
 }
 

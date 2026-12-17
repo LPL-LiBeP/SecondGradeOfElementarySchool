@@ -1,4 +1,6 @@
 // 学科与课程的注册表（课程顺序即图谱/大纲中的展示顺序）
+import { GRADUATE_COURSES, GRADUATE_COURSE_PREREQUISITES } from './graduate-catalog.mjs';
+
 export const SUBJECTS = {
   math: { name: '数学', color: '#2563eb' },
   physics: { name: '物理', color: '#dc2626' },
@@ -85,6 +87,9 @@ export const COURSES = [
   { id: 'cs/artificial-intelligence', name: '人工智能导论', subject: 'cs', order: 12 },
   { id: 'cs/machine-learning', name: '机器学习', subject: 'cs', order: 13 },
   { id: 'cs/theory-of-computation', name: '计算理论', subject: 'cs', order: 14 },
+
+  // 研究生课程（定义在 graduate-catalog.mjs）
+  ...GRADUATE_COURSES,
 ];
 
 export const COURSE_BY_ID = Object.fromEntries(COURSES.map((c) => [c.id, c]));
@@ -174,4 +179,7 @@ export const COURSE_PREREQUISITES = {
   'cs/artificial-intelligence': ['cs/data-structures', 'cs/discrete-math', 'math/probability'],
   'cs/machine-learning': ['cs/algorithm-design', 'math/probability', 'math/algebra'],
   'cs/theory-of-computation': ['cs/discrete-math'],
+
+  // 研究生课程先修关系（定义在 graduate-catalog.mjs）
+  ...GRADUATE_COURSE_PREREQUISITES,
 };

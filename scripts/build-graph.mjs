@@ -90,7 +90,7 @@ for (const [subj, meta] of Object.entries(SUBJECTS)) {
   for (const c of subjCourses) {
     const cs = graphNodes.filter((n) => n.courseId === c.id).sort((a, b) => a.order - b.order);
     if (!cs.length) continue;
-    lines.push(`### ${c.name}`, '');
+    lines.push(`### ${c.name}${c.level === 'graduate' ? '（研究生）' : ''}`, '');
     for (const n of cs) {
       const stars = '★'.repeat(n.difficulty) + '☆'.repeat(5 - n.difficulty);
       const relLink = toPosix(path.relative(GRAPH_DIR, path.join(ROOT, n.link.replace(/^\.\.\//, ''))));

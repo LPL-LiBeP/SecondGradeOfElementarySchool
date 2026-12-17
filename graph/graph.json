@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:24:46.146Z",
+  "generatedAt": "2026-12-17T16:34:43.787Z",
   "subjects": {
     "math": {
       "name": "数学",
@@ -468,6 +468,188 @@
       "name": "计算理论",
       "subject": "cs",
       "order": 14
+    },
+    {
+      "id": "math/commutative-algebra",
+      "name": "交换代数",
+      "subject": "math",
+      "order": 27,
+      "level": "graduate"
+    },
+    {
+      "id": "math/algebraic-geometry",
+      "name": "代数几何",
+      "subject": "math",
+      "order": 28,
+      "level": "graduate"
+    },
+    {
+      "id": "math/riemannian-geometry",
+      "name": "黎曼几何",
+      "subject": "math",
+      "order": 29,
+      "level": "graduate"
+    },
+    {
+      "id": "math/lie-groups",
+      "name": "李群与李代数",
+      "subject": "math",
+      "order": 30,
+      "level": "graduate"
+    },
+    {
+      "id": "math/stochastic-calculus",
+      "name": "随机分析",
+      "subject": "math",
+      "order": 31,
+      "level": "graduate"
+    },
+    {
+      "id": "math/algebraic-number-theory",
+      "name": "代数数论",
+      "subject": "math",
+      "order": 32,
+      "level": "graduate"
+    },
+    {
+      "id": "math/advanced-pde",
+      "name": "偏微分方程 II",
+      "subject": "math",
+      "order": 33,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics",
+      "name": "高等量子力学",
+      "subject": "physics",
+      "order": 21,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/quantum-field-theory",
+      "name": "量子场论",
+      "subject": "physics",
+      "order": 22,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics",
+      "name": "高等统计物理",
+      "subject": "physics",
+      "order": 23,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/condensed-matter-theory",
+      "name": "凝聚态理论",
+      "subject": "physics",
+      "order": 24,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/cosmology",
+      "name": "宇宙学",
+      "subject": "physics",
+      "order": 25,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/quantum-optics",
+      "name": "量子光学",
+      "subject": "physics",
+      "order": 26,
+      "level": "graduate"
+    },
+    {
+      "id": "physics/particle-physics",
+      "name": "粒子物理",
+      "subject": "physics",
+      "order": 27,
+      "level": "graduate"
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry",
+      "name": "高等有机化学",
+      "subject": "chemistry",
+      "order": 16,
+      "level": "graduate"
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry",
+      "name": "高等无机化学",
+      "subject": "chemistry",
+      "order": 17,
+      "level": "graduate"
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry",
+      "name": "高等分析化学",
+      "subject": "chemistry",
+      "order": 18,
+      "level": "graduate"
+    },
+    {
+      "id": "chemistry/quantum-chemistry",
+      "name": "量子化学",
+      "subject": "chemistry",
+      "order": 19,
+      "level": "graduate"
+    },
+    {
+      "id": "chemistry/chemical-biology",
+      "name": "化学生物学",
+      "subject": "chemistry",
+      "order": 20,
+      "level": "graduate"
+    },
+    {
+      "id": "chemistry/catalysis",
+      "name": "催化化学",
+      "subject": "chemistry",
+      "order": 21,
+      "level": "graduate"
+    },
+    {
+      "id": "cs/advanced-algorithms",
+      "name": "高级算法",
+      "subject": "cs",
+      "order": 15,
+      "level": "graduate"
+    },
+    {
+      "id": "cs/computational-complexity",
+      "name": "计算复杂性",
+      "subject": "cs",
+      "order": 16,
+      "level": "graduate"
+    },
+    {
+      "id": "cs/distributed-systems",
+      "name": "分布式系统",
+      "subject": "cs",
+      "order": 17,
+      "level": "graduate"
+    },
+    {
+      "id": "cs/database-system-implementation",
+      "name": "数据库系统实现",
+      "subject": "cs",
+      "order": 18,
+      "level": "graduate"
+    },
+    {
+      "id": "cs/machine-learning-theory",
+      "name": "机器学习理论",
+      "subject": "cs",
+      "order": 19,
+      "level": "graduate"
+    },
+    {
+      "id": "cs/cryptography",
+      "name": "密码学",
+      "subject": "cs",
+      "order": 20,
+      "level": "graduate"
     }
   ],
   "nodes": [
@@ -3615,6 +3797,804 @@
       "exerciseCount": 0
     },
     {
+      "id": "math/commutative-algebra/modules",
+      "title": "模与模同态",
+      "subject": "math",
+      "courseId": "math/commutative-algebra",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "模",
+        "模同态",
+        "正合列",
+        "自由模"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/commutative-algebra/modules.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/commutative-algebra/localization",
+      "title": "局部化与局部环",
+      "subject": "math",
+      "courseId": "math/commutative-algebra",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "局部化",
+        "局部环",
+        "素理想",
+        "概形预备"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/commutative-algebra/localization.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/commutative-algebra/noetherian-artinian",
+      "title": "Noetherian 与 Artinian 环",
+      "subject": "math",
+      "courseId": "math/commutative-algebra",
+      "order": 3,
+      "difficulty": 4,
+      "tags": [
+        "Noetherian环",
+        "Artinian环",
+        "升链条件",
+        "Noether正规化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/commutative-algebra/noetherian-artinian.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/commutative-algebra/integral-dependence",
+      "title": "整扩张与整闭",
+      "subject": "math",
+      "courseId": "math/commutative-algebra",
+      "order": 4,
+      "difficulty": 4,
+      "tags": [
+        "整扩张",
+        "整闭整环",
+        "提升定理",
+        "整闭包"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/commutative-algebra/integral-dependence.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/commutative-algebra/dimension",
+      "title": "Krull 维数与维数理论",
+      "subject": "math",
+      "courseId": "math/commutative-algebra",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "Krull维数",
+        "素理想链",
+        "维数定理",
+        "完备化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/commutative-algebra/dimension.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/commutative-algebra/homological-algebra",
+      "title": "同调代数初步",
+      "subject": "math",
+      "courseId": "math/commutative-algebra",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "正合函子",
+        "导出函子",
+        "Ext",
+        "Tor"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/commutative-algebra/homological-algebra.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-geometry/varieties",
+      "title": "代数簇与 Hilbert 零点定理",
+      "subject": "math",
+      "courseId": "math/algebraic-geometry",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "代数簇",
+        "Hilbert零点定理",
+        "Zariski拓扑",
+        "射影簇"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-geometry/varieties.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-geometry/affine-schemes",
+      "title": "仿射概形",
+      "subject": "math",
+      "courseId": "math/algebraic-geometry",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "仿射概形",
+        "结构层",
+        "光谱",
+        "茎"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-geometry/affine-schemes.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-geometry/schemes",
+      "title": "概形与态射",
+      "subject": "math",
+      "courseId": "math/algebraic-geometry",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "概形",
+        "粘合",
+        "纤维积",
+        "分离态射"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-geometry/schemes.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-geometry/sheaf-cohomology",
+      "title": "凝聚层与上同调",
+      "subject": "math",
+      "courseId": "math/algebraic-geometry",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "层",
+        "上同调",
+        "凝聚层",
+        "Čech上同调"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-geometry/sheaf-cohomology.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-geometry/divisors",
+      "title": "除子与线丛",
+      "subject": "math",
+      "courseId": "math/algebraic-geometry",
+      "order": 5,
+      "difficulty": 4,
+      "tags": [
+        "除子",
+        "线丛",
+        "Picard群",
+        "相交数"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-geometry/divisors.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-geometry/curves-surfaces",
+      "title": "代数曲线与曲面初步",
+      "subject": "math",
+      "courseId": "math/algebraic-geometry",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "代数曲线",
+        "Riemann-Roch",
+        "曲面",
+        "相交理论"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-geometry/curves-surfaces.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/riemannian-geometry/metric-connection",
+      "title": "黎曼度量与 Levi-Civita 联络",
+      "subject": "math",
+      "courseId": "math/riemannian-geometry",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "黎曼度量",
+        "Levi-Civita联络",
+        "协变导数",
+        "等距"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/riemannian-geometry/metric-connection.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/riemannian-geometry/geodesics",
+      "title": "测地线与指数映射",
+      "subject": "math",
+      "courseId": "math/riemannian-geometry",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "测地线",
+        "指数映射",
+        "完备性",
+        "Hopf-Rinow"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/riemannian-geometry/geodesics.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/riemannian-geometry/curvature-tensor",
+      "title": "曲率张量与截面曲率",
+      "subject": "math",
+      "courseId": "math/riemannian-geometry",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "曲率张量",
+        "截面曲率",
+        "Ricci曲率",
+        "Bianchi恒等式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/riemannian-geometry/curvature-tensor.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/riemannian-geometry/jacobi-fields",
+      "title": "Jacobi 场与共轭点",
+      "subject": "math",
+      "courseId": "math/riemannian-geometry",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "Jacobi场",
+        "共轭点",
+        "指数映射",
+        "割迹"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/riemannian-geometry/jacobi-fields.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/riemannian-geometry/comparison-theorems",
+      "title": "曲率比较定理",
+      "subject": "math",
+      "courseId": "math/riemannian-geometry",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "Rauch比较",
+        "Toponogov比较",
+        "球面定理",
+        "割迹"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/riemannian-geometry/comparison-theorems.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/riemannian-geometry/homogeneous-spaces",
+      "title": "齐性空间与对称空间",
+      "subject": "math",
+      "courseId": "math/riemannian-geometry",
+      "order": 6,
+      "difficulty": 4,
+      "tags": [
+        "齐性空间",
+        "对称空间",
+        "Cartan分解",
+        "非负曲率"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/riemannian-geometry/homogeneous-spaces.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/lie-groups/lie-groups",
+      "title": "李群与左不变向量场",
+      "subject": "math",
+      "courseId": "math/lie-groups",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "李群",
+        "左不变向量场",
+        "李群同态",
+        "单位元切空间"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/lie-groups/lie-groups.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/lie-groups/lie-algebras",
+      "title": "李代数及其理想",
+      "subject": "math",
+      "courseId": "math/lie-groups",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "李代数",
+        "李括号",
+        "理想",
+        "可解与半单"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/lie-groups/lie-algebras.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/lie-groups/exponential-map",
+      "title": "指数映射与 BCH 公式",
+      "subject": "math",
+      "courseId": "math/lie-groups",
+      "order": 3,
+      "difficulty": 4,
+      "tags": [
+        "指数映射",
+        "BCH公式",
+        "局部同构",
+        "伴随表示"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/lie-groups/exponential-map.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/lie-groups/representation-basics",
+      "title": "李代数表示论初步",
+      "subject": "math",
+      "courseId": "math/lie-groups",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "表示",
+        "不可约表示",
+        "最高权",
+        "Verma模"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/lie-groups/representation-basics.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/lie-groups/root-systems",
+      "title": "根系与 Cartan 子代数",
+      "subject": "math",
+      "courseId": "math/lie-groups",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "根空间分解",
+        "Cartan子代数",
+        "根系",
+        "Weyl群"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/lie-groups/root-systems.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/lie-groups/compact-groups",
+      "title": "紧李群及其表示",
+      "subject": "math",
+      "courseId": "math/lie-groups",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "紧李群",
+        "极大环面",
+        "Peter-Weyl",
+        "Weyl特征公式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/lie-groups/compact-groups.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/stochastic-calculus/continuous-martingales",
+      "title": "连续时间鞅",
+      "subject": "math",
+      "courseId": "math/stochastic-calculus",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "鞅",
+        "停时",
+        "可选停时定理",
+        "一致可积"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/stochastic-calculus/continuous-martingales.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/stochastic-calculus/ito-integral",
+      "title": "Itô 积分",
+      "subject": "math",
+      "courseId": "math/stochastic-calculus",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "Itô积分",
+        "预测过程",
+        "等距",
+        "随机积分"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/stochastic-calculus/ito-integral.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/stochastic-calculus/ito-formula",
+      "title": "Itô 公式与乘积法则",
+      "subject": "math",
+      "courseId": "math/stochastic-calculus",
+      "order": 3,
+      "difficulty": 4,
+      "tags": [
+        "Itô公式",
+        "二次变差",
+        "乘积法则",
+        "随机指数"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/stochastic-calculus/ito-formula.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/stochastic-calculus/sdes",
+      "title": "随机微分方程",
+      "subject": "math",
+      "courseId": "math/stochastic-calculus",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "随机微分方程",
+        "强解",
+        "弱解",
+        "存在唯一性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/stochastic-calculus/sdes.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/stochastic-calculus/girsanov",
+      "title": "Girsanov 定理与等价测度",
+      "subject": "math",
+      "courseId": "math/stochastic-calculus",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "Girsanov定理",
+        "等价测度",
+        "测度变换",
+        "Radon-Nikodym"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/stochastic-calculus/girsanov.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/stochastic-calculus/jump-processes",
+      "title": "跳跃过程与 Lévy 过程",
+      "subject": "math",
+      "courseId": "math/stochastic-calculus",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "Lévy过程",
+        "泊松随机测度",
+        "跳跃",
+        "补偿"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/stochastic-calculus/jump-processes.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-number-theory/number-fields",
+      "title": "数域与代数整数",
+      "subject": "math",
+      "courseId": "math/algebraic-number-theory",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "数域",
+        "代数整数",
+        "整闭包",
+        "迹与范数"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-number-theory/number-fields.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-number-theory/dedekind-domains",
+      "title": "Dedekind 整环与理想分解",
+      "subject": "math",
+      "courseId": "math/algebraic-number-theory",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "Dedekind整环",
+        "理想分解",
+        "分式理想",
+        "类群"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-number-theory/dedekind-domains.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-number-theory/ramification",
+      "title": "判别式与分歧",
+      "subject": "math",
+      "courseId": "math/algebraic-number-theory",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "判别式",
+        "分歧",
+        "惯性群",
+        "分歧指数"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-number-theory/ramification.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-number-theory/minkowski-geometry",
+      "title": "Minkowski 理论、类群与单位群",
+      "subject": "math",
+      "courseId": "math/algebraic-number-theory",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "Minkowski界",
+        "类数",
+        "单位群",
+        "Dirichlet单位定理"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-number-theory/minkowski-geometry.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-number-theory/zeta-functions",
+      "title": "Dedekind ζ 函数",
+      "subject": "math",
+      "courseId": "math/algebraic-number-theory",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "ζ函数",
+        "Euler积",
+        "解析类数公式",
+        "L函数"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-number-theory/zeta-functions.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/algebraic-number-theory/local-fields",
+      "title": "p 进数与局部域",
+      "subject": "math",
+      "courseId": "math/algebraic-number-theory",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "p进数",
+        "局部域",
+        "Hensel引理",
+        "赋值"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/algebraic-number-theory/local-fields.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/advanced-pde/sobolev-spaces",
+      "title": "Sobolev 空间与嵌入定理",
+      "subject": "math",
+      "courseId": "math/advanced-pde",
+      "order": 1,
+      "difficulty": 5,
+      "tags": [
+        "Sobolev空间",
+        "弱导数",
+        "Sobolev嵌入",
+        "紧嵌入"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/advanced-pde/sobolev-spaces.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/advanced-pde/weak-solutions",
+      "title": "弱解与变分形式",
+      "subject": "math",
+      "courseId": "math/advanced-pde",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "弱解",
+        "变分形式",
+        "Lax-Milgram",
+        "存在唯一性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/advanced-pde/weak-solutions.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/advanced-pde/elliptic-regularity",
+      "title": "椭圆方程的正则性",
+      "subject": "math",
+      "courseId": "math/advanced-pde",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "椭圆正则性",
+        "Schauder估计",
+        "能量估计",
+        "Harnack不等式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/advanced-pde/elliptic-regularity.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/advanced-pde/energy-methods",
+      "title": "能量方法与双曲方程",
+      "subject": "math",
+      "courseId": "math/advanced-pde",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "能量方法",
+        "双曲方程",
+        "波动方程",
+        "有限传播速度"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/advanced-pde/energy-methods.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/advanced-pde/semigroup-parabolic",
+      "title": "算子半群与抛物方程",
+      "subject": "math",
+      "courseId": "math/advanced-pde",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "算子半群",
+        "抛物方程",
+        "极大单调",
+        "热核"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/advanced-pde/semigroup-parabolic.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "math/advanced-pde/nonlinear-pde",
+      "title": "非线性偏微分方程选讲",
+      "subject": "math",
+      "courseId": "math/advanced-pde",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "非线性PDE",
+        "不动点法",
+        "爆破",
+        "变分法"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/math/advanced-pde/nonlinear-pde.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
       "id": "physics/mechanics/kinematics",
       "title": "质点运动学",
       "subject": "physics",
@@ -5988,6 +6968,804 @@
       "exerciseCount": 0
     },
     {
+      "id": "physics/advanced-quantum-mechanics/symmetry-angular",
+      "title": "量子力学中的对称性与角动量",
+      "subject": "physics",
+      "courseId": "physics/advanced-quantum-mechanics",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "对称性",
+        "角动量",
+        "旋转群",
+        "Wigner-Eckart"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-quantum-mechanics/symmetry-angular.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics/path-integral",
+      "title": "路径积分",
+      "subject": "physics",
+      "courseId": "physics/advanced-quantum-mechanics",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "路径积分",
+        "传播子",
+        "作用量",
+        "半经典近似"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-quantum-mechanics/path-integral.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics/second-quantization",
+      "title": "二次量子化",
+      "subject": "physics",
+      "courseId": "physics/advanced-quantum-mechanics",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "二次量子化",
+        "产生湮灭算符",
+        "Fock空间",
+        "场算符"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-quantum-mechanics/second-quantization.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics/dirac-equation",
+      "title": "Dirac 方程与相对论性量子力学",
+      "subject": "physics",
+      "courseId": "physics/advanced-quantum-mechanics",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "Dirac方程",
+        "自旋",
+        "相对论量子力学",
+        "正电子"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-quantum-mechanics/dirac-equation.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics/scattering-theory",
+      "title": "形式散射理论",
+      "subject": "physics",
+      "courseId": "physics/advanced-quantum-mechanics",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "S矩阵",
+        "Lippmann-Schwinger",
+        "分波法",
+        "光学定理"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-quantum-mechanics/scattering-theory.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics/open-quantum",
+      "title": "密度矩阵与开放量子系统",
+      "subject": "physics",
+      "courseId": "physics/advanced-quantum-mechanics",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "密度矩阵",
+        "开放系统",
+        "Lindblad方程",
+        "退相干"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-quantum-mechanics/open-quantum.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-field-theory/free-fields",
+      "title": "自由场量子化",
+      "subject": "physics",
+      "courseId": "physics/quantum-field-theory",
+      "order": 1,
+      "difficulty": 5,
+      "tags": [
+        "自由场",
+        "场量子化",
+        "传播子",
+        "正则量子化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-field-theory/free-fields.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-field-theory/feynman-rules",
+      "title": "相互作用表象与 Feynman 规则",
+      "subject": "physics",
+      "courseId": "physics/quantum-field-theory",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "相互作用表象",
+        "Feynman规则",
+        "S矩阵",
+        "散射截面"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-field-theory/feynman-rules.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-field-theory/path-integral-qft",
+      "title": "路径积分与生成泛函",
+      "subject": "physics",
+      "courseId": "physics/quantum-field-theory",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "路径积分",
+        "生成泛函",
+        "Wick定理",
+        "连通图"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-field-theory/path-integral-qft.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-field-theory/qed",
+      "title": "量子电动力学与规范原理",
+      "subject": "physics",
+      "courseId": "physics/quantum-field-theory",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "QED",
+        "规范原理",
+        "局域规范不变性",
+        "费米子"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-field-theory/qed.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-field-theory/renormalization",
+      "title": "正则化与重整化",
+      "subject": "physics",
+      "courseId": "physics/quantum-field-theory",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "正则化",
+        "重整化",
+        "跑动耦合",
+        "反常维度"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-field-theory/renormalization.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-field-theory/nonabelian-gauge",
+      "title": "非阿贝尔规范场",
+      "subject": "physics",
+      "courseId": "physics/quantum-field-theory",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "非阿贝尔规范场",
+        "Yang-Mills",
+        "色荷",
+        "渐近自由"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-field-theory/nonabelian-gauge.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics/ensembles",
+      "title": "系综理论复习",
+      "subject": "physics",
+      "courseId": "physics/advanced-statistical-mechanics",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "系综",
+        "微正则系综",
+        "正则系综",
+        "巨正则系综"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-statistical-mechanics/ensembles.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics/quantum-ensembles",
+      "title": "量子系综与密度矩阵",
+      "subject": "physics",
+      "courseId": "physics/advanced-statistical-mechanics",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "量子统计",
+        "密度矩阵",
+        "Bose-Einstein",
+        "Fermi-Dirac"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-statistical-mechanics/quantum-ensembles.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics/mean-field",
+      "title": "平均场与临界现象",
+      "subject": "physics",
+      "courseId": "physics/advanced-statistical-mechanics",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "平均场理论",
+        "临界指数",
+        "标度律",
+        "Landau理论"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-statistical-mechanics/mean-field.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics/renormalization-group",
+      "title": "重整化群",
+      "subject": "physics",
+      "courseId": "physics/advanced-statistical-mechanics",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "重整化群",
+        "固定点",
+        "普适类",
+        "标度变换"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-statistical-mechanics/renormalization-group.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics/nonequilibrium",
+      "title": "非平衡统计力学",
+      "subject": "physics",
+      "courseId": "physics/advanced-statistical-mechanics",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "非平衡统计",
+        "Boltzmann方程",
+        "输运",
+        "H定理"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-statistical-mechanics/nonequilibrium.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+      "title": "涨落定理与随机热力学",
+      "subject": "physics",
+      "courseId": "physics/advanced-statistical-mechanics",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "涨落定理",
+        "随机热力学",
+        "熵产生",
+        "Jarzynski等式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/advanced-statistical-mechanics/fluctuation-theorems.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/condensed-matter-theory/electron-gas",
+      "title": "电子气与费米液体",
+      "subject": "physics",
+      "courseId": "physics/condensed-matter-theory",
+      "order": 1,
+      "difficulty": 5,
+      "tags": [
+        "电子气",
+        "费米液体",
+        "准粒子",
+        "Landau理论"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/condensed-matter-theory/electron-gas.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/condensed-matter-theory/band-topology",
+      "title": "能带理论与拓扑不变量",
+      "subject": "physics",
+      "courseId": "physics/condensed-matter-theory",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "能带理论",
+        "拓扑不变量",
+        "Berry相位",
+        "拓扑绝缘体"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/condensed-matter-theory/band-topology.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/condensed-matter-theory/collective-excitations",
+      "title": "元激发与集体模式",
+      "subject": "physics",
+      "courseId": "physics/condensed-matter-theory",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "元激发",
+        "声子",
+        "等离激元",
+        "集体模式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/condensed-matter-theory/collective-excitations.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/condensed-matter-theory/magnetism-theory",
+      "title": "磁性理论",
+      "subject": "physics",
+      "courseId": "physics/condensed-matter-theory",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "磁性",
+        "铁磁",
+        "反铁磁",
+        "自旋波"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/condensed-matter-theory/magnetism-theory.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/condensed-matter-theory/superconductivity-theory",
+      "title": "超导理论",
+      "subject": "physics",
+      "courseId": "physics/condensed-matter-theory",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "超导",
+        "BCS理论",
+        "能隙",
+        "Ginzburg-Landau"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/condensed-matter-theory/superconductivity-theory.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/condensed-matter-theory/many-body-methods",
+      "title": "多体理论与方法",
+      "subject": "physics",
+      "courseId": "physics/condensed-matter-theory",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "多体理论",
+        "Green函数",
+        "微扰论",
+        "有效场论"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/condensed-matter-theory/many-body-methods.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/cosmology/homogeneous-universe",
+      "title": "FLRW 度规与宇宙膨胀",
+      "subject": "physics",
+      "courseId": "physics/cosmology",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "FLRW度规",
+        "宇宙膨胀",
+        "Friedmann方程",
+        "哈勃定律"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/cosmology/homogeneous-universe.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/cosmology/thermal-history",
+      "title": "宇宙热历史与微波背景",
+      "subject": "physics",
+      "courseId": "physics/cosmology",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "热历史",
+        "微波背景",
+        "大爆炸",
+        "核合成"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/cosmology/thermal-history.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/cosmology/inflation",
+      "title": "暴胀模型",
+      "subject": "physics",
+      "courseId": "physics/cosmology",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "暴胀",
+        "慢滚条件",
+        "视界问题",
+        "原初扰动"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/cosmology/inflation.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/cosmology/cosmological-perturbations",
+      "title": "宇宙学扰动",
+      "subject": "physics",
+      "courseId": "physics/cosmology",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "宇宙学扰动",
+        "标量扰动",
+        "张量扰动",
+        "功率谱"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/cosmology/cosmological-perturbations.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/cosmology/dark-sector",
+      "title": "暗物质与暗能量",
+      "subject": "physics",
+      "courseId": "physics/cosmology",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "暗物质",
+        "暗能量",
+        "宇宙学常数",
+        "状态方程"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/cosmology/dark-sector.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/cosmology/structure-formation",
+      "title": "结构形成",
+      "subject": "physics",
+      "courseId": "physics/cosmology",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "结构形成",
+        "引力坍缩",
+        "线性增长",
+        "N体模拟"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/cosmology/structure-formation.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-optics/quantized-field",
+      "title": "光场的量子化",
+      "subject": "physics",
+      "courseId": "physics/quantum-optics",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "光场量子化",
+        "光子",
+        "产生湮灭算符",
+        "电磁场模式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-optics/quantized-field.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-optics/coherent-states",
+      "title": "相干态与压缩态",
+      "subject": "physics",
+      "courseId": "physics/quantum-optics",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "相干态",
+        "压缩态",
+        "不确定关系",
+        "光子统计"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-optics/coherent-states.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-optics/cavity-qed",
+      "title": "腔量子电动力学",
+      "subject": "physics",
+      "courseId": "physics/quantum-optics",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "腔QED",
+        "Jaynes-Cummings",
+        "强耦合",
+        "光子阻塞"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-optics/cavity-qed.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-optics/photon-entanglement",
+      "title": "光子关联与纠缠",
+      "subject": "physics",
+      "courseId": "physics/quantum-optics",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "光子关联",
+        "纠缠",
+        "Hong-Ou-Mandel",
+        "Bell不等式"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-optics/photon-entanglement.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-optics/open-optical-systems",
+      "title": "开放量子光学系统",
+      "subject": "physics",
+      "courseId": "physics/quantum-optics",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "开放系统",
+        "主方程",
+        "耗散",
+        "输入输出理论"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-optics/open-optical-systems.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/quantum-optics/quantum-optics-applications",
+      "title": "量子光学应用",
+      "subject": "physics",
+      "courseId": "physics/quantum-optics",
+      "order": 6,
+      "difficulty": 4,
+      "tags": [
+        "量子通信",
+        "量子精密测量",
+        "光镊",
+        "量子成像"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/quantum-optics/quantum-optics-applications.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/particle-physics/particles-symmetries",
+      "title": "粒子与基本对称性",
+      "subject": "physics",
+      "courseId": "physics/particle-physics",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "粒子物理",
+        "基本相互作用",
+        "对称性",
+        "守恒律"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/particle-physics/particles-symmetries.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/particle-physics/standard-model",
+      "title": "标准模型",
+      "subject": "physics",
+      "courseId": "physics/particle-physics",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "标准模型",
+        "夸克",
+        "轻子",
+        "规范玻色子"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/particle-physics/standard-model.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/particle-physics/electroweak",
+      "title": "电弱理论",
+      "subject": "physics",
+      "courseId": "physics/particle-physics",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "电弱统一",
+        "Higgs机制",
+        "弱相互作用",
+        "规范群"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/particle-physics/electroweak.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/particle-physics/qcd",
+      "title": "量子色动力学",
+      "subject": "physics",
+      "courseId": "physics/particle-physics",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "QCD",
+        "色禁闭",
+        "渐近自由",
+        "强子"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/particle-physics/qcd.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/particle-physics/beyond-standard-model",
+      "title": "超出标准模型",
+      "subject": "physics",
+      "courseId": "physics/particle-physics",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "超出标准模型",
+        "中微子质量",
+        "超对称",
+        "暗物质候选"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/particle-physics/beyond-standard-model.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "physics/particle-physics/experimental-particles",
+      "title": "粒子物理实验方法",
+      "subject": "physics",
+      "courseId": "physics/particle-physics",
+      "order": 6,
+      "difficulty": 4,
+      "tags": [
+        "粒子探测器",
+        "对撞机",
+        "数据分析",
+        "信号重建"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/physics/particle-physics/experimental-particles.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
       "id": "chemistry/inorganic/atomic-structure",
       "title": "原子结构与周期律",
       "subject": "chemistry",
@@ -7745,6 +9523,690 @@
       "exerciseCount": 0
     },
     {
+      "id": "chemistry/advanced-organic-chemistry/orbital-effects",
+      "title": "分子轨道与立体电子效应",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-organic-chemistry",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "分子轨道",
+        "立体电子效应",
+        "异头效应",
+        "超共轭"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-organic-chemistry/orbital-effects.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+      "title": "反应中间体与机理",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-organic-chemistry",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "碳正离子",
+        "碳负离子",
+        "自由基",
+        "反应机理"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-organic-chemistry/reactive-intermediates.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+      "title": "周环反应与分子轨道对称性",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-organic-chemistry",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "周环反应",
+        "Woodward-Hoffmann",
+        "轨道对称性",
+        "电环化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-organic-chemistry/pericyclic-mo.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry/rearrangements",
+      "title": "重排反应",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-organic-chemistry",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "重排反应",
+        "碳正离子重排",
+        "Beckmann重排",
+        "环收缩"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-organic-chemistry/rearrangements.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+      "title": "不对称合成",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-organic-chemistry",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "不对称合成",
+        "手性催化",
+        "对映选择性",
+        "手性辅基"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-organic-chemistry/asymmetric-synthesis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry/physical-organic",
+      "title": "物理有机化学",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-organic-chemistry",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "物理有机",
+        "线性自由能关系",
+        "Hammett方程",
+        "动力学同位素效应"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-organic-chemistry/physical-organic.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry/point-groups",
+      "title": "分子对称性与点群",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-inorganic-chemistry",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "对称性",
+        "点群",
+        "群论",
+        "特征标表"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-inorganic-chemistry/point-groups.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+      "title": "配位场理论与电子结构",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-inorganic-chemistry",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "配位场理论",
+        "晶体场",
+        "分子轨道",
+        "配合物"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-inorganic-chemistry/coordination-theory.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry/organometallic",
+      "title": "金属有机化学",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-inorganic-chemistry",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "金属有机",
+        "过渡金属",
+        "配体",
+        "催化循环"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-inorganic-chemistry/organometallic.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+      "title": "硼烷与团簇化学",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-inorganic-chemistry",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "硼烷",
+        "团簇",
+        "Wade规则",
+        "多面体"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-inorganic-chemistry/cluster-boron.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+      "title": "生物无机化学",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-inorganic-chemistry",
+      "order": 5,
+      "difficulty": 4,
+      "tags": [
+        "生物无机",
+        "金属酶",
+        "铁硫簇",
+        "金属离子"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-inorganic-chemistry/bioinorganic.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+      "title": "固体无机化学",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-inorganic-chemistry",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "固体无机",
+        "晶体结构",
+        "缺陷化学",
+        "固相反应"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-inorganic-chemistry/solid-inorganic.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry/chemometrics",
+      "title": "化学计量学",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-analytical-chemistry",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "化学计量学",
+        "多元校正",
+        "主成分分析",
+        "数据处理"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-analytical-chemistry/chemometrics.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry/advanced-separations",
+      "title": "现代分离技术",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-analytical-chemistry",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "分离技术",
+        "高效液相色谱",
+        "毛细管电泳",
+        "固相萃取"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-analytical-chemistry/advanced-separations.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+      "title": "质谱分析进阶",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-analytical-chemistry",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "质谱",
+        "串联质谱",
+        "高分辨质谱",
+        "碎裂规律"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-analytical-chemistry/mass-spectrometry.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry/surface-analysis",
+      "title": "表面与界面分析",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-analytical-chemistry",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "表面分析",
+        "XPS",
+        "界面",
+        "吸附"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-analytical-chemistry/surface-analysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry/trace-analysis",
+      "title": "痕量分析与质量控制",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-analytical-chemistry",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "痕量分析",
+        "检出限",
+        "质量控制",
+        "富集"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-analytical-chemistry/trace-analysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry/bioanalysis",
+      "title": "生物分析与化学传感",
+      "subject": "chemistry",
+      "courseId": "chemistry/advanced-analytical-chemistry",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "生物分析",
+        "化学传感器",
+        "生物传感",
+        "免疫分析"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/advanced-analytical-chemistry/bioanalysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/quantum-chemistry/born-oppenheimer",
+      "title": "Born-Oppenheimer 近似与势能面",
+      "subject": "chemistry",
+      "courseId": "chemistry/quantum-chemistry",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "Born-Oppenheimer",
+        "势能面",
+        "电子结构",
+        "分子动力学"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/quantum-chemistry/born-oppenheimer.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/quantum-chemistry/hartree-fock",
+      "title": "Hartree-Fock 方法",
+      "subject": "chemistry",
+      "courseId": "chemistry/quantum-chemistry",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "Hartree-Fock",
+        "自洽场",
+        "Slater行列式",
+        "基组"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/quantum-chemistry/hartree-fock.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/quantum-chemistry/ci-mp2",
+      "title": "组态相互作用与微扰理论",
+      "subject": "chemistry",
+      "courseId": "chemistry/quantum-chemistry",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "组态相互作用",
+        "MP2",
+        "电子相关",
+        "激发态"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/quantum-chemistry/ci-mp2.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/quantum-chemistry/dft",
+      "title": "密度泛函理论",
+      "subject": "chemistry",
+      "courseId": "chemistry/quantum-chemistry",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "密度泛函",
+        "Kohn-Sham",
+        "交换关联泛函",
+        "Hohenberg-Kohn"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/quantum-chemistry/dft.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/quantum-chemistry/excited-states",
+      "title": "激发态与响应理论",
+      "subject": "chemistry",
+      "courseId": "chemistry/quantum-chemistry",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "激发态",
+        "TDDFT",
+        "响应理论",
+        "光谱"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/quantum-chemistry/excited-states.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/quantum-chemistry/ab-initio-md",
+      "title": "从头算分子动力学",
+      "subject": "chemistry",
+      "courseId": "chemistry/quantum-chemistry",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "从头算动力学",
+        "分子动力学",
+        "势能面",
+        "热力学采样"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/quantum-chemistry/ab-initio-md.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/chemical-biology/biomolecular-structure",
+      "title": "生物大分子结构",
+      "subject": "chemistry",
+      "courseId": "chemistry/chemical-biology",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "生物大分子",
+        "蛋白质结构",
+        "结构生物学",
+        "相互作用"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/chemical-biology/biomolecular-structure.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/chemical-biology/enzyme-mechanisms",
+      "title": "酶催化机理",
+      "subject": "chemistry",
+      "courseId": "chemistry/chemical-biology",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "酶催化",
+        "酶动力学",
+        "过渡态",
+        "抑制剂"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/chemical-biology/enzyme-mechanisms.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/chemical-biology/nucleic-acid-chemistry",
+      "title": "核酸化学",
+      "subject": "chemistry",
+      "courseId": "chemistry/chemical-biology",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "核酸",
+        "DNA",
+        "RNA",
+        "核酸修饰"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/chemical-biology/nucleic-acid-chemistry.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/chemical-biology/chemical-probes",
+      "title": "化学生物学探针",
+      "subject": "chemistry",
+      "courseId": "chemistry/chemical-biology",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "化学探针",
+        "荧光标记",
+        "生物正交",
+        "靶点识别"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/chemical-biology/chemical-probes.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/chemical-biology/chemical-genetics",
+      "title": "化学遗传学",
+      "subject": "chemistry",
+      "courseId": "chemistry/chemical-biology",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "化学遗传学",
+        "小分子",
+        "筛选",
+        "表型"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/chemical-biology/chemical-genetics.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/chemical-biology/systems-chemical-biology",
+      "title": "系统化学生物学",
+      "subject": "chemistry",
+      "courseId": "chemistry/chemical-biology",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "系统化学生物学",
+        "组学",
+        "网络",
+        "高通量"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/chemical-biology/systems-chemical-biology.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/catalysis/homogeneous-catalysis",
+      "title": "均相催化",
+      "subject": "chemistry",
+      "courseId": "chemistry/catalysis",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "均相催化",
+        "有机金属催化",
+        "催化机理",
+        "选择性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/catalysis/homogeneous-catalysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/catalysis/heterogeneous-catalysis",
+      "title": "多相催化",
+      "subject": "chemistry",
+      "courseId": "chemistry/catalysis",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "多相催化",
+        "表面反应",
+        "负载型催化剂",
+        "活性位"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/catalysis/heterogeneous-catalysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/catalysis/enzyme-catalysis",
+      "title": "酶催化",
+      "subject": "chemistry",
+      "courseId": "chemistry/catalysis",
+      "order": 3,
+      "difficulty": 4,
+      "tags": [
+        "酶催化",
+        "米氏方程",
+        "酶动力学",
+        "固定化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/catalysis/enzyme-catalysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/catalysis/photocatalysis",
+      "title": "光催化",
+      "subject": "chemistry",
+      "courseId": "chemistry/catalysis",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "光催化",
+        "半导体",
+        "光生载流子",
+        "光解水"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/catalysis/photocatalysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/catalysis/electrocatalysis",
+      "title": "电催化",
+      "subject": "chemistry",
+      "courseId": "chemistry/catalysis",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "电催化",
+        "电极反应",
+        "过电位",
+        "催化活性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/catalysis/electrocatalysis.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "chemistry/catalysis/catalyst-characterization",
+      "title": "催化剂表征",
+      "subject": "chemistry",
+      "courseId": "chemistry/catalysis",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "催化剂表征",
+        "XRD",
+        "BET",
+        "程序升温"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/chemistry/catalysis/catalyst-characterization.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
       "id": "cs/computer-organization/overview",
       "title": "计算机系统概述与性能指标",
       "subject": "cs",
@@ -9347,9 +11809,783 @@
       "link": "../knowledge/cs/theory-of-computation/reductions.md",
       "summary": "（待撰写）",
       "exerciseCount": 0
+    },
+    {
+      "id": "cs/advanced-algorithms/amortized-randomized",
+      "title": "平摊分析与随机算法",
+      "subject": "cs",
+      "courseId": "cs/advanced-algorithms",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "平摊分析",
+        "随机算法",
+        "期望复杂度",
+        "概率方法"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/advanced-algorithms/amortized-randomized.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/advanced-algorithms/advanced-data-structures",
+      "title": "高级数据结构",
+      "subject": "cs",
+      "courseId": "cs/advanced-algorithms",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "高级数据结构",
+        "并查集",
+        "可持久化",
+        "动态树"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/advanced-algorithms/advanced-data-structures.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/advanced-algorithms/network-flows",
+      "title": "网络流与匹配",
+      "subject": "cs",
+      "courseId": "cs/advanced-algorithms",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "网络流",
+        "最大流",
+        "匹配",
+        "最小割"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/advanced-algorithms/network-flows.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/advanced-algorithms/linear-programming",
+      "title": "线性规划与整数规划",
+      "subject": "cs",
+      "courseId": "cs/advanced-algorithms",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "线性规划",
+        "整数规划",
+        "对偶",
+        "单纯形法"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/advanced-algorithms/linear-programming.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/advanced-algorithms/parameterized-algorithms",
+      "title": "参数化算法",
+      "subject": "cs",
+      "courseId": "cs/advanced-algorithms",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "参数化复杂度",
+        "FPT",
+        "核化",
+        "分支算法"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/advanced-algorithms/parameterized-algorithms.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/advanced-algorithms/approximation-online",
+      "title": "近似算法与在线算法",
+      "subject": "cs",
+      "courseId": "cs/advanced-algorithms",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "近似算法",
+        "在线算法",
+        "竞争比",
+        "近似比"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/advanced-algorithms/approximation-online.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/computational-complexity/space-complexity",
+      "title": "空间复杂度与 Savitch 定理",
+      "subject": "cs",
+      "courseId": "cs/computational-complexity",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "空间复杂度",
+        "Savitch定理",
+        "PSPACE",
+        "对数空间"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/computational-complexity/space-complexity.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/computational-complexity/randomized-complexity",
+      "title": "随机化复杂度类",
+      "subject": "cs",
+      "courseId": "cs/computational-complexity",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "BPP",
+        "RP",
+        "随机化复杂度",
+        "去随机化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/computational-complexity/randomized-complexity.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/computational-complexity/circuit-complexity",
+      "title": "电路复杂度",
+      "subject": "cs",
+      "courseId": "cs/computational-complexity",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "电路复杂度",
+        "布尔电路",
+        "下界",
+        "P/poly"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/computational-complexity/circuit-complexity.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/computational-complexity/interactive-proofs",
+      "title": "交互式证明与 PCP 定理",
+      "subject": "cs",
+      "courseId": "cs/computational-complexity",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "交互式证明",
+        "PCP定理",
+        "零知识",
+        "概率可检验证明"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/computational-complexity/interactive-proofs.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/computational-complexity/hardness-of-approximation",
+      "title": "近似困难性",
+      "subject": "cs",
+      "courseId": "cs/computational-complexity",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "近似困难性",
+        "PCP",
+        "不可近似性",
+        "gap问题"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/computational-complexity/hardness-of-approximation.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/computational-complexity/communication-complexity",
+      "title": "通信复杂度",
+      "subject": "cs",
+      "courseId": "cs/computational-complexity",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "通信复杂度",
+        "确定性协议",
+        "随机化协议",
+        "下界"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/computational-complexity/communication-complexity.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/distributed-systems/system-models",
+      "title": "分布式系统模型与故障",
+      "subject": "cs",
+      "courseId": "cs/distributed-systems",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "分布式模型",
+        "故障模型",
+        "异步网络",
+        "CAP"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/distributed-systems/system-models.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/distributed-systems/clock-consistency",
+      "title": "时钟、因果性与一致性",
+      "subject": "cs",
+      "courseId": "cs/distributed-systems",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "逻辑时钟",
+        "因果序",
+        "一致性模型",
+        "Lamport时间戳"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/distributed-systems/clock-consistency.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/distributed-systems/consensus",
+      "title": "共识与复制",
+      "subject": "cs",
+      "courseId": "cs/distributed-systems",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "共识",
+        "Paxos",
+        "Raft",
+        "复制"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/distributed-systems/consensus.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/distributed-systems/distributed-transactions",
+      "title": "分布式事务与复制状态机",
+      "subject": "cs",
+      "courseId": "cs/distributed-systems",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "分布式事务",
+        "两阶段提交",
+        "复制状态机",
+        "容错"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/distributed-systems/distributed-transactions.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/distributed-systems/distributed-storage",
+      "title": "分布式存储",
+      "subject": "cs",
+      "courseId": "cs/distributed-systems",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "分布式存储",
+        "分片",
+        "副本",
+        "一致性哈希"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/distributed-systems/distributed-storage.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/distributed-systems/cloud-native",
+      "title": "云原生与容错工程",
+      "subject": "cs",
+      "courseId": "cs/distributed-systems",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "云原生",
+        "容器编排",
+        "容错",
+        "可观测性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/distributed-systems/cloud-native.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/database-system-implementation/storage-layout",
+      "title": "存储布局与缓冲池",
+      "subject": "cs",
+      "courseId": "cs/database-system-implementation",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "存储布局",
+        "缓冲池",
+        "页管理",
+        "B+树实现"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/database-system-implementation/storage-layout.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/database-system-implementation/query-execution",
+      "title": "查询执行引擎",
+      "subject": "cs",
+      "courseId": "cs/database-system-implementation",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "查询执行",
+        "运算符",
+        "迭代器模型",
+        "执行计划"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/database-system-implementation/query-execution.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/database-system-implementation/query-optimizer",
+      "title": "查询优化器",
+      "subject": "cs",
+      "courseId": "cs/database-system-implementation",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "查询优化",
+        "代价模型",
+        "基数估计",
+        "连接顺序"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/database-system-implementation/query-optimizer.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/database-system-implementation/concurrency-recovery-impl",
+      "title": "并发控制与恢复的实现",
+      "subject": "cs",
+      "courseId": "cs/database-system-implementation",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "并发控制",
+        "锁管理器",
+        "日志恢复",
+        "MVCC"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/database-system-implementation/concurrency-recovery-impl.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/database-system-implementation/distributed-database",
+      "title": "分布式数据库",
+      "subject": "cs",
+      "courseId": "cs/database-system-implementation",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "分布式数据库",
+        "分片",
+        "两阶段提交",
+        "一致性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/database-system-implementation/distributed-database.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/database-system-implementation/modern-engines",
+      "title": "列式存储与向量化执行",
+      "subject": "cs",
+      "courseId": "cs/database-system-implementation",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "列式存储",
+        "向量化执行",
+        "压缩",
+        "分析型数据库"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/database-system-implementation/modern-engines.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/machine-learning-theory/statistical-learning",
+      "title": "统计学习框架",
+      "subject": "cs",
+      "courseId": "cs/machine-learning-theory",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "统计学习",
+        "经验风险",
+        "假设类",
+        "PAC学习"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/machine-learning-theory/statistical-learning.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/machine-learning-theory/generalization-bounds",
+      "title": "泛化误差界",
+      "subject": "cs",
+      "courseId": "cs/machine-learning-theory",
+      "order": 2,
+      "difficulty": 5,
+      "tags": [
+        "泛化误差",
+        "VC维",
+        "Rademacher复杂度",
+        "神经网络泛化"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/machine-learning-theory/generalization-bounds.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/machine-learning-theory/kernel-methods",
+      "title": "核方法与凸优化",
+      "subject": "cs",
+      "courseId": "cs/machine-learning-theory",
+      "order": 3,
+      "difficulty": 5,
+      "tags": [
+        "核方法",
+        "核技巧",
+        "凸优化",
+        "SVM对偶"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/machine-learning-theory/kernel-methods.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/machine-learning-theory/optimization-theory",
+      "title": "优化理论",
+      "subject": "cs",
+      "courseId": "cs/machine-learning-theory",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "梯度下降",
+        "凸优化",
+        "非凸优化",
+        "收敛率"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/machine-learning-theory/optimization-theory.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/machine-learning-theory/deep-learning-theory",
+      "title": "深度学习理论初步",
+      "subject": "cs",
+      "courseId": "cs/machine-learning-theory",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "深度学习理论",
+        "过参数化",
+        "隐式正则化",
+        "表达力"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/machine-learning-theory/deep-learning-theory.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/machine-learning-theory/representation-learning",
+      "title": "表示学习理论",
+      "subject": "cs",
+      "courseId": "cs/machine-learning-theory",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "表示学习",
+        "对比学习",
+        "流形假设",
+        "信息瓶颈"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/machine-learning-theory/representation-learning.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/cryptography/classical-security",
+      "title": "古典密码与信息论安全",
+      "subject": "cs",
+      "courseId": "cs/cryptography",
+      "order": 1,
+      "difficulty": 4,
+      "tags": [
+        "古典密码",
+        "信息论安全",
+        "一次一密",
+        "完美保密"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/cryptography/classical-security.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/cryptography/computational-security",
+      "title": "计算安全与单向函数",
+      "subject": "cs",
+      "courseId": "cs/cryptography",
+      "order": 2,
+      "difficulty": 4,
+      "tags": [
+        "计算安全",
+        "单向函数",
+        "伪随机",
+        "不可区分性"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/cryptography/computational-security.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/cryptography/block-ciphers",
+      "title": "分组密码与 Hash 函数",
+      "subject": "cs",
+      "courseId": "cs/cryptography",
+      "order": 3,
+      "difficulty": 4,
+      "tags": [
+        "分组密码",
+        "分组密码模式",
+        "Hash函数",
+        "碰撞 resistant"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/cryptography/block-ciphers.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/cryptography/public-key",
+      "title": "公钥密码",
+      "subject": "cs",
+      "courseId": "cs/cryptography",
+      "order": 4,
+      "difficulty": 5,
+      "tags": [
+        "公钥密码",
+        "RSA",
+        "离散对数",
+        "安全性证明"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/cryptography/public-key.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/cryptography/zero-knowledge",
+      "title": "零知识证明",
+      "subject": "cs",
+      "courseId": "cs/cryptography",
+      "order": 5,
+      "difficulty": 5,
+      "tags": [
+        "零知识证明",
+        "交互式证明",
+        "模拟器",
+        "知识提取"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/cryptography/zero-knowledge.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
+    },
+    {
+      "id": "cs/cryptography/post-quantum",
+      "title": "后量子密码",
+      "subject": "cs",
+      "courseId": "cs/cryptography",
+      "order": 6,
+      "difficulty": 5,
+      "tags": [
+        "后量子密码",
+        "格密码",
+        "量子威胁",
+        "Shor算法"
+      ],
+      "stub": true,
+      "related": [],
+      "link": "../knowledge/cs/cryptography/post-quantum.md",
+      "summary": "（待撰写）",
+      "exerciseCount": 0
     }
   ],
   "edges": [
+    {
+      "source": "chemistry/analytical/chromatography-mass",
+      "target": "chemistry/advanced-analytical-chemistry/advanced-separations",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/analytical/sample-prep",
+      "target": "chemistry/advanced-analytical-chemistry/bioanalysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/analytical/error-data",
+      "target": "chemistry/advanced-analytical-chemistry/chemometrics",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/instrumental-analysis/ms",
+      "target": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/analytical/optical-analysis",
+      "target": "chemistry/advanced-analytical-chemistry/surface-analysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/analytical/sample-prep",
+      "target": "chemistry/advanced-analytical-chemistry/trace-analysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/inorganic/nuclear-bioinorganic",
+      "target": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/inorganic/main-group-elements",
+      "target": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/inorganic/coordination",
+      "target": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/inorganic/transition-metals",
+      "target": "chemistry/advanced-inorganic-chemistry/organometallic",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/structural-chemistry/quantum-basics",
+      "target": "chemistry/advanced-inorganic-chemistry/point-groups",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/inorganic/crystal-structure",
+      "target": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/organic/carbonyl-compounds",
+      "target": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/organic/alkanes-stereochemistry",
+      "target": "chemistry/advanced-organic-chemistry/orbital-effects",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/organic/pericyclic-reactions",
+      "target": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/physical-chem/kinetics",
+      "target": "chemistry/advanced-organic-chemistry/physical-organic",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/organic/haloalkanes",
+      "target": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+      "target": "chemistry/advanced-organic-chemistry/rearrangements",
+      "type": "prereq"
+    },
     {
       "source": "chemistry/inorganic/acids-bases",
       "target": "chemistry/analytical/acid-base-titration",
@@ -9428,6 +12664,66 @@
     {
       "source": "chemistry/biochemistry/biomolecules",
       "target": "chemistry/biochemistry/proteins",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/analytical/optical-analysis",
+      "target": "chemistry/catalysis/catalyst-characterization",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/physical-chem/electrochemistry",
+      "target": "chemistry/catalysis/electrocatalysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/physical-chem/kinetics",
+      "target": "chemistry/catalysis/enzyme-catalysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/inorganic/transition-metals",
+      "target": "chemistry/catalysis/heterogeneous-catalysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/physical-chem/catalysis",
+      "target": "chemistry/catalysis/homogeneous-catalysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/physical-chem/electrochemistry",
+      "target": "chemistry/catalysis/photocatalysis",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/biochemistry/proteins",
+      "target": "chemistry/chemical-biology/biomolecular-structure",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/chemical-biology/chemical-probes",
+      "target": "chemistry/chemical-biology/chemical-genetics",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/biochemistry/biomolecules",
+      "target": "chemistry/chemical-biology/chemical-probes",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/biochemistry/enzymes",
+      "target": "chemistry/chemical-biology/enzyme-mechanisms",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/biochemistry/nucleic-acids",
+      "target": "chemistry/chemical-biology/nucleic-acid-chemistry",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/chemical-biology/chemical-probes",
+      "target": "chemistry/chemical-biology/systems-chemical-biology",
       "type": "prereq"
     },
     {
@@ -9881,6 +13177,41 @@
       "type": "prereq"
     },
     {
+      "source": "chemistry/quantum-chemistry/born-oppenheimer",
+      "target": "chemistry/quantum-chemistry/ab-initio-md",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/physical-chem/quantum-statistical-chem",
+      "target": "chemistry/quantum-chemistry/ab-initio-md",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/structural-chemistry/quantum-basics",
+      "target": "chemistry/quantum-chemistry/born-oppenheimer",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/quantum-chemistry/hartree-fock",
+      "target": "chemistry/quantum-chemistry/ci-mp2",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/quantum-chemistry/hartree-fock",
+      "target": "chemistry/quantum-chemistry/dft",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/quantum-chemistry/ci-mp2",
+      "target": "chemistry/quantum-chemistry/excited-states",
+      "type": "prereq"
+    },
+    {
+      "source": "chemistry/quantum-chemistry/born-oppenheimer",
+      "target": "chemistry/quantum-chemistry/hartree-fock",
+      "type": "prereq"
+    },
+    {
       "source": "chemistry/structural-chemistry/quantum-basics",
       "target": "chemistry/structural-chemistry/atomic-structure",
       "type": "prereq"
@@ -9908,6 +13239,36 @@
     {
       "source": "chemistry/structural-chemistry/molecular-orbital",
       "target": "chemistry/structural-chemistry/spectroscopy",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/algorithm-design/basics",
+      "target": "cs/advanced-algorithms/advanced-data-structures",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/algorithm-design/basics",
+      "target": "cs/advanced-algorithms/amortized-randomized",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/algorithm-design/np-completeness",
+      "target": "cs/advanced-algorithms/approximation-online",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/algorithm-design/greedy",
+      "target": "cs/advanced-algorithms/linear-programming",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/algorithm-design/greedy",
+      "target": "cs/advanced-algorithms/network-flows",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/algorithm-design/np-completeness",
+      "target": "cs/advanced-algorithms/parameterized-algorithms",
       "type": "prereq"
     },
     {
@@ -9993,6 +13354,36 @@
     {
       "source": "cs/compilers/parsing",
       "target": "cs/compilers/semantic",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/turing",
+      "target": "cs/computational-complexity/circuit-complexity",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/complexity",
+      "target": "cs/computational-complexity/communication-complexity",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/reductions",
+      "target": "cs/computational-complexity/hardness-of-approximation",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/reductions",
+      "target": "cs/computational-complexity/interactive-proofs",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/complexity",
+      "target": "cs/computational-complexity/randomized-complexity",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/turing",
+      "target": "cs/computational-complexity/space-complexity",
       "type": "prereq"
     },
     {
@@ -10091,6 +13482,41 @@
       "type": "related"
     },
     {
+      "source": "cs/cryptography/computational-security",
+      "target": "cs/cryptography/block-ciphers",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/discrete-math/algebraic-structures",
+      "target": "cs/cryptography/classical-security",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/theory-of-computation/turing",
+      "target": "cs/cryptography/computational-security",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/cryptography/public-key",
+      "target": "cs/cryptography/post-quantum",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/cryptography/block-ciphers",
+      "target": "cs/cryptography/public-key",
+      "type": "prereq"
+    },
+    {
+      "source": "math/number-theory/congruences",
+      "target": "cs/cryptography/public-key",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/cryptography/computational-security",
+      "target": "cs/cryptography/zero-knowledge",
+      "type": "prereq"
+    },
+    {
       "source": "cs/data-structures/trees",
       "target": "cs/data-structures/advanced-structures",
       "type": "prereq"
@@ -10158,6 +13584,36 @@
     {
       "source": "cs/data-structures/linear-lists",
       "target": "cs/data-structures/trees",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-systems/transactions",
+      "target": "cs/database-system-implementation/concurrency-recovery-impl",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-system-implementation/concurrency-recovery-impl",
+      "target": "cs/database-system-implementation/distributed-database",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-system-implementation/query-execution",
+      "target": "cs/database-system-implementation/modern-engines",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-systems/sql",
+      "target": "cs/database-system-implementation/query-execution",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-systems/design",
+      "target": "cs/database-system-implementation/query-optimizer",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-systems/indexing",
+      "target": "cs/database-system-implementation/storage-layout",
       "type": "prereq"
     },
     {
@@ -10241,6 +13697,46 @@
       "type": "prereq"
     },
     {
+      "source": "cs/distributed-systems/system-models",
+      "target": "cs/distributed-systems/clock-consistency",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/distributed-systems/distributed-storage",
+      "target": "cs/distributed-systems/cloud-native",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/distributed-systems/clock-consistency",
+      "target": "cs/distributed-systems/consensus",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/distributed-systems/distributed-transactions",
+      "target": "cs/distributed-systems/distributed-storage",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/distributed-systems/consensus",
+      "target": "cs/distributed-systems/distributed-transactions",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/database-systems/transactions",
+      "target": "cs/distributed-systems/distributed-transactions",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/operating-systems/processes",
+      "target": "cs/distributed-systems/system-models",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/networks/transport-layer",
+      "target": "cs/distributed-systems/system-models",
+      "type": "prereq"
+    },
+    {
       "source": "math/probability/probability-space",
       "target": "cs/machine-learning/basics",
       "type": "prereq"
@@ -10284,6 +13780,36 @@
       "source": "cs/machine-learning/unsupervised-reinforcement",
       "target": "math/multivariate-statistics/cluster",
       "type": "related"
+    },
+    {
+      "source": "cs/machine-learning-theory/optimization-theory",
+      "target": "cs/machine-learning-theory/deep-learning-theory",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/machine-learning-theory/statistical-learning",
+      "target": "cs/machine-learning-theory/generalization-bounds",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/machine-learning/regression-classification",
+      "target": "cs/machine-learning-theory/kernel-methods",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/machine-learning/regression-classification",
+      "target": "cs/machine-learning-theory/optimization-theory",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/machine-learning-theory/deep-learning-theory",
+      "target": "cs/machine-learning-theory/representation-learning",
+      "type": "prereq"
+    },
+    {
+      "source": "cs/machine-learning/basics",
+      "target": "cs/machine-learning-theory/statistical-learning",
+      "type": "prereq"
     },
     {
       "source": "cs/networks/transport-layer",
@@ -10481,6 +14007,51 @@
       "type": "prereq"
     },
     {
+      "source": "math/advanced-pde/weak-solutions",
+      "target": "math/advanced-pde/elliptic-regularity",
+      "type": "prereq"
+    },
+    {
+      "source": "math/advanced-pde/weak-solutions",
+      "target": "math/advanced-pde/energy-methods",
+      "type": "prereq"
+    },
+    {
+      "source": "math/pde/wave-equation",
+      "target": "math/advanced-pde/energy-methods",
+      "type": "prereq"
+    },
+    {
+      "source": "math/advanced-pde/energy-methods",
+      "target": "math/advanced-pde/nonlinear-pde",
+      "type": "prereq"
+    },
+    {
+      "source": "math/advanced-pde/weak-solutions",
+      "target": "math/advanced-pde/semigroup-parabolic",
+      "type": "prereq"
+    },
+    {
+      "source": "math/pde/heat-equation",
+      "target": "math/advanced-pde/semigroup-parabolic",
+      "type": "prereq"
+    },
+    {
+      "source": "math/real-analysis/lp-spaces",
+      "target": "math/advanced-pde/sobolev-spaces",
+      "type": "prereq"
+    },
+    {
+      "source": "math/advanced-pde/sobolev-spaces",
+      "target": "math/advanced-pde/weak-solutions",
+      "type": "prereq"
+    },
+    {
+      "source": "math/pde/laplace-equation",
+      "target": "math/advanced-pde/weak-solutions",
+      "type": "prereq"
+    },
+    {
       "source": "math/algebra/determinant",
       "target": "math/algebra/linear-systems",
       "type": "related"
@@ -10558,6 +14129,81 @@
     {
       "source": "math/algebra/eigenvalues-jordan",
       "target": "math/algebra/quadratic-forms",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-geometry/varieties",
+      "target": "math/algebraic-geometry/affine-schemes",
+      "type": "prereq"
+    },
+    {
+      "source": "math/commutative-algebra/localization",
+      "target": "math/algebraic-geometry/affine-schemes",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-geometry/sheaf-cohomology",
+      "target": "math/algebraic-geometry/curves-surfaces",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-geometry/divisors",
+      "target": "math/algebraic-geometry/curves-surfaces",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-geometry/schemes",
+      "target": "math/algebraic-geometry/divisors",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-geometry/affine-schemes",
+      "target": "math/algebraic-geometry/schemes",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-geometry/schemes",
+      "target": "math/algebraic-geometry/sheaf-cohomology",
+      "type": "prereq"
+    },
+    {
+      "source": "math/abstract-algebra/rings-ideals",
+      "target": "math/algebraic-geometry/varieties",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-number-theory/number-fields",
+      "target": "math/algebraic-number-theory/dedekind-domains",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-number-theory/dedekind-domains",
+      "target": "math/algebraic-number-theory/local-fields",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-number-theory/number-fields",
+      "target": "math/algebraic-number-theory/minkowski-geometry",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-number-theory/dedekind-domains",
+      "target": "math/algebraic-number-theory/minkowski-geometry",
+      "type": "prereq"
+    },
+    {
+      "source": "math/abstract-algebra/fields-extensions",
+      "target": "math/algebraic-number-theory/number-fields",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-number-theory/dedekind-domains",
+      "target": "math/algebraic-number-theory/ramification",
+      "type": "prereq"
+    },
+    {
+      "source": "math/algebraic-number-theory/dedekind-domains",
+      "target": "math/algebraic-number-theory/zeta-functions",
       "type": "prereq"
     },
     {
@@ -10826,6 +14472,36 @@
       "type": "prereq"
     },
     {
+      "source": "math/commutative-algebra/noetherian-artinian",
+      "target": "math/commutative-algebra/dimension",
+      "type": "prereq"
+    },
+    {
+      "source": "math/commutative-algebra/modules",
+      "target": "math/commutative-algebra/homological-algebra",
+      "type": "prereq"
+    },
+    {
+      "source": "math/commutative-algebra/noetherian-artinian",
+      "target": "math/commutative-algebra/integral-dependence",
+      "type": "prereq"
+    },
+    {
+      "source": "math/commutative-algebra/modules",
+      "target": "math/commutative-algebra/localization",
+      "type": "prereq"
+    },
+    {
+      "source": "math/abstract-algebra/rings-ideals",
+      "target": "math/commutative-algebra/modules",
+      "type": "prereq"
+    },
+    {
+      "source": "math/commutative-algebra/modules",
+      "target": "math/commutative-algebra/noetherian-artinian",
+      "type": "prereq"
+    },
+    {
       "source": "math/complex-analysis/complex-series",
       "target": "math/complex-analysis/analytic-continuation",
       "type": "prereq"
@@ -11043,6 +14719,41 @@
     {
       "source": "math/harmonic-analysis/lp-interpolation",
       "target": "math/harmonic-analysis/singular-integrals",
+      "type": "prereq"
+    },
+    {
+      "source": "math/lie-groups/representation-basics",
+      "target": "math/lie-groups/compact-groups",
+      "type": "prereq"
+    },
+    {
+      "source": "math/lie-groups/lie-groups",
+      "target": "math/lie-groups/exponential-map",
+      "type": "prereq"
+    },
+    {
+      "source": "math/lie-groups/lie-algebras",
+      "target": "math/lie-groups/exponential-map",
+      "type": "prereq"
+    },
+    {
+      "source": "math/lie-groups/lie-groups",
+      "target": "math/lie-groups/lie-algebras",
+      "type": "prereq"
+    },
+    {
+      "source": "math/manifolds/smooth-manifolds",
+      "target": "math/lie-groups/lie-groups",
+      "type": "prereq"
+    },
+    {
+      "source": "math/lie-groups/lie-algebras",
+      "target": "math/lie-groups/representation-basics",
+      "type": "prereq"
+    },
+    {
+      "source": "math/lie-groups/representation-basics",
+      "target": "math/lie-groups/root-systems",
       "type": "prereq"
     },
     {
@@ -11521,6 +15232,76 @@
       "type": "prereq"
     },
     {
+      "source": "math/riemannian-geometry/curvature-tensor",
+      "target": "math/riemannian-geometry/comparison-theorems",
+      "type": "prereq"
+    },
+    {
+      "source": "math/riemannian-geometry/jacobi-fields",
+      "target": "math/riemannian-geometry/comparison-theorems",
+      "type": "prereq"
+    },
+    {
+      "source": "math/riemannian-geometry/metric-connection",
+      "target": "math/riemannian-geometry/curvature-tensor",
+      "type": "prereq"
+    },
+    {
+      "source": "math/riemannian-geometry/metric-connection",
+      "target": "math/riemannian-geometry/geodesics",
+      "type": "prereq"
+    },
+    {
+      "source": "math/riemannian-geometry/curvature-tensor",
+      "target": "math/riemannian-geometry/homogeneous-spaces",
+      "type": "prereq"
+    },
+    {
+      "source": "math/riemannian-geometry/geodesics",
+      "target": "math/riemannian-geometry/jacobi-fields",
+      "type": "prereq"
+    },
+    {
+      "source": "math/manifolds/connections-curvature",
+      "target": "math/riemannian-geometry/metric-connection",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-processes/brownian-martingale",
+      "target": "math/stochastic-calculus/continuous-martingales",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-calculus/ito-formula",
+      "target": "math/stochastic-calculus/girsanov",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-calculus/ito-integral",
+      "target": "math/stochastic-calculus/ito-formula",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-calculus/continuous-martingales",
+      "target": "math/stochastic-calculus/ito-integral",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-calculus/ito-integral",
+      "target": "math/stochastic-calculus/jump-processes",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-calculus/continuous-martingales",
+      "target": "math/stochastic-calculus/jump-processes",
+      "type": "prereq"
+    },
+    {
+      "source": "math/stochastic-calculus/ito-formula",
+      "target": "math/stochastic-calculus/sdes",
+      "type": "prereq"
+    },
+    {
       "source": "math/stochastic-processes/poisson",
       "target": "math/stochastic-processes/brownian-martingale",
       "type": "prereq"
@@ -11613,6 +15394,66 @@
     {
       "source": "math/analysis/limits-continuity",
       "target": "math/topology/topological-spaces",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-mechanics/operators",
+      "target": "physics/advanced-quantum-mechanics/dirac-equation",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-mechanics/perturbation",
+      "target": "physics/advanced-quantum-mechanics/open-quantum",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-mechanics/wave-function",
+      "target": "physics/advanced-quantum-mechanics/path-integral",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-mechanics/scattering",
+      "target": "physics/advanced-quantum-mechanics/scattering-theory",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-mechanics/identical-particles",
+      "target": "physics/advanced-quantum-mechanics/second-quantization",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-mechanics/angular-momentum",
+      "target": "physics/advanced-quantum-mechanics/symmetry-angular",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/statistical-mechanics/statistical-foundations",
+      "target": "physics/advanced-statistical-mechanics/ensembles",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/advanced-statistical-mechanics/nonequilibrium",
+      "target": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/statistical-mechanics/phase-transitions-critical",
+      "target": "physics/advanced-statistical-mechanics/mean-field",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/statistical-mechanics/kinetic-non-equilibrium",
+      "target": "physics/advanced-statistical-mechanics/nonequilibrium",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/statistical-mechanics/quantum-statistics",
+      "target": "physics/advanced-statistical-mechanics/quantum-ensembles",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/advanced-statistical-mechanics/mean-field",
+      "target": "physics/advanced-statistical-mechanics/renormalization-group",
       "type": "prereq"
     },
     {
@@ -11723,6 +15564,81 @@
     {
       "source": "physics/computational-physics/numerical-methods",
       "target": "physics/computational-physics/root-eigenvalue",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/solid-state-physics/band-theory",
+      "target": "physics/condensed-matter-theory/band-topology",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/solid-state-physics/lattice-vibrations",
+      "target": "physics/condensed-matter-theory/collective-excitations",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/solid-state-physics/free-electrons",
+      "target": "physics/condensed-matter-theory/electron-gas",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/statistical-mechanics/quantum-statistics",
+      "target": "physics/condensed-matter-theory/electron-gas",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/solid-state-physics/magnetism-superconductivity",
+      "target": "physics/condensed-matter-theory/magnetism-theory",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/condensed-matter-theory/electron-gas",
+      "target": "physics/condensed-matter-theory/many-body-methods",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/solid-state-physics/magnetism-superconductivity",
+      "target": "physics/condensed-matter-theory/superconductivity-theory",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/homogeneous-universe",
+      "target": "physics/cosmology/cosmological-perturbations",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/thermal-history",
+      "target": "physics/cosmology/cosmological-perturbations",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/homogeneous-universe",
+      "target": "physics/cosmology/dark-sector",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/thermal-history",
+      "target": "physics/cosmology/dark-sector",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/general-relativity/einstein-equations",
+      "target": "physics/cosmology/homogeneous-universe",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/homogeneous-universe",
+      "target": "physics/cosmology/inflation",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/cosmological-perturbations",
+      "target": "physics/cosmology/structure-formation",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/cosmology/homogeneous-universe",
+      "target": "physics/cosmology/thermal-history",
       "type": "prereq"
     },
     {
@@ -12121,6 +16037,41 @@
       "type": "prereq"
     },
     {
+      "source": "physics/particle-physics/electroweak",
+      "target": "physics/particle-physics/beyond-standard-model",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/particle-physics/qcd",
+      "target": "physics/particle-physics/beyond-standard-model",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/particle-physics/standard-model",
+      "target": "physics/particle-physics/electroweak",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/particle-physics/particles-symmetries",
+      "target": "physics/particle-physics/experimental-particles",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-field-theory/feynman-rules",
+      "target": "physics/particle-physics/particles-symmetries",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/particle-physics/standard-model",
+      "target": "physics/particle-physics/qcd",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/particle-physics/particles-symmetries",
+      "target": "physics/particle-physics/standard-model",
+      "type": "prereq"
+    },
+    {
       "source": "physics/physics-experiment/mechanics-thermo",
       "target": "physics/physics-experiment/design",
       "type": "prereq"
@@ -12183,6 +16134,41 @@
     {
       "source": "physics/plasma-physics/fluid-mhd",
       "target": "physics/plasma-physics/waves-instabilities",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-field-theory/free-fields",
+      "target": "physics/quantum-field-theory/feynman-rules",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/advanced-quantum-mechanics/second-quantization",
+      "target": "physics/quantum-field-theory/free-fields",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-field-theory/qed",
+      "target": "physics/quantum-field-theory/nonabelian-gauge",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-field-theory/free-fields",
+      "target": "physics/quantum-field-theory/path-integral-qft",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-field-theory/feynman-rules",
+      "target": "physics/quantum-field-theory/qed",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/electrodynamics/field-lagrangian",
+      "target": "physics/quantum-field-theory/qed",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-field-theory/feynman-rules",
+      "target": "physics/quantum-field-theory/renormalization",
       "type": "prereq"
     },
     {
@@ -12283,6 +16269,36 @@
     {
       "source": "physics/optics/interference",
       "target": "physics/quantum-mechanics/wave-function",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-optics/quantized-field",
+      "target": "physics/quantum-optics/cavity-qed",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-optics/quantized-field",
+      "target": "physics/quantum-optics/coherent-states",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-optics/quantized-field",
+      "target": "physics/quantum-optics/open-optical-systems",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-optics/coherent-states",
+      "target": "physics/quantum-optics/photon-entanglement",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/optics/laser-quantum-optics",
+      "target": "physics/quantum-optics/quantized-field",
+      "type": "prereq"
+    },
+    {
+      "source": "physics/quantum-optics/coherent-states",
+      "target": "physics/quantum-optics/quantum-optics-applications",
       "type": "prereq"
     },
     {

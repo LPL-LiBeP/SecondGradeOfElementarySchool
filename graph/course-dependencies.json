@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:24:46.214Z",
+  "generatedAt": "2026-12-17T16:34:43.529Z",
   "note": "课程级先修关系：source 必须先于 target 修读。课程内部节点级依赖见 graph/graph.json。",
   "courses": [
     {
@@ -788,6 +788,291 @@
         "cs/discrete-math"
       ],
       "level": 1
+    },
+    {
+      "id": "math/commutative-algebra",
+      "name": "交换代数",
+      "subject": "math",
+      "order": 27,
+      "prereq": [
+        "math/abstract-algebra"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/algebraic-geometry",
+      "name": "代数几何",
+      "subject": "math",
+      "order": 28,
+      "prereq": [
+        "math/commutative-algebra",
+        "math/topology"
+      ],
+      "level": 3
+    },
+    {
+      "id": "math/riemannian-geometry",
+      "name": "黎曼几何",
+      "subject": "math",
+      "order": 29,
+      "prereq": [
+        "math/differential-geometry",
+        "math/manifolds"
+      ],
+      "level": 3
+    },
+    {
+      "id": "math/lie-groups",
+      "name": "李群与李代数",
+      "subject": "math",
+      "order": 30,
+      "prereq": [
+        "math/manifolds",
+        "math/abstract-algebra"
+      ],
+      "level": 3
+    },
+    {
+      "id": "math/stochastic-calculus",
+      "name": "随机分析",
+      "subject": "math",
+      "order": 31,
+      "prereq": [
+        "math/stochastic-processes",
+        "math/real-analysis"
+      ],
+      "level": 3
+    },
+    {
+      "id": "math/algebraic-number-theory",
+      "name": "代数数论",
+      "subject": "math",
+      "order": 32,
+      "prereq": [
+        "math/abstract-algebra",
+        "math/number-theory"
+      ],
+      "level": 2
+    },
+    {
+      "id": "math/advanced-pde",
+      "name": "偏微分方程 II",
+      "subject": "math",
+      "order": 33,
+      "prereq": [
+        "math/pde",
+        "math/functional-analysis"
+      ],
+      "level": 3
+    },
+    {
+      "id": "physics/advanced-quantum-mechanics",
+      "name": "高等量子力学",
+      "subject": "physics",
+      "order": 21,
+      "prereq": [
+        "physics/quantum-mechanics"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/quantum-field-theory",
+      "name": "量子场论",
+      "subject": "physics",
+      "order": 22,
+      "prereq": [
+        "physics/advanced-quantum-mechanics",
+        "physics/electrodynamics"
+      ],
+      "level": 5
+    },
+    {
+      "id": "physics/advanced-statistical-mechanics",
+      "name": "高等统计物理",
+      "subject": "physics",
+      "order": 23,
+      "prereq": [
+        "physics/statistical-mechanics"
+      ],
+      "level": 2
+    },
+    {
+      "id": "physics/condensed-matter-theory",
+      "name": "凝聚态理论",
+      "subject": "physics",
+      "order": 24,
+      "prereq": [
+        "physics/solid-state-physics",
+        "physics/statistical-mechanics",
+        "physics/quantum-mechanics"
+      ],
+      "level": 5
+    },
+    {
+      "id": "physics/cosmology",
+      "name": "宇宙学",
+      "subject": "physics",
+      "order": 25,
+      "prereq": [
+        "physics/general-relativity"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/quantum-optics",
+      "name": "量子光学",
+      "subject": "physics",
+      "order": 26,
+      "prereq": [
+        "physics/optics",
+        "physics/quantum-mechanics"
+      ],
+      "level": 4
+    },
+    {
+      "id": "physics/particle-physics",
+      "name": "粒子物理",
+      "subject": "physics",
+      "order": 27,
+      "prereq": [
+        "physics/quantum-field-theory"
+      ],
+      "level": 6
+    },
+    {
+      "id": "chemistry/advanced-organic-chemistry",
+      "name": "高等有机化学",
+      "subject": "chemistry",
+      "order": 16,
+      "prereq": [
+        "chemistry/organic",
+        "chemistry/physical-chem"
+      ],
+      "level": 2
+    },
+    {
+      "id": "chemistry/advanced-inorganic-chemistry",
+      "name": "高等无机化学",
+      "subject": "chemistry",
+      "order": 17,
+      "prereq": [
+        "chemistry/inorganic",
+        "chemistry/structural-chemistry"
+      ],
+      "level": 5
+    },
+    {
+      "id": "chemistry/advanced-analytical-chemistry",
+      "name": "高等分析化学",
+      "subject": "chemistry",
+      "order": 18,
+      "prereq": [
+        "chemistry/analytical",
+        "chemistry/instrumental-analysis"
+      ],
+      "level": 3
+    },
+    {
+      "id": "chemistry/quantum-chemistry",
+      "name": "量子化学",
+      "subject": "chemistry",
+      "order": 19,
+      "prereq": [
+        "chemistry/structural-chemistry",
+        "chemistry/physical-chem",
+        "physics/quantum-mechanics"
+      ],
+      "level": 5
+    },
+    {
+      "id": "chemistry/chemical-biology",
+      "name": "化学生物学",
+      "subject": "chemistry",
+      "order": 20,
+      "prereq": [
+        "chemistry/biochemistry",
+        "chemistry/organic"
+      ],
+      "level": 3
+    },
+    {
+      "id": "chemistry/catalysis",
+      "name": "催化化学",
+      "subject": "chemistry",
+      "order": 21,
+      "prereq": [
+        "chemistry/physical-chem",
+        "chemistry/inorganic"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/advanced-algorithms",
+      "name": "高级算法",
+      "subject": "cs",
+      "order": 15,
+      "prereq": [
+        "cs/algorithm-design",
+        "cs/discrete-math"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/computational-complexity",
+      "name": "计算复杂性",
+      "subject": "cs",
+      "order": 16,
+      "prereq": [
+        "cs/theory-of-computation",
+        "cs/algorithm-design"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/distributed-systems",
+      "name": "分布式系统",
+      "subject": "cs",
+      "order": 17,
+      "prereq": [
+        "cs/operating-systems",
+        "cs/networks"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/database-system-implementation",
+      "name": "数据库系统实现",
+      "subject": "cs",
+      "order": 18,
+      "prereq": [
+        "cs/database-systems",
+        "cs/operating-systems"
+      ],
+      "level": 2
+    },
+    {
+      "id": "cs/machine-learning-theory",
+      "name": "机器学习理论",
+      "subject": "cs",
+      "order": 19,
+      "prereq": [
+        "cs/machine-learning",
+        "math/probability",
+        "math/algebra"
+      ],
+      "level": 3
+    },
+    {
+      "id": "cs/cryptography",
+      "name": "密码学",
+      "subject": "cs",
+      "order": 20,
+      "prereq": [
+        "cs/discrete-math",
+        "cs/theory-of-computation",
+        "math/number-theory"
+      ],
+      "level": 2
     }
   ],
   "edges": [
@@ -1278,6 +1563,210 @@
     {
       "source": "cs/discrete-math",
       "target": "cs/theory-of-computation"
+    },
+    {
+      "source": "math/abstract-algebra",
+      "target": "math/commutative-algebra"
+    },
+    {
+      "source": "math/commutative-algebra",
+      "target": "math/algebraic-geometry"
+    },
+    {
+      "source": "math/topology",
+      "target": "math/algebraic-geometry"
+    },
+    {
+      "source": "math/differential-geometry",
+      "target": "math/riemannian-geometry"
+    },
+    {
+      "source": "math/manifolds",
+      "target": "math/riemannian-geometry"
+    },
+    {
+      "source": "math/manifolds",
+      "target": "math/lie-groups"
+    },
+    {
+      "source": "math/abstract-algebra",
+      "target": "math/lie-groups"
+    },
+    {
+      "source": "math/stochastic-processes",
+      "target": "math/stochastic-calculus"
+    },
+    {
+      "source": "math/real-analysis",
+      "target": "math/stochastic-calculus"
+    },
+    {
+      "source": "math/abstract-algebra",
+      "target": "math/algebraic-number-theory"
+    },
+    {
+      "source": "math/number-theory",
+      "target": "math/algebraic-number-theory"
+    },
+    {
+      "source": "math/pde",
+      "target": "math/advanced-pde"
+    },
+    {
+      "source": "math/functional-analysis",
+      "target": "math/advanced-pde"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/advanced-quantum-mechanics"
+    },
+    {
+      "source": "physics/advanced-quantum-mechanics",
+      "target": "physics/quantum-field-theory"
+    },
+    {
+      "source": "physics/electrodynamics",
+      "target": "physics/quantum-field-theory"
+    },
+    {
+      "source": "physics/statistical-mechanics",
+      "target": "physics/advanced-statistical-mechanics"
+    },
+    {
+      "source": "physics/solid-state-physics",
+      "target": "physics/condensed-matter-theory"
+    },
+    {
+      "source": "physics/statistical-mechanics",
+      "target": "physics/condensed-matter-theory"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/condensed-matter-theory"
+    },
+    {
+      "source": "physics/general-relativity",
+      "target": "physics/cosmology"
+    },
+    {
+      "source": "physics/optics",
+      "target": "physics/quantum-optics"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "physics/quantum-optics"
+    },
+    {
+      "source": "physics/quantum-field-theory",
+      "target": "physics/particle-physics"
+    },
+    {
+      "source": "chemistry/organic",
+      "target": "chemistry/advanced-organic-chemistry"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/advanced-organic-chemistry"
+    },
+    {
+      "source": "chemistry/inorganic",
+      "target": "chemistry/advanced-inorganic-chemistry"
+    },
+    {
+      "source": "chemistry/structural-chemistry",
+      "target": "chemistry/advanced-inorganic-chemistry"
+    },
+    {
+      "source": "chemistry/analytical",
+      "target": "chemistry/advanced-analytical-chemistry"
+    },
+    {
+      "source": "chemistry/instrumental-analysis",
+      "target": "chemistry/advanced-analytical-chemistry"
+    },
+    {
+      "source": "chemistry/structural-chemistry",
+      "target": "chemistry/quantum-chemistry"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/quantum-chemistry"
+    },
+    {
+      "source": "physics/quantum-mechanics",
+      "target": "chemistry/quantum-chemistry"
+    },
+    {
+      "source": "chemistry/biochemistry",
+      "target": "chemistry/chemical-biology"
+    },
+    {
+      "source": "chemistry/organic",
+      "target": "chemistry/chemical-biology"
+    },
+    {
+      "source": "chemistry/physical-chem",
+      "target": "chemistry/catalysis"
+    },
+    {
+      "source": "chemistry/inorganic",
+      "target": "chemistry/catalysis"
+    },
+    {
+      "source": "cs/algorithm-design",
+      "target": "cs/advanced-algorithms"
+    },
+    {
+      "source": "cs/discrete-math",
+      "target": "cs/advanced-algorithms"
+    },
+    {
+      "source": "cs/theory-of-computation",
+      "target": "cs/computational-complexity"
+    },
+    {
+      "source": "cs/algorithm-design",
+      "target": "cs/computational-complexity"
+    },
+    {
+      "source": "cs/operating-systems",
+      "target": "cs/distributed-systems"
+    },
+    {
+      "source": "cs/networks",
+      "target": "cs/distributed-systems"
+    },
+    {
+      "source": "cs/database-systems",
+      "target": "cs/database-system-implementation"
+    },
+    {
+      "source": "cs/operating-systems",
+      "target": "cs/database-system-implementation"
+    },
+    {
+      "source": "cs/machine-learning",
+      "target": "cs/machine-learning-theory"
+    },
+    {
+      "source": "math/probability",
+      "target": "cs/machine-learning-theory"
+    },
+    {
+      "source": "math/algebra",
+      "target": "cs/machine-learning-theory"
+    },
+    {
+      "source": "cs/discrete-math",
+      "target": "cs/cryptography"
+    },
+    {
+      "source": "cs/theory-of-computation",
+      "target": "cs/cryptography"
+    },
+    {
+      "source": "math/number-theory",
+      "target": "cs/cryptography"
     }
   ],
   "topoOrder": [
@@ -1325,16 +1814,19 @@
     "math/functional-analysis",
     "math/stochastic-processes",
     "math/algebraic-topology",
+    "math/commutative-algebra",
     "math/pde",
     "math/dynamical-systems",
     "physics/theoretical-mechanics",
     "physics/mathematical-physics-methods",
     "math/manifolds",
     "physics/computational-physics",
+    "math/algebraic-number-theory",
     "math/graph-theory",
     "physics/optics",
     "physics/electrodynamics",
     "physics/plasma-physics",
+    "physics/advanced-statistical-mechanics",
     "chemistry/biochemistry",
     "chemistry/environmental-chemistry",
     "chemistry/chemical-experiments",
@@ -1342,19 +1834,42 @@
     "chemistry/polymer-chemistry",
     "chemistry/chemical-engineering-basics",
     "chemistry/materials-chemistry",
+    "chemistry/advanced-organic-chemistry",
+    "chemistry/catalysis",
+    "cs/distributed-systems",
+    "cs/database-system-implementation",
     "cs/machine-learning",
+    "cs/advanced-algorithms",
+    "cs/computational-complexity",
+    "cs/cryptography",
     "math/harmonic-analysis",
+    "math/stochastic-calculus",
+    "math/algebraic-geometry",
+    "math/advanced-pde",
     "physics/quantum-mechanics",
+    "math/riemannian-geometry",
+    "math/lie-groups",
     "physics/astrophysics",
     "physics/general-relativity",
+    "chemistry/chemical-biology",
+    "chemistry/advanced-analytical-chemistry",
     "chemistry/polymer-physics",
+    "cs/machine-learning-theory",
     "physics/atomic-physics",
     "physics/solid-state-physics",
     "physics/particle-nuclear-physics",
     "physics/quantum-information",
     "chemistry/structural-chemistry",
+    "physics/advanced-quantum-mechanics",
+    "physics/quantum-optics",
+    "physics/cosmology",
     "physics/modern-physics-experiment",
     "physics/semiconductor-physics",
-    "chemistry/computational-chemistry"
+    "physics/condensed-matter-theory",
+    "chemistry/computational-chemistry",
+    "chemistry/advanced-inorganic-chemistry",
+    "chemistry/quantum-chemistry",
+    "physics/quantum-field-theory",
+    "physics/particle-physics"
   ]
 }

@@ -1,6 +1,6 @@
-# 本科知识体系图谱 + 针对性习题
+# 本科与研究生知识体系图谱 + 针对性习题
 
-个人向的本科主干课程知识库：数学、物理、化学、计算机四大学科共 75 门课程、455 个知识节点。覆盖范围参照数学/物理/化学专业本科培养方案（数学 26 门、物理 20 门、化学 15 门、计算机 14 门），其中 188 个节点已写正文、267 个新增节点为待补写骨架（`status: stub`）。
+个人向的本科 + 研究生主干课程知识库：数学、物理、化学、计算机四大学科共 101 门课程、611 个知识节点。其中本科课程 75 门（数学 26 门、物理 20 门、化学 15 门、计算机 14 门，共 455 个节点），研究生课程 26 门（数学 7 门、物理 7 门、化学 6 门、计算机 6 门，共 156 个节点）；现有 188 个节点已写正文、423 个节点为待补写骨架（`status: stub`）。
 
 ## 快速开始
 
@@ -15,7 +15,7 @@ node scripts/progress.mjs mark math/analysis/real-numbers mastered
 node scripts/quiz.mjs --no-answer --count 5 --subject physics  # 只出题、不给答案
 ```
 
-总目录见根目录的 `目录.md`（按学科/课程/学习顺序列出全部 455 个节点），开头附有**课程依赖关系**（每学科 Mermaid 先修图 + 先修表 + 按依赖层级的建议修读顺序）；课程先修数据也可在 `graph/course-dependencies.json` 中查看，源定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`。
+总目录见根目录的 `目录.md`（按学科/课程/学习顺序列出全部 611 个节点，本科与研究生课程分节展示），开头附有**课程依赖关系**（每学科 Mermaid 先修图 + 先修表 + 按依赖层级的建议修读顺序）；课程先修数据也可在 `graph/course-dependencies.json` 中查看，源定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`（研究生课程定义在 `scripts/graduate-catalog.mjs`）。
 用浏览器打开 `graph/knowledge-map.html` 查看跨课程知识图谱（离线可用，无需服务器）。
 在全部节点就绪后，`progress.mjs next` 会按前置关系推荐下一步可学节点。
 
@@ -38,6 +38,15 @@ node scripts/quiz.mjs --no-answer --count 5 --subject physics  # 只出题、不
 | 物理（20 门） | 力学 mechanics、热学 thermology、电磁学 electromagnetism、光学 optics、理论力学 theoretical-mechanics、电动力学 electrodynamics、量子力学 quantum-mechanics、统计力学 statistical-mechanics、原子物理学 atomic-physics、数学物理方法 mathematical-physics-methods、固体物理 solid-state-physics、计算物理 computational-physics、物理实验 physics-experiment、近代物理实验 modern-physics-experiment、天体物理 astrophysics、广义相对论 general-relativity、粒子物理与核物理 particle-nuclear-physics、量子信息与量子计算 quantum-information、等离子体物理 plasma-physics、半导体物理 semiconductor-physics |
 | 化学（15 门） | 无机化学 inorganic、有机化学 organic、分析化学 analytical、物理化学 physical-chem、普通化学 general-chemistry、结构化学 structural-chemistry、仪器分析 instrumental-analysis、高分子化学 polymer-chemistry、高分子物理 polymer-physics、生物化学 biochemistry、化工基础 chemical-engineering-basics、计算化学 computational-chemistry、材料化学 materials-chemistry、环境化学 environmental-chemistry、化学实验 chemical-experiments |
 | 计算机（14 门） | 计算机组成原理 computer-organization、数据结构与算法 data-structures、计算机网络 networks、操作系统 operating-systems、离散数学 discrete-math、算法设计与分析 algorithm-design、数字逻辑 digital-logic、数据库系统 database-systems、编译原理 compilers、软件工程 software-engineering、计算机图形学 computer-graphics、人工智能导论 artificial-intelligence、机器学习 machine-learning、计算理论 theory-of-computation |
+
+### 研究生课程（26 门）
+
+| 学科 | 课程（slug） |
+| --- | --- |
+| 数学（7 门） | 交换代数 commutative-algebra、代数几何 algebraic-geometry、黎曼几何 riemannian-geometry、李群与李代数 lie-groups、随机分析 stochastic-calculus、代数数论 algebraic-number-theory、偏微分方程 II advanced-pde |
+| 物理（7 门） | 高等量子力学 advanced-quantum-mechanics、量子场论 quantum-field-theory、高等统计物理 advanced-statistical-mechanics、凝聚态理论 condensed-matter-theory、宇宙学 cosmology、量子光学 quantum-optics、粒子物理 particle-physics |
+| 化学（6 门） | 高等有机化学 advanced-organic-chemistry、高等无机化学 advanced-inorganic-chemistry、高等分析化学 advanced-analytical-chemistry、量子化学 quantum-chemistry、化学生物学 chemical-biology、催化化学 catalysis |
+| 计算机（6 门） | 高级算法 advanced-algorithms、计算复杂性 computational-complexity、分布式系统 distributed-systems、数据库系统实现 database-system-implementation、机器学习理论 machine-learning-theory、密码学 cryptography |
 
 ## 写作与出题规范
 

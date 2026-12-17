@@ -1,5 +1,7 @@
 // 课程规划（节点骨架数据）：四大学科 22 门课程的章节级节点清单、依赖关系与标签。
 // 修改课程/节点规划后运行 node scripts/scaffold.mjs 生成缺失的骨架节点。
+import { GRADUATE_CURRICULUM } from './graduate-curriculum.mjs';
+
 const n = (id, title, order, difficulty, prerequisites = [], related = [], tags = []) => ({
   id, title, order, difficulty, prerequisites, related, tags,
 });
@@ -609,6 +611,9 @@ export const CURRICULUM = [
   n('cs/theory-of-computation/turing', '图灵机与可判定性', 2, 3, ['cs/theory-of-computation/automata'], [], ['图灵机', '可判定性', '停机问题', '不可判定语言']),
   n('cs/theory-of-computation/complexity', '计算复杂度', 3, 3, ['cs/theory-of-computation/turing'], [], ['复杂度类', 'P与NP', '空间复杂度', '时间层级定理']),
   n('cs/theory-of-computation/reductions', '归约与 NP 完全性', 4, 4, ['cs/theory-of-computation/complexity'], [], ['归约', 'NP完全', 'SAT问题', '多项式层级']),
+
+  // ============ 研究生课程 ============
+  ...GRADUATE_CURRICULUM,
 ];
 
 // 跨学科/跨课程的相关边（双向，仅用于"相关"展示，不强制先修）

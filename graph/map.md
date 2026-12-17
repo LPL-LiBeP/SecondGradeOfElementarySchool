@@ -2,7 +2,7 @@
 
 > 自动生成，请勿手改。命令：`node scripts/build-graph.mjs`
 
-节点 455 个 · 边 636 条 · 习题 828 道
+节点 611 个 · 边 810 条 · 习题 828 道
 
 ## 数学
 
@@ -244,6 +244,69 @@
 - [非线性系统与 Lyapunov 方法](../knowledge/math/dynamical-systems/nonlinear-stability.md) · 难度 ★★★★☆ · 习题 0
 - [分岔、混沌与吸引子](../knowledge/math/dynamical-systems/chaos-bifurcation.md) · 难度 ★★★★☆ · 习题 0
 
+### 交换代数（研究生）
+
+- [模与模同态](../knowledge/math/commutative-algebra/modules.md) · 难度 ★★★★☆ · 习题 0
+- [局部化与局部环](../knowledge/math/commutative-algebra/localization.md) · 难度 ★★★★☆ · 习题 0
+- [Noetherian 与 Artinian 环](../knowledge/math/commutative-algebra/noetherian-artinian.md) · 难度 ★★★★☆ · 习题 0
+- [整扩张与整闭](../knowledge/math/commutative-algebra/integral-dependence.md) · 难度 ★★★★☆ · 习题 0
+- [Krull 维数与维数理论](../knowledge/math/commutative-algebra/dimension.md) · 难度 ★★★★★ · 习题 0
+- [同调代数初步](../knowledge/math/commutative-algebra/homological-algebra.md) · 难度 ★★★★★ · 习题 0
+
+### 代数几何（研究生）
+
+- [代数簇与 Hilbert 零点定理](../knowledge/math/algebraic-geometry/varieties.md) · 难度 ★★★★☆ · 习题 0
+- [仿射概形](../knowledge/math/algebraic-geometry/affine-schemes.md) · 难度 ★★★★★ · 习题 0
+- [概形与态射](../knowledge/math/algebraic-geometry/schemes.md) · 难度 ★★★★★ · 习题 0
+- [凝聚层与上同调](../knowledge/math/algebraic-geometry/sheaf-cohomology.md) · 难度 ★★★★★ · 习题 0
+- [除子与线丛](../knowledge/math/algebraic-geometry/divisors.md) · 难度 ★★★★☆ · 习题 0
+- [代数曲线与曲面初步](../knowledge/math/algebraic-geometry/curves-surfaces.md) · 难度 ★★★★★ · 习题 0
+
+### 黎曼几何（研究生）
+
+- [黎曼度量与 Levi-Civita 联络](../knowledge/math/riemannian-geometry/metric-connection.md) · 难度 ★★★★☆ · 习题 0
+- [测地线与指数映射](../knowledge/math/riemannian-geometry/geodesics.md) · 难度 ★★★★☆ · 习题 0
+- [曲率张量与截面曲率](../knowledge/math/riemannian-geometry/curvature-tensor.md) · 难度 ★★★★★ · 习题 0
+- [Jacobi 场与共轭点](../knowledge/math/riemannian-geometry/jacobi-fields.md) · 难度 ★★★★★ · 习题 0
+- [曲率比较定理](../knowledge/math/riemannian-geometry/comparison-theorems.md) · 难度 ★★★★★ · 习题 0
+- [齐性空间与对称空间](../knowledge/math/riemannian-geometry/homogeneous-spaces.md) · 难度 ★★★★☆ · 习题 0
+
+### 李群与李代数（研究生）
+
+- [李群与左不变向量场](../knowledge/math/lie-groups/lie-groups.md) · 难度 ★★★★☆ · 习题 0
+- [李代数及其理想](../knowledge/math/lie-groups/lie-algebras.md) · 难度 ★★★★☆ · 习题 0
+- [指数映射与 BCH 公式](../knowledge/math/lie-groups/exponential-map.md) · 难度 ★★★★☆ · 习题 0
+- [李代数表示论初步](../knowledge/math/lie-groups/representation-basics.md) · 难度 ★★★★★ · 习题 0
+- [根系与 Cartan 子代数](../knowledge/math/lie-groups/root-systems.md) · 难度 ★★★★★ · 习题 0
+- [紧李群及其表示](../knowledge/math/lie-groups/compact-groups.md) · 难度 ★★★★★ · 习题 0
+
+### 随机分析（研究生）
+
+- [连续时间鞅](../knowledge/math/stochastic-calculus/continuous-martingales.md) · 难度 ★★★★☆ · 习题 0
+- [Itô 积分](../knowledge/math/stochastic-calculus/ito-integral.md) · 难度 ★★★★☆ · 习题 0
+- [Itô 公式与乘积法则](../knowledge/math/stochastic-calculus/ito-formula.md) · 难度 ★★★★☆ · 习题 0
+- [随机微分方程](../knowledge/math/stochastic-calculus/sdes.md) · 难度 ★★★★★ · 习题 0
+- [Girsanov 定理与等价测度](../knowledge/math/stochastic-calculus/girsanov.md) · 难度 ★★★★★ · 习题 0
+- [跳跃过程与 Lévy 过程](../knowledge/math/stochastic-calculus/jump-processes.md) · 难度 ★★★★★ · 习题 0
+
+### 代数数论（研究生）
+
+- [数域与代数整数](../knowledge/math/algebraic-number-theory/number-fields.md) · 难度 ★★★★☆ · 习题 0
+- [Dedekind 整环与理想分解](../knowledge/math/algebraic-number-theory/dedekind-domains.md) · 难度 ★★★★☆ · 习题 0
+- [判别式与分歧](../knowledge/math/algebraic-number-theory/ramification.md) · 难度 ★★★★★ · 习题 0
+- [Minkowski 理论、类群与单位群](../knowledge/math/algebraic-number-theory/minkowski-geometry.md) · 难度 ★★★★★ · 习题 0
+- [Dedekind ζ 函数](../knowledge/math/algebraic-number-theory/zeta-functions.md) · 难度 ★★★★★ · 习题 0
+- [p 进数与局部域](../knowledge/math/algebraic-number-theory/local-fields.md) · 难度 ★★★★★ · 习题 0
+
+### 偏微分方程 II（研究生）
+
+- [Sobolev 空间与嵌入定理](../knowledge/math/advanced-pde/sobolev-spaces.md) · 难度 ★★★★★ · 习题 0
+- [弱解与变分形式](../knowledge/math/advanced-pde/weak-solutions.md) · 难度 ★★★★★ · 习题 0
+- [椭圆方程的正则性](../knowledge/math/advanced-pde/elliptic-regularity.md) · 难度 ★★★★★ · 习题 0
+- [能量方法与双曲方程](../knowledge/math/advanced-pde/energy-methods.md) · 难度 ★★★★★ · 习题 0
+- [算子半群与抛物方程](../knowledge/math/advanced-pde/semigroup-parabolic.md) · 难度 ★★★★★ · 习题 0
+- [非线性偏微分方程选讲](../knowledge/math/advanced-pde/nonlinear-pde.md) · 难度 ★★★★★ · 习题 0
+
 ## 物理
 
 ### 力学
@@ -428,6 +491,69 @@
 - [PN 结与异质结](../knowledge/physics/semiconductor-physics/junctions.md) · 难度 ★★★★☆ · 习题 0
 - [半导体器件原理](../knowledge/physics/semiconductor-physics/devices.md) · 难度 ★★★★☆ · 习题 0
 
+### 高等量子力学（研究生）
+
+- [量子力学中的对称性与角动量](../knowledge/physics/advanced-quantum-mechanics/symmetry-angular.md) · 难度 ★★★★☆ · 习题 0
+- [路径积分](../knowledge/physics/advanced-quantum-mechanics/path-integral.md) · 难度 ★★★★☆ · 习题 0
+- [二次量子化](../knowledge/physics/advanced-quantum-mechanics/second-quantization.md) · 难度 ★★★★★ · 习题 0
+- [Dirac 方程与相对论性量子力学](../knowledge/physics/advanced-quantum-mechanics/dirac-equation.md) · 难度 ★★★★★ · 习题 0
+- [形式散射理论](../knowledge/physics/advanced-quantum-mechanics/scattering-theory.md) · 难度 ★★★★★ · 习题 0
+- [密度矩阵与开放量子系统](../knowledge/physics/advanced-quantum-mechanics/open-quantum.md) · 难度 ★★★★★ · 习题 0
+
+### 量子场论（研究生）
+
+- [自由场量子化](../knowledge/physics/quantum-field-theory/free-fields.md) · 难度 ★★★★★ · 习题 0
+- [相互作用表象与 Feynman 规则](../knowledge/physics/quantum-field-theory/feynman-rules.md) · 难度 ★★★★★ · 习题 0
+- [路径积分与生成泛函](../knowledge/physics/quantum-field-theory/path-integral-qft.md) · 难度 ★★★★★ · 习题 0
+- [量子电动力学与规范原理](../knowledge/physics/quantum-field-theory/qed.md) · 难度 ★★★★★ · 习题 0
+- [正则化与重整化](../knowledge/physics/quantum-field-theory/renormalization.md) · 难度 ★★★★★ · 习题 0
+- [非阿贝尔规范场](../knowledge/physics/quantum-field-theory/nonabelian-gauge.md) · 难度 ★★★★★ · 习题 0
+
+### 高等统计物理（研究生）
+
+- [系综理论复习](../knowledge/physics/advanced-statistical-mechanics/ensembles.md) · 难度 ★★★★☆ · 习题 0
+- [量子系综与密度矩阵](../knowledge/physics/advanced-statistical-mechanics/quantum-ensembles.md) · 难度 ★★★★☆ · 习题 0
+- [平均场与临界现象](../knowledge/physics/advanced-statistical-mechanics/mean-field.md) · 难度 ★★★★★ · 习题 0
+- [重整化群](../knowledge/physics/advanced-statistical-mechanics/renormalization-group.md) · 难度 ★★★★★ · 习题 0
+- [非平衡统计力学](../knowledge/physics/advanced-statistical-mechanics/nonequilibrium.md) · 难度 ★★★★★ · 习题 0
+- [涨落定理与随机热力学](../knowledge/physics/advanced-statistical-mechanics/fluctuation-theorems.md) · 难度 ★★★★★ · 习题 0
+
+### 凝聚态理论（研究生）
+
+- [电子气与费米液体](../knowledge/physics/condensed-matter-theory/electron-gas.md) · 难度 ★★★★★ · 习题 0
+- [能带理论与拓扑不变量](../knowledge/physics/condensed-matter-theory/band-topology.md) · 难度 ★★★★★ · 习题 0
+- [元激发与集体模式](../knowledge/physics/condensed-matter-theory/collective-excitations.md) · 难度 ★★★★★ · 习题 0
+- [磁性理论](../knowledge/physics/condensed-matter-theory/magnetism-theory.md) · 难度 ★★★★★ · 习题 0
+- [超导理论](../knowledge/physics/condensed-matter-theory/superconductivity-theory.md) · 难度 ★★★★★ · 习题 0
+- [多体理论与方法](../knowledge/physics/condensed-matter-theory/many-body-methods.md) · 难度 ★★★★★ · 习题 0
+
+### 宇宙学（研究生）
+
+- [FLRW 度规与宇宙膨胀](../knowledge/physics/cosmology/homogeneous-universe.md) · 难度 ★★★★☆ · 习题 0
+- [宇宙热历史与微波背景](../knowledge/physics/cosmology/thermal-history.md) · 难度 ★★★★☆ · 习题 0
+- [暴胀模型](../knowledge/physics/cosmology/inflation.md) · 难度 ★★★★★ · 习题 0
+- [宇宙学扰动](../knowledge/physics/cosmology/cosmological-perturbations.md) · 难度 ★★★★★ · 习题 0
+- [暗物质与暗能量](../knowledge/physics/cosmology/dark-sector.md) · 难度 ★★★★★ · 习题 0
+- [结构形成](../knowledge/physics/cosmology/structure-formation.md) · 难度 ★★★★★ · 习题 0
+
+### 量子光学（研究生）
+
+- [光场的量子化](../knowledge/physics/quantum-optics/quantized-field.md) · 难度 ★★★★☆ · 习题 0
+- [相干态与压缩态](../knowledge/physics/quantum-optics/coherent-states.md) · 难度 ★★★★☆ · 习题 0
+- [腔量子电动力学](../knowledge/physics/quantum-optics/cavity-qed.md) · 难度 ★★★★★ · 习题 0
+- [光子关联与纠缠](../knowledge/physics/quantum-optics/photon-entanglement.md) · 难度 ★★★★★ · 习题 0
+- [开放量子光学系统](../knowledge/physics/quantum-optics/open-optical-systems.md) · 难度 ★★★★★ · 习题 0
+- [量子光学应用](../knowledge/physics/quantum-optics/quantum-optics-applications.md) · 难度 ★★★★☆ · 习题 0
+
+### 粒子物理（研究生）
+
+- [粒子与基本对称性](../knowledge/physics/particle-physics/particles-symmetries.md) · 难度 ★★★★☆ · 习题 0
+- [标准模型](../knowledge/physics/particle-physics/standard-model.md) · 难度 ★★★★★ · 习题 0
+- [电弱理论](../knowledge/physics/particle-physics/electroweak.md) · 难度 ★★★★★ · 习题 0
+- [量子色动力学](../knowledge/physics/particle-physics/qcd.md) · 难度 ★★★★★ · 习题 0
+- [超出标准模型](../knowledge/physics/particle-physics/beyond-standard-model.md) · 难度 ★★★★★ · 习题 0
+- [粒子物理实验方法](../knowledge/physics/particle-physics/experimental-particles.md) · 难度 ★★★★☆ · 习题 0
+
 ## 化学
 
 ### 无机化学
@@ -566,6 +692,60 @@
 - [有机化学实验](../knowledge/chemistry/chemical-experiments/organic.md) · 难度 ★★☆☆☆ · 习题 0
 - [物理化学与综合实验](../knowledge/chemistry/chemical-experiments/physical-comprehensive.md) · 难度 ★★★☆☆ · 习题 0
 
+### 高等有机化学（研究生）
+
+- [分子轨道与立体电子效应](../knowledge/chemistry/advanced-organic-chemistry/orbital-effects.md) · 难度 ★★★★☆ · 习题 0
+- [反应中间体与机理](../knowledge/chemistry/advanced-organic-chemistry/reactive-intermediates.md) · 难度 ★★★★☆ · 习题 0
+- [周环反应与分子轨道对称性](../knowledge/chemistry/advanced-organic-chemistry/pericyclic-mo.md) · 难度 ★★★★★ · 习题 0
+- [重排反应](../knowledge/chemistry/advanced-organic-chemistry/rearrangements.md) · 难度 ★★★★★ · 习题 0
+- [不对称合成](../knowledge/chemistry/advanced-organic-chemistry/asymmetric-synthesis.md) · 难度 ★★★★★ · 习题 0
+- [物理有机化学](../knowledge/chemistry/advanced-organic-chemistry/physical-organic.md) · 难度 ★★★★★ · 习题 0
+
+### 高等无机化学（研究生）
+
+- [分子对称性与点群](../knowledge/chemistry/advanced-inorganic-chemistry/point-groups.md) · 难度 ★★★★☆ · 习题 0
+- [配位场理论与电子结构](../knowledge/chemistry/advanced-inorganic-chemistry/coordination-theory.md) · 难度 ★★★★☆ · 习题 0
+- [金属有机化学](../knowledge/chemistry/advanced-inorganic-chemistry/organometallic.md) · 难度 ★★★★★ · 习题 0
+- [硼烷与团簇化学](../knowledge/chemistry/advanced-inorganic-chemistry/cluster-boron.md) · 难度 ★★★★★ · 习题 0
+- [生物无机化学](../knowledge/chemistry/advanced-inorganic-chemistry/bioinorganic.md) · 难度 ★★★★☆ · 习题 0
+- [固体无机化学](../knowledge/chemistry/advanced-inorganic-chemistry/solid-inorganic.md) · 难度 ★★★★★ · 习题 0
+
+### 高等分析化学（研究生）
+
+- [化学计量学](../knowledge/chemistry/advanced-analytical-chemistry/chemometrics.md) · 难度 ★★★★☆ · 习题 0
+- [现代分离技术](../knowledge/chemistry/advanced-analytical-chemistry/advanced-separations.md) · 难度 ★★★★☆ · 习题 0
+- [质谱分析进阶](../knowledge/chemistry/advanced-analytical-chemistry/mass-spectrometry.md) · 难度 ★★★★★ · 习题 0
+- [表面与界面分析](../knowledge/chemistry/advanced-analytical-chemistry/surface-analysis.md) · 难度 ★★★★★ · 习题 0
+- [痕量分析与质量控制](../knowledge/chemistry/advanced-analytical-chemistry/trace-analysis.md) · 难度 ★★★★★ · 习题 0
+- [生物分析与化学传感](../knowledge/chemistry/advanced-analytical-chemistry/bioanalysis.md) · 难度 ★★★★★ · 习题 0
+
+### 量子化学（研究生）
+
+- [Born-Oppenheimer 近似与势能面](../knowledge/chemistry/quantum-chemistry/born-oppenheimer.md) · 难度 ★★★★☆ · 习题 0
+- [Hartree-Fock 方法](../knowledge/chemistry/quantum-chemistry/hartree-fock.md) · 难度 ★★★★★ · 习题 0
+- [组态相互作用与微扰理论](../knowledge/chemistry/quantum-chemistry/ci-mp2.md) · 难度 ★★★★★ · 习题 0
+- [密度泛函理论](../knowledge/chemistry/quantum-chemistry/dft.md) · 难度 ★★★★★ · 习题 0
+- [激发态与响应理论](../knowledge/chemistry/quantum-chemistry/excited-states.md) · 难度 ★★★★★ · 习题 0
+- [从头算分子动力学](../knowledge/chemistry/quantum-chemistry/ab-initio-md.md) · 难度 ★★★★★ · 习题 0
+
+### 化学生物学（研究生）
+
+- [生物大分子结构](../knowledge/chemistry/chemical-biology/biomolecular-structure.md) · 难度 ★★★★☆ · 习题 0
+- [酶催化机理](../knowledge/chemistry/chemical-biology/enzyme-mechanisms.md) · 难度 ★★★★☆ · 习题 0
+- [核酸化学](../knowledge/chemistry/chemical-biology/nucleic-acid-chemistry.md) · 难度 ★★★★★ · 习题 0
+- [化学生物学探针](../knowledge/chemistry/chemical-biology/chemical-probes.md) · 难度 ★★★★★ · 习题 0
+- [化学遗传学](../knowledge/chemistry/chemical-biology/chemical-genetics.md) · 难度 ★★★★★ · 习题 0
+- [系统化学生物学](../knowledge/chemistry/chemical-biology/systems-chemical-biology.md) · 难度 ★★★★★ · 习题 0
+
+### 催化化学（研究生）
+
+- [均相催化](../knowledge/chemistry/catalysis/homogeneous-catalysis.md) · 难度 ★★★★☆ · 习题 0
+- [多相催化](../knowledge/chemistry/catalysis/heterogeneous-catalysis.md) · 难度 ★★★★☆ · 习题 0
+- [酶催化](../knowledge/chemistry/catalysis/enzyme-catalysis.md) · 难度 ★★★★☆ · 习题 0
+- [光催化](../knowledge/chemistry/catalysis/photocatalysis.md) · 难度 ★★★★★ · 习题 0
+- [电催化](../knowledge/chemistry/catalysis/electrocatalysis.md) · 难度 ★★★★★ · 习题 0
+- [催化剂表征](../knowledge/chemistry/catalysis/catalyst-characterization.md) · 难度 ★★★★★ · 习题 0
+
 ## 计算机
 
 ### 计算机组成原理
@@ -691,3 +871,57 @@
 - [图灵机与可判定性](../knowledge/cs/theory-of-computation/turing.md) · 难度 ★★★☆☆ · 习题 0
 - [计算复杂度](../knowledge/cs/theory-of-computation/complexity.md) · 难度 ★★★☆☆ · 习题 0
 - [归约与 NP 完全性](../knowledge/cs/theory-of-computation/reductions.md) · 难度 ★★★★☆ · 习题 0
+
+### 高级算法（研究生）
+
+- [平摊分析与随机算法](../knowledge/cs/advanced-algorithms/amortized-randomized.md) · 难度 ★★★★☆ · 习题 0
+- [高级数据结构](../knowledge/cs/advanced-algorithms/advanced-data-structures.md) · 难度 ★★★★☆ · 习题 0
+- [网络流与匹配](../knowledge/cs/advanced-algorithms/network-flows.md) · 难度 ★★★★★ · 习题 0
+- [线性规划与整数规划](../knowledge/cs/advanced-algorithms/linear-programming.md) · 难度 ★★★★★ · 习题 0
+- [参数化算法](../knowledge/cs/advanced-algorithms/parameterized-algorithms.md) · 难度 ★★★★★ · 习题 0
+- [近似算法与在线算法](../knowledge/cs/advanced-algorithms/approximation-online.md) · 难度 ★★★★★ · 习题 0
+
+### 计算复杂性（研究生）
+
+- [空间复杂度与 Savitch 定理](../knowledge/cs/computational-complexity/space-complexity.md) · 难度 ★★★★☆ · 习题 0
+- [随机化复杂度类](../knowledge/cs/computational-complexity/randomized-complexity.md) · 难度 ★★★★★ · 习题 0
+- [电路复杂度](../knowledge/cs/computational-complexity/circuit-complexity.md) · 难度 ★★★★★ · 习题 0
+- [交互式证明与 PCP 定理](../knowledge/cs/computational-complexity/interactive-proofs.md) · 难度 ★★★★★ · 习题 0
+- [近似困难性](../knowledge/cs/computational-complexity/hardness-of-approximation.md) · 难度 ★★★★★ · 习题 0
+- [通信复杂度](../knowledge/cs/computational-complexity/communication-complexity.md) · 难度 ★★★★★ · 习题 0
+
+### 分布式系统（研究生）
+
+- [分布式系统模型与故障](../knowledge/cs/distributed-systems/system-models.md) · 难度 ★★★★☆ · 习题 0
+- [时钟、因果性与一致性](../knowledge/cs/distributed-systems/clock-consistency.md) · 难度 ★★★★☆ · 习题 0
+- [共识与复制](../knowledge/cs/distributed-systems/consensus.md) · 难度 ★★★★★ · 习题 0
+- [分布式事务与复制状态机](../knowledge/cs/distributed-systems/distributed-transactions.md) · 难度 ★★★★★ · 习题 0
+- [分布式存储](../knowledge/cs/distributed-systems/distributed-storage.md) · 难度 ★★★★★ · 习题 0
+- [云原生与容错工程](../knowledge/cs/distributed-systems/cloud-native.md) · 难度 ★★★★★ · 习题 0
+
+### 数据库系统实现（研究生）
+
+- [存储布局与缓冲池](../knowledge/cs/database-system-implementation/storage-layout.md) · 难度 ★★★★☆ · 习题 0
+- [查询执行引擎](../knowledge/cs/database-system-implementation/query-execution.md) · 难度 ★★★★☆ · 习题 0
+- [查询优化器](../knowledge/cs/database-system-implementation/query-optimizer.md) · 难度 ★★★★★ · 习题 0
+- [并发控制与恢复的实现](../knowledge/cs/database-system-implementation/concurrency-recovery-impl.md) · 难度 ★★★★★ · 习题 0
+- [分布式数据库](../knowledge/cs/database-system-implementation/distributed-database.md) · 难度 ★★★★★ · 习题 0
+- [列式存储与向量化执行](../knowledge/cs/database-system-implementation/modern-engines.md) · 难度 ★★★★★ · 习题 0
+
+### 机器学习理论（研究生）
+
+- [统计学习框架](../knowledge/cs/machine-learning-theory/statistical-learning.md) · 难度 ★★★★☆ · 习题 0
+- [泛化误差界](../knowledge/cs/machine-learning-theory/generalization-bounds.md) · 难度 ★★★★★ · 习题 0
+- [核方法与凸优化](../knowledge/cs/machine-learning-theory/kernel-methods.md) · 难度 ★★★★★ · 习题 0
+- [优化理论](../knowledge/cs/machine-learning-theory/optimization-theory.md) · 难度 ★★★★★ · 习题 0
+- [深度学习理论初步](../knowledge/cs/machine-learning-theory/deep-learning-theory.md) · 难度 ★★★★★ · 习题 0
+- [表示学习理论](../knowledge/cs/machine-learning-theory/representation-learning.md) · 难度 ★★★★★ · 习题 0
+
+### 密码学（研究生）
+
+- [古典密码与信息论安全](../knowledge/cs/cryptography/classical-security.md) · 难度 ★★★★☆ · 习题 0
+- [计算安全与单向函数](../knowledge/cs/cryptography/computational-security.md) · 难度 ★★★★☆ · 习题 0
+- [分组密码与 Hash 函数](../knowledge/cs/cryptography/block-ciphers.md) · 难度 ★★★★☆ · 习题 0
+- [公钥密码](../knowledge/cs/cryptography/public-key.md) · 难度 ★★★★★ · 习题 0
+- [零知识证明](../knowledge/cs/cryptography/zero-knowledge.md) · 难度 ★★★★★ · 习题 0
+- [后量子密码](../knowledge/cs/cryptography/post-quantum.md) · 难度 ★★★★★ · 习题 0
