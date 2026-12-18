@@ -6,9 +6,13 @@
 
 ## 环境要求
 
-- Ubuntu Server 20.04+（或兼容发行版）
-- Node.js 20+
-- 编译 `better-sqlite3` 所需工具：`build-essential`、`python3`
+- Ubuntu Server 20.04+（或兼容发行版），Windows / macOS 亦可本地运行
+- Node.js 20+（用内置 SQLite 回退时需 **22+**）
+- 编译 `better-sqlite3` 所需工具：`build-essential`、`python3`（仅 Ubuntu 走该驱动时需要）
+
+> SQLite 驱动是**双通道**的：优先 `better-sqlite3`；若未安装或原生二进制不可用（如 Windows 无 VS 构建工具），
+> 自动回退 Node 内置 `node:sqlite`（Node 22+ 实验特性，会打印一条 ExperimentalWarning，不影响使用）。
+> 无构建工具的环境可直接 `npm install --ignore-scripts`，其余依赖照常安装。
 
 ```bash
 sudo apt update
@@ -29,7 +33,7 @@ node scripts/build-graph.mjs
 ```bash
 cd web
 cp .env.example .env   # 按需修改 HOST/PORT/SESSION_SECRET
-npm install
+npm install            # 无 C++ 构建工具时用：npm install --ignore-scripts
 npm start
 ```
 

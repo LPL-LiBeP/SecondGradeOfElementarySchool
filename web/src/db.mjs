@@ -1,7 +1,8 @@
 // SQLite 初始化与访问（Ubuntu Server 本机数据目录）
+// 驱动：优先 better-sqlite3（Ubuntu 部署，需编译）；未安装/编译失败时自动回退 Node 内置 node:sqlite（Node 22+），
+// 让 Windows 等无构建工具的环境也能零编译运行。
 import fs from 'node:fs';
 import path from 'node:path';
-import Database from 'better-sqlite3';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -9,16 +10,46 @@ export const WEB_ROOT = path.resolve(__dirname, '..');
 export const DATA_DIR = path.join(WEB_ROOT, 'data');
 export const DB_PATH = path.join(DATA_DIR, 'app.sqlite');
 
+/** 加载可用驱动：better-sqlite3 优先，失败回退 node:sqlite（并补齐 pragma() 接口）。 */
+async function loadDriver() {
+  try {
+    const { default: Database } = await import('better-sqlite3');
+    // import 成功不代表原生二进制可用（未编译时会在 new 时抛错），先用内存库真实探测一次
+    const probe = new Database(':memory:');
+    probe.close();
+    return { name: 'better-sqlite3', open: (file) => new Database(file) };
+  } catch {
+    try {
+      const { DatabaseSync } = await import('node:sqlite');
+      return {
+        name: 'node:sqlite',
+        open: (file) => {
+          const database = new DatabaseSync(file);
+          database.pragma = (statement) => database.exec(`PRAGMA ${statement}`);
+          return database;
+        },
+      };
+    } catch {
+      throw new Error(
+        '未找到可用的 SQLite 驱动：请安装 better-sqlite3（需 build-essential、python3），或升级到 Node 22+ 使用内置 node:sqlite'
+      );
+    }
+  }
+}
+
+/** 当前使用的驱动名（better-sqlite3 / node:sqlite），便于日志排查。 */
+export const DRIVER = await loadDriver();
+
 let db;
 
 /**
  * 打开（或创建）数据库并执行 schema 迁移。
- * @returns {import('better-sqlite3').Database}
+ * @returns {import('better-sqlite3').Database | import('node:sqlite').DatabaseSync}
  */
 export function getDb() {
   if (db) return db;
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  db = new Database(DB_PATH);
+  db = DRIVER.open(DB_PATH);
   db.pragma('journal_mode = WAL');
   db.pragma('foreign_keys = ON');
   migrate(db);
