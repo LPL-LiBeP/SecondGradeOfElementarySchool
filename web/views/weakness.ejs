@@ -1,0 +1,48 @@
+<%- include('partials/layout-top') %>
+<section class="panel">
+  <h1>薄弱点</h1>
+  <p class="muted">按节点错误率聚合；可跳转复习或再练。</p>
+
+  <% if (!weakness.nodes.length) { %>
+    <p class="muted">暂无错题记录。先去 <a href="/practice">练习</a>。</p>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>节点</th>
+          <th>课程</th>
+          <th>错误/总次</th>
+          <th>错误率</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% weakness.nodes.forEach(function (n) { %>
+          <tr>
+            <td><a href="/node/<%= n.nodeId %>"><%= n.title %></a></td>
+            <td><%= n.course %></td>
+            <td><%= n.wrong %> / <%= n.total %></td>
+            <td><%= n.errorRate %>%</td>
+            <td><a href="/practice?node=<%= encodeURIComponent(n.nodeId) %>">再练</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <% if (weakness.recentWrong.length) { %>
+    <h2>近期错题</h2>
+    <ul class="daily-list">
+      <% weakness.recentWrong.forEach(function (r) { %>
+        <li>
+          <span><%= r.exerciseId %></span>
+          <span class="meta">
+            <a href="/node/<%= r.nodeId %>"><%= r.nodeTitle %></a>
+            · 难度 <%= r.difficulty %> · <%= r.ts %>
+          </span>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<%- include('partials/layout-bottom') %>

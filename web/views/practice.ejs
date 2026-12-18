@@ -1,0 +1,38 @@
+<%- include('partials/layout-top') %>
+<section class="panel">
+  <h1>练习</h1>
+  <p class="muted">从现有题库抽题；选择题自动判分，其他题型自评。</p>
+
+  <form id="quiz-filters" class="form form-inline">
+    <label>学科
+      <select name="subject" id="f-subject">
+        <option value="">全部</option>
+        <% Object.keys(subjects).forEach(function (sid) { %>
+          <option value="<%= sid %>" <%= presetSubject === sid ? 'selected' : '' %>><%= subjects[sid].name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label>节点 id（可选）
+      <input name="node" id="f-node" value="<%= presetNode %>" placeholder="如 math/analysis/limits">
+    </label>
+    <label>题型
+      <select name="type" id="f-type">
+        <option value="">全部</option>
+        <option value="mcq">单选</option>
+        <option value="short">简答</option>
+        <option value="calc">计算</option>
+        <option value="proof">证明</option>
+        <option value="concept">概念</option>
+      </select>
+    </label>
+    <label>题数
+      <input type="number" name="count" id="f-count" value="5" min="1" max="30">
+    </label>
+    <button type="submit" class="btn btn-primary">抽题</button>
+  </form>
+
+  <div id="quiz-area" class="quiz-area" hidden></div>
+  <p id="quiz-msg" class="muted"></p>
+</section>
+<script src="/public/js/practice.js"></script>
+<%- include('partials/layout-bottom') %>

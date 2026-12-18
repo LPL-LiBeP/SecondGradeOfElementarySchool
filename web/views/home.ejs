@@ -1,0 +1,63 @@
+<%- include('partials/layout-top') %>
+<section class="home-grid">
+  <aside class="panel daily-panel">
+    <h1>今日学习</h1>
+    <p class="stats">
+      掌握 <%= summary.counts.mastered %> / <%= summary.total %>
+      （<%= summary.masteredPct %>%）·
+      学习中 <%= summary.counts.learning %>
+    </p>
+    <% if (!daily.length) { %>
+      <p class="muted">暂无推荐。可先从知识树选择节点开始，或将节点标为「学习中」。</p>
+    <% } else { %>
+      <ul class="daily-list">
+        <% daily.forEach(function (item) { %>
+          <li>
+            <a href="/node/<%= item.id %>"><%= item.title %></a>
+            <span class="meta"><%= item.course %> · <%= item.statusLabel %></span>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+    <div class="btn-row">
+      <a class="btn" href="/practice">开始练习</a>
+      <a class="btn btn-ghost" href="/weakness">查看薄弱点</a>
+    </div>
+  </aside>
+
+  <section class="panel tree-panel">
+    <div class="panel-head">
+      <h2>知识框架</h2>
+      <input type="search" id="tree-filter" placeholder="筛选课程或节点…" class="search-input">
+    </div>
+    <div class="tree" id="knowledge-tree">
+      <% tree.forEach(function (subj) { %>
+        <details class="tree-subject" open data-name="<%= subj.name %>">
+          <summary>
+            <span class="dot" style="background:<%= subj.color %>"></span>
+            <%= subj.name %>
+          </summary>
+          <% subj.courses.forEach(function (course) { %>
+            <details class="tree-course" data-name="<%= course.name %>">
+              <summary>
+                <%= course.name %>
+                <span class="meta"><%= course.mastered %>/<%= course.total %></span>
+              </summary>
+              <ul class="tree-nodes">
+                <% course.nodes.forEach(function (n) { %>
+                  <li data-name="<%= n.title %>" data-id="<%= n.id %>" class="status-<%= n.status %>">
+                    <a href="/node/<%= n.id %>"><%= n.title %></a>
+                    <% if (n.stub) { %><span class="tag">骨架</span><% } %>
+                    <span class="meta"><%= n.statusLabel %><% if (n.exerciseCount) { %> · <%= n.exerciseCount %> 题<% } %></span>
+                  </li>
+                <% }) %>
+              </ul>
+            </details>
+          <% }) %>
+        </details>
+      <% }) %>
+    </div>
+  </section>
+</section>
+<script src="/public/js/home.js"></script>
+<%- include('partials/layout-bottom') %>

@@ -1,0 +1,51 @@
+<%- include('partials/layout-top') %>
+<article class="node-layout">
+  <header class="node-header panel">
+    <p class="breadcrumb">
+      <a href="/">首页</a> /
+      <span><%= node.course %></span> /
+      <span><%= node.title %></span>
+    </p>
+    <h1><%= node.title %></h1>
+    <p class="meta">
+      <%= node.id %> · 难度 <%= node.difficulty %>/5 ·
+      状态 <strong id="status-label"><%= statusLabel %></strong>
+      <% if (node.exerciseCount) { %> · <%= node.exerciseCount %> 道习题<% } %>
+    </p>
+    <div class="btn-row" id="progress-actions" data-node-id="<%= node.id %>">
+      <button type="button" class="btn" data-status="learning">标为学习中</button>
+      <button type="button" class="btn btn-primary" data-status="mastered">标为已掌握</button>
+      <button type="button" class="btn btn-ghost" data-status="todo">重置未开始</button>
+      <a class="btn" href="/practice?node=<%= encodeURIComponent(node.id) %>">练习本题组</a>
+    </div>
+    <p id="progress-msg" class="muted" hidden></p>
+  </header>
+
+  <% if (prereqs.length) { %>
+  <section class="panel">
+    <h2>前置</h2>
+    <ul class="link-list">
+      <% prereqs.forEach(function (p) { %>
+        <li><a href="/node/<%= p.id %>"><%= p.title %></a></li>
+      <% }) %>
+    </ul>
+  </section>
+  <% } %>
+
+  <section class="panel node-body katex-ready">
+    <%- html %>
+  </section>
+
+  <% if (related.length) { %>
+  <section class="panel">
+    <h2>相关节点</h2>
+    <ul class="link-list">
+      <% related.forEach(function (p) { %>
+        <li><a href="/node/<%= p.id %>"><%= p.title %></a></li>
+      <% }) %>
+    </ul>
+  </section>
+  <% } %>
+</article>
+<script src="/public/js/node.js"></script>
+<%- include('partials/layout-bottom') %>

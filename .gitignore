@@ -1,0 +1,23 @@
+# 依赖与构建
+node_modules/
+web/node_modules/
+
+# 本地运行时数据（含 SQLite、API Key）
+web/data/*
+!web/data/.gitkeep
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -15,6 +15,16 @@ node scripts/progress.mjs mark math/analysis/real-numbers mastered
 node scripts/quiz.mjs --no-answer --count 5 --subject physics  # 只出题、不给答案
 ```
 
+### Web 学习站（Ubuntu Server）
+
+本地单机站点：登录、知识导航、每日推荐、练习、薄弱点、大模型 API 配置。详见 [web/README.md](web/README.md)。
+
+```bash
+node scripts/build-graph.mjs
+cd web && cp .env.example .env && npm install && npm start
+# 默认 http://0.0.0.0:3780
+```
+
 总目录见根目录的 `目录.md`（按学科/课程/学习顺序列出全部 611 个节点，本科与研究生课程分节展示），开头附有**课程依赖关系**（每学科 Mermaid 先修图 + 先修表 + 按依赖层级的建议修读顺序）；课程先修数据也可在 `graph/course-dependencies.json` 中查看，源定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`（研究生课程定义在 `scripts/graduate-catalog.mjs`）。
 用浏览器打开 `graph/knowledge-map.html` 查看跨课程知识图谱（离线可用，无需服务器）。
 在全部节点就绪后，`progress.mjs next` 会按前置关系推荐下一步可学节点。
@@ -27,7 +37,8 @@ node scripts/quiz.mjs --no-answer --count 5 --subject physics  # 只出题、不
 | `exercises/<subject>/<course-slug>.json` | 习题库，按节点关联 |
 | `graph/` | 图谱自动生成产物（勿手改） |
 | `scripts/` | Node.js 工具，零第三方依赖 |
-| `progress/` | 学习进度与答题记录 |
+| `progress/` | CLI 学习进度与答题记录 |
+| `web/` | 学习站（Express + SQLite，Ubuntu Server） |
 | `templates/` | 节点与习题模板 |
 
 ## 课程清单

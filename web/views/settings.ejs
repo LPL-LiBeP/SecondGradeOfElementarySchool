@@ -1,0 +1,31 @@
+<%- include('partials/layout-top') %>
+<section class="panel settings-panel">
+  <h1>大模型 API 设置</h1>
+  <p class="muted">配置保存在本机 SQLite。一期仅做连通性探测；智能出题与拍照批改为二期。</p>
+
+  <form id="llm-form" class="form">
+    <label>Base URL（OpenAI 兼容，勿尾斜杠亦可）
+      <input name="baseUrl" id="llm-base" value="<%= llm.baseUrl %>"
+             placeholder="https://api.openai.com/v1">
+    </label>
+    <label>Model
+      <input name="model" id="llm-model" value="<%= llm.model %>"
+             placeholder="gpt-4o-mini">
+    </label>
+    <label>API Key<%= llm.apiKeySet ? '（已保存，留空则保持原值）' : '' %>
+      <input type="password" name="apiKey" id="llm-key" value=""
+             autocomplete="off" placeholder="<%= llm.apiKeySet ? '••••••••' : 'sk-...' %>">
+    </label>
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">保存</button>
+      <button type="button" class="btn" id="llm-test">测试连通</button>
+      <a class="btn btn-ghost" href="/photo-grade">拍照批改（占位）</a>
+    </div>
+  </form>
+  <p id="llm-msg" class="muted"></p>
+  <% if (llm.updatedAt) { %>
+    <p class="meta">上次更新：<%= llm.updatedAt %></p>
+  <% } %>
+</section>
+<script src="/public/js/settings.js"></script>
+<%- include('partials/layout-bottom') %>
