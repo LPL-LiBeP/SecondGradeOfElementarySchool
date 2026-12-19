@@ -10,6 +10,7 @@ import {
 import { getWeakness } from '../quiz.mjs';
 import { getLlmSettings } from '../llm.mjs';
 import { getKnowledge } from '../knowledge.mjs';
+import { getVideoPage, getVideosForCourse } from '../videos.mjs';
 
 const router = Router();
 
@@ -51,6 +52,9 @@ router.get(/^\/node\/(.+)$/, requireAuth, (req, res) => {
     .filter(Boolean)
     .map((n) => ({ id: n.id, title: n.title }));
 
+  const courseId = node.id.split('/').slice(0, 2).join('/');
+  const courseVideos = getVideosForCourse(courseId);
+
   res.render('node', {
     title: node.title,
     node,
@@ -59,6 +63,8 @@ router.get(/^\/node\/(.+)$/, requireAuth, (req, res) => {
     statusLabel: STATUS_LABEL[status],
     related,
     prereqs,
+    courseVideos,
+    courseId,
   });
 });
 
@@ -109,10 +115,10 @@ router.get('/discuss', requireAuth, (req, res) => {
 });
 
 router.get('/videos', requireAuth, (req, res) => {
-  res.render('placeholder', {
+  const videos = getVideoPage();
+  res.render('videos', {
     title: '课程视频',
-    heading: '课程视频链接',
-    message: '二期功能：按课程/节点挂载视频链接。一期仅占位。',
+    ...videos,
   });
 });
 

@@ -2,7 +2,7 @@
 
 面向 **Ubuntu Server** 的本地单机学习站点：Cookie 登录、知识框架导航、节点阅读、每日推荐、题库练习、薄弱点统计、大模型 API 配置。
 
-二期占位：小组研讨、课程视频、拍照批改 / 智能出题。
+二期占位：小组研讨、拍照批改 / 智能出题。
 
 ## 环境要求
 
@@ -67,6 +67,25 @@ bash deploy/remote-proxy.sh   # 需 Docker；镜像源不可用则用 nginx-lear
 ssh -L 3780:127.0.0.1:3780 lpl@libep.top
 # 浏览器 http://127.0.0.1:3780
 ```
+
+## 课程视频资源
+
+`/videos` 页按学科 → 课程展示每门课的 B 站课程视频，节点页底部也会显示「本课程视频」。
+
+- 数据文件：`videos/courses.json`（仓库根目录，由脚本生成，随仓库一起提交）；
+- 采集脚本：[`tools/fetch-course-videos.mjs`](../tools/fetch-course-videos.mjs)，
+  走 B 站公开搜索接口，每门课用「课程名」与「课程名 + 大学」两个查询合并去重，
+  再按「标题相关性 + 播放量 + 大学/公开课/全集等正词 − 中学/娱乐/营销负词」打分取前 3；
+- 重新采集：
+
+```bash
+node tools/fetch-course-videos.mjs           # 全量重采 101 门课程
+node tools/fetch-course-videos.mjs --fill    # 只补齐不足 3 条的课程（放宽相关性门槛）
+node tools/fetch-course-videos.mjs --only math/analysis,cs/networks
+```
+
+> 采集结果依赖 B 站当下的搜索与排序，脚本输出是**建议**而非权威；每门课都同时给出
+> 「在 B 站搜索更多」直达链接。视频播放量与标题随平台变化，卡片上的数字是采集当日的快照。
 
 ## 界面与公式渲染
 

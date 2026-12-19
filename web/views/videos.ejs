@@ -1,0 +1,65 @@
+<%- include('partials/layout-top') %>
+
+<div class="page-head">
+  <div>
+    <h1>课程视频</h1>
+    <p class="muted">按课程整理的 B 站优质公开课与系统课，点击卡片直接跳转观看。共 <%= totalVideos %> 条视频，覆盖 <%= coveredCourses %>/<%= totalCourses %> 门课程 · 数据更新于 <%= updatedLabel %></p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-ghost btn-sm" href="/">回首页</a>
+    <a class="btn btn-primary btn-sm" href="/practice">去做题</a>
+  </div>
+</div>
+
+<div class="panel filter-panel">
+  <div class="video-tools">
+    <div class="chip-row" id="subject-chips">
+      <button type="button" class="chip is-active" data-subject="">全部</button>
+      <% groups.forEach(function (g) { %>
+      <button type="button" class="chip" data-subject="<%= g.key %>"><%= g.name %><span class="chip-count"><%= g.courseCount %></span></button>
+      <% }); %>
+    </div>
+    <label class="video-search-wrap">
+      <input type="search" id="video-search" class="video-search" placeholder="搜索课程名，例如 数学分析、操作系统…" autocomplete="off">
+    </label>
+  </div>
+  <p class="filter-status"><span id="video-count" class="muted small"></span></p>
+</div>
+
+<% groups.forEach(function (g, gi) { %>
+<details class="panel video-group" data-subject="<%= g.key %>" <%= gi === 0 ? 'open' : '' %>>
+  <summary class="panel-head">
+    <h2><span class="dot" style="background:<%= g.color %>"></span><%= g.name %></h2>
+    <span class="badge"><%= g.courseCount %> 门课程 · <%= g.videoCount %> 条视频</span>
+  </summary>
+  <div class="video-courses">
+    <% g.courses.forEach(function (c) { %>
+    <article class="video-course" data-name="<%= c.name %>">
+      <header>
+        <h3><%= c.name %></h3>
+        <span class="tag"><%= c.level === 'graduate' ? '研究生' : '本科' %></span>
+      </header>
+      <div class="video-list">
+        <% c.videos.forEach(function (v) { %>
+        <a class="video-card" href="<%= v.url %>" target="_blank" rel="noopener noreferrer">
+          <span class="video-cover">
+            <img src="<%= v.cover %>" alt="" loading="lazy" referrerpolicy="no-referrer">
+            <% if (v.duration) { %><span class="video-dur"><%= v.duration %></span><% } %>
+          </span>
+          <span class="video-info">
+            <span class="video-title"><%= v.title %></span>
+            <span class="video-meta"><%= v.author %> · <%= v.playText %> 播放</span>
+          </span>
+        </a>
+        <% }); %>
+        <% if (!c.videos.length) { %><p class="muted small">暂无匹配视频</p><% } %>
+      </div>
+      <a class="video-more" href="<%= c.searchUrl %>" target="_blank" rel="noopener noreferrer">在 B 站搜索更多 ↗</a>
+    </article>
+    <% }); %>
+  </div>
+</details>
+<% }); %>
+
+<script src="/public/js/videos.js"></script>
+<%- include('partials/layout-bottom') %>

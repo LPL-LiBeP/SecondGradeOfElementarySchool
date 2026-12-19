@@ -1,0 +1,3323 @@
+{
+  "generatedAt": "2026-12-19T06:17:00.454Z",
+  "source": "bilibili",
+  "courses": {
+    "math/analysis": {
+      "name": "数学分析",
+      "subject": "math",
+      "query": "数学分析",
+      "videos": [
+        {
+          "bvid": "BV15v411g7VP",
+          "title": "数学分析 陈纪修老师 1080p高清版(全集)",
+          "author": "欧拉的费米子",
+          "play": 8885952,
+          "duration": "9005:30",
+          "cover": "https://i1.hdslb.com/bfs/archive/d12d6d5604256e4094ad4ed4dfe15ded28b2832e.jpg"
+        },
+        {
+          "bvid": "BV1zQ4y1B7VP",
+          "title": "《数学分析》教学视频（宋浩 老师）",
+          "author": "宋浩老师官方",
+          "play": 15602990,
+          "duration": "4590:32",
+          "cover": "https://i1.hdslb.com/bfs/archive/7a52e874c6b1d8afd03aab2bbc559bf58e040114.jpg"
+        },
+        {
+          "bvid": "BV12s411h7v4",
+          "title": "数学分析 复旦 陈纪修",
+          "author": "Yoneda_Lemma",
+          "play": 5328110,
+          "duration": "9003:21",
+          "cover": "https://i0.hdslb.com/bfs/archive/61f91b17ea60b27a9a89830b9c90984ee141045b.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%AD%A6%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/mechanics": {
+      "name": "力学",
+      "subject": "physics",
+      "query": "力学",
+      "videos": [
+        {
+          "bvid": "BV13s4y1a7Bu",
+          "title": "力学 田光善老师 1080p和4k高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 323136,
+          "duration": "3241:13",
+          "cover": "https://i0.hdslb.com/bfs/archive/194fd30179905ee9a30bd3c3a80a26710eb84feb.jpg"
+        },
+        {
+          "bvid": "BV1Mm411974x",
+          "title": "【物理类】力学 课程讲解 (已完结)",
+          "author": "forever的林林",
+          "play": 666965,
+          "duration": "734:3",
+          "cover": "https://i1.hdslb.com/bfs/archive/bd81e4a50c4b638b72b2d51a7f483e53e2446caa.png"
+        },
+        {
+          "bvid": "BV1Fx411u7JZ",
+          "title": "北京大学 力学 田光善",
+          "author": "die_Kometen",
+          "play": 624441,
+          "duration": "3240:58",
+          "cover": "https://i2.hdslb.com/bfs/archive/33972549cbff34a0052d7b5132be193b6b558af8.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8A%9B%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/thermology": {
+      "name": "热学",
+      "subject": "physics",
+      "query": "热学",
+      "videos": [
+        {
+          "bvid": "BV1Vd4y1m7Gt",
+          "title": "“热学” 兰州大学 高崇伊教授 主讲（71讲完整版+无水印+国家精品课程+完整目录+李椿版教材）",
+          "author": "teengad",
+          "play": 103652,
+          "duration": "2675:25",
+          "cover": "https://i1.hdslb.com/bfs/archive/d64bd4d217c30a0d5749c478970ed2d9b45daeef.png"
+        },
+        {
+          "bvid": "BV1Zz4y1U7Hk",
+          "title": "一次性搞定选修热学【听课3min=自刷300题】｜赵玉峰物理",
+          "author": "赵玉峰大物理",
+          "play": 2136674,
+          "duration": "37:43",
+          "cover": "https://i0.hdslb.com/bfs/archive/289cb1fdd8f338696cc7914476523c8d7ff402dc.jpg"
+        },
+        {
+          "bvid": "BV1vx411d78s",
+          "title": "热学 北京大学 欧阳颀院士",
+          "author": "BLGX",
+          "play": 257641,
+          "duration": "1371:6",
+          "cover": "https://i0.hdslb.com/bfs/archive/307c8138b4773e15d738160dc547dffeae993d47.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%83%AD%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/optics": {
+      "name": "光学",
+      "subject": "physics",
+      "query": "光学",
+      "videos": [
+        {
+          "bvid": "BV1Zt4y1C7FB",
+          "title": "《大学物理》波动光学——西安电子科技大学",
+          "author": "风雪千山漫漫行",
+          "play": 614244,
+          "duration": "659:22",
+          "cover": "https://i0.hdslb.com/bfs/archive/6238357fe94c42fd974d14a5a4cd1b9739602b1c.png"
+        },
+        {
+          "bvid": "BV15W41137qR",
+          "title": "【物理】光学 南开大学 常胜江等主讲",
+          "author": "谢谢谢同学鸭",
+          "play": 501724,
+          "duration": "1875:18",
+          "cover": "https://i0.hdslb.com/bfs/archive/54fd201ee9e3e1b260743797f7322f64606ea4d9.jpg"
+        },
+        {
+          "bvid": "BV1oxYk6cEcb",
+          "title": "【bilibili公开课】上科大 | 最硬核本科光学 第一讲（绪论总纲、光学史）",
+          "author": "潘义明-物理学家Yiming",
+          "play": 13454,
+          "duration": "140:33",
+          "cover": "https://i2.hdslb.com/bfs/archive/5755734e738ead272d235c75b8f9e669a795a36d.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%85%89%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/organic": {
+      "name": "有机化学",
+      "subject": "chemistry",
+      "query": "有机化学",
+      "videos": [
+        {
+          "bvid": "BV19Q4y1A7cJ",
+          "title": "有机化学 李艳梅 清华大学上下册 全册 01绪论第一部分有机化合物与有机化学",
+          "author": "凉白开也行-",
+          "play": 7466476,
+          "duration": "2046:20",
+          "cover": "https://i0.hdslb.com/bfs/archive/958d0e027f54f7dd19cd51c6057f08692d032ef3.jpg"
+        },
+        {
+          "bvid": "BV1zm411Z7ek",
+          "title": "救命课！最最最0基础有机化学，从0开始讲起！",
+          "author": "化学超人",
+          "play": 1448495,
+          "duration": "287:29",
+          "cover": "https://i0.hdslb.com/bfs/archive/828565d489c3197bff5fa1e70f49b278b9b12144.jpg"
+        },
+        {
+          "bvid": "BV1iZN3ehETd",
+          "title": "【完整】《有机化学》14小时系统学习|期末拿高分【蜂考】",
+          "author": "蜂考",
+          "play": 717470,
+          "duration": "856:0",
+          "cover": "https://i0.hdslb.com/bfs/archive/042f4242641ca5f3400d30492f74ba5d53940312.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%9C%89%E6%9C%BA%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/analytical": {
+      "name": "分析化学",
+      "subject": "chemistry",
+      "query": "分析化学",
+      "videos": [
+        {
+          "bvid": "BV1yS4y1g75s",
+          "title": "【分析化学】武汉大学主编  考研专业课 上海大学 高等教育出版 第六版",
+          "author": "幽径花开",
+          "play": 134894,
+          "duration": "2196:30",
+          "cover": "https://i1.hdslb.com/bfs/archive/110714f5a44e383a44f4c31cbf19100fb1f4fc0c.png"
+        },
+        {
+          "bvid": "BV1rx411C7of",
+          "title": "分析化学【武大版 上册】",
+          "author": "瞳仁-",
+          "play": 2463263,
+          "duration": "2196:29",
+          "cover": "https://i2.hdslb.com/bfs/archive/234d28f431d45a59f471ddf292dbe812f18da8c8.jpg"
+        },
+        {
+          "bvid": "BV1bs411p7UY",
+          "title": "分析化学 沈阳药科大 共70P",
+          "author": "阿北北北__",
+          "play": 981905,
+          "duration": "3503:18",
+          "cover": "https://i1.hdslb.com/bfs/archive/adb77a278f159b0856d89ff92a8cd18f8463218b.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%88%86%E6%9E%90%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/networks": {
+      "name": "计算机网络",
+      "subject": "cs",
+      "query": "计算机网络",
+      "videos": [
+        {
+          "bvid": "BV19E411D78Q",
+          "title": "王道计算机考研 计算机网络",
+          "author": "王道计算机教育",
+          "play": 19902657,
+          "duration": "2103:20",
+          "cover": "https://i0.hdslb.com/bfs/archive/fb3d3f987949aecc3a77a991f55ac3fa49a17e26.jpg"
+        },
+        {
+          "bvid": "BV1x7dhBqEfV",
+          "title": "计算机网络全集",
+          "author": "方方方已经存在了",
+          "play": 141796,
+          "duration": "1516:38",
+          "cover": "https://i2.hdslb.com/bfs/archive/9a5b1ac65aaec6f8b23117e09e92a6b5e1aec835.jpg"
+        },
+        {
+          "bvid": "BV1c4411d7jb",
+          "title": "计算机网络微课堂（有字幕无背景音乐版）",
+          "author": "湖科大教书匠",
+          "play": 9250020,
+          "duration": "946:52",
+          "cover": "https://i1.hdslb.com/bfs/archive/7f327f33e929cc5a4d4892384f7755b93bf7a741.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/operating-systems": {
+      "name": "操作系统",
+      "subject": "cs",
+      "query": "操作系统",
+      "videos": [
+        {
+          "bvid": "BV19r4y1b7Aw",
+          "title": "【哈工大】操作系统 李治军（全32讲）",
+          "author": "农夫CC",
+          "play": 791896,
+          "duration": "1332:33",
+          "cover": "https://i0.hdslb.com/bfs/archive/59cb7707ffe4110262e0619500eb07628dea7487.png"
+        },
+        {
+          "bvid": "BV1YE411D7nH",
+          "title": "王道计算机考研 操作系统",
+          "author": "王道计算机教育",
+          "play": 25107924,
+          "duration": "1502:13",
+          "cover": "https://i0.hdslb.com/bfs/archive/b6eabd5c6d6041a2c6274110880373bb8327ce5c.jpg"
+        },
+        {
+          "bvid": "BV17h411B7yW",
+          "title": "计算机操作系统（慕课版） - 主讲：王红玲",
+          "author": "卓木w",
+          "play": 501460,
+          "duration": "1340:39",
+          "cover": "https://i1.hdslb.com/bfs/archive/72ca76f01ec9ad37e90bdff1598c9a9c5e646718.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/algebra": {
+      "name": "高等代数",
+      "subject": "math",
+      "query": "高等代数",
+      "videos": [
+        {
+          "bvid": "BV1jR4y1M78W",
+          "title": "北大丘维声教授清华高等代数课程1080P高清修复版(全151集)",
+          "author": "满楼-花",
+          "play": 5329369,
+          "duration": "3535:10",
+          "cover": "https://i1.hdslb.com/bfs/archive/131f3dd9dd00d3d31c36f934a4c95c46665f5dbd.png"
+        },
+        {
+          "bvid": "BV1mJ411r7ZB",
+          "title": "【数学专业课】高等代数学-复旦大学-谢启鸿-高清",
+          "author": "不开花的黑玫瑰",
+          "play": 4762582,
+          "duration": "5342:2",
+          "cover": "https://i1.hdslb.com/bfs/archive/83a81eb5d435e2303765ca760036cabbd4c88567.jpg"
+        },
+        {
+          "bvid": "BV1cy4y1V79E",
+          "title": "《高等代数》部分教学视频（线性代数）",
+          "author": "宋浩老师官方",
+          "play": 7814816,
+          "duration": "1434:44",
+          "cover": "https://i2.hdslb.com/bfs/archive/1aad102a452ee0219b8399e83db78a79477a68a3.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AD%89%E4%BB%A3%E6%95%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/abstract-algebra": {
+      "name": "抽象代数",
+      "subject": "math",
+      "query": "抽象代数",
+      "videos": [
+        {
+          "bvid": "BV1qG4y1B74U",
+          "title": "抽象代数 顾沛老师 南开大学（1080p高清修复）（全集）",
+          "author": "欧拉的费米子",
+          "play": 363741,
+          "duration": "5913:34",
+          "cover": "https://i0.hdslb.com/bfs/archive/78552697a5ab9d56bb4e9a1945c45583175b892f.jpg"
+        },
+        {
+          "bvid": "BV1eE411b7Xq",
+          "title": "南开大学-近世代数、抽象代数（国家级精品课）",
+          "author": "五味666",
+          "play": 700587,
+          "duration": "4336:51",
+          "cover": "https://i2.hdslb.com/bfs/archive/ad880ae2b1bb70093589dd1e498afb81770f7cdc.jpg"
+        },
+        {
+          "bvid": "BV1C7411Z7xh",
+          "title": "抽象代数（完结！共33课）",
+          "author": "Maki的完美算术教室",
+          "play": 517053,
+          "duration": "978:17",
+          "cover": "https://i2.hdslb.com/bfs/archive/61e8df3bb7e704001bace9bd7a85d0b759de8140.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/complex-analysis": {
+      "name": "复变函数",
+      "subject": "math",
+      "query": "复变函数",
+      "videos": [
+        {
+          "bvid": "BV1hV411v7KB",
+          "title": "【收藏版】《复变函数与积分变换》精讲课 | 姑姑主讲 | 高数叔",
+          "author": "高数叔的百宝箱",
+          "play": 4028179,
+          "duration": "921:27",
+          "cover": "https://i2.hdslb.com/bfs/archive/0fe175ebf5cb7b08c4321cc0dd7a1d0e6eaaac8b.jpg"
+        },
+        {
+          "bvid": "BV1ePNGe4EKz",
+          "title": "【完整版】《复变函数》13小时系统学习|期末拿高分【蜂考】",
+          "author": "蜂考",
+          "play": 3792216,
+          "duration": "772:33",
+          "cover": "https://i0.hdslb.com/bfs/archive/357bcde0d559955683c0f0c54e557baa05a3a12f.jpg"
+        },
+        {
+          "bvid": "BV1heK3znEif",
+          "title": "【复变函数与积分变换】（华中科技大学第五版）正课",
+          "author": "曹一轩",
+          "play": 646873,
+          "duration": "1627:50",
+          "cover": "https://i2.hdslb.com/bfs/archive/69e7dd2c018d6db68b556f4e6d6afeb1d9b27860.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%A4%8D%E5%8F%98%E5%87%BD%E6%95%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/probability": {
+      "name": "概率论与数理统计",
+      "subject": "math",
+      "query": "概率论与数理统计",
+      "videos": [
+        {
+          "bvid": "BV1ot411y7mU",
+          "title": "《概率论与数理统计》教学视频全集（宋浩）",
+          "author": "宋浩老师官方",
+          "play": 51440148,
+          "duration": "4226:57",
+          "cover": "https://i0.hdslb.com/bfs/archive/0ccbc2307d31f9fe6d0877ac025a729333823ed8.jpg"
+        },
+        {
+          "bvid": "BV1194y1f7vr",
+          "title": "《概率论与数理统计》精讲课程 | 框框老师",
+          "author": "框框老师课堂",
+          "play": 13449973,
+          "duration": "742:56",
+          "cover": "https://i0.hdslb.com/bfs/archive/4a32642f40ce5f49e9f5662b787f325b953d865e.jpg"
+        },
+        {
+          "bvid": "BV1T6VFzAE1c",
+          "title": "【Kira老师】《概率论与数理统计》大学生零基础精讲课25h（已完结）| 26考研基础阶段适用",
+          "author": "一高数",
+          "play": 9036983,
+          "duration": "1558:0",
+          "cover": "https://i1.hdslb.com/bfs/archive/1a5f8430c3c883a6caab8d1510af51aeb413f3b7.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/real-analysis": {
+      "name": "实变函数",
+      "subject": "math",
+      "query": "实变函数",
+      "videos": [
+        {
+          "bvid": "BV1NL411173D",
+          "title": "实变函数 张祥老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 54748,
+          "duration": "2779:40",
+          "cover": "https://i0.hdslb.com/bfs/archive/86f97fc28cbf12f0b3aab223a2cb02f5b57b2e08.jpg"
+        },
+        {
+          "bvid": "BV1o7411N7qx",
+          "title": "《实变函数》用书是程其襄等编的书只讲实变部分",
+          "author": "ModuliSpace",
+          "play": 1540429,
+          "duration": "2600:49",
+          "cover": "https://i0.hdslb.com/bfs/archive/21be477715203eb848c454e74f515df0347c0576.jpg"
+        },
+        {
+          "bvid": "BV14q4y1W7gg",
+          "title": "基础讲解实变函数（助力期末考试）",
+          "author": "数学专业盯盯车",
+          "play": 743102,
+          "duration": "1181:47",
+          "cover": "https://i2.hdslb.com/bfs/archive/a47679cdb56ab84d7ba01d9b0f0abf492c128ac6.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%AE%9E%E5%8F%98%E5%87%BD%E6%95%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/analytic-geometry": {
+      "name": "解析几何",
+      "subject": "math",
+      "query": "解析几何",
+      "videos": [
+        {
+          "bvid": "BV1Rg411i78L",
+          "title": "解析几何 黄宣国老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 119960,
+          "duration": "2314:12",
+          "cover": "https://i1.hdslb.com/bfs/archive/d1805db5b2d36a0bcf043788ccfb84d275ad00f9.jpg"
+        },
+        {
+          "bvid": "BV19h411H7Wr",
+          "title": "《解析几何》全程教学视频",
+          "author": "宋浩老师官方",
+          "play": 1302109,
+          "duration": "2027:31",
+          "cover": "https://i0.hdslb.com/bfs/archive/ef93e4c22b4f9edfa7719777bd5292d3297969cd.jpg"
+        },
+        {
+          "bvid": "BV12T411E7HQ",
+          "title": "解析几何",
+          "author": "排序不等式",
+          "play": 522125,
+          "duration": "561:16",
+          "cover": "https://i1.hdslb.com/bfs/archive/f88f00bcc7994c6458d1563ca03a2a52d162fabc.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/ode": {
+      "name": "常微分方程",
+      "subject": "math",
+      "query": "常微分方程",
+      "videos": [
+        {
+          "bvid": "BV1Tr4y1w7Ef",
+          "title": "《常微分方程》全程教学视频",
+          "author": "宋浩老师官方",
+          "play": 3530025,
+          "duration": "1050:17",
+          "cover": "https://i0.hdslb.com/bfs/archive/855c472498d367c31ec5f03ec68f8bea555b2e31.jpg"
+        },
+        {
+          "bvid": "BV1bx411s7pb",
+          "title": "【常微分方程】 川大数院",
+          "author": "不叫baibai叫白白",
+          "play": 582027,
+          "duration": "2771:31",
+          "cover": "https://i2.hdslb.com/bfs/archive/eaa34114817075f1e1faddc3fd3a91a7b039c4f8.jpg"
+        },
+        {
+          "bvid": "BV1qk4y1R7W8",
+          "title": "【浙江大学】童雯雯--常微分方程",
+          "author": "牛奶咖啡8023",
+          "play": 375363,
+          "duration": "763:56",
+          "cover": "https://i1.hdslb.com/bfs/archive/59b5cf23201369027d2e37de2f0bf9fb296e5a38.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/pde": {
+      "name": "偏微分方程",
+      "subject": "math",
+      "query": "偏微分方程",
+      "videos": [
+        {
+          "bvid": "BV14u4y1d7RA",
+          "title": "【偏微分方程】  国家精品课   厦门大学   偏微分方程   谭忠教授",
+          "author": "学研百宝箱",
+          "play": 41257,
+          "duration": "553:13",
+          "cover": "https://i1.hdslb.com/bfs/archive/934d760ec59609706c71002a71a152606f8af3c4.png"
+        },
+        {
+          "bvid": "BV117411m78E",
+          "title": "偏微分方程（姜礼尚《数学物理方程讲义》第三版）（课件下载链接20221005更新）",
+          "author": "马逍也",
+          "play": 520341,
+          "duration": "1786:44",
+          "cover": "https://i1.hdslb.com/bfs/archive/950a23c4ef8e507e5365c114e1c5da5d1c2a8635.jpg"
+        },
+        {
+          "bvid": "BV1vb4y1A7A2",
+          "title": "偏微分方程（数学物理方法） b站最细 分类全面 总结清晰（如果我讲的你还听不懂你还是挂了吧）",
+          "author": "梦言人生",
+          "play": 351442,
+          "duration": "4754:39",
+          "cover": "https://i2.hdslb.com/bfs/archive/f3de6fc3658c81cc46bf2c88a347581793780d04.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/differential-geometry": {
+      "name": "微分几何",
+      "subject": "math",
+      "query": "微分几何",
+      "videos": [
+        {
+          "bvid": "BV1qF411t72r",
+          "title": "微分几何入门与广义相对论-梁灿彬老师（全集） 高清修复1080p",
+          "author": "欧拉的费米子",
+          "play": 289191,
+          "duration": "6396:29",
+          "cover": "https://i2.hdslb.com/bfs/archive/2387c7e2efb9bbbb8f8f84094c095f2486735c6a.jpg"
+        },
+        {
+          "bvid": "BV16g4y187hQ",
+          "title": "微分几何-本科",
+          "author": "无尽沙砾",
+          "play": 118495,
+          "duration": "1057:16",
+          "cover": "https://i2.hdslb.com/bfs/archive/3c6b3eaa4fce7825ad4e710c17cfd950af4013c3.png"
+        },
+        {
+          "bvid": "BV1g741127bb",
+          "title": "微分几何（合集）（请先看简介和置顶评论）",
+          "author": "perrogg",
+          "play": 420113,
+          "duration": "2157:19",
+          "cover": "https://i0.hdslb.com/bfs/archive/8519fff6da09bede2a893a950617ea7f8f99ba2a.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%BE%AE%E5%88%86%E5%87%A0%E4%BD%95",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/topology": {
+      "name": "拓扑学",
+      "subject": "math",
+      "query": "拓扑学",
+      "videos": [
+        {
+          "bvid": "BV1P7411N7fW",
+          "title": "基础拓扑学(basic topology)",
+          "author": "ablois",
+          "play": 1527082,
+          "duration": "3812:27",
+          "cover": "https://i1.hdslb.com/bfs/archive/b079a0080ddf8f6c63f7eb43c42a70350a87e7f8.jpg"
+        },
+        {
+          "bvid": "BV1ax411D7Zu",
+          "title": "拓扑学",
+          "author": "idontknow",
+          "play": 135743,
+          "duration": "2832:27",
+          "cover": "https://i2.hdslb.com/bfs/archive/94a71efffb6fa91fb2e6ebc02f6c5f76aa8ff658.jpg"
+        },
+        {
+          "bvid": "BV1hA411v74A",
+          "title": "一般拓扑学",
+          "author": "职业数学家在民间",
+          "play": 73720,
+          "duration": "618:36",
+          "cover": "https://i2.hdslb.com/bfs/archive/0fd8dca01d9f038cb14a6576f5b73d15d5a4150c.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%8B%93%E6%89%91%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/functional-analysis": {
+      "name": "泛函分析",
+      "subject": "math",
+      "query": "泛函分析",
+      "videos": [
+        {
+          "bvid": "BV15T411o7kW",
+          "title": "泛函分析 孙炯老师等 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 483879,
+          "duration": "3397:10",
+          "cover": "https://i2.hdslb.com/bfs/archive/d2e965a31116fd63647778f1a39bed3b7c33e612.jpg"
+        },
+        {
+          "bvid": "BV1e44y1J7ja",
+          "title": "泛函分析 程其襄版教材",
+          "author": "不由得张某笑开怀",
+          "play": 224208,
+          "duration": "1191:18",
+          "cover": "https://i2.hdslb.com/bfs/archive/90a4700333308c7c308dcc82e8d2c7827fc3d39b.jpg"
+        },
+        {
+          "bvid": "BV1zW411s7o8",
+          "title": "泛函分析(孙炯)",
+          "author": "梅利奥达斯w",
+          "play": 767251,
+          "duration": "3396:37",
+          "cover": "https://i2.hdslb.com/bfs/archive/f3e0575e890dc266fdeaea52c37d95ddfddb70fe.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%B3%9B%E5%87%BD%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/numerical-analysis": {
+      "name": "数值分析",
+      "subject": "math",
+      "query": "数值分析",
+      "videos": [
+        {
+          "bvid": "BV1AK4y1k7Px",
+          "title": "《数值分析》| 华科 | 研究生基础课",
+          "author": "耶斯乌拉",
+          "play": 2723411,
+          "duration": "2078:48",
+          "cover": "https://i1.hdslb.com/bfs/archive/3cd3df8b8396c7d6621514a8e48034e74e9168b1.jpg"
+        },
+        {
+          "bvid": "BV14F411e7Ji",
+          "title": "【5小时套路数值分析】基础 · 期末考试讲解（或许已完结）",
+          "author": "普通人の看待",
+          "play": 1286188,
+          "duration": "319:58",
+          "cover": "https://i0.hdslb.com/bfs/archive/0c1633feef1380283885fa2264ab1f00ac5dda96.jpg"
+        },
+        {
+          "bvid": "BV1MvHLzcEoK",
+          "title": "《数值分析》课程精讲 带复习资料",
+          "author": "大学生自救指南",
+          "play": 979204,
+          "duration": "509:7",
+          "cover": "https://i2.hdslb.com/bfs/archive/b65546de0d2ff518e93b929299a967bd51e23efc.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%80%BC%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/mathematical-modeling": {
+      "name": "数学建模",
+      "subject": "math",
+      "query": "数学建模",
+      "videos": [
+        {
+          "bvid": "BV1kC4y1a7Ee",
+          "title": "【零基础教程】老哥：数学建模算法、编程、写作和获奖指南全流程培训！",
+          "author": "数学建模老哥",
+          "play": 4623857,
+          "duration": "6674:57",
+          "cover": "https://i1.hdslb.com/bfs/archive/92675ba0d7d97ac05ab09df91c0b718fae5be730.png"
+        },
+        {
+          "bvid": "BV15t4y1g77C",
+          "title": "数学建模 - 浙江大学(国家精品课)",
+          "author": "大学自修室",
+          "play": 30265,
+          "duration": "2133:43",
+          "cover": "https://i2.hdslb.com/bfs/archive/2ead265c3120bbbb72bbac01215282bd223bcfa6.png"
+        },
+        {
+          "bvid": "BV1p14y1U7Nr",
+          "title": "【胎教级入门数学建模】持续更新！可能是B站大学最良心的数学建模课程了，包含全套数学模型、算法、编程、写作、MATLAB教学视频",
+          "author": "大师兄的知识库",
+          "play": 2398840,
+          "duration": "902:56",
+          "cover": "https://i0.hdslb.com/bfs/archive/f34406a556a9e83e6770c8ae4bef5820e852c031.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%AD%A6%E5%BB%BA%E6%A8%A1",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/operations-research": {
+      "name": "运筹学与最优化",
+      "subject": "math",
+      "query": "运筹学与最优化",
+      "videos": [
+        {
+          "bvid": "BV1S1NJerEft",
+          "title": "最优化方法-期末速通(运筹学、组合优化与凸优化)",
+          "author": "零世界的我们",
+          "play": 494376,
+          "duration": "209:31",
+          "cover": "https://i0.hdslb.com/bfs/archive/ba336fd1331a4e6c73874133e3fecaa99961dddf.png"
+        },
+        {
+          "bvid": "BV194411y7sA",
+          "title": "【运筹学】基础教程（已完结）{适用范围：本科、考研、考博}",
+          "author": "王树尧SJTU",
+          "play": 2294171,
+          "duration": "6609:36",
+          "cover": "https://i1.hdslb.com/bfs/archive/93472e9e1afb337a492148f609d55eabd63793de.jpg"
+        },
+        {
+          "bvid": "BV1Uw411f7WM",
+          "title": "【运筹学】应试向基础教程（已完结）{适用范围：本科期末、考研、考博}",
+          "author": "王树尧SJTU",
+          "play": 1930115,
+          "duration": "884:4",
+          "cover": "https://i2.hdslb.com/bfs/archive/c007a5426c2f21ec6f3eacc40d597863aed3cccd.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%BF%90%E7%AD%B9%E5%AD%A6%E4%B8%8E%E6%9C%80%E4%BC%98%E5%8C%96",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/number-theory": {
+      "name": "初等数论",
+      "subject": "math",
+      "query": "初等数论",
+      "videos": [
+        {
+          "bvid": "BV1wu411m7zi",
+          "title": "初等数论（张秀平老师） 北师大 高清1080p版（全集）",
+          "author": "欧拉的费米子",
+          "play": 154445,
+          "duration": "2658:15",
+          "cover": "https://i0.hdslb.com/bfs/archive/d9857087cda0fdc8f6894561fe1b8a0f2b1dcd36.jpg"
+        },
+        {
+          "bvid": "BV1gR4y197ks",
+          "title": "初等数论-闵嗣鹤-严士健-第四版-无尽沙砾讲解",
+          "author": "无尽沙砾",
+          "play": 556251,
+          "duration": "2314:27",
+          "cover": "https://i2.hdslb.com/bfs/archive/7efa1b39eed963812e223746b6db720c1cf66b55.jpg"
+        },
+        {
+          "bvid": "BV1TM4y1P7uF",
+          "title": "强基计划·12·初等数论",
+          "author": "刘币老师",
+          "play": 473063,
+          "duration": "116:10",
+          "cover": "https://i1.hdslb.com/bfs/archive/e6c11cb15229c62192db2cb3c1cfb6310d86e4fc.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%88%9D%E7%AD%89%E6%95%B0%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/combinatorics": {
+      "name": "组合数学",
+      "subject": "math",
+      "query": "组合数学",
+      "videos": [
+        {
+          "bvid": "BV1aC4y1c7c3",
+          "title": "组合数学 张秀平老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 61205,
+          "duration": "2636:19",
+          "cover": "https://i1.hdslb.com/bfs/archive/c5731a01f5e600ebda2a96fb4cfad36dde76d37a.jpg"
+        },
+        {
+          "bvid": "BV1iT92YAEfs",
+          "title": "【漫士】这是你学明白组合数学最好的机会",
+          "author": "漫士沉思录",
+          "play": 453605,
+          "duration": "24:54",
+          "cover": "https://i1.hdslb.com/bfs/archive/47e892793abadd234d79857e3d33c64ecd7b8c4d.jpg"
+        },
+        {
+          "bvid": "BV13E411p7cb",
+          "title": "组合数学",
+          "author": "沉以歌",
+          "play": 145132,
+          "duration": "476:21",
+          "cover": "https://i2.hdslb.com/bfs/archive/f1f06379cd763bdd334f76873667c5943381f42a.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%BB%84%E5%90%88%E6%95%B0%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/graph-theory": {
+      "name": "图论",
+      "subject": "math",
+      "query": "图论",
+      "videos": [
+        {
+          "bvid": "BV1Fb411M7d9",
+          "title": "图论 - 哈尔滨工业大学（哈工大 HIT）",
+          "author": "天选憨憨曹冒冒",
+          "play": 278038,
+          "duration": "833:26",
+          "cover": "https://i0.hdslb.com/bfs/archive/c741177ed37418f32209a8fd6c274d7551a504c1.jpg"
+        },
+        {
+          "bvid": "BV1aE4m1R79t",
+          "title": "一口气学完图论",
+          "author": "刘币老师",
+          "play": 144542,
+          "duration": "119:5",
+          "cover": "https://i2.hdslb.com/bfs/archive/ee9852436edd8070b0850527ad1ac92bea587f40.jpg"
+        },
+        {
+          "bvid": "BV1sV4y1B7aw",
+          "title": "图论——期末复习（一）",
+          "author": "帽子先生kk",
+          "play": 116899,
+          "duration": "34:46",
+          "cover": "https://i2.hdslb.com/bfs/archive/36dc9fc18df3cc8baac48a0300e222b1fd3cd14d.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9B%BE%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/mathematical-logic": {
+      "name": "数理逻辑",
+      "subject": "math",
+      "query": "数理逻辑",
+      "videos": [
+        {
+          "bvid": "BV12M411i7EU",
+          "title": "数理逻辑",
+          "author": "hflag",
+          "play": 82103,
+          "duration": "783:41",
+          "cover": "https://i1.hdslb.com/bfs/archive/d1492bcbce905219aff36cf5ffe522438119cc97.jpg"
+        },
+        {
+          "bvid": "BV1uA411r7Vn",
+          "title": "单招升学考试数学 第一章 集合与数理逻辑",
+          "author": "单招数学王老师",
+          "play": 75388,
+          "duration": "48:51",
+          "cover": "https://i0.hdslb.com/bfs/archive/ae4be80e41fc3cf04f37c558ed73f8276645b438.jpg"
+        },
+        {
+          "bvid": "BV1Vf4y1R7cA",
+          "title": "面向计算机科学的数理逻辑-陆钟万",
+          "author": "arra1888",
+          "play": 37066,
+          "duration": "1658:51",
+          "cover": "https://i2.hdslb.com/bfs/archive/7488853e5cc287e28a47c67f330764c29a836461.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E7%90%86%E9%80%BB%E8%BE%91",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/stochastic-processes": {
+      "name": "随机过程",
+      "subject": "math",
+      "query": "随机过程",
+      "videos": [
+        {
+          "bvid": "BV11b421E7nh",
+          "title": "随机过程 2024 张颢老师（放大高清修复）（全集）",
+          "author": "欧拉的费米子",
+          "play": 273317,
+          "duration": "2649:18",
+          "cover": "https://i0.hdslb.com/bfs/archive/469a1654d2a622bbe021bded5597029d18efc848.jpg"
+        },
+        {
+          "bvid": "BV1ha411e7EV",
+          "title": "随机过程  华东师范大学统计学院公开课",
+          "author": "执着的聪聪x",
+          "play": 98608,
+          "duration": "934:35",
+          "cover": "https://i0.hdslb.com/bfs/archive/87dadcb6a5ea5ff5a8afcfa15eb497a65b3c9fa3.jpg"
+        },
+        {
+          "bvid": "BV1g7411b7r2",
+          "title": "随机过程 - 华中科技大学(更新至7.4)",
+          "author": "Rafantastic_",
+          "play": 497730,
+          "duration": "883:4",
+          "cover": "https://i1.hdslb.com/bfs/archive/e17337a484dbfb60b94ec6e480d7d57b61f7acac.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%9A%8F%E6%9C%BA%E8%BF%87%E7%A8%8B",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/multivariate-statistics": {
+      "name": "多元统计分析",
+      "subject": "math",
+      "query": "多元统计分析",
+      "videos": [
+        {
+          "bvid": "BV1cK2LBtEPY",
+          "title": "《多元统计分析》专业课精讲 复习 华中科技大学",
+          "author": "大学生自救指南",
+          "play": 30870,
+          "duration": "1662:13",
+          "cover": "https://i1.hdslb.com/bfs/archive/fd887ab10a3e55a58dd9a173b264f5a4784c543a.jpg"
+        },
+        {
+          "bvid": "BV1Pb411J7YU",
+          "title": "多元统计分析-王学民 上海财经大学",
+          "author": "嗟呼者也",
+          "play": 405627,
+          "duration": "593:14",
+          "cover": "https://i2.hdslb.com/bfs/archive/0ad5a671b581b1d981377c7232a31edfc6cd0cc1.jpg"
+        },
+        {
+          "bvid": "BV15K4y1b7bT",
+          "title": "多元统计分析_厦门大学（更新中）",
+          "author": "iiWilson",
+          "play": 225645,
+          "duration": "402:25",
+          "cover": "https://i0.hdslb.com/bfs/archive/59388c307893608eb96c164892e5f71098eca445.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%A4%9A%E5%85%83%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/time-series": {
+      "name": "时间序列分析",
+      "subject": "math",
+      "query": "时间序列分析",
+      "videos": [
+        {
+          "bvid": "BV1ui4y1K7ho",
+          "title": "应用时间序列分析 王燕  人民大学出版社 第一章～第三章",
+          "author": "平平无奇小star",
+          "play": 376136,
+          "duration": "229:47",
+          "cover": "https://i2.hdslb.com/bfs/archive/4300648cb8034a4cbdbbed4366525f77a3c8a9cc.jpg"
+        },
+        {
+          "bvid": "BV1Hz4y167fD",
+          "title": "【合集】《时间序列分析及应用 R语言》系列课程视频",
+          "author": "简博士",
+          "play": 172036,
+          "duration": "497:37",
+          "cover": "https://i0.hdslb.com/bfs/archive/77679c6c188869c8a4175936b0c96c4cf648070b.jpg"
+        },
+        {
+          "bvid": "BV1gW4y1B7pQ",
+          "title": "【经济类】SPSS数据分析——时间序列分析案例讲解（基于ARIMA模型的时间序列分析预测）",
+          "author": "Dr贝特尔",
+          "play": 144031,
+          "duration": "48:7",
+          "cover": "https://i0.hdslb.com/bfs/archive/263d9f276c6713fbab240a9f7cd69d0bf00bb5f4.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%97%B6%E9%97%B4%E5%BA%8F%E5%88%97%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/manifolds": {
+      "name": "微分流形",
+      "subject": "math",
+      "query": "微分流形",
+      "videos": [
+        {
+          "bvid": "BV1PK4y1Q7BU",
+          "title": "最美数学系列 — 什么是微分流形 1.",
+          "author": "孙健老师",
+          "play": 97227,
+          "duration": "26:43",
+          "cover": "https://i1.hdslb.com/bfs/archive/742ca1d85ae11d71b3c04ad317f93c63802028d0.jpg"
+        },
+        {
+          "bvid": "BV1Xt4y1D7CD",
+          "title": "微分流形（第七周，更新至p50）",
+          "author": "Maki的完美算术教室",
+          "play": 50190,
+          "duration": "695:54",
+          "cover": "https://i1.hdslb.com/bfs/archive/65f057e9cb4574a7092d77f94647e4e09bcd0713.jpg"
+        },
+        {
+          "bvid": "BV1YT411u7wL",
+          "title": "第一讲：微分流形，流形之间的映射，切向量，余切向量",
+          "author": "樱花树下的数学喵",
+          "play": 30305,
+          "duration": "121:19",
+          "cover": "https://i0.hdslb.com/bfs/archive/70d9349214e6610d15e556cf2e7252632fe7d63d.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%BE%AE%E5%88%86%E6%B5%81%E5%BD%A2",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/algebraic-topology": {
+      "name": "代数拓扑",
+      "subject": "math",
+      "query": "代数拓扑",
+      "videos": [
+        {
+          "bvid": "BV1aJ411J7ji",
+          "title": "代数拓扑 王向军",
+          "author": "一条躺平的咸鱼_",
+          "play": 154936,
+          "duration": "3228:4",
+          "cover": "https://i0.hdslb.com/bfs/archive/c71f8bfd389d123e1b51f5fa62bce146794d84b6.jpg"
+        },
+        {
+          "bvid": "BV1Tx411k75t",
+          "title": "代数拓扑_128_南开大学(王向军)",
+          "author": "AE也可以",
+          "play": 104356,
+          "duration": "2899:29",
+          "cover": "https://i1.hdslb.com/bfs/archive/ec4bd3ecdebac2ca842bd1d49b8911156fda2597.jpg"
+        },
+        {
+          "bvid": "BV12s411J7aV",
+          "title": "【代数拓扑[中文]】【NTU】Algebraic Topology by Chen-Yu Chi [齐震宇]",
+          "author": "长明-R",
+          "play": 91419,
+          "duration": "3433:52",
+          "cover": "https://i0.hdslb.com/bfs/archive/59a228fb0d10002cb319d51a4cd76e6da84b2db3.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E4%BB%A3%E6%95%B0%E6%8B%93%E6%89%91",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/harmonic-analysis": {
+      "name": "调和分析",
+      "subject": "math",
+      "query": "调和分析",
+      "videos": [
+        {
+          "bvid": "BV1vtTf6CEig",
+          "title": "调和分析到底想告诉我们什么？",
+          "author": "科技3D视界",
+          "play": 124251,
+          "duration": "7:24",
+          "cover": "https://i2.hdslb.com/bfs/archive/e1c2a67e26435488d267243416b6b2994819a8f1.jpg"
+        },
+        {
+          "bvid": "BV1PtUsYrEXC",
+          "title": "美国一流数学——调和分析的女中豪杰！研究调和四大猜想的杜–欧–王",
+          "author": "现代数学前沿",
+          "play": 53397,
+          "duration": "0:37",
+          "cover": "https://i1.hdslb.com/bfs/archive/dc40f4b3b884e74c3131e467fef60e2e54254365.jpg"
+        },
+        {
+          "bvid": "BV1ZhHk6qET9",
+          "title": "调和分析的故事已经结束",
+          "author": "淼淼澈澜",
+          "play": 39140,
+          "duration": "3:51",
+          "cover": "https://i0.hdslb.com/bfs/archive/461f91a3a67a868cf99cbe96179133897e660b7f.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%B0%83%E5%92%8C%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/dynamical-systems": {
+      "name": "动力系统",
+      "subject": "math",
+      "query": "动力系统",
+      "videos": [
+        {
+          "bvid": "BV1fe4y1C7Be",
+          "title": "提车第二天，我动力系统故障了…",
+          "author": "黎三塘",
+          "play": 198527,
+          "duration": "11:9",
+          "cover": "https://i2.hdslb.com/bfs/archive/1153c6d05587334e139f7df5d3ed6450d87a84a7.jpg"
+        },
+        {
+          "bvid": "BV13e411N7Vt",
+          "title": "微分方程和动力系统 Differential Equations and Dynamical Systems",
+          "author": "IamCG",
+          "play": 60603,
+          "duration": "1323:28",
+          "cover": "https://i2.hdslb.com/bfs/archive/a833bbb99c0652f980fc9158ed6a25aa7c02cdb7.png"
+        },
+        {
+          "bvid": "BV1Y44y1D7B9",
+          "title": "【原神】『连通驾驶舱的动力系统』＋「进入驾驶舱」",
+          "author": "柒柚不拗",
+          "play": 52794,
+          "duration": "2:12",
+          "cover": "https://i2.hdslb.com/bfs/archive/0b67340854be717fff6de3430342df3ccb0144a9.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8A%A8%E5%8A%9B%E7%B3%BB%E7%BB%9F",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/electromagnetism": {
+      "name": "电磁学",
+      "subject": "physics",
+      "query": "电磁学",
+      "videos": [
+        {
+          "bvid": "BV1B54y1p76R",
+          "title": "陈秉乾 电磁学 北京大学物理四大神兽之一 当代国内最好的电磁学课程（内含教材与资料）",
+          "author": "Chien赫赫",
+          "play": 1098604,
+          "duration": "2716:55",
+          "cover": "https://i0.hdslb.com/bfs/archive/a9f89070c70c311cd3a10951f3975e0417e10b89.png"
+        },
+        {
+          "bvid": "BV19P4y1A7Yk",
+          "title": "电磁学 陈秉乾老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 845321,
+          "duration": "2716:55",
+          "cover": "https://i1.hdslb.com/bfs/archive/974eb23c5f5e1a60e4fbfa474caa3410be63fbfc.jpg"
+        },
+        {
+          "bvid": "BV1ki4y1A7Mh",
+          "title": "大学物理 《电磁学》【中科大少年班精品课】叶邦角教授（116讲）",
+          "author": "中国科大少年班学院",
+          "play": 624162,
+          "duration": "2801:19",
+          "cover": "https://i2.hdslb.com/bfs/archive/6305558d5b95dc7198675b976dbc8871a2d9b862.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%94%B5%E7%A3%81%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/theoretical-mechanics": {
+      "name": "理论力学",
+      "subject": "physics",
+      "query": "理论力学",
+      "videos": [
+        {
+          "bvid": "BV1DXzbYqEVy",
+          "title": "【理论力学考研】南京大学相位老师主讲！哈尔滨工业大学理论力学教研室《理论力学》教材讲解｜附赠同步讲义｜纯干货知识点解析，适用本科/考研，应该是全网最细",
+          "author": "蜂考",
+          "play": 540281,
+          "duration": "1527:14",
+          "cover": "https://i1.hdslb.com/bfs/archive/7c2b903cb7705f935b15e5d5e17af909dbf27fd1.png"
+        },
+        {
+          "bvid": "BV1Gg41197GP",
+          "title": "【哈尔滨工业大学】理论力学 孙毅（全92讲）",
+          "author": "农夫CC",
+          "play": 1862812,
+          "duration": "1239:1",
+          "cover": "https://i0.hdslb.com/bfs/archive/dc761e6c4a94ae13140bf2fbfd6df64c22fcd9a2.png"
+        },
+        {
+          "bvid": "BV1xJ411s78q",
+          "title": "理论力学（物理类） 主讲：哈尔滨工业大学物理学院 任延宇",
+          "author": "任延宇ryy",
+          "play": 2150193,
+          "duration": "1290:6",
+          "cover": "https://i0.hdslb.com/bfs/archive/1bce5d189e1b9633526447657abcfcc91f189e23.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%90%86%E8%AE%BA%E5%8A%9B%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/electrodynamics": {
+      "name": "电动力学",
+      "subject": "physics",
+      "query": "电动力学",
+      "videos": [
+        {
+          "bvid": "BV1qL896oE86",
+          "title": "《电动力学》适合零基础，所有教材适用",
+          "author": "浮梦物理",
+          "play": 30509,
+          "duration": "1432:52",
+          "cover": "https://i1.hdslb.com/bfs/archive/f3e06a86534190cb14acf7cb79e9d941c25bdb22.jpg"
+        },
+        {
+          "bvid": "BV1j4411t7KH",
+          "title": "电动力学 周磊 复旦大学-HD",
+          "author": "量子生命吸取",
+          "play": 1183196,
+          "duration": "2205:35",
+          "cover": "https://i1.hdslb.com/bfs/archive/edd29fe134cd04ee6c6f1cd58c256cd319d49aac.jpg"
+        },
+        {
+          "bvid": "BV1Am411C7i1",
+          "title": "电动力学习题详解(郭硕鸿书第四版)",
+          "author": "山意水魂",
+          "play": 313647,
+          "duration": "600:10",
+          "cover": "https://i2.hdslb.com/bfs/archive/4914e4199e6750cddc6338906b422089feedf96d.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%94%B5%E5%8A%A8%E5%8A%9B%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/quantum-mechanics": {
+      "name": "量子力学",
+      "subject": "physics",
+      "query": "量子力学",
+      "videos": [
+        {
+          "bvid": "BV1jE421N7oR",
+          "title": "【量子考研】南京大学相位老师主讲！曾谨言《量子力学》教材讲解｜附赠同步讲义｜纯干货知识点解析，适用本科/考研，应该是全网最细",
+          "author": "蜂考",
+          "play": 85863,
+          "duration": "1857:52",
+          "cover": "https://i1.hdslb.com/bfs/archive/638fb88005b8569331837a7bd4defce116093b26.png"
+        },
+        {
+          "bvid": "BV1yb411G7bo",
+          "title": "北京大学 量子力学 全58讲 主讲-田光善 视频教程",
+          "author": "拉马努氢",
+          "play": 1868302,
+          "duration": "3189:16",
+          "cover": "https://i0.hdslb.com/bfs/archive/94ce4a3edf0618a050fa01a906c811ca29f34767.jpg"
+        },
+        {
+          "bvid": "BV1eD4y1t7Up",
+          "title": "清华大学 现代量子力学 庄鹏飞老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 99044,
+          "duration": "1499:45",
+          "cover": "https://i0.hdslb.com/bfs/archive/d2f4cebaaa336c87e2c8797d9804c98578710a11.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/statistical-mechanics": {
+      "name": "热力学与统计物理",
+      "subject": "physics",
+      "query": "热力学与统计物理",
+      "videos": [
+        {
+          "bvid": "BV1Mr4y1m7mV",
+          "title": "热力学与统计物理",
+          "author": "吉他钢琴都行",
+          "play": 448437,
+          "duration": "2578:16",
+          "cover": "https://i1.hdslb.com/bfs/archive/9b0a2369978fa23cf640e6084f2f39a8650bb86c.png"
+        },
+        {
+          "bvid": "BV1P4411R7md",
+          "title": "热力学与统计物理（复旦大学）",
+          "author": "荷花荡的海盐柠檬",
+          "play": 322315,
+          "duration": "3567:50",
+          "cover": "https://i2.hdslb.com/bfs/archive/fcb0c942753d4ffdc66e25ab2fee6e4b4bca4b0a.jpg"
+        },
+        {
+          "bvid": "BV1Bb4y1N7pg",
+          "title": "热力学与统计物理（热统）汪志诚版 课后习题视频讲解",
+          "author": "尘缘漫漫",
+          "play": 154572,
+          "duration": "734:32",
+          "cover": "https://i2.hdslb.com/bfs/archive/5b1caae3e379365ede6de3d728c041b5f23147ce.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%83%AD%E5%8A%9B%E5%AD%A6%E4%B8%8E%E7%BB%9F%E8%AE%A1%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/atomic-physics": {
+      "name": "原子物理学",
+      "subject": "physics",
+      "query": "原子物理学",
+      "videos": [
+        {
+          "bvid": "BV15p411o7Du",
+          "title": "【物理】原子物理学 复旦大学 封东来等主讲",
+          "author": "谢谢谢同学鸭",
+          "play": 418926,
+          "duration": "1064:2",
+          "cover": "https://i1.hdslb.com/bfs/archive/4f4e7f7c35245d604b8257b521fc1704320ea0ff.jpg"
+        },
+        {
+          "bvid": "BV1B7411g7cn",
+          "title": "杭州师范大学 原子物理学（褚圣麟版） 毛鸿54课时",
+          "author": "测试云平台",
+          "play": 251628,
+          "duration": "551:12",
+          "cover": "https://i2.hdslb.com/bfs/archive/f4048855a13fac551acf6fac67995afd250521f5.jpg"
+        },
+        {
+          "bvid": "BV1sZ4y1A7Yo",
+          "title": "《原子物理学》网课 俞开智老师 自学用",
+          "author": "Hasla",
+          "play": 215502,
+          "duration": "714:39",
+          "cover": "https://i1.hdslb.com/bfs/archive/2f52a3290f0796065f8cf7b87131027136a683a2.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8E%9F%E5%AD%90%E7%89%A9%E7%90%86%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/mathematical-physics-methods": {
+      "name": "数学物理方法",
+      "subject": "physics",
+      "query": "数学物理方法",
+      "videos": [
+        {
+          "bvid": "BV1Kj411v7jx",
+          "title": "数学物理方法（武汉大学）周国全老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 335813,
+          "duration": "3790:18",
+          "cover": "https://i0.hdslb.com/bfs/archive/c1d2f49518cccc33191e877b89f309d2f0ce5e3a.jpg"
+        },
+        {
+          "bvid": "BV1ab411u7By",
+          "title": "【数学】数学物理方法 武汉大学 周国全主讲（纯板书）",
+          "author": "谢谢谢同学鸭",
+          "play": 1631609,
+          "duration": "3790:11",
+          "cover": "https://i1.hdslb.com/bfs/archive/eae32fc6a7c6ed6f2a96d25d826b62fe0eddae65.jpg"
+        },
+        {
+          "bvid": "BV1ey4y1K7Yg",
+          "title": "数学物理方法 （全合集）",
+          "author": "上大老姜",
+          "play": 1589968,
+          "duration": "930:7",
+          "cover": "https://i1.hdslb.com/bfs/archive/fbb2455283a9dd40de0838ff97dbf16cffa53372.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%AD%A6%E7%89%A9%E7%90%86%E6%96%B9%E6%B3%95",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/solid-state-physics": {
+      "name": "固体物理",
+      "subject": "physics",
+      "query": "固体物理",
+      "videos": [
+        {
+          "bvid": "BV1zE411X7tg",
+          "title": "【公开课】简明固体物理 - 国防科技大学",
+          "author": "微电子与纳电子学",
+          "play": 390598,
+          "duration": "617:37",
+          "cover": "https://i0.hdslb.com/bfs/archive/7eafac0f51b0d5a550678fd33dc016753cc3cd41.jpg"
+        },
+        {
+          "bvid": "BV1dx411x7pC",
+          "title": "固体物理复旦大学车静光主讲",
+          "author": "月下唱离歌",
+          "play": 741857,
+          "duration": "2501:12",
+          "cover": "https://i0.hdslb.com/bfs/archive/fd5969a40120c457e9143d8ab148e203a05b5214.png"
+        },
+        {
+          "bvid": "BV1yi4y1h7Cn",
+          "title": "《固体物理》——课程实录",
+          "author": "兰大范老师",
+          "play": 517197,
+          "duration": "3000:24",
+          "cover": "https://i1.hdslb.com/bfs/archive/c404a5bc0c2fa3ef1210447b58a17f298b69f123.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%9B%BA%E4%BD%93%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/computational-physics": {
+      "name": "计算物理",
+      "subject": "physics",
+      "query": "计算物理",
+      "videos": [
+        {
+          "bvid": "BV13t411z7oc",
+          "title": "计算物理（彭芳麟版）",
+          "author": "高山流水就看看吧",
+          "play": 56549,
+          "duration": "1482:13",
+          "cover": "https://i1.hdslb.com/bfs/archive/b6bd08cb999fc1ab52fd6a36e8c73dd00817bbf4.jpg"
+        },
+        {
+          "bvid": "BV15Z4y1U79t",
+          "title": "北京师范大学 - 计算物理基础（国家级精品课）",
+          "author": "五味666",
+          "play": 36181,
+          "duration": "1398:59",
+          "cover": "https://i2.hdslb.com/bfs/archive/e8bbc42badc19fe57a6f4dcbf8a35397487ee3fc.jpg"
+        },
+        {
+          "bvid": "BV1BD4y1Y7vw",
+          "title": "[福建师范大学]-计算物理-matlab代码（学生自制）",
+          "author": "丶说梦",
+          "play": 25029,
+          "duration": "184:27",
+          "cover": "https://i0.hdslb.com/bfs/archive/1c955ad14051f3f7d8ccc4623341f9c062c96718.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/physics-experiment": {
+      "name": "物理实验",
+      "subject": "physics",
+      "query": "物理实验",
+      "videos": [
+        {
+          "bvid": "BV14p4y1Y7kU",
+          "title": "大学物理实验讲解视频（真人版，非仿真实验）- 搬运自CAU",
+          "author": "AndyMahp",
+          "play": 292100,
+          "duration": "207:54",
+          "cover": "https://i2.hdslb.com/bfs/archive/1dfc14d7f3c3a08229d9cd0eb881cfa64b6fc781.png"
+        },
+        {
+          "bvid": "BV16h411s7PT",
+          "title": "西安理工大学《物理实验》",
+          "author": "情报总橘",
+          "play": 220121,
+          "duration": "395:4",
+          "cover": "https://i0.hdslb.com/bfs/archive/a429ff37445c78f1eacac3827060481730c58709.png"
+        },
+        {
+          "bvid": "BV1mHHke5EBB",
+          "title": "卡西欧fx-999CN CW计算器在大学物理实验数据处理中的应用案例",
+          "author": "卡西欧电子教育",
+          "play": 3007,
+          "duration": "26:52",
+          "cover": "https://i2.hdslb.com/bfs/archive/0b24ecb93d227c96c343f0205e97ecc649c3e32e.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/modern-physics-experiment": {
+      "name": "近代物理实验",
+      "subject": "physics",
+      "query": "近代物理实验",
+      "videos": [
+        {
+          "bvid": "BV1Jk4y197RD",
+          "title": "大学近代物理实验-光拍频法测光速（自存）",
+          "author": "引力弹工",
+          "play": 10970,
+          "duration": "8:30",
+          "cover": "https://i1.hdslb.com/bfs/archive/a1b76efa9cd166c9bdff8da20809109d97d98fc5.jpg"
+        },
+        {
+          "bvid": "BV1JP4y1o7BH",
+          "title": "近代物理实验_复旦大学_主讲-乐永康 53讲",
+          "author": "口袋有冰糖",
+          "play": 6303,
+          "duration": "852:31",
+          "cover": "https://i1.hdslb.com/bfs/archive/6c93267804246165aad00c380ab1b1af6e9b4063.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%BF%91%E4%BB%A3%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/astrophysics": {
+      "name": "天体物理",
+      "subject": "physics",
+      "query": "天体物理",
+      "videos": [
+        {
+          "bvid": "BV1SG411Y7xV",
+          "title": "科研 Vlog | infp 天体物理学家的成长日记 成了成了成了开心激动！！",
+          "author": "狐狸骑着萨摩耶",
+          "play": 575182,
+          "duration": "1:57",
+          "cover": "https://i0.hdslb.com/bfs/archive/cc5cc802350e6a389e7b80436a42f2809f7d94a2.jpg"
+        },
+        {
+          "bvid": "BV1W64y1X7qt",
+          "title": "【北大课程录像】天体物理学 徐仁新（全22p）",
+          "author": "鲍里斯-",
+          "play": 151284,
+          "duration": "2408:56",
+          "cover": "https://i1.hdslb.com/bfs/archive/9d0abdc80c2544a495866474e31f21f1cf49c67e.jpg"
+        },
+        {
+          "bvid": "BV1Zy4y197Cf",
+          "title": "中国科学技术大学 - 天体物理概论（国家级精品课）",
+          "author": "五味666",
+          "play": 73707,
+          "duration": "1397:32",
+          "cover": "https://i1.hdslb.com/bfs/archive/ec862e36d1c837c88ab5223b320ded769117cce5.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%A4%A9%E4%BD%93%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/general-relativity": {
+      "name": "广义相对论",
+      "subject": "physics",
+      "query": "广义相对论",
+      "videos": [
+        {
+          "bvid": "BV1bZ4y1o79M",
+          "title": "北京师范大学 广义相对论基础 赵峥老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 175656,
+          "duration": "2722:43",
+          "cover": "https://i2.hdslb.com/bfs/archive/4252547cde5bdb01de6d68b553764be8dfb91890.jpg"
+        },
+        {
+          "bvid": "BV14U4y1r73v",
+          "title": "高等广义相对论 梁灿彬老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 164924,
+          "duration": "4447:24",
+          "cover": "https://i2.hdslb.com/bfs/archive/1dbb2fc9e817275a11aa9a41339eab91a5efa772.jpg"
+        },
+        {
+          "bvid": "BV1oC4y1k7iT",
+          "title": "我们的上一秒去哪了？从狭义相对论到广义相对论，理解时间究竟是什么",
+          "author": "想象研究所",
+          "play": 8279809,
+          "duration": "24:46",
+          "cover": "https://i2.hdslb.com/bfs/archive/7a4b7b715f4f2650d4b0a4ed5759979b905238f9.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%B9%BF%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/particle-nuclear-physics": {
+      "name": "粒子物理与核物理",
+      "subject": "physics",
+      "query": "粒子物理与核物理",
+      "videos": [
+        {
+          "bvid": "BV1RbANeuEsK",
+          "title": "【北京大学】核物理与粒子物理导论（完整版共39集）",
+          "author": "Heisenberg岁月梦痕",
+          "play": 10212,
+          "duration": "1842:45",
+          "cover": "https://i1.hdslb.com/bfs/archive/f15d63828e226a4a2c218410b9676eb0644b2cd7.jpg"
+        },
+        {
+          "bvid": "BV1F22PBhEbb",
+          "title": "粒子物理",
+          "author": "大场论",
+          "play": 16240,
+          "duration": "2513:27",
+          "cover": "https://i2.hdslb.com/bfs/archive/58c8bf4518d934547e760438fb9d945ba98005a3.jpg"
+        },
+        {
+          "bvid": "BV1VC411a7jC",
+          "title": "丁肇中发现J粒子，引发粒子物理学的11月革命！",
+          "author": "返朴科普",
+          "play": 10033,
+          "duration": "6:47",
+          "cover": "https://i1.hdslb.com/bfs/archive/1f1eb5134c8388a007b24339db475944bf7c71c7.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%B2%92%E5%AD%90%E7%89%A9%E7%90%86%E4%B8%8E%E6%A0%B8%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/quantum-information": {
+      "name": "量子信息与量子计算",
+      "subject": "physics",
+      "query": "量子信息与量子计算",
+      "videos": [
+        {
+          "bvid": "BV1sW4y1h7UZ",
+          "title": "【兰兰的不自量力第二季】量子计算读书分享03：量子信息传输、通用量子门（这期麦炸 注意音量）",
+          "author": "没尾巴的兰兰",
+          "play": 27317,
+          "duration": "141:26",
+          "cover": "https://i2.hdslb.com/bfs/archive/6e424a59de493a5b9b96691f6992f1edcbf8f3e9.png"
+        },
+        {
+          "bvid": "BV1Z24y1X7b9",
+          "title": "量子计算与量子信息（山东大学王明强老师）",
+          "author": "山东大学数据科学",
+          "play": 21570,
+          "duration": "703:51",
+          "cover": "https://i1.hdslb.com/bfs/archive/ad1e40e9e72fab9a68e6f3be5cbeb35c0a06c30a.jpg"
+        },
+        {
+          "bvid": "BV1WE4m1d77S",
+          "title": "【量子计算与量子信息 15-859BB 2018】卡耐基梅隆—中英字幕",
+          "author": "常青藤中英字幕课程",
+          "play": 16075,
+          "duration": "2020:34",
+          "cover": "https://i0.hdslb.com/bfs/archive/0f04fb268ea1c652ade0dfeb0f9152e8aeaea0a7.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%87%8F%E5%AD%90%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%87%8F%E5%AD%90%E8%AE%A1%E7%AE%97",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/plasma-physics": {
+      "name": "等离子体物理",
+      "subject": "physics",
+      "query": "等离子体物理",
+      "videos": [
+        {
+          "bvid": "BV1U7411J7Ws",
+          "title": "清华大学 等离子体物理导论 全26讲 主讲-蒲以康 视频教程",
+          "author": "测试云平台",
+          "play": 27058,
+          "duration": "609:57",
+          "cover": "https://i1.hdslb.com/bfs/archive/eec5fff4f349da68285b5be04e88e864ae95fd46.jpg"
+        },
+        {
+          "bvid": "BV1gJ411h7zt",
+          "title": "【等离子体物理】 等离子体物理导论  主讲-蒲以康 【全26讲】",
+          "author": "是孤島也被海水擁抱",
+          "play": 15624,
+          "duration": "609:57",
+          "cover": "https://i1.hdslb.com/bfs/archive/0ddcbdfe44b48cda926942af10cf48b061291d8e.png"
+        },
+        {
+          "bvid": "BV1kT27BeE5n",
+          "title": "【本科大四·进阶】等离子体物理导论 Senior Plasma Physics · 18 讲完整版",
+          "author": "兴趣使然的现代人",
+          "play": 12405,
+          "duration": "156:54",
+          "cover": "https://i0.hdslb.com/bfs/archive/ff64cdede3c0ba635b7d3d25586ead6faf76e3a7.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%AD%89%E7%A6%BB%E5%AD%90%E4%BD%93%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/semiconductor-physics": {
+      "name": "半导体物理",
+      "subject": "physics",
+      "query": "半导体物理",
+      "videos": [
+        {
+          "bvid": "BV1R24y1f77o",
+          "title": "【补全】半导体物理 柴常春教授 西安电子科技大学",
+          "author": "期末不挂科全靠这个哔",
+          "play": 415144,
+          "duration": "1600:43",
+          "cover": "https://i0.hdslb.com/bfs/archive/a31a98a8a849133f711a460d924574cec2dc3270.png"
+        },
+        {
+          "bvid": "BV16p4y1D7aF",
+          "title": "【公开课】施敏 - 半导体元件物理 - 台湾交通大学（半导体器件物理/半导体物理与器件）",
+          "author": "微电子与纳电子学",
+          "play": 177886,
+          "duration": "496:12",
+          "cover": "https://i0.hdslb.com/bfs/archive/3509646c524870232ec963cc38842d2b53812727.jpg"
+        },
+        {
+          "bvid": "BV1fp4y1z7oF",
+          "title": "【物理】半导体物理 西安电子科技大学 柴常春等主讲",
+          "author": "谢谢谢同学鸭",
+          "play": 2268766,
+          "duration": "3529:16",
+          "cover": "https://i0.hdslb.com/bfs/archive/115267995c03dda3cd84d2277ae588fa3ad57769.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8D%8A%E5%AF%BC%E4%BD%93%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/inorganic": {
+      "name": "无机化学",
+      "subject": "chemistry",
+      "query": "无机化学",
+      "videos": [
+        {
+          "bvid": "BV12b411C7nW",
+          "title": "自用 《无机化学》吉林大学（全集163）",
+          "author": "阿bu爱学习",
+          "play": 5442568,
+          "duration": "3706:38",
+          "cover": "https://i2.hdslb.com/bfs/archive/08679c813ec148a6b4e8fe461f96377794c086ea.jpg"
+        },
+        {
+          "bvid": "BV1DayJYZEHb",
+          "title": "最新《无机化学》全集-上册  宋天佑 吉林大学",
+          "author": "幽径花开",
+          "play": 330057,
+          "duration": "1947:0",
+          "cover": "https://i2.hdslb.com/bfs/archive/2dafafdc4e7d8e2143c9a5fb40377cbefd21caa6.jpg"
+        },
+        {
+          "bvid": "BV1g54y147Za",
+          "title": "[无机化学]知识点全梳理",
+          "author": "BUCT化学学院学辅",
+          "play": 2021101,
+          "duration": "280:8",
+          "cover": "https://i2.hdslb.com/bfs/archive/73cff6be2864954f469e312d5a409e35d8260c55.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%97%A0%E6%9C%BA%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/physical-chem": {
+      "name": "物理化学",
+      "subject": "chemistry",
+      "query": "物理化学",
+      "videos": [
+        {
+          "bvid": "BV1Fm4y1q7uv",
+          "title": "【物理化学（上）】  国家精品课  天津大学    物理化学（上）   刘俊吉教授",
+          "author": "学研百宝箱",
+          "play": 198338,
+          "duration": "662:45",
+          "cover": "https://i1.hdslb.com/bfs/archive/3a58f81decd7669d5bd8f7fe15a02078ae9f0f42.png"
+        },
+        {
+          "bvid": "BV1dB4y1C7Su",
+          "title": "《物理化学》合集（上册）——天津大学第六版",
+          "author": "DFT球形兔",
+          "play": 3325577,
+          "duration": "1976:55",
+          "cover": "https://i1.hdslb.com/bfs/archive/9b2c279dcf2c6bac562426f524afe67ee3c14ab6.jpg"
+        },
+        {
+          "bvid": "BV1JT4y117CD",
+          "title": "【物理化学重点整理（上）】3小时理清知识体系，物化不蒙圈",
+          "author": "坤坤学长chem",
+          "play": 2651180,
+          "duration": "202:1",
+          "cover": "https://i1.hdslb.com/bfs/archive/a98a3d053938d6a6445aed4283928e974c64291c.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%89%A9%E7%90%86%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/general-chemistry": {
+      "name": "普通化学",
+      "subject": "chemistry",
+      "query": "普通化学",
+      "videos": [
+        {
+          "bvid": "BV1Cs41187Qd",
+          "title": "【北京大学】普通化学",
+          "author": "生命中国",
+          "play": 906115,
+          "duration": "1284:17",
+          "cover": "https://i1.hdslb.com/bfs/archive/90e815357f82d214b9cddfe79f6e9acc92f3c66f.jpg"
+        },
+        {
+          "bvid": "BV1R7411A76r",
+          "title": "桂林理工大学 普通化学（浙大版） 刘峥72课时",
+          "author": "测试云平台",
+          "play": 480808,
+          "duration": "2211:38",
+          "cover": "https://i0.hdslb.com/bfs/archive/52367bfe065e6df279de4120af7b385f6348ac5c.jpg"
+        },
+        {
+          "bvid": "BV1tCK1zGE6j",
+          "title": "【大学化学】3小时期末速成|普通化学期末复习|各版本教材均可用|绩满满",
+          "author": "绩满满",
+          "play": 2187719,
+          "duration": "197:19",
+          "cover": "https://i0.hdslb.com/bfs/archive/207c77df095216aac262d80ea7240087079b6037.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%99%AE%E9%80%9A%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/structural-chemistry": {
+      "name": "结构化学",
+      "subject": "chemistry",
+      "query": "结构化学",
+      "videos": [
+        {
+          "bvid": "BV1P7411w7tm",
+          "title": "南开大学《结构化学》 孙宏伟教授",
+          "author": "探规者",
+          "play": 1077743,
+          "duration": "2658:9",
+          "cover": "https://i2.hdslb.com/bfs/archive/cc17f4f75af56b6c089099e8cf644584de1c1a74.jpg"
+        },
+        {
+          "bvid": "BV1Z24y1X75P",
+          "title": "【结构化学】快速入门 轻松拿下考试重难点",
+          "author": "Real_Zag",
+          "play": 762746,
+          "duration": "271:12",
+          "cover": "https://i0.hdslb.com/bfs/archive/c0d6dea60c2f36e042ca4d3bfc68b00c0b581345.png"
+        },
+        {
+          "bvid": "BV1g7411B754",
+          "title": "北大结构化学基础（周公度5版） 朱月香42课时",
+          "author": "测试云平台",
+          "play": 164685,
+          "duration": "589:16",
+          "cover": "https://i2.hdslb.com/bfs/archive/c4874204f0dc41efa52fcaa1084b4d701197896e.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%BB%93%E6%9E%84%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/instrumental-analysis": {
+      "name": "仪器分析",
+      "subject": "chemistry",
+      "query": "仪器分析",
+      "videos": [
+        {
+          "bvid": "BV1J441127LX",
+          "title": "清华大学-仪器分析（国家级精品课）",
+          "author": "五味666",
+          "play": 1108118,
+          "duration": "3375:10",
+          "cover": "https://i1.hdslb.com/bfs/archive/f9b86ee22abc123bb895a8fd141386f5ad066c85.jpg"
+        },
+        {
+          "bvid": "BV1xP411M7zd",
+          "title": "【仪器分析重点整理】光谱分析法概述",
+          "author": "坤坤学长chem",
+          "play": 382048,
+          "duration": "2:55",
+          "cover": "https://i2.hdslb.com/bfs/archive/a59b9f0be98cff5b712c9ab7dd027ecba2791cd6.jpg"
+        },
+        {
+          "bvid": "BV1qW411U7Qg",
+          "title": "北京化工大学仪器分析",
+          "author": "alikguq",
+          "play": 292797,
+          "duration": "2206:22",
+          "cover": "https://i2.hdslb.com/bfs/archive/d3c0350465dff13672b8f26ffa5b5c2ea35f340a.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E4%BB%AA%E5%99%A8%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/polymer-chemistry": {
+      "name": "高分子化学",
+      "subject": "chemistry",
+      "query": "高分子化学",
+      "videos": [
+        {
+          "bvid": "BV1cUPizcEP6",
+          "title": "高分子化学【潘祖仁版】【浙江大学】【全60讲】【国家级精品课】",
+          "author": "爱学习的小刚子",
+          "play": 89584,
+          "duration": "630:45",
+          "cover": "https://i1.hdslb.com/bfs/archive/cb2d0ee9ea55d7c48e99467ccca47f75c624b454.jpg"
+        },
+        {
+          "bvid": "BV19W411B7Be",
+          "title": "高分子化学",
+          "author": "bili_787501",
+          "play": 387146,
+          "duration": "944:16",
+          "cover": "https://i2.hdslb.com/bfs/archive/4e9e800a3e38ebf659352fc23ad562c5f9f72df3.jpg"
+        },
+        {
+          "bvid": "BV1xE41127tg",
+          "title": "高分子化学-潘祖仁版",
+          "author": "dragonUp",
+          "play": 319903,
+          "duration": "1026:53",
+          "cover": "https://i2.hdslb.com/bfs/archive/4cd34c3610b07a273e61be2fa5aeb4253c13319f.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E5%88%86%E5%AD%90%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/polymer-physics": {
+      "name": "高分子物理",
+      "subject": "chemistry",
+      "query": "高分子物理",
+      "videos": [
+        {
+          "bvid": "BV1yg411B7q1",
+          "title": "【浙江大学】高分子物理（全47讲）徐君庭",
+          "author": "iMuseums",
+          "play": 42279,
+          "duration": "1973:56",
+          "cover": "https://i0.hdslb.com/bfs/archive/60a24f7d8c00f423ccb2c672710d7f91bb45cbf0.png"
+        },
+        {
+          "bvid": "BV174411N7vS",
+          "title": "华东理工大学-高分子物理-徐世爱",
+          "author": "小星星的笔记",
+          "play": 213612,
+          "duration": "2187:5",
+          "cover": "https://i2.hdslb.com/bfs/archive/79b9b661dbd93b4afa919e38f581f295f073717b.jpg"
+        },
+        {
+          "bvid": "BV1Qx411S7hQ",
+          "title": "北京化工大学高分子物理公开课--励航泉教授",
+          "author": "BambooM87",
+          "play": 19360,
+          "duration": "1715:28",
+          "cover": "https://i0.hdslb.com/bfs/archive/0fbf05504ab3053104c9314e79358effafbf44ee.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E5%88%86%E5%AD%90%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/biochemistry": {
+      "name": "生物化学",
+      "subject": "chemistry",
+      "query": "生物化学",
+      "videos": [
+        {
+          "bvid": "BV1ju4m1A7fz",
+          "title": "【已完结】求臻张小万生物化学考研零基础课程 适用于全部教材 只学重点！",
+          "author": "生物求臻菌",
+          "play": 891457,
+          "duration": "1225:33",
+          "cover": "https://i1.hdslb.com/bfs/archive/c44a13cc9d725d57b73cb4fec070871fdba7ae3f.jpg"
+        },
+        {
+          "bvid": "BV1zjpLeoEDh",
+          "title": "【已完结】27生物化学高分笔记进阶-求臻张小万-朱圣庚-王镜岩-杨荣武-张冬梅-杨广笑-考研生物化学与分子生物学",
+          "author": "生物求臻菌",
+          "play": 4542067,
+          "duration": "2391:46",
+          "cover": "https://i1.hdslb.com/bfs/archive/e3c2f268e2be64267da282bd61d73138c6cc89ac.png"
+        },
+        {
+          "bvid": "BV1hE411v77N",
+          "title": "【生物化学】刘老师",
+          "author": "橘子味儿的1988",
+          "play": 1734365,
+          "duration": "727:48",
+          "cover": "https://i1.hdslb.com/bfs/archive/f1361a55dfe3de6445184d641f6df963157e0ac6.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%94%9F%E7%89%A9%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/chemical-engineering-basics": {
+      "name": "化工基础",
+      "subject": "chemistry",
+      "query": "化工基础",
+      "videos": [
+        {
+          "bvid": "BV1uZ4y1D7ce",
+          "title": "精馏（化学化工基础）",
+          "author": "我妻虎酱",
+          "play": 31375,
+          "duration": "55:51",
+          "cover": "https://i2.hdslb.com/bfs/archive/41436f16d54643c27d3cfdf37f6de00b96d84e65.jpg"
+        },
+        {
+          "bvid": "BV1ts4y1j7Zs",
+          "title": "化工基础复习",
+          "author": "猫喵猫喵aow",
+          "play": 19056,
+          "duration": "136:34",
+          "cover": "https://i0.hdslb.com/bfs/archive/6eb31d45f758754832435d2ab3635576cdd53950.jpg"
+        },
+        {
+          "bvid": "BV1JY411B7WA",
+          "title": "1.化工基础第四版上册绪论1",
+          "author": "可爱虎斑",
+          "play": 9582,
+          "duration": "107:38",
+          "cover": "https://i1.hdslb.com/bfs/archive/6e66cc40ca6dd1f4f7240c71165e1ca0fe57ce4c.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8C%96%E5%B7%A5%E5%9F%BA%E7%A1%80",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/computational-chemistry": {
+      "name": "计算化学",
+      "subject": "chemistry",
+      "query": "计算化学",
+      "videos": [
+        {
+          "bvid": "BV1Ts411J79A",
+          "title": "【教程】计算化学（明尼苏达大学 Christopher J. Cramer 教授）（生肉）",
+          "author": "JairYeu",
+          "play": 44302,
+          "duration": "1000:34",
+          "cover": "https://i2.hdslb.com/bfs/archive/5e2d6819bd2f0ed9cb17977dde512a546938ff47.jpg"
+        },
+        {
+          "bvid": "BV1pFd6YhECa",
+          "title": "一个视频全面了解计算化学",
+          "author": "碘到为酯",
+          "play": 48735,
+          "duration": "30:2",
+          "cover": "https://i1.hdslb.com/bfs/archive/5dcc5c935cbb97884f93bb4b9aff06a6d1d7a4f8.jpg"
+        },
+        {
+          "bvid": "BV1FE411H7CL",
+          "title": "北京化工大学-计算化学（国家级精品课）",
+          "author": "五味666",
+          "play": 44180,
+          "duration": "1251:39",
+          "cover": "https://i0.hdslb.com/bfs/archive/6fafc134079c5fb22d71b35f1333d3b1e71e9de7.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/materials-chemistry": {
+      "name": "材料化学",
+      "subject": "chemistry",
+      "query": "材料化学",
+      "videos": [
+        {
+          "bvid": "BV15S4y1J7ie",
+          "title": "用亲身经历为你走“四大天坑”专业！从材料化学（本科），到环境科学与工程（硕士），即将到生物学（博士）。基础学科，学科基础，每一次破圈都是一次蜕变，感谢每一次经历",
+          "author": "三木PhDs",
+          "play": 48356,
+          "duration": "7:15",
+          "cover": "https://i0.hdslb.com/bfs/archive/626bedfdad4d1d98abef19c03e2bbef9340f5fe3.jpg"
+        },
+        {
+          "bvid": "BV1it411q7WP",
+          "title": "【材料】材料化学·北京师范大学·李奇、陈光巨主讲",
+          "author": "吕小冬Aluminium",
+          "play": 76867,
+          "duration": "2086:55",
+          "cover": "https://i1.hdslb.com/bfs/archive/01082276f542f3036e9d650975fddb1d059b9bc0.png"
+        },
+        {
+          "bvid": "BV1EE4m1d7vk",
+          "title": "【材料化学】免费！2小时快速突击，划重点期末考试速成课不挂科(配套课件+考点题库+答案解析)",
+          "author": "高顿绩优",
+          "play": 31589,
+          "duration": "40:17",
+          "cover": "https://i2.hdslb.com/bfs/archive/431fcf63cd75890bd0817daa308311815354f2ed.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%9D%90%E6%96%99%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/environmental-chemistry": {
+      "name": "环境化学",
+      "subject": "chemistry",
+      "query": "环境化学",
+      "videos": [
+        {
+          "bvid": "BV1BS4y1Y7zf",
+          "title": "环硕教育——戴树桂第二版《环境化学》教材精讲（28新）（平平老师）",
+          "author": "环硕教育",
+          "play": 61681,
+          "duration": "63:0",
+          "cover": "https://i1.hdslb.com/bfs/archive/6d706559aff7afd27218838d27bebd1a22d2090e.jpg"
+        },
+        {
+          "bvid": "BV1Yx411r7su",
+          "title": "环境化学",
+          "author": "x1j2y3",
+          "play": 177607,
+          "duration": "1400:55",
+          "cover": "https://i2.hdslb.com/bfs/archive/5c664a56a0230e9a87aaab3d92d8f0ca41efa219.jpg"
+        },
+        {
+          "bvid": "BV1d4411Z7cs",
+          "title": "南开大学 环境化学 主讲-孙红文.马小东",
+          "author": "Vernon_S",
+          "play": 65605,
+          "duration": "1400:46",
+          "cover": "https://i1.hdslb.com/bfs/archive/e43ddeef7c522738124de6cf0b51b3215fbb1fdf.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%8E%AF%E5%A2%83%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/chemical-experiments": {
+      "name": "化学实验",
+      "subject": "chemistry",
+      "query": "化学实验",
+      "videos": [
+        {
+          "bvid": "BV1UZ4y1j7Nd",
+          "title": "【考研复试】大学化学实验-北京化工大学",
+          "author": "工地锁螺丝",
+          "play": 180764,
+          "duration": "917:42",
+          "cover": "https://i0.hdslb.com/bfs/archive/6973f5f562aec94dab41af49a988b3c504346f2d.png"
+        },
+        {
+          "bvid": "BV17kCFzoE2x",
+          "title": "化学实验大题可视化邪修讲解和做题技巧分析，快速提分",
+          "author": "大肥鱼数理",
+          "play": 59390,
+          "duration": "7:23",
+          "cover": "https://i2.hdslb.com/bfs/archive/76c6e3b53b278373c0e1082d33ea7a30e0bc8be8.jpg"
+        },
+        {
+          "bvid": "BV1qi4y1s78J",
+          "title": "大学有机化学实验——从茶叶中提取咖啡因",
+          "author": "万缕清风拂过",
+          "play": 24833,
+          "duration": "10:19",
+          "cover": "https://i2.hdslb.com/bfs/archive/18c393109e07735d4619af7516ea61e8e207f501.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8C%96%E5%AD%A6%E5%AE%9E%E9%AA%8C",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/computer-organization": {
+      "name": "计算机组成原理",
+      "subject": "cs",
+      "query": "计算机组成原理",
+      "videos": [
+        {
+          "bvid": "BV1ps4y1d73V",
+          "title": "王道计算机考研 计算机组成原理",
+          "author": "王道计算机教育",
+          "play": 19275936,
+          "duration": "2047:43",
+          "cover": "https://i2.hdslb.com/bfs/archive/6c8b11c80e44f2880356d9137f84c844bbbbe323.jpg"
+        },
+        {
+          "bvid": "BV1t4411e7LH",
+          "title": "计算机组成原理（哈工大刘宏伟）135讲（全）高清",
+          "author": "FCCJK",
+          "play": 3617293,
+          "duration": "1974:6",
+          "cover": "https://i0.hdslb.com/bfs/archive/6a72d9dd44991f27f62efb7b4f9a3d913a735e4c.jpg"
+        },
+        {
+          "bvid": "BV1qG41197E4",
+          "title": "计算机组成原理微课堂",
+          "author": "湖科大教书匠",
+          "play": 3451643,
+          "duration": "2092:56",
+          "cover": "https://i2.hdslb.com/bfs/archive/8f05d7a91200478f189d890c7877ea1f6f6ffac8.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/data-structures": {
+      "name": "数据结构",
+      "subject": "cs",
+      "query": "数据结构",
+      "videos": [
+        {
+          "bvid": "BV1b7411N798",
+          "title": "王道计算机考研 数据结构",
+          "author": "王道计算机教育",
+          "play": 32153682,
+          "duration": "1839:42",
+          "cover": "https://i1.hdslb.com/bfs/archive/c5e46f7c2aeac9860bb99a0ed4d9607a0039bea9.jpg"
+        },
+        {
+          "bvid": "BV1nJ411V7bd",
+          "title": "数据结构与算法基础（青岛大学-王卓）",
+          "author": "87师兄",
+          "play": 16811492,
+          "duration": "2431:9",
+          "cover": "https://i0.hdslb.com/bfs/archive/6a70d32be5d410f657598f3e7bfbcc864ae14a9f.jpg"
+        },
+        {
+          "bvid": "BV1Fv4y1f7T1",
+          "title": "【强烈推荐】深入浅出数据结构 - 顶尖程序员图文讲解 - UP主翻译校对 (已完结)",
+          "author": "计算机与移动通信",
+          "play": 1355653,
+          "duration": "586:22",
+          "cover": "https://i1.hdslb.com/bfs/archive/33064ac6a2e249f48bd8a6d1a8818582b95564a6.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/discrete-math": {
+      "name": "离散数学",
+      "subject": "cs",
+      "query": "离散数学",
+      "videos": [
+        {
+          "bvid": "BV1d7411v7zu",
+          "title": "离散数学 东北大学（全69讲）",
+          "author": "古维京掌管希腊的神",
+          "play": 4708042,
+          "duration": "1361:26",
+          "cover": "https://i2.hdslb.com/bfs/archive/0c85c3cff126fa5c6d1409174037e632770afdda.jpg"
+        },
+        {
+          "bvid": "BV1BW411n7gw",
+          "title": "离散数学（全）-北京大学",
+          "author": "技术补完计划",
+          "play": 1694345,
+          "duration": "5327:34",
+          "cover": "https://i1.hdslb.com/bfs/archive/e0724c27c58641375111b688199d2f1525e4d2fa.png"
+        },
+        {
+          "bvid": "BV1Vc411X7nr",
+          "title": "离散数学第二版屈婉玲-主讲老师温柔讲解",
+          "author": "kent鹏",
+          "play": 942128,
+          "duration": "1477:18",
+          "cover": "https://i2.hdslb.com/bfs/archive/cf83f23c1b1787eda06c8d5b3237903c07c7812f.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%A6%BB%E6%95%A3%E6%95%B0%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/algorithm-design": {
+      "name": "算法设计与分析",
+      "subject": "cs",
+      "query": "算法设计与分析",
+      "videos": [
+        {
+          "bvid": "BV1Ls411W7PB",
+          "title": "【北大公开课】  算法设计与分析 屈婉玲教授 （76p）",
+          "author": "AltinaOfficial",
+          "play": 1321470,
+          "duration": "987:42",
+          "cover": "https://i0.hdslb.com/bfs/archive/8eda86eebb8506f2f076ad7477c7793e3f976f21.jpg"
+        },
+        {
+          "bvid": "BV18X4y1k74c",
+          "title": "算法设计与分析MOOC-青岛大学-张公敬教授",
+          "author": "算法设计与分析张老师",
+          "play": 747305,
+          "duration": "1484:53",
+          "cover": "https://i2.hdslb.com/bfs/archive/50e35bbf944a131bceaa29f2beb47c37abf204b6.jpg"
+        },
+        {
+          "bvid": "BV1TC4y1W7wC",
+          "title": "算法设计与分析【北京航空航天大学】",
+          "author": "听遍卡布演唱会",
+          "play": 407325,
+          "duration": "699:39",
+          "cover": "https://i2.hdslb.com/bfs/archive/7b5ab1ffc942a6c2d7fead98a75ecaf9b00c12b2.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%AE%97%E6%B3%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/digital-logic": {
+      "name": "数字逻辑",
+      "subject": "cs",
+      "query": "数字逻辑",
+      "videos": [
+        {
+          "bvid": "BV1A3411z7Mf",
+          "title": "《数字电子技术/数字逻辑电路》上集-- 零基础、保姆级",
+          "author": "灿出品",
+          "play": 4743032,
+          "duration": "1687:16",
+          "cover": "https://i0.hdslb.com/bfs/archive/25797b3b4645a73201e9e56e36adf23cb1884769.png"
+        },
+        {
+          "bvid": "BV1ZV411E7W5",
+          "title": "数电/数字电子技术基础/数字逻辑电路/数字电路",
+          "author": "新手小牛",
+          "play": 2754273,
+          "duration": "2678:21",
+          "cover": "https://i2.hdslb.com/bfs/archive/1f8d12b3401f9e40f6f8818dc20c31944b843f3a.jpg"
+        },
+        {
+          "bvid": "BV1H54y1k7kM",
+          "title": "《数字逻辑电路》速成课",
+          "author": "多多の知识贩卖机",
+          "play": 1881134,
+          "duration": "615:5",
+          "cover": "https://i1.hdslb.com/bfs/archive/d4f766bc6f9f27286be8d6c230bc152581cf2386.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/database-systems": {
+      "name": "数据库系统",
+      "subject": "cs",
+      "query": "数据库系统",
+      "videos": [
+        {
+          "bvid": "BV1rN411f7Ef",
+          "title": "【数据库系统】卡耐基梅隆大学公开课（中英双语字幕）",
+          "author": "荟呀荟学习",
+          "play": 67873,
+          "duration": "1948:44",
+          "cover": "https://i0.hdslb.com/bfs/archive/56d63e6ec062c657ede17e6784f55007acf0aa13.jpg"
+        },
+        {
+          "bvid": "BV1W3411y7dw",
+          "title": "【自用】数据库系统概论学习",
+          "author": "且十六",
+          "play": 3751208,
+          "duration": "2756:58",
+          "cover": "https://i1.hdslb.com/bfs/archive/2bee3ea8cb3f6d9b42197083077ad3c47380d5d9.png"
+        },
+        {
+          "bvid": "BV1p1NoeTE89",
+          "title": "中国人民大学 王珊 数据库系统概论（第6版）课程视频",
+          "author": "学数学的kkZhou",
+          "play": 342207,
+          "duration": "746:0",
+          "cover": "https://i1.hdslb.com/bfs/archive/2c33505345bfc0d6278a57225b6a70efd15ecdfb.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/compilers": {
+      "name": "编译原理",
+      "subject": "cs",
+      "query": "编译原理",
+      "videos": [
+        {
+          "bvid": "BV1dL4y1H7T8",
+          "title": "【编译原理】哈工大公开课（高清版）",
+          "author": "荟呀荟学习",
+          "play": 951703,
+          "duration": "889:45",
+          "cover": "https://i2.hdslb.com/bfs/archive/97b6ad5c3602b3c52dfa16d1007acb1c12e459d3.jpg"
+        },
+        {
+          "bvid": "BV1FQ4y1r7ub",
+          "title": "【编译原理】期末复习 零基础自学",
+          "author": "轶知",
+          "play": 1420142,
+          "duration": "646:28",
+          "cover": "https://i1.hdslb.com/bfs/archive/d44d66f199f294f89ef57109d4a7e60751298e43.png"
+        },
+        {
+          "bvid": "BV11t411V74n",
+          "title": "国防科技大学-编译原理（国家级精品课）高清流畅",
+          "author": "五味666",
+          "play": 430117,
+          "duration": "2520:24",
+          "cover": "https://i0.hdslb.com/bfs/archive/c7ca30c9854cb217fc0b40b24a0b266d4d770ecd.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/software-engineering": {
+      "name": "软件工程",
+      "subject": "cs",
+      "query": "软件工程",
+      "videos": [
+        {
+          "bvid": "BV1Vt411V72G",
+          "title": "北京大学-软件工程（国家级精品课）课堂录播–孙艳春老师",
+          "author": "五味666",
+          "play": 444976,
+          "duration": "2314:52",
+          "cover": "https://i0.hdslb.com/bfs/archive/574f743c3b3eb1e64d6448d3f315a6dbc9739efd.jpg"
+        },
+        {
+          "bvid": "BV1G54y1H7WD",
+          "title": "【软件工程】软件工程期末试卷习题课讲解！！  #绩满满#复试调剂可用",
+          "author": "绩满满",
+          "play": 227691,
+          "duration": "61:5",
+          "cover": "https://i2.hdslb.com/bfs/archive/8aee644690fa51219933657b5657a62b2f267ae2.jpg"
+        },
+        {
+          "bvid": "BV1sgeuzTECT",
+          "title": "软件工程大一新生入学规划？985毕业学长经验之谈",
+          "author": "赤川鹤鸣_Channel",
+          "play": 138369,
+          "duration": "12:57",
+          "cover": "https://i1.hdslb.com/bfs/archive/bb9ab9872c7b1b2af4222cdab043fa8bde14d9c4.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/computer-graphics": {
+      "name": "计算机图形学",
+      "subject": "cs",
+      "query": "计算机图形学",
+      "videos": [
+        {
+          "bvid": "BV1V7411k74z",
+          "title": "【华中科技大学】计算机图形学 #万琳教授",
+          "author": "逆风微笑的代码狗",
+          "play": 41502,
+          "duration": "736:23",
+          "cover": "https://i1.hdslb.com/bfs/archive/67fcf3250bafc1c23b83df76537744730414b2b1.jpg"
+        },
+        {
+          "bvid": "BV1X7411F744",
+          "title": "GAMES101-现代计算机图形学入门-闫令琪",
+          "author": "GAMES-Webinar",
+          "play": 3883053,
+          "duration": "1682:34",
+          "cover": "https://i1.hdslb.com/bfs/archive/b0c9a3c1b59fbdc8a9aafd23615c3bb24a11bef5.jpg"
+        },
+        {
+          "bvid": "BV13441127CH",
+          "title": "清华大学-计算机图形学基础（国家级精品课）",
+          "author": "五味666",
+          "play": 306363,
+          "duration": "1082:0",
+          "cover": "https://i1.hdslb.com/bfs/archive/64a790a53718be045d14e4b702b275a9e33ca9cc.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/artificial-intelligence": {
+      "name": "人工智能导论",
+      "subject": "cs",
+      "query": "人工智能导论",
+      "videos": [
+        {
+          "bvid": "BV1M24y1x7mM",
+          "title": "人工智能导论（全集）",
+          "author": "复旦DISC魏忠钰",
+          "play": 291472,
+          "duration": "956:31",
+          "cover": "https://i2.hdslb.com/bfs/archive/47309bff2000c14c4e9c434561500e49f59ffc1b.png"
+        },
+        {
+          "bvid": "BV11i4y1K7Np",
+          "title": "《人工智能导论》好怀念的一门课，终于有在线版本了！哈工大赵铁军教授亲授！版权由赵铁军所属大学所有，仅供读者学习使用。如有引用，需注明出处。",
+          "author": "墨哥的成长之路",
+          "play": 129176,
+          "duration": "1289:13",
+          "cover": "https://i1.hdslb.com/bfs/archive/6f4903eb88b5df12a585c46d099d0504ec408674.jpg"
+        },
+        {
+          "bvid": "BV1SB4y1z7KH",
+          "title": "人工智能导论",
+          "author": "牵着小怪兽",
+          "play": 67928,
+          "duration": "320:3",
+          "cover": "https://i0.hdslb.com/bfs/archive/4aea475c698be285caa87b7564db1f3dd74544f4.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%AF%BC%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/machine-learning": {
+      "name": "机器学习",
+      "subject": "cs",
+      "query": "机器学习",
+      "videos": [
+        {
+          "bvid": "BV1owrpYKEtP",
+          "title": "【官方中英】2025年公认最好的【吴恩达机器学习课程】附课件、代码及实战项目！！！--人工智能/机器学习/深度学习",
+          "author": "吴恩达AI_AndrewNg",
+          "play": 4935936,
+          "duration": "1384:56",
+          "cover": "https://i0.hdslb.com/bfs/archive/3324ad7f3396ea7a8e363ae05b708ee3d3260436.jpg"
+        },
+        {
+          "bvid": "BV1Fzszz4Ek7",
+          "title": "黑马程序员AI大模型必备《机器学习》全套视频教程，从算法到实战项目，覆盖KNN算法、线性回归、逻辑回归、决策树、集成学习、KMeans算法、数据挖掘等",
+          "author": "黑马程序员",
+          "play": 1918515,
+          "duration": "2809:53",
+          "cover": "https://i2.hdslb.com/bfs/archive/c68ea689a9b0d3a3a0fc0fd75b61c2527b9c8273.jpg"
+        },
+        {
+          "bvid": "BV17J411C7zZ",
+          "title": "【一起啃书】机器学习西瓜书白话解读",
+          "author": "致敬大神",
+          "play": 1732767,
+          "duration": "790:47",
+          "cover": "https://i2.hdslb.com/bfs/archive/bfc2b7b0def91541903140bc532a16d9af8eebd7.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/theory-of-computation": {
+      "name": "计算理论",
+      "subject": "cs",
+      "query": "计算理论",
+      "videos": [
+        {
+          "bvid": "BV1qL411s7mr",
+          "title": "【MIT18.404】计算理论基础(完结)—理论研究或算法应用的基础课",
+          "author": "北大李斌老师",
+          "play": 55889,
+          "duration": "1938:35",
+          "cover": "https://i2.hdslb.com/bfs/archive/a4b281ef81edc9cac5e09a88676580cdf90d0c0b.png"
+        },
+        {
+          "bvid": "BV1g84y1a7We",
+          "title": "东北大学-计算理论",
+          "author": "鉴定为楠宝宝脑袋",
+          "play": 28064,
+          "duration": "1705:2",
+          "cover": "https://i2.hdslb.com/bfs/archive/d929ec57f32264ff0921ef84865d2afb79c0a83a.png"
+        },
+        {
+          "bvid": "BV1ZU4y147jZ",
+          "title": "【东大|计算理论】计算理论做题指南",
+          "author": "上交SoyoRin",
+          "play": 27366,
+          "duration": "88:52",
+          "cover": "https://i2.hdslb.com/bfs/archive/b2f53e76b18e677e9a53a427f1229d2266a7abaa.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E7%90%86%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/commutative-algebra": {
+      "name": "交换代数",
+      "subject": "math",
+      "query": "交换代数",
+      "videos": [
+        {
+          "bvid": "BV1Li4y187uN",
+          "title": "交换代数讨论班",
+          "author": "追求卓越的小玄",
+          "play": 33275,
+          "duration": "653:22",
+          "cover": "https://i0.hdslb.com/bfs/archive/ac8359500b4411a19e12e4be74df93978cfdf588.jpg"
+        },
+        {
+          "bvid": "BV1gL411G7Df",
+          "title": "交换代数导引",
+          "author": "AHUSMS",
+          "play": 23488,
+          "duration": "1533:49",
+          "cover": "https://i2.hdslb.com/bfs/archive/2dd952e983d12965610d48728e4abb35f076c095.png"
+        },
+        {
+          "bvid": "BV16S4y1m7rj",
+          "title": "Commutative algebra 交换代数 中英字幕 菲尔兹奖得主 Richard E. BORCHERDS",
+          "author": "林夕不追一梦三年",
+          "play": 22090,
+          "duration": "1815:3",
+          "cover": "https://i2.hdslb.com/bfs/archive/6bd570c6fb6c3be7580142807e5e48b079fe86e2.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E4%BA%A4%E6%8D%A2%E4%BB%A3%E6%95%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/algebraic-geometry": {
+      "name": "代数几何",
+      "subject": "math",
+      "query": "代数几何",
+      "videos": [
+        {
+          "bvid": "BV1Yp4y1C71p",
+          "title": "代数几何原理",
+          "author": "职业数学家在民间",
+          "play": 67648,
+          "duration": "621:42",
+          "cover": "https://i2.hdslb.com/bfs/archive/4c9eef91caf723e0608411bf36cd33deda81994c.jpg"
+        },
+        {
+          "bvid": "BV1BD4y1o74e",
+          "title": "【双语】代数几何",
+          "author": "尼古丁真博士",
+          "play": 49508,
+          "duration": "796:59",
+          "cover": "https://i0.hdslb.com/bfs/archive/d0ac96f9ea2772e8e367e8ca43fa8ec168f287d8.jpg"
+        },
+        {
+          "bvid": "BV1HKq4Y5EdG",
+          "title": "【代数几何I RichardEBorcherds】",
+          "author": "常青藤中英字幕课程",
+          "play": 13340,
+          "duration": "1044:49",
+          "cover": "https://i2.hdslb.com/bfs/archive/bc36367c60bf936ab3e1cff5c7eb2584ddd6ad87.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E4%BB%A3%E6%95%B0%E5%87%A0%E4%BD%95",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/riemannian-geometry": {
+      "name": "黎曼几何",
+      "subject": "math",
+      "query": "黎曼几何",
+      "videos": [
+        {
+          "bvid": "BV1Q6uuzJEAU",
+          "title": "【黎曼几何（Riemannian Geometry）】（西安交通大学 周宇轩）",
+          "author": "周宇轩数学科学中心",
+          "play": 71862,
+          "duration": "5606:25",
+          "cover": "https://i0.hdslb.com/bfs/archive/2fd06f61ce92a6503f860f575f495b107ae7dba1.jpg"
+        },
+        {
+          "bvid": "BV1B441117vD",
+          "title": "黎曼几何基础  南开大学(刘春根)",
+          "author": "旭日天启",
+          "play": 52755,
+          "duration": "614:27",
+          "cover": "https://i1.hdslb.com/bfs/archive/c62e77c5c164c7f60ad7055480bcb572fd422f9a.jpg"
+        },
+        {
+          "bvid": "BV19T4y1M7W5",
+          "title": "【MIT数学课程】 黎曼几何：18.965 Geometry of Manifolds Ⅰ 2020 Fall",
+          "author": "lsmwwp",
+          "play": 39890,
+          "duration": "2080:52",
+          "cover": "https://i0.hdslb.com/bfs/archive/c7162efbe12161f70ece6ca71354b263f6fb5739.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%BB%8E%E6%9B%BC%E5%87%A0%E4%BD%95",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/lie-groups": {
+      "name": "李群与李代数",
+      "subject": "math",
+      "query": "李群与李代数",
+      "videos": [
+        {
+          "bvid": "BV1pV4y1a7y5",
+          "title": "李群李代数与纤维丛 梁灿彬老师 1080p高清修复（全集）",
+          "author": "欧拉的费米子",
+          "play": 148476,
+          "duration": "3316:13",
+          "cover": "https://i0.hdslb.com/bfs/archive/79bd14583c31f1c6d898ec04348c2f102a050b17.jpg"
+        },
+        {
+          "bvid": "BV1jJ411w7j1",
+          "title": "李群和李代数--北师大 梁灿彬教授",
+          "author": "Z先生爱折纸",
+          "play": 44785,
+          "duration": "1451:44",
+          "cover": "https://i2.hdslb.com/bfs/archive/847a9383051df705ed3ed3a2a153bcf0590fa62e.jpg"
+        },
+        {
+          "bvid": "BV1tg411j7oY",
+          "title": "机器人学——李群、李代数快速入门",
+          "author": "木头人嘟噜噜",
+          "play": 86429,
+          "duration": "37:17",
+          "cover": "https://i2.hdslb.com/bfs/archive/9f45a8eb581e0c9033feb6e1018fba924aafac38.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%9D%8E%E7%BE%A4%E4%B8%8E%E6%9D%8E%E4%BB%A3%E6%95%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/stochastic-calculus": {
+      "name": "随机分析",
+      "subject": "math",
+      "query": "随机分析",
+      "videos": [
+        {
+          "bvid": "BV18p4y1u7NP",
+          "title": "2023年春季【随机过程】清华大学老师张颢主讲！人工智能数学基础必会十大基础之一，老师都给讲明白了！-随机过程、人工智能数学基础、机器学习、随机分析",
+          "author": "总掉头发的工程师",
+          "play": 170990,
+          "duration": "2707:23",
+          "cover": "https://i0.hdslb.com/bfs/archive/b2d3404b88e2cfd3b57b0e9e50dad006cbba3b8c.png"
+        },
+        {
+          "bvid": "BV1v54y1S78c",
+          "title": "金融随机分析",
+          "author": "阿JIN是个读书郎",
+          "play": 97666,
+          "duration": "4463:7",
+          "cover": "https://i0.hdslb.com/bfs/archive/8c2f7e23057431af05123682f0c2a3db21c91055.png"
+        },
+        {
+          "bvid": "BV1ov411B7zx",
+          "title": "金融随机分析基础知识梳理（使用复旦大学金融专硕讲义）",
+          "author": "antiRomance",
+          "play": 75025,
+          "duration": "255:5",
+          "cover": "https://i0.hdslb.com/bfs/archive/e67db077e6f040b01c926397be1df47d2514ee9c.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%9A%8F%E6%9C%BA%E5%88%86%E6%9E%90",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/algebraic-number-theory": {
+      "name": "代数数论",
+      "subject": "math",
+      "query": "代数数论",
+      "videos": [
+        {
+          "bvid": "BV1e54y1a7dY",
+          "title": "经典代数数论2021",
+          "author": "不正经的wzj",
+          "play": 50965,
+          "duration": "3327:29",
+          "cover": "https://i2.hdslb.com/bfs/archive/6275337fb4df587caa1ed26669bdad4cc43d5b42.jpg"
+        },
+        {
+          "bvid": "BV1Jt411z7PG",
+          "title": "代数数论 (Algebraic Number Theory)【英】",
+          "author": "微小的公开课",
+          "play": 22855,
+          "duration": "576:14",
+          "cover": "https://i1.hdslb.com/bfs/archive/bb05e785181f93cd1c52612849fc7768eccafd70.jpg"
+        },
+        {
+          "bvid": "BV17q4y1H7Jt",
+          "title": "西安交通大学2021数论暑期学校-代数数论",
+          "author": "数论在仙交",
+          "play": 21637,
+          "duration": "483:33",
+          "cover": "https://i2.hdslb.com/bfs/archive/807e969a2184de1a1159ee4be1f2557347c1b812.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E4%BB%A3%E6%95%B0%E6%95%B0%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "math/advanced-pde": {
+      "name": "偏微分方程 II",
+      "subject": "math",
+      "query": "偏微分方程 II",
+      "videos": [
+        {
+          "bvid": "BV117411m78E",
+          "title": "偏微分方程（姜礼尚《数学物理方程讲义》第三版）（课件下载链接20221005更新）",
+          "author": "马逍也",
+          "play": 520343,
+          "duration": "1786:44",
+          "cover": "https://i1.hdslb.com/bfs/archive/950a23c4ef8e507e5365c114e1c5da5d1c2a8635.jpg"
+        },
+        {
+          "bvid": "BV19Z4y1X7YW",
+          "title": "北京大学-偏微分方程",
+          "author": "浮生怎料",
+          "play": 49607,
+          "duration": "1080:16",
+          "cover": "https://i1.hdslb.com/bfs/archive/2c55bdbfd18722386e20761ca9f371110fc3442a.png"
+        },
+        {
+          "bvid": "BV1KrSmBeEuC",
+          "title": "【秒杀技】口算多元微分线性变换求偏导数，化简偏微分方程",
+          "author": "考研数学阿赞学长",
+          "play": 49245,
+          "duration": "15:23",
+          "cover": "https://i0.hdslb.com/bfs/archive/e6d12b9aa1bb82450b219bf4a882f391088fa1ca.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%20II",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/advanced-quantum-mechanics": {
+      "name": "高等量子力学",
+      "subject": "physics",
+      "query": "高等量子力学",
+      "videos": [
+        {
+          "bvid": "BV1cY4y1q7yb",
+          "title": "【北大精品课程】高等量子力学 · 郭弘 教授 · 2021 · 英文授课",
+          "author": "扮糖主义",
+          "play": 71266,
+          "duration": "2571:33",
+          "cover": "https://i0.hdslb.com/bfs/archive/3e496372dd711447c5308607b947065e3ff8c2bf.png"
+        },
+        {
+          "bvid": "BV1qk4y1173i",
+          "title": "田光善 高等量子力学(详细标题版)",
+          "author": "千雨ちさめAT双推",
+          "play": 261789,
+          "duration": "3192:18",
+          "cover": "https://i2.hdslb.com/bfs/archive/abbdab61992fba3f778a823b4141aa8f836be142.jpg"
+        },
+        {
+          "bvid": "BV1v741137K3",
+          "title": "南京大学公开课：高等量子力学 全153讲 主讲-李俊",
+          "author": "求知若渴谦虚若愚",
+          "play": 21639,
+          "duration": "3512:33",
+          "cover": "https://i1.hdslb.com/bfs/archive/5118d79ffa330edf1cdc2e23e2dec2b7e5f8d088.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AD%89%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/quantum-field-theory": {
+      "name": "量子场论",
+      "subject": "physics",
+      "query": "量子场论",
+      "videos": [
+        {
+          "bvid": "BV1Pz4y1D7hw",
+          "title": "【北平某学院】量子场论--超弦理论（含QFT习题）",
+          "author": "尼古丁真博士",
+          "play": 299184,
+          "duration": "5748:7",
+          "cover": "https://i0.hdslb.com/bfs/archive/bb2cde5cf93dc3634b66d4766fc83ff94e691982.jpg"
+        },
+        {
+          "bvid": "BV1oo4y1o7RZ",
+          "title": "量子场论.2019.贾宇.国科大",
+          "author": "花村游戏店老板",
+          "play": 155141,
+          "duration": "4088:54",
+          "cover": "https://i1.hdslb.com/bfs/archive/07f15da8c72290e428b938422b2e9035e979c10d.jpg"
+        },
+        {
+          "bvid": "BV1J5411Y7jR",
+          "title": "Peskin量子场论导论",
+          "author": "wangyoukai",
+          "play": 96794,
+          "duration": "7126:9",
+          "cover": "https://i0.hdslb.com/bfs/archive/dc86a2d5e33f526436bbc36be103d783b3cba911.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%87%8F%E5%AD%90%E5%9C%BA%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/advanced-statistical-mechanics": {
+      "name": "高等统计物理",
+      "subject": "physics",
+      "query": "高等统计物理",
+      "videos": [
+        {
+          "bvid": "BV1Mr4y1m7mV",
+          "title": "热力学与统计物理",
+          "author": "吉他钢琴都行",
+          "play": 448437,
+          "duration": "2578:16",
+          "cover": "https://i1.hdslb.com/bfs/archive/9b0a2369978fa23cf640e6084f2f39a8650bb86c.png"
+        },
+        {
+          "bvid": "BV1P4411R7md",
+          "title": "热力学与统计物理（复旦大学）",
+          "author": "荷花荡的海盐柠檬",
+          "play": 322315,
+          "duration": "3567:50",
+          "cover": "https://i2.hdslb.com/bfs/archive/fcb0c942753d4ffdc66e25ab2fee6e4b4bca4b0a.jpg"
+        },
+        {
+          "bvid": "BV1Bb4y1N7pg",
+          "title": "热力学与统计物理（热统）汪志诚版 课后习题视频讲解",
+          "author": "尘缘漫漫",
+          "play": 154572,
+          "duration": "734:32",
+          "cover": "https://i2.hdslb.com/bfs/archive/5b1caae3e379365ede6de3d728c041b5f23147ce.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AD%89%E7%BB%9F%E8%AE%A1%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/condensed-matter-theory": {
+      "name": "凝聚态理论",
+      "subject": "physics",
+      "query": "凝聚态理论",
+      "videos": [
+        {
+          "bvid": "BV1rf4y197X6",
+          "title": "凝聚态物理--北京大学",
+          "author": "可口的娃哈哈",
+          "play": 29949,
+          "duration": "237:39",
+          "cover": "https://i1.hdslb.com/bfs/archive/a6c06358fa6ca22c7ccfb76b1a74c95536b563fa.jpg"
+        },
+        {
+          "bvid": "BV1vA6iBtEKV",
+          "title": "丁洪：凝聚态物理曾引领信息革命，拓扑量子计算机或在5年内问世",
+          "author": "科普中国",
+          "play": 15102,
+          "duration": "13:55",
+          "cover": "https://i0.hdslb.com/bfs/archive/15462f0968f901c2e4aa3a181e47c466fd6b177e.jpg"
+        },
+        {
+          "bvid": "BV13k4y1W7rh",
+          "title": "最具应用性的研究领域—凝聚态物理学",
+          "author": "朝阳蒂塔",
+          "play": 12157,
+          "duration": "62:48",
+          "cover": "https://i1.hdslb.com/bfs/archive/1b9e774d443b7fb5b19b338c628b13cb3f29a156.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%87%9D%E8%81%9A%E6%80%81%E7%90%86%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/cosmology": {
+      "name": "宇宙学",
+      "subject": "physics",
+      "query": "宇宙学",
+      "videos": [
+        {
+          "bvid": "BV1nKjUzhEYb",
+          "title": "斯坦福大学《宇宙学|Modern Physics concentrating on Cosmology》中英字幕",
+          "author": "GPT中英字幕课程资源",
+          "play": 22332,
+          "duration": "910:40",
+          "cover": "https://i2.hdslb.com/bfs/archive/234873389d8dac9415b9704962333efea18a619a.jpg"
+        },
+        {
+          "bvid": "BV1RE411X7bA",
+          "title": "宇宙学——宇宙的诞生、演化和结局 张同杰（北京师范大学）",
+          "author": "非远追谏",
+          "play": 15077,
+          "duration": "632:12",
+          "cover": "https://i0.hdslb.com/bfs/archive/0a84679fe9b941547f1344e92a5d4c71cfb4d5a7.jpg"
+        },
+        {
+          "bvid": "BV1NA4y1d7XH",
+          "title": "国科大《宇宙学》课程01",
+          "author": "Egret-Melody",
+          "play": 6874,
+          "duration": "141:4",
+          "cover": "https://i1.hdslb.com/bfs/archive/db067ca4bb948292d9d322251b2e05770e1e4d3b.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%AE%87%E5%AE%99%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/quantum-optics": {
+      "name": "量子光学",
+      "subject": "physics",
+      "query": "量子光学",
+      "videos": [
+        {
+          "bvid": "BV15h41197wS",
+          "title": "【公开课】上海交通大学—量子光学讲座（Introduction to Quantum Optics，Zhiyuan College of SJTU，2020）",
+          "author": "微电子与纳电子学",
+          "play": 43644,
+          "duration": "2177:11",
+          "cover": "https://i2.hdslb.com/bfs/archive/622e1037831e5371a0f387696777a361e4616ef1.jpg"
+        },
+        {
+          "bvid": "BV1VXECzrEj1",
+          "title": "【转载·完结】量子光学（一、二）Alain Aspect（2022年诺贝尔物理学奖得主）Michel Brune",
+          "author": "qazopq",
+          "play": 20867,
+          "duration": "963:40",
+          "cover": "https://i0.hdslb.com/bfs/archive/2b9cd4b3dad243fb8ec4da0d9974d279751b4ca9.png"
+        },
+        {
+          "bvid": "BV1PK4y1E79Z",
+          "title": "Quantum Optics - 量子光学合集（英文字幕）",
+          "author": "加wei看蟹黄堡秘方",
+          "play": 15896,
+          "duration": "505:27",
+          "cover": "https://i1.hdslb.com/bfs/archive/4794a0a8d6201962dfceac738da2e446cdd04716.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%87%8F%E5%AD%90%E5%85%89%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "physics/particle-physics": {
+      "name": "粒子物理",
+      "subject": "physics",
+      "query": "粒子物理",
+      "videos": [
+        {
+          "bvid": "BV1H2xXekE7H",
+          "title": "【粒子物理简介】第一节 概述",
+          "author": "行星状星云",
+          "play": 23129,
+          "duration": "117:5",
+          "cover": "https://i0.hdslb.com/bfs/archive/0fdd6abfa24630384c6dece197be7c6b82dfcd9d.jpg"
+        },
+        {
+          "bvid": "BV13J411372a",
+          "title": "粒子物理快速入门（六讲合集）",
+          "author": "甘大面",
+          "play": 19672,
+          "duration": "336:50",
+          "cover": "https://i1.hdslb.com/bfs/archive/64b664b2daf6fc91ec9f4fe5723ea14d9cd49fdf.png"
+        },
+        {
+          "bvid": "BV1F22PBhEbb",
+          "title": "粒子物理",
+          "author": "大场论",
+          "play": 16240,
+          "duration": "2513:27",
+          "cover": "https://i2.hdslb.com/bfs/archive/58c8bf4518d934547e760438fb9d945ba98005a3.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E7%B2%92%E5%AD%90%E7%89%A9%E7%90%86",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/advanced-organic-chemistry": {
+      "name": "高等有机化学",
+      "subject": "chemistry",
+      "query": "高等有机化学",
+      "videos": [
+        {
+          "bvid": "BV1hJ411H7af",
+          "title": "《高等有机化学》- 全80讲 - 复旦大学王全瑞主讲",
+          "author": "测试云平台",
+          "play": 81517,
+          "duration": "1735:56",
+          "cover": "https://i1.hdslb.com/bfs/archive/d8ee6d93de21a8039dbc4341c8bcc9108c3f23a9.jpg"
+        },
+        {
+          "bvid": "BV14i4y1x7rh",
+          "title": "[UCI] 高等有机化学 (Chem125: Advanced Organic Chemistry)",
+          "author": "微小的公开课",
+          "play": 41119,
+          "duration": "1488:2",
+          "cover": "https://i1.hdslb.com/bfs/archive/0077900879c4c4fd8cea81316a2cee40cc72e1dd.jpg"
+        },
+        {
+          "bvid": "BV1TGcNzCEWn",
+          "title": "加州大学欧文分校【中英⚡高等有机化学|Chem 125 Spring 2023, Advanced Organic Chemistry】",
+          "author": "常青藤中英字幕课程",
+          "play": 27369,
+          "duration": "1188:46",
+          "cover": "https://i0.hdslb.com/bfs/archive/8fedaa7d02d7c5e55437aa6b0890262a2a79ec4a.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AD%89%E6%9C%89%E6%9C%BA%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/advanced-inorganic-chemistry": {
+      "name": "高等无机化学",
+      "subject": "chemistry",
+      "query": "高等无机化学",
+      "videos": [
+        {
+          "bvid": "BV12b411C7nW",
+          "title": "自用 《无机化学》吉林大学（全集163）",
+          "author": "阿bu爱学习",
+          "play": 5442573,
+          "duration": "3706:38",
+          "cover": "https://i2.hdslb.com/bfs/archive/08679c813ec148a6b4e8fe461f96377794c086ea.jpg"
+        },
+        {
+          "bvid": "BV1DayJYZEHb",
+          "title": "最新《无机化学》全集-上册  宋天佑 吉林大学",
+          "author": "幽径花开",
+          "play": 330057,
+          "duration": "1947:0",
+          "cover": "https://i2.hdslb.com/bfs/archive/2dafafdc4e7d8e2143c9a5fb40377cbefd21caa6.jpg"
+        },
+        {
+          "bvid": "BV1g54y147Za",
+          "title": "[无机化学]知识点全梳理",
+          "author": "BUCT化学学院学辅",
+          "play": 2021106,
+          "duration": "280:8",
+          "cover": "https://i2.hdslb.com/bfs/archive/73cff6be2864954f469e312d5a409e35d8260c55.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AD%89%E6%97%A0%E6%9C%BA%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/advanced-analytical-chemistry": {
+      "name": "高等分析化学",
+      "subject": "chemistry",
+      "query": "高等分析化学",
+      "videos": [
+        {
+          "bvid": "BV1yS4y1g75s",
+          "title": "【分析化学】武汉大学主编  考研专业课 上海大学 高等教育出版 第六版",
+          "author": "幽径花开",
+          "play": 134894,
+          "duration": "2196:30",
+          "cover": "https://i1.hdslb.com/bfs/archive/110714f5a44e383a44f4c31cbf19100fb1f4fc0c.png"
+        },
+        {
+          "bvid": "BV1rx411C7of",
+          "title": "分析化学【武大版 上册】",
+          "author": "瞳仁-",
+          "play": 2463264,
+          "duration": "2196:29",
+          "cover": "https://i2.hdslb.com/bfs/archive/234d28f431d45a59f471ddf292dbe812f18da8c8.jpg"
+        },
+        {
+          "bvid": "BV1bs411p7UY",
+          "title": "分析化学 沈阳药科大 共70P",
+          "author": "阿北北北__",
+          "play": 981905,
+          "duration": "3503:18",
+          "cover": "https://i1.hdslb.com/bfs/archive/adb77a278f159b0856d89ff92a8cd18f8463218b.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%AD%89%E5%88%86%E6%9E%90%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/quantum-chemistry": {
+      "name": "量子化学",
+      "subject": "chemistry",
+      "query": "量子化学",
+      "videos": [
+        {
+          "bvid": "BV1j7411U7fy",
+          "title": "量子化学与分子力学/分子模拟",
+          "author": "探规者",
+          "play": 213973,
+          "duration": "1112:34",
+          "cover": "https://i2.hdslb.com/bfs/archive/3b252eb2a1f1059230b42aeafc019bbcbf1b3dc4.jpg"
+        },
+        {
+          "bvid": "BV12k4y1d73q",
+          "title": "量子化学入门【已完结】",
+          "author": "Druid小德",
+          "play": 129318,
+          "duration": "1424:35",
+          "cover": "https://i1.hdslb.com/bfs/archive/e3c0ae28a680eec5659db1c1f3ffd87f91e66142.png"
+        },
+        {
+          "bvid": "BV1z24y1z7GZ",
+          "title": "【喵课】量子化学(1)：薛定谔方程",
+          "author": "绪山雪Yuki",
+          "play": 53150,
+          "duration": "72:49",
+          "cover": "https://i2.hdslb.com/bfs/archive/97134cbf935511a6a07464f0416995a2237e75f8.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%87%8F%E5%AD%90%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/chemical-biology": {
+      "name": "化学生物学",
+      "subject": "chemistry",
+      "query": "化学生物学",
+      "videos": [
+        {
+          "bvid": "BV1h34y1n7Rk",
+          "title": "【中英字幕】化学生物学导论 2013 by Gregory Weiss UC Irvine",
+          "author": "东山月光下",
+          "play": 25339,
+          "duration": "1346:0",
+          "cover": "https://i0.hdslb.com/bfs/archive/00a83b7a361f17bf10338a0449904ac49168143a.jpg"
+        },
+        {
+          "bvid": "BV1ca411C7hF",
+          "title": "【中英字幕】可以练英语的化学生物学课程 2020 by Amy Lane 北佛罗里达大学 生物化学 波谱学 色谱 代谢组学 蛋白组学",
+          "author": "东山月光下",
+          "play": 14356,
+          "duration": "1128:50",
+          "cover": "https://i2.hdslb.com/bfs/archive/caff5008ecdf1990bc1873e0df84c87d92542fe4.jpg"
+        },
+        {
+          "bvid": "BV1cE41117gw",
+          "title": "北京大学 张礼和 化学生物学Chemical Opportunities in Genomics and Drug 全4讲",
+          "author": "辰辰MQ",
+          "play": 8301,
+          "duration": "81:3",
+          "cover": "https://i1.hdslb.com/bfs/archive/7c9cb1a347a3836b243891fd0a5553b4f3286565.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%8C%96%E5%AD%A6%E7%94%9F%E7%89%A9%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "chemistry/catalysis": {
+      "name": "催化化学",
+      "subject": "chemistry",
+      "query": "催化化学",
+      "videos": [
+        {
+          "bvid": "BV1aa411k7KT",
+          "title": "催化原理 中科院 李增喜",
+          "author": "一个小小博士生",
+          "play": 14764,
+          "duration": "2605:40",
+          "cover": "https://i2.hdslb.com/bfs/archive/ff716be8d4daa587a313a3a9acb8aacfcca10e1d.png"
+        },
+        {
+          "bvid": "BV12q4y1c7JN",
+          "title": "催化剂的催化原理&amp;反应机理、基元反应与速率常数&amp;滴定的几种特殊类型",
+          "author": "一拜天地可好",
+          "play": 5879,
+          "duration": "82:37",
+          "cover": "https://i1.hdslb.com/bfs/archive/cfa43ffcc857fb6c3ebf414bb5940e589e0d8952.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%82%AC%E5%8C%96%E5%8C%96%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/advanced-algorithms": {
+      "name": "高级算法",
+      "subject": "cs",
+      "query": "高级算法",
+      "videos": [
+        {
+          "bvid": "BV1iAKFeYEj5",
+          "title": "【麻省理工 • 中英】高级算法 MIT6.854（Advanced Algorithms，2016）",
+          "author": "Mindofuture",
+          "play": 19649,
+          "duration": "1768:37",
+          "cover": "https://i0.hdslb.com/bfs/archive/83bff7499e6cc04169a8ffb0a1392a65f3ae88fd.jpg"
+        },
+        {
+          "bvid": "BV1RS4y1Q79Z",
+          "title": "【麻省理工】高级算法",
+          "author": "是知识呀",
+          "play": 11287,
+          "duration": "1459:20",
+          "cover": "https://i2.hdslb.com/bfs/archive/c6267015a2c8bfe4d3f9f572b647d22086fe8f24.png"
+        },
+        {
+          "bvid": "BV1DLGo6kEyq",
+          "title": "卡内基梅隆大学【中英⚡高级算法|15-850 Spring 2023, Advanced Algorithms】",
+          "author": "常青藤中英字幕课程",
+          "play": 6402,
+          "duration": "2409:27",
+          "cover": "https://i1.hdslb.com/bfs/archive/636d78187560eb709a378315c26bd7259087e966.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E9%AB%98%E7%BA%A7%E7%AE%97%E6%B3%95",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/computational-complexity": {
+      "name": "计算复杂性",
+      "subject": "cs",
+      "query": "计算复杂性",
+      "videos": [
+        {
+          "bvid": "BV1XGSMY6EgB",
+          "title": "杨振宁室友：计算复杂性理论第一华人",
+          "author": "图灵宇宙",
+          "play": 51256,
+          "duration": "6:6",
+          "cover": "https://i2.hdslb.com/bfs/archive/c4e997c0fe75c9338cf629f3a8455f1e508c44c9.jpg"
+        },
+        {
+          "bvid": "BV1Sr4y1q7Um",
+          "title": "【2022 广州大学 研究生课程 陈建二老师】计算复杂性理论1",
+          "author": "莫纳卡sen",
+          "play": 5550,
+          "duration": "91:58",
+          "cover": "https://i0.hdslb.com/bfs/archive/3df57e37b5e136466562653151de8dbe063730ce.jpg"
+        },
+        {
+          "bvid": "BV1vKBAB8EVQ",
+          "title": "卡内基梅隆大学：计算复杂性理论| Graduate Computational Complexity Theory,2017,CMU15-855",
+          "author": "常春藤中英字幕课",
+          "play": 3161,
+          "duration": "2150:14",
+          "cover": "https://i0.hdslb.com/bfs/archive/11a39dc92619a131d7e61baaa6e6334a3633c6f2.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E8%AE%A1%E7%AE%97%E5%A4%8D%E6%9D%82%E6%80%A7",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/distributed-systems": {
+      "name": "分布式系统",
+      "subject": "cs",
+      "query": "分布式系统",
+      "videos": [
+        {
+          "bvid": "BV1R7411t71W",
+          "title": "2020 MIT 6.824 分布式系统",
+          "author": "Bigbang1984",
+          "play": 361800,
+          "duration": "1558:58",
+          "cover": "https://i0.hdslb.com/bfs/archive/8dd29f5546f82e93a091273a85d2898d8bb5f121.png"
+        },
+        {
+          "bvid": "BV1Q4411y7ip",
+          "title": "黑马程序员分布式事务控制解决方案从入门到应用，微服务分布式系统开发教程",
+          "author": "黑马程序员",
+          "play": 99373,
+          "duration": "469:11",
+          "cover": "https://i0.hdslb.com/bfs/archive/45335c7d54d7f69ae5b848ec2c23f6e3cf0d5d89.jpg"
+        },
+        {
+          "bvid": "BV16M4m1m7YP",
+          "title": "【分布式系统 6.824 2020】麻省理工—中英字幕",
+          "author": "常青藤中英字幕课程",
+          "play": 58339,
+          "duration": "1558:58",
+          "cover": "https://i1.hdslb.com/bfs/archive/f090b9dea704b9022ce18d68a29c7f043391c75f.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%88%86%E5%B8%83%E5%BC%8F%E7%B3%BB%E7%BB%9F",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/database-system-implementation": {
+      "name": "数据库系统实现",
+      "subject": "cs",
+      "query": "数据库系统实现",
+      "videos": [
+        {
+          "bvid": "BV1rN411f7Ef",
+          "title": "【数据库系统】卡耐基梅隆大学公开课（中英双语字幕）",
+          "author": "荟呀荟学习",
+          "play": 67873,
+          "duration": "1948:44",
+          "cover": "https://i0.hdslb.com/bfs/archive/56d63e6ec062c657ede17e6784f55007acf0aa13.jpg"
+        },
+        {
+          "bvid": "BV1W3411y7dw",
+          "title": "【自用】数据库系统概论学习",
+          "author": "且十六",
+          "play": 3751208,
+          "duration": "2756:58",
+          "cover": "https://i1.hdslb.com/bfs/archive/2bee3ea8cb3f6d9b42197083077ad3c47380d5d9.png"
+        },
+        {
+          "bvid": "BV1p1NoeTE89",
+          "title": "中国人民大学 王珊 数据库系统概论（第6版）课程视频",
+          "author": "学数学的kkZhou",
+          "play": 342207,
+          "duration": "746:0",
+          "cover": "https://i1.hdslb.com/bfs/archive/2c33505345bfc0d6278a57225b6a70efd15ecdfb.png"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E5%AE%9E%E7%8E%B0",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/machine-learning-theory": {
+      "name": "机器学习理论",
+      "subject": "cs",
+      "query": "机器学习理论",
+      "videos": [
+        {
+          "bvid": "BV1owrpYKEtP",
+          "title": "【官方中英】2025年公认最好的【吴恩达机器学习课程】附课件、代码及实战项目！！！--人工智能/机器学习/深度学习",
+          "author": "吴恩达AI_AndrewNg",
+          "play": 4935940,
+          "duration": "1384:56",
+          "cover": "https://i0.hdslb.com/bfs/archive/3324ad7f3396ea7a8e363ae05b708ee3d3260436.jpg"
+        },
+        {
+          "bvid": "BV1Sa411d7pi",
+          "title": "【集成算法】拜托三连了！这绝对是全B站最用心（没有之一）的机器学习集成算法公开课程，耗费了我为数不多的脑细胞！！！人工智能/机器学习算法/集成算法/随机森林",
+          "author": "人工智能约尔",
+          "play": 31769,
+          "duration": "158:29",
+          "cover": "https://i0.hdslb.com/bfs/archive/3ba37b9e3580dd43cb99fd8bdd82ac182c7b2856.png"
+        },
+        {
+          "bvid": "BV1Fzszz4Ek7",
+          "title": "黑马程序员AI大模型必备《机器学习》全套视频教程，从算法到实战项目，覆盖KNN算法、线性回归、逻辑回归、决策树、集成学习、KMeans算法、数据挖掘等",
+          "author": "黑马程序员",
+          "play": 1918518,
+          "duration": "2809:53",
+          "cover": "https://i2.hdslb.com/bfs/archive/c68ea689a9b0d3a3a0fc0fd75b61c2527b9c8273.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%90%86%E8%AE%BA",
+      "fetchedAt": "2026-12-19"
+    },
+    "cs/cryptography": {
+      "name": "密码学",
+      "subject": "cs",
+      "query": "密码学",
+      "videos": [
+        {
+          "bvid": "BV1gujBzUEuJ",
+          "title": "【武汉大学】密码学（国家精品课）",
+          "author": "是知识呀",
+          "play": 62791,
+          "duration": "1771:30",
+          "cover": "https://i2.hdslb.com/bfs/archive/cbf06735181cf2dc9418c7faf86e7bbba66ed03d.png"
+        },
+        {
+          "bvid": "BV14FTi6eEEj",
+          "title": "【极致中配】麻省理工学院MIT6.5620/6.875/18.425 密码学基础（2025 年秋季）",
+          "author": "常青藤名校课",
+          "play": 429152,
+          "duration": "2866:17",
+          "cover": "https://i1.hdslb.com/bfs/archive/f515f56d7b3015b90d41cf6414965f9af27d49a5.jpg"
+        },
+        {
+          "bvid": "BV1Gx411f7Yo",
+          "title": "现代密码学_电子科技大学",
+          "author": "侠骨留香喵",
+          "play": 315650,
+          "duration": "513:45",
+          "cover": "https://i0.hdslb.com/bfs/archive/9c875b7f4e1e3e026276bd565af9befcf4ef40ff.jpg"
+        }
+      ],
+      "searchUrl": "https://search.bilibili.com/all?keyword=%E5%AF%86%E7%A0%81%E5%AD%A6",
+      "fetchedAt": "2026-12-19"
+    }
+  }
+}

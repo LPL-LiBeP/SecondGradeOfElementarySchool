@@ -106,6 +106,14 @@ const mathNode = await page('/node/math/analysis/limits-continuity');
 check('数学节点页 KaTeX 输出', mathNode.text.includes('class="katex"'));
 check('数学节点页 display 公式', mathNode.text.includes('katex-display'));
 
+// 课程视频页
+const videos = await page('/videos');
+check('/videos 200', videos.status === 200, 'status=' + videos.status);
+check('视频页含课程卡片', videos.text.includes('class="video-card"'));
+check('视频页含学科筛选', videos.text.includes('subject-chips'));
+check('视频页含 B 站链接', videos.text.includes('bilibili.com/video/BV'));
+check('节点页含本课程视频', mathNode.text.includes('本课程视频'));
+
 // 薄弱点 / 设置
 for (const p of ['/weakness', '/settings']) {
   const r = await page(p);
