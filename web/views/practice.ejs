@@ -1,38 +1,67 @@
 <%- include('partials/layout-top') %>
-<section class="panel">
-  <h1>练习</h1>
-  <p class="muted">从现有题库抽题；选择题自动判分，其他题型自评。</p>
+<div class="page-head">
+  <div>
+    <h1>练习</h1>
+    <p class="muted">随机抽题：选择题自动判分，计算/证明/简答自评后看解析与标准答案。</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-ghost btn-sm" href="/weakness">看薄弱点</a>
+  </div>
+</div>
 
-  <form id="quiz-filters" class="form form-inline">
-    <label>学科
+<section class="panel filter-panel">
+  <form id="quiz-filters" class="form filter-grid">
+    <label class="field">
+      <span class="field-label">学科</span>
       <select name="subject" id="f-subject">
-        <option value="">全部</option>
+        <option value="">全部学科</option>
         <% Object.keys(subjects).forEach(function (sid) { %>
           <option value="<%= sid %>" <%= presetSubject === sid ? 'selected' : '' %>><%= subjects[sid].name %></option>
         <% }) %>
       </select>
     </label>
-    <label>节点 id（可选）
-      <input name="node" id="f-node" value="<%= presetNode %>" placeholder="如 math/analysis/limits">
+    <label class="field field-node">
+      <span class="field-label">节点<em>可选</em></span>
+      <input name="node" id="f-node" list="node-options"
+             value="<%= presetNode %>"
+             placeholder="输入节点名或 id，留空则全库抽题"
+             autocomplete="off">
+      <datalist id="node-options">
+        <% nodeOptions.forEach(function (n) { %>
+          <option value="<%= n.title %>"><%= n.id %> · <%= n.count %> 题</option>
+        <% }) %>
+      </datalist>
     </label>
-    <label>题型
+    <label class="field">
+      <span class="field-label">题型</span>
       <select name="type" id="f-type">
-        <option value="">全部</option>
-        <option value="mcq">单选</option>
-        <option value="short">简答</option>
-        <option value="calc">计算</option>
-        <option value="proof">证明</option>
-        <option value="concept">概念</option>
+        <option value="">全部题型</option>
+        <option value="mcq" <%= presetType === 'mcq' ? 'selected' : '' %>>单选</option>
+        <option value="short" <%= presetType === 'short' ? 'selected' : '' %>>简答</option>
+        <option value="calc" <%= presetType === 'calc' ? 'selected' : '' %>>计算</option>
+        <option value="proof" <%= presetType === 'proof' ? 'selected' : '' %>>证明</option>
+        <option value="concept" <%= presetType === 'concept' ? 'selected' : '' %>>概念辨析</option>
       </select>
     </label>
-    <label>题数
-      <input type="number" name="count" id="f-count" value="5" min="1" max="30">
+    <label class="field field-count">
+      <span class="field-label">题数</span>
+      <input type="number" name="count" id="f-count" value="<%= presetCount %>" min="1" max="30" inputmode="numeric">
     </label>
-    <button type="submit" class="btn btn-primary">抽题</button>
+    <div class="field field-submit">
+      <button type="submit" class="btn btn-primary btn-block">抽题</button>
+    </div>
   </form>
-
-  <div id="quiz-area" class="quiz-area" hidden></div>
-  <p id="quiz-msg" class="muted"></p>
+  <div class="filter-foot">
+    <div class="filter-status">
+      <p id="quiz-msg" class="muted"></p>
+      <p id="quiz-stat" class="meta" hidden></p>
+    </div>
+    <button type="button" id="quiz-again" class="btn btn-sm btn-ghost" hidden>换一批</button>
+  </div>
 </section>
+
+<div id="quiz-area" class="quiz-area" hidden></div>
+
+<script type="application/json" id="node-map"><%- JSON.stringify(nodeMap).replace(/</g, '\\u003c') %></script>
 <script src="/public/js/practice.js"></script>
 <%- include('partials/layout-bottom') %>

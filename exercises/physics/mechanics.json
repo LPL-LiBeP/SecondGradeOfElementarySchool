@@ -415,5 +415,402 @@
     "answer": "错误。泊肃叶定律 $Q=\\frac{\\pi R^4\\Delta p}{8\\eta L}$，流量与半径的四次方成正比；在压差和管长不变时，半径减半会使流量变为原来的 $1/16$。",
     "hint": "回忆 $Q=\\frac{\\pi R^4\\Delta p}{8\\eta L}$ 的幂次，并注意是半径还是直径。",
     "explanation": "泊肃叶定律 $Q=\\frac{\\pi R^4\\Delta p}{8\\eta L}$。$R$ 的四次方来自截面积（$R^2$）与速度剖面（最大速度正比于 $R^2$）两部分的组合。若半径减半，$Q'=(R/2)^4/R^4\\cdot Q=Q/16$，流量变为原来的 $1/16$ 而不是 $1/2$。若题中是“管径减半”，半径同样减半，结论仍是 $1/16$。该定律适用于粘滞流体的层流稳定流动（圆管、牛顿流体，$\\Delta p$ 为两端压差）。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#5",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "从同一高度、以相同速率 $v_0$ 分别沿水平方向和斜向上 $30^\\circ$ 抛出两个小球，忽略空气阻力。下列说法正确的是：",
+    "options": [
+      "A. 两球落地时速度大小相同，但斜向上抛出的小球飞行时间长",
+      "B. 两球飞行时间相同，落地速度大小也相同",
+      "C. 斜向上抛出的小球落地速度更大，因为它上升后下落的高度更大",
+      "D. 水平抛出的小球落地速度更大，因为它的水平分速度始终不变"
+    ],
+    "answer": "A",
+    "hint": "落地速率由机械能守恒决定；飞行时间只由竖直方向的初速度和下落高度决定。",
+    "explanation": "两球初动能相同、下落高度相同，由机械能守恒 $\\frac12 mv_0^2+mgh=\\frac12 mv^2$ 知落地速率相同（方向不同）。竖直方向上平抛初速度为零，斜抛有向上的初始分速度，需先上升再下落，故飞行时间更长：A 对、B 错。C、D 把速率与高度、水平分速度混为一谈：水平分速度大小不变不等于落地速率更大。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#6",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "河宽 $d=200\\,\\mathrm{m}$，水流速度 $u=2\\,\\mathrm{m/s}$（沿河岸），小船在静水中的速度 $v=4\\,\\mathrm{m/s}$。(1) 要使渡河时间最短，船头应指向何方？最短时间是多少？登陆点离正对岸点多远？(2) 要使航线垂直于河岸，船头应指向何方？此时渡河时间是多少？",
+    "options": [],
+    "answer": "(1) 船头垂直河岸，$t_{\\min}=50\\,\\mathrm{s}$，下游偏移 $100\\,\\mathrm{m}$；(2) 船头与河岸成 $60^\\circ$ 偏向上游，$t\\approx57.7\\,\\mathrm{s}$",
+    "hint": "渡河时间只由船速垂直于河岸的分量决定；航线垂直河岸要求合速度沿河岸的分量为零。",
+    "explanation": "设 $\\alpha$ 为船头与河岸的夹角。(1) 渡河时间 $t=d/(v\\sin\\alpha)$，$\\alpha=90^\\circ$ 时最小：$t=200/4=50\\,\\mathrm{s}$；水流使船下游偏移 $ut=100\\,\\mathrm{m}$，登陆点不在正对岸。(2) 合速度垂直河岸需 $v\\cos\\alpha=u$，即 $\\cos\\alpha=1/2$，$\\alpha=60^\\circ$（船头偏向上游）。此时 $v_\\perp=v\\sin60^\\circ=2\\sqrt3\\approx3.46\\,\\mathrm{m/s}$，$t=200/(2\\sqrt3)\\approx57.7\\,\\mathrm{s}$。注意最短时间与最短航线两种要求对应的船头指向不同。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#7",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "质点的位置矢量为 $\\mathbf r=(3t)\\,\\mathbf i+(4t-t^2)\\,\\mathbf j$（SI 单位）。求 $t=1\\,\\mathrm{s}$ 时的速度、加速度、切向加速度、法向加速度和轨迹的曲率半径。",
+    "options": [],
+    "answer": "$\\mathbf v=(3\\mathbf i+2\\mathbf j)\\,\\mathrm{m/s}$，$\\mathbf a=-2\\mathbf j\\,\\mathrm{m/s^2}$，$a_t=-4/\\sqrt{13}\\,\\mathrm{m/s^2}$，$a_n=6/\\sqrt{13}\\,\\mathrm{m/s^2}$，$\\rho=13\\sqrt{13}/6\\approx7.8\\,\\mathrm{m}$",
+    "hint": "$a_t=\\dfrac{\\mathbf a\\cdot\\mathbf v}{|\\mathbf v|}$，$a_n=\\sqrt{|\\mathbf a|^2-a_t^2}$，$\\rho=v^2/a_n$。",
+    "explanation": "逐项求导：$\\mathbf v=(3,\\,4-2t)$，$\\mathbf a=(0,\\,-2)$。$t=1\\,\\mathrm{s}$ 时 $\\mathbf v=(3,2)$，$|\\mathbf v|=\\sqrt{13}$，$|\\mathbf a|=2$。$a_t=(\\mathbf a\\cdot\\mathbf v)/|\\mathbf v|=(0\\times3-2\\times2)/\\sqrt{13}=-4/\\sqrt{13}$，负号表示速率在减小。$a_n=\\sqrt{4-16/13}=6/\\sqrt{13}$。曲率半径 $\\rho=v^2/a_n=13/(6/\\sqrt{13})=13\\sqrt{13}/6\\approx7.8\\,\\mathrm{m}$；也可用 $\\rho=|\\mathbf v|^3/|\\mathbf v\\times\\mathbf a|$，而 $|\\mathbf v\\times\\mathbf a|=|3\\times(-2)-2\\times0|=6$，结果相同。"
+  },
+  {
+    "id": "physics/mechanics/kinematics#8",
+    "node": "physics/mechanics/kinematics",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：“质点做匀速圆周运动时，加速度大小不变、方向始终指向圆心，因此匀速圆周运动是匀变速运动。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "匀变速运动要求加速度矢量（大小和方向）都不变。",
+    "explanation": "“匀速”只指速率不变。匀速圆周运动的向心加速度 $a=v^2/R$ 大小不变，但方向随时间不断改变，加速度矢量不是恒量，故它是变加速运动而非匀变速运动。真正的匀变速运动（如抛体运动）加速度矢量恒定。匀速圆周运动中速度方向时刻改变、动能不变，但动量方向变化，动量不守恒。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#5",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于静摩擦力，下列说法正确的是：",
+    "options": [
+      "A. 静摩擦力的大小总等于 $\\mu N$（$N$ 为正压力）",
+      "B. 静摩擦力的方向一定与物体的运动方向相反",
+      "C. 静摩擦力的大小由物体的受力和运动状态决定，范围为 $0\\le f\\le f_{\\max}$",
+      "D. 最大静摩擦力一定等于滑动摩擦力"
+    ],
+    "answer": "C",
+    "hint": "静摩擦力是被动的约束力，大小由平衡条件或牛顿第二定律反推。",
+    "explanation": "$\\mu N$ 只是最大静摩擦力的近似上限，不是静摩擦力的实际值，A 错。静摩擦力可以是动力，如传送带带动物块加速时摩擦力与运动方向相同，B 错。静摩擦力大小由平衡条件或 $F=ma$ 决定且不超过最大静摩擦力，C 对。最大静摩擦力一般略大于滑动摩擦力，D 错。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#6",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m_1=2\\,\\mathrm{kg}$ 的物块放在倾角 $30^\\circ$ 的光滑斜面上，通过跨过斜面顶端光滑定滑轮的轻绳与竖直悬挂的 $m_2=3\\,\\mathrm{kg}$ 物块相连，绳与斜面平行。取 $g=10\\,\\mathrm{m/s^2}$。求系统的加速度大小和绳中张力。",
+    "options": [],
+    "answer": "$a=4\\,\\mathrm{m/s^2}$（$m_2$ 下降、$m_1$ 沿斜面上滑），$T=18\\,\\mathrm{N}$",
+    "hint": "先比较 $m_2g$ 与 $m_1g\\sin30^\\circ$ 判断运动方向，再对整体求加速度、对单个物体求张力。",
+    "explanation": "$m_2g=30\\,\\mathrm{N}$ 大于 $m_1g\\sin30^\\circ=10\\,\\mathrm{N}$，故 $m_2$ 下降。对整体沿绳方向：$m_2g-m_1g\\sin30^\\circ=(m_1+m_2)a$，得 $a=(30-10)/5=4\\,\\mathrm{m/s^2}$。对 $m_1$ 沿斜面：$T-m_1g\\sin30^\\circ=m_1a$，$T=2\\times(5+4)=18\\,\\mathrm{N}$。用 $m_2$ 校核：$m_2g-T=30-18=12=3\\times4$，一致。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#7",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "长 $L=1\\,\\mathrm{m}$ 的轻绳一端固定，另一端系质量 $m=1\\,\\mathrm{kg}$ 的小球，小球在水平面内做匀速圆周运动，绳与竖直方向夹角 $\\theta=30^\\circ$。取 $g=10\\,\\mathrm{m/s^2}$。求绳中张力、圆周运动的角速度和周期。",
+    "options": [],
+    "answer": "$F_T\\approx11.5\\,\\mathrm{N}$，$\\omega\\approx3.4\\,\\mathrm{rad/s}$，$T\\approx1.85\\,\\mathrm{s}$",
+    "hint": "竖直方向合力为零，水平方向合力提供向心力；圆周半径是 $L\\sin\\theta$ 而不是 $L$。",
+    "explanation": "竖直方向：$F_T\\cos\\theta=mg$，$F_T=10/\\cos30^\\circ=20/\\sqrt3\\approx11.5\\,\\mathrm{N}$。水平方向：$F_T\\sin\\theta=m\\omega^2r$，其中 $r=L\\sin\\theta$，代入得 $mg\\tan\\theta=m\\omega^2L\\sin\\theta$，即 $\\omega=\\sqrt{g/(L\\cos\\theta)}=\\sqrt{10/0.866}\\approx3.4\\,\\mathrm{rad/s}$。周期 $T=2\\pi/\\omega\\approx1.85\\,\\mathrm{s}$。易错点：把半径取成绳长 $L$ 会得到偏小的角速度。"
+  },
+  {
+    "id": "physics/mechanics/newton-laws#8",
+    "node": "physics/mechanics/newton-laws",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：“马拉车前进时，马拉车的力大于车拉马的力，所以车才能被拉动前进。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "马拉车与车拉马是一对作用力与反作用力。",
+    "explanation": "由牛顿第三定律，马拉车的力与车拉马的力等大反向，且分别作用在车和马两个不同物体上，既不能相互抵消，也不能比较大小后决定运动。车能否前进取决于车所受的合力：向前的拉力大于地面对车的阻力时车加速。同理，马前进靠地面对马蹄向前的静摩擦力大于车对马向后的拉力。"
+  },
+  {
+    "id": "physics/mechanics/momentum#5",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "质量 $m_1=2\\,\\mathrm{kg}$ 的小球以 $v_1=3\\,\\mathrm{m/s}$ 在光滑水平面上与静止的 $m_2=1\\,\\mathrm{kg}$ 小球发生完全非弹性碰撞（碰后粘在一起）。碰后共同速度与系统损失的动能分别为：",
+    "options": [
+      "A. $2\\,\\mathrm{m/s}$，$3\\,\\mathrm{J}$",
+      "B. $2\\,\\mathrm{m/s}$，$6\\,\\mathrm{J}$",
+      "C. $1.5\\,\\mathrm{m/s}$，$4.5\\,\\mathrm{J}$",
+      "D. $3\\,\\mathrm{m/s}$，$0\\,\\mathrm{J}$"
+    ],
+    "answer": "A",
+    "hint": "完全非弹性碰撞动量守恒、碰后同速，动能损失最大但不违反动量守恒。",
+    "explanation": "动量守恒：$m_1v_1=(m_1+m_2)v$，$v=2\\times3/3=2\\,\\mathrm{m/s}$。碰前 $E_k=\\frac12\\times2\\times9=9\\,\\mathrm{J}$，碰后 $E_k'=\\frac12\\times3\\times4=6\\,\\mathrm{J}$，损失 $3\\,\\mathrm{J}$，A 对。B 把损失误算成碰后动能；C、D 没有正确使用动量守恒。"
+  },
+  {
+    "id": "physics/mechanics/momentum#6",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m=10\\,\\mathrm{g}$ 的子弹以 $v_0=400\\,\\mathrm{m/s}$ 水平射入静止在光滑水平面上、质量 $M=0.99\\,\\mathrm{kg}$ 的木块并留在其中，射入深度 $d=5\\,\\mathrm{cm}$。求：(1) 碰后共同速度；(2) 系统损失的机械能；(3) 木块对子弹的平均阻力大小。",
+    "options": [],
+    "answer": "(1) $4\\,\\mathrm{m/s}$；(2) $792\\,\\mathrm{J}$；(3) $1.58\\times10^4\\,\\mathrm{N}$",
+    "hint": "动量守恒求共同速度；阻力做的总功等于 $f$ 乘相对位移（射入深度），不是乘子弹对地位移。",
+    "explanation": "(1) 水平方向动量守恒：$mv_0=(m+M)v$，$v=0.01\\times400/1=4\\,\\mathrm{m/s}$。(2) $\\Delta E=\\frac12mv_0^2-\\frac12(m+M)v^2=800-8=792\\,\\mathrm{J}$。(3) 一对摩擦力做功之和为 $-f\\,d_{\\text{相对}}$，故 $f=\\Delta E/d_{\\text{相对}}=792/0.05\\approx1.58\\times10^4\\,\\mathrm{N}$。若用子弹对地位移算功，会得到偏小的错误结果。"
+  },
+  {
+    "id": "physics/mechanics/momentum#7",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $M=60\\,\\mathrm{kg}$ 的人站在质量 $m=120\\,\\mathrm{kg}$、长 $L=3\\,\\mathrm{m}$ 的船的一端，船静止于静水中。人走到船的另一端后停下，忽略水的阻力。求船相对岸移动的距离和方向。",
+    "options": [],
+    "answer": "$1\\,\\mathrm{m}$，方向与人行走方向相反",
+    "hint": "系统水平方向不受外力，质心位置不变；人相对船的位移是 $L$。",
+    "explanation": "设人相对岸的位移为 $x_1$、船相对岸的位移为 $x_2$，则 $x_1-x_2=L$（人相对船走了 $L$）。质心不动：$Mx_1+mx_2=0$。解得 $x_2=-ML/(M+m)=-60\\times3/180=-1\\,\\mathrm{m}$，即船向人行走的反方向移动 $1\\,\\mathrm{m}$。人船模型也可直接给出 $s_{\\text{船}}=\\frac{M}{M+m}L=1\\,\\mathrm{m}$。"
+  },
+  {
+    "id": "physics/mechanics/momentum#8",
+    "node": "physics/mechanics/momentum",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“系统动量守恒时机械能一定守恒；系统机械能守恒时动量也一定守恒。”",
+    "options": [],
+    "answer": "两个说法都错误",
+    "hint": "分别举出动量守恒但机械能不守恒、机械能守恒但动量不守恒的例子。",
+    "explanation": "动量守恒的条件是合外力为零，机械能守恒的条件是只有保守力做功，二者互不蕴含。完全非弹性碰撞中水平方向动量守恒，但部分动能转为内能，机械能不守恒。竖直上抛的物体只受重力，机械能守恒，但速度（动量）时刻变化、系统受外力作用，动量不守恒。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#5",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m=2\\times10^3\\,\\mathrm{kg}$ 的汽车在水平路面上行驶，发动机额定功率 $P=60\\,\\mathrm{kW}$，所受阻力恒为 $f=2\\times10^3\\,\\mathrm{N}$。求：(1) 汽车能达到的最大速度；(2) 若汽车从静止开始以 $a=1\\,\\mathrm{m/s^2}$ 匀加速启动，匀加速阶段能持续多久？",
+    "options": [],
+    "answer": "(1) $30\\,\\mathrm{m/s}$；(2) $15\\,\\mathrm{s}$",
+    "hint": "最大速度时牵引力等于阻力；匀加速阶段牵引力恒定，功率随速度增大，直到达到额定功率。",
+    "explanation": "(1) $v_{\\max}=P/f=6\\times10^4/(2\\times10^3)=30\\,\\mathrm{m/s}$。(2) 匀加速时 $F-f=ma$，$F=2\\times10^3+2\\times10^3=4\\times10^3\\,\\mathrm{N}$；功率达额定时 $v=P/F=15\\,\\mathrm{m/s}$，故 $t=v/a=15\\,\\mathrm{s}$。之后若保持额定功率，牵引力随速度增大而减小、加速度减小，做变加速运动直到 $v_{\\max}$。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#6",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一轻弹簧劲度系数为 $k$，一端固定。把弹簧从原长缓慢拉伸到伸长 $x$ 做功 $W_1$，再继续缓慢拉伸到伸长 $2x$ 做功 $W_2$。则 $W_1:W_2$ 为：",
+    "options": [
+      "A. $1:1$",
+      "B. $1:2$",
+      "C. $1:3$",
+      "D. $1:4$"
+    ],
+    "answer": "C",
+    "hint": "缓慢拉伸时外力做功等于弹性势能增量 $\\frac12kx^2$。",
+    "explanation": "弹性势能 $E_p=\\frac12kx^2$。$W_1=\\frac12kx^2$；从 $x$ 到 $2x$ 的 $W_2=\\frac12k(2x)^2-\\frac12kx^2=\\frac32kx^2$。故 $W_1:W_2=1:3$，C 对。D 误把第二段的起点当成原长（那样 $W_2=\\frac12k(4x^2)=\\frac42kx^2$，比例才对）。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#7",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m=1\\,\\mathrm{kg}$ 的小滑块以 $v_0=6\\,\\mathrm{m/s}$ 滑上静止在光滑水平面上、质量 $M=2\\,\\mathrm{kg}$ 的长木板，滑块与木板间动摩擦因数 $\\mu=0.2$，木板足够长，取 $g=10\\,\\mathrm{m/s^2}$。求：(1) 二者最终共同速度；(2) 系统损失的机械能；(3) 滑块相对木板滑行的距离。",
+    "options": [],
+    "answer": "(1) $2\\,\\mathrm{m/s}$；(2) $12\\,\\mathrm{J}$；(3) $6\\,\\mathrm{m}$",
+    "hint": "水平方向动量守恒；损失的机械能等于摩擦力乘相对位移。",
+    "explanation": "(1) 动量守恒：$mv_0=(m+M)v$，$v=6/3=2\\,\\mathrm{m/s}$。(2) $\\Delta E=\\frac12\\times1\\times36-\\frac12\\times3\\times4=18-6=12\\,\\mathrm{J}$。(3) 摩擦力 $f=\\mu mg=2\\,\\mathrm{N}$，由 $f\\,s_{\\text{相对}}=\\Delta E$ 得 $s_{\\text{相对}}=12/2=6\\,\\mathrm{m}$。摩擦生热必须用相对位移，分别用各自位移会算错。"
+  },
+  {
+    "id": "physics/mechanics/work-energy#8",
+    "node": "physics/mechanics/work-energy",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：“重力势能的零点可以任意选取，因此同一过程中重力做功的数值也会随零点选取而改变。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "功等于势能的减少量，是势能之差。",
+    "explanation": "势能零点的选取只改变势能的绝对值，不改变任意两点间的势能差。重力做功 $W=-\\Delta E_p=E_{p1}-E_{p2}$，只与高度差有关，与零点无关。这正是“势能只有相对意义、势能差才有物理意义”的含义；同理，弹性势能、静电势能也如此。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#5",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两个同方向、同频率的简谐运动，振幅分别为 $A_1=3\\,\\mathrm{cm}$ 与 $A_2=4\\,\\mathrm{cm}$，相位差为 $\\pi/2$。它们的合振动振幅为：",
+    "options": [
+      "A. $7\\,\\mathrm{cm}$",
+      "B. $5\\,\\mathrm{cm}$",
+      "C. $1\\,\\mathrm{cm}$",
+      "D. $\\sqrt7\\,\\mathrm{cm}$"
+    ],
+    "answer": "B",
+    "hint": "同方向同频率简谐运动用旋转矢量合成：$A=\\sqrt{A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi}$。",
+    "explanation": "$\\Delta\\varphi=\\pi/2$ 时 $\\cos\\Delta\\varphi=0$，$A=\\sqrt{9+16}=5\\,\\mathrm{cm}$，B 对。$7\\,\\mathrm{cm}$ 对应同相叠加，$1\\,\\mathrm{cm}$ 对应反相叠加。合振动仍是同频率简谐运动，初相介于两分振动之间。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#6",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "劲度系数 $k=100\\,\\mathrm{N/m}$ 的轻弹簧竖直悬挂，下端系质量 $m=1\\,\\mathrm{kg}$ 的物块。用手托住物块使弹簧处于原长，然后由静止释放。取 $g=10\\,\\mathrm{m/s^2}$。求：(1) 平衡位置处弹簧的伸长量；(2) 振幅；(3) 振动周期；(4) 物块经过平衡位置时的速度大小。",
+    "options": [],
+    "answer": "(1) $0.1\\,\\mathrm{m}$；(2) $0.1\\,\\mathrm{m}$；(3) $0.63\\,\\mathrm{s}$；(4) $1\\,\\mathrm{m/s}$",
+    "hint": "竖直弹簧振子的平衡位置在弹力与重力平衡处，不是弹簧原长处；释放点相对平衡位置的位移大小就是振幅。",
+    "explanation": "(1) $kx_0=mg$，$x_0=10/100=0.1\\,\\mathrm{m}$。(2) 释放时弹簧为原长，物块相对平衡位置的位移为 $0.1\\,\\mathrm{m}$ 且速度为零，故 $A=0.1\\,\\mathrm{m}$。(3) $\\omega=\\sqrt{k/m}=10\\,\\mathrm{rad/s}$，$T=2\\pi/\\omega\\approx0.63\\,\\mathrm{s}$。(4) $v_{\\max}=A\\omega=1\\,\\mathrm{m/s}$；也可由能量关系 $mgA-\\frac12kA^2=\\frac12mv^2$（取 $A=x_0$）得同样结果。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#7",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某阻尼振动的振幅按 $A=A_0e^{-\\beta t}$ 衰减，测得相邻两次同方向最大位移分别为 $A_0$ 与 $A_0/2$，振动周期 $T=0.5\\,\\mathrm{s}$。求阻尼系数 $\\beta$ 与品质因数 $Q=\\omega_0/(2\\beta)$（取 $\\omega_0\\approx\\omega$）。",
+    "options": [],
+    "answer": "$\\beta=2\\ln2\\approx1.39\\,\\mathrm{s^{-1}}$，$Q\\approx4.5$",
+    "hint": "相邻两次同方向最大位移相隔一个周期，$A(t+T)/A(t)=e^{-\\beta T}$。",
+    "explanation": "由 $A(t+T)=A(t)e^{-\\beta T}$ 得 $e^{-\\beta T}=1/2$，$\\beta=\\ln2/T=0.693/0.5\\approx1.39\\,\\mathrm{s^{-1}}$。$\\omega_0\\approx2\\pi/T=4\\pi\\approx12.57\\,\\mathrm{rad/s}$，$Q=\\omega_0/(2\\beta)=12.57/2.77\\approx4.5$。$Q$ 越大阻尼越弱、共振峰越尖锐；弱阻尼下 $\\omega\\approx\\omega_0$ 的近似才成立。"
+  },
+  {
+    "id": "physics/mechanics/oscillations#8",
+    "node": "physics/mechanics/oscillations",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：“受迫振动达到稳定后，振动频率等于系统的固有频率；当驱动力频率等于固有频率时振幅最大，这就是共振。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "受迫振动稳定后的频率由谁决定？共振的条件又是什么？",
+    "explanation": "受迫振动稳定后，系统按驱动力的频率振动，而不是按固有频率振动；固有频率只决定共振发生的条件。当驱动力频率接近固有频率时振幅最大（共振）；有阻尼时共振频率略低于固有频率。题述把“稳定振动的频率”与“共振条件”混为一谈。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#5",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "同一均匀细杆，质量 $M$、长 $L$，绕通过中心并与杆垂直的轴的转动惯量为 $J_C=\\frac{1}{12}ML^2$。则它绕通过一端并与杆垂直的轴的转动惯量与 $J_C$ 之比为：",
+    "options": [
+      "A. $2:1$",
+      "B. $3:1$",
+      "C. $4:1$",
+      "D. $12:1$"
+    ],
+    "answer": "C",
+    "hint": "用平行轴定理 $J=J_C+Md^2$，其中 $d=L/2$。",
+    "explanation": "$J_{\\text{端}}=J_C+M(L/2)^2=\\frac{1}{12}ML^2+\\frac14ML^2=\\frac13ML^2$，与 $\\frac{1}{12}ML^2$ 之比为 $4:1$，C 对。注意 $\\frac13ML^2$ 是绕端点轴的结果；两轴相距 $L/2$ 是常见易错点，误取 $d=L$ 会得到错误比例。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#6",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "质量 $M=2\\,\\mathrm{kg}$、半径 $R=0.1\\,\\mathrm{m}$ 的均匀圆盘定滑轮可绕水平中心轴无摩擦转动，轮缘绕轻绳，绳两端分别悬挂 $m_1=1\\,\\mathrm{kg}$ 与 $m_2=1.5\\,\\mathrm{kg}$ 的物块。绳与轮间无滑动，取 $g=10\\,\\mathrm{m/s^2}$。求物块加速度及两侧绳中张力。",
+    "options": [],
+    "answer": "$a\\approx1.43\\,\\mathrm{m/s^2}$，$T_1\\approx11.4\\,\\mathrm{N}$，$T_2\\approx12.9\\,\\mathrm{N}$",
+    "hint": "滑轮有转动惯量，两侧张力不相等；对两物块写平动方程、对滑轮写转动方程，并用 $a=R\\alpha$ 联系。",
+    "explanation": "圆盘 $J=\\frac12MR^2=0.01\\,\\mathrm{kg\\,m^2}$。设 $m_2$ 下降：$m_2g-T_2=m_2a$，$T_1-m_1g=m_1a$，$(T_2-T_1)R=J\\alpha=J\\,a/R$。由第三式 $T_2-T_1=Ja/R^2=a$，与前两式联立得 $(m_2-m_1)g=(m_1+m_2+J/R^2)a$，$a=5/3.5\\approx1.43\\,\\mathrm{m/s^2}$。于是 $T_1=1\\times(10+1.43)\\approx11.4\\,\\mathrm{N}$，$T_2=1.5\\times(10-1.43)\\approx12.9\\,\\mathrm{N}$，二者确实不等。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#7",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "长 $L=1\\,\\mathrm{m}$、质量 $M=3\\,\\mathrm{kg}$ 的均匀细杆上端有光滑水平轴，杆自然竖直下垂。质量 $m=20\\,\\mathrm{g}$ 的子弹以 $v=300\\,\\mathrm{m/s}$ 水平击中杆的下端并嵌入其中。求碰后杆的角速度，以及碰撞前后系统动能的变化。",
+    "options": [],
+    "answer": "$\\omega\\approx5.88\\,\\mathrm{rad/s}$；动能由 $900\\,\\mathrm{J}$ 减为约 $17.6\\,\\mathrm{J}$",
+    "hint": "碰撞瞬间轴的反作用力通过轴、对轴力矩为零，角动量守恒；子弹与杆的转动惯量都要计入。",
+    "explanation": "碰前角动量 $L_0=mvL=0.02\\times300\\times1=6\\,\\mathrm{kg\\,m^2/s}$。碰后 $J=ML^2/3+mL^2=1+0.02=1.02\\,\\mathrm{kg\\,m^2}$，$\\omega=6/1.02\\approx5.88\\,\\mathrm{rad/s}$。碰前 $E_k=\\frac12mv^2=900\\,\\mathrm{J}$，碰后 $E_k'=\\frac12J\\omega^2\\approx0.5\\times1.02\\times34.6\\approx17.6\\,\\mathrm{J}$，绝大部分动能转为内能。完全非弹性嵌入过程不能用动能守恒。"
+  },
+  {
+    "id": "physics/mechanics/rigid-body#8",
+    "node": "physics/mechanics/rigid-body",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "刚体在水平面上做纯滚动（无滑动），轮心速度为 $v$。关于接触点 $P$，下列说法正确的是：",
+    "options": [
+      "A. 接触点的速度为零，加速度也为零",
+      "B. 接触点的速度为零，但加速度指向轮心、大小为 $v^2/R$（$R$ 为半径）",
+      "C. 纯滚动时静摩擦力做负功，使刚体机械能不断减少",
+      "D. 纯滚动时轮心速度与角速度不满足 $v=\\omega R$ 的关系"
+    ],
+    "answer": "B",
+    "hint": "纯滚动意味着接触点瞬时速度为零，但该点作为轮上的点仍在参与瞬时转动。",
+    "explanation": "纯滚动时接触点速度为零只是瞬时的，其加速度由向心分量决定，指向轮心、大小为 $v^2/R$，A 错、B 对。静摩擦力作用点的瞬时速度为零，故静摩擦力不做功，机械能守恒（忽略滚动摩擦），C 错。纯滚动的运动学条件正是 $v=\\omega R$，D 错。"
+  },
+  {
+    "id": "physics/mechanics/fluids#5",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在大容器侧壁液面下深 $h$ 处开一小孔，液体从小孔流出。忽略粘性，小孔处的流速为：",
+    "options": [
+      "A. $\\sqrt{2gh}$",
+      "B. $\\sqrt{gh}$",
+      "C. $\\rho gh$",
+      "D. 与液体密度成正比，密度越大流速越大"
+    ],
+    "answer": "A",
+    "hint": "对液面与小孔处列伯努利方程：液面处速度近似为零、两处压强均为大气压。",
+    "explanation": "取液面（$p_0$，$v\\approx0$，高 $h$）与小孔（$p_0$，$v$，高 $0$）：$p_0+\\rho gh=p_0+\\frac12\\rho v^2$，得 $v=\\sqrt{2gh}$（托里拆利公式），与液体密度无关，A 对。C 是压强的量纲（$\\mathrm{Pa}$），B 少了因子 2，D 把密度当成了影响因素。"
+  },
+  {
+    "id": "physics/mechanics/fluids#6",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "水在水平圆管中做稳定流动（视作理想流体）。粗处截面积 $S_1=10\\,\\mathrm{cm^2}$、流速 $v_1=1\\,\\mathrm{m/s}$，细处 $S_2=5\\,\\mathrm{cm^2}$，水的密度 $\\rho=1.0\\times10^3\\,\\mathrm{kg/m^3}$。求细处流速及两处的压强差。",
+    "options": [],
+    "answer": "$v_2=2\\,\\mathrm{m/s}$；$p_1-p_2=1.5\\times10^3\\,\\mathrm{Pa}$",
+    "hint": "先用连续性方程求流速，再用伯努利方程（水平管高度相同）求压强差。",
+    "explanation": "连续性方程：$S_1v_1=S_2v_2$，$v_2=10\\times1/5=2\\,\\mathrm{m/s}$。水平管伯努利：$p_1+\\frac12\\rho v_1^2=p_2+\\frac12\\rho v_2^2$，故 $p_1-p_2=\\frac12\\rho(v_2^2-v_1^2)=500\\times(4-1)=1.5\\times10^3\\,\\mathrm{Pa}$。流速大处压强小，这是文丘里流量计和飞机升力的基础。"
+  },
+  {
+    "id": "physics/mechanics/fluids#7",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "水在半径 $r=1.0\\,\\mathrm{mm}$、长 $L=0.10\\,\\mathrm{m}$ 的水平细管中做稳定层流，管两端压强差 $\\Delta p=1000\\,\\mathrm{Pa}$，水的粘度 $\\eta=1.0\\times10^{-3}\\,\\mathrm{Pa\\cdot s}$。求体积流量 $Q$。",
+    "options": [],
+    "answer": "$Q\\approx3.9\\times10^{-6}\\,\\mathrm{m^3/s}$",
+    "hint": "泊肃叶定律 $Q=\\dfrac{\\pi\\Delta p\\,r^4}{8\\eta L}$，注意 $r$ 要换算成米并取四次方。",
+    "explanation": "$r=1.0\\times10^{-3}\\,\\mathrm{m}$，$r^4=1.0\\times10^{-12}\\,\\mathrm{m^4}$。$Q=\\pi\\times1000\\times10^{-12}/(8\\times10^{-3}\\times0.10)=\\pi\\times10^{-9}/(8\\times10^{-4})\\approx3.9\\times10^{-6}\\,\\mathrm{m^3/s}$。$Q\\propto r^4$，半径加倍流量变 16 倍，这是微血管与毛细管流动的关键尺度效应。"
+  },
+  {
+    "id": "physics/mechanics/fluids#8",
+    "node": "physics/mechanics/fluids",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：“泊肃叶定律 $Q=\\pi\\Delta p\\,r^4/(8\\eta L)$ 适用于圆管中的一切流动，包括湍流。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "泊肃叶定律的前提是稳定层流（抛物线速度分布）。",
+    "explanation": "泊肃叶定律由牛顿粘滞定律与层流速度分布导出，只适用于稳定层流，通常要求雷诺数 $Re=\\rho vd/\\eta\\lesssim2000$。湍流时流场出现无规则脉动，流量与压差近似呈非线性关系，泊肃叶定律失效。它还要求不可压缩、等温、直圆管且流动已充分发展。"
+  },
+  {
+    "id": "physics/mechanics/waves#5",
+    "node": "physics/mechanics/waves",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一列机械波由空气进入水中，下列说法正确的是：",
+    "options": [
+      "A. 频率不变，波速变大，波长变长",
+      "B. 频率变大，波速不变，波长变长",
+      "C. 频率不变，波速变小，波长变短",
+      "D. 频率、波速、波长都不变"
+    ],
+    "answer": "A",
+    "hint": "频率由波源决定，波速由介质决定，再由 $v=\\lambda f$ 判断波长。",
+    "explanation": "波的频率等于波源的振动频率，进入不同介质后不变；机械波在水中的波速（约 $1500\\,\\mathrm{m/s}$）大于在空气中的波速（约 $340\\,\\mathrm{m/s}$），故波速变大。由 $\\lambda=v/f$ 知波长变长，A 对。常见错误是认为频率随介质改变，或误以为声波在水中传播更慢。"
+  },
+  {
+    "id": "physics/mechanics/waves#6",
+    "node": "physics/mechanics/waves",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一根长 $L=0.50\\,\\mathrm{m}$ 的弦两端固定，线密度 $\\mu=0.010\\,\\mathrm{kg/m}$，张力 $F=100\\,\\mathrm{N}$。求弦上横波波速、基频和第三谐波的频率。",
+    "options": [],
+    "answer": "$v=100\\,\\mathrm{m/s}$；$f_1=100\\,\\mathrm{Hz}$；$f_3=300\\,\\mathrm{Hz}$",
+    "hint": "弦上波速 $v=\\sqrt{F/\\mu}$；两端固定弦的简正频率 $f_n=nv/(2L)$。",
+    "explanation": "$v=\\sqrt{100/0.01}=100\\,\\mathrm{m/s}$。两端固定时基频对应半波长等于弦长：$\\lambda_1=2L=1.0\\,\\mathrm{m}$，$f_1=v/\\lambda_1=100\\,\\mathrm{Hz}$。第 $n$ 谐波频率 $f_n=nf_1$，故第三谐波 $f_3=300\\,\\mathrm{Hz}$。注意“第三谐波”是 $n=3$，不是二次谐波。"
+  },
+  {
+    "id": "physics/mechanics/waves#7",
+    "node": "physics/mechanics/waves",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两相干波源 $S_1$、$S_2$ 同相振动，频率 $f=100\\,\\mathrm{Hz}$，波速 $u=340\\,\\mathrm{m/s}$，振幅相同。空间某点 $P$ 到两源的波程差 $\\Delta r=1.7\\,\\mathrm{m}$。求 $P$ 点两波的相位差及合振幅（设单列波振幅为 $A$）；若 $\\Delta r=0.85\\,\\mathrm{m}$ 又如何？",
+    "options": [],
+    "answer": "$\\Delta r=1.7\\,\\mathrm{m}$：相位差 $\\pi$，合振幅 $0$；$\\Delta r=0.85\\,\\mathrm{m}$：相位差 $\\pi/2$，合振幅 $\\sqrt2A$",
+    "hint": "$\\Delta\\varphi=2\\pi\\Delta r/\\lambda$，先由 $\\lambda=u/f$ 求波长。",
+    "explanation": "$\\lambda=u/f=3.4\\,\\mathrm{m}$。$\\Delta r=1.7\\,\\mathrm{m}=\\lambda/2$，相位差 $\\Delta\\varphi=2\\pi\\times0.5=\\pi$，两波反相，合振幅 $|A-A|=0$（相消干涉）。$\\Delta r=0.85\\,\\mathrm{m}=\\lambda/4$，$\\Delta\\varphi=\\pi/2$，合振幅 $\\sqrt{A^2+A^2+2A^2\\cos(\\pi/2)}=\\sqrt2A$。波程差为半波长奇数倍时相消、整数倍时加强。"
+  },
+  {
+    "id": "physics/mechanics/waves#8",
+    "node": "physics/mechanics/waves",
+    "difficulty": 1,
+    "type": "concept",
+    "question": "判断并说明：“机械波在介质中传播时，介质质点随波形一起向前迁移，因此波把质点从波源带到了远处。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "观察绳波上标记的一点：它只在平衡位置附近上下振动。",
+    "explanation": "机械波传播的是振动状态（相位）、能量和动量，介质质点只在各自平衡位置附近振动，并不随波迁移。绳波上每点只做上下振动，波形向前平移而质点不前进。这正是波与“物质输运”的根本区别：声波传过空气，空气并未从声源流到耳朵。"
   }
 ]

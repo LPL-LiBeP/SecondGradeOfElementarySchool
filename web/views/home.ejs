@@ -1,20 +1,66 @@
 <%- include('partials/layout-top') %>
+<section class="hero">
+  <div class="hero-main">
+    <p class="hero-eyebrow">学习概览</p>
+    <h1>今天，从一页笔记开始</h1>
+    <p class="hero-sub">
+      已掌握 <strong><%= summary.counts.mastered %></strong> / <%= summary.total %> 个知识节点，
+      还有 <strong><%= summary.counts.todo %></strong> 个等待开启。
+    </p>
+    <div class="progress" role="progressbar" aria-valuenow="<%= summary.masteredPct %>" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar" style="width: <%= summary.masteredPct %>%"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num"><%= summary.counts.mastered %></span>
+        <span class="stat-label">已掌握</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><%= summary.counts.learning %></span>
+        <span class="stat-label">学习中</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><%= summary.counts.todo %></span>
+        <span class="stat-label">未开始</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num"><%= summary.masteredPct %><small>%</small></span>
+        <span class="stat-label">总进度</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <a class="cta" href="/practice">
+      <span class="cta-title">开始练习</span>
+      <span class="cta-desc">从题库抽题，即时判分与解析</span>
+    </a>
+    <a class="cta cta-ghost" href="/weakness">
+      <span class="cta-title">查看薄弱点</span>
+      <span class="cta-desc">按错误率定位要补的节点</span>
+    </a>
+  </div>
+</section>
+
 <section class="home-grid">
   <aside class="panel daily-panel">
-    <h1>今日学习</h1>
-    <p class="stats">
-      掌握 <%= summary.counts.mastered %> / <%= summary.total %>
-      （<%= summary.masteredPct %>%）·
-      学习中 <%= summary.counts.learning %>
-    </p>
+    <div class="panel-head">
+      <h2>今日学习</h2>
+      <span class="badge"><%= daily.length %> 条推荐</span>
+    </div>
     <% if (!daily.length) { %>
-      <p class="muted">暂无推荐。可先从知识树选择节点开始，或将节点标为「学习中」。</p>
+      <p class="empty-hint">暂无推荐。可先从知识树选择节点开始，或将节点标为「学习中」。</p>
     <% } else { %>
       <ul class="daily-list">
         <% daily.forEach(function (item) { %>
           <li>
-            <a href="/node/<%= item.id %>"><%= item.title %></a>
-            <span class="meta"><%= item.course %> · <%= item.statusLabel %></span>
+            <a class="daily-title" href="/node/<%= item.id %>"><%= item.title %></a>
+            <span class="daily-meta">
+              <span class="meta"><%= item.course %></span>
+              <span class="diff-dots" title="难度 <%= item.difficulty %>/5">
+                <% for (var i = 1; i <= 5; i++) { %><i class="<%= i <= item.difficulty ? 'on' : '' %>"></i><% } %>
+              </span>
+              <span class="status-pill status-<%= item.status %>"><%= item.statusLabel %></span>
+            </span>
           </li>
         <% }) %>
       </ul>
@@ -28,20 +74,25 @@
   <section class="panel tree-panel">
     <div class="panel-head">
       <h2>知识框架</h2>
-      <input type="search" id="tree-filter" placeholder="筛选课程或节点…" class="search-input">
+      <div class="panel-tools">
+        <input type="search" id="tree-filter" placeholder="筛选课程或节点…" class="search-input">
+        <button type="button" class="btn btn-ghost btn-sm" id="tree-toggle">全部收起</button>
+      </div>
     </div>
     <div class="tree" id="knowledge-tree">
       <% tree.forEach(function (subj) { %>
         <details class="tree-subject" open data-name="<%= subj.name %>">
           <summary>
             <span class="dot" style="background:<%= subj.color %>"></span>
-            <%= subj.name %>
+            <span class="tree-label"><%= subj.name %></span>
+            <span class="tree-count"><%= subj.courses.length %> 门课</span>
           </summary>
           <% subj.courses.forEach(function (course) { %>
             <details class="tree-course" data-name="<%= course.name %>">
               <summary>
-                <%= course.name %>
-                <span class="meta"><%= course.mastered %>/<%= course.total %></span>
+                <span class="tree-label"><%= course.name %></span>
+                <span class="tree-count"><%= course.mastered %>/<%= course.total %></span>
+                <span class="mini-bar"><i style="width: <%= course.total ? (course.mastered / course.total * 100).toFixed(0) : 0 %>%"></i></span>
               </summary>
               <ul class="tree-nodes">
                 <% course.nodes.forEach(function (n) { %>

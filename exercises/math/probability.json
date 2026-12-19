@@ -5,7 +5,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "同时抛掷两枚均匀硬币，样本空间为 $\\Omega=\\{HH,HT,TH,TT\\}$（$H$ 表示正面，$T$ 表示反面）。事件「恰有一枚正面」的概率为（ ）。",
-    "options": ["A. $\\frac14$", "B. $\\frac12$", "C. $\\frac34$", "D. $\\frac23$"],
+    "options": [
+      "A. $\\frac14$",
+      "B. $\\frac12$",
+      "C. $\\frac34$",
+      "D. $\\frac23$"
+    ],
     "answer": "B",
     "hint": "先数出有利样本点的个数，再确认 4 个样本点是否等可能。",
     "explanation": "恰有一枚正面对应样本点 $HT$ 与 $TH$ 共 2 个，且 4 个样本点等可能，故 $P=\\frac{2}{4}=\\frac12$，选 B。A 对应两枚都正面，C 对应至少一枚正面，D 是错误计数（样本点总数为 4 而非 3）。"
@@ -60,7 +65,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "设 $X\\sim N(\\mu,\\sigma^2)$，则 $P(X\\le\\mu)$ 等于（ ）。",
-    "options": ["A. $0$", "B. $\\frac12$", "C. $1$", "D. $\\Phi(1)$"],
+    "options": [
+      "A. $0$",
+      "B. $\\frac12$",
+      "C. $1$",
+      "D. $\\Phi(1)$"
+    ],
     "answer": "B",
     "hint": "正态密度关于 $x=\\mu$ 对称，或标准化后计算 $\\Phi(0)$。",
     "explanation": "正态分布关于 $x=\\mu$ 对称，故 $P(X\\le\\mu)=P(X\\ge\\mu)=\\frac12$。也可标准化：$P(X\\le\\mu)=P\\left(\\frac{X-\\mu}{\\sigma}\\le0\\right)=\\Phi(0)=\\frac12$。A、C 是退化或极端情形，D 把 $\\mu$ 误当作 $\\mu+\\sigma$。"
@@ -115,7 +125,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "设随机变量 $X$ 服从参数为 $p$ 的 0-1 分布，即 $P(X=1)=p$，$P(X=0)=1-p$。则 $E(X)$ 与 $\\operatorname{Var}(X)$ 分别为（ ）。",
-    "options": ["A. $p,\\ p(1-p)$", "B. $p,\\ p^2$", "C. $p(1-p),\\ p$", "D. $p,\\ 1-p$"],
+    "options": [
+      "A. $p,\\ p(1-p)$",
+      "B. $p,\\ p^2$",
+      "C. $p(1-p),\\ p$",
+      "D. $p,\\ 1-p$"
+    ],
     "answer": "A",
     "hint": "先由定义求 $E(X)$，再算 $E(X^2)$，用 $\\operatorname{Var}(X)=E(X^2)-[E(X)]^2$。",
     "explanation": "由定义 $E(X)=1\\cdot p+0\\cdot(1-p)=p$。又 $X^2=X$，故 $E(X^2)=p$，于是 $\\operatorname{Var}(X)=E(X^2)-[E(X)]^2=p-p^2=p(1-p)$。选 A。B 把方差误当 $p^2$，C 颠倒了期望与方差，D 忽略了平方的展开。"
@@ -523,5 +538,347 @@
     "answer": "$\\sum_{i=1}^n(y_i-\\bar y)^2=\\sum_{i=1}^n(\\hat y_i-\\bar y)^2+\\sum_{i=1}^ne_i^2$",
     "hint": "把 $y_i-\\bar y=(\\hat y_i-\\bar y)+e_i$ 平方求和，再用正规方程说明交叉项 $\\sum e_i(\\hat y_i-\\bar y)=0$。",
     "explanation": "由最小二乘的正规方程可得 $\\sum e_i=0$ 与 $\\sum x_ie_i=0$。因此 $\\sum e_i(\\hat y_i-\\bar y)=\\sum e_i(\\hat\\beta_0+\\hat\\beta_1x_i-\\bar y)=(\\hat\\beta_0-\\bar y)\\sum e_i+\\hat\\beta_1\\sum x_ie_i=0$。又 $y_i-\\bar y=(\\hat y_i-\\bar y)+e_i$，两边平方并对 $i$ 求和：$SST=\\sum(\\hat y_i-\\bar y)^2+2\\sum e_i(\\hat y_i-\\bar y)+\\sum e_i^2=SSR+SSE$。注意该分解依赖模型含截距项；无截距时一般不再成立。"
+  },
+  {
+    "id": "math/probability/expectation-variance#6",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $X\\sim P(2)$（参数为 $2$ 的泊松分布），则 $E(X^2)$ 等于：",
+    "options": [
+      "A. $2$",
+      "B. $4$",
+      "C. $6$",
+      "D. $8$"
+    ],
+    "answer": "C",
+    "hint": "先算 $E(X)=\\operatorname{Var}(X)=\\lambda=2$，再用 $E(X^2)=\\operatorname{Var}(X)+(E X)^2$。",
+    "explanation": "对泊松分布 $P(\\lambda)$ 有 $E(X)=\\operatorname{Var}(X)=\\lambda$，本题 $\\lambda=2$，故 $E(X^2)=2+2^2=6$。**A** 是 $E(X)$（漏了平方项）；**B** 是误用 $E(X^2)=(EX)^2$，即以为方差为 $0$——这正是常见误区“$E(X^2)=(EX)^2$”，二者之差恰为 $\\operatorname{Var}(X)\\ge0$，只有几乎必然为常数时才相等。**D** 无依据。要点：$E(X^2)=D(X)+(EX)^2$ 是通用公式，比直接求和 $\\sum k^2e^{-\\lambda}\\lambda^k/k!$ 省力得多。"
+  },
+  {
+    "id": "math/probability/expectation-variance#7",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设连续型随机变量 $X$ 的概率密度为 $f(x)=2x$（$0<x<1$），其他处为 $0$。求 $E(X)$、$\\operatorname{Var}(X)$ 与 $E\\left(\\frac1X\\right)$。",
+    "options": [],
+    "answer": "$E(X)=\\frac23$，$\\operatorname{Var}(X)=\\frac1{18}$，$E\\left(\\frac1X\\right)=2$",
+    "hint": "分别用 $E(g(X))=\\int_{-\\infty}^{\\infty}g(x)f(x)dx$：先算 $E(X)=\\int_0^12x^2dx$、$E(X^2)=\\int_0^12x^3dx$；注意 $E(\\frac1X)=\\int_0^12dx$ 有限，而 $X$ 在 $0$ 附近密度小所以没有发散问题。",
+    "explanation": "$E(X)=\\int_0^1x\\cdot2x\\,dx=\\frac23$；$E(X^2)=\\int_0^1x^2\\cdot2x\\,dx=\\frac12$；故 $\\operatorname{Var}(X)=\\frac12-\\frac49=\\frac1{18}$。$E\\left(\\frac1X\\right)=\\int_0^1\\frac1x\\cdot2x\\,dx=\\int_0^12dx=2$。**注意**：$E(\\frac1X)$ 存在且有限，因为 $f(x)=2x$ 在 $x=0$ 附近趋于 $0$，把 $1/x$ 的奇性抵消了；若密度在 $0$ 附近不趋于 $0$（如 $U(0,1)$），则 $E(1/X)=\\int_0^1\\frac{dx}{x}=\\infty$ 不存在。**易错**：算 $E(\\frac1X)$ 时误写成 $1/E(X)=\\frac32$（一般 $E(g(X))\\ne g(E X)$，只有线性函数等特例成立，这正是 Jensen 不等式的意义）；或漏算 $E(X^2)$ 直接取 $(EX)^2$ 得方差为 $0$。"
+  },
+  {
+    "id": "math/probability/expectation-variance#8",
+    "node": "math/probability/expectation-variance",
+    "difficulty": 3,
+    "type": "short",
+    "question": "叙述 Markov 不等式与 Chebyshev 不等式，并用 $X\\sim U(0,1)$ 估计 $P(|X-0.5|\\ge0.4)$，与真实概率比较，说明 Chebyshev 界的特点。",
+    "options": [],
+    "answer": "Markov：$P(|Y|\\ge a)\\le E|Y|/a$；Chebyshev：$P(|X-\\mu|\\ge\\varepsilon)\\le\\frac{\\sigma^2}{\\varepsilon^2}$。$U(0,1)$ 时 $\\mu=\\frac12,\\sigma^2=\\frac1{12}$，界为 $\\frac{1/12}{0.16}\\approx0.521$，真实值 $0.2$，界偏松约 $2.6$ 倍",
+    "hint": "Markov 不等式的证明只需 $E|Y|\\ge\\int_{\\{|Y|\\ge a\\}}|Y|dP\\ge aP(|Y|\\ge a)$；Chebyshev 就是把 $Y=X-\\mu$ 代入 Markov。$U(0,1)$ 的真实概率用区间长度算：$|X-0.5|\\ge0.4\\iff X\\le0.1$ 或 $X\\ge0.9$。",
+    "explanation": "**Markov 不等式**：对非负随机变量 $Y$ 与 $a>0$，$P(Y\\ge a)\\le\\frac{E Y}{a}$（证：$EY\\ge\\int_{\\{Y\\ge a\\}}Y\\,dP\\ge aP(Y\\ge a)$）。**Chebyshev 不等式**：$P(|X-\\mu|\\ge\\varepsilon)\\le\\frac{\\sigma^2}{\\varepsilon^2}$（取 $Y=(X-\\mu)^2$、$a=\\varepsilon^2$，由 Markov 得）。$X\\sim U(0,1)$：$\\mu=\\frac12$，$\\sigma^2=\\frac1{12}$，取 $\\varepsilon=0.4$ 得界 $\\frac{1/12}{0.16}=\\frac{1}{1.92}\\approx0.521$。真实概率：$|X-0.5|\\ge0.4\\iff X\\in(0,0.1]\\cup[0.9,1)$，概率 $=0.2$。**特点**：界是 $O(\\sigma^2/\\varepsilon^2)$ 的普适上界，只用了一阶/二阶矩信息，故通常偏松（此处松 $2.6$ 倍）；它不能反过来“估计”概率值，给出的是 $\\le$；并且要求方差存在（重尾分布如 Cauchy 无二阶矩，不能用）。**易错**：把界当作近似值或等式；或对无条件分布的 $X$ 直接套 $P(|X|\\ge\\varepsilon)\\le\\sigma^2/\\varepsilon^2$ 而漏减 $\\mu$。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#6",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在某假设检验中，若根据样本作出「拒绝 $H_0$」的决策，则可能犯的错误是：",
+    "options": [
+      "A. 第一类错误（弃真），且其概率被显著性水平 $\\alpha$ 控制",
+      "B. 第二类错误（取伪），其概率为 $1-\\alpha$",
+      "C. 两类错误都可能发生，且概率之和为 $1$",
+      "D. 不会犯错，因为拒绝 $H_0$ 说明 $H_0$ 为假"
+    ],
+    "answer": "A",
+    "hint": "回忆两类错误的定义：第一类错误是 $H_0$ 为真却被拒绝（弃真），第二类错误是 $H_0$ 为假却不拒绝（取伪）。只有“拒绝”这一决策才可能弃真。",
+    "explanation": "按定义，第一类错误 = “$H_0$ 为真而拒绝 $H_0$”，第二类错误 = “$H_0$ 为假而不拒绝 $H_0$”。检验的拒绝域 $W$ 满足 $P_{H_0}(X\\in W)\\le\\alpha$，即第一类错误概率不超过显著性水平 $\\alpha$（故 A 对）。既然已经“拒绝 $H_0$”，此时不可能犯“不拒绝”的错误，故 B、C 都错——两类错误是**不同条件下**的概率，$P(\\text{弃真})+P(\\text{取伪})$ 一般不等于 $1$（常见误区）。D 错：拒绝只说明样本落在拒绝域，$H_0$ 仍可能为真（概率 $\\le\\alpha$），这正是“小概率原理”的风险。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#7",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设总体 $X\\sim N(\\mu,\\sigma^2)$，$\\sigma=2$ 已知。抽取 $n=25$ 的样本得 $\\bar x=10.4$。检验 $H_0:\\mu\\le10$ 对 $H_1:\\mu>10$（右侧检验），求检验统计量的值与相应的 $p$ 值（已知 $\\Phi(1)=0.8413$）。",
+    "options": [],
+    "answer": "$z=\\frac{10.4-10}{2/\\sqrt{25}}=1$，$p$ 值 $=1-\\Phi(1)=0.1587$",
+    "hint": "检验统计量 $z=\\frac{\\bar x-\\mu_0}{\\sigma/\\sqrt n}$，右侧检验的 $p$ 值 $=P_{H_0}(Z\\ge z_{\\text{obs}})=1-\\Phi(z_{\\text{obs}})$。",
+    "explanation": "$\\sigma/\\sqrt n=2/5=0.4$，$z_{\\text{obs}}=\\frac{10.4-10}{0.4}=1$。右侧检验的 $p$ 值为“在 $\\mu=\\mu_0=10$ 下观测到不小于当前 $z$ 的值的概率”$=1-\\Phi(1)=0.1587$。若取 $\\alpha=0.05$，因 $p=0.1587>0.05$，不拒绝 $H_0$，数据不足以认为 $\\mu>10$。**易错**：把 $p$ 值算成 $\\Phi(1)=0.8413$（那是左侧概率，右侧应用 $1-\\Phi$）；或忘记 $\\sigma/\\sqrt n$ 而直接除以 $\\sigma$，得 $z=0.2$；或误以为 $p=0.1587$ 意味着“$H_0$ 为真的概率是 $0.1587$”（$p$ 值不是假设的后验概率）。"
+  },
+  {
+    "id": "math/probability/hypothesis-testing#8",
+    "node": "math/probability/hypothesis-testing",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：“对同一组数据，先做双侧检验得 $p=0.06$（在 $\\alpha=0.05$ 下不显著），于是改做单侧检验得 $p=0.03$（显著），据此宣称发现显著效应是合理的。”",
+    "options": [],
+    "answer": "错误。单侧检验的方向必须在看数据前确定；由数据结果反推方向会使实际第一类错误率高于名义 $\\alpha$",
+    "hint": "双侧 $p$ 值约为单侧的两倍（正态对称情形）；但“选择检验方向”这一动作本身消耗了显著性水平，应有多重比较/选择后推断的修正。",
+    "explanation": "**错误**。检验的方向（左侧/右侧/双侧）反映的是**研究假设**，必须在收集数据前固定。若允许看完数据后挑选最容易拒绝的方向，则在 $H_0$ 为真时仍有相当大的机会（对双侧 $\\alpha$ 而言，真实的第一类错误率约为 $\\alpha$ 的 $1.5\\sim2$ 倍量级；具体地，若两个方向都被尝试，$P(\\text{至少一个方向显著})\\approx2\\cdot(\\alpha/2)=\\alpha$ 只在极端情形下成立，而“数据驱动选择”会使拒绝域不再是预定的）作出显著结论，名义 $\\alpha$ 失效。此外，$p=0.06$ 与 $0.03$ 的差别本身可能只是随机波动，报告 $p$ 值应同时给出效应量与置信区间。**这是常见误区“单侧与双侧检验可以按数据结果临时选择”的典型表现**；若确实没有方向性先验，应预先设计双侧检验，或预先说明方向并用多重比较校正（如 Bonferroni）。补充：单侧 $p$ 与双侧 $p$ 的关系为（$Z$ 对称时）$p_{\\text{单}}=p_{\\text{双}}/2$ 仅当统计量落在预期方向一侧时成立，另一侧单侧 $p$ 会接近 $1$。"
+  },
+  {
+    "id": "math/probability/limit-theorems#6",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $X\\sim B(100,0.5)$，用棣莫弗–拉普拉斯定理并作连续性修正近似 $P(X\\le55)$。取 $\\Phi(1.1)=0.8643$，则近似值为：",
+    "options": [
+      "A. $\\Phi(1)=0.8413$",
+      "B. $\\Phi(1.1)=0.8643$",
+      "C. $\\Phi(1.2)=0.8849$",
+      "D. $1-\\Phi(1.1)=0.1357$"
+    ],
+    "answer": "B",
+    "hint": "连续性修正把 $X\\le55$ 换成 $X\\le55.5$；再标准化：$z=\\frac{55.5-50}{5}$。",
+    "explanation": "$E(X)=50$、$\\operatorname{Var}(X)=25$、标准差 $5$。离散变量用连续正态近似时作连续性修正：$P(X\\le55)\\approx P(Y\\le55.5)$，$z=\\frac{55.5-50}{5}=1.1$，故近似为 $\\Phi(1.1)=0.8643$，选 **B**。**A** 是没做修正（$z=1$，偏差约 $0.02$）；**C** 修正过度（应为 $+0.5$ 而非 $+1$ 或 $55.5$ 算错）；**D** 方向反了（$P(X\\le55)$ 是左侧概率，接近 $0.86$ 而非 $0.14$）。要点：修正的符号取决于不等号方向——$P(X\\le k)$ 用 $k+0.5$，$P(X\\ge k)$ 用 $k-0.5$；当 $np$ 或 $n(1-p)$ 较小时修正带来的改进尤其明显。"
+  },
+  {
+    "id": "math/probability/limit-theorems#7",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_{100}$ 独立同服从参数为 $1$ 的指数分布（$E X_i=1$，$\\operatorname{Var}(X_i)=1$），$S=\\sum_{i=1}^{100}X_i$。用中心极限定理近似 $P(S>120)$（取 $\\Phi(2)=0.9772$）。",
+    "options": [],
+    "answer": "$P(S>120)\\approx1-\\Phi(2)=0.0228$",
+    "hint": "$E(S)=100\\cdot1=100$，$\\operatorname{Var}(S)=100\\cdot1=100$，标准差 $10$；标准化 $z=\\frac{120-100}{10}=2$。",
+    "explanation": "$S$ 是 $100$ 个 i.i.d. 变量之和，$E(S)=100$，$\\operatorname{Var}(S)=100$，$\\sigma_S=10$。由 Lindeberg–Lévy 定理 $\\frac{S-100}{10}\\xrightarrow{d}N(0,1)$，故 $P(S>120)=P\\left(\\frac{S-100}{10}>2\\right)\\approx1-\\Phi(2)=0.0228$。**易错**：(1) 用 $\\sigma=1$ 而忘记乘 $\\sqrt n$，得 $z=20$，概率几乎为 $0$；(2) 误以为 $S$ 本身近似正态 $N(100,1)$（方差应为 $n\\sigma^2=100$，这是常见误区“中心极限定理说明和本身近似正态”）；(3) 忘记 $S$ 是**和**而不是均值 $\\bar X$（若问 $P(\\bar X>1.2)$，则 $z=\\frac{1.2-1}{1/10}=2$，结果相同，但标准化的分母不同，须写清楚）。由于 $X_i$ 右偏（指数分布），$n=100$ 时正态近似已相当好；$n$ 较小时可用 Gamma 分布（$S\\sim\\Gamma(100,1)$）精确计算。"
+  },
+  {
+    "id": "math/probability/limit-theorems#8",
+    "node": "math/probability/limit-theorems",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：“若随机变量序列 $X_n$ 依分布收敛到常数 $c$，则 $X_n$ 也依概率收敛到 $c$。”",
+    "options": [],
+    "answer": "正确。依分布收敛到常数是特例：$X_n\\xrightarrow{d}c$ 意味着 $P(X_n\\le x)\\to\\mathbf 1_{\\{x\\ge c\\}}$，由此可推出 $P(|X_n-c|>\\varepsilon)\\to0$",
+    "hint": "用 $P(|X_n-c|>\\varepsilon)=P(X_n>c+\\varepsilon)+P(X_n<c-\\varepsilon)$，再用分布函数在两个连续点 $c\\pm\\varepsilon$ 上的收敛。",
+    "explanation": "**正确**。设 $X_n\\xrightarrow{d}c$（常数可视为退化随机变量）。对任意 $\\varepsilon>0$，因 $c\\pm\\varepsilon$ 是 $c$ 的分布函数的连续点，有 $P(X_n\\le c+\\varepsilon)\\to1$、$P(X_n\\le c-\\varepsilon)\\to0$。于是 $P(|X_n-c|>\\varepsilon)=P(X_n>c+\\varepsilon)+P(X_n<c-\\varepsilon)\\le[1-P(X_n\\le c+\\varepsilon)]+P(X_n\\le c-\\varepsilon)\\to0+0=0$，即 $X_n\\xrightarrow{P}c$。**注意**：这条结论对“收敛到常数”才成立；若极限是非退化随机变量 $X$，依分布收敛一般推不出依概率收敛（例如 $X_n$ 与 $X$ 同分布但相互独立：$X_n\\xrightarrow{d}X$ 但 $X_n-X$ 不依概率趋于 $0$）。另一方向恒成立：依概率收敛 $\\Rightarrow$ 依分布收敛。这解释了为何大数定律（依概率）比 CLT（依分布）更强，也说明常见误区“$\\bar X_n$ 依分布收敛到 $\\mu$ 就够”在结论层面其实不弱（因极限是常数），但证明路径与含义不同：大数定律直接给出 $\\bar X_n\\to\\mu$ 的依概率/几乎必然控制。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#6",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $(X,Y)$ 在区域 $D=\\{(x,y):0<x<1,\\ 0<y<x\\}$ 上服从均匀分布，则关于 $X$ 的边缘密度 $f_X(x)$ 为：",
+    "options": [
+      "A. $f_X(x)=1$（$0<x<1$）",
+      "B. $f_X(x)=2x$（$0<x<1$）",
+      "C. $f_X(x)=x$（$0<x<1$）",
+      "D. $f_X(x)=2$（$0<x<1$）"
+    ],
+    "answer": "B",
+    "hint": "$D$ 的面积为 $\\frac12$，故联合密度 $f(x,y)=2$（区域内）；边缘密度 = 对 $y$ 在给定 $x$ 的截线段上积分，$x$ 固定时 $y$ 从 $0$ 到 $x$。",
+    "explanation": "$D$ 是三角形，面积 $=\\frac12\\cdot1\\cdot1=\\frac12$，均匀分布要求 $\\iint_Df=1$，故 $f(x,y)=2$（$(x,y)\\in D$）。固定 $x\\in(0,1)$，$y$ 的范围是 $(0,x)$，故 $f_X(x)=\\int_0^x2\\,dy=2x$。**A** 是忽略支撑区域、以为 $f_X$ 仍是常数（常见误区：积分时忽略取值范围）；**C** 漏了因子 $2$（把面积当 $1$）；**D** 把联合密度当成边缘密度。**检验**：$\\int_0^1 2x\\,dx=1$ ✓。同理 $f_Y(y)=\\int_y^1 2dx=2(1-y)$，$f_X(x)f_Y(y)\\ne f(x,y)$，故 $X,Y$ 不独立，且 $P(X<Y)=0$（由支撑 $y<x$ 可知 $X>Y$ 必然）。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#7",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X,Y$ 相互独立且都服从 $U(0,1)$。求 $Z=X+Y$ 的概率密度 $f_Z(z)$，并计算 $P\\left(Z\\le\\frac12\\right)$。",
+    "options": [],
+    "answer": "$f_Z(z)=z$（$0<z\\le1$）、$f_Z(z)=2-z$（$1<z<2$），其他为 $0$；$P\\left(Z\\le\\frac12\\right)=\\frac18$",
+    "hint": "用卷积 $f_Z(z)=\\int_{-\\infty}^{\\infty}f_X(x)f_Y(z-x)dx$，注意被积函数非零的条件是 $0<x<1$ 且 $0<z-x<1$，即 $\\max(0,z-1)<x<\\min(1,z)$，据此分 $0<z\\le1$ 与 $1<z<2$。",
+    "explanation": "由卷积公式，$f_Z(z)=\\int f_X(x)f_Y(z-x)dx$。被积函数为 $1$ 当且仅当 $0<x<1$ 且 $0<z-x<1$，即 $x\\in(\\max(0,z-1),\\min(1,z))$。当 $0<z\\le1$ 时区间为 $(0,z)$，长度 $z$，$f_Z(z)=z$；当 $1<z<2$ 时区间为 $(z-1,1)$，长度 $2-z$；其他 $z$ 积分为 $0$。这就是**三角分布**（辛普森分布），关于 $z=1$ 对称。$P\\left(Z\\le\\frac12\\right)=\\int_0^{1/2}z\\,dz=\\frac18$。**验算**：$\\int_0^1z\\,dz+\\int_1^2(2-z)dz=\\frac12+\\frac12=1$ ✓。**易错**：(1) 只写 $f_Z(z)=z$ 而漏掉 $1<z<2$ 的分支（忘了 $X+Y$ 可超过 $1$）；(2) 积分限不随 $z$ 改变，直接用 $\\int_0^1$，导致 $f_Z(z)=1$ 恒成立（相当于把 $Z$ 当成均匀分布）；(3) 几何法亦可：$P(X+Y\\le z)$ 是单位正方形与半平面之交的面积，$z\\le1$ 时为 $z^2/2$，求导得 $z$。"
+  },
+  {
+    "id": "math/probability/multivariate-random-variables#8",
+    "node": "math/probability/multivariate-random-variables",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $X,Y$ 相互独立且都服从参数为 $1$ 的指数分布。求 $M=\\max(X,Y)$ 的分布函数与 $E(M)$。",
+    "options": [],
+    "answer": "$F_M(t)=(1-e^{-t})^2$（$t\\ge0$），$E(M)=\\frac32$",
+    "hint": "最大值事件 $\\{M\\le t\\}=\\{X\\le t\\}\\cap\\{Y\\le t\\}$，由独立性可得乘积；期望可用 $E(M)=\\int_0^{\\infty}P(M>t)dt=\\int_0^{\\infty}\\left[1-F_M(t)\\right]dt$。",
+    "explanation": "对 $t\\ge0$，$F_M(t)=P(\\max(X,Y)\\le t)=P(X\\le t,Y\\le t)=P(X\\le t)P(Y\\le t)=(1-e^{-t})^2$（独立性）；$t<0$ 时 $F_M=0$。密度 $f_M(t)=2e^{-t}(1-e^{-t})$（$t>0$）。期望：$E(M)=\\int_0^{\\infty}P(M>t)\\,dt=\\int_0^{\\infty}\\left[1-(1-e^{-t})^2\\right]dt=\\int_0^{\\infty}(2e^{-t}-e^{-2t})dt=2-\\frac12=\\frac32$。**校验**：$E(\\max)+E(\\min)=\\frac32+\\frac12=2=E(X)+E(Y)$ ✓（因 $\\max+\\min=X+Y$）。**易错**：(1) 误把 $\\max$ 的期望当作 $\\max(E X,E Y)=1$（期望不与 $\\max$ 交换）；(2) 独立性的使用反了，写成 $P(M\\le t)=P(X\\le t)+P(Y\\le t)$（那是 $\\min$ 的补事件关系，$\\{M>t\\}=\\{X>t\\}\\cup\\{Y>t\\}$）；(3) 漏掉 $t<0$ 的情形。作为对照：$\\min$ 的分布为 $P(\\min>t)=e^{-2t}$，即 $\\min\\sim E(2)$，$E(\\min)=\\frac12$。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#6",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在其他条件不变时，若要把正态总体均值 $\\mu$ 的置信区间长度缩小为原来的一半（置信水平不变），样本量应变为原来的：",
+    "options": [
+      "A. $2$ 倍",
+      "B. $\\sqrt2$ 倍",
+      "C. $4$ 倍",
+      "D. $16$ 倍"
+    ],
+    "answer": "C",
+    "hint": "置信区间半宽为 $z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}$，与 $\\sqrt n$ 成反比；长度减半 $\\Rightarrow$ 半宽减半 $\\Rightarrow$ $\\sqrt n$ 加倍。",
+    "explanation": "$\\mu$ 的置信区间为 $\\bar X\\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt n}$，长度 $L=\\frac{2z_{\\alpha/2}\\sigma}{\\sqrt n}\\propto n^{-1/2}$。要求 $L$ 减半即 $\\sqrt{n'}=2\\sqrt n$，故 $n'=4n$，选 **C**。**A** 错：$n$ 加倍只使长度降为 $\\frac{1}{\\sqrt2}\\approx0.707$ 倍；**B** 方向反了；**D** $16$ 倍时长度降为 $\\frac14$。这体现了常见误区“样本量越大区间一定按 $1/n$ 缩短”——实际按 $1/\\sqrt n$，精度提高 10 倍需样本量增约 100 倍。注意：该结论针对 $\\sigma$ 已知的 $z$ 区间；若 $\\sigma$ 未知且 $n$ 较小需用 $t$ 分位数，$n$ 变化同时会改变自由度与 $t$ 分位数，需迭代求解，但量级结论仍是 $n^{-1/2}$。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#7",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设总体 $X\\sim N(\\mu,\\sigma^2)$，$\\sigma=4$ 已知，抽取 $n=16$ 的样本得 $\\bar x=10$。求 $\\mu$ 的置信水平 $95\\%$ 的置信区间（取 $z_{0.025}=1.96$）。",
+    "options": [],
+    "answer": "$\\bar x\\pm z_{0.025}\\frac{\\sigma}{\\sqrt n}=10\\pm1.96\\times\\frac{4}{4}$，即 $[8.04,\\ 11.96]$",
+    "hint": "枢轴量 $Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}\\sim N(0,1)$，由 $P(-1.96\\le Z\\le1.96)=0.95$ 反解出 $\\mu$ 的区间。",
+    "explanation": "$\\frac{\\sigma}{\\sqrt n}=\\frac{4}{4}=1$，故区间为 $10\\pm1.96\\times1=[8.04,11.96]$，半宽 $1.96$。**易错**：(1) 用 $\\sigma=4$ 直接乘 $1.96$（漏除 $\\sqrt n$），得 $[2.16,17.84]$；(2) 用 $z_{0.05}=1.645$（那是单侧/90% 的分位数）；(3) 解释错误：不能写“$\\mu$ 落在 $[8.04,11.96]$ 内的概率为 $0.95$”——$\\mu$ 是常数，区间才是随机的，$95\\%$ 指**反复抽样**下区间覆盖真值的频率（$\\mu$ 要么在内要么不在）。另外，若 $\\sigma$ 未知，须用 $T=\\frac{\\bar X-\\mu}{S/\\sqrt n}\\sim t(15)$，临界值 $t_{0.025}(15)=2.131$ 比 $1.96$ 大，区间更宽。"
+  },
+  {
+    "id": "math/probability/parameter-estimation#8",
+    "node": "math/probability/parameter-estimation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“极大似然估计一定存在、唯一，并且一定是无偏估计。”",
+    "options": [],
+    "answer": "错误。三点都可能不成立：MLE 可能不存在或多解，且有偏（如正态 $\\sigma^2$ 的 MLE 为 $\\frac1n\\sum(X_i-\\bar X)^2$，期望为 $\\frac{n-1}{n}\\sigma^2$）",
+    "hint": "分别找反例：（1）$U(0,\\theta)$ 或参数在边界时似然函数可能取不到最大；（2）多峰似然；（3）计算正态方差 MLE 的期望。",
+    "explanation": "**错误**，三个断言都不普遍成立。(1) **存在性**：似然函数不一定在参数空间内取到最大值，例如总体为 $U(0,\\theta)$ 时似然在 $\\theta=\\max X_i$ 处取到（这依赖参数空间含边界）；某些模型（如混合比例在边界、参数空间开）MLE 可能只在边界上“趋近”而不存在。(2) **唯一性**：多峰似然可给出多个局部极大，需比较；对数似然可有多解（如某些位置-尺度模型）。(3) **无偏性**：$\\sigma^2$ 的 MLE $\\hat\\sigma^2=\\frac1n\\sum(X_i-\\bar X)^2$ 的期望是 $\\frac{n-1}{n}\\sigma^2\\ne\\sigma^2$（有偏，需用 $S^2$ 修正）；$U(0,\\theta)$ 的 MLE $\\hat\\theta=X_{(n)}$ 也是 $E\\hat\\theta=\\frac{n}{n+1}\\theta$（有偏）。**反之**，无偏也不代表最优：$\\frac{n}{n+1}X_{(n)}$ 与 $X_{(n)}$ 各有取舍，可用均方误差比较；有偏但方差很小的估计量 MSE 可能更小。MLE 的大样本性质（相合性、渐近正态性、渐近有效性）才是它被广泛使用的主要理由。"
+  },
+  {
+    "id": "math/probability/probability-space#6",
+    "node": "math/probability/probability-space",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $P(A)=0.5$，$P(B)=0.4$，$P(AB)=0.2$，则 $P(A\\cup B)$ 与 $P(\\bar A\\,\\bar B)$ 分别为：",
+    "options": [
+      "A. $0.9$ 与 $0.1$",
+      "B. $0.7$ 与 $0.3$",
+      "C. $0.7$ 与 $0.1$",
+      "D. $0.9$ 与 $0.3$"
+    ],
+    "answer": "B",
+    "hint": "加法公式 $P(A\\cup B)=P(A)+P(B)-P(AB)$；再用 De Morgan 律 $\\bar A\\,\\bar B=\\overline{A\\cup B}$。",
+    "explanation": "$P(A\\cup B)=0.5+0.4-0.2=0.7$。由 De Morgan 律，$P(\\bar A\\,\\bar B)=P(\\overline{A\\cup B})=1-P(A\\cup B)=1-0.7=0.3$，故选 **B**。**A、D** 把加法公式算成 $0.5+0.4=0.9$（忘了减去交集，即重复计数）；**C** 的第二个数 $0.1$ 来自 $P(AB)+P(\\bar A\\bar B)?$ 或误用 $1-P(A)-P(B)+P(AB)$ 之类的错误。**验算**：全部四格为 $P(AB)=0.2$、$P(A\\bar B)=0.3$、$P(\\bar AB)=0.2$、$P(\\bar A\\bar B)=0.3$，和为 $1$ ✓。另注意 $P(A)P(B)=0.2=P(AB)$，故本题中 $A,B$ 恰好独立；但独立不是解题前提。"
+  },
+  {
+    "id": "math/probability/probability-space#7",
+    "node": "math/probability/probability-space",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "甲箱中有 $3$ 个白球、$2$ 个黑球，乙箱中有 $2$ 个白球、$3$ 个黑球。随机选一箱（等可能），再从该箱中随机取一球，求取到白球的概率。",
+    "options": [],
+    "answer": "$\\frac12\\cdot\\frac35+\\frac12\\cdot\\frac25=\\frac12$",
+    "hint": "用全概率公式，以“选中哪一箱”为完备事件组：$P(W)=P(W|A)P(A)+P(W|B)P(B)$。",
+    "explanation": "设 $A$=选甲箱、$B$=选乙箱，$P(A)=P(B)=\\frac12$；$P(W|A)=\\frac35$，$P(W|B)=\\frac25$。由全概率公式 $P(W)=\\frac12\\cdot\\frac35+\\frac12\\cdot\\frac25=\\frac3{10}+\\frac2{10}=\\frac12$。**易错**：(1) 把两箱球混在一起算 $\\frac{3+2}{5+5}=\\frac12$——本题数值恰好相同，但这是“等概率选箱”才有的巧合，若选箱概率不等（如 $\\frac23,\\frac13$）则结果不同，混算会错；(2) 忘记乘选箱概率，直接写 $\\frac35+\\frac25$；(3) 误用贝叶斯：本题求 $P(W)$（先验预测），不是已知取到白球后求来自哪箱（那才是 $P(A|W)$，可用贝叶斯得 $P(A|W)=\\frac{(1/2)(3/5)}{1/2}=\\frac35$）。要点：全概率公式用于“由因推果”，贝叶斯用于“由果溯因”。"
+  },
+  {
+    "id": "math/probability/probability-space#8",
+    "node": "math/probability/probability-space",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $P(A)=0$，则 $A$ 是不可能事件；若 $P(B)=1$，则 $B$ 是必然事件。”",
+    "options": [],
+    "answer": "错误。概率为 $0$ 的事件仍可能发生（几何概型中取到单点、连续型随机变量取某值）；概率为 $1$ 的事件也可能不发生",
+    "hint": "考虑 $[0,1]$ 上均匀取点：取到某一点 $x_0$ 的概率是 $0$，但这是可以发生的结果；其补事件概率为 $1$ 却不必然发生。",
+    "explanation": "**错误**。概率公理只要求 $P(\\varnothing)=0$、$P(\\Omega)=1$，反之不成立：概率为 $0$ 的事件可能是非空的，称为**零概率事件**。例：在 $[0,1]$ 上均匀取点 $X$，对任意 $x_0\\in[0,1]$，$P(X=x_0)=\\int_{x_0}^{x_0}f=0$，但“取到 $x_0$”在几何概型中是可发生的结果；对应地 $P(X\\ne x_0)=1$，但“$X\\ne x_0$”并非必然（$X=x_0$ 是可能的）。**正确的对应关系**：不可能事件 $\\Rightarrow P=0$；$P=0\\not\\Rightarrow$ 不可能事件。同理必然事件 $\\Rightarrow P=1$；$P=1\\not\\Rightarrow$ 必然事件。只有在**有限等可能**的古典概型中（样本点等可能且有限），概率 $0$ 才等价于不可能——此时单点概率为正，故零概率集合为空。这也是为什么连续型随机变量取单点的概率为 $0$，却不能说它“取不到该点”。"
+  },
+  {
+    "id": "math/probability/random-variables#6",
+    "node": "math/probability/random-variables",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设连续型随机变量 $X$ 的密度为 $f(x)=cx^2$（$0<x<1$），其他处为 $0$，则常数 $c$ 等于：",
+    "options": [
+      "A. $1$",
+      "B. $2$",
+      "C. $3$",
+      "D. $\\frac13$"
+    ],
+    "answer": "C",
+    "hint": "密度必须满足归一化 $\\int_{-\\infty}^{\\infty}f(x)dx=1$，即 $\\int_0^1cx^2dx=1$。",
+    "explanation": "$\\int_0^1cx^2dx=\\frac{c}{3}=1$，故 $c=3$，选 **C**。**A、B** 未正确积分（把 $\\int_0^1x^2dx$ 当成 $1$ 或 $\\frac12$）；**D** 把 $c$ 解成了 $\\frac13$（把 $\\frac{c}{3}=1$ 算反）。**验证**：$\\int_0^13x^2dx=1$ ✓，且 $f\\ge0$。注意 $f$ 在某点可以大于 $1$（如本题 $f(1)=3$），密度不是概率，只有积分才是概率——这是常见误区“概率密度必须小于 $1$”。由此密度算得 $P\\left(X\\le\\frac12\\right)=\\int_0^{1/2}3x^2dx=\\frac18$。"
+  },
+  {
+    "id": "math/probability/random-variables#7",
+    "node": "math/probability/random-variables",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X$ 服从参数 $\\lambda=\\frac13$ 的指数分布。求 $P(X>3)$ 与 $P(X>6\\mid X>3)$。",
+    "options": [],
+    "answer": "两者都等于 $e^{-1}\\approx0.368$",
+    "hint": "指数分布 $P(X>t)=e^{-\\lambda t}$；条件概率 $P(X>6\\mid X>3)=\\frac{P(X>6)}{P(X>3)}$，注意分子分母指数相除。",
+    "explanation": "$P(X>3)=e^{-\\lambda\\cdot3}=e^{-1}$；$P(X>6)=e^{-2}$，$P(X>3)=e^{-1}$，故 $P(X>6\\mid X>3)=\\frac{e^{-2}}{e^{-1}}=e^{-1}$。这正是指数分布的**无记忆性**：已经等了 $3$ 个单位时间，再等 $3$ 个单位的条件概率与从头开始等 $3$ 个单位相同，即 $P(X>s+t\\mid X>s)=P(X>t)$。**易错**：(1) 把 $P(X>6\\mid X>3)$ 算成 $\\frac{P(X>6)}{P(X>3)}$ 时忘记分子是 $X>6$ 而非 $X>6$ 且 $X>3$ 的交（= $X>6$，因 $\\{X>6\\}\\subset\\{X>3\\}$，其实这里写法正确，但常见错误是除以 $P(X>3\\mid X>3)=1$）；(2) 用 $1-e^{-\\lambda t}$ 表示 $P(X>t)$（那是 $P(X\\le t)$）；(3) 误以为无记忆性对离散的几何分布与连续指数分布都“总是成立”——实际上只有这两种分布具有无记忆性（连续情形由指数分布唯一刻画）。"
+  },
+  {
+    "id": "math/probability/random-variables#8",
+    "node": "math/probability/random-variables",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“连续型随机变量的概率密度 $f(x)$ 必须满足 $0\\le f(x)\\le1$。”",
+    "options": [],
+    "answer": "错误。密度只需 $f\\ge0$ 且 $\\int f=1$；$f$ 完全可以大于 $1$，例如 $U(0,0.5)$ 的密度恒为 $2$",
+    "hint": "密度的量纲是“概率/长度”，不是概率本身；取值区间越短，密度越高才能保证积分为 $1$。",
+    "explanation": "**错误**。概率密度只需满足两条：$f(x)\\ge0$；$\\int_{-\\infty}^{\\infty}f(x)dx=1$。对 $U(0,0.5)$，$f(x)=2$（$0<x<0.5$），$\\int_0^{0.5}2dx=1$ ✓，密度处处大于 $1$，但每个区间的概率 $=2\\times$长度仍不超过 $1$。**要点**：$f(x)$ 可以理解为“单位长度上的概率密度”，只有 $\\int_a^bf$ 才是概率，而后者必 $\\le1$。只有当 $X$ 的支撑区间长度 $\\ge1$（且 $f$ 连续）时，由 $\\int f=1$ 才能推出 $f$ 不能处处大于 $1$；一般情形不成立。**易错**：把 $f(x_0)$ 当作 $P(X=x_0)$——连续型时后者恒为 $0$；或反过来认为 $P(X=x_0)=0$ 说明该点“不可能取到”（概率 $0\\ne$ 不可能，这正是上一节点的误区）。另外，密度在个别点可以无定义或改动，不影响分布。"
+  },
+  {
+    "id": "math/probability/regression#6",
+    "node": "math/probability/regression",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在一元线性回归（含截距项）中，对斜率 $\\beta_1$ 的 $t$ 检验统计量 $t$ 与模型整体显著性 $F$ 检验统计量满足：",
+    "options": [
+      "A. $F=t$",
+      "B. $F=t^2$",
+      "C. $F=2t$",
+      "D. 二者无确定关系，可能出现一个显著另一个不显著"
+    ],
+    "answer": "B",
+    "hint": "一元回归只有一个自变量，$F$ 检验的原假设“$\\beta_1=0$”与 $t$ 检验完全等价；回忆 $F(1,n-2)=t^2(n-2)$ 的分布关系。",
+    "explanation": "一元线性回归中，$H_0:\\beta_1=0$ 的 $t$ 检验与整体 $F$ 检验针对同一个假设，且 $F=\\frac{SSR/1}{SSE/(n-2)}$，而 $t^2=\\frac{\\hat\\beta_1^2}{\\widehat{\\operatorname{Var}}(\\hat\\beta_1)}=\\frac{SSR}{SSE/(n-2)}$，二者相等（因为 $SSR=\\hat\\beta_1^2L_{xx}$、$\\widehat{\\operatorname{Var}}(\\hat\\beta_1)=\\hat\\sigma^2/L_{xx}$）。由分布理论，若 $T\\sim t(n-2)$ 则 $T^2\\sim F(1,n-2)$，故 $F=t^2$，选 **B**。**A、C** 是数值关系的错误猜测；**D** 只在**多元**回归中出现：$F$ 检验“所有斜率同时为 0”，而单个 $t$ 检验只针对一个系数，可能出现整体显著但某个系数不显著（共线性）或反之。要点：$\"F=t^2\"$ 是简单线性回归特有的等价性，可用来“一个显著则另一个必显著”的交叉验证。"
+  },
+  {
+    "id": "math/probability/regression#7",
+    "node": "math/probability/regression",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "对 $n=10$ 组数据作一元线性回归，已知 $L_{xx}=20$，$L_{xy}=15$，$L_{yy}=30$。求误差方差估计 $\\hat\\sigma^2=\\frac{Q_e}{n-2}$、决定系数 $R^2$ 以及 $F$ 统计量的值。",
+    "options": [],
+    "answer": "$Q_e=30-\\frac{15^2}{20}=18.75$，$\\hat\\sigma^2=2.34375$，$R^2=\\frac{11.25}{30}=0.375$，$F=4.8$",
+    "hint": "回归平方和 $U=\\frac{L_{xy}^2}{L_{xx}}$，残差平方和 $Q_e=L_{yy}-U$，$R^2=\\frac{U}{L_{yy}}$，$F=\\frac{U/1}{Q_e/(n-2)}$。",
+    "explanation": "$U=\\frac{15^2}{20}=11.25$，$Q_e=30-11.25=18.75$，自由度为 $n-2=8$，故 $\\hat\\sigma^2=\\frac{18.75}{8}=2.34375$。$R^2=\\frac{U}{L_{yy}}=\\frac{11.25}{30}=0.375$，即模型解释了约 $37.5\\%$ 的变异。$F=\\frac{U/1}{Q_e/8}=\\frac{11.25}{2.34375}=4.8$；对应 $t=\\sqrt{4.8}\\approx2.19$，与 $t$ 检验一致。取 $\\alpha=0.05$，$F_{0.05}(1,8)=5.32$，$F=4.8<5.32$，尚不能认为回归显著（$p$ 值约 $0.06$）。**易错**：(1) 用 $n$ 而不是 $n-2$ 作分母，得 $\\hat\\sigma^2=1.875$（低估误差方差，夸大显著性）；(2) 把 $R^2$ 算成 $\\frac{U}{Q_e}$ 或 $\\frac{L_{xy}^2}{L_{xx}L_{yy}}$ 的平方（后者其实正确：$R^2=r^2=\\frac{L_{xy}^2}{L_{xx}L_{yy}}=\\frac{225}{600}=0.375$ ✓）；(3) 忘记 $F$ 的分子自由度是 $1$（一元回归）。"
+  },
+  {
+    "id": "math/probability/regression#8",
+    "node": "math/probability/regression",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“建立回归方程后，只要把 $x$ 取在样本范围之外，代入方程算出的预测值都同样可靠。”",
+    "options": [],
+    "answer": "错误。线性关系只在样本范围内有数据支持，外推时关系可能改变，且预测区间随 $|x_0-\\bar x|$ 增大而迅速变宽",
+    "hint": "看预测区间公式 $\\hat y_0\\pm t_{\\alpha/2}\\hat\\sigma\\sqrt{1+\\frac1n+\\frac{(x_0-\\bar x)^2}{L_{xx}}}$，第二项随离 $\\bar x$ 的距离平方增长。",
+    "explanation": "**错误**。回归模型假设 $E(Y)=\\beta_0+\\beta_1x$ 在研究的 $x$ 范围内成立，样本外的点没有任何数据支撑“线性关系仍成立”。即使模型在样本内拟合很好，外推（extrapolation）也可能严重偏离，因为：(1) 真实关系常为非线性，远处偏离更大；(2) 预测区间的宽度 $\\propto\\sqrt{\\frac{(x_0-\\bar x)^2}{L_{xx}}}$，随外推距离平方增长，可靠性骤降；(3) 外推点还可能超出模型适用范围（如剂量、温度、时间有物理上限）。因此“外推”必须极谨慎，并明确标注为外推而非预测。**易错**：把“点预测 $\\hat y_0$ 可算”当作“预测可靠”；或把均值响应的置信区间当成预测区间（后者更宽，因含新观测的随机误差 $\\varepsilon_0$，见下一题/相关题）。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#6",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $X_1,\\dots,X_{10}$ 是来自 $N(\\mu,\\sigma^2)$ 的简单随机样本（$\\mu,\\sigma^2$ 均未知），$\\bar X$ 与 $S^2$ 分别为样本均值与样本方差。则统计量 $T=\\frac{\\bar X-\\mu}{S/\\sqrt{10}}$ 服从：",
+    "options": [
+      "A. $N(0,1)$",
+      "B. $t(9)$",
+      "C. $t(10)$",
+      "D. $\\chi^2(9)$"
+    ],
+    "answer": "B",
+    "hint": "把 $T$ 写成 $\\frac{(\\bar X-\\mu)/(\\sigma/\\sqrt{10})}{\\sqrt{\\frac{(n-1)S^2}{\\sigma^2}/(n-1)}}$：分子 $\\sim N(0,1)$，分母是 $\\chi^2(n-1)$ 除以自由度的平方根，且二者独立。",
+    "explanation": "$Z=\\frac{\\bar X-\\mu}{\\sigma/\\sqrt{10}}\\sim N(0,1)$，$W=\\frac{9S^2}{\\sigma^2}\\sim\\chi^2(9)$，且在正态总体下 $\\bar X$ 与 $S^2$ 独立，故 $T=\\frac{Z}{\\sqrt{W/9}}\\sim t(9)$，选 **B**。**A** 错：只有当 $\\sigma$ 已知时才恰好是 $N(0,1)$；用 $S$ 代替 $\\sigma$ 引入了额外随机性，尾部更厚。**C** 错：自由度是 $n-1=9$ 而非 $n=10$（损失一个自由度用于估计 $\\mu$）。**D** 错：$\\chi^2$ 是非负的平方和分布，$T$ 可正可负且对称。要点：$t$ 分布是“正态除以独立的卡方均方根”，自由度来自分母；$\\sigma$ 未知时区间估计/检验必须用 $t$ 而不用 $z$。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#7",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_{11}$ 与 $Y_1,\\dots,Y_{16}$ 分别是来自两个正态总体 $N(\\mu_1,\\sigma_1^2)$、$N(\\mu_2,\\sigma_2^2)$ 的独立简单随机样本，$S_1^2,S_2^2$ 为各自样本方差。问 $F=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}$ 服从什么分布？在 $\\sigma_1^2=\\sigma_2^2$ 时 $\\frac{S_1^2}{S_2^2}$ 又服从什么分布？",
+    "options": [],
+    "answer": "$F\\sim F(10,15)$；当 $\\sigma_1^2=\\sigma_2^2$ 时 $\\frac{S_1^2}{S_2^2}\\sim F(10,15)$",
+    "hint": "$\\frac{(n_i-1)S_i^2}{\\sigma_i^2}\\sim\\chi^2(n_i-1)$，两个独立的卡方除以各自自由度之比即为 $F$ 分布，自由度按分子、分母顺序写。",
+    "explanation": "由 $\\frac{(n_1-1)S_1^2}{\\sigma_1^2}\\sim\\chi^2(10)$、$\\frac{(n_2-1)S_2^2}{\\sigma_2^2}\\sim\\chi^2(15)$（$n_1-1=10$，$n_2-1=15$）且两样本独立，按 $F$ 分布定义 $F=\\frac{\\chi^2(10)/10}{\\chi^2(15)/15}=\\frac{S_1^2/\\sigma_1^2}{S_2^2/\\sigma_2^2}\\sim F(10,15)$。当 $\\sigma_1^2=\\sigma_2^2$ 时该比值化为 $\\frac{S_1^2}{S_2^2}$，仍服从 $F(10,15)$，这正是两正态总体方差比检验的统计量。**易错**：(1) 自由度写成 $(11,16)$ 而非 $(n-1)$；(2) 颠倒分子分母写成 $F(15,10)$——$F(m,n)$ 的顺序由分子/分母决定，颠倒后应取倒数（$F_{1-\\alpha}(m,n)=1/F_\\alpha(n,m)$）；(3) 忘记除以 $\\sigma^2$ 而直接写“$S_1^2/S_2^2\\sim F$”在方差不等时不成立（此时比值含 $\\sigma_1^2/\\sigma_2^2$ 因子）。"
+  },
+  {
+    "id": "math/probability/sampling-distribution#8",
+    "node": "math/probability/sampling-distribution",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_{16}$ 是来自 $N(\\mu,\\sigma^2)$ 的简单随机样本，$S^2$ 为样本方差。用 $\\chi^2$ 分布表示概率 $P\\left(\\frac12\\sigma^2\\le S^2\\le2\\sigma^2\\right)$。",
+    "options": [],
+    "answer": "$P\\left(7.5\\le\\chi^2(15)\\le30\\right)$",
+    "hint": "$\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$，把 $S^2$ 的两个端点代入即可（不等式两边同乘 $\\frac{n-1}{\\sigma^2}=15$）。",
+    "explanation": "$n=16$，$n-1=15$，由 $\\frac{15S^2}{\\sigma^2}\\sim\\chi^2(15)$。不等式 $\\frac12\\sigma^2\\le S^2\\le2\\sigma^2$ 两边乘以 $\\frac{15}{\\sigma^2}$ 得 $7.5\\le\\frac{15S^2}{\\sigma^2}\\le30$，故概率 $=P(7.5\\le\\chi^2(15)\\le30)$。**校验**：$\\chi^2(15)$ 的均值 $15$，$7.5$ 与 $30$ 关于 $15$ 大致对称（$15\\mp7.5$），故该概率约为 $0.99$ 左右（实际约为 $0.991$）。**易错**：(1) 用 $n=16$ 而非 $n-1=15$ 乘，得 $P(8\\le\\chi^2(16)\\le32)$；(2) 方向搞反，写成 $S^2$ 的区间除以 $\\sigma^2$ 后仍用原端点；(3) 认为 $\\chi^2$ 分布对称，从而用 $\\chi^2_{0.05}$ 单侧分位来算双侧概率——$\\chi^2$ 右偏，两端分位数不对称，需分别取 $\\chi^2_{1-\\alpha/2}$ 与 $\\chi^2_{\\alpha/2}$。这也提示：$S^2$ 的置信区间端点不对称，不能写成 $S^2\\pm$ 某个量。"
   }
 ]

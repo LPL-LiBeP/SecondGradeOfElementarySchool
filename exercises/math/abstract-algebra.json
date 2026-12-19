@@ -5,7 +5,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "设 $G$ 是群，$a,b\\in G$。下列等式中对任意群都成立的是（　）",
-    "options": ["A. $(ab)^{-1}=a^{-1}b^{-1}$", "B. $o(ab)=o(a)o(b)$", "C. $(ab)^{-1}=b^{-1}a^{-1}$", "D. $ab=ba$"],
+    "options": [
+      "A. $(ab)^{-1}=a^{-1}b^{-1}$",
+      "B. $o(ab)=o(a)o(b)$",
+      "C. $(ab)^{-1}=b^{-1}a^{-1}$",
+      "D. $ab=ba$"
+    ],
     "answer": "C",
     "hint": "利用 $(ab)(b^{-1}a^{-1})=e$；交换律不是群公理。",
     "explanation": "对任意群元素有 $(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=e$，故 $(ab)^{-1}=b^{-1}a^{-1}$，C 对。A 的顺序反了，仅在阿贝尔群中才成立。B 一般不成立：在 $S_3$ 中 $o((12))=o((23))=2$，但 $(12)(23)=(123)$ 的阶为 $3$，既不等于 $4$ 也不等于 $2$。D 也不是群公理；$S_3$、$GL_2(\\mathbb R)$ 都是非阿贝尔群。"
@@ -49,7 +54,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "设 $H\\le G$，$a,b\\in G$。下列说法正确的是（　）",
-    "options": ["A. 左陪集 $aH$ 总是 $G$ 的子群", "B. 若 $aH=bH$，则必有 $a=b$", "C. $aH=bH\\iff a^{-1}b\\in H$", "D. $|aH|=[G:H]$"],
+    "options": [
+      "A. 左陪集 $aH$ 总是 $G$ 的子群",
+      "B. 若 $aH=bH$，则必有 $a=b$",
+      "C. $aH=bH\\iff a^{-1}b\\in H$",
+      "D. $|aH|=[G:H]$"
+    ],
     "answer": "C",
     "hint": "陪集 $aH$ 与 $H$ 等势；$[G:H]$ 是陪集的个数而不是某个陪集的大小。",
     "explanation": "C 正确：这正是左陪集定义的等价关系 $a\\sim b\\iff a^{-1}b\\in H$。A 错：$aH$ 是子群当且仅当 $a\\in H$，此时 $aH=H$；若 $a\\notin H$，则 $e\\notin aH$，不是子群。B 错：陪集可能由不同代表元表示，例如在 $(\\mathbb Z/6\\mathbb Z,+)$ 中对 $H=\\{0,3\\}$，$0+H=3+H=H$。D 错：映射 $h\\mapsto ah$ 是双射，故 $|aH|=|H|$；而 $[G:H]=|G|/|H|$ 是陪集个数（有限时）。"
@@ -93,7 +103,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "设 $N\\le G$。下列条件中，与 $N\\trianglelefteq G$ 不等价的是（　）",
-    "options": ["A. 对一切 $g\\in G$，$gNg^{-1}=N$", "B. 对一切 $g\\in G$，$gN=Ng$", "C. 对一切 $g\\in G$、$n\\in N$，$gng^{-1}\\in N$", "D. 存在某个 $g\\in G$，使 $gNg^{-1}\\subseteq N$"],
+    "options": [
+      "A. 对一切 $g\\in G$，$gNg^{-1}=N$",
+      "B. 对一切 $g\\in G$，$gN=Ng$",
+      "C. 对一切 $g\\in G$、$n\\in N$，$gng^{-1}\\in N$",
+      "D. 存在某个 $g\\in G$，使 $gNg^{-1}\\subseteq N$"
+    ],
     "answer": "D",
     "hint": "正规性要求“对一切 $g$”；并且对固定的 $g$，共轭映射是双射，$gNg^{-1}$ 与 $N$ 等势。",
     "explanation": "A、B、C 都是正规子群的标准等价定义：A 是定义；C 与 A 等价是因为对固定的 $g$，映射 $x\\mapsto gxg^{-1}$ 是双射，所以 $gNg^{-1}\\subseteq N$ 已能推出等势从而相等，但前提是这对“一切 $g$”成立。D 只要求存在某个 $g$，条件太弱：取 $g=e$ 时 $eNe^{-1}=N\\subseteq N$ 对任意子群 $N$ 都成立，因此 D 对任何子群都为真，显然不能刻画正规性。例如 $S_3$ 中 $N=\\langle(12)\\rangle$ 不正规，但取 $g=e$ 仍满足 D。"
@@ -137,7 +152,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "设 $\\varphi:G\\to H$ 为群同态，$a\\in G$。下列说法正确的是（　）",
-    "options": ["A. $o(\\varphi(a))=o(a)$", "B. $o(\\varphi(a))\\mid o(a)$（当 $o(a)$ 有限时）", "C. $o(a)\\mid o(\\varphi(a))$", "D. $\\varphi$ 一定是单射"],
+    "options": [
+      "A. $o(\\varphi(a))=o(a)$",
+      "B. $o(\\varphi(a))\\mid o(a)$（当 $o(a)$ 有限时）",
+      "C. $o(a)\\mid o(\\varphi(a))$",
+      "D. $\\varphi$ 一定是单射"
+    ],
     "answer": "B",
     "hint": "由 $a^k=e$ 可推出 $\\varphi(a)^k=e$；同态可能把元素“缩阶”，也可能把不同元素映到同一个像。",
     "explanation": "若 $o(a)=k$，则 $a^k=e$，从而 $\\varphi(a)^k=\\varphi(a^k)=e_H$，由元素阶的定义得 $o(\\varphi(a))\\mid k=o(a)$，B 对。A 错：例如 $\\varphi:\\mathbb Z\\to\\mathbb Z/n\\mathbb Z$，$k\\mapsto\\bar k$，$1$ 在 $\\mathbb Z$ 中无限阶，而 $\\varphi(1)=\\bar1$ 的阶为 $n$。C 错：取 $\\varphi:\\mathbb Z/4\\mathbb Z\\to\\mathbb Z/2\\mathbb Z$，$\\bar1\\mapsto\\bar1$，则 $o(\\bar1)=4$，$o(\\varphi(\\bar1))=2$，$4\\nmid2$。D 错：同态只需保持运算，不要求单射；上面的 $\\mathbb Z\\to\\mathbb Z/n\\mathbb Z$ 就是满而不单的同态（核为 $n\\mathbb Z$）。"
@@ -181,7 +201,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "下列环中，不是域的是（　）",
-    "options": ["A. $\\mathbb Z/7\\mathbb Z$", "B. $\\mathbb Q$", "C. $\\mathbb Z[x]$", "D. $\\mathbb F_2[x]/(x^2+x+1)$"],
+    "options": [
+      "A. $\\mathbb Z/7\\mathbb Z$",
+      "B. $\\mathbb Q$",
+      "C. $\\mathbb Z[x]$",
+      "D. $\\mathbb F_2[x]/(x^2+x+1)$"
+    ],
     "answer": "C",
     "hint": "域要求每个非零元都有乘法逆元，并且是交换含幺环；检查 $\\mathbb Z[x]$ 中的 $2$。$x^2+x+1$ 在 $\\mathbb F_2$ 上无根，因而不可约。",
     "explanation": "A：$7$ 是素数，故 $\\mathbb Z/7\\mathbb Z$ 是域。B：$\\mathbb Q$ 是域。D：$x^2+x+1$ 在 $\\mathbb F_2$ 上分别代入 $0,1$ 得 $1,1$，无根；二次多项式无根即不可约，故 $\\mathbb F_2[x]/(x^2+x+1)$ 是 $4$ 元域 $\\mathbb F_4$。C：$\\mathbb Z[x]$ 是整环但不是域，例如非零元 $2$ 没有乘法逆元（不存在 $f\\in\\mathbb Z[x]$ 使 $2f=1$）。所以不是域的是 C。注意 $\\mathbb Z[x]$ 也不是 PID，但不影响判断。"
@@ -225,7 +250,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "下列整环与性质对应正确的是（　）",
-    "options": ["A. $\\mathbb Z[x]$ 是主理想整环（PID）", "B. $\\mathbb Z[\\sqrt{-5}]$ 是唯一分解整环（UFD）", "C. 欧氏环一定是主理想整环，主理想整环一定是唯一分解整环", "D. 唯一分解整环一定是主理想整环"],
+    "options": [
+      "A. $\\mathbb Z[x]$ 是主理想整环（PID）",
+      "B. $\\mathbb Z[\\sqrt{-5}]$ 是唯一分解整环（UFD）",
+      "C. 欧氏环一定是主理想整环，主理想整环一定是唯一分解整环",
+      "D. 唯一分解整环一定是主理想整环"
+    ],
     "answer": "C",
     "hint": "记住层次 $\\text{欧氏环}\\Rightarrow\\text{PID}\\Rightarrow\\text{UFD}$，再用 $\\mathbb Z[x]$ 与 $\\mathbb Z[\\sqrt{-5}]$ 作为反例。",
     "explanation": "C 对：这是标准的层次定理。ED $\\Rightarrow$ PID 由在理想中取欧氏范数最小元证明；PID $\\Rightarrow$ UFD 由理想升链稳定保证分解存在、不可约即素保证分解唯一。\nA 错：$(2,x)$ 不是主理想（若 $(2,x)=(f)$，则 $f$ 须同时整除 $2$ 与 $x$，只能是 $\\pm1$ 或 $\\pm2$，前者给出 $(f)=\\mathbb Z[x]$，后者不包含 $x$）。$\\mathbb Z[x]$ 是 UFD 但不是 PID。\nB 错：$6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})$ 是两种不同的不可约分解，故它不是 UFD。\nD 错：$\\mathbb Z[x]$ 正是 UFD 而非 PID 的反例。此外 $\\mathbb Z[\\sqrt{-5}]$ 表明整环甚至不必是 UFD。"
@@ -269,7 +299,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "关于域扩张次数，下列说法正确的是（　）",
-    "options": ["A. $[\\mathbb C:\\mathbb R]=2$，且 $[\\mathbb C:\\mathbb Q]$ 有限", "B. $[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=4$，且塔律 $[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q(\\sqrt2)]\\,[\\mathbb Q(\\sqrt2):\\mathbb Q]$ 成立", "C. 若 $[K:F]$ 为素数，则 $K/F$ 一定存在非平凡中间域", "D. 代数扩张一定是有限扩张"],
+    "options": [
+      "A. $[\\mathbb C:\\mathbb R]=2$，且 $[\\mathbb C:\\mathbb Q]$ 有限",
+      "B. $[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=4$，且塔律 $[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q(\\sqrt2)]\\,[\\mathbb Q(\\sqrt2):\\mathbb Q]$ 成立",
+      "C. 若 $[K:F]$ 为素数，则 $K/F$ 一定存在非平凡中间域",
+      "D. 代数扩张一定是有限扩张"
+    ],
     "answer": "B",
     "hint": "$\\mathbb C$ 作为 $\\mathbb Q$-向量空间是无限维的；$\\sqrt3\\notin\\mathbb Q(\\sqrt2)$；素数次数不能再分解；代数扩张可以无限。",
     "explanation": "A 错：$[\\mathbb C:\\mathbb R]=2$（基 $1,i$），但 $\\mathbb C$ 不可数，而任何有限维 $\\mathbb Q$-向量空间都可数，故 $[\\mathbb C:\\mathbb Q]$ 无限（事实上 $\\pi$ 超越也说明这一点）。\nB 对：$[\\mathbb Q(\\sqrt2):\\mathbb Q]=2$；若 $\\sqrt3\\notin\\mathbb Q(\\sqrt2)$，则再添加 $\\sqrt3$ 得到 $2$ 次扩张，塔律给出总次数 $2\\cdot2=4$。验证 $\\sqrt3\\notin\\mathbb Q(\\sqrt2)$：若 $\\sqrt3=a+b\\sqrt2$（$a,b\\in\\mathbb Q$），平方得 $3=a^2+2b^2+2ab\\sqrt2$，故 $ab=0$；$b=0$ 时 $a^2=3$ 无有理解，$a=0$ 时 $2b^2=3$ 也无有理解，矛盾。\nC 错：若 $E$ 是中间域，$p=[K:F]=[K:E][E:F]$，$p$ 为素数迫使一个因子为 $1$，故中间域只有 $F$ 与 $K$。\nD 错：有限扩张一定是代数扩张，但代数扩张可以无限，例如 $\\mathbb Q(\\sqrt2,\\sqrt3,\\sqrt5,\\dots)$ 或 $\\overline{\\mathbb Q}$。"
@@ -313,7 +348,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "关于 Galois 扩张与 Galois 群，下列说法正确的是（　）",
-    "options": ["A. 对任意有限扩张 $E/F$，都有 $|\\operatorname{Gal}(E/F)|=[E:F]$", "B. 有限扩张 $E/F$ 是 Galois 扩张，当且仅当 $E$ 是某个可分多项式在 $F$ 上的分裂域", "C. $\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ 是 Galois 扩张", "D. $\\operatorname{Gal}(\\mathbb Q(\\zeta_n)/\\mathbb Q)\\cong\\mathbb Z/n\\mathbb Z$"],
+    "options": [
+      "A. 对任意有限扩张 $E/F$，都有 $|\\operatorname{Gal}(E/F)|=[E:F]$",
+      "B. 有限扩张 $E/F$ 是 Galois 扩张，当且仅当 $E$ 是某个可分多项式在 $F$ 上的分裂域",
+      "C. $\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ 是 Galois 扩张",
+      "D. $\\operatorname{Gal}(\\mathbb Q(\\zeta_n)/\\mathbb Q)\\cong\\mathbb Z/n\\mathbb Z$"
+    ],
     "answer": "B",
     "hint": "一般只有 $|\\operatorname{Gal}(E/F)|\\le[E:F]$，等号当且仅当扩张是 Galois 扩张；$x^3-2$ 的另外两个根是复数，不在实域 $\\mathbb Q(\\sqrt[3]2)$ 中；分圆域的 Galois 群是 $(\\mathbb Z/n\\mathbb Z)^\\times$。",
     "explanation": "A 错：对有限扩张总有 $|\\operatorname{Gal}(E/F)|\\le[E:F]$，等号成立当且仅当 $E/F$ 是 Galois 扩张。例如 $\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ 的次数为 $3$，但任意 $\\mathbb Q$-自同构必须把 $\\sqrt[3]2$ 送到它满足的 $x^3-2$ 的根，而三个根中只有实根 $\\sqrt[3]2$ 属于 $\\mathbb Q(\\sqrt[3]2)$，故只有恒等自同构，$|\\operatorname{Gal}|=1\\ne3$。\nB 对：这是有限 Galois 扩张的标准刻画——正规且可分，等价于某个可分多项式（在特征 $0$ 时即某多项式）的分裂域，也等价于 $F$ 是 $E$ 的全体 $F$-自同构的固定域。\nC 错：$x^3-2$ 的分裂域是 $\\mathbb Q(\\sqrt[3]2,\\omega)$，因 $\\omega\\notin\\mathbb R$ 而 $\\mathbb Q(\\sqrt[3]2)\\subseteq\\mathbb R$，所以 $\\mathbb Q(\\sqrt[3]2)$ 不含全部根，不是正规扩张，因而不是 Galois 扩张。\nD 错：$\\operatorname{Gal}(\\mathbb Q(\\zeta_n)/\\mathbb Q)\\cong(\\mathbb Z/n\\mathbb Z)^\\times$，映射 $a\\mapsto(\\zeta_n\\mapsto\\zeta_n^a)$（$\\gcd(a,n)=1$），阶为 $\\varphi(n)$，不是 $n$；例如 $n=5$ 时群阶为 $4$。"
@@ -350,5 +390,412 @@
     "answer": "（1）错，需正规且可分（有限情形即某个可分多项式的分裂域）；（2）错，总有 $|\\operatorname{Gal}(E/F)|\\le[E:F]$，等号当且仅当是 Galois 扩张；（3）错，代数基本定理保证有根，不可解指没有由系数经四则运算与开方表示根的公式；（4）对，$\\varphi(7)=6$ 不是 $2$ 的幂，不满足 Gauss–Wantzel 条件。",
     "hint": "用 $\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ 检验（1）（2）；区分“方程有根”与“根可用根式表示”；回忆正 $n$ 边形可作的条件 $n=2^a p_1\\cdots p_k$。",
     "explanation": "（1）错：$\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ 不是 Galois 扩张，因为 $x^3-2$ 的另外两个根 $\\omega\\sqrt[3]2,\\omega^2\\sqrt[3]2$ 不在实域 $\\mathbb Q(\\sqrt[3]2)$ 中，扩张不正规。有限 Galois 扩张要求正规且可分（特征 $0$ 时正规即“是某多项式的分裂域”）。\n（2）错：对有限扩张只有 $|\\operatorname{Gal}(E/F)|\\le[E:F]$，等号当且仅当 $E/F$ 是 Galois 扩张。$\\mathbb Q(\\sqrt[3]2)/\\mathbb Q$ 的次数为 $3$，但只有一个 $\\mathbb Q$-自同构（恒等），$|\\operatorname{Gal}|=1$。\n（3）错：代数基本定理表明任何非常数复系数多项式在 $\\mathbb C$ 中都有根，五次方程当然有根。Abel–Ruffini 定理说的是：一般五次方程没有统一的、只用系数与四则运算及开 $n$ 次方表示根的公式，根源是其 Galois 群 $S_5$ 不可解（$A_5$ 是非阿贝尔单群）。个别五次方程仍可能有根式解，例如 $x^5-2$ 的 Galois 群是可解的 Frobenius 群。\n（4）对：由 Gauss–Wantzel 定理，正 $n$ 边形尺规可作当且仅当 $n=2^a p_1\\cdots p_k$，其中 $p_i$ 为互不相同的 Fermat 素数（$3,5,17,257,65537$ 等）。$7$ 不是 Fermat 素数；等价地 $\\varphi(7)=6$ 不是 $2$ 的幂，而分圆域 $\\mathbb Q(\\zeta_7)$ 的 Galois 群是 $6$ 阶群 $(\\mathbb Z/7\\mathbb Z)^\\times$，不是 $2$-群，故正 $7$ 边形不可尺规作出。"
+  },
+  {
+    "id": "math/abstract-algebra/fields-extensions#5",
+    "node": "math/abstract-algebra/fields-extensions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $\\alpha$ 是 $\\mathbb{Q}$ 上次数为 $3$ 的代数元，$m_\\alpha(x)\\in\\mathbb{Q}[x]$ 为其极小多项式。下列说法正确的是（　）",
+    "options": [
+      "A. $\\mathbb{Q}(\\alpha)\\cong\\mathbb{Q}[x]/(m_\\alpha(x))$，且 $\\{1,\\alpha,\\alpha^2\\}$ 是 $\\mathbb{Q}(\\alpha)$ 的一组 $\\mathbb{Q}$-基",
+      "B. $\\mathbb{Q}(\\alpha)$ 中每个元素都可唯一写成 $a+b\\alpha$（$a,b\\in\\mathbb{Q}$）的形式",
+      "C. $m_\\alpha(x)$ 在 $\\mathbb{Q}$ 上可约，因为 $m_\\alpha(\\alpha)=0$",
+      "D. $\\mathbb{Q}(\\alpha)$ 中只有 $3$ 个元素，因为 $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=3$"
+    ],
+    "answer": "A",
+    "hint": "单扩张的构造定理：$\\mathbb{Q}(\\alpha)\\cong\\mathbb{Q}[x]/(m_\\alpha)$；扩张次数等于极小多项式的次数，基取 $1,\\alpha,\\dots,\\alpha^{n-1}$。",
+    "explanation": "由单扩张的构造定理，$\\mathbb{Q}(\\alpha)\\cong\\mathbb{Q}[x]/(m_\\alpha(x))$，且 $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=\\deg m_\\alpha=3$，故 $\\{1,\\alpha,\\alpha^2\\}$ 是一组基，A 正确。B 错：只取一次项只能张成 $2$ 维子空间，漏掉 $\\alpha^2$；例如 $\\alpha=\\sqrt[3]{2}$ 时 $\\sqrt[3]{4}\\notin\\mathbb{Q}+\\mathbb{Q}\\sqrt[3]{2}$。C 错：极小多项式按定义是使 $m(\\alpha)=0$ 的**次数最低的首一多项式**，它必不可约；$m_\\alpha(\\alpha)=0$ 只说明它是零化多项式之一，任何倍式都满足。D 错：把扩张次数（向量空间维数）当成元素个数，$\\mathbb{Q}(\\alpha)$ 是无限域，且一般 $|K|=|F|^{[K:F]}$。"
+  },
+  {
+    "id": "math/abstract-algebra/fields-extensions#6",
+    "node": "math/abstract-algebra/fields-extensions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\alpha=\\sqrt2+\\sqrt3$。求 $[\\mathbb{Q}(\\sqrt2,\\sqrt3):\\mathbb{Q}]$ 与 $\\alpha$ 在 $\\mathbb{Q}$ 上的极小多项式，并说明 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$。",
+    "options": [],
+    "answer": "$[\\mathbb{Q}(\\sqrt2,\\sqrt3):\\mathbb{Q}]=4$，极小多项式为 $x^4-10x^2+1$，且 $\\mathbb{Q}(\\alpha)=\\mathbb{Q}(\\sqrt2,\\sqrt3)$",
+    "hint": "先用塔律：$[\\mathbb{Q}(\\sqrt2):\\mathbb{Q}]=2$，再证 $\\sqrt3\\notin\\mathbb{Q}(\\sqrt2)$；对 $\\alpha$ 平方两次消去根号。",
+    "explanation": "**次数**：$x^2-2$ 在 $\\mathbb{Q}$ 上不可约，故 $[\\mathbb{Q}(\\sqrt2):\\mathbb{Q}]=2$。若 $\\sqrt3\\in\\mathbb{Q}(\\sqrt2)$，则 $\\sqrt3=a+b\\sqrt2$，平方得 $3=a^2+2b^2+2ab\\sqrt2$，由 $\\sqrt2$ 的无理性得 $ab=0$：$b=0$ 时 $\\sqrt3=a\\in\\mathbb{Q}$ 矛盾；$a=0$ 时 $3=2b^2$ 矛盾。故 $[\\mathbb{Q}(\\sqrt2,\\sqrt3):\\mathbb{Q}(\\sqrt2)]=2$，塔律给 $[\\mathbb{Q}(\\sqrt2,\\sqrt3):\\mathbb{Q}]=4$。**极小多项式**：$\\alpha^2=5+2\\sqrt6$，故 $(\\alpha^2-5)^2=24$，即 $\\alpha^4-10\\alpha^2+1=0$。**两域相等**：$\\alpha^3=(\\sqrt2+\\sqrt3)^3=11\\sqrt2+9\\sqrt3$，于是 $\\alpha^3-9\\alpha=2\\sqrt2$，得 $\\sqrt2=(\\alpha^3-9\\alpha)/2\\in\\mathbb{Q}(\\alpha)$，进而 $\\sqrt3=\\alpha-\\sqrt2\\in\\mathbb{Q}(\\alpha)$，故 $\\mathbb{Q}(\\sqrt2,\\sqrt3)\\subseteq\\mathbb{Q}(\\alpha)$，反向包含显然。于是 $[\\mathbb{Q}(\\alpha):\\mathbb{Q}]=4$，而上面那个四次多项式首一、次数恰为 $4$ 且以 $\\alpha$ 为根，故它就是极小多项式。"
+  },
+  {
+    "id": "math/abstract-algebra/fields-extensions#7",
+    "node": "math/abstract-algebra/fields-extensions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $p$ 为素数，$n\\ge1$。关于有限域 $\\mathbb{F}_{p^n}$，下列说法正确的是（　）",
+    "options": [
+      "A. $\\mathbb{F}_{p^n}$ 作为 $\\mathbb{F}_p$ 上向量空间的维数为 $n$，其乘法群 $\\mathbb{F}_{p^n}^{\\times}$ 是 $p^n-1$ 阶循环群",
+      "B. $\\mathbb{F}_{p^n}$ 的元素个数是 $n$，因为 $[\\mathbb{F}_{p^n}:\\mathbb{F}_p]=n$",
+      "C. $\\mathbb{F}_{p^2}\\cong\\mathbb{Z}/p^2\\mathbb{Z}$（作为环同构）",
+      "D. $\\mathbb{F}_{p^n}$ 就是素域 $\\mathbb{F}_p$ 本身，因为 $\\operatorname{char}\\mathbb{F}_{p^n}=p$"
+    ],
+    "answer": "A",
+    "hint": "维数与基域大小如何决定域的大小？有限域的乘法群结构定理是什么？",
+    "explanation": "A 正确：$\\mathbb{F}_{p^n}$ 是 $\\mathbb{F}_p$ 上 $n$ 维向量空间，故元素个数 $|\\mathbb{F}_p|^n=p^n$；有限域的乘法群是循环群（其非零元恰为 $x^{p^n-1}-1$ 的全部根，由有限域乘法群的有限阿贝尔群结构可证循环）。B 错：把**维数**当成**元素个数**，正确的是 $|\\mathbb{F}_{p^n}|=|\\mathbb{F}_p|^n=p^n$。C 错：$\\mathbb{Z}/p^2\\mathbb{Z}$ 有零因子（$\\bar p\\cdot\\bar p=\\bar0$），不是域，更不同构于域。D 错：$\\operatorname{char}=p$ 只说明它包含素域 $\\mathbb{F}_p$；$n>1$ 时 $\\mathbb{F}_{p^n}$ 是 $\\mathbb{F}_p$ 的真扩张。"
+  },
+  {
+    "id": "math/abstract-algebra/fields-extensions#8",
+    "node": "math/abstract-algebra/fields-extensions",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：$f(x)=x^p-t\\in\\mathbb{F}_p(t)[x]$（$t$ 为未定元，$p$ 为素数）在 $\\mathbb{F}_p(t)$ 上是否不可约？是否可分？由此说明特征 $0$ 与特征 $p$ 下“不可约”与“可分”关系的差别。",
+    "options": [],
+    "answer": "$f$ 不可约但不可分（$f'(x)=px^{p-1}=0$）；特征 $p$ 下“不可约”不蕴含“可分”",
+    "hint": "对 $\\mathbb{F}_p[t]$ 中的素元 $t$ 用 Eisenstein 判别法；再计算形式导数 $f'$。",
+    "explanation": "**不可约**：在 $\\mathbb{F}_p[t]$ 中 $t$ 是素元，$f$ 的首项系数 $1$ 不被 $t$ 整除，其余系数 $0$ 被 $t$ 整除，常数项 $-t$ 不被 $t^2$ 整除，满足 Eisenstein 判别法，故 $f$ 在 $\\mathbb{F}_p(t)[x]$ 中不可约。**不可分**：$f'(x)=px^{p-1}=0$（特征 $p$ 下 $p\\cdot1=0$），$f$ 与 $f'$ 不互素，$f$ 有重根；事实上在代数闭包中 $x^p-t=(x-t^{1/p})^p$，$t^{1/p}$ 是 $p$ 重根。**对比**：特征 $0$ 时不可约多项式必可分——若 $f$ 有重根则 $\\gcd(f,f')\\ne1$，而 $\\deg f'<\\deg f$ 迫使 $f\\mid f'$，只能 $f'=0$，但特征 $0$ 下非零多项式导数非零。常见误区：把“特征 $0$ 的经验”直接搬到特征 $p$，误以为不可约就自动可分；本题也是“有限扩张 ⊆ 可分扩张”在特征 $p$ 下失效的根源。"
+  },
+  {
+    "id": "math/abstract-algebra/galois-theory#5",
+    "node": "math/abstract-algebra/galois-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $n\\ge3$，$\\zeta_n=e^{2\\pi i/n}$。关于分圆域 $\\mathbb{Q}(\\zeta_n)/\\mathbb{Q}$，下列说法正确的是（　）",
+    "options": [
+      "A. $[\\mathbb{Q}(\\zeta_n):\\mathbb{Q}]=\\varphi(n)$，且 $\\operatorname{Gal}(\\mathbb{Q}(\\zeta_n)/\\mathbb{Q})\\cong(\\mathbb{Z}/n\\mathbb{Z})^{\\times}$",
+      "B. $[\\mathbb{Q}(\\zeta_n):\\mathbb{Q}]=n$，因为 $\\zeta_n$ 是 $x^n-1$ 的根",
+      "C. $\\operatorname{Gal}(\\mathbb{Q}(\\zeta_n)/\\mathbb{Q})$ 对每个 $n$ 都是循环群",
+      "D. $\\mathbb{Q}(\\zeta_n)/\\mathbb{Q}$ 不是 Galois 扩张，因为 $x^n-1$ 有重根"
+    ],
+    "answer": "A",
+    "hint": "$\\zeta_n$ 的极小多项式是第 $n$ 个分圆多项式 $\\Phi_n$，其次数为 $\\varphi(n)$；自同构由 $\\zeta_n\\mapsto\\zeta_n^{k}$（$\\gcd(k,n)=1$）给出。",
+    "explanation": "A 正确：$\\Phi_n(x)$ 是 $\\zeta_n$ 的极小多项式，$\\deg\\Phi_n=\\varphi(n)$；每个 $\\sigma\\in\\operatorname{Gal}$ 把 $\\zeta_n$ 送到本原 $n$ 次单位根 $\\zeta_n^k$（$\\gcd(k,n)=1$），且每个这样的 $k$ 都实现一个自同构，故 $\\operatorname{Gal}\\cong(\\mathbb{Z}/n\\mathbb{Z})^{\\times}$。B 错：$x^n-1$ 只是零化多项式，不是极小多项式，其次数 $n>\\varphi(n)$（如 $n=6$ 时 $\\varphi=2$ 而 $n=6$）。C 错：$(\\mathbb{Z}/8\\mathbb{Z})^{\\times}\\cong\\mathbb{Z}/2\\times\\mathbb{Z}/2$ 不循环，$\\mathbb{Q}(\\zeta_8)/\\mathbb{Q}$ 的 Galois 群就不是循环群。D 错：$\\mathbb{Q}(\\zeta_n)$ 正是 $x^n-1$ 在 $\\mathbb{Q}$ 上的分裂域，且特征 $0$ 时 $x^n-1$ 无重根（$\\gcd(x^n-1,nx^{n-1})=1$），故是 Galois 扩张。"
+  },
+  {
+    "id": "math/abstract-algebra/galois-theory#6",
+    "node": "math/abstract-algebra/galois-theory",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $E=\\mathbb{Q}(\\sqrt2,\\sqrt3)$。证明 $E/\\mathbb{Q}$ 是 Galois 扩张，求 $G=\\operatorname{Gal}(E/\\mathbb{Q})$，并列出 $G$ 的全部子群与对应的中间域。",
+    "options": [],
+    "answer": "$G\\cong\\mathbb{Z}/2\\times\\mathbb{Z}/2=\\{1,\\sigma,\\tau,\\sigma\\tau\\}$；子群与中间域对应：$G\\leftrightarrow\\mathbb{Q}$，$\\langle\\sigma\\rangle\\leftrightarrow\\mathbb{Q}(\\sqrt6)$，$\\langle\\tau\\rangle\\leftrightarrow\\mathbb{Q}(\\sqrt2)$，$\\langle\\sigma\\tau\\rangle\\leftrightarrow\\mathbb{Q}(\\sqrt3)$，$\\{1\\}\\leftrightarrow E$",
+    "hint": "$E$ 是 $(x^2-2)(x^2-3)$ 的分裂域；每个 $\\mathbb{Q}$-自同构由 $\\sqrt2\\mapsto\\pm\\sqrt2$、$\\sqrt3\\mapsto\\pm\\sqrt3$ 决定。",
+    "explanation": "**Galois 性**：$E$ 是 $(x^2-2)(x^2-3)$ 在 $\\mathbb{Q}$ 上的分裂域，特征 $0$ 时可分，故正规且可分，是 Galois 扩张，且 $|G|=[E:\\mathbb{Q}]=4$。**群**：任取 $\\sigma\\in G$，$\\sigma(\\sqrt2)$ 仍是 $x^2-2$ 的根，即 $\\pm\\sqrt2$；同理 $\\sigma(\\sqrt3)=\\pm\\sqrt3$。四种组合都可行，故 $G=\\{1,\\sigma,\\tau,\\sigma\\tau\\}$，其中 $\\sigma$ 把两根都变号、$\\tau$ 只把 $\\sqrt3$ 变号。每个非平凡元阶为 $2$，$G\\cong\\mathbb{Z}/2\\times\\mathbb{Z}/2$。**对应**：$G$ 有 $3$ 个 $2$ 阶子群，对应 $3$ 个二次中间域。$\\langle\\tau\\rangle$ 固定 $\\sqrt2$，对应 $\\mathbb{Q}(\\sqrt2)$；$\\langle\\sigma\\tau\\rangle$（只把 $\\sqrt2$ 变号）固定 $\\sqrt3$，对应 $\\mathbb{Q}(\\sqrt3)$；$\\langle\\sigma\\rangle$ 固定 $\\sqrt6$（因 $\\sqrt6\\mapsto(-\\sqrt2)(-\\sqrt3)=\\sqrt6$），对应 $\\mathbb{Q}(\\sqrt6)$。注意 $\\mathbb{Q}(\\sqrt6)\\subsetneq E$ 是真正的中间域，容易漏掉。"
+  },
+  {
+    "id": "math/abstract-algebra/galois-theory#7",
+    "node": "math/abstract-algebra/galois-theory",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用 Galois 理论（Gauss–Wantzel 定理）说明：正 $7$ 边形不能尺规作图，而正 $17$ 边形可以。",
+    "options": [],
+    "answer": "$\\varphi(7)=6$ 不是 $2$ 的幂，故正 $7$ 边形不可作；$\\varphi(17)=16=2^4$，故正 $17$ 边形可作",
+    "hint": "作正 $n$ 边形等价于作出 $\\zeta_n$，其扩张次数为 $\\varphi(n)$；尺规只能作出一系列**二次**扩张。",
+    "explanation": "作正 $n$ 边形等价于在复平面上作出点 $\\zeta_n$，也就是构造域 $\\mathbb{Q}(\\zeta_n)$。尺规作图的每一步只解一次或二次方程，因此可作点生成的扩张必是若干个二次扩张的塔，其总次数是 $2$ 的幂。由 Galois 理论 $[\\mathbb{Q}(\\zeta_n):\\mathbb{Q}]=\\varphi(n)$，于是必要条件：$\\varphi(n)$ 是 $2$ 的幂。$\\varphi(7)=6$ 含因子 $3$，不是 $2$ 的幂，故正 $7$ 边形不可作；$\\varphi(17)=16=2^4$ 满足条件，Gauss 证明此时确实可作（$1796$ 年给出实际作法）。完整的 Gauss–Wantzel 判据是：正 $n$ 边形可作 $\\iff n=2^{a}p_1\\cdots p_k$，其中 $p_i$ 为互不相同的 Fermat 素数。常见误区：把“$\\varphi(n)$ 是 $2$ 的幂”当成充分条件而忽略 $n$ 的形状条件；以及误算 $\\varphi(7)=7$。"
+  },
+  {
+    "id": "math/abstract-algebra/galois-theory#8",
+    "node": "math/abstract-algebra/galois-theory",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列域扩张中，是 Galois 扩张的是（　）",
+    "options": [
+      "A. $\\mathbb{Q}(\\sqrt[3]{2})/\\mathbb{Q}$",
+      "B. $\\mathbb{Q}(\\zeta_3,\\sqrt[3]{2})/\\mathbb{Q}$",
+      "C. $\\mathbb{Q}(\\sqrt[4]{2})/\\mathbb{Q}$",
+      "D. $\\mathbb{F}_p(t^{1/p})/\\mathbb{F}_p(t)$（$p$ 为素数）"
+    ],
+    "answer": "B",
+    "hint": "有限扩张 Galois $\\iff$ 正规且可分；正规 $\\iff$ 是某个多项式的分裂域，且包含一个根就包含全部共轭根。",
+    "explanation": "B 正确：$\\mathbb{Q}(\\zeta_3,\\sqrt[3]{2})$ 恰是 $x^3-2$ 的分裂域（三个根为 $\\sqrt[3]2,\\ \\zeta_3\\sqrt[3]2,\\ \\zeta_3^2\\sqrt[3]2$，都由 $\\zeta_3$ 与 $\\sqrt[3]2$ 生成），特征 $0$ 可分，故 Galois，次数 $6$。A 错：$x^3-2$ 的另两个复根不在 $\\mathbb{Q}(\\sqrt[3]2)\\subset\\mathbb{R}$ 中，扩张非正规，$|\\operatorname{Gal}|=1<3$。C 错：$x^4-2$ 的根 $\\pm i\\sqrt[4]2$ 不在实域 $\\mathbb{Q}(\\sqrt[4]2)$ 中，非正规。D 错：$x^p-t=(x-t^{1/p})^p$ 在特征 $p$ 下不可分（$f'=0$），不可分扩张不是 Galois 扩张。"
+  },
+  {
+    "id": "math/abstract-algebra/group-homomorphisms#5",
+    "node": "math/abstract-algebra/group-homomorphisms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设有限群 $G$ 作用在集合 $X$ 上，$x\\in X$，$G_x$ 为其稳定子，$G\\cdot x$ 为其轨道。下列说法正确的是（　）",
+    "options": [
+      "A. $|G\\cdot x|=[G:G_x]$，因此 $|G\\cdot x|$ 整除 $|G|$",
+      "B. $|G\\cdot x|=|G|$ 对一切 $x\\in X$ 成立",
+      "C. $G_x\\trianglelefteq G$ 对一切 $x$ 成立",
+      "D. 轨道个数等于 $\\dfrac{|X|}{|G|}$"
+    ],
+    "answer": "A",
+    "hint": "构造映射 $gG_x\\mapsto g\\cdot x$ 并验证它是双射；回忆 Lagrange 定理。",
+    "explanation": "A 正确：$gG_x\\mapsto g\\cdot x$ 是 $G/G_x$（左陪集全体）到 $G\\cdot x$ 的良定义双射，故 $|G\\cdot x|=[G:G_x]=|G|/|G_x|$，由 Lagrange 定理整除 $|G|$。B 错：只在作用**自由**（所有稳定子平凡）时成立；共轭作用下轨道是共轭类，$S_3$ 中 $(12)$ 的共轭类只有 $3$ 个元素而非 $6$。C 错：稳定子一般不正規，$gG_xg^{-1}=G_{g\\cdot x}$ 未必等于 $G_x$；真正正规的是**作用核** $\\bigcap_{x\\in X}G_x$（它等于作用同态 $G\\to S_X$ 的核）。D 错：轨道大小不相等，没有这个除法公式；正确工具是 Burnside 引理（轨道数 = 各元素不动点数的平均值）。"
+  },
+  {
+    "id": "math/abstract-algebra/group-homomorphisms#6",
+    "node": "math/abstract-algebra/group-homomorphisms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 $4$ 种颜色给正方形的 $4$ 个顶点染色，若旋转或翻折后能重合的染色算同一种（即按 $D_4$ 作用计轨道数），用 Burnside 引理求不同的染色方案数。",
+    "options": [],
+    "answer": "$55$（轨道数 $=\\frac{1}{8}(256+4+4+16+64+64+16+16)=55$）",
+    "hint": "逐个数 $D_4$ 的 $8$ 个元素的不动染色数：若置换有 $c(g)$ 个循环，则不动染色数为 $4^{c(g)}$。",
+    "explanation": "对 $D_4$ 的 $8$ 个元素分别算固定染色数（每个循环内颜色必须相同）：\n\n| 元素 | 顶点置换的循环结构 | 不动染色数 |\n|---|---|---|\n| $e$ | $1^4$ | $4^4=256$ |\n| 转 $90^\\circ,270^\\circ$ | 一个 $4$-循环 | $4$（各）|\n| 转 $180^\\circ$ | $2$ 个 $2$-循环 | $4^2=16$ |\n| 两条过顶点的对称轴 | $2$ 个不动点 $+1$ 个对换（$3$ 个循环）| $4^3=64$（各）|\n| 两条过边中点的对称轴 | $2$ 个 $2$-循环（$2$ 个循环）| $4^2=16$（各）|\n\n总和 $=256+4+4+16+64+64+16+16=440$，轨道数 $=\\dfrac{440}{8}=55$。常见误区：只用旋转群 $C_4$ 平均得 $(256+4+16+4)/4=70$（那是“只允许旋转”的答案）；或把对称轴都当成一类（算成 $4$ 条各 $64$，得 $(256+8+16+256)/8=67$，错误），实际上“过顶点”与“过边中点”两类循环结构不同。"
+  },
+  {
+    "id": "math/abstract-algebra/group-homomorphisms#7",
+    "node": "math/abstract-algebra/group-homomorphisms",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断下列说法是否正确，并简要说明理由：（1）群作用的稳定子一定是正规子群；（2）在共轭作用 $g\\cdot x=gxg^{-1}$ 下，$x$ 的轨道是 $x$ 所在的共轭类，稳定子是中心化子 $C_G(x)$；（3）任意 $n$ 阶群都同构于 $S_n$ 的一个子群。",
+    "options": [],
+    "answer": "（1）错，正规的是作用核 $\\bigcap_x G_x$；（2）对；（3）对（Cayley 定理，由左正则作用给出）",
+    "hint": "比较稳定子 $G_x$ 与作用核的定义；Cayley 定理来自 $G$ 在自身上的左正则作用。",
+    "explanation": "（1）**错**。由 $g G_x g^{-1}=G_{g\\cdot x}$ 知共轭后一般换成另一个点的稳定子，未必相等；例如 $S_3$ 共轭作用于自身，对换 $(12)$ 的稳定子 $C_{S_3}((12))=\\{e,(12)\\}$ 不是正规子群（阶 $2$ 子群在 $S_3$ 中共轭类有 $3$ 个）。正规的是作用核 $\\ker=\\{g:g\\cdot x=x,\\ \\forall x\\}=\\bigcap_x G_x$，它是同态 $G\\to S_X$ 的核。（2）**对**：$g\\cdot x=gxg^{-1}$ 遍历共轭类；$g$ 固定 $x$ $\\iff gx=xg$ $\\iff g\\in C_G(x)$。（3）**对**：左正则作用 $g\\cdot h=gh$ 给出同态 $G\\to S_G\\cong S_n$，其核为 $\\{g: gh=h\\ \\forall h\\}=\\{e\\}$，故是单同态，$G$ 同构于 $S_n$ 的子群。注意 Cayley 只断言“同构于子群”，不能误读为 $G\\cong S_n$（否则任何 $n$ 阶群都同构，荒谬）。"
+  },
+  {
+    "id": "math/abstract-algebra/group-homomorphisms#8",
+    "node": "math/abstract-algebra/group-homomorphisms",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $|G|=28$。用 Sylow 定理证明 $G$ 有正规的 Sylow $7$-子群；并说明为什么同样的推理在 $|G|=12$ 时不能断言 Sylow $3$-子群正规。",
+    "options": [],
+    "answer": "$n_7\\mid4$ 且 $n_7\\equiv1\\pmod7$，故 $n_7=1$，唯一 Sylow 子群正规；$|G|=12$ 时 $n_3\\in\\{1,4\\}$ 都满足条件（$A_4$ 中 $n_3=4$），无法断言",
+    "hint": "Sylow 第三定理：$n_p\\equiv1\\pmod p$ 且 $n_p\\mid\\dfrac{|G|}{p^{a}}$。唯一性推出正规性。",
+    "explanation": "**$|G|=28=4\\cdot7$**：$n_7\\equiv1\\pmod7$ 且 $n_7\\mid\\dfrac{28}{7}=4$。候选值 $1,2,4$ 中只有 $1\\equiv1\\pmod7$，故 $n_7=1$。设 $P$ 是唯一的 Sylow $7$-子群，对任意 $g\\in G$，$gPg^{-1}$ 仍是 Sylow $7$-子群，由唯一性 $gPg^{-1}=P$，故 $P\\trianglelefteq G$。**$|G|=12$**：$n_3\\equiv1\\pmod3$ 且 $n_3\\mid4$，候选 $1,2,4$ 中 $1$ 与 $4$ 都满足同余，仅靠 Sylow 条件无法排除 $n_3=4$；$A_4$（阶 $12$）确实有 $4$ 个 Sylow $3$-子群（即 $4$ 个 $3$ 阶子群），故不能断言。要点：Sylow 定理只给出**同余 + 整除**两个约束，必须真的把候选值筛到只剩一个才能用唯一性推出正规。"
+  },
+  {
+    "id": "math/abstract-algebra/groups#5",
+    "node": "math/abstract-algebra/groups",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 $S_5$ 中取 $\\sigma=(1\\,2\\,3)(4\\,5)$。关于 $\\sigma$ 的阶与奇偶性，正确的是（　）",
+    "options": [
+      "A. 阶为 $6$，是奇置换",
+      "B. 阶为 $5$，是偶置换",
+      "C. 阶为 $6$，是偶置换",
+      "D. 阶为 $30$，是奇置换"
+    ],
+    "answer": "A",
+    "hint": "互不相交轮换之积的阶 $=\\operatorname{lcm}(轮换长度)$；$k$-轮换的奇偶性由 $k-1$ 决定。",
+    "explanation": "A 正确：互不相交的轮换可交换，$(\\sigma)^{m}=e\\iff$ 每个轮换长度的 $m$ 次幂为单位，故 $o(\\sigma)=\\operatorname{lcm}(3,2)=6$。奇偶性：$3$-轮换 $=(12)(23)$ 是 $2$ 个对换之积（偶），对换是奇，偶 $\\times$ 奇 $=$ 奇，故 $\\sigma$ 是奇置换（等价地，$5-2=3$ 个对换，奇）。B 错：阶不等于最长轮换的长度 $3$；也注意 $(123)(45)$ 的阶为 $6$，而如 $(1234)(56)$ 的阶是 $\\operatorname{lcm}(4,2)=4$ 而不是乘积 $8$，说明“阶 = 轮换长度之积”也不对。D 错：$30$ 是把长度相乘并与某个量再乘的结果，无依据。"
+  },
+  {
+    "id": "math/abstract-algebra/groups#6",
+    "node": "math/abstract-algebra/groups",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在循环群 $G=(\\mathbb{Z}/18\\mathbb{Z},+)$ 中：(1) 求 $G$ 的全部生成元；(2) 求阶为 $3$ 的元素个数与阶为 $6$ 的元素个数，并列出它们。",
+    "options": [],
+    "answer": "(1) 生成元为 $\\bar1,\\bar5,\\bar7,\\bar{11},\\bar{13},\\bar{17}$（共 $\\varphi(18)=6$ 个）；(2) 阶为 $3$：$\\bar6,\\bar{12}$ 共 $2$ 个；阶为 $6$：$\\bar3,\\bar{15}$ 共 $2$ 个",
+    "hint": "$\\bar k$ 是 $\\mathbb{Z}/n\\mathbb{Z}$ 的生成元 $\\iff\\gcd(k,n)=1$；$\\mathbb{Z}/n\\mathbb{Z}$ 中阶为 $d$（$d\\mid n$）的元素个数为 $\\varphi(d)$。",
+    "explanation": "**(1)** $\\bar k$ 生成 $\\mathbb{Z}/18$ $\\iff$ $\\bar k$ 的阶为 $18$ $\\iff$ $18/\\gcd(18,k)=18$ $\\iff$ $\\gcd(18,k)=1$。$1\\le k\\le17$ 中与 $18=2\\cdot3^2$ 互素的是 $1,5,7,11,13,17$，共 $\\varphi(18)=18(1-\\frac12)(1-\\frac13)=6$ 个。**(2)** 一般结论：$\\mathbb{Z}/n$ 中阶恰为 $d$ 的元素个数为 $\\varphi(d)$（$d\\mid n$）。故阶 $3$ 的有 $\\varphi(3)=2$ 个，实际是 $\\bar6$（$6+6+6=18\\equiv0$，且 $6\\neq0$）与 $\\bar{12}$；阶 $6$ 的有 $\\varphi(6)=2$ 个，是 $\\bar3$（$3\\cdot6=18$）与 $\\bar{15}$。常见误区：把“阶为 $d$ 的元素个数”误当成 $d$ 或 $1$；或误判 $\\bar9$ 的阶为 $9$——实际 $\\bar9+\\bar9=\\bar{18}=\\bar0$，$\\bar9$ 的阶是 $2$。"
+  },
+  {
+    "id": "math/abstract-algebra/groups#7",
+    "node": "math/abstract-algebra/groups",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于二面体群 $D_4=\\langle r,s\\mid r^4=s^2=1,\\ srs=r^{-1}\\rangle$（即正方形的对称群，阶 $8$），下列说法正确的是（　）",
+    "options": [
+      "A. $D_4$ 中恰有 $5$ 个阶为 $2$ 的元素",
+      "B. $D_4\\cong\\mathbb{Z}/8\\mathbb{Z}$",
+      "C. $\\mathbb{Z}/2\\mathbb{Z}\\times\\mathbb{Z}/2\\mathbb{Z}$ 是循环群",
+      "D. $D_4$ 中每个元素的阶都整除 $4$，且 $D_4$ 含 $8$ 阶元素"
+    ],
+    "answer": "A",
+    "hint": "写出全部 $8$ 个元素 $r^k,\\ sr^k$，逐个算阶；注意 $(sr^k)^2=sr^ksr^k=r^{-k}r^{k}=1$。",
+    "explanation": "A 正确：$D_4=\\{1,r,r^2,r^3,s,sr,sr^2,sr^3\\}$。$r,r^3$ 阶 $4$；$r^2$ 阶 $2$；四个反射 $sr^k$ 满足 $(sr^k)^2=sr^ksr^k=ssr^{-k}r^k=1$ 且非单位，阶均为 $2$。故阶为 $2$ 的元素是 $r^2$ 与 $4$ 个反射，共 $5$ 个。B 错：$D_4$ 非阿贝尔（$rs=sr^{-1}=sr^3\\ne sr$），而 $\\mathbb{Z}/8$ 是阿贝尔群，不可能同构。C 错：$V_4$ 中每个非单位元阶为 $2$，不存在 $4$ 阶元，故不循环（循环群各阶子群唯一，而 $V_4$ 有 $3$ 个 $2$ 阶子群）。D 错：自相矛盾——若每个元素阶都整除 $4$ 就不会有 $8$ 阶元；$D_4$ 中元素阶只有 $1,2,4$，最大为 $4$。"
+  },
+  {
+    "id": "math/abstract-algebra/groups#8",
+    "node": "math/abstract-algebra/groups",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：$(\\mathbb{Z}/n\\mathbb{Z},+)$ 的每个子群都是循环群，且与 $n$ 的正因子一一对应；由此写出 $\\mathbb{Z}/12\\mathbb{Z}$ 的全部子群及各自的阶。",
+    "options": [],
+    "answer": "子群必形如 $\\langle\\bar d\\rangle$（$d\\mid n$）；$\\mathbb{Z}/12$ 的子群为 $\\langle\\bar1\\rangle,\\langle\\bar2\\rangle,\\langle\\bar3\\rangle,\\langle\\bar4\\rangle,\\langle\\bar6\\rangle,\\langle\\bar0\\rangle$，阶依次 $12,6,4,3,2,1$",
+    "hint": "取 $H$ 中元素的最小正代表元 $d$，对任意 $\\bar m\\in H$ 作带余除法 $m=qd+r$，说明 $r=0$。",
+    "explanation": "**结构性证明**：设 $H\\le\\mathbb{Z}/n\\mathbb{Z}$。若 $H=\\{\\bar0\\}$ 则 $H=\\langle\\bar n\\rangle$，循环。否则令 $d$ 为 $H$ 中元素代表元的最小正值，则 $\\bar d\\in H$，$\\langle\\bar d\\rangle\\subseteq H$。任取 $\\bar m\\in H$，写 $m=qd+r$（$0\\le r<d$），则 $\\bar r=\\bar m-q\\bar d\\in H$；由 $d$ 的最小性得 $r=0$，故 $\\bar m\\in\\langle\\bar d\\rangle$，即 $H=\\langle\\bar d\\rangle$，循环。**对应**：$\\langle\\bar d\\rangle$ 的阶为 $n/\\gcd(n,d)$，要它等于 $n/d$ 就必须 $d\\mid n$；反之每个 $d\\mid n$ 给出子群 $\\langle\\bar d\\rangle$，且 $\\langle\\bar d\\rangle=\\langle\\bar{d'}\\rangle\\iff d=d'$，故子群与 $n$ 的正因子一一对应，个数为除数函数 $\\tau(n)$。**$n=12$**：因子 $1,2,3,4,6,12$ 对应 $\\langle\\bar1\\rangle=G$（阶 $12$）、$\\langle\\bar2\\rangle$（阶 $6$）、$\\langle\\bar3\\rangle$（阶 $4$）、$\\langle\\bar4\\rangle$（阶 $3$）、$\\langle\\bar6\\rangle=\\{\\bar0,\\bar6\\}$（阶 $2$）、$\\langle\\bar{12}\\rangle=\\{\\bar0\\}$（阶 $1$），共 $6$ 个。常见误区：以为 $\\mathbb{Z}/12$ 有 $12$ 个子群，或漏掉平凡子群 $\\{\\bar0\\}$。"
+  },
+  {
+    "id": "math/abstract-algebra/normal-subgroups-quotient#5",
+    "node": "math/abstract-algebra/normal-subgroups-quotient",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $G$ 为群，$N\\trianglelefteq G$，$[G,G]$ 表示由全部换位子生成的交换子群。下列说法正确的是（　）",
+    "options": [
+      "A. $G/N$ 是阿贝尔群 $\\iff[G,G]\\subseteq N$",
+      "B. $G/N$ 是阿贝尔群 $\\iff G$ 是阿贝尔群",
+      "C. $[G,G]$ 一般不是 $G$ 的正规子群",
+      "D. $G/[G,G]$ 是阿贝尔群 $\\iff G$ 是阿贝尔群"
+    ],
+    "answer": "A",
+    "hint": "计算 $aNbN$ 与 $bNaN$ 相等的条件，得到 $a^{-1}b^{-1}ab\\in N$；再注意 $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$。",
+    "explanation": "A 正确：$G/N$ 阿贝尔 $\\iff$ 对一切 $a,b$ 有 $aNbN=bNaN$ $\\iff$ $b^{-1}a^{-1}ab=a^{-1}b^{-1}ab\\in N$ $\\iff$ 全部换位子属于 $N$ $\\iff[G,G]\\subseteq N$。B、D 错：取反例 $G=S_3$，$A_3=[S_3,S_3]$，$S_3/A_3\\cong\\mathbb{Z}/2$ 是阿贝尔群，但 $S_3$ 非阿贝尔；$G/[G,G]$（交换化）永远阿贝尔，与 $G$ 是否阿贝尔无关。C 错：$[G,G]$ 是正规子群——对任意 $g$ 及换位子 $[x,y]=x^{-1}y^{-1}xy$，有 $g[x,y]g^{-1}=[gxg^{-1},gyg^{-1}]$，仍在换位子生成的子群中，故共轭不变。"
+  },
+  {
+    "id": "math/abstract-algebra/normal-subgroups-quotient#6",
+    "node": "math/abstract-algebra/normal-subgroups-quotient",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $D_4=\\langle r,s\\mid r^4=s^2=1,\\ srs=r^{-1}\\rangle$。求中心 $Z(D_4)$，并确定商群 $D_4/Z(D_4)$ 的结构。",
+    "options": [],
+    "answer": "$Z(D_4)=\\{1,r^2\\}$（阶 $2$）；$D_4/Z(D_4)\\cong\\mathbb{Z}/2\\times\\mathbb{Z}/2$",
+    "hint": "中心元要与 $r$ 和 $s$ 都可交换；利用 $sr^k=r^{-k}s$ 与 $rs=sr^{-1}$ 比较。",
+    "explanation": "**与 $r$ 交换**：$r$ 生成循环群 $\\langle r\\rangle$，故 $r^k$ 与 $r$ 交换。**与 $s$ 交换**：$r^ks=sr^{-k}$，要等于 $sr^k$ 需 $r^{2k}=1$，即 $k$ 为偶数，故 $r^0=1,r^2$ 与 $s$ 交换；$r,r^3$ 不交换。反射 $sr^k$：由 $r\\cdot sr^k=r^{1-k}s$、$sr^k\\cdot r=sr^{k+1}=r^{-(k+1)}s$，相等需 $r^{2}=1$，不成立，故反射都不是中心元。故 $Z(D_4)=\\{1,r^2\\}$，阶 $2$，且 $\\{1,r^2\\}\\trianglelefteq D_4$（中心恒正规）。**商群**：$|D_4/Z|=8/2=4$。在商群中 $\\bar r^2=\\overline{r^2}=\\bar1$，$\\bar s^2=\\bar1$，且 $\\bar s\\bar r=\\overline{sr}=\\overline{r^{-1}s}=\\bar r^{-1}\\bar s=\\bar r\\bar s$（因 $\\bar r=\\bar r^{-1}$），故 $D_4/Z=\\{1,\\bar r,\\bar s,\\bar r\\bar s\\}\\cong\\mathbb{Z}/2\\times\\mathbb{Z}/2$，非循环（$4$ 阶元 $r$ 在商中阶降为 $2$）。"
+  },
+  {
+    "id": "math/abstract-algebra/normal-subgroups-quotient#7",
+    "node": "math/abstract-algebra/normal-subgroups-quotient",
+    "difficulty": 3,
+    "type": "short",
+    "question": "叙述商群 $G/N$ 与 $G$ 的子群之间的对应定理（第四同构定理），并用 $G=\\mathbb{Z}/12\\mathbb{Z}$、$N=\\langle\\bar4\\rangle$ 具体列出全部对应关系。",
+    "options": [],
+    "answer": "$G/N$ 的子群与 $G$ 中含 $N$ 的子群通过 $H\\mapsto H/N$ 一一对应，指数与正规性保持；本例 $N=\\{\\bar0,\\bar4,\\bar8\\}$，含 $N$ 的子群只有 $N,\\ \\langle\\bar2\\rangle,\\ G$，$G/N\\cong\\mathbb{Z}/4$，对应 $\\{N\\}\\leftrightarrow\\{\\bar N\\}$、$\\langle\\bar2\\rangle/N$（阶 $2$）、$G/N$",
+    "hint": "用自然同态 $\\pi:G\\to G/N$，$H\\mapsto\\pi(H)$，$K\\mapsto\\pi^{-1}(K)$；关键是 $N\\subseteq H$。",
+    "explanation": "**定理**：设 $N\\trianglelefteq G$，$\\pi:G\\to G/N$ 为自然同态。则 $G$ 中含 $N$ 的子群与 $G/N$ 的子群一一对应，由 $H\\mapsto H/N=\\pi(H)$ 与 $K\\mapsto\\pi^{-1}(K)$ 互逆给出；并且 $[G:H]=[G/N:H/N]$，$H\\trianglelefteq G\\iff H/N\\trianglelefteq G/N$。**注意**：不含 $N$ 的子群在商群中看不到（会被压扁），所以对应的是“含 $N$”的子群，这正是最常见的错点。**本例**：$\\mathbb{Z}/12$ 中 $N=\\langle\\bar4\\rangle=\\{\\bar0,\\bar4,\\bar8\\}$（阶 $3$）。子群与 $12$ 的因子对应：$\\langle\\bar d\\rangle$ 含 $N$ $\\iff$ $3\\mid d$，故只有 $d=3,6,12$：$N$（阶 $3$）、$\\langle\\bar2\\rangle=\\{\\bar0,\\bar2,\\bar4,\\bar6,\\bar8,\\bar{10}\\}$（阶 $6$）、$G$（阶 $12$）。商群阶 $12/3=4$，由 $\\overline{\\bar1}$ 生成（其 $4$ 倍 $=\\bar4\\in N$），故 $G/N\\cong\\mathbb{Z}/4$，其子群恰为平凡群、$\\langle\\overline{\\bar2}\\rangle=\\langle\\bar2\\rangle/N$（阶 $2$）与全体，对应关系完全吻合。"
+  },
+  {
+    "id": "math/abstract-algebra/normal-subgroups-quotient#8",
+    "node": "math/abstract-algebra/normal-subgroups-quotient",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：若 $H\\le G$ 且 $[G:H]=2$，则 $H\\trianglelefteq G$。",
+    "options": [],
+    "answer": "对 $g\\notin H$ 有 $gH=G\\setminus H=Hg$，故 $gH=Hg$ 对一切 $g$ 成立，$H$ 正规",
+    "hint": "指数为 $2$ 时左陪集只有 $H$ 与 $gH$，右陪集只有 $H$ 与 $Hg$，且两者都是 $H$ 在 $G$ 中的补集。",
+    "explanation": "由 Lagrange 定理 $|G|=2|H|$。左陪集分解 $G=H\\cup gH$（$g\\notin H$），右陪集分解 $G=H\\cup Hg$，且陪集互不相交、大小都等于 $|H|$，故 $gH=G\\setminus H=Hg$。对 $h\\in H$，$gh\\in gH=Hg$，故存在 $h'\\in H$ 使 $gh=h'g$，即 $ghg^{-1}=h'\\in H$，于是 $gHg^{-1}\\subseteq H$；共轭是双射故等号成立。对 $g\\in H$ 显然 $gHg^{-1}=H$。所以 $H\\trianglelefteq G$。常见误区：以为“左陪集集合 = 右陪集集合”还不足以说明正规——其实 $gH=Hg$（作为集合相等，对每个 $g$）正是正规性的等价刻画之一；反例意识：指数为 $3$ 时不行，$S_3$ 中 $\\langle(12)\\rangle$ 指数 $3$ 但不正规（$(13)\\langle(12)\\rangle\\ne\\langle(12)\\rangle(13)$）。"
+  },
+  {
+    "id": "math/abstract-algebra/rings-ideals#5",
+    "node": "math/abstract-algebra/rings-ideals",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $R$ 为含幺交换环，$I\\subsetneq R$ 为理想。下列说法正确的是（　）",
+    "options": [
+      "A. $R/I$ 是整环 $\\iff I$ 是素理想；$R/I$ 是域 $\\iff I$ 是极大理想",
+      "B. $R/I$ 是域 $\\iff I$ 是素理想",
+      "C. $R/I$ 是整环 $\\iff I$ 是极大理想",
+      "D. 素理想一定是极大理想"
+    ],
+    "answer": "A",
+    "hint": "把“$R/I$ 无零因子”翻译成 $I$ 的吸收条件；把“每个非零元可逆”翻译成“$I$ 与任一更大理想的关系”。",
+    "explanation": "A 正确。$R/I$ 是整环 $\\iff$ 无零因子 $\\iff$（$\\bar a\\bar b=\\bar0\\Rightarrow\\bar a=\\bar0$ 或 $\\bar b=\\bar0$）$\\iff$（$ab\\in I\\Rightarrow a\\in I$ 或 $b\\in I$）$\\iff I$ 素。$R/I$ 是域 $\\iff$ 每个非零元 $\\bar a$ 可逆 $\\iff$ 对 $a\\notin I$，存在 $b$ 使 $ab\\equiv1$，即 $I+(a)=R$ $\\iff$ 不存在严格介于 $I$ 与 $R$ 之间的理想 $\\iff I$ 极大。B、C 把两个条件对调了；它们只在 $\\mathbb{Z}$、$F[x]$ 这类 PID 中因“素 $\\Rightarrow$ 极大”而偶然同时成立，一般环中不成立。D 错：$\\mathbb{Z}[x]$ 中 $(2)$ 是素理想（$\\mathbb{Z}[x]/(2)\\cong\\mathbb{F}_2[x]$ 是整环）但不极大（$(2)\\subsetneq(2,x)\\subsetneq\\mathbb{Z}[x]$）；$\\mathbb{Z}$ 中 $(0)$ 素而不极大。"
+  },
+  {
+    "id": "math/abstract-algebra/rings-ideals#6",
+    "node": "math/abstract-algebra/rings-ideals",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "判断理想 $(x^2+1)$ 在 $\\mathbb{R}[x]$ 中是否为素理想、是否为极大理想，并确定商环 $\\mathbb{R}[x]/(x^2+1)$ 的结构。",
+    "options": [],
+    "answer": "$(x^2+1)$ 既是素理想又是极大理想；$\\mathbb{R}[x]/(x^2+1)\\cong\\mathbb{C}$",
+    "hint": "$\\mathbb{R}[x]$ 是主理想整环，$(f)$ 极大 $\\iff f$ 不可约；考虑求值同态 $f\\mapsto f(i)$。",
+    "explanation": "**不可约性**：$x^2+1$ 是二次多项式且在 $\\mathbb{R}$ 上无根，故在 $\\mathbb{R}[x]$ 中不可约。**素/极大**：$\\mathbb{R}[x]$ 是 PID（$\\mathbb{R}$ 是域，$F[x]$ 是欧氏环），PID 中 $(f)$ 极大 $\\iff f$ 不可约，且极大必素，故 $(x^2+1)$ 既素又极大。**商环**：定义 $\\varphi:\\mathbb{R}[x]\\to\\mathbb{C}$，$\\varphi(f)=f(i)$，它是满的环同态（$a+bx\\mapsto a+bi$），核 $=\\{f:f(i)=0\\}=(x^2+1)$（实系数多项式以 $i$ 为根则也以 $\\bar i=-i$ 为根，故被极小多项式 $x^2+1$ 整除）。由环同态基本定理 $\\mathbb{R}[x]/(x^2+1)\\cong\\mathbb{C}$。这也印证了“极大理想 $\\leftrightarrow$ 商环为域”，而 $\\mathbb{C}$ 是域。"
+  },
+  {
+    "id": "math/abstract-algebra/rings-ideals#7",
+    "node": "math/abstract-algebra/rings-ideals",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 $R=\\mathbb{Z}/12\\mathbb{Z}$ 的全部理想，并指出其中哪些是素理想、哪些是极大理想。",
+    "options": [],
+    "answer": "理想为 $(\\bar0),(\\bar2),(\\bar3),(\\bar4),(\\bar6),(\\bar1)=R$；素理想为 $(\\bar2),(\\bar3)$；极大理想也是 $(\\bar2),(\\bar3)$",
+    "hint": "$\\mathbb{Z}/n\\mathbb{Z}$ 的理想与 $n$ 的正因子一一对应（$d\\mid n$ 对应 $(\\bar d)$）；素（极大）$\\iff$ 商环 $\\mathbb{Z}/d$ 是整环（域）$\\iff d$ 为素数。",
+    "explanation": "由对应定理，$\\mathbb{Z}/n$ 的理想与 $n$ 的因子 $d$ 一一对应，$d$ 对应 $(\\bar d)=\\{\\bar0,\\bar d,\\bar{2d},\\dots\\}$，商 $R/(\\bar d)\\cong\\mathbb{Z}/d$。$12$ 的因子为 $1,2,3,4,6,12$，故理想为 $(\\bar1)=R$、$(\\bar2)$（阶 $6$）、$(\\bar3)$（阶 $4$）、$(\\bar4)$（阶 $3$）、$(\\bar6)=\\{\\bar0,\\bar6\\}$（阶 $2$）、$(\\bar{12})=(\\bar0)$（阶 $1$）。**素/极大**：$R/I$ 是整环（域）$\\iff\\mathbb{Z}/d$ 是整环（域）$\\iff d$ 是素数，故 $d=2,3$ 时 $(\\bar2),(\\bar3)$ 既素又极大。$d=4,6$ 时 $\\mathbb{Z}/4,\\mathbb{Z}/6$ 有零因子，既非素也非极大。$d=1$ 对应 $R$ 本身，按定义素理想与极大理想都要求真理想，故不算；$d=12$ 是零理想，$\\mathbb{Z}/12$ 不是整环故非素（也不极大）。"
+  },
+  {
+    "id": "math/abstract-algebra/rings-ideals#8",
+    "node": "math/abstract-algebra/rings-ideals",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断下列说法是否正确，并简要说明理由：（1）$M_n(\\mathbb{R})$（$n\\ge2$）是整环；（2）有限整环必是域；（3）$\\mathbb{Z}/6\\mathbb{Z}$ 中 $\\bar2$ 与 $\\bar3$ 都是零因子；（4）环同态的核是理想，像是子环但不一定是理想。",
+    "options": [],
+    "answer": "（1）错，$M_n(\\mathbb{R})$ 非交换且有零因子；（2）对；（3）对，$\\bar2\\cdot\\bar3=\\bar0$；（4）对",
+    "hint": "整环 = 交换含幺环 + 无零因子；有限整环中“乘非零元”是单射，故是双射。",
+    "explanation": "（1）**错**：整环要求乘法交换且无零因子，而 $M_n(\\mathbb{R})$ 对 $n\\ge2$ 不交换，且 $E_{11}\\cdot E_{22}=0$ 而两个因子非零，有零因子。（2）**对**：设 $R$ 有限整环，对 $a\\ne0$，映射 $x\\mapsto ax$ 是单射（$ax=ay\\Rightarrow a(x-y)=0\\Rightarrow x=y$），有限集合上的单射必为双射，故存在 $x$ 使 $ax=1$，$a$ 可逆；每个非零元可逆，故 $R$ 是域。“有限”不能去掉：$\\mathbb{Z}$ 是整环但不是域。（3）**对**：$\\bar2\\cdot\\bar3=\\bar6=\\bar0$，且 $\\bar2,\\bar3$ 都不是零元，两者互为“配对”的零因子。（4）**对**：核对加法封闭且吸收乘法（$r\\in R,x\\in\\ker\\Rightarrow rx\\in\\ker$），故是理想；像只保证对自身元素的加乘封闭，对乘以目标环任意元不封闭，故一般只是子环（例如包含映射 $\\mathbb{Z}\\hookrightarrow\\mathbb{Q}$ 的像是子环而非 $\\mathbb{Q}$ 的理想）。"
+  },
+  {
+    "id": "math/abstract-algebra/subgroups-cosets#5",
+    "node": "math/abstract-algebra/subgroups-cosets",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $H$ 是群 $G$ 的非空子集。下列条件中，与“$H\\le G$”等价的是（　）",
+    "options": [
+      "A. 对任意 $a,b\\in H$ 有 $ab^{-1}\\in H$",
+      "B. 对任意 $a,b\\in H$ 有 $ab\\in H$",
+      "C. $e\\in H$",
+      "D. 对任意 $a\\in H$ 有 $a^{-1}\\in H$"
+    ],
+    "answer": "A",
+    "hint": "一步判别法：在 A 中取特殊元素（$b=a$、$a=e$）把“含单位元、含逆元、封闭”一个个推出来。",
+    "explanation": "A 正确且有非空前提：取 $b=a$ 得 $aa^{-1}=e\\in H$；再取 $a=e$ 得 $eb^{-1}=b^{-1}\\in H$；最后对 $a,b^{-1}\\in H$ 用条件得 $a(b^{-1})^{-1}=ab\\in H$，三条都满足。B 单独不够：$G=(\\mathbb{Z},+)$ 中正整数集 $\\mathbb{N}_{>0}$ 对加法封闭，却不是子群（无 $0$、无相反数）；只有 $G$ **有限**时“非空 + 封闭”才够（有限个幂的重复必然出现于元素，从而含单位元、逆元）。C 不够：$[0,+\\infty)\\subseteq(\\mathbb{R},+)$ 含 $0$ 但对取逆不封闭（$-1$ 不在）。D 不够：$(\\mathbb{Z},+)$ 中 $\\mathbb{Z}\\setminus\\{0\\}$ 对取逆封闭但不含 $0$，不是子群。"
+  },
+  {
+    "id": "math/abstract-algebra/subgroups-cosets#6",
+    "node": "math/abstract-algebra/subgroups-cosets",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $G=(\\mathbb{Z}/24\\mathbb{Z},+)$ 中令 $H=\\langle\\bar6\\rangle$，$K=\\langle\\bar8\\rangle$。求 $H$、$K$、$H\\cap K$、$H+K$ 及其阶，并验证 $|H+K|=\\dfrac{|H||K|}{|H\\cap K|}$。",
+    "options": [],
+    "answer": "$H=\\{\\bar0,\\bar6,\\bar{12},\\bar{18}\\}$（阶 $4$），$K=\\{\\bar0,\\bar8,\\bar{16}\\}$（阶 $3$），$H\\cap K=\\{\\bar0\\}$，$H+K=\\langle\\gcd(6,8)\\rangle=\\langle\\bar2\\rangle$（阶 $12$），$4\\cdot3/1=12$ ✓",
+    "hint": "$\\langle\\bar a\\rangle$ 的阶为 $24/\\gcd(24,a)$；$H+K=\\langle\\gcd(6,8)\\rangle$，$H\\cap K=\\langle\\operatorname{lcm}(6,8)\\rangle$。",
+    "explanation": "**逐个计算**：$\\langle\\bar6\\rangle$ 的阶 $=24/\\gcd(24,6)=24/6=4$，元素 $\\bar0,\\bar6,\\bar{12},\\bar{18}$；$\\langle\\bar8\\rangle$ 的阶 $=24/\\gcd(24,8)=24/8=3$，元素 $\\bar0,\\bar8,\\bar{16}$。**交与和**：两个循环子群的交是 $\\langle\\operatorname{lcm}(6,8)\\rangle=\\langle\\bar{24}\\rangle=\\{\\bar0\\}$，和是 $\\langle\\gcd(6,8)\\rangle=\\langle\\bar2\\rangle$，阶 $24/2=12$。**验证**：$|H+K|=12=|H||K|/|H\\cap K|=4\\cdot3/1$ ✓。要点：公式 $|HK|=\\dfrac{|H||K|}{|H\\cap K|}$ 中的 $HK$ 一般未必是子群，需要 $HK=KH$；在阿贝尔群（如本题的 $\\mathbb{Z}/24$）中 $HK=H+K$ 自动是子群，公式总成立。"
+  },
+  {
+    "id": "math/abstract-algebra/subgroups-cosets#7",
+    "node": "math/abstract-algebra/subgroups-cosets",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用 Lagrange 定理（Fermat 小定理）计算 $3^{100}\\bmod 7$。",
+    "options": [],
+    "answer": "$4$",
+    "hint": "$(\\mathbb{Z}/7\\mathbb{Z})^{\\times}$ 的阶为 $6$，故 $3^6\\equiv1\\pmod7$；把 $100$ 按模 $6$ 分解。",
+    "explanation": "$7$ 为素数且 $7\\nmid3$，$3$ 属于乘法群 $(\\mathbb{Z}/7\\mathbb{Z})^{\\times}$（阶 $6$）。由 Lagrange 定理，元素的阶整除群阶，故 $3^6\\equiv1\\pmod7$（可验算 $3^6=729=7\\cdot104+1$）。于是 $100=6\\cdot16+4$，$3^{100}=(3^6)^{16}\\cdot3^4\\equiv1\\cdot3^4=81\\equiv4\\pmod7$。常见误区：把指数按模 $7$ 约化（$100\\equiv2$，得 $3^2\\equiv2$，错误）——指数应模的是**群的阶** $p-1=6$，而不是 $p$。若底数与模不互素则连 $3^6\\equiv1$ 都不成立，此时要用中国剩余定理或直接算。"
+  },
+  {
+    "id": "math/abstract-algebra/subgroups-cosets#8",
+    "node": "math/abstract-algebra/subgroups-cosets",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $H,K\\le G$ 且 $[G:H]$、$[G:K]$ 都有限。证明 $[G:H\\cap K]\\le[G:H]\\cdot[G:K]$，并举例说明等号不一定成立。",
+    "options": [],
+    "answer": "让 $G$ 作用在 $G/H\\times G/K$ 上，$(H,K)$ 的稳定子是 $H\\cap K$，其轨道大小即 $[G:H\\cap K]$，落在大小为 $[G:H][G:K]$ 的集合中",
+    "hint": "定义 $g\\cdot(aH,bK)=(gaH,gbK)$，验证稳定子恰为 $H\\cap K$，再用轨道-稳定子定理。",
+    "explanation": "定义 $G$ 在集合 $X=G/H\\times G/K$ 上的作用：$g\\cdot(aH,bK)=(gaH,gbK)$，这是良定义的作用。取 $x=(H,K)\\in X$，则 $g\\in G_x\\iff gH=H$ 且 $gK=K\\iff g\\in H\\cap K$，故 $G_x=H\\cap K$。由轨道-稳定子定理，$[G:H\\cap K]=|G\\cdot x|$，而 $G\\cdot x\\subseteq X$，$|X|=[G:H]\\cdot[G:K]$，故 $[G:H\\cap K]\\le[G:H][G:K]$。**等号不成立之例**：$G=S_3$，$H=\\langle(12)\\rangle$，$K=\\langle(13)\\rangle$，$H\\cap K=\\{e\\}$，$[G:H\\cap K]=6$，而 $[G:H][G:K]=3\\cdot3=9>6$。等号成立的一个充分条件是 $HK=G$（此时 $H\\cap K$ 的指数为乘积）。"
+  },
+  {
+    "id": "math/abstract-algebra/ufd-pid#5",
+    "node": "math/abstract-algebra/ufd-pid",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于欧氏环（ED）、主理想整环（PID）、唯一分解整环（UFD），下列说法正确的是（　）",
+    "options": [
+      "A. $\\mathbb{Z}[i]$ 是欧氏环；$\\mathbb{Z}[x]$ 是 UFD 但不是 PID",
+      "B. $\\mathbb{Z}[\\sqrt{-5}]$ 是 UFD",
+      "C. 每个 PID 都是欧氏环",
+      "D. $\\mathbb{Z}[x]$ 是 PID"
+    ],
+    "answer": "A",
+    "hint": "记住链条 ED $\\Rightarrow$ PID $\\Rightarrow$ UFD（单向）；找反例：$(2,x)\\subseteq\\mathbb{Z}[x]$，以及 $6$ 在 $\\mathbb{Z}[\\sqrt{-5}]$ 中的两种分解。",
+    "explanation": "A 正确：$\\mathbb{Z}[i]$ 用范数 $N(a+bi)=a^2+b^2$ 可做欧氏除法，是 ED；$\\mathbb{Z}[x]$ 由高斯引理是 UFD（$\\mathbb{Z}$ 与 $\\mathbb{Q}[x]$ 都是 UFD），但理想 $(2,x)$ 不是主理想（若 $(2,x)=(f)$，由 $f\\mid2$ 且 $f\\mid x$ 得 $f$ 为常数 $\\pm1$，则 $(f)=\\mathbb{Z}[x]\\ne(2,x)$），故非 PID。B 错：$6=2\\cdot3=(1+\\sqrt{-5})(1-\\sqrt{-5})$ 是两种本质不同的分解（四个因子都不可约，范数 $4,9,6,6$），故不是 UFD。C 错：只有“ED $\\Rightarrow$ PID”，反向不成立——$\\mathbb{Z}[\\frac{1+\\sqrt{-19}}{2}]$ 是 PID 但非 ED，“PID $\\Rightarrow$ ED”已被证伪，不能当定理用。D 错：见 A 中的 $(2,x)$。"
+  },
+  {
+    "id": "math/abstract-algebra/ufd-pid#6",
+    "node": "math/abstract-algebra/ufd-pid",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathbb{Z}[i]$ 中用欧氏除法（范数 $N(a+bi)=a^2+b^2$）求 $3+4i$ 除以 $2-i$ 的商 $q$ 与余 $r$，使 $3+4i=(2-i)q+r$ 且 $N(r)<N(2-i)$。",
+    "options": [],
+    "answer": "$q=2i$，$r=1$，即 $3+4i=(2-i)\\cdot2i+1$，且 $N(1)=1<N(2-i)=5$",
+    "hint": "先算 $(3+4i)/(2-i)=(2+11i)/5$，再把实部、虚部分别取最接近的整数得到 $q$。",
+    "explanation": "$(3+4i)/(2-i)=\\dfrac{(3+4i)(2+i)}{(2-i)(2+i)}=\\dfrac{6+3i+8i+4i^2}{5}=\\dfrac{2+11i}{5}=0.4+2.2i$。取整得 $q=0+2i=2i$。验算：$(2-i)\\cdot2i=4i-2i^2=2+4i$，故 $r=(3+4i)-(2+4i)=1$，$N(r)=1<N(2-i)=4+1=5$ ✓。注意：因为 $0.4$ 与 $-0.4$ 等边界情形可能给出不同的 $q$，欧氏除法的商**不唯一**，只需余数的范数严格小于除数的范数；这与整数除法“商余唯一”不同，但足以支撑 ED $\\Rightarrow$ PID（取范数最小的元素）。"
+  },
+  {
+    "id": "math/abstract-algebra/ufd-pid#7",
+    "node": "math/abstract-algebra/ufd-pid",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "(1) 判断 $f(x)=x^4+4$ 在 $\\mathbb{Z}[x]$（等价地在 $\\mathbb{Q}[x]$）上是否不可约，并给出分解；(2) 用 Eisenstein 判别法判断 $g(x)=x^3-2$ 在 $\\mathbb{Q}[x]$ 上的不可约性。",
+    "options": [],
+    "answer": "(1) 可约：$x^4+4=(x^2+2x+2)(x^2-2x+2)$；(2) 取 $p=2$：$2\\nmid1$、$2\\mid0,0,-2$、$4\\nmid-2$，故不可约",
+    "hint": "(1) 用 Sophie Germain 恒等式 $a^4+4b^4=(a^2+2ab+2b^2)(a^2-2ab+2b^2)$；(2) Eisenstein 要求 $p$ 整除除首项外的所有系数，但 $p^2$ 不整除常数项。",
+    "explanation": "**(1)** $x^4+4=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2)$，两个二次因子都是整系数且非单位，故 $f$ 在 $\\mathbb{Z}[x]$ 中可约；由高斯引理在 $\\mathbb{Q}[x]$ 中也可约。注意 $f$ 无实根（$x^4+4>0$），这说明“没有有理根”推不出三次以上的不可约——四次以上完全可能无根却分解成两个二次式。**(2)** 取素数 $p=2$：$g$ 的首项系数 $1$ 不被 $2$ 整除；其余系数 $0,0,-2$ 都被 $2$ 整除；常数项 $-2$ 不被 $4$ 整除。Eisenstein 条件全部满足，故 $g$ 在 $\\mathbb{Q}[x]$ 中不可约（$g$ 本原，由高斯引理 $\\mathbb{Z}[x]$ 与 $\\mathbb{Q}[x]$ 中不可约性一致）。这也印证 $[\\mathbb{Q}(\\sqrt[3]2):\\mathbb{Q}]=3$。"
+  },
+  {
+    "id": "math/abstract-algebra/ufd-pid#8",
+    "node": "math/abstract-algebra/ufd-pid",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $R$ 是主理想整环，$a\\in R$ 是不可约元。证明 $a$ 是素元，即若 $a\\mid bc$ 则 $a\\mid b$ 或 $a\\mid c$。",
+    "options": [],
+    "answer": "考察 $(a,b)=(d)$：由 $d\\mid a$ 与 $a$ 不可约得 $d$ 是单位或 $d$ 与 $a$ 相伴；前者给 $1=ra+sb$ 从而 $a\\mid c$，后者给 $a\\mid b$",
+    "hint": "PID 中两元素生成的理想是主的：$(a,b)=(d)$，则 $d$ 是 $a$ 的因子；用不可约元的因子只有单位和相伴元。",
+    "explanation": "设 $a\\mid bc$。因 $R$ 是 PID，存在 $d$ 使 $(a,b)=(d)$，从而 $d\\mid a$。由 $a$ 不可约，$d$ 只能是单位或与 $a$ 相伴。**情形 1**：$d$ 是单位，则 $(a,b)=R$，存在 $r,s\\in R$ 使 $ra+sb=1$；两边乘 $c$ 得 $c=rac+sbc$，右端两项都被 $a$ 整除（$a\\mid a$、$a\\mid bc$），故 $a\\mid c$。**情形 2**：$d$ 与 $a$ 相伴，则 $a\\mid d$，而 $d\\mid b$，故 $a\\mid b$。综上 $a$ 是素元。注意两点：$(a,b)=(d)$ 的存在性**正是 PID 条件**（一般 UFD 中 $a,b$ 未必有最大公因子，但 UFD 中其实有 gcd，只是这里的论证最干净）；反过来，不可约元未必是素元——$\\mathbb{Z}[\\sqrt{-5}]$ 中 $2$ 不可约（$N(2)=4$，若 $2=\\alpha\\beta$ 非平凡则 $N(\\alpha)=N(\\beta)=2$，而无元素范数为 $2$），但 $2\\mid(1+\\sqrt{-5})(1-\\sqrt{-5})=6$ 而 $2\\nmid1\\pm\\sqrt{-5}$。"
   }
 ]

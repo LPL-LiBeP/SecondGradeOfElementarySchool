@@ -418,5 +418,271 @@
     "answer": "$\\rho=mn$、$\\lambda=\\frac{1}{\\sqrt2\\pi d^2n}$，故 $\\rho\\lambda=\\frac{m}{\\sqrt2\\pi d^2}$ 与 $n$（从而与压强）无关；$\\overline v\\propto\\sqrt T$，所以 $\\eta\\propto\\sqrt T$",
     "hint": "把 $\\rho=mn$ 与 $\\lambda=1/(\\sqrt2\\pi d^2n)$ 乘起来，观察数密度 $n$ 是否消去；再用 $p=nkT$ 理解“与压强无关”的适用范围。",
     "explanation": "由 $\\rho=mn$、$\\lambda=\\frac{1}{\\sqrt2\\pi d^2n}$，得 $\\rho\\lambda=\\frac{m}{\\sqrt2\\pi d^2}$，其中数密度 $n$ 完全消去。因此 $\\eta=\\frac13\\rho\\overline v\\lambda=\\frac{m\\overline v}{3\\sqrt2\\pi d^2}$。分子平均速率 $\\overline v=\\sqrt{\\frac{8kT}{\\pi m}}\\propto\\sqrt T$，故 $\\eta\\propto\\sqrt T$，与压强（即 $n$）无关。物理图像：压强增大时分子数密度 $n$ 增大，同时平均自由程 $\\lambda\\propto1/n$ 减小，两者对动量输运的贡献相互抵消，所以中等压强范围内 $\\eta$ 不随 $p$ 改变。该结论的适用条件是：气体可视为理想气体、$\\lambda$ 远小于容器尺度但远大于分子尺寸（中等压强）；在极低压（$\\lambda$ 与容器尺寸可比）或高压（非理想气体、分子自身体积不可忽略）时失效。"
+  },
+  {
+    "id": "physics/thermology/first-law#6",
+    "node": "physics/thermology/first-law",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "按约定 $Q=\\Delta U+W$（$Q$ 为系统吸热，$W$ 为系统对外做功），当气体被外界压缩、体积减小时：",
+    "options": [
+      "A. $W<0$，表示外界对系统做功",
+      "B. $W>0$，表示系统对外做功",
+      "C. $W=0$，压缩过程不做功",
+      "D. $W$ 的符号与体积变化无关"
+    ],
+    "answer": "A",
+    "hint": "$W=\\int p\\,\\mathrm dV$，体积减小则 $\\mathrm dV<0$。",
+    "explanation": "准静态体积功 $W=\\int_{V_1}^{V_2}p\\,\\mathrm dV$，压缩时 $V_2<V_1$、$\\mathrm dV<0$，故 $W<0$，即系统对外做负功（等价地，外界对系统做正功），A 对。B 是膨胀情形的结论；C 错：只有在等容（或体积不变）时才 $W=0$；D 错：$W$ 的符号完全由体积变化方向决定（准静态过程）。要点：符号约定必须全章统一——若教材采用 $Q=\\Delta U-W'$（$W'$ 为系统对外做功），则各式的符号都要相应调整，混淆约定是热力学计算最常见的错误来源。"
+  },
+  {
+    "id": "physics/thermology/first-law#7",
+    "node": "physics/thermology/first-law",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "$1\\ \\mathrm{mol}$ 单原子理想气体（$\\gamma=5/3$）在 $300\\ \\mathrm K$ 下经准静态绝热过程被压缩到原体积的 $1/8$。求末态温度与外界对气体做的功。",
+    "options": [],
+    "answer": "$T_2=T_1\\left(\\dfrac{V_1}{V_2}\\right)^{\\gamma-1}=300\\times8^{2/3}=1200\\ \\mathrm K$，$W_{\\rm 外}=-\\Delta U=\\nu C_{V,m}(T_1-T_2)=-1.12\\times10^{4}\\ \\mathrm J$（外界做功 $1.12\\times10^{4}\\ \\mathrm J$）",
+    "hint": "绝热过程 $TV^{\\gamma-1}=\\text{常量}$；单原子气体 $C_{V,m}=\\frac32R$，绝热 $Q=0$ 故 $\\Delta U=W$。",
+    "explanation": "由 $T_1V_1^{\\gamma-1}=T_2V_2^{\\gamma-1}$ 得 $T_2=T_1(8)^{2/3}=300\\times4=1200\\ \\mathrm K$。绝热过程 $Q=0$，$\\Delta U=W$（系统对外做功），$\\Delta U=\\nu C_{V,m}(T_2-T_1)=\\frac32\\times8.314\\times900\\approx1.12\\times10^{4}\\ \\mathrm J$，故系统对外做功 $1.12\\times10^{4}\\ \\mathrm J$，外界对气体做功 $-1.12\\times10^{4}\\ \\mathrm J$（即外界付出 $1.12\\times10^{4}\\ \\mathrm J$）。要点：绝热压缩升温极快（$T\\propto V^{1-\\gamma}$），这正是柴油机压燃的原理；压缩比对温升影响很大，压缩比 8 时温度升到 4 倍。"
+  },
+  {
+    "id": "physics/thermology/first-law#8",
+    "node": "physics/thermology/first-law",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "$1\\ \\mathrm{mol}$ 单原子理想气体初态 $T_1=300\\ \\mathrm K$，分别经（a）等温可逆膨胀、（b）绝热可逆膨胀，体积都从 $V$ 变为 $2V$。求两种情况下气体对外做的功与末态温度，并比较。",
+    "options": [],
+    "answer": "（a）$W=RT\\ln2\\approx1.73\\times10^{3}\\ \\mathrm J$，$T_2=300\\ \\mathrm K$；（b）$T_2=T_1\\,2^{-2/3}\\approx189\\ \\mathrm K$，$W=C_{V,m}(T_1-T_2)\\approx1.38\\times10^{3}\\ \\mathrm J$",
+    "hint": "等温 $W=\\nu RT\\ln(V_2/V_1)$；绝热 $W=-\\Delta U=\\nu C_{V,m}(T_1-T_2)$，$T_2=T_1(V_1/V_2)^{\\gamma-1}$。",
+    "explanation": "（a）等温：$T$ 不变，$W=\\nu RT\\ln\\frac{V_2}{V_1}=8.314\\times300\\times0.693\\approx1.73\\times10^{3}\\ \\mathrm J$，同时从外界吸热同量，$\\Delta U=0$。（b）绝热：$T_2=300\\times2^{-2/3}=300\\times0.630\\approx189\\ \\mathrm K$，$W=\\frac32\\times8.314\\times(300-189)\\approx1.38\\times10^{3}\\ \\mathrm J$，$Q=0$，对外做功全部来自内能下降。比较：同样膨胀到 $2V$，绝热过程做功较少（$\\approx80\\%$），因为温度下降使压强更快降低（$p\\propto V^{-\\gamma}$ 比等温 $p\\propto V^{-1}$ 更陡）。要点：在 $p$–$V$ 图上，等温线在绝热线之上，从同一点出发膨胀到同一体积时等温过程做功更多。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#6",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "麦克斯韦速率分布下三种特征速率的大小关系是：",
+    "options": [
+      "A. $v_{\\rm p}<\\bar v<v_{\\rm rms}$",
+      "B. $v_{\\rm p}>\\bar v>v_{\\rm rms}$",
+      "C. $\\bar v<v_{\\rm p}<v_{\\rm rms}$",
+      "D. 三者相等"
+    ],
+    "answer": "A",
+    "hint": "$v_{\\rm p}=\\sqrt{2RT/M}$，$\\bar v=\\sqrt{8RT/(\\pi M)}$，$v_{\\rm rms}=\\sqrt{3RT/M}$；比较系数 $1.41:1.60:1.73$。",
+    "explanation": "三种速率分别为 $v_{\\rm p}=\\sqrt{2RT/M}\\approx1.41\\sqrt{RT/M}$、$\\bar v=\\sqrt{8RT/(\\pi M)}\\approx1.60\\sqrt{RT/M}$、$v_{\\rm rms}=\\sqrt{3RT/M}\\approx1.73\\sqrt{RT/M}$，故 $v_{\\rm p}<\\bar v<v_{\\rm rms}$，A 对。物理上，分布曲线右侧有长尾，平均速率与方均根速率被高速分子拉大，其中 $v_{\\rm rms}$ 因权重 $v^2$ 最大；最概然速率为分布峰位，最小。要点：三者都 $\\propto\\sqrt{T/M}$，比值恒定（$1.41:1.60:1.73$）；计算分子平均动能用 $v_{\\rm rms}$（$\\bar\\varepsilon_k=\\frac12m\\overline{v^2}$），讨论泻流、反应速率等则常用 $\\bar v$。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#7",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "求 $T=300\\ \\mathrm K$ 时氧气分子（$M=32\\ \\mathrm{g/mol}$）的方均根速率与平均平动动能。",
+    "options": [],
+    "answer": "$v_{\\rm rms}=\\sqrt{3RT/M}\\approx4.8\\times10^{2}\\ \\mathrm{m/s}$，$\\bar\\varepsilon_k=\\frac32k_BT\\approx6.2\\times10^{-21}\\ \\mathrm J$",
+    "hint": "$v_{\\rm rms}=\\sqrt{3RT/M}$（$M$ 用 kg/mol）；$\\bar\\varepsilon_k=\\frac32k_BT$。",
+    "explanation": "$v_{\\rm rms}=\\sqrt{\\frac{3\\times8.314\\times300}{0.032}}=\\sqrt{2.34\\times10^{5}}\\approx4.8\\times10^{2}\\ \\mathrm{m/s}$。平均平动动能 $\\bar\\varepsilon_k=\\frac32k_BT=\\frac32\\times1.38\\times10^{-23}\\times300\\approx6.2\\times10^{-21}\\ \\mathrm J\\approx0.039\\ \\mathrm{eV}$。要点：$v_{\\rm rms}$ 与温度平方根成正比，与摩尔质量平方根成反比——同温下轻分子（H₂）速率约为重分子（O₂）的 4 倍，这是氢气易扩散、易逃逸的原因；平均平动动能只由温度决定，与分子种类无关，这正是“温度是分子平均平动动能的量度”的含义。"
+  },
+  {
+    "id": "physics/thermology/kinetic-theory#8",
+    "node": "physics/thermology/kinetic-theory",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求标准状况（$p=1.013\\times10^{5}\\ \\mathrm{Pa}$，$T=273\\ \\mathrm K$）下理想气体的分子数密度，并与阿伏伽德罗常数比较（洛施密特数）。",
+    "options": [],
+    "answer": "$n=\\dfrac{p}{k_BT}\\approx2.69\\times10^{25}\\ \\mathrm{m^{-3}}$，即每立方厘米约 $2.7\\times10^{19}$ 个分子",
+    "hint": "$p=nk_BT$；$1\\ \\mathrm{m^3}=10^{6}\\ \\mathrm{cm^3}$。",
+    "explanation": "$n=\\frac{p}{k_BT}=\\frac{1.013\\times10^{5}}{1.38\\times10^{-23}\\times273}\\approx2.69\\times10^{25}\\ \\mathrm{m^{-3}}$，即 $2.69\\times10^{19}\\ \\mathrm{cm^{-3}}$，这就是洛施密特数 $n_0$。校验：$1\\ \\mathrm{mol}$ 气体 $22.4\\ \\mathrm L$ 含 $6.02\\times10^{23}$ 个分子，故 $n=\\frac{6.02\\times10^{23}}{22.4\\times10^{-3}}\\approx2.69\\times10^{25}\\ \\mathrm{m^{-3}}$，一致。要点：由 $n$ 与平均自由程公式 $\\lambda=\\frac{1}{\\sqrt2 n\\sigma}$ 可估算 $\\lambda\\sim10^{-7}\\ \\mathrm m$，远大于分子间距 $n^{-1/3}\\sim3\\ \\mathrm{nm}$——气体确实“很空”，这是理想气体模型成立的微观基础。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#6",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "当环境压强低于水的三相点压强（$611\\ \\mathrm{Pa}$）时，将冰缓慢加热。冰最终会：",
+    "options": [
+      "A. 先熔化成水，再汽化为水蒸气",
+      "B. 直接升华成水蒸气",
+      "C. 温度升高但不发生任何相变",
+      "D. 先沸腾再熔化"
+    ],
+    "answer": "B",
+    "hint": "在三相点以下，液态水不是稳定相；相图中固–气平衡线直接相连。",
+    "explanation": "水的相图中，三相点（$273.16\\ \\mathrm K$，$611\\ \\mathrm{Pa}$）是固、液、气三相共存的唯一状态。在压强低于 $611\\ \\mathrm{Pa}$ 时，液态水的稳定区消失，固相直接与气相平衡，因此等压加热冰时由固相越过升华线直接变为蒸气（升华），B 对，A、D 错。C 错：加热必致相变。要点：生活中干冰（$\\mathrm{CO_2}$）在常压下（$1\\ \\mathrm{atm}>$ 其三相点 $5.1\\ \\mathrm{atm}$? 实际 $\\mathrm{CO_2}$ 三相点压强 $5.18\\ \\mathrm{atm}$ 远高于大气压）会直接升华，正是同一原因；水的升华在冷冻干燥（低压下让冰直接升华脱水）中有重要应用。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#7",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某房间温度 $20\\ ^\\circ\\mathrm C$，此时水的饱和蒸气压为 $2.34\\ \\mathrm{kPa}$，实测空气中水蒸气分压为 $1.40\\ \\mathrm{kPa}$。求相对湿度；若保持水蒸气分压不变而降温，求露点（$10\\ ^\\circ\\mathrm C$ 时饱和蒸气压 $1.23\\ \\mathrm{kPa}$，$12\\ ^\\circ\\mathrm C$ 时 $1.40\\ \\mathrm{kPa}$）。",
+    "options": [],
+    "answer": "相对湿度 $\\dfrac{1.40}{2.34}\\approx60\\%$；露点约 $12\\ ^\\circ\\mathrm C$",
+    "hint": "相对湿度 $=$（实际水蒸气分压）$/$（同温度饱和蒸气压）$\\times100\\%$；露点是使水蒸气达到饱和（分压 $=$ 饱和蒸气压）的温度。",
+    "explanation": "相对湿度 $B=\\frac{p}{p_s}\\times100\\%=\\frac{1.40}{2.34}\\times100\\%\\approx60\\%$。露点定义为等压冷却到水蒸气分压等于饱和蒸气压时的温度：题给 $12\\ ^\\circ\\mathrm C$ 时 $p_s=1.40\\ \\mathrm{kPa}$，恰等于实际分压，故露点约 $12\\ ^\\circ\\mathrm C$。要点：降温到露点以下会结露（相对湿度 $\\to100\\%$），这是清晨露水、眼镜起雾、空调冷凝水的成因；$60\\%$ 的相对湿度属人体舒适范围（$40\\%\\sim60\\%$），湿度过低易致皮肤干裂与静电，过高则妨碍汗液蒸发。"
+  },
+  {
+    "id": "physics/thermology/phase-transition#8",
+    "node": "physics/thermology/phase-transition",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用克拉珀龙方程估算冰–水熔化曲线的斜率 $\\mathrm dp/\\mathrm dT$。已知冰的熔化热 $L=3.34\\times10^{5}\\ \\mathrm{J/kg}$，$0\\ ^\\circ\\mathrm C$ 时冰的密度 $917\\ \\mathrm{kg/m^3}$、水的密度 $1000\\ \\mathrm{kg/m^3}$。并说明该斜率的符号的物理意义。",
+    "options": [],
+    "answer": "$\\dfrac{\\mathrm dp}{\\mathrm dT}=\\dfrac{L}{T\\Delta V_m}\\approx-1.3\\times10^{7}\\ \\mathrm{Pa/K}$，斜率为负：增大压强使冰的熔点降低",
+    "hint": "$\\Delta V_m=V_{\\rm 水,m}-V_{\\rm 冰,m}=\\frac{M}{\\rho_{\\rm 水}}-\\frac{M}{\\rho_{\\rm 冰}}$（$M=0.018\\ \\mathrm{kg/mol}$），负值。",
+    "explanation": "摩尔体积：$V_{\\rm 水,m}=\\frac{0.018}{1000}=1.800\\times10^{-5}\\ \\mathrm{m^3/mol}$，$V_{\\rm 冰,m}=\\frac{0.018}{917}=1.963\\times10^{-5}\\ \\mathrm{m^3/mol}$，故 $\\Delta V_m=-1.63\\times10^{-6}\\ \\mathrm{m^3/mol}$。摩尔熔化热 $L_m=3.34\\times10^{5}\\times0.018=6.01\\times10^{3}\\ \\mathrm{J/mol}$。代入 $\\frac{\\mathrm dp}{\\mathrm dT}=\\frac{L_m}{T\\Delta V_m}=\\frac{6.01\\times10^{3}}{273.15\\times(-1.63\\times10^{-6})}\\approx-1.35\\times10^{7}\\ \\mathrm{Pa/K}\\approx-133\\ \\mathrm{atm/K}$。负号表示压强增大时熔点降低（约每增加 $133\\ \\mathrm{atm}$ 熔点降 $1\\ \\mathrm K$）。物理意义：冰的密度小于水（$\\Delta V_m<0$），故加压有利于体积较小的液相，使冰在更低的温度熔化——这是水的反常特性，也是滑冰时冰面在压力下局部融化（压力融化）的经典解释（现代研究更强调摩擦热与表面预融层的作用）。"
+  },
+  {
+    "id": "physics/thermology/processes#6",
+    "node": "physics/thermology/processes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "多方过程 $pV^n=\\text{常量}$ 中，$n\\to\\infty$ 对应的是：",
+    "options": [
+      "A. 等压过程",
+      "B. 等容过程",
+      "C. 等温过程",
+      "D. 绝热过程"
+    ],
+    "answer": "B",
+    "hint": "把 $pV^n=C$ 改写为 $p^{1/n}V=C^{1/n}$，令 $n\\to\\infty$ 看极限。",
+    "explanation": "$pV^n=C$ 两边开 $n$ 次方得 $p^{1/n}V=C^{1/n}$；$n\\to\\infty$ 时 $p^{1/n}\\to1$、$C^{1/n}\\to1$，故 $V=\\text{常量}$，即等容过程，B 对。对应关系：$n=0$ 为等压（$p=C$）；$n=1$ 为等温（$pV=C$，理想气体）；$n=\\gamma$ 为绝热（$pV^\\gamma=C$）；$n\\to\\infty$ 为等容。要点：多方过程的热容 $C_n=C_V\\frac{n-\\gamma}{n-1}$，$n=\\gamma$ 时 $C_n=0$（绝热），$n=1$ 时 $C_n\\to\\infty$（等温），$n\\to\\infty$ 时 $C_n\\to C_V$（等容）；认清 $n$ 的取值即可判断过程吸放热情况。"
+  },
+  {
+    "id": "physics/thermology/processes#7",
+    "node": "physics/thermology/processes",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "$1\\ \\mathrm{mol}$ 单原子理想气体经历多方过程 $pV^{1.5}=\\text{const}$，初温 $T_1=300\\ \\mathrm K$，体积膨胀到原来的 $2$ 倍。求末温、气体对外做的功与吸收的热量。",
+    "options": [],
+    "answer": "$T_2=T_1\\,2^{-0.5}\\approx212\\ \\mathrm K$，$W=\\dfrac{\\nu R(T_1-T_2)}{n-1}\\approx1.46\\times10^{3}\\ \\mathrm J$，$Q=\\Delta U+W\\approx\\dfrac{\\nu R(T_2-T_1)}{\\gamma-1}+W\\approx3.6\\times10^{2}\\ \\mathrm J$",
+    "hint": "$T\\propto V^{1-n}$；多方过程 $W=\\frac{p_1V_1-p_2V_2}{n-1}=\\frac{\\nu R(T_1-T_2)}{n-1}$；$\\Delta U=\\nu C_{V,m}(T_2-T_1)$。",
+    "explanation": "由 $pV^n=C$ 与 $pV=\\nu RT$ 得 $T\\propto V^{1-n}=V^{-0.5}$，故 $T_2=300\\times2^{-0.5}\\approx212\\ \\mathrm K$。功 $W=\\frac{\\nu R(T_1-T_2)}{n-1}=\\frac{8.314\\times(300-212)}{0.5}\\approx1.46\\times10^{3}\\ \\mathrm J$。内能变化 $\\Delta U=\\frac32\\times8.314\\times(212-300)\\approx-1.10\\times10^{3}\\ \\mathrm J$，故 $Q=\\Delta U+W\\approx1.46\\times10^{3}-1.10\\times10^{3}\\approx3.6\\times10^{2}\\ \\mathrm J>0$（吸热）。要点：因 $1<n=1.5<\\gamma=5/3$，多方过程介于等温与绝热之间，膨胀时吸热但温度下降；热容 $C_n=C_V\\frac{n-\\gamma}{n-1}<0$ 表示“吸热而降温”（这在多方过程中是可能的，因为同时对外做功且内能下降更多）。"
+  },
+  {
+    "id": "physics/thermology/processes#8",
+    "node": "physics/thermology/processes",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用制冷系数 $\\varepsilon=5$ 的制冷机把 $1\\ \\mathrm{kg}$、$0\\ ^\\circ\\mathrm C$ 的水全部结成冰（冰的熔化热 $3.34\\times10^{5}\\ \\mathrm{J/kg}$）。求制冷机至少需消耗的功与向外界放出的热量。",
+    "options": [],
+    "answer": "$W=\\dfrac{Q_2}{\\varepsilon}=\\dfrac{3.34\\times10^{5}}{5}\\approx6.7\\times10^{4}\\ \\mathrm J$，$Q_1=Q_2+W\\approx4.0\\times10^{5}\\ \\mathrm J$",
+    "hint": "制冷系数 $\\varepsilon=Q_2/W$（$Q_2$ 为从低温热源吸收的热量）；能量守恒 $Q_1=Q_2+W$。",
+    "explanation": "需从水中移走的热量 $Q_2=mL=1\\times3.34\\times10^{5}\\ \\mathrm J$，故最小功 $W=\\frac{Q_2}{\\varepsilon}=\\frac{3.34\\times10^{5}}{5}=6.68\\times10^{4}\\ \\mathrm J$，向高温环境放出的热量 $Q_1=Q_2+W=3.34\\times10^{5}+6.68\\times10^{4}\\approx4.01\\times10^{5}\\ \\mathrm J$。要点：$\\varepsilon>1$ 不违反能量守恒（这里 $W<Q_2$，但 $Q_1=Q_2+W$ 仍守恒），也不违反第二定律（热量从低温搬到高温必须耗功）；制冰机的耗功远小于移走的热量，这正是热泵/制冷机“用少量功搬运大量热”的价值所在，其理论上限为逆卡诺循环 $\\varepsilon_{\\max}=\\frac{T_2}{T_1-T_2}$。"
+  },
+  {
+    "id": "physics/thermology/second-law#6",
+    "node": "physics/thermology/second-law",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于熵，下列说法正确的是：",
+    "options": [
+      "A. 熵是过程量，其值与路径有关",
+      "B. 熵是状态函数，可逆过程中 $\\mathrm dS=\\dfrac{\\delta Q_{\\rm rev}}{T}$",
+      "C. 绝热过程的熵一定不变",
+      "D. 熵减过程不可能发生"
+    ],
+    "answer": "B",
+    "hint": "熵由克劳修斯等式定义，$\\oint\\frac{\\delta Q_{\\rm rev}}{T}=0$ 说明 $\\frac{\\delta Q_{\\rm rev}}{T}$ 是某状态函数的全微分。",
+    "explanation": "由 $\\oint\\frac{\\delta Q_{\\rm rev}}{T}=0$ 可知 $\\int_1^2\\frac{\\delta Q_{\\rm rev}}{T}$ 只依赖初末态，故熵是状态函数，可逆过程中 $\\mathrm dS=\\frac{\\delta Q_{\\rm rev}}{T}$，B 对、A 错。C 错：只有可逆绝热过程熵不变，不可逆绝热（如绝热自由膨胀、节流）熵增加。D 错：单个系统（非孤立）的熵可以减小（如等温压缩、制冷机中的工质），第二定律只要求“孤立系统总熵不减”。要点：计算不可逆过程熵变时，须设计连接同一初末态的可逆路径积分；熵的统计意义为 $S=k_B\\ln\\Omega$，熵增对应微观态数（无序度）增大。"
+  },
+  {
+    "id": "physics/thermology/second-law#7",
+    "node": "physics/thermology/second-law",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "把 $1.0\\ \\mathrm{kg}$ 水由 $0\\ ^\\circ\\mathrm C$ 等压加热到 $100\\ ^\\circ\\mathrm C$（$c=4.18\\ \\mathrm{kJ/(kg\\cdot K)}$，视为常数）。求水的熵变。",
+    "options": [],
+    "answer": "$\\Delta S=mc\\ln\\dfrac{T_2}{T_1}\\approx1.3\\times10^{3}\\ \\mathrm{J/K}$",
+    "hint": "$\\mathrm dS=\\frac{\\delta Q_{\\rm rev}}{T}=\\frac{mc\\,\\mathrm dT}{T}$，积分得 $mc\\ln(T_2/T_1)$。",
+    "explanation": "$\\Delta S=\\int_{273.15}^{373.15}\\frac{mc}{T}\\mathrm dT=1.0\\times4180\\times\\ln\\frac{373.15}{273.15}=4180\\times\\ln1.366\\approx4180\\times0.3120\\approx1.30\\times10^{3}\\ \\mathrm{J/K}$。要点：熵变只取决于初末温度，与加热方式无关（熵是状态函数）；但由于实际加热使用温度高于水温的热源，热源熵变为负且绝对值更大，总熵增加，过程不可逆——若用无穷多个温度略高于水温的热源逐步加热（准静态），则总熵变趋于零。这也说明“水吸热熵增”与“孤立系统熵增”并不矛盾。"
+  },
+  {
+    "id": "physics/thermology/second-law#8",
+    "node": "physics/thermology/second-law",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "把 $1.0\\ \\mathrm{kg}$、$100\\ ^\\circ\\mathrm C$ 的水与 $1.0\\ \\mathrm{kg}$、$0\\ ^\\circ\\mathrm C$ 的水在绝热容器中混合（$c=4.18\\ \\mathrm{kJ/(kg\\cdot K)}$）。求混合后的温度与总熵变，并判断过程是否可逆。",
+    "options": [],
+    "answer": "$T=50\\ ^\\circ\\mathrm C=323.15\\ \\mathrm K$，$\\Delta S_{\\rm tot}=mc\\ln\\dfrac{T}{T_1}+mc\\ln\\dfrac{T}{T_2}\\approx1.0\\times10^{2}\\ \\mathrm{J/K}>0$，不可逆",
+    "hint": "热平衡给出 $mc(T_h-T)=mc(T-T_c)$；两部分各自按可逆路径 $\\mathrm dS=mc\\,\\mathrm dT/T$ 计算熵变后相加。",
+    "explanation": "热量守恒：$1\\times c\\times(373.15-T)=1\\times c\\times(T-273.15)$，得 $T=323.15\\ \\mathrm K=50\\ ^\\circ\\mathrm C$。熵变：$\\Delta S=4180\\left[\\ln\\frac{323.15}{373.15}+\\ln\\frac{323.15}{273.15}\\right]=4180[\\ln0.8660+\\ln1.1830]=4180[-0.1439+0.1681]\\approx4180\\times0.0242\\approx1.01\\times10^{2}\\ \\mathrm{J/K}>0$。由于容器绝热（孤立系统）且总熵增加，过程不可逆。要点：有限温差传热是典型的不可逆过程；若两杯水通过可逆热机在 $373\\ \\mathrm K$ 与 $273\\ \\mathrm K$ 之间工作，可提取功 $W=\\eta Q$ 且总熵不变，这正是“温差蕴含可用能（火用）”的体现。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#6",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "实际气体在下列哪种条件下最接近理想气体？",
+    "options": [
+      "A. 高温高压",
+      "B. 高温低压",
+      "C. 低温高压",
+      "D. 低温低压"
+    ],
+    "answer": "B",
+    "hint": "理想气体忽略分子体积与分子间引力：需要分子间距大（低压）、热运动强（高温）。",
+    "explanation": "理想气体的两条假设是“分子体积可忽略”与“除碰撞外无相互作用”。低压使分子间距远大于分子尺度（体积效应可忽略），高温使热运动动能远大于分子间吸引势能（引力效应可忽略），故高温低压最接近理想气体，B 对。低温高压时分子靠得近、相互作用强，偏离最大（C 最差）；高温高压虽然温度高但密度大，仍有一定偏差（A）；低温低压虽密度小但温度低，吸引力相对重要（D）。要点：van der Waals 方程中 $a/V_m^2$ 修正引力、$b$ 修正体积，$V_m\\to\\infty$、$T\\to\\infty$ 时才回到 $pV_m=RT$；这也是为什么真实气体在临界点附近（低温高压）行为最复杂。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#7",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "容积为 $V$ 的容器内装有 $2\\ \\mathrm{mol}$ 氮气与 $3\\ \\mathrm{mol}$ 氧气（视为理想气体），温度 $T=300\\ \\mathrm K$。求混合气体的总压强，以及氮气的分压。",
+    "options": [],
+    "answer": "$p_{\\rm tot}=\\dfrac{(n_1+n_2)RT}{V}=\\dfrac{5RT}{V}$，$p_{\\rm N_2}=x_1p_{\\rm tot}=\\dfrac25p_{\\rm tot}$，即 $p_{\\rm N_2}:p_{\\rm O_2}=2:3$",
+    "hint": "道尔顿分压定律：$p_i=n_iRT/V$，$p_{\\rm tot}=\\sum p_i$；分压比等于摩尔数比。",
+    "explanation": "$p_{\\rm N_2}=\\frac{2RT}{V}$，$p_{\\rm O_2}=\\frac{3RT}{V}$，故 $p_{\\rm tot}=\\frac{5RT}{V}$，$p_{\\rm N_2}=\\frac25p_{\\rm tot}=\\frac{2RT}{V}$。若 $V=0.1\\ \\mathrm{m^3}$，则 $p_{\\rm tot}=\\frac{5\\times8.314\\times300}{0.1}\\approx1.25\\times10^{5}\\ \\mathrm{Pa}$，$p_{\\rm N_2}=0.50\\times10^{5}\\ \\mathrm{Pa}$、$p_{\\rm O_2}=0.75\\times10^{5}\\ \\mathrm{Pa}$。要点：分压是“该组分单独占据整个体积时产生的压强”，道尔顿定律对理想混合气体精确成立（分子间无相互作用，各组分独立贡献压强）；对真实气体需引入逸度修正，高压下分压定律明显失效。"
+  },
+  {
+    "id": "physics/thermology/temperature-state#8",
+    "node": "physics/thermology/temperature-state",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求标准状况（$0\\ ^\\circ\\mathrm C$、$1.013\\times10^{5}\\ \\mathrm{Pa}$）下 $1.0\\ \\mathrm{m^3}$ 空气的质量（空气平均摩尔质量 $29\\ \\mathrm{g/mol}$），并由此说明为什么标准状况下气体摩尔体积约为 $22.4\\ \\mathrm L/mol$。",
+    "options": [],
+    "answer": "$n=\\dfrac{pV}{RT}\\approx44.6\\ \\mathrm{mol}$，$m=nM\\approx1.29\\ \\mathrm{kg}$；$V_m=\\dfrac{RT}{p}\\approx22.4\\ \\mathrm{L/mol}$",
+    "hint": "$pV=nRT$，$R=8.314\\ \\mathrm{J/(mol\\cdot K)}$，$T=273.15\\ \\mathrm K$。",
+    "explanation": "$n=\\frac{1.013\\times10^{5}\\times1.0}{8.314\\times273.15}\\approx44.6\\ \\mathrm{mol}$，质量 $m=44.6\\times29\\ \\mathrm{g}\\approx1.29\\ \\mathrm{kg}$（空气密度 $1.29\\ \\mathrm{kg/m^3}$）。摩尔体积 $V_m=\\frac{RT}{p}=\\frac{8.314\\times273.15}{1.013\\times10^{5}}\\approx2.24\\times10^{-2}\\ \\mathrm{m^3/mol}=22.4\\ \\mathrm{L/mol}$。要点：$22.4\\ \\mathrm{L}$ 只对标准状况成立（温度或压强改变时按 $V_m=\\frac{RT}{p}$ 换算）；摩尔体积与气体种类无关是阿伏伽德罗定律的体现，也是“气体密度正比于摩尔质量”的来源（同温同压下 $\\rho=pM/RT$）。"
+  },
+  {
+    "id": "physics/thermology/transport#6",
+    "node": "physics/thermology/transport",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于傅里叶热传导定律 $\\mathbf q=-\\kappa\\nabla T$，下列说法正确的是：",
+    "options": [
+      "A. 热流密度与温度梯度成正比、方向相反，$\\kappa$ 的单位是 $\\mathrm{W/(m\\cdot K)}$",
+      "B. $\\mathbf q$ 的单位是 $\\mathrm W$",
+      "C. 热导率 $\\kappa$ 越大，材料的隔热性能越好",
+      "D. 稳态平板导热中，热流密度随厚度线性增大"
+    ],
+    "answer": "A",
+    "hint": "$q$ 是单位面积的热流率（$\\mathrm{W/m^2}$）；负号表示热由高温流向低温。",
+    "explanation": "傅里叶定律 $\\mathbf q=-\\kappa\\nabla T$ 表明热流密度与温度梯度成正比且方向相反（热量流向低温），$\\kappa$ 的单位由 $\\frac{\\mathrm{W/m^2}}{\\mathrm{K/m}}=\\mathrm{W/(m\\cdot K)}$ 得出，A 对。B 错：$\\mathbf q$ 的单位是 $\\mathrm{W/m^2}$（热流率 $\\Phi$ 才是 $\\mathrm W$）。C 错：$\\kappa$ 越大导热越好、隔热越差（保温材料追求小 $\\kappa$）。D 错：稳态一维平板中 $q$ 沿厚度不变（无内热源时热流守恒），温度沿厚度线性变化。要点：$\\kappa$ 是材料的输运系数（金属 $\\sim10^{2}$、水 $\\sim0.6$、空气 $\\sim0.026\\ \\mathrm{W/(m\\cdot K)}$），隔热靠“小 $\\kappa$ + 静止空气层”；气体 $\\kappa$ 随 $T$ 增大而增大。"
+  },
+  {
+    "id": "physics/thermology/transport#7",
+    "node": "physics/thermology/transport",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某气体中组分 A 的浓度沿 $x$ 方向线性变化，$\\mathrm dc/\\mathrm dx=-0.50\\ \\mathrm{mol/m^4}$，扩散系数 $D=2.0\\times10^{-5}\\ \\mathrm{m^2/s}$。求扩散通量（大小与方向）。",
+    "options": [],
+    "answer": "$J_x=-D\\dfrac{\\mathrm dc}{\\mathrm dx}=1.0\\times10^{-5}\\ \\mathrm{mol/(m^2\\cdot s)}$，沿 $+x$ 方向（由高浓度指向低浓度）",
+    "hint": "菲克第一定律 $J_x=-D\\,\\mathrm dc/\\mathrm dx$；题目已给负的浓度梯度（浓度沿 $+x$ 减小）。",
+    "explanation": "$J_x=-D\\frac{\\mathrm dc}{\\mathrm dx}=-(2.0\\times10^{-5})\\times(-0.50)=1.0\\times10^{-5}\\ \\mathrm{mol/(m^2\\cdot s)}$，为正，表示通量沿 $+x$ 方向。物理上，浓度沿 $+x$ 方向减小（$\\mathrm dc/\\mathrm dx<0$），故净扩散由高浓度流向低浓度，即沿 $+x$。要点：菲克定律中的负号正是“由高到低”的数学表达；扩散通量的量纲为 $\\mathrm{mol\\,m^{-2}s^{-1}}$，与热流密度 $\\mathrm{W/m^2}$、动量流（黏性切应力 $\\mathrm{Pa}$）结构类似，都是“输运系数 $\\times$ 梯度”（输运现象的统一形式）。"
+  },
+  {
+    "id": "physics/thermology/transport#8",
+    "node": "physics/thermology/transport",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一堵由两层材料组成的平壁，每层厚度均为 $0.10\\ \\mathrm m$，热导率分别为 $\\kappa_1=0.60$ 与 $\\kappa_2=0.060\\ \\mathrm{W/(m\\cdot K)}$。两侧表面温度分别为 $100\\ ^\\circ\\mathrm C$ 与 $0\\ ^\\circ\\mathrm C$，稳态导热。求单位面积的热流率与两层的界面温度。",
+    "options": [],
+    "answer": "$q=\\dfrac{\\Delta T}{d_1/\\kappa_1+d_2/\\kappa_2}\\approx55\\ \\mathrm{W/m^2}$，界面温度 $T_{\\rm 界}=100-q\\dfrac{d_1}{\\kappa_1}\\approx91\\ ^\\circ\\mathrm C$",
+    "hint": "串联热阻：$R_1=\\frac{d_1}{\\kappa_1}$、$R_2=\\frac{d_2}{\\kappa_2}$，$q=\\frac{\\Delta T}{R_1+R_2}$；稳态下通过每层的 $q$ 相同。",
+    "explanation": "热阻 $R_1=\\frac{0.10}{0.60}=0.167\\ \\mathrm{m^2K/W}$，$R_2=\\frac{0.10}{0.060}=1.667\\ \\mathrm{m^2K/W}$，总热阻 $1.833$，故 $q=\\frac{100}{1.833}\\approx54.5\\ \\mathrm{W/m^2}$。界面温度：$T_{\\rm 界}=100-qR_1=100-54.5\\times0.167\\approx90.9\\ ^\\circ\\mathrm C$。要点：温差主要降在热阻大的一层（$\\kappa_2$ 小，承担约 $91\\%$ 的温差），这正是保暖衣物、双层玻璃、保温层设计的原理——空气/低导热材料承担主要温降；亦可将“热阻串联”类比欧姆定律（$q\\leftrightarrow I$、$\\Delta T\\leftrightarrow U$、$R\\leftrightarrow R_e$）。"
   }
 ]

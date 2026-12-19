@@ -450,5 +450,455 @@
     "answer": "Pb2+ 与 Ca2+ 半径/电荷相似，干扰 Ca2+ 信号与神经发育；与蛋白巯基结合抑制酶；抑制血红素合成途径中的 ALA 脱水酶和亚铁螯合酶；影响骨代谢（替代 Ca2+沉淀于骨）。螯合剂如 EDTA、DMSA 提供多个配位原子（N、O 或 S），与 Pb2+ 形成稳定水溶性配合物经尿排出，降低游离 Pb2+ 浓度、促其从组织解离；但需注意金属选择性与必要元素（Zn、Ca）的流失。",
     "hint": "从 Pb2+ 模拟 Ca2+/Zn2+、结合巯基、血红素合成抑制，以及螯合配位原理作答。",
     "explanation": "铅对巯基高亲和，抑制 ALAD（ALA 脱水酶）与亚铁螯合酶，导致血红素合成障碍、贫血；Pb2+ 结构上类似 Ca2+，可竞争钙结合位点、损伤神经与骨骼。螯合剂如 CaNa2EDTA（六齿配体）、DMSA（二巯基丁二酸，多个 -SH/羧基）与 Pb2+ 形成稳定水溶性螯合物排出。治疗时监测肾功能并补充锌等，避免“再分布”与必需金属流失。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#5",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列各组量子数（$n$、$l$、$m_l$、$m_s$）中，能描述一个电子状态的是：",
+    "options": [
+      "A. n=2，l=2，m_l=0，m_s=+1/2",
+      "B. n=3，l=1，m_l=2，m_s=−1/2",
+      "C. n=3，l=2，m_l=−2，m_s=+1/2",
+      "D. n=2，l=1，m_l=0，m_s=0"
+    ],
+    "answer": "C",
+    "hint": "检验 $0≤l≤n−1$、$|m_l|≤l$、$m_s=±1/2$。",
+    "explanation": "量子数取值规则：l=0,1,…,n−1；m_l=−l,…,0,…,l；m_s=+1/2 或 −1/2。A 中 n=2 时 l 最大为 1，l=2 不允许；B 中 l=1 时 m_l 只能为 −1、0、+1，m_l=2 不允许；D 中 m_s=0 不允许。C 满足 n=3、l=2（可取）、m_l=−2（|−2|≤2）、m_s=+1/2，合法，对应一个 3d 轨道中的电子。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#6",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "类氢离子 $\\mathrm{He^+}$ 中电子由 $n=2$ 跃迁到 $n=1$ 时发出光子。取 $E_n=-13.6\\,Z^2/n^2$ eV，$hc=1240$ eV·nm，求跃迁能量和光子波长。",
+    "options": [],
+    "answer": "ΔE=40.8 eV，λ≈30.4 nm（远紫外）。",
+    "hint": "ΔE=E_2−E_1=13.6Z^2(1/1^2−1/2^2)；λ=hc/ΔE。",
+    "explanation": "He⁺ 的 Z=2。$E_1=-13.6×4/1=-54.4$ eV，$E_2=-13.6×4/4=-13.6$ eV，故 $ΔE=E_2-E_1=40.8$ eV。光子波长 $λ=hc/ΔE=1240/40.8≈30.4$ nm。对比氢原子 H 的 Lyα 为 121.6 nm；核电荷增大使能级间距按 $Z^2$ 放大，波长缩短为氢的约 $1/4$。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#7",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么同周期主族元素的原子半径从左到右明显减小，而第四周期过渡元素（Sc→Cu）的半径总体上减小得较平缓，并出现小幅起伏？",
+    "options": [],
+    "answer": "同周期主族元素新增加的电子填在最外层同层轨道，有效核电荷增大、屏蔽增加不多，所以半径明显收缩。过渡元素新增电子填入内层 (n−1)d 轨道，d 电子既不能有效屏蔽外层 4s，又增大电子间的排斥，使有效核电荷的净增大被部分抵消；同时 d 轨道逐渐填充、电子间排斥和自旋稳定化随构型变化，故半径收缩缓慢并有小幅起伏。",
+    "hint": "从“新电子填入哪一层、屏蔽是否有效”考虑，并注意电子间排斥。",
+    "explanation": "主族元素新增电子进入 np（同主层），核电荷增加 1 的同时屏蔽增加有限，$Z_{eff}$ 明显增大，原子半径显著减小。过渡元素新增电子进入 (n−1)d，d 轨道在主量子数较小的层，屏蔽作用不如下一层有效？准确说：d 电子对 4s 的屏蔽较差，使得 4s 的 $Z_{eff}$ 仍增大；但 d 电子位于内层、彼此排斥和屏蔽使外层收缩没有主族那样显著；同时 3d 轨道填充过程中电子-电子排斥与交换能变化导致半径非单调（如 Mn、Fe 附近略有起伏）。结果 Sc→Cu 半径约从 160 pm 降到 128 pm，变化比主族平缓。"
+  },
+  {
+    "id": "chemistry/inorganic/atomic-structure#8",
+    "node": "chemistry/inorganic/atomic-structure",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "按“放热为正”的电子亲和能定义，F 的电子亲和能反而略小于 Cl，其主要原因是：",
+    "options": [
+      "A. F 的核电荷太小，对电子的吸引力弱",
+      "B. F 的原子半径小，2p 电子云拥挤，新增电子受到已有电子的排斥较强",
+      "C. F 的电负性比 Cl 小",
+      "D. Cl 的 3p 轨道能量比 F 的 2p 更低"
+    ],
+    "answer": "B",
+    "hint": "同主族从上到下半径增大、屏蔽增强；但 F 特别小，电子间排斥不可忽略。",
+    "explanation": "电子亲和能是气态原子获得一个电子时的能量变化。F 的半径很小，2p 轨道中电子密度高，新增电子受到已有电子的排斥较强，抵消了一部分核吸引力，所以放出的能量略小于 Cl；Cl 的 3p 轨道更扩散、排斥较小。电负性 F 仍最大，不能以电负性大小直接判断电子亲和能；D 的说法与轨道能级关系也不对。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#5",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列分子中，偶极矩不为零的是：",
+    "options": [
+      "A. CO₂",
+      "B. BF₃",
+      "C. CCl₄",
+      "D. H₂O"
+    ],
+    "answer": "D",
+    "hint": "极性键的偶极矩要看矢量和是否抵消；H₂O 为角形。",
+    "explanation": "H₂O 为角形（V 形）分子，两个 O–H 键极性方向不能抵消，分子有净偶极矩，是极性分子。CO₂ 为直线形、两个 C=O 偶极反向抵消；BF₃ 为平面三角形、三个 B–F 偶极对称抵消；CCl₄ 为正四面体、四个 C–Cl 偶极对称抵消，三者均为非极性分子。注意“含极性键”不等于“分子有极性”。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#6",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "按分子轨道理论，比较 $\\mathrm{O_2}$ 与 $\\mathrm{O_2^+}$ 的键级、磁性和键长，并说明理由。",
+    "options": [],
+    "answer": "O₂ 键级 2、顺磁性；O₂⁺ 键级 2.5、顺磁性。O₂⁺ 的键级更高、键长更短。",
+    "hint": "O₂ 有 12 个价电子，O₂⁺ 少 1 个，从 $\\pi^*$ 反键轨道上移走电子。",
+    "explanation": "O₂ 价电子排布：$(σ_{2s})^2(σ^*_{2s})^2(σ_{2p_z})^2(π_{2p})^4(π^*_{2p})^2$。成键电子 8、反键电子 4，键级 $(8-4)/2=2$；两个反键电子分占简并 $π^*$ 轨道、自旋平行，故顺磁。O₂⁺ 少一个 $π^*$ 电子：键级 $(8-3)/2=2.5$，仍有一个未成对电子，顺磁；键级升高意味着键更强、键长更短。对比 O₂⁻、O₂²⁻ 键级依次降为 1.5、1，键长增长。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#7",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 4,
+    "type": "short",
+    "question": "H₂O 的沸点（100 °C）远高于 H₂S（约 −60 °C），而冰的密度又小于液态水。请用氢键的结构特征解释这两个现象。",
+    "options": [],
+    "answer": "H₂O 分子间能形成较强的氢键，每个水分子可与周围水分子形成多个氢键，显著提高汽化焓，故沸点远高于不能形成强氢键的 H₂S。冰中水分子通过四面体取向的氢键形成开放骨架，空隙较多，密度小于液态水；液态水中氢键部分断裂、分子堆积更紧密。",
+    "hint": "氢键的强度、方向性和饱和性；冰中四面体网络与液态水的差异。",
+    "explanation": "O 电负性强、半径小，H₂O 中的 O–H 可作为氢键给体、O 的孤对可作为受体，每个水分子最多可参与 4 个氢键（2 个给体、2 个受体）。H₂S 中 S 半径大、电负性较小，S–H···S 氢键很弱，分子间主要靠色散力，故沸点低。冰中每个水分子以四面体方向与 4 个水分子相连，形成含六元环的开放笼状结构，空间利用率低、密度小；熔化时部分氢键断裂、网络塌缩，分子可更紧密堆积，因此冰浮在水上。"
+  },
+  {
+    "id": "chemistry/inorganic/molecular-structure#8",
+    "node": "chemistry/inorganic/molecular-structure",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用 VSEPR 判断 ClF₃ 的分子几何构型是：",
+    "options": [
+      "A. 平面三角形",
+      "B. 三角锥",
+      "C. T 形",
+      "D. 直线形"
+    ],
+    "answer": "C",
+    "hint": "Cl 有 7 个价电子，3 个成键对 + 2 个孤对，电子对构型为三角双锥。",
+    "explanation": "ClF₃ 中心 Cl 的价层电子对数为 5（3 个成键对 + 2 个孤对），电子对构型为三角双锥。孤对优先占据赤道位置以减小排斥，两个赤道孤对占据了两个位置，剩下 3 个 F 中一个在赤道、两个在轴向，分子构型为 T 形。若只看“3 键 + 2 孤对”而误套三角锥（对应 3 键 + 1 孤对）会出错。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#5",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "萤石型 CaF₂ 晶体中，每个 F⁻ 周围紧邻的 Ca²⁺ 数目是：",
+    "options": [
+      "A. 2",
+      "B. 4",
+      "C. 6",
+      "D. 8"
+    ],
+    "answer": "B",
+    "hint": "Ca²⁺ 配位数 8，F⁻ 配位数 4；由电荷守恒 8×1=4×2 校验。",
+    "explanation": "萤石型结构中 Ca²⁺ 位于面心立方骨架（配位数 8），F⁻ 位于四面体空隙（配位数 4）。化学计量比 Ca²⁺:F⁻=1:2，由 $8×1=4×2$ 可见配位数与化学式一致，故每个 F⁻ 周围有 4 个 Ca²⁺。该结构是“8:4”型，不是 8:8；不要把萤石型与 CsCl 型（8:8）混淆。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#6",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "铜为面心立方（fcc）结构，晶胞参数 $a=361$ pm。已知 $M(\\mathrm{Cu})=63.55$ g/mol，$N_A=6.022×10^{23}$ mol⁻¹，求铜的密度。",
+    "options": [],
+    "answer": "约 8.98 g/cm³。",
+    "hint": "fcc 晶胞含 4 个 Cu 原子，$ρ=\\frac{ZM}{N_A a^3}$，注意 pm 换成 cm。",
+    "explanation": "$Z=4$，$a=361\\ \\mathrm{pm}=3.61×10^{-8}$ cm，$a^3=4.70×10^{-23}$ cm³。$ρ=\\frac{4×63.55}{6.022×10^{23}×4.70×10^{-23}}=\\frac{254.2}{28.30}≈8.98$ g/cm³。结果与实测铜密度约 8.96 g/cm³ 一致，说明 fcc 模型合理。若误用 Z=2（bcc）或未换算单位，会得到明显错误的结果。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#7",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 5,
+    "type": "short",
+    "question": "离子晶体的配位数主要由什么因素决定？请结合半径比规则，解释 CsCl 型（8:8）、NaCl 型（6:6）与 ZnS 型（4:4）的配位数差异，并说明 CaF₂ 为何是 8:4。",
+    "options": [],
+    "answer": "配位数主要由阴、阳离子的半径比（r₊/r₋）决定，同时必须满足电荷比与电中性。半径比大，阳离子可被更多阴离子包围而不使阴离子相互重叠：r₊/r₋≈0.73~1.00 倾向 8 配位（CsCl 型）；约 0.41~0.73 倾向 6 配位（NaCl 型）；约 0.23~0.41 倾向 4 配位（ZnS 型）。CaF₂ 中 Ca²⁺:F⁻=1:2，为满足电荷中性，Ca²⁺ 配位数 8、F⁻ 配位数 4，即 8:4，而不是按半径比简单推断为 8:8。",
+    "hint": "半径比决定“几何上限”，化学计量和电中性决定实际配位比；CaF₂ 的 8:4 是电荷比的结果。",
+    "explanation": "离子可视为不同大小的硬球：阳离子半径相对较小时，周围只能容纳较少阴离子，否则阴离子相碰。临界半径比由几何（r₊+r₋ 与阴离子接触）给出：0.732 对应 8 配位、0.414 对应 6 配位、0.225 对应 4 配位。Cs⁺ 大、Cl⁻ 相对小，r₊/r₋≈0.94→8:8；NaCl 约 0.56→6:6；ZnS 中 Zn²⁺ 小、S²⁻ 大，约 0.40→4:4。CaF₂ 的化学式要求 1 个 Ca²⁺ 对应 2 个 F⁻，仅靠半径比不能决定；由电荷守恒，Ca²⁺ 配位 8 个 F⁻、每个 F⁻ 配位 4 个 Ca²⁺，得 8×1=4×2。过渡金属化合物因共价成分和极化，半径比规则只是定性参考。"
+  },
+  {
+    "id": "chemistry/inorganic/crystal-structure#8",
+    "node": "chemistry/inorganic/crystal-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "石墨能导电、可作润滑剂，其结构原因是：",
+    "options": [
+      "A. 层内碳原子为 sp³ 杂化，形成金刚石型三维网络",
+      "B. 层内碳原子为 sp² 杂化，剩余 p 电子形成离域 π 键使层内导电；层间靠范德华力，易于滑动",
+      "C. 层间以强共价键结合，电子可自由移动",
+      "D. 石墨是分子晶体，分子间靠氢键结合"
+    ],
+    "answer": "B",
+    "hint": "石墨是层状混合键型晶体：层内共价/离域 π，层间范德华力。",
+    "explanation": "石墨层内每个碳以 sp² 杂化与三个相邻碳形成 σ 键，未杂化的 p 电子形成遍布层内的离域 π 键，电子可在层内离域运动，故沿层方向导电。层与层之间靠较弱的范德华力结合，受力时层间易滑移，因此可作润滑剂和铅笔芯材料。金刚石是 sp³ 三维共价网络、不导电；石墨并非分子晶体，层间也不是共价键。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#5",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "将 0.10 mol/L HAc 与 0.10 mol/L NaAc 等体积混合（HAc 的 pKa≈4.76）。若把该缓冲溶液稀释 10 倍，其 pH 将：",
+    "options": [
+      "A. 增大 1",
+      "B. 减小 1",
+      "C. 基本不变",
+      "D. 增大 0.5"
+    ],
+    "answer": "C",
+    "hint": "用 $\\mathrm{pH}=\\mathrm{p}K_a+\\lg\\frac{[\\mathrm{Ac^-}]}{[\\mathrm{HAc}]}$ 判断：稀释时比值如何变化？",
+    "explanation": "等体积混合后 $[\\mathrm{HAc}]≈[\\mathrm{Ac^-}]≈0.050$ mol/L，$\\mathrm{pH}≈\\mathrm{p}K_a+\\lg1=4.76$。稀释 10 倍时，HAc 与 Ac⁻ 浓度都变为原来的 1/10，比值不变，由 Henderson-Hasselbalch 式 pH 基本不变；但缓冲容量随总浓度下降而减小，抵御外加酸碱的能力变弱。若稀释到极稀，水的自电离和活度效应会使 pH 逐渐趋近 7，但以本题的 10 倍稀释可视为基本不变。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#6",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "25 °C 时，求 0.10 mol/L NH₄Cl 溶液的 pH。已知 $K_b(\\mathrm{NH_3})=1.8×10^{-5}$，$K_w=1.0×10^{-14}$。",
+    "options": [],
+    "answer": "pH≈5.13。",
+    "hint": "$\\mathrm{NH_4^+}$ 是弱酸，$K_a=K_w/K_b$，再用 $[\\mathrm{H^+}]≈\\sqrt{K_a c}$。",
+    "explanation": "$K_a(\\mathrm{NH_4^+})=K_w/K_b=1.0×10^{-14}/1.8×10^{-5}=5.6×10^{-10}$。$c/K_a=0.10/(5.6×10^{-10})≈1.8×10^8≫500$，可用近似式：$[\\mathrm{H^+}]≈\\sqrt{5.6×10^{-10}×0.10}=\\sqrt{5.6×10^{-11}}≈7.5×10^{-6}$ mol/L，$\\mathrm{pH}=-\\lg(7.5×10^{-6})≈5.12$。故 NH₄Cl 溶液显弱酸性，这是 NH₄⁺ 水解的结果；不能用 $K_b$ 直接算 pH。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#7",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 4,
+    "type": "short",
+    "question": "NaHCO₃ 水溶液显弱碱性还是弱酸性？请用 HCO₃⁻ 的水解和电离两个平衡说明。已知 H₂CO₃ 的 pKa1≈6.35、pKa2≈10.33。",
+    "options": [],
+    "answer": "NaHCO₃ 溶液显弱碱性（pH≈8.3，能使酚酞微红）。HCO₃⁻ 既能水解（HCO₃⁻+H₂O⇌H₂CO₃+OH⁻，K_h=K_w/K_a1≈2.3×10⁻⁸）又能电离（HCO₃⁻⇌H⁺+CO₃²⁻，K_a2≈4.7×10⁻¹¹）；水解程度大于电离，故显弱碱性。两性物质近似 $[H^+]≈\\sqrt{K_{a1}K_{a2}}$，pH≈(pKa1+pKa2)/2≈8.34。",
+    "hint": "比较 $K_h=K_w/K_{a1}$ 与 $K_{a2}$ 的大小；两性酸式盐可用 $\\mathrm{pH}≈\\tfrac12(\\mathrm{p}K_{a1}+\\mathrm{p}K_{a2})$。",
+    "explanation": "$K_h(\\mathrm{HCO_3^-})=K_w/K_{a1}=1.0×10^{-14}/4.5×10^{-7}≈2.2×10^{-8}$，大于 $K_{a2}=K_w/K_{b1}? $ 注意 $K_{a2}≈4.7×10^{-11}$；$K_h>K_{a2}$，溶液显碱性。两性物质 $[H^+]≈\\sqrt{K_{a1}K_{a2}}$ 给出 pH≈8.34，与实验接近。所以 NaHCO₃ 不像 Na₂CO₃ 那样碱性强，也不显酸性；这一点由“水解与电离的相对强弱”决定，不能只记“碳酸氢盐是碱”。"
+  },
+  {
+    "id": "chemistry/inorganic/acids-bases#8",
+    "node": "chemistry/inorganic/acids-bases",
+    "difficulty": 4,
+    "type": "short",
+    "question": "Al₂(SO₄)₃ 溶液为什么显酸性？写出 Al³⁺ 水解的离子方程式。若将该溶液加热蒸干并灼烧，最终产物是什么？",
+    "options": [],
+    "answer": "Al³⁺ 是弱碱阳离子，发生水解：Al³⁺+3H₂O⇌Al(OH)₃+3H⁺（或写 Al³⁺+H₂O⇌[Al(OH)]²⁺+H⁺ 等分步形式），使溶液显酸性。加热促进水解，蒸干时铝盐分解；灼烧后最终得到 Al₂O₃。",
+    "hint": "Al(OH)₃ 是弱碱，Al³⁺ 水解；硫酸铝受热分解为 Al₂O₃ 和 SO₃，注意“挥发性产物”。",
+    "explanation": "Al³⁺ 的水解可写为 $\\mathrm{Al^{3+}+3H_2O\\rightleftharpoons Al(OH)_3+3H^+}$（分步为 Al(OH)²⁺、Al(OH)₂⁺、Al(OH)₃）。加热虽使水解平衡右移，但蒸发时 H⁺ 与 SO₄²⁻ 浓缩；继续灼烧时硫酸铝分解：$\\mathrm{Al_2(SO_4)_3\\to Al_2O_3+3SO_3\\uparrow}$（SO₃ 可逸出），故最终残渣为 Al₂O₃。这与易水解的挥发性酸盐（如 AlCl₃ 溶液蒸干得 Al₂O₃）不同，后者因 HCl 挥发更彻底；注意都不应简单认为“蒸干得原盐”。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#5",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Na₂S₂O₃ 中硫元素的氧化数是：",
+    "options": [
+      "A. +2",
+      "B. +3",
+      "C. +4",
+      "D. +6"
+    ],
+    "answer": "A",
+    "hint": "Na 为 +1、O 为 −2，设 S 为 x：2(+1)+2x+3(−2)=0。",
+    "explanation": "设 S 的氧化数为 x，由电中性：2×(+1)+2x+3×(−2)=0 → 2+2x−6=0 → x=+2。若误把 S₂O₃²⁻ 当作“两个 −2 价的 S”会违背氧化数代数和为零。注意硫代硫酸根中两个 S 的化学环境不同（中心 S 约 +5、端位 S 约 −1，平均 +2），但在氧化数规则中整体按平均氧化数处理；由其与 I₂ 反应生成 S₄O₆²⁻，平均氧化数由 +2 升到 +2.5，体现还原性。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#6",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "25 °C 时，电池反应 $\\mathrm{Zn+Cu^{2+}\\to Zn^{2+}+Cu}$ 的标准电动势 $E^\\circ=1.10$ V。求该反应的标准平衡常数的常用对数 $\\lg K$ 及 $K$。",
+    "options": [],
+    "answer": "lgK≈37.2，K≈1.4×10³⁷。",
+    "hint": "用 $\\lg K=\\frac{nE^\\circ}{0.0592}$（25 °C），n=2。",
+    "explanation": "反应中 Zn 失 2e⁻、Cu²⁺ 得 2e⁻，$n=2$。$\\lg K=nE^\\circ/0.0592=2×1.10/0.0592≈37.16$，故 $K≈10^{37.16}≈1.4×10^{37}$。K 很大说明标准态下反应向右进行得很彻底，这也与 Zn 能置换 Cu²⁺ 的实验事实一致。注意 $E^\\circ$ 是强度量，与方程式系数无关；但 $\\lg K$ 与 $E^\\circ$ 和 $n$ 有关，若把方程写成 $2Zn+2Cu^{2+}\\cdots$，n=4，lgK 加倍，而 K 对应改写的反应，不矛盾。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#7",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用铜作电极电解 CuSO₄ 溶液，通入电流 2.00 A，持续 1.00 h。若阴极只析出铜，求析出铜的质量。已知 $M(\\mathrm{Cu})=63.55$ g/mol，$F=96485$ C/mol。",
+    "options": [],
+    "answer": "约 2.37 g。",
+    "hint": "先算电量 $Q=It$，再算电子物质的量 $n_e=Q/F$；Cu²⁺+2e⁻→Cu，n(Cu)=n_e/2。",
+    "explanation": "$Q=2.00×1.00×3600=7200$ C；$n_e=7200/96485=7.46×10^{-2}$ mol；阴极反应 $\\mathrm{Cu^{2+}+2e^-\\to Cu}$，故 $n(\\mathrm{Cu})=n_e/2=3.73×10^{-2}$ mol，$m=3.73×10^{-2}×63.55≈2.37$ g。若用铜作阳极，阳极会溶解同样摩尔数的铜，但阴极质量仍按通过的电子数计算；若电流效率低于 100%，则按实际用于析铜的电量修正。"
+  },
+  {
+    "id": "chemistry/inorganic/redox#8",
+    "node": "chemistry/inorganic/redox",
+    "difficulty": 4,
+    "type": "short",
+    "question": "Fe³⁺ 能腐蚀铜，而 Fe²⁺ 不能。请用标准电极电势解释，并写出前者对应的离子方程式。",
+    "options": [],
+    "answer": "$E^\\circ(\\mathrm{Fe^{3+}/Fe^{2+}})=0.77$ V，$E^\\circ(\\mathrm{Cu^{2+}/Cu})=0.34$ V，故 Fe³⁺ 可作氧化剂氧化铜：$2\\mathrm{Fe^{3+}+Cu\\to 2Fe^{2+}+Cu^{2+}}$，$E^\\circ_{cell}=0.77−0.34=0.43$ V>0。Fe²⁺ 不能氧化铜：若写 $\\mathrm{Fe^{2+}+Cu\\to Fe+Cu^{2+}}$，需 Fe²⁺ 作氧化剂被还原为 Fe，$E^\\circ(\\mathrm{Fe^{2+}/Fe})=−0.44$ V，电池电动势为 −0.44−0.34=−0.78 V<0（非自发）；Fe²⁺ 的氧化性不足以氧化 Cu。",
+    "hint": "比较 Fe³⁺/Fe²⁺ 与 Cu²⁺/Cu 的电势；Fe²⁺ 的还原产物是 Fe，Fe²⁺/Fe 电势很负。",
+    "explanation": "电池反应 $\\mathrm{Fe^{3+}+Cu\\to Fe^{2+}+Cu^{2+}}$ 中，正极还原为 Fe³⁺+e⁻→Fe²⁺（0.77 V），负极氧化为 Cu→Cu²⁺+2e⁻（0.34 V），$E^\\circ=0.77−0.34=0.43$ V>0，$ΔG^\\circ=−nFE^\\circ<0$，自发，故 Fe³⁺ 溶液可腐蚀铜（如 FeCl₃ 蚀刻铜板）。Fe²⁺ 若作氧化剂则自身被还原为 Fe，其 $E^\\circ(\\mathrm{Fe^{2+}/Fe})=−0.44$ V，与 Cu²⁺/Cu 组成的电池 $E^\\circ=−0.44−0.34=−0.78$ V<0，不能自发；相反，Fe 可置换 Cu²⁺。判断时不要只看“Fe²⁺/Fe³⁺ 是同一个元素”，要明确具体的半反应。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#5",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对于同一中心离子，下列配体在八面体场中产生的分裂能 $\\Delta_o$ 最大的是：",
+    "options": [
+      "A. I⁻",
+      "B. Cl⁻",
+      "C. H₂O",
+      "D. CN⁻"
+    ],
+    "answer": "D",
+    "hint": "光谱化学序列：I⁻<Br⁻<Cl⁻<F⁻<H₂O<NH₃<en<NO₂⁻<CN⁻<CO。",
+    "explanation": "配体的分裂能力遵循光谱化学序列，CN⁻ 是强场配体，靠近序列右端，$\\Delta_o$ 最大；I⁻、Cl⁻ 是弱场配体，$\\Delta_o$ 小；H₂O 居中。$\\Delta_o$ 大时 $d$ 电子更倾向成对占据 $t_{2g}$，易形成低自旋配合物；$\\Delta_o$ 小则倾向形成高自旋。注意该序列是经验顺序，中心离子与配体相互作用会使其略有变化。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#6",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "八面体配合物 $\\mathrm{[Fe(H_2O)_6]^{2+}}$ 中 Fe²⁺ 为 $d^6$ 高自旋。忽略成对能，求其晶体场稳定化能 CFSE（用 $\\Delta_o$ 表示）。若考虑成对能 $P$，应如何修正？",
+    "options": [],
+    "answer": "CFSE=−0.4Δₒ（忽略成对能）；考虑成对能时还要加 1 个 P 的修正，即 CFSE=−0.4Δₒ+P。",
+    "hint": "高自旋 d⁶ 排布为 $t_{2g}^4 e_g^2$；$t_{2g}$ 每个电子 −0.4Δₒ，$e_g$ 每个 +0.6Δₒ。",
+    "explanation": "$t_{2g}^4 e_g^2$ 的 CFSE $=4×(−0.4\\Delta_o)+2×(+0.6\\Delta_o)=−1.6\\Delta_o+1.2\\Delta_o=−0.4\\Delta_o$。这个 $-0.4\\Delta_o$ 只是相对能级重心（球对称场）的纯晶体场稳定化。高自旋 d⁶ 在 $t_{2g}$ 中有 1 对成对电子，而自由离子 d⁶ 在球对称场中按洪特规则有 4 个未成对电子、需 1 对成对；与自由离子的成对情况相比，还需加回成对能 $P$。故严格写为 CFSE$=−0.4\\Delta_o+P$。不同教材对“CFSE 是否含 P”约定不同，答题时要说明口径；比较高低自旋稳定性时应把 P 一并计入。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#7",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 5,
+    "type": "short",
+    "question": "为什么 $\\mathrm{[Cu(H_2O)_6]^{2+}}$ 是拉长的八面体而不是正八面体？请用 Jahn–Teller 效应和 $d^9$ 的 $e_g$ 占据说明。",
+    "options": [],
+    "answer": "Cu²⁺ 为 $d^9$，八面体场中 $t_{2g}^6 e_g^3$。$e_g$ 两个轨道（$d_{z^2}$ 与 $d_{x^2-y^2}$）上 3 个电子必有一个轨道被双占、另一个单占，呈不对称占据。Jahn–Teller 定理指出，简并轨道的不对称占据会引起配位环境畸变以降低能量：沿 z 轴拉长使 $e_g$ 分裂，单电子占据较低能级，同时缩短赤道键、减小 $d_{x^2-y^2}$ 的排斥；于是形成四方拉长的八面体（两个轴向水分子较远）。",
+    "hint": "写出 d⁹ 的 $t_{2g}^6 e_g^3$，注意 $e_g$ 两轨道能量简并但电子数不同；畸变会消除简并。",
+    "explanation": "$d^9$ 的 $e_g$ 上 3 个电子使 $d_{z^2}$ 与 $d_{x^2-y^2}$ 一个单占、一个双占。若两个轴向拉长，$d_{z^2}$ 能量下降（与轴向配体作用减弱），单电子可占据 $d_{z^2}$；同时 $d_{x^2-y^2}$ 能量升高但其中电子已双占，赤道配体可以更靠近。整体能量降低，故出现沿 z 轴拉长的畸变。Jahn–Teller 效应在高自旋 $d^4$（$e_g^2$ 不对称）和 $d^9$ 中显著；$d^3$、$d^8$ 等对称占据则近似正八面体。"
+  },
+  {
+    "id": "chemistry/inorganic/coordination#8",
+    "node": "chemistry/inorganic/coordination",
+    "difficulty": 4,
+    "type": "short",
+    "question": "已知 $\\mathrm{[Ni(en)_3]^{2+}}$ 比 $\\mathrm{[Ni(NH_3)_6]^{2+}}$ 稳定得多。请用螯合效应从配位数、环状结构和熵变角度解释。",
+    "options": [],
+    "answer": "en（乙二胺）是双齿配体，3 个 en 与 Ni²⁺ 形成 3 个五元螯合环，配位数同为 6，但配体种类由 6 个单齿 NH₃ 变为 3 个双齿 en。形成 chelate 环后，一个配体用两个配位原子固定中心离子，解离时需同时断开两根键，概率小；更重要的是熵效应：6 个 NH₃ 被中心结合时从自由状态减少 6 个粒子，而 3 个 en 只需减少 3 个粒子，游离粒子数相对更多，体系熵增更大（或熵减更小），使 ΔG 更负、稳定常数更大。此外螯合环有额外稳定性。",
+    "hint": "配位数相同，比较“配体粒子数”与“形成的环”；结合 $\\Delta G=\\Delta H-T\\Delta S$。",
+    "explanation": "由 $β$ 或 $K_f$ 比较：$\\mathrm{[Ni(en)_3]^{2+}}$ 的稳定常数远大于 $\\mathrm{[Ni(NH_3)_6]^{2+}}$。两者都是六配位八面体，中心-配体键数相同，但 en 为双齿，3 个 en 形成 3 个稳定的五元环，环状结构使配体难以完全解离（“多齿锁定”），而且配体取代时 6 个 NH₃ 被释放、3 个 en 被结合，净释放 3 个自由粒子，平动熵增加，$-TΔS$ 使 ΔG 更负。螯合效应是“同一配体提供多个配位点”的热力学优势，也是 EDTA 滴定和螯合治疗的基础。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#5",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列碱金属在空气中燃烧，主要生成超氧化物的是：",
+    "options": [
+      "A. Li",
+      "B. Na",
+      "C. K",
+      "D. Mg"
+    ],
+    "answer": "C",
+    "hint": "大阳离子稳定大阴离子：Li→氧化物，Na→过氧化物，K、Rb、Cs→超氧化物。",
+    "explanation": "碱金属与氧反应产物随阳离子半径增大而变化：Li 主要生成 Li₂O；Na 主要生成 Na₂O₂（过氧化物）；K、Rb、Cs 因阳离子较大，能稳定超氧根 O₂⁻，主要生成 MO₂（超氧化物）。Mg 是碱土金属，燃烧主要生成 MgO，不是碱金属，也不生成超氧化物。注意“燃烧产物”不能一律写成氧化物。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#6",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 3,
+    "type": "short",
+    "question": "在酸性介质中用 KMnO₄ 滴定 H₂O₂，H₂O₂ 表现氧化性还是还原性？写出配平的离子方程式，并指出每摩尔 H₂O₂ 转移的电子数。",
+    "options": [],
+    "answer": "H₂O₂ 表现还原性，被氧化为 O₂：$2\\mathrm{MnO_4^-}+5\\mathrm{H_2O_2}+6\\mathrm{H^+}\\to 2\\mathrm{Mn^{2+}}+5\\mathrm{O_2}\\uparrow+8\\mathrm{H_2O}$。每摩尔 H₂O₂ 失去 2 mol 电子。",
+    "hint": "酸性 KMnO₄ 还原为 Mn²⁺（Mn 由 +7 到 +2，得 5e⁻）；H₂O₂ 中 O 为 −1，被氧化为 O₂（0 价）。",
+    "explanation": "还原半反应：$\\mathrm{MnO_4^-+8H^++5e^-\\to Mn^{2+}+4H_2O}$；氧化半反应：$\\mathrm{H_2O_2\\to O_2+2H^++2e^-}$。电子数取最小公倍数 10：×2 与 ×5 相加，消去部分 H⁺、H₂O 得 $2\\mathrm{MnO_4^-}+5\\mathrm{H_2O_2}+6\\mathrm{H^+}\\to 2\\mathrm{Mn^{2+}}+5\\mathrm{O_2}+8\\mathrm{H_2O}$。H₂O₂ 中 O 由 −1 升到 0，每分子失 2e⁻，故表现还原性。若遇更强氧化剂（如酸性 KMnO₄、Cl₂）时 H₂O₂ 作还原剂；遇还原剂（如 I⁻、SO₂）时可作氧化剂被还原为 H₂O。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#7",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 4,
+    "type": "short",
+    "question": "比较 CH₄ 与 SiH₄ 的稳定性、水解性，以及 CO₂ 与 SiO₂ 的晶体类型和熔沸点，并用键能与结构解释差异。",
+    "options": [],
+    "answer": "CH₄ 稳定、不易水解；SiH₄ 不稳定，遇水易水解生成 SiO₂（或硅酸）和 H₂，因为 Si–H 键比 C–H 键弱、Si–O 键很强。CO₂ 是分子晶体（直线形分子，分子间靠范德华力），熔沸点低、常温为气体；SiO₂ 是原子晶体，Si 与 O 形成三维共价网络，Si–O 键强，熔点很高（约 1710 °C）。",
+    "hint": "从“同族自上而下键能减弱、Si–O 键强”和“分子晶体 vs 原子晶体”两方面解释。",
+    "explanation": "C 与 Si 同属第 ⅣA 族，但 Si 原子半径大、3p/3d 轨道重叠较差，Si–H、Si–Si 键比 C–H、C–C 弱，所以 SiH₄ 热稳定性差，易被氧化或水解；而 Si–O 键键能高，水解产物倾向形成 SiO₂ 网络。CO₂ 由 CO₂ 分子通过范德华力堆积成分子晶体，升华温度低；SiO₂ 中每个 Si 与 4 个 O 以共价键相连、每个 O 连接 2 个 Si，形成无限三维网络，熔化需破坏大量强共价键，故熔点高、硬度大。注意“分子内键强”与“晶体类型/分子间力”共同决定物理性质。"
+  },
+  {
+    "id": "chemistry/inorganic/main-group-elements#8",
+    "node": "chemistry/inorganic/main-group-elements",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "硼酸 H₃BO₃ 是一元弱酸，其原因是：",
+    "options": [
+      "A. 分子中只有一个 O–H 键",
+      "B. B(OH)₃ 是缺电子 Lewis 酸，接受水电离出的 OH⁻ 生成 [B(OH)₄]⁻ 并释放 H⁺",
+      "C. 三个 O–H 都可电离，但只有第一步明显",
+      "D. 硼原子上有孤对电子，可给出质子"
+    ],
+    "answer": "B",
+    "hint": "硼最外层只有 6 个电子（缺电子）；硼酸通过接受 OH⁻ 体现酸性，而非直接给出三个质子。",
+    "explanation": "硼酸实际结构为 B(OH)₃，B 为中心、与三个 OH 成键，价层只有 6 个电子，是缺电子 Lewis 酸。它在水中接受 OH⁻ 形成 $[\\mathrm{B(OH)_4^-}]$，使水的电离平衡右移、释放 H⁺：$\\mathrm{B(OH)_3+H_2O\\rightleftharpoons [B(OH)_4]^-+H^+}$，故表现为一元弱酸，而不是三元酸。加入甘油、甘露醇后形成稳定的硼酸酯/螯合物，使酸性显著增强，可用于滴定。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#6",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "向橙红色的 K₂Cr₂O₇ 溶液中逐滴加入 NaOH 溶液，溶液颜色和主要存在形式的变化是：",
+    "options": [
+      "A. 橙色加深，主要以 Cr₂O₇²⁻ 存在",
+      "B. 变为黄色，主要以 CrO₄²⁻ 存在",
+      "C. 变为绿色，主要以 Cr³⁺ 存在",
+      "D. 变为蓝色，生成 CrO₅"
+    ],
+    "answer": "B",
+    "hint": "平衡 $2\\mathrm{CrO_4^{2-}}+2\\mathrm{H^+}\\rightleftharpoons \\mathrm{Cr_2O_7^{2-}}+\\mathrm{H_2O}$；加 OH⁻ 消耗 H⁺，平衡向哪边移动？",
+    "explanation": "铬酸根（CrO₄²⁻）为黄色，重铬酸根（Cr₂O₇²⁻）为橙红色。平衡 $2\\mathrm{CrO_4^{2-}}+2\\mathrm{H^+}\\rightleftharpoons \\mathrm{Cr_2O_7^{2-}}+\\mathrm{H_2O}$ 中，加 NaOH 消耗 H⁺，平衡左移，主要生成 CrO₄²⁻，溶液变为黄色。相反，加酸时平衡右移变橙色。Cr³⁺ 需还原剂（如 Zn、SO₂）才能生成；CrO₅ 是过氧化铬，在酸性条件下加 H₂O₂ 才生成蓝色，不是此操作。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#7",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 4,
+    "type": "short",
+    "question": "甘汞 Hg₂Cl₂ 与升汞 HgCl₂ 外观都为白色，但前者才是微溶的甘汞。如何用氨水鉴别二者？写出现象和离子/化学方程式。",
+    "options": [],
+    "answer": "向固体或溶液中加入氨水：Hg₂Cl₂ 与 NH₃ 反应生成白色的 HgNH₂Cl 沉淀和黑色的 Hg，因此沉淀变黑：Hg₂Cl₂+2NH₃→HgNH₂Cl↓+Hg↓+NH₄Cl；HgCl₂ 与氨水只生成白色的 HgNH₂Cl 沉淀：HgCl₂+2NH₃→HgNH₂Cl↓+NH₄Cl，不出现黑色。",
+    "hint": "Hg(I) 有 Hg₂²⁺（含 Hg–Hg 键），可发生歧化生成 Hg(0)；Hg(II) 不会生成黑色单质汞。",
+    "explanation": "甘汞是 Hg₂Cl₂，含 Hg₂²⁺；与氨水反应时发生歧化，部分 Hg(I) 变为 Hg(0) 黑色和 Hg(II) 的氨基氯化物 HgNH₂Cl 白色，故看到白色沉淀逐渐变灰黑（常描述为“变黑”）。升汞 HgCl₂ 中 Hg 为 +2 价，与氨水只生成 HgNH₂Cl 白色沉淀和 NH₄Cl，不产生单质汞，故不出现黑色。这个反应既可鉴别两种汞盐，也说明 Hg(I) 与 Hg(II) 的化学差异；操作须在通风橱中进行，汞盐有毒。"
+  },
+  {
+    "id": "chemistry/inorganic/transition-metals#8",
+    "node": "chemistry/inorganic/transition-metals",
+    "difficulty": 4,
+    "type": "short",
+    "question": "现有 Al³⁺ 和 Zn²⁺ 两种无色溶液，请用 NaOH 溶液和过量氨水设计鉴别方案，写出主要现象和离子方程式。",
+    "options": [],
+    "answer": "分别加入 NaOH：两者都生成白色氢氧化物沉淀 Al(OH)₃、Zn(OH)₂；继续加过量 NaOH，两者沉淀都溶解（均具两性）：Al(OH)₃+OH⁻→[Al(OH)₄]⁻，Zn(OH)₂+2OH⁻→[Zn(OH)₄]²⁻。再取原溶液加入过量氨水：Al³⁺ 生成白色 Al(OH)₃ 沉淀且不溶于过量氨水；Zn²⁺ 先生成白色 Zn(OH)₂，继续加氨水溶解为无色溶液 [Zn(NH₃)₄]²⁺（Zn(OH)₂+4NH₃→[Zn(NH₃)₄]²⁺+2OH⁻，实际反应以配位平衡表示）。据此区分。",
+    "hint": "两者氢氧化物都两性，单用 NaOH 不能区分；利用 Zn²⁺ 与 NH₃ 的配位能力（Zn(OH)₂ 溶于过量氨水生成锌氨配离子）而 Al(OH)₃ 不溶。",
+    "explanation": "Al³⁺ 与 Zn²⁺ 与适量 NaOH 都生成白色沉淀；二者氢氧化物均两性，过量 NaOH 中都会溶解，故 NaOH 不能鉴别。改用过量氨水：Al³⁺ 生成 Al(OH)₃，Al(OH)₃ 不与 NH₃ 配位，不溶于过量氨水；Zn²⁺ 生成 Zn(OH)₂ 后可被过量 NH₃ 溶解，形成 $[\\mathrm{Zn(NH_3)_4}]^{2+}$。也可用 Zn²⁺ 与过量 NaOH 生成 $[\\mathrm{Zn(OH)_4}]^{2-}$ 后加入少量 NH₃ 观察，但加过量氨水的方法直接。注意 Al(OH)₃ 在强碱中形成 [Al(OH)₄]⁻，不是 [Al(OH)₆]³⁻；写方程式使用一种合理形式即可。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#5",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "α、β、γ 三种射线中，穿透能力最弱、电离能力最强的是：",
+    "options": [
+      "A. α 射线",
+      "B. β 射线",
+      "C. γ 射线",
+      "D. 中子流"
+    ],
+    "answer": "A",
+    "hint": "α 粒子是氦核，质量大、带两个正电荷，穿透力弱但沿途电离密集。",
+    "explanation": "α 射线是氦核（⁴He²⁺），质量大、电荷高，与物质作用强，穿透能力最弱（一张纸即可挡住），但单位路径上电离能力最强；β 射线是高速电子，穿透中等（可被几毫米铝板挡住）；γ 射线是高能光子，穿透能力最强，需较厚铅或混凝土屏蔽，电离能力相对较弱。放射防护需根据射线种类选择屏蔽材料并减少接触时间、增大距离。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#6",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某核反应质量亏损为 0.0304 u，生成核的质量数为 4。取 1 u=931.5 MeV，求该反应释放的能量及产物核的比结合能（MeV/核子）。",
+    "options": [],
+    "answer": "释放能量约 28.3 MeV；比结合能约 7.08 MeV/核子。",
+    "hint": "E=Δm×931.5 MeV；比结合能=E/A，A=4。",
+    "explanation": "$E=0.0304×931.5≈28.32$ MeV；质量数为 4，故平均每个核子结合能 $=28.32/4≈7.08$ MeV。这接近 ⁴He 的比结合能（约 7.07 MeV/核子）；⁴He 比结合能较高，所以是稳定核。注意质量亏损是“自由核子质量之和减去生成核质量”，不是把生成核质量误当成亏损。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#7",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么轻核聚变和重核裂变都能释放能量？请用比结合能（平均结合能）曲线和核子数变化解释。",
+    "options": [],
+    "answer": "质量数 A≈50~60（Fe 附近）的原子核比结合能最大、最稳定。轻核聚变后生成质量数更大的核，产物的比结合能升高、核更稳定，质量亏损释放能量；重核裂变后生成两个中等质量核，产物比结合能也升高，同样释放能量。因此“由远离中等质量区向 Fe 附近移动”的核反应都能放能，而把中等核继续合成更重核或把轻核拆分都不能净放能。",
+    "hint": "比结合能曲线在 A≈56（Fe）附近达到峰值；放能要求产物比反应物更稳定（比结合能更高）。",
+    "explanation": "比结合能是每个核子的平均结合能，越大核越稳定；曲线从轻核区迅速上升，在 ⁵⁶Fe 附近达到约 8.8 MeV/核子，然后缓慢下降。轻核聚变使产物核更大、比结合能更高，如 $\\mathrm{^2H+{}^3H\\to{}^4He+n+17.6\\,MeV}$；重核裂变使一个重核分成两个中等核，产物更靠近峰值，也放能，如 ²³⁵U 吸收中子裂变约放 200 MeV。总质量亏损按 $ΔE=Δmc^2$ 释放。注意“比结合能”是平均量，比较的是产物与反应物的总结合能之差，不是只看单个数字。"
+  },
+  {
+    "id": "chemistry/inorganic/nuclear-bioinorganic#8",
+    "node": "chemistry/inorganic/nuclear-bioinorganic",
+    "difficulty": 4,
+    "type": "short",
+    "question": "顺铂 cis-[Pt(NH₃)₂Cl₂] 是经典抗癌药。它的抗癌机理是什么？为什么它主要损伤 DNA？",
+    "options": [],
+    "answer": "顺铂进入细胞后，两个 Cl⁻ 逐步水解离去，生成带正电的活性水合铂物种；Pt(II) 与 DNA 鸟嘌呤碱基的 N7 位配位，形成链内或链间交联（尤其是 GpG 相邻鸟嘌呤链内交联），使 DNA 扭曲、复制与转录受阻，最终诱导细胞凋亡。DNA 是其主要靶点，因为鸟嘌呤 N7 位暴露、亲核性强，且 Pt(II) 为软 Lewis 酸，对含氮配位原子亲和力高；相邻鸟嘌呤使链内交联稳定。",
+    "hint": "从“离去基团水解活化”“Pt(II) 与鸟嘌呤 N7 配位”“链内/链间交联阻断复制转录”回答。",
+    "explanation": "顺铂在血浆中 Cl⁻ 浓度高时较稳定；进入细胞后因 Cl⁻ 浓度低，Cl⁻ 被水分子取代，形成 $[\\mathrm{Pt(NH_3)_2(H_2O)_2}]^{2+}$ 等高活性物种。Pt(II) 是软酸，偏好与 DNA 鸟嘌呤 N7 的氮原子配位，主要形成相邻鸟嘌呤的链内交联（1,2-GG），也可形成链间交联。交联使 DNA 局部弯曲、解旋，复制叉停滞、转录受阻，激活 DNA 损伤应答，细胞凋亡；故对快速增殖的肿瘤细胞更有效。副作用包括肾毒性、神经毒性和耳毒性；肿瘤细胞可通过增强核苷酸切除修复、增加谷胱甘肽结合灭活、改变摄取/外排等机制耐药。"
   }
 ]

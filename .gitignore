@@ -21,3 +21,8 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# 临时脚本与中间数据（子代理用）
+tmp/
+.tmp*/
+

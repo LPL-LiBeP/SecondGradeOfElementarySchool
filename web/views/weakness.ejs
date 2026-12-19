@@ -1,48 +1,92 @@
 <%- include('partials/layout-top') %>
-<section class="panel">
-  <h1>薄弱点</h1>
-  <p class="muted">按节点错误率聚合；可跳转复习或再练。</p>
+<%
+  const wsNodes = weakness.nodes || [];
+  const totWrong = wsNodes.reduce(function (s, n) { return s + n.wrong; }, 0);
+  const totAns = wsNodes.reduce(function (s, n) { return s + n.total; }, 0);
+  const avgRate = totAns ? ((totWrong / totAns) * 100).toFixed(1) : '0.0';
+%>
+<div class="page-head">
+  <div>
+    <h1>薄弱点</h1>
+    <p class="muted">按节点错误率聚合错题记录，优先补掉最红的那几个窟窿。</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="/practice">去练习</a>
+  </div>
+</div>
 
-  <% if (!weakness.nodes.length) { %>
-    <p class="muted">暂无错题记录。先去 <a href="/practice">练习</a>。</p>
-  <% } else { %>
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>节点</th>
-          <th>课程</th>
-          <th>错误/总次</th>
-          <th>错误率</th>
-          <th>操作</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% weakness.nodes.forEach(function (n) { %>
+<% if (!wsNodes.length) { %>
+  <section class="panel">
+    <div class="empty-hint">
+      <p>还没有错题记录。</p>
+      <p class="muted">先做几组题，做错的会自动进入这里。</p>
+      <p><a class="btn btn-primary" href="/practice">开始练习</a></p>
+    </div>
+  </section>
+<% } else { %>
+  <p class="stats">
+    共 <strong><%= wsNodes.length %></strong> 个薄弱节点 ·
+    错误 <strong><%= totWrong %></strong> / 作答 <strong><%= totAns %></strong> 次 ·
+    平均错误率 <strong><%= avgRate %>%</strong>
+  </p>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>错误率排行</h2>
+      <span class="badge">按错误率降序</span>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
           <tr>
-            <td><a href="/node/<%= n.nodeId %>"><%= n.title %></a></td>
-            <td><%= n.course %></td>
-            <td><%= n.wrong %> / <%= n.total %></td>
-            <td><%= n.errorRate %>%</td>
-            <td><a href="/practice?node=<%= encodeURIComponent(n.nodeId) %>">再练</a></td>
+            <th>节点</th>
+            <th>课程</th>
+            <th>错误 / 总次</th>
+            <th>错误率</th>
+            <th>操作</th>
           </tr>
-        <% }) %>
-      </tbody>
-    </table>
-  <% } %>
+        </thead>
+        <tbody>
+          <% wsNodes.forEach(function (n) { %>
+            <tr>
+              <td><a href="/node/<%= n.nodeId %>"><%= n.title %></a></td>
+              <td class="muted"><%= n.course %></td>
+              <td><%= n.wrong %> / <%= n.total %></td>
+              <td>
+                <span class="rate-bar" title="<%= n.errorRate %>%">
+                  <i style="width: <%= Math.min(100, Number(n.errorRate) || 0) %>%"></i>
+                </span>
+                <span class="rate-num"><%= n.errorRate %>%</span>
+              </td>
+              <td><a class="btn btn-sm" href="/practice?node=<%= encodeURIComponent(n.nodeId) %>">再练</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <% if (weakness.recentWrong.length) { %>
-    <h2>近期错题</h2>
-    <ul class="daily-list">
-      <% weakness.recentWrong.forEach(function (r) { %>
-        <li>
-          <span><%= r.exerciseId %></span>
-          <span class="meta">
-            <a href="/node/<%= r.nodeId %>"><%= r.nodeTitle %></a>
-            · 难度 <%= r.difficulty %> · <%= r.ts %>
-          </span>
-        </li>
-      <% }) %>
-    </ul>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>最近做错</h2>
+        <span class="badge"><%= weakness.recentWrong.length %> 条</span>
+      </div>
+      <ul class="daily-list">
+        <% weakness.recentWrong.forEach(function (r) { %>
+          <li>
+            <a class="daily-title" href="/node/<%= r.nodeId %>"><%= r.nodeTitle %></a>
+            <p class="daily-meta">
+              <span class="diff-dots" title="难度 <%= r.difficulty %>/5">
+                <% for (let d = 1; d <= 5; d++) { %><i class="<%= d <= r.difficulty ? 'on' : '' %>"></i><% } %>
+              </span>
+              <span><%= r.exerciseId %></span>
+              <span><%= r.ts %></span>
+            </p>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
   <% } %>
-</section>
+<% } %>
 <%- include('partials/layout-bottom') %>

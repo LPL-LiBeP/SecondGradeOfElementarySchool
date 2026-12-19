@@ -286,5 +286,413 @@
     "answer": "时间平移不变（$\\mathcal L$ 不显含 $t$）对应能量–动量守恒（Noether 流为能量–动量张量 $T^{\\mu\\nu}$）；全局 $U(1)$ 不变对应电荷守恒 $\\partial_\\mu j^\\mu=0$（总电荷 $Q=\\int j^0d^3x$ 守恒）",
     "hint": "Noether 定理：连续对称性 ⇒ 守恒流。时间平移生成元是 $H$；$U(1)$ 相位对应的守恒量是电荷。",
     "explanation": "时间平移对称性使作用量不变，Noether 定理给出守恒流，其对应守恒荷是场的哈密顿量（能量）；进一步与空间平移组合得到能量–动量张量 $T^{\\mu\\nu}$ 的守恒 $\\partial_\\mu T^{\\mu\\nu}=0$。全局 $U(1)$（整体相位）变换 $\\psi\\to e^{i\\alpha}\\psi$ 下 Dirac 拉格朗日密度不变，Noether 流即电磁电流 $j^\\mu$，满足 $\\partial_\\mu j^\\mu=0$，对应总电荷 $Q=\\int j^0d^3x$ 守恒。局部（依赖 $x$）$U(1)$ 不变则要求引入规范场 $A_\\mu$，并导出 $A_\\mu$ 与物质的耦合方式——这是“规范原理决定相互作用形式”的出发点。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#5",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "光从空气（折射率近似为 1）射向折射率 $n=1.5$ 的玻璃表面。使反射光完全成为 s 偏振（振动方向垂直于入射面）的入射角 $\\theta_B$ 满足：",
+    "options": [
+      "A. $\\tan\\theta_B=1.5$",
+      "B. $\\sin\\theta_B=1.5$",
+      "C. $\\tan\\theta_B=1/1.5$",
+      "D. 任意入射角下反射光都完全偏振"
+    ],
+    "answer": "A",
+    "hint": "Brewster 角处反射光线与折射光线互相垂直。",
+    "explanation": "Brewster 角由 $\\tan\\theta_B=n_2/n_1$ 给出。此时反射光线与折射光线垂直（$\\theta_B+\\theta_r=90^\\circ$），p 偏振（平行于入射面）的反射系数为零，反射光只剩 s 偏振，故 $\\tan\\theta_B=1.5$，$\\theta_B=\\arctan1.5\\approx56.3^\\circ$。B 违反 $\\sin\\theta\\le1$；C 把 $n_1,n_2$ 位置写反了；D 错，只有在布儒斯特角处反射光才完全偏振（且偏振方向固定为 s）。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#6",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "铜的电导率 $\\sigma=5.8\\times10^{7}\\ \\mathrm{S/m}$，磁导率近似取真空值 $\\mu_0=4\\pi\\times10^{-7}\\ \\mathrm{H/m}$。求频率 $f=1\\ \\mathrm{MHz}$ 的电磁波在铜中的趋肤深度 $\\delta$，并说明为什么高频电路的电流集中在导体表面。",
+    "options": [],
+    "answer": "$\\delta=\\sqrt{2/(\\omega\\mu\\sigma)}=1/\\sqrt{\\pi f\\mu\\sigma}\\approx6.6\\times10^{-5}\\ \\mathrm{m}=66\\ \\mu\\mathrm{m}$",
+    "hint": "良导体中 $\\delta=1/\\sqrt{\\pi f\\mu\\sigma}$，先看 $\\pi f\\mu\\sigma$ 的数量级。",
+    "explanation": "良导体中复波数 $k\\approx(1+\\mathrm i)/\\delta$，即 $\\delta=\\sqrt{2/(\\omega\\mu\\sigma)}=1/\\sqrt{\\pi f\\mu\\sigma}$。代入 $\\pi f=3.14\\times10^{6}$、$\\mu=1.26\\times10^{-6}$、$\\sigma=5.8\\times10^{7}$ 得 $\\pi f\\mu\\sigma\\approx2.3\\times10^{8}\\ \\mathrm{m^{-2}}$，故 $\\delta\\approx6.6\\times10^{-5}\\ \\mathrm{m}$。场振幅按 $\\mathrm e^{-z/\\delta}$ 衰减，$\\delta$ 仅几十微米，导体内部几乎无场、电流被限制在表面薄层，这就是趋肤效应。由于 $\\delta\\propto f^{-1/2}$，频率升高时有效导电截面减小、等效电阻增大，所以高频要用镀银层、多股编织线或波导来传输。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#7",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "电离层电子密度 $n_e=1.0\\times10^{12}\\ \\mathrm{cm^{-3}}$。求等离子体频率 $f_p$（该层的截止频率）与对应的真空波长，并判断 $f=5\\ \\mathrm{MHz}$ 的短波能否穿透该层。",
+    "options": [],
+    "answer": "$\\omega_p=\\sqrt{n_ee^2/(\\varepsilon_0m_e)}\\approx5.6\\times10^{10}\\ \\mathrm{rad/s}$，$f_p\\approx9\\ \\mathrm{GHz}$，$\\lambda_p\\approx3.3\\ \\mathrm{cm}$；$5\\ \\mathrm{MHz}<f_p$，不能穿透（被反射）",
+    "hint": "换算为 SI：$n_e=1.0\\times10^{18}\\ \\mathrm{m^{-3}}$；可用 $f_p[\\mathrm{Hz}]\\approx8.98\\sqrt{n_e[\\mathrm{m^{-3}}]}$。",
+    "explanation": "$\\omega_p=\\sqrt{n_ee^2/(\\varepsilon_0m_e)}=\\sqrt{10^{18}\\times(1.6\\times10^{-19})^2/(8.85\\times10^{-12}\\times9.11\\times10^{-31})}\\approx5.6\\times10^{10}\\ \\mathrm{rad/s}$，$f_p=\\omega_p/2\\pi\\approx8.9\\ \\mathrm{GHz}$，$\\lambda_p=c/f_p\\approx3.3\\ \\mathrm{cm}$。等离子体色散关系为 $\\omega^2=\\omega_p^2+c^2k^2$：当 $\\omega>\\omega_p$ 时 $k$ 为实数、波可传播；当 $\\omega<\\omega_p$ 时 $k$ 为虚数、场指数衰减，波被全反射。$5\\ \\mathrm{MHz}$ 远小于 $9\\ \\mathrm{GHz}$，故不能穿透。这正是短波能被电离层反射实现远距离通信、而微波（雷达、卫星）可以穿透电离层的原因；频率越高穿透性越好。"
+  },
+  {
+    "id": "physics/electrodynamics/electromagnetic-waves#8",
+    "node": "physics/electrodynamics/electromagnetic-waves",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明：“光从玻璃射向空气、入射角大于临界角时发生全反射，因此分界面空气侧完全没有电磁场，能量也完全不进入空气侧。”",
+    "options": [],
+    "answer": "错误。空气侧存在指数衰减的倏逝波，其法向平均能流为零，但场确实穿透约一个波长的深度。",
+    "hint": "全反射时波矢的法向分量变为虚数，意味着什么？",
+    "explanation": "设界面为 $y$ 方向、法向为 $x$，全反射时 $k_x^2=\\omega^2/c^2-k_y^2<0$，故 $k_x=\\mathrm i\\kappa$ 为虚数，场在空气侧按 $\\mathrm e^{-\\kappa x}$ 指数衰减而不严格为零，称为倏逝波（evanescent wave）。它具有沿界面的传播因子而无法向振荡，因此沿法向的时间平均能流 $\\langle S_x\\rangle=0$，能量整体被反射；但场确实“渗入”约 $1/\\kappa\\sim\\lambda$ 的薄层。倏逝波可被实验探测（受抑全反射、光纤中的倏逝场耦合、全内反射荧光显微 TIRF）：在空气侧很近处放第二块高折射率介质，就会出现透射光。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#5",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在静电场中，导体表面上的边界条件是：",
+    "options": [
+      "A. 电势 $\\varphi$ 与法向导数 $\\partial\\varphi/\\partial n$ 都被独立给定",
+      "B. $\\varphi$ 在导体表面取常数（Dirichlet 条件），且面电荷密度 $\\sigma=-\\varepsilon_0\\,\\partial\\varphi/\\partial n$",
+      "C. 导体表面恒有 $\\varphi=0$",
+      "D. 导体表面只需满足 $\\nabla^2\\varphi=0$，此外无其他条件"
+    ],
+    "answer": "B",
+    "hint": "静电平衡时导体内部无场，整个导体是等势体；表面电场只有法向分量。",
+    "explanation": "静电平衡时导体内部 $\\mathbf E=0$，导体是等势体，故表面 $\\varphi=\\text{const}$（Dirichlet 条件）。由 Gauss 定理，表面外侧 $E_n=\\sigma/\\varepsilon_0$，而 $E_n=-\\partial\\varphi/\\partial n$，所以 $\\sigma=-\\varepsilon_0\\partial\\varphi/\\partial n$（Neumann 型关系）。这两个量由同一个解决定，不能独立给定——这也解释了为什么 Dirichlet 与 Neumann 条件不能同时任意指定。$\\varphi$ 只确定到任意常数，“取 0”是约定而非必然，C 错。$\\nabla^2\\varphi=0$ 是场方程，不能替代边界条件，D 错。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#6",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "同轴圆柱导体：内导体半径 $a=0.5\\ \\mathrm{mm}$，外导体内半径 $b=5\\ \\mathrm{mm}$，其间为真空，内导体单位长度带电 $\\lambda$。求单位长度的电容 $C'$ 及其数值。",
+    "options": [],
+    "answer": "$C'=\\dfrac{2\\pi\\varepsilon_0}{\\ln(b/a)}\\approx2.4\\times10^{-11}\\ \\mathrm{F/m}\\approx24\\ \\mathrm{pF/m}$",
+    "hint": "先由 Gauss 定理求 $E_\\rho=\\lambda/(2\\pi\\varepsilon_0\\rho)$，再沿径向积分求两导体间电压。",
+    "explanation": "由 Gauss 定理 $E_\\rho=\\dfrac{\\lambda}{2\\pi\\varepsilon_0\\rho}$，故 $V=\\int_a^bE_\\rho\\,\\mathrm d\\rho=\\dfrac{\\lambda}{2\\pi\\varepsilon_0}\\ln\\dfrac ba$，于是 $C'=\\dfrac{\\lambda}{V}=\\dfrac{2\\pi\\varepsilon_0}{\\ln(b/a)}$。代入 $b/a=10$、$\\ln10=2.303$、$2\\pi\\varepsilon_0=5.56\\times10^{-11}\\ \\mathrm{F/m}$，得 $C'\\approx2.4\\times10^{-11}\\ \\mathrm{F/m}$。要点：$C'$ 只依赖比值 $b/a$，与绝对尺寸无关，因此仅把电缆做细并不能增大单位长度电容（但会改变耐压与特性阻抗）；介质的 $\\varepsilon$ 会按比例增大 $C'$。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#7",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "半径为 $a$ 的接地导体球，球外距球心 $d>a$ 处有点电荷 $q$。用镜像法求球对 $q$ 的作用力大小与方向，并说明 $d\\to a$ 时的行为。",
+    "options": [],
+    "answer": "$F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q^2ad}{(d^2-a^2)^2}$，指向球心（吸引）；$d\\to a$ 时 $F\\to\\infty$",
+    "hint": "镜像电荷 $q'=-qa/d$ 位于距球心 $d'=a^2/d$ 处，两者间距为 $d-a^2/d$。",
+    "explanation": "接地导体球外的场等效于 $q$ 与镜像 $q'=-qa/d$（位于球心与 $q$ 的连线上、距球心 $a^2/d$）共同产生。两者间距 $r=d-a^2/d=(d^2-a^2)/d$，故 $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{|qq'|}{r^2}=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q^2ad}{(d^2-a^2)^2}$，方向沿连线指向球心（异号相吸）。$d\\to a$ 时镜像与 $q$ 几乎重合且 $q'\\to-q$，力发散，说明“点电荷贴住导体表面”的模型失效。注意接地球对 $q$ 总是吸引，球上总感应电荷恒为 $-qa/d$；若球孤立不带电，还需在球心加镜像 $+qa/d$，净力仍为吸引但明显减弱。"
+  },
+  {
+    "id": "physics/electrodynamics/electrostatic-bv#8",
+    "node": "physics/electrodynamics/electrostatic-bv",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "线性电四极子：$z=a$ 处有 $+q$，$z=-a$ 处有 $+q$，原点有 $-2q$。求远场（$r\\gg a$）的电势，并说明其角分布。",
+    "options": [],
+    "answer": "$\\varphi=\\dfrac{qa^2}{4\\pi\\varepsilon_0r^3}\\left(3\\cos^2\\theta-1\\right)$",
+    "hint": "对 $1/|\\mathbf r-a\\hat{\\mathbf z}|$ 做 $a/r$ 的 Taylor 展开到二阶；总电荷与偶极矩都为零。",
+    "explanation": "总电荷为零（无单极项），偶极矩 $q\\cdot a+q\\cdot(-a)+0=0$（无偶极项），故最低非零项是四极项。用展开 $\\dfrac{1}{|\\mathbf r\\mp a\\hat{\\mathbf z}|}\\approx\\dfrac1r\\pm\\dfrac{a\\cos\\theta}{r^2}+\\dfrac{a^2(3\\cos^2\\theta-1)}{2r^3}$，把 $z=+a$ 与 $z=-a$ 两式相加再减去 $2/r$，一次项相消、二次项相加，得 $\\varphi=\\dfrac{q}{4\\pi\\varepsilon_0}\\dfrac{a^2(3\\cos^2\\theta-1)}{r^3}$。角因子 $3\\cos^2\\theta-1$ 在轴向（$\\theta=0,\\pi$）取 $2$，在赤道面（$\\theta=90^\\circ$）取 $-1$，在 $\\theta\\approx54.7^\\circ$ 处为零。四极电势按 $1/r^3$ 衰减，比偶极的 $1/r^2$ 更快，故中性分子间的远程作用以偶极–偶极为首，而对称分子以四极作用为主。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#4",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "电磁场张量 $F_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu$ 在规范变换 $A_\\mu\\to A_\\mu+\\partial_\\mu\\chi$ 下：",
+    "options": [
+      "A. 严格不变，$F_{\\mu\\nu}\\to F_{\\mu\\nu}$",
+      "B. 变为 $F_{\\mu\\nu}+\\partial_\\mu\\partial_\\nu\\chi$",
+      "C. 只差一个全导数，因此作用量不变但场强改变",
+      "D. 只在 Lorenz 规范下才不变"
+    ],
+    "answer": "A",
+    "hint": "二阶偏导数可交换，$\\partial_\\mu\\partial_\\nu\\chi$ 对 $\\mu,\\nu$ 对称，而 $F$ 反对称。",
+    "explanation": "$F_{\\mu\\nu}\\to\\partial_\\mu(A_\\nu+\\partial_\\nu\\chi)-\\partial_\\nu(A_\\mu+\\partial_\\mu\\chi)=F_{\\mu\\nu}+(\\partial_\\mu\\partial_\\nu-\\partial_\\nu\\partial_\\mu)\\chi=F_{\\mu\\nu}$，因二阶偏导可交换。所以场强严格规范不变，作用量中的 $-\\frac14F^2$ 项自然不变；规范变换只改变势而不改变物理场，这正是规范冗余的含义。而耦合项 $-j^\\mu A_\\mu$ 在规范变换下变成 $-j^\\mu A_\\mu-j^\\mu\\partial_\\mu\\chi$，多出的部分需结合 $\\partial_\\mu j^\\mu=0$ 并分部积分化为边界项，整个作用量才不变——这也是电荷守恒与规范不变性相互绑定的体现。D 错：不变性与是否取 Lorenz 规范无关。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#5",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "若在自由电磁场拉格朗日密度中加入质量项 $\\frac12m^2A_\\mu A^\\mu$（Proca 理论），则：",
+    "options": [
+      "A. 仍保持 $U(1)$ 规范不变，只是光子获得质量",
+      "B. 破坏规范不变性，场方程变为 Proca 方程，纵向极化被激活",
+      "C. 只改变能量密度，不改变场方程",
+      "D. 使 $F_{\\mu\\nu}$ 不再反对称"
+    ],
+    "answer": "B",
+    "hint": "看 $A_\\mu A^\\mu$ 在 $A_\\mu\\to A_\\mu+\\partial_\\mu\\chi$ 下多出的项能否写成全导数。",
+    "explanation": "$A_\\mu A^\\mu\\to A_\\mu A^\\mu+2A^\\mu\\partial_\\mu\\chi+\\partial_\\mu\\chi\\partial^\\mu\\chi$，多出的项一般不能写成全导数，故作用量不再规范不变。变分得 $\\partial_\\mu F^{\\mu\\nu}+m^2A^\\nu=0$（Proca 方程），两边取散度并利用 $\\partial_\\nu\\partial_\\mu F^{\\mu\\nu}\\equiv0$（反对称张量与对称算符缩并为零）得 $m^2\\partial_\\nu A^\\nu=0$，即 $\\partial_\\nu A^\\nu=0$ 由运动方程自动给出，而非规范选择。有质量矢量场有三个极化自由度（含纵向），而规范不变的 Maxwell 场只有两个横向极化，这就是“规范不变性禁止光子质量项”的含义。C 错：质量项直接进入场方程；D 错：$F$ 的定义未改，仍反对称。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#6",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "由 Noether 定理得到的电磁场能量–动量张量为 $T^{\\mu\\nu}=\\frac{1}{\\mu_0}\\left(F^{\\mu\\alpha}F^\\nu{}_\\alpha-\\frac14\\eta^{\\mu\\nu}F_{\\alpha\\beta}F^{\\alpha\\beta}\\right)$。说明 $T^{00}$ 与 $T^{0i}$ 的物理意义，并写出它们在 SI 下的表达式。",
+    "options": [],
+    "answer": "$T^{00}=\\frac{\\varepsilon_0}{2}E^2+\\frac{1}{2\\mu_0}B^2$（能量密度），$cT^{0i}=S_i$，$\\mathbf S=\\frac1{\\mu_0}\\mathbf E\\times\\mathbf B$（能流密度）",
+    "hint": "$T^{00}$ 是能量密度；$T^{0i}$ 应是“能量密度×速度”，即能流密度除以 $c$。",
+    "explanation": "能量–动量张量的 $00$ 分量是能量密度、$0i$ 分量是能流密度除以 $c$（因为四维动量 $p^\\mu=(u/c,\\mathbf p)$，能量流是能量密度乘速度）。代入 $F^{0i}=-E^i/c$、$F^{ij}=-\\varepsilon^{ijk}B^k$ 计算可得 $T^{00}=\\frac{\\varepsilon_0}{2}E^2+\\frac{1}{2\\mu_0}B^2$、$T^{0i}=\\frac{1}{c\\mu_0}(\\mathbf E\\times\\mathbf B)_i$。于是 $T^{\\mu\\nu}$ 的 $\\nu=0$ 分量守恒 $\\partial_\\mu T^{\\mu 0}=0$ 即 $\\partial_tu+\\nabla\\cdot\\mathbf S=0$，正是电磁场的能量守恒（Poynting 定理）；空间分量给出动量守恒与 Maxwell 应力张量，用于计算辐射压与场对电荷的作用力。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#7",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明自由电磁场的能量–动量张量无迹：$T^{\\mu}{}_{\\mu}=0$，并说明这一结果的物理含义。",
+    "options": [],
+    "answer": "$T^{\\mu}{}_{\\mu}=\\frac1{\\mu_0}\\left(F^{\\mu\\alpha}F_{\\mu\\alpha}-\\frac14\\delta^{\\mu}_{\\mu}F_{\\alpha\\beta}F^{\\alpha\\beta}\\right)=F^2-F^2=0$（$\\delta^\\mu_\\mu=4$）",
+    "hint": "缩并时 $F^{\\mu\\alpha}F_{\\mu\\alpha}=F_{\\alpha\\beta}F^{\\alpha\\beta}\\equiv F^2$，且 $\\delta^{\\mu}_{\\mu}=4$。",
+    "explanation": "取迹：$T^{\\mu}{}_{\\mu}=\\frac1{\\mu_0}\\left(F^{\\mu\\alpha}F_{\\mu\\alpha}-\\frac14\\delta^{\\mu}_{\\mu}F_{\\alpha\\beta}F^{\\alpha\\beta}\\right)$。第一项中 $F^{\\mu\\alpha}F_{\\mu\\alpha}=F_{\\alpha\\beta}F^{\\alpha\\beta}=F^2$；第二项 $\\delta^{\\mu}_{\\mu}=4$，故为 $-\\frac14\\cdot4F^2=-F^2$，两项相消，迹为零。物理含义：能量–动量张量的迹在相对论中度量“标度不变性”被破坏的程度，无迹意味着自由电磁场具有共形（标度）不变性——这正是光子静质量为零的体现。若加入质量项（Proca），$T^{\\mu}{}_{\\mu}\\propto m^2A_\\nu A^\\nu\\ne0$，标度不变性被破坏。有质量的物质场（如 Dirac 场）的 $T^\\mu{}_\\mu$ 一般也不为零（与质量项有关）。"
+  },
+  {
+    "id": "physics/electrodynamics/field-lagrangian#8",
+    "node": "physics/electrodynamics/field-lagrangian",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明：“拉格朗日密度 $\\mathcal L=-\\frac{1}{4\\mu_0}F_{\\mu\\nu}F^{\\mu\\nu}-j^\\mu A_\\mu$ 表明只有场强 $F$ 才是物理的，势 $A_\\mu$ 只是数学辅助量，没有物理意义。”",
+    "options": [],
+    "answer": "错误。经典层面场强已完备，但势在拉格朗日表述、规范结构以及量子效应（A–B 效应）中是必需的物理量。",
+    "hint": "想一想电子穿过“场强为零但势不为零”的区域时出现的可观测相位。",
+    "explanation": "从受力角度看，$\\mathbf E,\\mathbf B$ 完全决定带电粒子的运动，势只确定到规范变换，似乎“多余”；但（1）作用量原理必须用 $A_\\mu$ 表述，$F^2$ 中 $A$ 只以导数出现，天然带规范冗余，这正是 $U(1)$ 规范场论的雏形；（2）相互作用项 $-j^\\mu A_\\mu$ 与最小耦合 $\\mathbf p\\to\\mathbf p-q\\mathbf A$ 无法只用 $F$ 表达；（3）量子力学中 $\\oint\\mathbf A\\cdot\\mathrm d\\mathbf l=\\Phi_B$ 给出可观测相位，A–B 效应表明电子经过 $\\mathbf B=0$ 的区域仍能感知势。因此更准确的说法是：场强是规范不变的物理量，势是承载规范结构与拓扑相位的物理量；“只有场强有物理意义”在经典静场计算中作为一种简化是可行的，但不是普遍结论。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#4",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在静磁场问题中取库仑规范 $\\nabla\\cdot\\mathbf A=0$，则磁矢势满足的方程是：",
+    "options": [
+      "A. $\\nabla^2\\mathbf A=-\\mu_0\\mathbf J$（无源区为 $\\nabla^2\\mathbf A=0$）",
+      "B. $\\nabla^2\\mathbf A+\\mu_0\\mathbf J=0$ 且 $\\nabla\\times\\mathbf A=0$",
+      "C. $\\Box^2\\mathbf A=-\\mu_0\\mathbf J$（含时的波动方程）",
+      "D. 任何区域都有 $\\nabla^2\\mathbf A=0$"
+    ],
+    "answer": "A",
+    "hint": "用恒等式 $\\nabla\\times(\\nabla\\times\\mathbf A)=\\nabla(\\nabla\\cdot\\mathbf A)-\\nabla^2\\mathbf A$ 展开 $\\nabla\\times\\mathbf B=\\mu_0\\mathbf J$。",
+    "explanation": "把 $\\mathbf B=\\nabla\\times\\mathbf A$ 代入 $\\nabla\\times\\mathbf B=\\mu_0\\mathbf J$：$\\nabla(\\nabla\\cdot\\mathbf A)-\\nabla^2\\mathbf A=\\mu_0\\mathbf J$。库仑规范 $\\nabla\\cdot\\mathbf A=0$ 使第一项为零，得 $\\nabla^2\\mathbf A=-\\mu_0\\mathbf J$，与静电泊松方程 $\\nabla^2\\varphi=-\\rho/\\varepsilon_0$ 逐分量同构，解为 $\\mathbf A=\\frac{\\mu_0}{4\\pi}\\int\\frac{\\mathbf J(\\mathbf r')}{|\\mathbf r-\\mathbf r'|}\\mathrm dV'$。B 附加了 $\\nabla\\times\\mathbf A=0$，即 $\\mathbf B=0$，与静磁场矛盾；C 是含时情形（$\\Box^2=\\nabla^2-\\partial_t^2/c^2$）的波动方程，静磁场中 $\\partial_t=0$ 虽退化为 A 的形式，但把波动算子当作静磁场方程不正确；D 忽略了电流源。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#5",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "无限长直导线沿 $z$ 轴通电流 $I$。在库仑规范下设 $\\mathbf A=A_z(\\rho)\\hat{\\mathbf z}$，求 $A_z(\\rho)$ 与 $\\mathbf B$，并说明参考半径 $\\rho_0$ 的不确定性对应什么。",
+    "options": [],
+    "answer": "$A_z(\\rho)=-\\dfrac{\\mu_0I}{2\\pi}\\ln\\dfrac{\\rho}{\\rho_0}$，$\\mathbf B=\\dfrac{\\mu_0I}{2\\pi\\rho}\\hat{\\boldsymbol\\phi}$；$\\rho_0$ 变化相当于规范变换",
+    "hint": "无源区 $\\nabla^2A_z=\\frac1\\rho\\frac{\\mathrm d}{\\mathrm d\\rho}\\left(\\rho\\frac{\\mathrm dA_z}{\\mathrm d\\rho}\\right)=0$；再由 $\\mathbf B=\\nabla\\times(A_z\\hat{\\mathbf z})$ 定系数。",
+    "explanation": "由对称性 $\\mathbf A$ 只有 $z$ 分量且只依赖 $\\rho$，$\\rho>0$ 处 $\\frac1\\rho\\frac{\\mathrm d}{\\mathrm d\\rho}\\left(\\rho\\frac{\\mathrm dA_z}{\\mathrm d\\rho}\\right)=0$，积分得 $A_z=C_1\\ln\\rho+C_2$。又 $\\mathbf B=\\nabla\\times(A_z\\hat{\\mathbf z})=\\frac{\\partial A_z}{\\partial\\rho}(-\\hat{\\boldsymbol\\phi})$，故 $B_\\phi=-C_1/\\rho$；与安培环路定理 $B_\\phi=\\mu_0I/(2\\pi\\rho)$ 比较得 $C_1=-\\mu_0I/(2\\pi)$，即 $A_z=-\\frac{\\mu_0I}{2\\pi}\\ln(\\rho/\\rho_0)$。改变 $\\rho_0$ 只给 $\\mathbf A$ 加一个常数，这是规范变换 $\\mathbf A\\to\\mathbf A+\\nabla\\chi$（$\\chi$ 只依赖 $\\rho$ 的常数情形不改变 $\\mathbf B$）。库仑规范 $\\nabla\\cdot\\mathbf A=\\partial_zA_z=0$ 自动满足。注意 $\\rho\\to\\infty$ 时 $A_z$ 对数发散，根源是电流分布延伸到无穷远，此时须用有限长导线或电流回路才能定义有限的 $\\mathbf A$。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#6",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "长 $l$（$l\\gg$ 半径）、共 $N$ 匝、横截面积 $S$ 的理想螺线管（内部为真空）。求自感 $L$、通电流 $I$ 时储存的磁能，以及磁能密度。",
+    "options": [],
+    "answer": "$L=\\dfrac{\\mu_0N^2S}{l}$，$W=\\frac12LI^2=\\dfrac{B^2}{2\\mu_0}Sl$，$w_m=\\dfrac{B^2}{2\\mu_0}$",
+    "hint": "理想螺线管内部 $B=\\mu_0nI$（$n=N/l$），外部 $B\\approx0$；磁链 $\\Psi=N\\Phi$。",
+    "explanation": "内部 $B=\\mu_0\\frac NlI$，穿过一匝的磁通 $\\Phi=BS$，故总磁链 $\\Psi=N\\Phi=\\frac{\\mu_0N^2S}{l}I$，从而 $L=\\Psi/I=\\frac{\\mu_0N^2S}{l}$。磁能 $W=\\frac12LI^2=\\frac{\\mu_0N^2S}{2l}I^2$，用 $B$ 表示即为 $\\frac{B^2}{2\\mu_0}Sl$；磁场体积为 $Sl$，故 $w_m=\\frac{B^2}{2\\mu_0}$，与电能密度 $\\frac{\\varepsilon_0}{2}E^2$ 对偶。易错点：$L\\propto N^2$ 而非 $N$（磁通正比于 $N$，磁链又乘一次 $N$）；$L$ 与长度成反比（同样匝数拉长则 $n$ 减小、$B$ 减小）；若内部填磁介质，$L$ 乘相对磁导率 $\\mu_r$。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#7",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "磁偶极子 $\\mathbf m$ 距无限大高磁导率介质平面（$\\mu\\to\\infty$，可视为理想软磁体）为 $d$，方向垂直于平面。用镜像法求偶极子所受的力，并与超导体（$\\mu\\to0$）情形比较。",
+    "options": [],
+    "answer": "$F=\\dfrac{3\\mu_0m^2}{32\\pi d^4}$，指向平面（吸引）；超导体情形镜像反向、力为排斥，故磁体可悬浮",
+    "hint": "$\\mu\\to\\infty$ 平面要求 $B_n=0$（磁力线平行于界面）；垂直界面的偶极，其镜像同向、位于镜面对称处，间距 $2d$。",
+    "explanation": "对 $\\mu\\to\\infty$ 的理想软磁体，界面处磁力线不能穿入，$B_n=0$，镜像法给出：垂直于界面的偶极，其镜像位于镜面对称点且方向相同（平行于界面的偶极则镜像反向）。两个同向偶极沿轴向相距 $r=2d$，相互作用能 $U=\\frac{\\mu_0}{4\\pi}\\frac{m_1m_2-3(m_1\\cdot\\hat{\\mathbf r})(m_2\\cdot\\hat{\\mathbf r})}{r^3}=-\\frac{\\mu_0m^2}{2\\pi r^3}$，故 $F=-\\mathrm dU/\\mathrm dr=-\\frac{3\\mu_0m^2}{2\\pi r^4}\\Big|_{r=2d}=-\\frac{3\\mu_0m^2}{32\\pi d^4}$，负号表示指向平面、即吸引。若把平面换成超导体（$\\mu=0$，完全抗磁/Meissner 效应），磁场被完全排斥，镜像偶极方向相反，作用变为排斥，这正是超导磁悬浮演示的物理基础。"
+  },
+  {
+    "id": "physics/electrodynamics/magnetostatic-bv#8",
+    "node": "physics/electrodynamics/magnetostatic-bv",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“在两种磁介质的分界面上（无自由面电流），由 $\\nabla\\cdot\\mathbf B=0$ 与 $\\nabla\\times\\mathbf H=\\mathbf J_f$ 得 $B_n$ 连续、$H_t$ 连续；因此 $B$ 的法向分量连续就意味着 $H$ 的法向分量也连续。”",
+    "options": [],
+    "answer": "前半正确，后半错误：$B_n$ 连续而 $H_n$ 一般不连续，$H_{1n}/H_{2n}=\\mu_2/\\mu_1$。",
+    "hint": "在界面上作扁平盒与窄回路；再注意 $B=\\mu H$ 中 $\\mu$ 两侧不同。",
+    "explanation": "由 $\\oint\\mathbf B\\cdot\\mathrm d\\mathbf S=0$ 得 $B_{1n}=B_{2n}$；由安培环路定理（无自由面电流）得 $H_{1t}=H_{2t}$。由于 $B=\\mu H$，$B_n$ 连续意味着 $\\mu_1H_{1n}=\\mu_2H_{2n}$，故 $H_n$ 一般不连续（除非 $\\mu_1=\\mu_2$）；同理 $H_t$ 连续意味着 $B_t$ 一般不连续，$B_{1t}/B_{2t}=\\mu_1/\\mu_2$。这导致磁力线在界面处“折射”：$\\tan\\theta_1/\\tan\\theta_2=\\mu_1/\\mu_2$（$\\theta$ 为与法线夹角），磁力线倾向进入高磁导率介质并几乎垂直于界面。静电场完全对偶：$E_t$、$D_n$ 连续，$E_n$、$D_t$ 一般不连续。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#4",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "非相对论性加速电荷（电荷 $q$、加速度 $a$）的辐射功率由 Larmor 公式给出：",
+    "options": [
+      "A. $P=\\dfrac{q^2a^2}{6\\pi\\varepsilon_0c^3}$",
+      "B. $P=\\dfrac{q^2a}{6\\pi\\varepsilon_0c^3}$",
+      "C. $P=\\dfrac{q^2a^2}{6\\pi\\varepsilon_0c^2}$",
+      "D. $P=\\dfrac{q^2a^2}{4\\pi\\varepsilon_0c^3}$"
+    ],
+    "answer": "A",
+    "hint": "量纲检查：功率应正比于 $a^2$，且含 $c^3$；系数为 $1/(6\\pi\\varepsilon_0)$。",
+    "explanation": "Larmor 公式为 $P=\\dfrac{q^2a^2}{6\\pi\\varepsilon_0c^3}$（高斯制写作 $\\frac{2q^2a^2}{3c^3}$）。量纲：$q^2/(4\\pi\\varepsilon_0)$ 的量纲是 $\\mathrm{J\\cdot m}$，$a^2/c^3$ 的量纲是 $\\mathrm{m/s^4\\cdot s^3/m}=\\mathrm{s^{-1}}$，相乘得 $\\mathrm{J/s=W}$ ✓。B 只含 $a$ 的一次方，量纲不对；C 少一个 $c$，量纲不对；D 的系数错误（分母应为 $6\\pi$）。公式适用于 $v\\ll c$、且加速区域尺寸远小于辐射波长（点电荷近似）；相对论推广是 Liénard 公式，此时功率还与速度方向有关（加速度平行速度时被 $\\gamma^6$ 增强，垂直时被 $\\gamma^4$ 增强）。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#5",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "长度 $l\\ll\\lambda$ 的短天线（短偶极子），电流沿长度近似均匀、振幅为 $I_0$。求辐射电阻 $R_{\\mathrm{rad}}$ 的表达式与 $l=\\lambda/10$ 时的数值，以及 $I_0=1\\ \\mathrm A$ 时的平均辐射功率。",
+    "options": [],
+    "answer": "$R_{\\mathrm{rad}}=80\\pi^2(l/\\lambda)^2\\approx790(l/\\lambda)^2\\ \\Omega$；$l=\\lambda/10$ 时 $R_{\\mathrm{rad}}\\approx7.9\\ \\Omega$，$\\bar P=\\frac12I_0^2R_{\\mathrm{rad}}\\approx4\\ \\mathrm W$",
+    "hint": "短偶极子平均辐射功率 $\\bar P=\\frac{\\pi}{3}\\eta_0(l/\\lambda)^2I_0^2$，$\\eta_0=\\sqrt{\\mu_0/\\varepsilon_0}=377\\ \\Omega$；再与 $\\bar P=\\frac12I_0^2R_{\\mathrm{rad}}$ 比较。",
+    "explanation": "短偶极子远场 $E_\\theta=\\mathrm j\\eta_0\\frac{kI_0l}{4\\pi r}\\sin\\theta$，积分得平均辐射功率 $\\bar P=\\frac{\\pi}{3}\\eta_0\\left(\\frac l\\lambda\\right)^2I_0^2$。与 $\\bar P=\\frac12I_0^2R_{\\mathrm{rad}}$ 比较得 $R_{\\mathrm{rad}}=\\frac{2\\pi}{3}\\eta_0(l/\\lambda)^2=80\\pi^2(l/\\lambda)^2\\approx790(l/\\lambda)^2\\ \\Omega$。$l=\\lambda/10$ 时 $R_{\\mathrm{rad}}\\approx7.9\\ \\Omega$；$I_0=1\\ \\mathrm A$ 给出 $\\bar P\\approx\\frac12\\times1^2\\times7.9\\approx4\\ \\mathrm W$。要点：$R_{\\mathrm{rad}}\\propto(l/\\lambda)^2$，短天线辐射电阻很小，若欧姆损耗可比则辐射效率低；半波偶极子 $R_{\\mathrm{rad}}\\approx73\\ \\Omega$（与 $50\\ \\Omega$ 同轴电缆较匹配），故实用天线多取 $\\lambda/2$ 或 $\\lambda/4$。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#6",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "自由电子的 Thomson 散射截面为 $\\sigma_T=\\frac{8\\pi}{3}r_e^2$，经典电子半径 $r_e=2.82\\times10^{-15}\\ \\mathrm m$。求 $\\sigma_T$ 的数值，并说明为什么在低频极限下它不依赖入射频率。",
+    "options": [],
+    "answer": "$\\sigma_T\\approx6.65\\times10^{-29}\\ \\mathrm{m^2}$；低频时电子视为自由、受迫振动加速度 $\\propto E$，辐射功率与入射能流之比中频率约掉",
+    "hint": "$r_e=\\frac{1}{4\\pi\\varepsilon_0}\\frac{e^2}{m_ec^2}\\approx2.8\\times10^{-15}\\ \\mathrm m$；适用条件是 $\\hbar\\omega\\ll m_ec^2=511\\ \\mathrm{keV}$。",
+    "explanation": "$\\sigma_T=\\frac{8\\pi}{3}(2.82\\times10^{-15})^2=\\frac{8\\pi}{3}\\times7.95\\times10^{-30}\\approx6.65\\times10^{-29}\\ \\mathrm{m^2}$。物理图像：入射波电场使电子受迫振荡，加速度 $a=eE/m_e$，由 Larmor 公式辐射功率 $\\propto a^2\\propto E^2$，而入射能流也 $\\propto E^2$，两者相除后 $E$ 与 $\\omega$ 都不出现（$\\omega$ 只通过 $a\\propto\\omega^2x$ 与 $x\\propto E/\\omega^2$ 相互抵消），截面只剩由 $e,m_e,c$ 组合的面积 $r_e^2$。适用条件：光子能量远小于电子静能（$\\hbar\\omega\\ll511\\ \\mathrm{keV}$），电子可视为自由且非相对论。若 $\\hbar\\omega\\sim m_ec^2$ 则进入 Compton 散射（Klein–Nishina 截面下降）；若电子被束缚（$\\hbar\\omega$ 远小于束缚能），则进入 $\\sigma\\propto\\omega^4$ 的瑞利散射。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#7",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么晴朗的天空呈蓝色，而日出日落时太阳看起来偏红？请用散射截面的频率依赖解释。",
+    "options": [],
+    "answer": "瑞利散射截面 $\\sigma\\propto\\omega^4\\propto\\lambda^{-4}$：蓝光被大气分子散射得远强于红光，故天空的漫射光偏蓝；日落时阳光斜穿更厚的大气，蓝光沿途被散射掉，直射光中红光占优。",
+    "hint": "大气分子尺寸远小于可见光波长；感生偶极子辐射功率正比于 $\\omega^4$。",
+    "explanation": "大气分子尺寸约 $10^{-10}\\ \\mathrm m$，远小于可见光波长（$\\sim5\\times10^{-7}\\ \\mathrm m$），属于瑞利散射。入射波使分子感生偶极矩 $\\mathbf p=\\alpha\\mathbf E$，偶极辐射功率 $\\propto\\ddot{\\mathbf p}^2\\propto\\omega^4$，故散射截面 $\\sigma\\propto\\lambda^{-4}$：$400\\ \\mathrm{nm}$ 蓝光的散射强度约为 $700\\ \\mathrm{nm}$ 红光的 $(700/400)^4\\approx9$ 倍。天空的漫射光因此以蓝光为主；日落时阳光穿过的大气厚度约为正午的数倍，蓝光沿途大量散射到其他方向，透射的直射光偏红。若颗粒尺寸与波长可比（云滴、雾滴），则进入 Mie 散射，波长依赖很弱，故云呈白色。"
+  },
+  {
+    "id": "physics/electrodynamics/radiation#8",
+    "node": "physics/electrodynamics/radiation",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于电偶极辐射的近区与波区，下列说法正确的是：",
+    "options": [
+      "A. 两区域的电场都按 $1/r$ 衰减",
+      "B. 近区（$r\\ll\\lambda$）以 $1/r^3$、$1/r^2$ 的准静态项为主；波区（$r\\gg\\lambda$）$E,B\\propto1/r$ 且 $E=cB$，能流不为零",
+      "C. 近区没有磁场，只有电场",
+      "D. 波区的能流时间平均为零"
+    ],
+    "answer": "B",
+    "hint": "振荡偶极的场包含 $1/r^3$（静态偶极型）、$1/r^2$（感应型）、$1/r$（辐射型）三类项。",
+    "explanation": "电偶极场可分解为三类：$1/r^3$ 项与静态偶极场同形，在近区主导，电场为主、磁场按 $1/r^2$；$1/r^2$ 项为感应场；$1/r$ 项为辐射场，其 $\\mathbf E,\\mathbf B$ 横向、互相垂直且 $E=cB$，能流 $\\langle\\mathbf S\\rangle\\propto1/r^2$，对球面积分后总功率有限。所以近区并非没有磁场（C 错），波区能流为正（D 错），只有辐射项按 $1/r$ 衰减（A 错）。工程上以 $r\\sim\\lambda/2\\pi$ 划分近远场：近场探针测的是准静态耦合，天线测量必须在远场进行，否则方向图与增益没有意义。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#4",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "电磁场的两个 Lorentz 标量 $E^2-c^2B^2$ 与 $\\mathbf E\\cdot\\mathbf B$ 在惯性系之间的变换下：",
+    "options": [
+      "A. 都改变，因为 $\\mathbf E$、$\\mathbf B$ 各自改变",
+      "B. 都保持不变，它们由 $F_{\\mu\\nu}F^{\\mu\\nu}$ 与 $F_{\\mu\\nu}\\tilde F^{\\mu\\nu}$ 缩并得到",
+      "C. 只有 $E^2-c^2B^2$ 不变",
+      "D. 只有 $\\mathbf E\\cdot\\mathbf B$ 不变"
+    ],
+    "answer": "B",
+    "hint": "两个组合分别是场张量与其对偶张量的完全缩并，Lorentz 变换下 $\\Lambda$ 在缩并中消掉。",
+    "explanation": "$F_{\\mu\\nu}F^{\\mu\\nu}=2(B^2-E^2/c^2)$、$F_{\\mu\\nu}\\tilde F^{\\mu\\nu}=-4\\mathbf E\\cdot\\mathbf B/c$ 都是 Lorentz 标量，故 $E^2-c^2B^2$ 与 $\\mathbf E\\cdot\\mathbf B$ 在任意惯性系中相同。它们决定场的“类型”：若 $E^2-c^2B^2<0$ 且 $\\mathbf E\\cdot\\mathbf B=0$，可找到 $\\mathbf E=0$ 的参考系（纯磁场，如运动电荷的场在某系中只有磁场）；若 $>0$ 且 $\\mathbf E\\cdot\\mathbf B=0$，可找到纯电场系；若 $\\mathbf E\\cdot\\mathbf B\\ne0$，任何惯性系都无法消去其中一个场。注意“$\\mathbf E$、$\\mathbf B$ 各自改变”与“组合不变”并不矛盾，这正是四维表述的价值。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#5",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某原子谱线固有波长 $\\lambda_0=500\\ \\mathrm{nm}$。一星系以 $\\beta=v/c=0.6$ 的速率远离我们，观测到的波长是多少？若改为以同样速率迎面接近，波长又是多少？",
+    "options": [],
+    "answer": "远离：$\\lambda=\\lambda_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}=1000\\ \\mathrm{nm}$；接近：$\\lambda=500\\times\\frac12=250\\ \\mathrm{nm}$",
+    "hint": "相对论纵向多普勒效应：$\\lambda_{\\rm obs}=\\lambda_0\\sqrt{(1+\\beta)/(1-\\beta)}$（远离时红移）；接近时把 $\\beta$ 换成 $-\\beta$。",
+    "explanation": "纵向多普勒公式 $\\lambda_{\\rm obs}=\\lambda_0\\sqrt{\\frac{1+\\beta}{1-\\beta}}$（远离）。$\\beta=0.6$ 时 $\\sqrt{1.6/0.4}=\\sqrt4=2$，故 $\\lambda_{\\rm obs}=1000\\ \\mathrm{nm}$（红外，红移）。接近时 $\\beta\\to-\\beta$，因子为 $\\sqrt{0.4/1.6}=1/2$，得 $250\\ \\mathrm{nm}$（紫外，蓝移）。注意不能用非相对论近似 $\\lambda\\approx\\lambda_0(1+\\beta)$（那只得 $800\\ \\mathrm{nm}$）：$\\beta=0.6$ 时 $\\gamma=1.25$，时间膨胀因子不可忽略。这正是用红移测量星系退行速度、进而得到哈勃定律的方法；当 $\\beta$ 很小时 $z=\\Delta\\lambda/\\lambda_0\\approx\\beta$。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#6",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "电子总能量 $E=100\\ \\mathrm{MeV}$，垂直进入 $B=1.0\\ \\mathrm T$ 的均匀磁场。求其回旋半径与回旋角频率，并与非相对论结果比较。",
+    "options": [],
+    "answer": "$r=\\dfrac{p}{eB}\\approx0.33\\ \\mathrm m$，$\\omega_c=\\dfrac{eB}{\\gamma m_e}\\approx9\\times10^{8}\\ \\mathrm{rad/s}\\ll\\dfrac{eB}{m_e}$",
+    "hint": "$pc=\\sqrt{E^2-(m_ec^2)^2}\\approx E$（因 $E\\gg0.511\\ \\mathrm{MeV}$）；换算捷径 $r[\\mathrm m]=\\dfrac{p[\\mathrm{GeV}/c]}{0.2998\\,B[\\mathrm T]}$。",
+    "explanation": "$pc=\\sqrt{100^2-0.511^2}\\ \\mathrm{MeV}\\approx100\\ \\mathrm{MeV}$，即 $p\\approx0.100\\ \\mathrm{GeV}/c$。由 $p=eBr$ 得 $r=\\dfrac{p}{eB}=\\dfrac{0.100}{0.2998\\times1}\\approx0.33\\ \\mathrm m$（$0.2998\\ \\mathrm{GeV/m}$ 是 $ec$ 的数值）。回旋角频率 $\\omega_c=\\dfrac{eB}{\\gamma m_e}$，$\\gamma=E/(m_ec^2)\\approx196$，故 $\\omega_c\\approx\\dfrac{1.6\\times10^{-19}\\times1}{196\\times9.11\\times10^{-31}}\\approx9\\times10^{8}\\ \\mathrm{rad/s}$，比非相对论值 $eB/m_e\\approx1.76\\times10^{11}\\ \\mathrm{rad/s}$ 小约 200 倍。结论：相对论情形 $r\\propto p$，$\\omega_c$ 随能量增大而下降，因此同步加速器必须让磁场随粒子能量同步升高（否则粒子会撞壁）；而非相对论回旋加速器中 $\\omega_c$ 与能量无关、可用固定频率加速。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#7",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明 $E^2-c^2B^2$ 与 $\\mathbf E\\cdot\\mathbf B$ 是 Lorentz 不变量。提示：写成 $F_{\\mu\\nu}F^{\\mu\\nu}$ 与 $F_{\\mu\\nu}\\tilde F^{\\mu\\nu}$ 的形式。",
+    "options": [],
+    "answer": "$F'_{\\mu\\nu}F'^{\\mu\\nu}=F_{\\alpha\\beta}F^{\\alpha\\beta}$、$F'_{\\mu\\nu}\\tilde F'^{\\mu\\nu}=F_{\\alpha\\beta}\\tilde F^{\\alpha\\beta}$，而它们分别等于 $2(B^2-E^2/c^2)$ 与 $-4\\mathbf E\\cdot\\mathbf B/c$",
+    "hint": "用 $F'^{\\mu\\nu}=\\Lambda^\\mu{}_\\alpha\\Lambda^\\nu{}_\\beta F^{\\alpha\\beta}$ 和 $\\Lambda^\\mu{}_\\alpha\\Lambda_\\mu{}^\\gamma=\\delta_\\alpha^\\gamma$ 消去所有的 $\\Lambda$。",
+    "explanation": "由 $F'^{\\mu\\nu}=\\Lambda^\\mu{}_\\alpha\\Lambda^\\nu{}_\\beta F^{\\alpha\\beta}$ 及 $F'_{\\mu\\nu}=\\eta_{\\mu\\rho}\\eta_{\\nu\\sigma}F'^{\\rho\\sigma}$，得 $F'_{\\mu\\nu}F'^{\\mu\\nu}=\\Lambda^\\mu{}_\\alpha\\Lambda_\\mu{}^\\gamma\\,\\Lambda^\\nu{}_\\beta\\Lambda_\\nu{}^\\delta\\,F^{\\alpha\\beta}F_{\\gamma\\delta}=\\delta^\\gamma_\\alpha\\delta^\\delta_\\beta F^{\\alpha\\beta}F_{\\gamma\\delta}=F_{\\alpha\\beta}F^{\\alpha\\beta}$；对偶张量 $\\tilde F^{\\mu\\nu}=\\frac12\\varepsilon^{\\mu\\nu\\rho\\sigma}F_{\\rho\\sigma}$ 是张量，同样可证 $F_{\\mu\\nu}\\tilde F^{\\mu\\nu}$ 不变。再取具体分量：$F^{0i}=-E^i/c$、$F^{ij}=-\\varepsilon^{ijk}B^k$（$c$ 显式保留的约定下），直接缩并得 $F_{\\mu\\nu}F^{\\mu\\nu}=2(B^2-E^2/c^2)$、$F_{\\mu\\nu}\\tilde F^{\\mu\\nu}=-4\\mathbf E\\cdot\\mathbf B/c$。因此 $E^2-c^2B^2$ 与 $\\mathbf E\\cdot\\mathbf B$ 在任何惯性系中相同。这两个不变量是判断能否通过 Lorentz 变换把电场或磁场“消掉”的充要判据，也说明“纯电场”或“纯磁场”只是特定参考系中的现象。"
+  },
+  {
+    "id": "physics/electrodynamics/relativity-em#8",
+    "node": "physics/electrodynamics/relativity-em",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明：“在相对论中，只要把质量换成动质量 $m=\\gamma m_0$，牛顿第二定律 $\\mathbf F=m\\mathbf a$ 就仍然成立。”",
+    "options": [],
+    "answer": "错误。$\\mathbf F=\\mathrm d\\mathbf p/\\mathrm dt$ 成立，但 $\\mathrm d(\\gamma m_0\\mathbf v)/\\mathrm dt$ 中加速度一般不平行于力，$\\mathbf F=m\\mathbf a$（标量质量）不成立。",
+    "hint": "对 $\\mathbf p=\\gamma m_0\\mathbf v$ 求导，会得到加速度平行于速度与垂直于速度的两个不同系数。",
+    "explanation": "$\\mathbf F=\\frac{\\mathrm d}{\\mathrm dt}(\\gamma m_0\\mathbf v)=\\gamma m_0\\mathbf a+\\gamma^3m_0\\frac{\\mathbf v\\cdot\\mathbf a}{c^2}\\mathbf v$。把 $\\mathbf a$ 分解为平行与垂直于 $\\mathbf v$ 的分量，得 $F_\\parallel=\\gamma^3m_0a_\\parallel$、$F_\\perp=\\gamma m_0a_\\perp$，即“纵质量”$\\gamma^3m_0$ 与“横质量”$\\gamma m_0$ 不同，加速度一般不与力平行。因此“动质量 + $\\mathbf F=m\\mathbf a$”只在 $\\mathbf v\\parallel\\mathbf F$ 或 $\\mathbf v\\perp\\mathbf F$ 等特殊方向偶然成立，不是普遍规律。现代处理主张只用不变质量 $m_0$，把 $\\gamma$ 归入动量与能量，普适形式是 $\\mathbf F=\\mathrm d\\mathbf p/\\mathrm dt$；功–能关系 $\\mathrm dE/\\mathrm dt=\\mathbf F\\cdot\\mathbf v$ 依然成立。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#4",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "若矢量场 $\\mathbf A(\\mathbf r)$ 在某区域内满足 $\\nabla\\cdot\\mathbf A=0$，则在该区域内：",
+    "options": [
+      "A. $\\mathbf A$ 必为零",
+      "B. 穿过任意闭合曲面的净通量为零（无源），且 $\\mathbf A$ 可写成某个矢量场的旋度",
+      "C. $\\mathbf A$ 必为无旋场，可写成某个标量场的梯度",
+      "D. $\\mathbf A$ 必须与位置无关"
+    ],
+    "answer": "B",
+    "hint": "散度为零等价于无源；再结合 Helmholtz 定理：无散场可表示为矢量势的旋度。",
+    "explanation": "$\\nabla\\cdot\\mathbf A=0$ 表示场无源，由 Gauss 定理穿过任意闭合曲面的净通量为零，且（在单连通区域内）可写 $\\mathbf A=\\nabla\\times\\mathbf C$，B 对。A 错：均匀场、$\\mathbf A=\\mathbf B_0\\times\\mathbf r/2$ 等都无散而非零；C 混淆了无散与无旋，$\\nabla\\times\\mathbf A=0$ 才是无旋、可写梯度；D 错：场可以既无散又随位置变化。物理上 $\\nabla\\cdot\\mathbf B=0$ 正是矢势 $\\mathbf B=\\nabla\\times\\mathbf A$ 存在的依据；而 $\\nabla\\cdot\\mathbf J+\\partial_t\\rho=0$ 表示电荷守恒，说明电流场“有源”时源就是电荷密度的变化率。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#5",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $\\nabla\\cdot(r^n\\hat{\\mathbf r})$（$r\\ne0$，$n$ 为实数），并说明 $n=-2$ 的结果对应什么物理场。",
+    "options": [],
+    "answer": "$\\nabla\\cdot(r^n\\hat{\\mathbf r})=(n+2)r^{n-1}$；$n=-2$ 时为零，对应点电荷电场在 $r\\ne0$ 处无散",
+    "hint": "球坐标散度 $\\nabla\\cdot\\mathbf A=\\frac{1}{r^2}\\frac{\\partial}{\\partial r}(r^2A_r)+\\cdots$，此处只有 $A_r=r^n$。",
+    "explanation": "球坐标中 $\\nabla\\cdot\\mathbf A=\\frac{1}{r^2}\\frac{\\partial}{\\partial r}\\left(r^2A_r\\right)+\\frac{1}{r\\sin\\theta}\\frac{\\partial}{\\partial\\theta}(\\sin\\theta A_\\theta)+\\cdots$，本题只有径向项：$\\nabla\\cdot(r^n\\hat{\\mathbf r})=\\frac{1}{r^2}\\frac{\\mathrm d}{\\mathrm dr}r^{n+2}=(n+2)r^{n-1}$。$n=-2$ 时系数 $n+2=0$，故除原点外散度为零——这正是点电荷场 $\\mathbf E=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\hat{\\mathbf r}}{r^2}$ 的性质：电荷之外无源。$n=-3$ 时散度为 $-r^{-4}\\ne0$，说明 $1/r^3$ 型场有体源。注意 $n=-2$ 在 $r=0$ 处有 $\\delta$ 奇性：按分布意义 $\\nabla\\cdot\\left(\\frac{\\hat{\\mathbf r}}{r^2}\\right)=4\\pi\\delta^3(\\mathbf r)$，与 Gauss 定理给出的 $q/\\varepsilon_0$ 相容。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#6",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "标量场 $\\varphi=x^2yz$。求 $\\nabla\\varphi$ 在点 $P(1,1,1)$ 的值，以及 $\\varphi$ 在该点沿方向 $\\mathbf u=(1,1,1)/\\sqrt3$ 的方向导数。",
+    "options": [],
+    "answer": "$\\nabla\\varphi|_P=(2,1,1)$，方向导数 $=\\nabla\\varphi\\cdot\\mathbf u=\\dfrac{4}{\\sqrt3}\\approx2.31$",
+    "hint": "$\\partial\\varphi/\\partial x=2xyz$，$\\partial\\varphi/\\partial y=x^2z$，$\\partial\\varphi/\\partial z=x^2y$；方向导数需用单位方向向量。",
+    "explanation": "三个偏导数在 $(1,1,1)$ 处分别为 $2$、$1$、$1$，故 $\\nabla\\varphi=(2,1,1)$。方向导数 $D_{\\mathbf u}\\varphi=\\nabla\\varphi\\cdot\\mathbf u=\\dfrac{2+1+1}{\\sqrt3}=\\dfrac{4}{\\sqrt3}\\approx2.31$。要点：方向导数的最大值是 $|\\nabla\\varphi|=\\sqrt6\\approx2.45$，沿梯度方向；沿等值面切向为零（梯度垂直于等值面）；方向向量必须先归一化，否则得到的是“沿该向量走单位长度”的比例因子而非方向导数。物理上梯度给出标量场增长最快的方向与速率，如电势梯度取负号给出电场。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#7",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明 $\\nabla\\cdot(\\nabla\\times\\mathbf A)=0$，并说明它在电磁学中的意义。",
+    "options": [],
+    "answer": "展开为分量后每项都成对抵消（混合偏导可交换）；意义：$\\mathbf B=\\nabla\\times\\mathbf A$ 自动满足 $\\nabla\\cdot\\mathbf B=0$",
+    "hint": "写出 $x$ 分量 $(\\nabla\\times\\mathbf A)_x=\\partial_yA_z-\\partial_zA_y$，再对 $x$ 求偏导，看 $\\partial_x\\partial_yA_z$ 出现在哪些项里。",
+    "explanation": "$\\nabla\\cdot(\\nabla\\times\\mathbf A)=\\partial_x(\\partial_yA_z-\\partial_zA_y)+\\partial_y(\\partial_zA_x-\\partial_xA_z)+\\partial_z(\\partial_xA_y-\\partial_yA_x)$。展开后 $\\partial_x\\partial_yA_z$ 与 $-\\partial_y\\partial_xA_z$ 成对出现，对 $C^2$ 函数混合偏导相等，每对之和为零，故总结果为零。意义：只要把 $\\mathbf B$ 写成矢势的旋度，$\\nabla\\cdot\\mathbf B=0$（不存在磁单极）就自动成立，这是“用势表述”的结构性优势；对偶地 $\\nabla\\times(\\nabla\\varphi)=0$ 保证静电场可写为 $\\mathbf E=-\\nabla\\varphi$。两者合起来是 Helmholtz 定理与“$\\mathrm d^2=0$”在三维矢量语言中的体现，也是规范场论中“场强由势的旋度给出、因而自动满足 Bianchi 恒等式”的雏形。"
+  },
+  {
+    "id": "physics/electrodynamics/vector-calculus#8",
+    "node": "physics/electrodynamics/vector-calculus",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明在分布意义下 $\\nabla^2\\dfrac1r=-4\\pi\\delta^3(\\mathbf r)$。",
+    "options": [],
+    "answer": "先证 $r\\ne0$ 时 $\\nabla^2(1/r)=0$；再对含原点的小球积分，用 Gauss 定理得 $-4\\pi$，故整体为 $-4\\pi\\delta^3(\\mathbf r)$",
+    "hint": "$\\nabla(1/r)=-\\hat{\\mathbf r}/r^2$，于是 $\\nabla^2(1/r)=\\nabla\\cdot(-\\hat{\\mathbf r}/r^2)$；把体积分化为面积分。",
+    "explanation": "第一步：$\\nabla(1/r)=-\\dfrac{\\hat{\\mathbf r}}{r^2}$，故 $\\nabla^2\\dfrac1r=\\nabla\\cdot\\left(-\\dfrac{\\hat{\\mathbf r}}{r^2}\\right)$。$r\\ne0$ 时用球坐标散度公式 $\\nabla\\cdot\\left(\\dfrac{\\hat{\\mathbf r}}{r^2}\\right)=\\dfrac{1}{r^2}\\dfrac{\\mathrm d}{\\mathrm dr}\\left(r^2\\cdot\\dfrac{1}{r^2}\\right)=0$，即除原点外拉普拉斯为零（$1/r$ 是调和函数）。第二步：取以原点为心、半径 $\\varepsilon$ 的小球 $V$，$\\int_V\\nabla^2\\dfrac1r\\,\\mathrm dV=\\oint_{\\partial V}\\nabla\\dfrac1r\\cdot\\mathrm d\\mathbf S=\\oint\\left(-\\dfrac{\\hat{\\mathbf r}}{\\varepsilon^2}\\right)\\cdot\\hat{\\mathbf r}\\,\\varepsilon^2\\mathrm d\\Omega=-4\\pi$。因此该分布只在原点有贡献、对任意含原点区域的积分恒为 $-4\\pi$，即 $-4\\pi\\delta^3(\\mathbf r)$。由此 $\\nabla^2\\varphi=-\\rho/\\varepsilon_0$ 与点电荷 $\\rho=q\\delta^3(\\mathbf r)$ 相容，解得 $\\varphi=\\dfrac{q}{4\\pi\\varepsilon_0r}$，这是静电学全部点电荷解的基础。"
   }
 ]

@@ -2,83 +2,83 @@
 
 > 自动生成，请勿手改。命令：`node scripts/build-graph.mjs`
 
-节点 611 个 · 边 810 条 · 习题 828 道
+节点 611 个 · 边 810 条 · 习题 1504 道
 
 ## 数学
 
 ### 数学分析
 
-- [实数与确界原理](../knowledge/math/analysis/real-numbers.md) · 难度 ★★☆☆☆ · 习题 4
-- [数列极限与收敛准则](../knowledge/math/analysis/sequences.md) · 难度 ★★☆☆☆ · 习题 4
-- [函数极限与连续](../knowledge/math/analysis/limits-continuity.md) · 难度 ★★☆☆☆ · 习题 4
-- [导数与微分](../knowledge/math/analysis/derivative.md) · 难度 ★★☆☆☆ · 习题 3
-- [微分中值定理与 Taylor 公式](../knowledge/math/analysis/mean-value-theorem.md) · 难度 ★★★☆☆ · 习题 3
-- [不定积分](../knowledge/math/analysis/antiderivative.md) · 难度 ★★☆☆☆ · 习题 3
-- [定积分及其应用](../knowledge/math/analysis/definite-integral.md) · 难度 ★★★☆☆ · 习题 3
-- [反常积分](../knowledge/math/analysis/improper-integral.md) · 难度 ★★★☆☆ · 习题 3
-- [数项级数](../knowledge/math/analysis/series.md) · 难度 ★★★☆☆ · 习题 3
-- [函数列、函数项级数与幂级数](../knowledge/math/analysis/function-series.md) · 难度 ★★★☆☆ · 习题 4
-- [Fourier 级数](../knowledge/math/analysis/fourier-series.md) · 难度 ★★★☆☆ · 习题 4
-- [多元函数微分学](../knowledge/math/analysis/multivariable-differential.md) · 难度 ★★★☆☆ · 习题 3
-- [重积分](../knowledge/math/analysis/multiple-integral.md) · 难度 ★★★☆☆ · 习题 3
-- [曲线积分与曲面积分](../knowledge/math/analysis/line-surface-integral.md) · 难度 ★★★★☆ · 习题 4
-- [含参变量积分](../knowledge/math/analysis/parametric-integral.md) · 难度 ★★★★☆ · 习题 4
+- [实数与确界原理](../knowledge/math/analysis/real-numbers.md) · 难度 ★★☆☆☆ · 习题 8
+- [数列极限与收敛准则](../knowledge/math/analysis/sequences.md) · 难度 ★★☆☆☆ · 习题 8
+- [函数极限与连续](../knowledge/math/analysis/limits-continuity.md) · 难度 ★★☆☆☆ · 习题 8
+- [导数与微分](../knowledge/math/analysis/derivative.md) · 难度 ★★☆☆☆ · 习题 8
+- [微分中值定理与 Taylor 公式](../knowledge/math/analysis/mean-value-theorem.md) · 难度 ★★★☆☆ · 习题 8
+- [不定积分](../knowledge/math/analysis/antiderivative.md) · 难度 ★★☆☆☆ · 习题 8
+- [定积分及其应用](../knowledge/math/analysis/definite-integral.md) · 难度 ★★★☆☆ · 习题 8
+- [反常积分](../knowledge/math/analysis/improper-integral.md) · 难度 ★★★☆☆ · 习题 8
+- [数项级数](../knowledge/math/analysis/series.md) · 难度 ★★★☆☆ · 习题 8
+- [函数列、函数项级数与幂级数](../knowledge/math/analysis/function-series.md) · 难度 ★★★☆☆ · 习题 8
+- [Fourier 级数](../knowledge/math/analysis/fourier-series.md) · 难度 ★★★☆☆ · 习题 8
+- [多元函数微分学](../knowledge/math/analysis/multivariable-differential.md) · 难度 ★★★☆☆ · 习题 8
+- [重积分](../knowledge/math/analysis/multiple-integral.md) · 难度 ★★★☆☆ · 习题 8
+- [曲线积分与曲面积分](../knowledge/math/analysis/line-surface-integral.md) · 难度 ★★★★☆ · 习题 8
+- [含参变量积分](../knowledge/math/analysis/parametric-integral.md) · 难度 ★★★★☆ · 习题 8
 
 ### 高等代数
 
-- [多项式](../knowledge/math/algebra/polynomials.md) · 难度 ★★☆☆☆ · 习题 4
-- [行列式](../knowledge/math/algebra/determinant.md) · 难度 ★★☆☆☆ · 习题 4
-- [线性方程组与矩阵](../knowledge/math/algebra/linear-systems.md) · 难度 ★★☆☆☆ · 习题 4
-- [线性空间](../knowledge/math/algebra/linear-space.md) · 难度 ★★★☆☆ · 习题 4
-- [线性变换](../knowledge/math/algebra/linear-transformation.md) · 难度 ★★★☆☆ · 习题 4
-- [特征值、特征向量与 Jordan 标准形](../knowledge/math/algebra/eigenvalues-jordan.md) · 难度 ★★★★☆ · 习题 4
-- [欧氏空间与内积](../knowledge/math/algebra/euclidean-space.md) · 难度 ★★★☆☆ · 习题 4
-- [二次型](../knowledge/math/algebra/quadratic-forms.md) · 难度 ★★★☆☆ · 习题 4
+- [多项式](../knowledge/math/algebra/polynomials.md) · 难度 ★★☆☆☆ · 习题 8
+- [行列式](../knowledge/math/algebra/determinant.md) · 难度 ★★☆☆☆ · 习题 8
+- [线性方程组与矩阵](../knowledge/math/algebra/linear-systems.md) · 难度 ★★☆☆☆ · 习题 8
+- [线性空间](../knowledge/math/algebra/linear-space.md) · 难度 ★★★☆☆ · 习题 8
+- [线性变换](../knowledge/math/algebra/linear-transformation.md) · 难度 ★★★☆☆ · 习题 8
+- [特征值、特征向量与 Jordan 标准形](../knowledge/math/algebra/eigenvalues-jordan.md) · 难度 ★★★★☆ · 习题 8
+- [欧氏空间与内积](../knowledge/math/algebra/euclidean-space.md) · 难度 ★★★☆☆ · 习题 8
+- [二次型](../knowledge/math/algebra/quadratic-forms.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 抽象代数
 
-- [群的基本概念](../knowledge/math/abstract-algebra/groups.md) · 难度 ★★☆☆☆ · 习题 4
-- [子群、陪集与 Lagrange 定理](../knowledge/math/abstract-algebra/subgroups-cosets.md) · 难度 ★★☆☆☆ · 习题 4
-- [正规子群与商群](../knowledge/math/abstract-algebra/normal-subgroups-quotient.md) · 难度 ★★★☆☆ · 习题 4
-- [群同态与群作用](../knowledge/math/abstract-algebra/group-homomorphisms.md) · 难度 ★★★☆☆ · 习题 4
-- [环、理想与商环](../knowledge/math/abstract-algebra/rings-ideals.md) · 难度 ★★★☆☆ · 习题 4
-- [整环、唯一分解整环与主理想整环](../knowledge/math/abstract-algebra/ufd-pid.md) · 难度 ★★★★☆ · 习题 4
-- [域扩张](../knowledge/math/abstract-algebra/fields-extensions.md) · 难度 ★★★★☆ · 习题 4
-- [Galois 理论初步](../knowledge/math/abstract-algebra/galois-theory.md) · 难度 ★★★★★ · 习题 4
+- [群的基本概念](../knowledge/math/abstract-algebra/groups.md) · 难度 ★★☆☆☆ · 习题 8
+- [子群、陪集与 Lagrange 定理](../knowledge/math/abstract-algebra/subgroups-cosets.md) · 难度 ★★☆☆☆ · 习题 8
+- [正规子群与商群](../knowledge/math/abstract-algebra/normal-subgroups-quotient.md) · 难度 ★★★☆☆ · 习题 8
+- [群同态与群作用](../knowledge/math/abstract-algebra/group-homomorphisms.md) · 难度 ★★★☆☆ · 习题 8
+- [环、理想与商环](../knowledge/math/abstract-algebra/rings-ideals.md) · 难度 ★★★☆☆ · 习题 8
+- [整环、唯一分解整环与主理想整环](../knowledge/math/abstract-algebra/ufd-pid.md) · 难度 ★★★★☆ · 习题 8
+- [域扩张](../knowledge/math/abstract-algebra/fields-extensions.md) · 难度 ★★★★☆ · 习题 8
+- [Galois 理论初步](../knowledge/math/abstract-algebra/galois-theory.md) · 难度 ★★★★★ · 习题 8
 
 ### 复变函数
 
-- [复数与复变函数](../knowledge/math/complex-analysis/complex-numbers.md) · 难度 ★★☆☆☆ · 习题 3
-- [解析函数与 Cauchy–Riemann 方程](../knowledge/math/complex-analysis/analytic-functions.md) · 难度 ★★☆☆☆ · 习题 3
-- [复积分与 Cauchy 积分定理](../knowledge/math/complex-analysis/complex-integration.md) · 难度 ★★★☆☆ · 习题 3
-- [幂级数、Taylor 与 Laurent 展开](../knowledge/math/complex-analysis/complex-series.md) · 难度 ★★★☆☆ · 习题 3
-- [留数及其应用](../knowledge/math/complex-analysis/residues.md) · 难度 ★★★☆☆ · 习题 3
-- [共形映射](../knowledge/math/complex-analysis/conformal-mapping.md) · 难度 ★★★☆☆ · 习题 3
-- [解析延拓与多值函数](../knowledge/math/complex-analysis/analytic-continuation.md) · 难度 ★★★★☆ · 习题 3
+- [复数与复变函数](../knowledge/math/complex-analysis/complex-numbers.md) · 难度 ★★☆☆☆ · 习题 8
+- [解析函数与 Cauchy–Riemann 方程](../knowledge/math/complex-analysis/analytic-functions.md) · 难度 ★★☆☆☆ · 习题 8
+- [复积分与 Cauchy 积分定理](../knowledge/math/complex-analysis/complex-integration.md) · 难度 ★★★☆☆ · 习题 8
+- [幂级数、Taylor 与 Laurent 展开](../knowledge/math/complex-analysis/complex-series.md) · 难度 ★★★☆☆ · 习题 8
+- [留数及其应用](../knowledge/math/complex-analysis/residues.md) · 难度 ★★★☆☆ · 习题 8
+- [共形映射](../knowledge/math/complex-analysis/conformal-mapping.md) · 难度 ★★★☆☆ · 习题 8
+- [解析延拓与多值函数](../knowledge/math/complex-analysis/analytic-continuation.md) · 难度 ★★★★☆ · 习题 8
 
 ### 概率论与数理统计
 
-- [概率空间与事件](../knowledge/math/probability/probability-space.md) · 难度 ★★☆☆☆ · 习题 5
-- [随机变量与分布函数](../knowledge/math/probability/random-variables.md) · 难度 ★★☆☆☆ · 习题 5
-- [数学期望与方差](../knowledge/math/probability/expectation-variance.md) · 难度 ★★☆☆☆ · 习题 5
-- [多维随机变量与独立性](../knowledge/math/probability/multivariate-random-variables.md) · 难度 ★★★☆☆ · 习题 5
-- [大数定律与中心极限定理](../knowledge/math/probability/limit-theorems.md) · 难度 ★★★★☆ · 习题 5
-- [样本与抽样分布](../knowledge/math/probability/sampling-distribution.md) · 难度 ★★★☆☆ · 习题 5
-- [点估计与区间估计](../knowledge/math/probability/parameter-estimation.md) · 难度 ★★★★☆ · 习题 5
-- [假设检验](../knowledge/math/probability/hypothesis-testing.md) · 难度 ★★★★☆ · 习题 5
-- [回归分析初步](../knowledge/math/probability/regression.md) · 难度 ★★★☆☆ · 习题 5
+- [概率空间与事件](../knowledge/math/probability/probability-space.md) · 难度 ★★☆☆☆ · 习题 8
+- [随机变量与分布函数](../knowledge/math/probability/random-variables.md) · 难度 ★★☆☆☆ · 习题 8
+- [数学期望与方差](../knowledge/math/probability/expectation-variance.md) · 难度 ★★☆☆☆ · 习题 8
+- [多维随机变量与独立性](../knowledge/math/probability/multivariate-random-variables.md) · 难度 ★★★☆☆ · 习题 8
+- [大数定律与中心极限定理](../knowledge/math/probability/limit-theorems.md) · 难度 ★★★★☆ · 习题 8
+- [样本与抽样分布](../knowledge/math/probability/sampling-distribution.md) · 难度 ★★★☆☆ · 习题 8
+- [点估计与区间估计](../knowledge/math/probability/parameter-estimation.md) · 难度 ★★★★☆ · 习题 8
+- [假设检验](../knowledge/math/probability/hypothesis-testing.md) · 难度 ★★★★☆ · 习题 8
+- [回归分析初步](../knowledge/math/probability/regression.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 实变函数
 
-- [集合、映射与基数](../knowledge/math/real-analysis/sets-cardinality.md) · 难度 ★★☆☆☆ · 习题 4
-- [Lebesgue 测度与外测度](../knowledge/math/real-analysis/measure.md) · 难度 ★★★☆☆ · 习题 4
-- [可测函数](../knowledge/math/real-analysis/measurable-functions.md) · 难度 ★★★☆☆ · 习题 4
-- [Lebesgue 积分](../knowledge/math/real-analysis/lebesgue-integral.md) · 难度 ★★★★☆ · 习题 4
-- [收敛定理](../knowledge/math/real-analysis/convergence-theorems.md) · 难度 ★★★★☆ · 习题 4
-- [$L^p$ 空间](../knowledge/math/real-analysis/lp-spaces.md) · 难度 ★★★★☆ · 习题 5
-- [微分与 Lebesgue 微分定理](../knowledge/math/real-analysis/differentiation.md) · 难度 ★★★★☆ · 习题 4
-- [乘积测度与 Fubini 定理](../knowledge/math/real-analysis/product-fubini.md) · 难度 ★★★★☆ · 习题 4
-- [符号测度与 Radon–Nikodym 定理](../knowledge/math/real-analysis/signed-measure.md) · 难度 ★★★★★ · 习题 4
+- [集合、映射与基数](../knowledge/math/real-analysis/sets-cardinality.md) · 难度 ★★☆☆☆ · 习题 8
+- [Lebesgue 测度与外测度](../knowledge/math/real-analysis/measure.md) · 难度 ★★★☆☆ · 习题 8
+- [可测函数](../knowledge/math/real-analysis/measurable-functions.md) · 难度 ★★★☆☆ · 习题 8
+- [Lebesgue 积分](../knowledge/math/real-analysis/lebesgue-integral.md) · 难度 ★★★★☆ · 习题 8
+- [收敛定理](../knowledge/math/real-analysis/convergence-theorems.md) · 难度 ★★★★☆ · 习题 8
+- [$L^p$ 空间](../knowledge/math/real-analysis/lp-spaces.md) · 难度 ★★★★☆ · 习题 8
+- [微分与 Lebesgue 微分定理](../knowledge/math/real-analysis/differentiation.md) · 难度 ★★★★☆ · 习题 8
+- [乘积测度与 Fubini 定理](../knowledge/math/real-analysis/product-fubini.md) · 难度 ★★★★☆ · 习题 8
+- [符号测度与 Radon–Nikodym 定理](../knowledge/math/real-analysis/signed-measure.md) · 难度 ★★★★★ · 习题 8
 
 ### 解析几何
 
@@ -311,88 +311,88 @@
 
 ### 力学
 
-- [质点运动学](../knowledge/physics/mechanics/kinematics.md) · 难度 ★★☆☆☆ · 习题 4
-- [牛顿运动定律](../knowledge/physics/mechanics/newton-laws.md) · 难度 ★★☆☆☆ · 习题 4
-- [动量与角动量](../knowledge/physics/mechanics/momentum.md) · 难度 ★★☆☆☆ · 习题 4
-- [功、能量与保守力](../knowledge/physics/mechanics/work-energy.md) · 难度 ★★☆☆☆ · 习题 4
-- [刚体定轴转动](../knowledge/physics/mechanics/rigid-body.md) · 难度 ★★★☆☆ · 习题 4
-- [振动与简谐运动](../knowledge/physics/mechanics/oscillations.md) · 难度 ★★★☆☆ · 习题 4
-- [机械波](../knowledge/physics/mechanics/waves.md) · 难度 ★★★☆☆ · 习题 4
-- [流体力学初步](../knowledge/physics/mechanics/fluids.md) · 难度 ★★★☆☆ · 习题 4
+- [质点运动学](../knowledge/physics/mechanics/kinematics.md) · 难度 ★★☆☆☆ · 习题 8
+- [牛顿运动定律](../knowledge/physics/mechanics/newton-laws.md) · 难度 ★★☆☆☆ · 习题 8
+- [动量与角动量](../knowledge/physics/mechanics/momentum.md) · 难度 ★★☆☆☆ · 习题 8
+- [功、能量与保守力](../knowledge/physics/mechanics/work-energy.md) · 难度 ★★☆☆☆ · 习题 8
+- [刚体定轴转动](../knowledge/physics/mechanics/rigid-body.md) · 难度 ★★★☆☆ · 习题 8
+- [振动与简谐运动](../knowledge/physics/mechanics/oscillations.md) · 难度 ★★★☆☆ · 习题 8
+- [机械波](../knowledge/physics/mechanics/waves.md) · 难度 ★★★☆☆ · 习题 8
+- [流体力学初步](../knowledge/physics/mechanics/fluids.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 热学
 
-- [温度、状态方程与理想气体](../knowledge/physics/thermology/temperature-state.md) · 难度 ★★☆☆☆ · 习题 5
-- [气体分子动理论与压强温度](../knowledge/physics/thermology/kinetic-theory.md) · 难度 ★★★☆☆ · 习题 5
-- [热力学第一定律](../knowledge/physics/thermology/first-law.md) · 难度 ★★☆☆☆ · 习题 5
-- [热力学第二定律与熵](../knowledge/physics/thermology/second-law.md) · 难度 ★★★☆☆ · 习题 5
-- [典型热力学过程与循环](../knowledge/physics/thermology/processes.md) · 难度 ★★★☆☆ · 习题 5
-- [相变与相平衡](../knowledge/physics/thermology/phase-transition.md) · 难度 ★★★☆☆ · 习题 5
-- [输运现象](../knowledge/physics/thermology/transport.md) · 难度 ★★★★☆ · 习题 5
+- [温度、状态方程与理想气体](../knowledge/physics/thermology/temperature-state.md) · 难度 ★★☆☆☆ · 习题 8
+- [气体分子动理论与压强温度](../knowledge/physics/thermology/kinetic-theory.md) · 难度 ★★★☆☆ · 习题 8
+- [热力学第一定律](../knowledge/physics/thermology/first-law.md) · 难度 ★★☆☆☆ · 习题 8
+- [热力学第二定律与熵](../knowledge/physics/thermology/second-law.md) · 难度 ★★★☆☆ · 习题 8
+- [典型热力学过程与循环](../knowledge/physics/thermology/processes.md) · 难度 ★★★☆☆ · 习题 8
+- [相变与相平衡](../knowledge/physics/thermology/phase-transition.md) · 难度 ★★★☆☆ · 习题 8
+- [输运现象](../knowledge/physics/thermology/transport.md) · 难度 ★★★★☆ · 习题 8
 
 ### 电磁学
 
-- [静电场与库仑定律](../knowledge/physics/electromagnetism/electrostatic-field.md) · 难度 ★★☆☆☆ · 习题 5
-- [高斯定理及其应用](../knowledge/physics/electromagnetism/gauss-law.md) · 难度 ★★★☆☆ · 习题 5
-- [导体与电介质中的静电场](../knowledge/physics/electromagnetism/conductors-dielectrics.md) · 难度 ★★★☆☆ · 习题 5
-- [稳恒电流与电路](../knowledge/physics/electromagnetism/current-circuits.md) · 难度 ★★★☆☆ · 习题 5
-- [稳恒磁场与安培定律](../knowledge/physics/electromagnetism/magnetic-field.md) · 难度 ★★★☆☆ · 习题 5
-- [磁介质与磁场](../knowledge/physics/electromagnetism/magnetic-media.md) · 难度 ★★★☆☆ · 习题 5
-- [电磁感应与暂态过程](../knowledge/physics/electromagnetism/electromagnetic-induction.md) · 难度 ★★★☆☆ · 习题 5
-- [麦克斯韦方程组与电磁波](../knowledge/physics/electromagnetism/maxwell-equations.md) · 难度 ★★★★☆ · 习题 5
+- [静电场与库仑定律](../knowledge/physics/electromagnetism/electrostatic-field.md) · 难度 ★★☆☆☆ · 习题 8
+- [高斯定理及其应用](../knowledge/physics/electromagnetism/gauss-law.md) · 难度 ★★★☆☆ · 习题 8
+- [导体与电介质中的静电场](../knowledge/physics/electromagnetism/conductors-dielectrics.md) · 难度 ★★★☆☆ · 习题 8
+- [稳恒电流与电路](../knowledge/physics/electromagnetism/current-circuits.md) · 难度 ★★★☆☆ · 习题 8
+- [稳恒磁场与安培定律](../knowledge/physics/electromagnetism/magnetic-field.md) · 难度 ★★★☆☆ · 习题 8
+- [磁介质与磁场](../knowledge/physics/electromagnetism/magnetic-media.md) · 难度 ★★★☆☆ · 习题 8
+- [电磁感应与暂态过程](../knowledge/physics/electromagnetism/electromagnetic-induction.md) · 难度 ★★★☆☆ · 习题 8
+- [麦克斯韦方程组与电磁波](../knowledge/physics/electromagnetism/maxwell-equations.md) · 难度 ★★★★☆ · 习题 8
 
 ### 光学
 
-- [几何光学](../knowledge/physics/optics/geometric-optics.md) · 难度 ★★☆☆☆ · 习题 5
-- [波动光学：干涉](../knowledge/physics/optics/interference.md) · 难度 ★★★☆☆ · 习题 5
-- [波动光学：衍射](../knowledge/physics/optics/diffraction.md) · 难度 ★★★☆☆ · 习题 5
-- [偏振与双折射](../knowledge/physics/optics/polarization.md) · 难度 ★★★☆☆ · 习题 5
-- [色散、吸收与散射](../knowledge/physics/optics/dispersion-absorption.md) · 难度 ★★★☆☆ · 习题 5
-- [激光与量子光学初步](../knowledge/physics/optics/laser-quantum-optics.md) · 难度 ★★★★☆ · 习题 5
+- [几何光学](../knowledge/physics/optics/geometric-optics.md) · 难度 ★★☆☆☆ · 习题 8
+- [波动光学：干涉](../knowledge/physics/optics/interference.md) · 难度 ★★★☆☆ · 习题 8
+- [波动光学：衍射](../knowledge/physics/optics/diffraction.md) · 难度 ★★★☆☆ · 习题 8
+- [偏振与双折射](../knowledge/physics/optics/polarization.md) · 难度 ★★★☆☆ · 习题 8
+- [色散、吸收与散射](../knowledge/physics/optics/dispersion-absorption.md) · 难度 ★★★☆☆ · 习题 8
+- [激光与量子光学初步](../knowledge/physics/optics/laser-quantum-optics.md) · 难度 ★★★★☆ · 习题 8
 
 ### 理论力学
 
-- [拉格朗日力学](../knowledge/physics/theoretical-mechanics/lagrangian-mechanics.md) · 难度 ★★★☆☆ · 习题 3
-- [变分原理与最小作用量](../knowledge/physics/theoretical-mechanics/variational-principles.md) · 难度 ★★★★☆ · 习题 3
-- [中心力场与开普勒问题](../knowledge/physics/theoretical-mechanics/central-force.md) · 难度 ★★★☆☆ · 习题 3
-- [哈密顿正则方程](../knowledge/physics/theoretical-mechanics/hamilton-equations.md) · 难度 ★★★☆☆ · 习题 3
-- [正则变换与泊松括号](../knowledge/physics/theoretical-mechanics/canonical-transformations.md) · 难度 ★★★★☆ · 习题 3
-- [刚体动力学](../knowledge/physics/theoretical-mechanics/rigid-body-dynamics.md) · 难度 ★★★★☆ · 习题 3
-- [小振动与简正模](../knowledge/physics/theoretical-mechanics/small-oscillations.md) · 难度 ★★★★☆ · 习题 3
-- [哈密顿–雅可比方程](../knowledge/physics/theoretical-mechanics/hamilton-jacobi.md) · 难度 ★★★★★ · 习题 3
+- [拉格朗日力学](../knowledge/physics/theoretical-mechanics/lagrangian-mechanics.md) · 难度 ★★★☆☆ · 习题 8
+- [变分原理与最小作用量](../knowledge/physics/theoretical-mechanics/variational-principles.md) · 难度 ★★★★☆ · 习题 8
+- [中心力场与开普勒问题](../knowledge/physics/theoretical-mechanics/central-force.md) · 难度 ★★★☆☆ · 习题 8
+- [哈密顿正则方程](../knowledge/physics/theoretical-mechanics/hamilton-equations.md) · 难度 ★★★☆☆ · 习题 8
+- [正则变换与泊松括号](../knowledge/physics/theoretical-mechanics/canonical-transformations.md) · 难度 ★★★★☆ · 习题 8
+- [刚体动力学](../knowledge/physics/theoretical-mechanics/rigid-body-dynamics.md) · 难度 ★★★★☆ · 习题 8
+- [小振动与简正模](../knowledge/physics/theoretical-mechanics/small-oscillations.md) · 难度 ★★★★☆ · 习题 8
+- [哈密顿–雅可比方程](../knowledge/physics/theoretical-mechanics/hamilton-jacobi.md) · 难度 ★★★★★ · 习题 8
 
 ### 电动力学
 
-- [矢量分析与场论基础](../knowledge/physics/electrodynamics/vector-calculus.md) · 难度 ★★☆☆☆ · 习题 3
-- [静电边值问题](../knowledge/physics/electrodynamics/electrostatic-bv.md) · 难度 ★★★★☆ · 习题 4
-- [静磁边值问题与磁矢势](../knowledge/physics/electrodynamics/magnetostatic-bv.md) · 难度 ★★★★☆ · 习题 3
-- [电磁波的传播](../knowledge/physics/electrodynamics/electromagnetic-waves.md) · 难度 ★★★★☆ · 习题 4
-- [电磁辐射](../knowledge/physics/electrodynamics/radiation.md) · 难度 ★★★★☆ · 习题 3
-- [狭义相对论与相对论电动力学](../knowledge/physics/electrodynamics/relativity-em.md) · 难度 ★★★★★ · 习题 3
-- [经典场论与电磁场拉格朗日量](../knowledge/physics/electrodynamics/field-lagrangian.md) · 难度 ★★★★★ · 习题 3
+- [矢量分析与场论基础](../knowledge/physics/electrodynamics/vector-calculus.md) · 难度 ★★☆☆☆ · 习题 8
+- [静电边值问题](../knowledge/physics/electrodynamics/electrostatic-bv.md) · 难度 ★★★★☆ · 习题 8
+- [静磁边值问题与磁矢势](../knowledge/physics/electrodynamics/magnetostatic-bv.md) · 难度 ★★★★☆ · 习题 8
+- [电磁波的传播](../knowledge/physics/electrodynamics/electromagnetic-waves.md) · 难度 ★★★★☆ · 习题 8
+- [电磁辐射](../knowledge/physics/electrodynamics/radiation.md) · 难度 ★★★★☆ · 习题 8
+- [狭义相对论与相对论电动力学](../knowledge/physics/electrodynamics/relativity-em.md) · 难度 ★★★★★ · 习题 8
+- [经典场论与电磁场拉格朗日量](../knowledge/physics/electrodynamics/field-lagrangian.md) · 难度 ★★★★★ · 习题 8
 
 ### 量子力学
 
-- [波函数与 Schrödinger 方程](../knowledge/physics/quantum-mechanics/wave-function.md) · 难度 ★★★☆☆ · 习题 5
-- [算符、态与表象](../knowledge/physics/quantum-mechanics/operators.md) · 难度 ★★★☆☆ · 习题 5
-- [一维势问题](../knowledge/physics/quantum-mechanics/one-dim-potentials.md) · 难度 ★★★☆☆ · 习题 5
-- [角动量与氢原子](../knowledge/physics/quantum-mechanics/angular-momentum.md) · 难度 ★★★★☆ · 习题 5
-- [自旋与 Pauli 方程](../knowledge/physics/quantum-mechanics/spin.md) · 难度 ★★★★☆ · 习题 5
-- [定态微扰论](../knowledge/physics/quantum-mechanics/perturbation.md) · 难度 ★★★★☆ · 习题 5
-- [变分法与 WKB 近似](../knowledge/physics/quantum-mechanics/variational-wkb.md) · 难度 ★★★★☆ · 习题 5
-- [散射理论初步](../knowledge/physics/quantum-mechanics/scattering.md) · 难度 ★★★★★ · 习题 5
-- [全同粒子与多体初步](../knowledge/physics/quantum-mechanics/identical-particles.md) · 难度 ★★★★☆ · 习题 5
+- [波函数与 Schrödinger 方程](../knowledge/physics/quantum-mechanics/wave-function.md) · 难度 ★★★☆☆ · 习题 8
+- [算符、态与表象](../knowledge/physics/quantum-mechanics/operators.md) · 难度 ★★★☆☆ · 习题 8
+- [一维势问题](../knowledge/physics/quantum-mechanics/one-dim-potentials.md) · 难度 ★★★☆☆ · 习题 8
+- [角动量与氢原子](../knowledge/physics/quantum-mechanics/angular-momentum.md) · 难度 ★★★★☆ · 习题 8
+- [自旋与 Pauli 方程](../knowledge/physics/quantum-mechanics/spin.md) · 难度 ★★★★☆ · 习题 8
+- [定态微扰论](../knowledge/physics/quantum-mechanics/perturbation.md) · 难度 ★★★★☆ · 习题 8
+- [变分法与 WKB 近似](../knowledge/physics/quantum-mechanics/variational-wkb.md) · 难度 ★★★★☆ · 习题 8
+- [散射理论初步](../knowledge/physics/quantum-mechanics/scattering.md) · 难度 ★★★★★ · 习题 8
+- [全同粒子与多体初步](../knowledge/physics/quantum-mechanics/identical-particles.md) · 难度 ★★★★☆ · 习题 8
 
 ### 热力学与统计物理
 
-- [热力学定律回顾与基本方程](../knowledge/physics/statistical-mechanics/thermo-laws.md) · 难度 ★★★☆☆ · 习题 5
-- [热力学势、平衡判据与稳定性](../knowledge/physics/statistical-mechanics/thermo-potentials.md) · 难度 ★★★★☆ · 习题 5
-- [相平衡与临界现象](../knowledge/physics/statistical-mechanics/phase-equilibrium.md) · 难度 ★★★★☆ · 习题 5
-- [统计物理基础与微正则系综](../knowledge/physics/statistical-mechanics/statistical-foundations.md) · 难度 ★★★★☆ · 习题 5
-- [正则系综与巨正则系综](../knowledge/physics/statistical-mechanics/canonical-grand.md) · 难度 ★★★★☆ · 习题 5
-- [量子统计：玻色与费米分布](../knowledge/physics/statistical-mechanics/quantum-statistics.md) · 难度 ★★★★☆ · 习题 5
-- [相变与临界现象](../knowledge/physics/statistical-mechanics/phase-transitions-critical.md) · 难度 ★★★★★ · 习题 5
-- [非平衡统计初步](../knowledge/physics/statistical-mechanics/kinetic-non-equilibrium.md) · 难度 ★★★★★ · 习题 5
+- [热力学定律回顾与基本方程](../knowledge/physics/statistical-mechanics/thermo-laws.md) · 难度 ★★★☆☆ · 习题 8
+- [热力学势、平衡判据与稳定性](../knowledge/physics/statistical-mechanics/thermo-potentials.md) · 难度 ★★★★☆ · 习题 8
+- [相平衡与临界现象](../knowledge/physics/statistical-mechanics/phase-equilibrium.md) · 难度 ★★★★☆ · 习题 8
+- [统计物理基础与微正则系综](../knowledge/physics/statistical-mechanics/statistical-foundations.md) · 难度 ★★★★☆ · 习题 8
+- [正则系综与巨正则系综](../knowledge/physics/statistical-mechanics/canonical-grand.md) · 难度 ★★★★☆ · 习题 8
+- [量子统计：玻色与费米分布](../knowledge/physics/statistical-mechanics/quantum-statistics.md) · 难度 ★★★★☆ · 习题 8
+- [相变与临界现象](../knowledge/physics/statistical-mechanics/phase-transitions-critical.md) · 难度 ★★★★★ · 习题 8
+- [非平衡统计初步](../knowledge/physics/statistical-mechanics/kinetic-non-equilibrium.md) · 难度 ★★★★★ · 习题 8
 
 ### 原子物理学
 
@@ -558,52 +558,52 @@
 
 ### 无机化学
 
-- [原子结构与周期律](../knowledge/chemistry/inorganic/atomic-structure.md) · 难度 ★★☆☆☆ · 习题 4
-- [分子结构与化学键](../knowledge/chemistry/inorganic/molecular-structure.md) · 难度 ★★★☆☆ · 习题 4
-- [晶体结构与固体化学](../knowledge/chemistry/inorganic/crystal-structure.md) · 难度 ★★★☆☆ · 习题 4
-- [酸碱理论与沉淀溶解平衡](../knowledge/chemistry/inorganic/acids-bases.md) · 难度 ★★☆☆☆ · 习题 4
-- [氧化还原与电化学基础](../knowledge/chemistry/inorganic/redox.md) · 难度 ★★★☆☆ · 习题 4
-- [配位化学基础](../knowledge/chemistry/inorganic/coordination.md) · 难度 ★★★☆☆ · 习题 4
-- [主族元素化学](../knowledge/chemistry/inorganic/main-group-elements.md) · 难度 ★★★☆☆ · 习题 4
-- [过渡金属元素化学](../knowledge/chemistry/inorganic/transition-metals.md) · 难度 ★★★☆☆ · 习题 5
-- [核化学与生物无机简介](../knowledge/chemistry/inorganic/nuclear-bioinorganic.md) · 难度 ★★★☆☆ · 习题 4
+- [原子结构与周期律](../knowledge/chemistry/inorganic/atomic-structure.md) · 难度 ★★☆☆☆ · 习题 8
+- [分子结构与化学键](../knowledge/chemistry/inorganic/molecular-structure.md) · 难度 ★★★☆☆ · 习题 8
+- [晶体结构与固体化学](../knowledge/chemistry/inorganic/crystal-structure.md) · 难度 ★★★☆☆ · 习题 8
+- [酸碱理论与沉淀溶解平衡](../knowledge/chemistry/inorganic/acids-bases.md) · 难度 ★★☆☆☆ · 习题 8
+- [氧化还原与电化学基础](../knowledge/chemistry/inorganic/redox.md) · 难度 ★★★☆☆ · 习题 8
+- [配位化学基础](../knowledge/chemistry/inorganic/coordination.md) · 难度 ★★★☆☆ · 习题 8
+- [主族元素化学](../knowledge/chemistry/inorganic/main-group-elements.md) · 难度 ★★★☆☆ · 习题 8
+- [过渡金属元素化学](../knowledge/chemistry/inorganic/transition-metals.md) · 难度 ★★★☆☆ · 习题 8
+- [核化学与生物无机简介](../knowledge/chemistry/inorganic/nuclear-bioinorganic.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 有机化学
 
-- [烷烃与立体化学基础](../knowledge/chemistry/organic/alkanes-stereochemistry.md) · 难度 ★★☆☆☆ · 习题 5
-- [烯烃与炔烃](../knowledge/chemistry/organic/alkenes-alkynes.md) · 难度 ★★☆☆☆ · 习题 5
-- [芳香烃与芳香性](../knowledge/chemistry/organic/aromatic-hydrocarbons.md) · 难度 ★★★☆☆ · 习题 5
-- [卤代烃与亲核取代、消除](../knowledge/chemistry/organic/haloalkanes.md) · 难度 ★★★☆☆ · 习题 5
-- [醇、酚与醚](../knowledge/chemistry/organic/alcohols-phenols-ethers.md) · 难度 ★★★☆☆ · 习题 5
-- [醛、酮与羧酸衍生物](../knowledge/chemistry/organic/carbonyl-compounds.md) · 难度 ★★★☆☆ · 习题 5
-- [胺与含氮化合物](../knowledge/chemistry/organic/amines.md) · 难度 ★★★☆☆ · 习题 5
-- [有机波谱学](../knowledge/chemistry/organic/spectroscopy.md) · 难度 ★★★☆☆ · 习题 5
-- [周环反应](../knowledge/chemistry/organic/pericyclic-reactions.md) · 难度 ★★★★☆ · 习题 5
-- [糖、氨基酸与生物大分子](../knowledge/chemistry/organic/biomolecules.md) · 难度 ★★★☆☆ · 习题 5
+- [烷烃与立体化学基础](../knowledge/chemistry/organic/alkanes-stereochemistry.md) · 难度 ★★☆☆☆ · 习题 8
+- [烯烃与炔烃](../knowledge/chemistry/organic/alkenes-alkynes.md) · 难度 ★★☆☆☆ · 习题 8
+- [芳香烃与芳香性](../knowledge/chemistry/organic/aromatic-hydrocarbons.md) · 难度 ★★★☆☆ · 习题 8
+- [卤代烃与亲核取代、消除](../knowledge/chemistry/organic/haloalkanes.md) · 难度 ★★★☆☆ · 习题 8
+- [醇、酚与醚](../knowledge/chemistry/organic/alcohols-phenols-ethers.md) · 难度 ★★★☆☆ · 习题 8
+- [醛、酮与羧酸衍生物](../knowledge/chemistry/organic/carbonyl-compounds.md) · 难度 ★★★☆☆ · 习题 8
+- [胺与含氮化合物](../knowledge/chemistry/organic/amines.md) · 难度 ★★★☆☆ · 习题 8
+- [有机波谱学](../knowledge/chemistry/organic/spectroscopy.md) · 难度 ★★★☆☆ · 习题 8
+- [周环反应](../knowledge/chemistry/organic/pericyclic-reactions.md) · 难度 ★★★★☆ · 习题 8
+- [糖、氨基酸与生物大分子](../knowledge/chemistry/organic/biomolecules.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 分析化学
 
-- [误差分析与数据处理](../knowledge/chemistry/analytical/error-data.md) · 难度 ★★☆☆☆ · 习题 5
-- [酸碱滴定](../knowledge/chemistry/analytical/acid-base-titration.md) · 难度 ★★★☆☆ · 习题 5
-- [配位、氧化还原与沉淀滴定](../knowledge/chemistry/analytical/complex-redox-precipitation-titration.md) · 难度 ★★★☆☆ · 习题 5
-- [重量分析](../knowledge/chemistry/analytical/gravimetric.md) · 难度 ★★★☆☆ · 习题 5
-- [电化学分析](../knowledge/chemistry/analytical/electroanalytical.md) · 难度 ★★★☆☆ · 习题 5
-- [光谱分析](../knowledge/chemistry/analytical/optical-analysis.md) · 难度 ★★★☆☆ · 习题 5
-- [色谱与质谱](../knowledge/chemistry/analytical/chromatography-mass.md) · 难度 ★★★☆☆ · 习题 5
-- [样品前处理与分离富集](../knowledge/chemistry/analytical/sample-prep.md) · 难度 ★★★☆☆ · 习题 5
+- [误差分析与数据处理](../knowledge/chemistry/analytical/error-data.md) · 难度 ★★☆☆☆ · 习题 8
+- [酸碱滴定](../knowledge/chemistry/analytical/acid-base-titration.md) · 难度 ★★★☆☆ · 习题 8
+- [配位、氧化还原与沉淀滴定](../knowledge/chemistry/analytical/complex-redox-precipitation-titration.md) · 难度 ★★★☆☆ · 习题 8
+- [重量分析](../knowledge/chemistry/analytical/gravimetric.md) · 难度 ★★★☆☆ · 习题 8
+- [电化学分析](../knowledge/chemistry/analytical/electroanalytical.md) · 难度 ★★★☆☆ · 习题 8
+- [光谱分析](../knowledge/chemistry/analytical/optical-analysis.md) · 难度 ★★★☆☆ · 习题 8
+- [色谱与质谱](../knowledge/chemistry/analytical/chromatography-mass.md) · 难度 ★★★☆☆ · 习题 8
+- [样品前处理与分离富集](../knowledge/chemistry/analytical/sample-prep.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 物理化学
 
-- [热力学第一定律与热化学](../knowledge/chemistry/physical-chem/thermo-first.md) · 难度 ★★☆☆☆ · 习题 5
-- [热力学第二定律与熵](../knowledge/chemistry/physical-chem/thermo-second.md) · 难度 ★★★☆☆ · 习题 5
-- [多组分系统与溶液热力学](../knowledge/chemistry/physical-chem/solution-thermo.md) · 难度 ★★★☆☆ · 习题 5
-- [化学平衡](../knowledge/chemistry/physical-chem/chemical-equilibrium.md) · 难度 ★★★☆☆ · 习题 5
-- [相平衡与相图](../knowledge/chemistry/physical-chem/phase-equilibrium.md) · 难度 ★★★☆☆ · 习题 5
-- [电化学](../knowledge/chemistry/physical-chem/electrochemistry.md) · 难度 ★★★☆☆ · 习题 5
-- [界面现象与胶体化学](../knowledge/chemistry/physical-chem/surface-colloid.md) · 难度 ★★★☆☆ · 习题 5
-- [化学动力学](../knowledge/chemistry/physical-chem/kinetics.md) · 难度 ★★★☆☆ · 习题 5
-- [催化与动力学理论](../knowledge/chemistry/physical-chem/catalysis.md) · 难度 ★★★★☆ · 习题 5
-- [量子化学与统计热力学基础](../knowledge/chemistry/physical-chem/quantum-statistical-chem.md) · 难度 ★★★★☆ · 习题 5
+- [热力学第一定律与热化学](../knowledge/chemistry/physical-chem/thermo-first.md) · 难度 ★★☆☆☆ · 习题 8
+- [热力学第二定律与熵](../knowledge/chemistry/physical-chem/thermo-second.md) · 难度 ★★★☆☆ · 习题 8
+- [多组分系统与溶液热力学](../knowledge/chemistry/physical-chem/solution-thermo.md) · 难度 ★★★☆☆ · 习题 8
+- [化学平衡](../knowledge/chemistry/physical-chem/chemical-equilibrium.md) · 难度 ★★★☆☆ · 习题 8
+- [相平衡与相图](../knowledge/chemistry/physical-chem/phase-equilibrium.md) · 难度 ★★★☆☆ · 习题 8
+- [电化学](../knowledge/chemistry/physical-chem/electrochemistry.md) · 难度 ★★★☆☆ · 习题 8
+- [界面现象与胶体化学](../knowledge/chemistry/physical-chem/surface-colloid.md) · 难度 ★★★☆☆ · 习题 8
+- [化学动力学](../knowledge/chemistry/physical-chem/kinetics.md) · 难度 ★★★☆☆ · 习题 8
+- [催化与动力学理论](../knowledge/chemistry/physical-chem/catalysis.md) · 难度 ★★★★☆ · 习题 8
+- [量子化学与统计热力学基础](../knowledge/chemistry/physical-chem/quantum-statistical-chem.md) · 难度 ★★★★☆ · 习题 8
 
 ### 普通化学
 
@@ -750,49 +750,49 @@
 
 ### 计算机组成原理
 
-- [计算机系统概述与性能指标](../knowledge/cs/computer-organization/overview.md) · 难度 ★☆☆☆☆ · 习题 4
-- [数据表示与运算](../knowledge/cs/computer-organization/data-representation.md) · 难度 ★★☆☆☆ · 习题 5
-- [存储系统与 Cache](../knowledge/cs/computer-organization/memory-system.md) · 难度 ★★★☆☆ · 习题 5
-- [指令系统](../knowledge/cs/computer-organization/instruction-set.md) · 难度 ★★☆☆☆ · 习题 4
-- [数据通路与控制器](../knowledge/cs/computer-organization/cpu-datapath.md) · 难度 ★★★☆☆ · 习题 5
-- [流水线与指令级并行](../knowledge/cs/computer-organization/pipeline.md) · 难度 ★★★★☆ · 习题 5
-- [总线与输入输出系统](../knowledge/cs/computer-organization/bus-io.md) · 难度 ★★★☆☆ · 习题 5
-- [并行体系结构与多核](../knowledge/cs/computer-organization/multiprocessor.md) · 难度 ★★★★☆ · 习题 5
+- [计算机系统概述与性能指标](../knowledge/cs/computer-organization/overview.md) · 难度 ★☆☆☆☆ · 习题 8
+- [数据表示与运算](../knowledge/cs/computer-organization/data-representation.md) · 难度 ★★☆☆☆ · 习题 8
+- [存储系统与 Cache](../knowledge/cs/computer-organization/memory-system.md) · 难度 ★★★☆☆ · 习题 8
+- [指令系统](../knowledge/cs/computer-organization/instruction-set.md) · 难度 ★★☆☆☆ · 习题 8
+- [数据通路与控制器](../knowledge/cs/computer-organization/cpu-datapath.md) · 难度 ★★★☆☆ · 习题 8
+- [流水线与指令级并行](../knowledge/cs/computer-organization/pipeline.md) · 难度 ★★★★☆ · 习题 8
+- [总线与输入输出系统](../knowledge/cs/computer-organization/bus-io.md) · 难度 ★★★☆☆ · 习题 8
+- [并行体系结构与多核](../knowledge/cs/computer-organization/multiprocessor.md) · 难度 ★★★★☆ · 习题 8
 
 ### 数据结构
 
-- [算法与复杂度分析](../knowledge/cs/data-structures/complexity.md) · 难度 ★★☆☆☆ · 习题 5
-- [线性表](../knowledge/cs/data-structures/linear-lists.md) · 难度 ★☆☆☆☆ · 习题 5
-- [栈与队列](../knowledge/cs/data-structures/stacks-queues.md) · 难度 ★☆☆☆☆ · 习题 5
-- [树与二叉树](../knowledge/cs/data-structures/trees.md) · 难度 ★★☆☆☆ · 习题 5
-- [堆与优先队列](../knowledge/cs/data-structures/heaps.md) · 难度 ★★☆☆☆ · 习题 5
-- [图与图算法](../knowledge/cs/data-structures/graphs.md) · 难度 ★★★☆☆ · 习题 5
-- [查找与平衡树](../knowledge/cs/data-structures/searching.md) · 难度 ★★★☆☆ · 习题 5
-- [散列表](../knowledge/cs/data-structures/hash.md) · 难度 ★★★☆☆ · 习题 5
-- [排序算法](../knowledge/cs/data-structures/sorting.md) · 难度 ★★★☆☆ · 习题 5
-- [高级数据结构](../knowledge/cs/data-structures/advanced-structures.md) · 难度 ★★★★☆ · 习题 5
+- [算法与复杂度分析](../knowledge/cs/data-structures/complexity.md) · 难度 ★★☆☆☆ · 习题 8
+- [线性表](../knowledge/cs/data-structures/linear-lists.md) · 难度 ★☆☆☆☆ · 习题 8
+- [栈与队列](../knowledge/cs/data-structures/stacks-queues.md) · 难度 ★☆☆☆☆ · 习题 8
+- [树与二叉树](../knowledge/cs/data-structures/trees.md) · 难度 ★★☆☆☆ · 习题 8
+- [堆与优先队列](../knowledge/cs/data-structures/heaps.md) · 难度 ★★☆☆☆ · 习题 8
+- [图与图算法](../knowledge/cs/data-structures/graphs.md) · 难度 ★★★☆☆ · 习题 8
+- [查找与平衡树](../knowledge/cs/data-structures/searching.md) · 难度 ★★★☆☆ · 习题 8
+- [散列表](../knowledge/cs/data-structures/hash.md) · 难度 ★★★☆☆ · 习题 8
+- [排序算法](../knowledge/cs/data-structures/sorting.md) · 难度 ★★★☆☆ · 习题 8
+- [高级数据结构](../knowledge/cs/data-structures/advanced-structures.md) · 难度 ★★★★☆ · 习题 8
 
 ### 计算机网络
 
-- [网络体系结构与参考模型](../knowledge/cs/networks/architecture.md) · 难度 ★★☆☆☆ · 习题 4
-- [物理层](../knowledge/cs/networks/physical-layer.md) · 难度 ★★☆☆☆ · 习题 4
-- [数据链路层](../knowledge/cs/networks/data-link-layer.md) · 难度 ★★★☆☆ · 习题 5
-- [网络层](../knowledge/cs/networks/network-layer.md) · 难度 ★★★☆☆ · 习题 5
-- [传输层](../knowledge/cs/networks/transport-layer.md) · 难度 ★★★☆☆ · 习题 5
-- [应用层](../knowledge/cs/networks/application-layer.md) · 难度 ★★☆☆☆ · 习题 4
-- [网络安全基础](../knowledge/cs/networks/network-security.md) · 难度 ★★★☆☆ · 习题 5
+- [网络体系结构与参考模型](../knowledge/cs/networks/architecture.md) · 难度 ★★☆☆☆ · 习题 8
+- [物理层](../knowledge/cs/networks/physical-layer.md) · 难度 ★★☆☆☆ · 习题 8
+- [数据链路层](../knowledge/cs/networks/data-link-layer.md) · 难度 ★★★☆☆ · 习题 8
+- [网络层](../knowledge/cs/networks/network-layer.md) · 难度 ★★★☆☆ · 习题 8
+- [传输层](../knowledge/cs/networks/transport-layer.md) · 难度 ★★★☆☆ · 习题 8
+- [应用层](../knowledge/cs/networks/application-layer.md) · 难度 ★★☆☆☆ · 习题 8
+- [网络安全基础](../knowledge/cs/networks/network-security.md) · 难度 ★★★☆☆ · 习题 8
 
 ### 操作系统
 
-- [操作系统概述与体系结构](../knowledge/cs/operating-systems/overview.md) · 难度 ★☆☆☆☆ · 习题 4
-- [进程与线程](../knowledge/cs/operating-systems/processes.md) · 难度 ★★☆☆☆ · 习题 5
-- [处理机调度](../knowledge/cs/operating-systems/scheduling.md) · 难度 ★★☆☆☆ · 习题 5
-- [同步、互斥与死锁](../knowledge/cs/operating-systems/synchronization.md) · 难度 ★★★★☆ · 习题 5
-- [内存管理](../knowledge/cs/operating-systems/memory-management.md) · 难度 ★★★☆☆ · 习题 5
-- [虚拟内存](../knowledge/cs/operating-systems/virtual-memory.md) · 难度 ★★★★☆ · 习题 5
-- [文件系统](../knowledge/cs/operating-systems/file-system.md) · 难度 ★★★☆☆ · 习题 5
-- [I/O 管理与设备](../knowledge/cs/operating-systems/io-management.md) · 难度 ★★★☆☆ · 习题 4
-- [虚拟化与操作系统安全](../knowledge/cs/operating-systems/virtualization-security.md) · 难度 ★★★★☆ · 习题 5
+- [操作系统概述与体系结构](../knowledge/cs/operating-systems/overview.md) · 难度 ★☆☆☆☆ · 习题 8
+- [进程与线程](../knowledge/cs/operating-systems/processes.md) · 难度 ★★☆☆☆ · 习题 8
+- [处理机调度](../knowledge/cs/operating-systems/scheduling.md) · 难度 ★★☆☆☆ · 习题 8
+- [同步、互斥与死锁](../knowledge/cs/operating-systems/synchronization.md) · 难度 ★★★★☆ · 习题 8
+- [内存管理](../knowledge/cs/operating-systems/memory-management.md) · 难度 ★★★☆☆ · 习题 8
+- [虚拟内存](../knowledge/cs/operating-systems/virtual-memory.md) · 难度 ★★★★☆ · 习题 8
+- [文件系统](../knowledge/cs/operating-systems/file-system.md) · 难度 ★★★☆☆ · 习题 8
+- [I/O 管理与设备](../knowledge/cs/operating-systems/io-management.md) · 难度 ★★★☆☆ · 习题 8
+- [虚拟化与操作系统安全](../knowledge/cs/operating-systems/virtualization-security.md) · 难度 ★★★★☆ · 习题 8
 
 ### 离散数学
 

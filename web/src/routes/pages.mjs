@@ -63,13 +63,24 @@ router.get(/^\/node\/(.+)$/, requireAuth, (req, res) => {
 });
 
 router.get('/practice', requireAuth, (req, res) => {
-  const { subjects, courses } = getKnowledge();
+  const { subjects, courses, nodes } = getKnowledge();
+  // 供输入框做「按标题选节点」的联想：只列有习题的节点
+  const nodeOptions = nodes
+    .filter((n) => !n.stub && n.exerciseCount > 0)
+    .map((n) => ({ id: n.id, title: n.title, count: n.exerciseCount }))
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const nodeMap = {};
+  for (const n of nodeOptions) if (!nodeMap[n.title]) nodeMap[n.title] = n.id;
   res.render('practice', {
     title: '练习',
     subjects,
     courses,
+    nodeOptions,
+    nodeMap,
     presetNode: req.query.node || '',
     presetSubject: req.query.subject || '',
+    presetType: req.query.type || '',
+    presetCount: req.query.count || '5',
   });
 });
 

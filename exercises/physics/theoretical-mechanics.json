@@ -302,5 +302,500 @@
     "answer": "令 $\\psi\\sim e^{iS/\\hbar}$ 代入 Schrödinger 方程，$\\hbar\\to0$ 时振幅项可忽略，得到 $\\partial S/\\partial t+H=0$；可积性指能找到足够多独立、对易的守恒量使系统可用作用量–角变量描述",
     "hint": "把 $\\psi=Ae^{iS/\\hbar}$ 代入含时 Schrödinger 方程，比较实部/虚部中量级最高项。",
     "explanation": "把 $\\psi=A\\,e^{iS/\\hbar}$ 代入 Schrödinger 方程 $i\\hbar\\partial_t\\psi=\\hat H\\psi$，实部最高阶给出 $\\partial_tS+H(q,\\partial_qS)=0$，正是 H–J 方程；$\\hbar$ 阶项给出传播方程。因此 $S$ 是经典作用量、$e^{iS/\\hbar}$ 是波动相位，H–J 方程为“几何光学极限”，解释光学与力学的对应。可积性指存在 $s$ 个独立且泊松括号两两为零的运动积分（或 H–J 方程可完全分离变量），此时用作用量–角变量可把运动描述为准周期运动；不可积系统（如三体问题一般情形）无此全局描述，可能出现混沌。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#4",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $f(q,p,t)$ 是力学量，$H$ 为哈密顿量。下列条件中能保证 $f$ 为运动积分的是：",
+    "options": [
+      "A. $f$ 不显含时间，且 $\\{f,H\\}=0$",
+      "B. $\\{f,H\\}=0$，但 $\\partial f/\\partial t\\ne0$",
+      "C. $\\{f,H\\}$ 等于一个非零常数",
+      "D. $f$ 只依赖于坐标 $q$"
+    ],
+    "answer": "A",
+    "hint": "运动方程 $\\dot f=\\partial f/\\partial t+\\{f,H\\}$，两项必须同时为零。",
+    "explanation": "由泊松括号形式的运动方程 $\\mathrm df/\\mathrm dt=\\partial f/\\partial t+\\{f,H\\}$，要 $f$ 守恒必须 $\\partial f/\\partial t=0$ 且 $\\{f,H\\}=0$，A 对。B 只满足第二项，显含时间仍会使 $f$ 变化；C 中括号非零，$\\dot f\\ne0$；D 与守恒性无关。注意括号为零但显含时间的量不是运动积分，这是常见陷阱。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#5",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "单自由度系统满足基本泊松括号 $\\{q,p\\}=1$。由泊松括号的莱布尼茨性，$\\{q^2,p^2\\}$ 等于：",
+    "options": [
+      "A. $2qp$",
+      "B. $4qp$",
+      "C. $0$",
+      "D. $2p^2$"
+    ],
+    "answer": "B",
+    "hint": "先算 $\\{q,p^2\\}=2p\\{q,p\\}=2p$，再算 $\\{q^2,p^2\\}=q\\{q,p^2\\}+\\{q,p^2\\}q$。",
+    "explanation": "$\\{q,p^2\\}=2p\\{q,p\\}=2p$；由莱布尼茨性 $\\{q^2,p^2\\}=q\\{q,p^2\\}+\\{q,p^2\\}q=4qp$，B 对。A 漏了因子 2，C 误以为平方后括号为零，D 量纲与结构都不对。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#6",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单自由度系统取第一类生成函数 $F_1(q,Q)=qQ$。求新变量 $(Q,P)$ 与原变量 $(q,p)$ 的关系，验证辛条件，并说明该变换的几何意义。",
+    "options": [],
+    "answer": "$Q=p$，$P=-q$；$\\{Q,P\\}_{q,p}=1$；这是相空间中绕原点旋转 $90^\\circ$（$q\\to p$、$p\\to-q$）的线性正则变换",
+    "hint": "$p=\\partial F_1/\\partial q$，$P=-\\partial F_1/\\partial Q$；辛条件为 $\\{Q,P\\}_{q,p}=1$。",
+    "explanation": "由 $p=\\partial F_1/\\partial q=Q$、$P=-\\partial F_1/\\partial Q=-q$，得 $Q=p$、$P=-q$。算泊松括号：$\\partial Q/\\partial q=0$，$\\partial Q/\\partial p=1$，$\\partial P/\\partial q=-1$，$\\partial P/\\partial p=0$，故 $\\{Q,P\\}=0\\cdot0-1\\cdot(-1)=1$，是正则变换。用矩阵写 $(Q,P)^{\\mathsf T}=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}(q,p)^{\\mathsf T}$，即相空间旋转 $90^\\circ$。由于 $H(q,p)$ 换成 $H(P,-Q)$ 后正则方程形式不变，这类变换可用于把哈密顿量变成更方便的形式。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#7",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设 $F_2(q,P,t)$ 生成正则变换 $(q,p)\\to(Q,P)$。证明它满足辛条件 $\\{Q,P\\}_{q,p}=1$，并说明为什么哈密顿方程在新变量下形式不变。",
+    "options": [],
+    "answer": "证明见解析：由 $dQ\\wedge dP=dq\\wedge dp$ 得 $\\{Q,P\\}=1$，保辛性保证 $\\dot Q=\\{Q,H\\}$、$\\dot P=\\{P,H\\}$ 形式不变",
+    "hint": "把 $F_2$ 记为 $f(q,P)$，则 $p=f_q$、$Q=f_P$；比较 $dQ\\wedge dP$ 与 $dq\\wedge dp$ 在基 $dq\\wedge dP$ 下的系数。",
+    "explanation": "记 $f=F_2$。关系为 $p=f_q$、$Q=f_P$（下标表示偏导）。在 $(q,P)$ 变量下：$dQ=f_{Pq}dq+f_{PP}dP$，$dp=f_{qq}dq+f_{qP}dP$，于是 $dQ\\wedge dP=f_{Pq}\\,dq\\wedge dP$，而 $dq\\wedge dp=dq\\wedge(f_{qq}dq+f_{qP}dP)=f_{qP}\\,dq\\wedge dP$。由于二阶偏导连续、$f_{Pq}=f_{qP}$，故 $dQ\\wedge dP=dq\\wedge dp$。二维情形下这一等式等价于 $\\{Q,P\\}_{q,p}=1$，即变换保辛。保辛意味着 $\\dot Q=\\{Q,H\\}$ 与 $\\dot P=\\{P,H\\}$ 中括号的结构不变（$H$ 作为标量函数直接换变量），故正则方程形式不变；这正是“正则”一词的含义。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/canonical-transformations#8",
+    "node": "physics/theoretical-mechanics/canonical-transformations",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一维谐振子 $H=\\dfrac{p^2}{2m}+\\dfrac12m\\omega^2q^2$。定义作用量变量 $J=\\oint p\\,\\mathrm dq$（沿相轨道一周）。求 $J$ 与能量 $E$ 的关系，并利用 $\\nu=\\partial H/\\partial J$ 求振动频率。",
+    "options": [],
+    "answer": "$J=\\dfrac{2\\pi E}{\\omega}$，$H=\\dfrac{\\omega J}{2\\pi}$，$\\nu=\\dfrac{\\omega}{2\\pi}$",
+    "hint": "相轨迹 $\\dfrac{q^2}{2E/(m\\omega^2)}+\\dfrac{p^2}{2mE}=1$ 是椭圆，$\\oint p\\,\\mathrm dq$ 等于其面积。",
+    "explanation": "由能量守恒，相轨迹为半轴 $a=\\sqrt{2E/(m\\omega^2)}$、$b=\\sqrt{2mE}$ 的椭圆，$J=\\pi ab=\\pi\\sqrt{4E^2/\\omega^2}=2\\pi E/\\omega$。反解得 $H=\\omega J/(2\\pi)$，对 $J$ 求导得 $\\nu=\\omega/(2\\pi)$，正好是振动频率（每秒次数）。若把 $J$ 定义为 $\\frac1{2\\pi}\\oint p\\,\\mathrm dq$，则 $H=\\omega J$、$\\nu=\\omega$（圆频率），两种约定只差 $2\\pi$，答题时须声明。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#4",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某小行星绕太阳运行的椭圆轨道半长轴是地球轨道半长轴的 4 倍。按开普勒第三定律，它的公转周期约为：",
+    "options": [
+      "A. 4 年",
+      "B. 8 年",
+      "C. 16 年",
+      "D. 64 年"
+    ],
+    "answer": "B",
+    "hint": "$T^2\\propto a^3$，即 $T\\propto a^{3/2}$。",
+    "explanation": "对 $V=-k/r$ 的束缚轨道，$T^2=\\dfrac{4\\pi^2}{GM}a^3$，故 $T\\propto a^{3/2}$。$a$ 变为 4 倍时 $T=4^{3/2}=8$ 年，B 对。A 误用线性关系，C 误用平方，D 误用立方。注意该定律只对中心 $1/r$ 引力场（行星绕日、卫星绕地且忽略其他天体）成立。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#5",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“在任意中心力场中，角动量都守恒，质点都做平面运动，因此轨道一定是闭合的。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "平面运动与闭合轨道是两件事；想想 Bertrand 定理。",
+    "explanation": "中心力对力心的力矩为零，角动量守恒，运动确在垂直于 $\\mathbf L$ 的平面内，这部分正确。但轨道是否闭合取决于势的具体形式与能量：一般中心力场中径向周期与角向周期不可通约，轨道会进动而不闭合（如水星近日点进动）。Bertrand 定理指出，只有 $V=-k/r$ 与 $V=\\frac12kr^2$ 两种势能保证所有有界轨道闭合。开普勒椭圆之所以闭合，还依赖于额外的 Runge–Lenz 矢量守恒。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#6",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "质量 $\\mu$ 的粒子在势 $V(r)=-k/r$（$k>0$）中运动，角动量为 $L$。写出有效势，求圆轨道半径 $r_0$，证明该圆轨道稳定，并求径向小振动的角频率。",
+    "options": [],
+    "answer": "$V_{\\mathrm{eff}}=-k/r+L^2/(2\\mu r^2)$，$r_0=L^2/(\\mu k)$，$V_{\\mathrm{eff}}''(r_0)=k/r_0^3>0$（稳定），径向角频率 $\\omega_r=\\sqrt{k/(\\mu r_0^3)}$，恰等于轨道角速度",
+    "hint": "圆轨道条件 $V_{\\mathrm{eff}}'(r_0)=0$；稳定性看 $V_{\\mathrm{eff}}''(r_0)$；小振动频率 $\\omega_r=\\sqrt{V_{\\mathrm{eff}}''(r_0)/\\mu}$。",
+    "explanation": "有效势 $V_{\\mathrm{eff}}(r)=-k/r+L^2/(2\\mu r^2)$。$V_{\\mathrm{eff}}'=k/r^2-L^2/(\\mu r^3)=0$ 给出 $r_0=L^2/(\\mu k)$。二阶导 $V_{\\mathrm{eff}}''=-2k/r^3+3L^2/(\\mu r^4)$，代入 $L^2=\\mu k r_0$ 得 $V_{\\mathrm{eff}}''(r_0)=-2k/r_0^3+3k/r_0^3=k/r_0^3>0$，故为稳定圆轨道。径向小振动角频率 $\\omega_r=\\sqrt{V_{\\mathrm{eff}}''(r_0)/\\mu}=\\sqrt{k/(\\mu r_0^3)}$；而轨道角速度 $\\omega_\\varphi=L/(\\mu r_0^2)=\\sqrt{k/(\\mu r_0^3)}$，二者相等，所以微扰后轨道仍闭合（椭圆），这正是 $1/r$ 势的特殊之处。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#7",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于库仑斥力场 $V(r)=+k/r$（$k>0$）中能量 $E>0$ 的散射轨道，下列说法正确的是：",
+    "options": [
+      "A. 轨道是椭圆，力心在一个焦点上",
+      "B. 轨道是双曲线，力心位于被经过的那一支的凸侧焦点上",
+      "C. 轨道是抛物线，力心在焦点上",
+      "D. 斥力场中角动量不守恒，轨道不是平面曲线"
+    ],
+    "answer": "B",
+    "hint": "与引力情形同样由 Binet 方程得圆锥曲线，但偏心率与力心位置不同；$E>0$ 对应 $e>1$。",
+    "explanation": "由 Binet 方程 $u''+u=-\\mu f(1/u)/L^2$，对 $f=+k/r^2$（斥力）得 $u=A\\cos\\varphi+B$ 形式，轨道仍是双曲线（$E>0$ 时 $e>1$）。但与引力不同，被经过的一支弯向远离力心的一侧，力心位于该支的凸侧焦点上；入射与出射渐近线之间的夹角给出散射角。C 只在 $E=0$ 时成立，D 错：中心力下角动量必守恒、轨道必为平面曲线。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#4",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对于 $N$ 个自由度的完整保守系统，用哈密顿正则方程描述时，相空间的维数和一阶微分方程的数目分别为：",
+    "options": [
+      "A. $N$ 与 $N$",
+      "B. $2N$ 与 $2N$",
+      "C. $2N$ 与 $N$",
+      "D. $N$ 与 $2N$"
+    ],
+    "answer": "B",
+    "hint": "正则变量是 $(q_1,\\dots,q_N,p_1,\\dots,p_N)$，每个变量对应一个一阶方程。",
+    "explanation": "哈密顿框架以 $2N$ 个正则变量 $(q_i,p_i)$ 为独立坐标，相空间是 $2N$ 维的；正则方程 $\\dot q_i=\\partial H/\\partial p_i$、$\\dot p_i=-\\partial H/\\partial q_i$ 共 $2N$ 个一阶方程。这比 $N$ 个二阶拉格朗日方程多一倍方程数，但全是一阶的，几何上对应相空间中的流，便于讨论守恒量与稳定性。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#5",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "若哈密顿量 $H(q,p)$ 不显含时间，则下列结论正确的是：",
+    "options": [
+      "A. 系统的总机械能 $T+V$ 一定守恒",
+      "B. $H$ 是运动常数（$\\mathrm dH/\\mathrm dt=0$）",
+      "C. 所有广义动量都守恒",
+      "D. 系统一定做周期运动"
+    ],
+    "answer": "B",
+    "hint": "$\\mathrm dH/\\mathrm dt=\\partial H/\\partial t$，而 $H$ 是否等于 $T+V$ 是另一回事。",
+    "explanation": "由 $\\mathrm dH/\\mathrm dt=\\partial H/\\partial t$，$H$ 不显含时间则 $H$ 守恒，B 对。但 $H$ 不一定等于 $T+V$：带电粒子在磁场中 $H=(\\mathbf p-q\\mathbf A)^2/(2m)+q\\varphi$，含矢势；在非定常约束或时间依赖的坐标变换下 $H$ 也不是机械能，故 A 不一定成立。广义动量守恒要求对应坐标为循环坐标，C 错；$H$ 守恒只说明相点在等能面上运动，不保证周期性，D 错。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#6",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "平面极坐标下，粒子在中心势 $V(r)$ 中的拉格朗日量为 $L=\\frac12m(\\dot r^2+r^2\\dot\\theta^2)-V(r)$。求共轭动量 $p_r$、$p_\\theta$ 与哈密顿量 $H$，指出循环坐标及对应的守恒量。",
+    "options": [],
+    "answer": "$p_r=m\\dot r$，$p_\\theta=mr^2\\dot\\theta$，$H=\\dfrac{p_r^2}{2m}+\\dfrac{p_\\theta^2}{2mr^2}+V(r)$；$\\theta$ 为循环坐标，$p_\\theta$ 守恒（即角动量）",
+    "hint": "$H=\\sum p_i\\dot q_i-L$，并用 $p_i$ 消去 $\\dot q_i$；$L$ 不显含 $\\theta$ 意味着 $\\theta$ 循环。",
+    "explanation": "$p_r=\\partial L/\\partial\\dot r=m\\dot r$，$p_\\theta=\\partial L/\\partial\\dot\\theta=mr^2\\dot\\theta$。$H=p_r\\dot r+p_\\theta\\dot\\theta-L=\\frac{p_r^2}{2m}+\\frac{p_\\theta^2}{2mr^2}+V(r)$。因 $\\partial H/\\partial\\theta=0$，$\\theta$ 是循环坐标，正则方程给出 $\\dot p_\\theta=0$，即 $mr^2\\dot\\theta$ 守恒——正是角动量。注意 $p_\\theta$ 是角动量而非线动量，这是广义动量与“$mv$”不同的典型例子。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#7",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一维谐振子 $H=\\dfrac{p^2}{2m}+\\dfrac12m\\omega^2q^2=E$。求相轨迹的几何形状、半轴长，并计算相轨迹围成的面积。",
+    "options": [],
+    "answer": "椭圆，半轴 $a=\\sqrt{2E/(m\\omega^2)}$、$b=\\sqrt{2mE}$，面积 $S=2\\pi E/\\omega$",
+    "hint": "把 $H=E$ 化成标准椭圆方程 $\\dfrac{q^2}{a^2}+\\dfrac{p^2}{b^2}=1$，面积 $\\pi ab$。",
+    "explanation": "由 $\\dfrac{q^2}{2E/(m\\omega^2)}+\\dfrac{p^2}{2mE}=1$，得 $a=\\sqrt{2E/(m\\omega^2)}$、$b=\\sqrt{2mE}$。面积 $S=\\pi ab=\\pi\\sqrt{4E^2/\\omega^2}=2\\pi E/\\omega$。该面积就是 $\\oint p\\,\\mathrm dq$，是绝热不变量：当 $\\omega$ 缓慢变化时，$E/\\omega$ 保持不变（作用量守恒），这是经典绝热定理的相空间表述。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-equations#8",
+    "node": "physics/theoretical-mechanics/hamilton-equations",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“哈密顿量 $H$ 总是等于系统的总机械能 $T+V$。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "$H=\\mathbf p\\cdot\\dot{\\mathbf q}-L$；当 $L$ 的速度依赖项不是二次型时会怎样？",
+    "explanation": "$H=\\sum p_i\\dot q_i-L$，只有在势能与速度无关、动能是速度的齐二次型且坐标变换不显含时间时，才有 $H=T+V$。反例：带电粒子在电磁场中 $L=\\frac12m\\dot{\\mathbf r}^2+q\\mathbf A\\cdot\\dot{\\mathbf r}-q\\varphi$，$\\mathbf p=m\\dot{\\mathbf r}+q\\mathbf A$，$H=(\\mathbf p-q\\mathbf A)^2/(2m)+q\\varphi\\ne\\frac12m\\dot{\\mathbf r}^2+q\\varphi$；再如非定常约束下 $H$ 也不等于机械能。$H$ 守恒与 $H$ 等于能量是两个独立命题。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#4",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$N$ 个自由度的系统，Hamilton–Jacobi 方程的“完整积分”中含有几个独立的任意常数？",
+    "options": [
+      "A. $1$ 个",
+      "B. $N$ 个",
+      "C. $N+1$ 个",
+      "D. $2N$ 个"
+    ],
+    "answer": "C",
+    "hint": "其中一个常数可取为整体相加常数，不参与运动方程；真正起作用的是 $N$ 个非平凡常数。",
+    "explanation": "含时 HJ 方程 $\\partial S/\\partial t+H(q,\\partial S/\\partial q,t)=0$ 是一阶偏微分方程，其完整积分含 $N+1$ 个独立常数 $\\alpha_1,\\dots,\\alpha_N$ 与整体相加常数 $C$。$C$ 不影响 $\\partial S/\\partial q$，可略去，$N$ 个 $\\alpha_i$ 取作新动量后系统即被解出。因此“完整积分”通常说含 $N+1$ 个常数（含一个可加常数），C 对。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#5",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“Hamilton–Jacobi 方程的完整积分 $S(q,\\alpha,t)$ 就是系统的能量。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "$S$ 是生成函数（哈密顿主函数），量纲为作用量；能量只是 $\\partial S/\\partial t$ 相关的量。",
+    "explanation": "$S$ 是第二类生成函数，量纲为作用量（$\\mathrm{J\\cdot s}$），它把 $(q,p)$ 变换到常数 $(\\alpha,\\beta)$；由 $H=-\\partial S/\\partial t$，$S$ 的时间导数给出哈密顿量（对保守系统 $S=W(q,\\alpha)-Et$）。因此 $S$ 不是能量，而是一个含 $N+1$ 个常数的“母函数”，对它求偏导才能得到能量、动量与轨道。$W$ 称为哈密顿特征函数，其量纲同样是作用量。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#6",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 3,
+    "type": "short",
+    "question": "在中心力场 $V(r)$ 中，说明为什么 Hamilton–Jacobi 方程可以用 $S=-Et+L_z\\varphi+W_r(r)$ 分离变量，并写出径向部分满足的方程。",
+    "options": [],
+    "answer": "球对称使 $\\varphi$ 为循环坐标、$p_\\varphi=L_z$ 守恒，$S$ 对 $\\varphi$ 线性；径向方程 $\\dfrac{1}{2m}\\left(\\dfrac{\\mathrm dW_r}{\\mathrm dr}\\right)^2+\\dfrac{L_z^2}{2mr^2}+V(r)=E$",
+    "hint": "把 $H=\\frac{1}{2m}(p_r^2+p_\\theta^2/r^2+p_\\varphi^2/(r^2\\sin^2\\theta))+V$ 中的 $p=\\partial S/\\partial q$ 代入，观察哪些变量只以组合形式出现。",
+    "explanation": "中心势与 $\\theta,\\varphi$ 无关，故 $\\varphi$ 是循环坐标，$\\partial S/\\partial\\varphi=L_z$ 为常数，$S$ 中 $\\varphi$ 项只能是 $L_z\\varphi$。由于 $H$ 不显含时间，$S=-Et+\\dots$。把 $p_r=W_r'$、$p_\\varphi=L_z$ 代入 $H=E$，并注意到 $\\theta$ 仍出现，可再引入总角动量平方 $L^2$ 使 $\\theta$ 部分分离（得到 $p_\\theta^2+L_z^2/\\sin^2\\theta=L^2$）。结果径向部分为 $\\dfrac{1}{2m}W_r'^2+\\dfrac{L^2}{2mr^2}+V(r)=E$，即有效势中的一维问题，于是 $W_r=\\int\\sqrt{2m(E-V)-L^2/r^2}\\,\\mathrm dr$。可分离的根源是势的球对称性带来的守恒量。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#7",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一维谐振子 $H=\\dfrac{p^2}{2m}+\\dfrac12m\\omega^2q^2$。用 Hamilton–Jacobi 方程求 $W(q)$ 与运动 $q(t)$（取初始 $q(0)=0$）。",
+    "options": [],
+    "answer": "$W=\\displaystyle\\int\\sqrt{2mE-m^2\\omega^2q^2}\\,\\mathrm dq$，$q(t)=\\sqrt{\\dfrac{2E}{m\\omega^2}}\\sin\\omega t$",
+    "hint": "非含时 HJ 方程 $\\dfrac{1}{2m}(W')^2+\\dfrac12m\\omega^2q^2=E$；解出 $W'$ 后积分，再由 $\\partial S/\\partial E=\\beta$ 定 $q(t)$。",
+    "explanation": "由 $\\dfrac{(W')^2}{2m}+\\dfrac12m\\omega^2q^2=E$ 得 $W'=\\sqrt{2mE-m^2\\omega^2q^2}$，故 $W=\\int\\sqrt{2mE-m^2\\omega^2q^2}\\,\\mathrm dq$。取 $S=W-Et$，由 $\\partial S/\\partial E=\\beta$ 得 $\\displaystyle\\int\\dfrac{m\\,\\mathrm dq}{\\sqrt{2mE-m^2\\omega^2q^2}}=t+\\text{const}$，即 $\\dfrac1\\omega\\arcsin\\!\\left(q\\sqrt{\\dfrac{m\\omega^2}{2E}}\\right)=t+\\text{const}$。取 $q(0)=0$ 并选相位，得 $q(t)=\\sqrt{2E/(m\\omega^2)}\\,\\sin\\omega t$，正是简谐振动。整个过程只用了求积分，体现了 HJ 方法“把动力学化为求积分”的思想。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/hamilton-jacobi#8",
+    "node": "physics/theoretical-mechanics/hamilton-jacobi",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "粒子在均匀重力场中运动，$H=\\dfrac{p^2}{2m}+mgx$。用 Hamilton–Jacobi 方程求哈密顿特征函数 $W(x)$，并由 $\\partial S/\\partial E=\\beta$ 导出 $x(t)$。",
+    "options": [],
+    "answer": "$W=-\\dfrac{2}{3mg}\\sqrt{2m}\\,(E-mgx)^{3/2}$，$x(t)=x_0+v_0t-\\dfrac12gt^2$（等价于 $p=-mgt$）",
+    "hint": "$\\dfrac{(W')^2}{2m}+mgx=E$，积分 $\\int\\sqrt{2m(E-mgx)}\\,\\mathrm dx$；再对 $E$ 求偏导。",
+    "explanation": "由 $W'=\\sqrt{2m(E-mgx)}$ 积分得 $W=-\\dfrac{2}{3mg}\\sqrt{2m}(E-mgx)^{3/2}$。令 $S=W-Et$，条件 $\\partial S/\\partial E=\\beta$ 给出 $-\\sqrt{2m(E-mgx)}/(mg)-t=\\beta$，即 $\\sqrt{2m(E-mgx)}=-mg(t+\\beta)$。注意 $p=\\partial W/\\partial x=\\sqrt{2m(E-mgx)}$，故 $p=-mg(t+\\beta)$；取积分常数使 $t+\\beta=t-t_0$ 得 $p=-mg(t-t_0)$。再由 $\\dot x=p/m$ 积分得 $x=x_0+v_0(t-t_0)-\\frac12g(t-t_0)^2$，即匀加速运动，与牛顿力学一致。HJ 方法把“解微分方程”换成“求积分再求导”，对可分离系统尤其高效。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#4",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两个质点用一根长为 $L$ 的刚性轻杆相连，在水平面内自由运动（杆长不可变，杆可绕任意方向转动）。系统的自由度是：",
+    "options": [
+      "A. 2",
+      "B. 3",
+      "C. 4",
+      "D. 5"
+    ],
+    "answer": "B",
+    "hint": "平面内两个质点共 4 个坐标，刚性杆给出 1 个完整约束。",
+    "explanation": "平面内两个自由质点有 $2\\times2=4$ 个坐标，刚性杆长不变给出一个完整约束 $|\\mathbf r_1-\\mathbf r_2|=L$，故自由度 $4-1=3$。这 3 个自由度可取为质心的两个坐标加杆的方位角。C 忽略了约束，D 把杆当成刚体（三维）处理。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#5",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "长为 $l$ 的单摆悬挂在以恒定加速度 $a$ 沿水平方向做直线运动的车厢内，摆锤质量为 $m$。取摆角 $\\theta$（相对竖直方向、偏向加速度方向为正）为广义坐标。(1) 写出拉格朗日量；(2) 求相对平衡位置 $\\theta_0$；(3) 求小振动周期。",
+    "options": [],
+    "answer": "(1) $L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta-mal\\sin\\theta$（已略去全导数项）；(2) $\\theta_0=-\\arctan(a/g)$；(3) $T=2\\pi\\sqrt{l/\\sqrt{g^2+a^2}}$",
+    "hint": "在惯性系中写出摆球位置 $x=X(t)+l\\sin\\theta$、$y=-l\\cos\\theta$；含 $\\dot X$ 的项可用全导数消去，但会留下等效重力项。",
+    "explanation": "取车厢位置 $X=\\frac12at^2$，摆球 $x=X+l\\sin\\theta$、$y=-l\\cos\\theta$，则 $T=\\frac12m[(at+l\\cos\\theta\\,\\dot\\theta)^2+l^2\\sin^2\\theta\\,\\dot\\theta^2]$，$V=-mgl\\cos\\theta$。展开后 $matl\\cos\\theta\\,\\dot\\theta=\\dfrac{\\mathrm d}{\\mathrm dt}(mal\\,t\\sin\\theta)-mal\\sin\\theta$，略去全导数即得 $L=\\frac12ml^2\\dot\\theta^2+mgl\\cos\\theta-mal\\sin\\theta$。平衡位置满足 $\\partial L/\\partial\\theta=-mgl\\sin\\theta-mal\\cos\\theta=0$，即 $\\tan\\theta_0=-a/g$（摆向加速度的反方向）。把 $L$ 写成 $\\frac12ml^2\\dot\\theta^2+ml\\sqrt{g^2+a^2}\\cos(\\theta-\\theta_0)$，小振动给出 $\\omega^2=\\sqrt{g^2+a^2}/l$，故 $T=2\\pi\\sqrt{l/\\sqrt{g^2+a^2}}$，与“等效重力 $g_{\\mathrm{eff}}=\\sqrt{g^2+a^2}$”的图像一致。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#6",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "电荷为 $q$、质量为 $m$ 的粒子在电磁场中运动，拉格朗日量为 $L=\\frac12m\\mathbf v^2+q\\mathbf A\\cdot\\mathbf v-q\\varphi$（$\\varphi$、$\\mathbf A$ 为标势与矢势）。求共轭动量 $\\mathbf p$ 与哈密顿量 $H$，并说明 $\\mathbf p\\ne m\\mathbf v$ 的含义。",
+    "options": [],
+    "answer": "$\\mathbf p=m\\mathbf v+q\\mathbf A$，$H=\\dfrac{(\\mathbf p-q\\mathbf A)^2}{2m}+q\\varphi$；正则动量含场的贡献，$m\\mathbf v$ 才是机械动量",
+    "hint": "$\\mathbf p=\\partial L/\\partial\\mathbf v$，$H=\\mathbf p\\cdot\\mathbf v-L$，再用 $\\mathbf p$ 消去 $\\mathbf v$。",
+    "explanation": "$\\mathbf p=\\partial L/\\partial\\mathbf v=m\\mathbf v+q\\mathbf A$，所以正则动量不是机械动量 $m\\mathbf v$，而是“机械动量 + 场动量”。$H=\\mathbf p\\cdot\\mathbf v-L=m\\mathbf v^2+q\\mathbf A\\cdot\\mathbf v-\\frac12m\\mathbf v^2-q\\mathbf A\\cdot\\mathbf v+q\\varphi=\\frac12m\\mathbf v^2+q\\varphi$，代入 $\\mathbf v=(\\mathbf p-q\\mathbf A)/m$ 得 $H=(\\mathbf p-q\\mathbf A)^2/(2m)+q\\varphi$。此时 $H$ 仍等于总能量 $\\frac12m\\mathbf v^2+q\\varphi$，但它以正则动量表达时显含矢势；这也说明“$H=T+V$”只在特定条件下成立。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#7",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明：“广义动量 $p_i=\\partial L/\\partial\\dot q_i$ 就是通常意义下的动量 $m\\dot q_i$。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "看看极坐标下的 $p_\\theta$ 与电磁场中的正则动量。",
+    "explanation": "广义动量依赖广义坐标的选取：平面极坐标中 $p_\\theta=\\partial L/\\partial\\dot\\theta=mr^2\\dot\\theta$ 是角动量而不是线动量 $mr\\dot\\theta$；电磁场中 $\\mathbf p=m\\mathbf v+q\\mathbf A$。只有在笛卡尔坐标、势与速度无关时 $p_i=m\\dot q_i$。广义动量的意义在于：与循环坐标共轭的 $p_i$ 守恒，而这个守恒量未必是线动量。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/lagrangian-mechanics#8",
+    "node": "physics/theoretical-mechanics/lagrangian-mechanics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "阻尼振子受阻力 $F=-\\gamma\\dot x$，引入瑞利耗散函数 $\\mathcal F=\\frac12\\gamma\\dot x^2$，拉格朗日方程推广为 $\\dfrac{\\mathrm d}{\\mathrm dt}\\dfrac{\\partial L}{\\partial\\dot x}-\\dfrac{\\partial L}{\\partial x}+\\dfrac{\\partial\\mathcal F}{\\partial\\dot x}=0$。取 $L=\\frac12m\\dot x^2-\\frac12kx^2$，导出运动方程，并说明为什么不能把阻力写进 $V$。",
+    "options": [],
+    "answer": "$m\\ddot x+\\gamma\\dot x+kx=0$；阻力依赖速度，不是保守力，不能由势能 $V(x)$ 的梯度给出",
+    "hint": "$\\partial\\mathcal F/\\partial\\dot x=\\gamma\\dot x$，逐项代入即可。",
+    "explanation": "$\\partial L/\\partial\\dot x=m\\dot x$，$\\dfrac{\\mathrm d}{\\mathrm dt}(m\\dot x)=m\\ddot x$；$\\partial L/\\partial x=-kx$；$\\partial\\mathcal F/\\partial\\dot x=\\gamma\\dot x$。代入得 $m\\ddot x+kx+\\gamma\\dot x=0$，即标准阻尼振动方程。阻力与速度同向反号、沿路径的环路积分不为零，因而不是保守力，无法写成某个 $V(x)$ 的负梯度；耗散函数是处理线性阻尼的一种“广义力”方案，它使机械能单调减少。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#4",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于刚体的惯量张量 $I_{ij}$，下列说法正确的是：",
+    "options": [
+      "A. 它总是对角矩阵，非对角元恒为零",
+      "B. 它是实对称矩阵，总可经正交变换对角化，对角元即主转动惯量",
+      "C. 它与转轴的选择无关，是刚体的标量属性",
+      "D. 三个主转动惯量一定两两相等"
+    ],
+    "answer": "B",
+    "hint": "惯量张量是实对称矩阵，因此可正交对角化；非对角元称为惯量积。",
+    "explanation": "$I_{ij}=\\int\\rho(\\mathbf r)(r^2\\delta_{ij}-x_ix_j)\\,\\mathrm dV$ 是实对称矩阵，故可用正交变换对角化，对角元为主转动惯量、对应主轴，B 对。只有主轴系下非对角元（惯量积）才为零，A 错。转动惯量依赖转轴方向，C 错。三个主惯量一般互不相等（如长方体），D 错；只有球、立方体等高度对称体才相等。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#5",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $m$、边长 $a$ 的均匀正方形薄板。求它绕一条边（板面内）的转动惯量 $J_1$，以及绕通过中心且垂直于板面的轴的转动惯量 $J_2$。",
+    "options": [],
+    "answer": "$J_1=\\dfrac13ma^2$，$J_2=\\dfrac16ma^2$",
+    "hint": "绕中心平行于边的轴 $J_C=\\frac1{12}ma^2$；薄板的垂直轴定理 $J_z=J_x+J_y$。",
+    "explanation": "正方形板绕通过中心、平行于某边的轴：$J_C=\\frac1{12}ma^2$（与均匀细杆同形）。绕一条边用平行轴定理：$J_1=J_C+m(a/2)^2=\\frac1{12}ma^2+\\frac14ma^2=\\frac13ma^2$。绕中心垂直板面的轴，由垂直轴定理 $J_2=J_x+J_y=2\\times\\frac1{12}ma^2=\\frac16ma^2$。易错点：$J_2$ 比 $J_1$ 小，因为质量分布离中心轴更近。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#6",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对称刚体（$I_1=I_2\\ne I_3$）在无力矩情形下自由转动，沿体轴 $\\mathbf e_3$ 的角速度分量为 $\\omega_3$。由欧拉方程证明 $\\omega_3$ 恒定，并求横向分量 $(\\omega_1,\\omega_2)$ 绕 $\\mathbf e_3$ 旋转的角频率。",
+    "options": [],
+    "answer": "$\\omega_3=\\text{const}$，$\\Omega=\\dfrac{(I_3-I_1)\\omega_3}{I_1}$；角速度矢量绕体轴作圆锥运动",
+    "hint": "欧拉方程：$I_1\\dot\\omega_1-(I_2-I_3)\\omega_2\\omega_3=0$ 及循环式；令 $I_1=I_2$ 后看前两式的结构。",
+    "explanation": "欧拉方程第三式为 $I_3\\dot\\omega_3-(I_1-I_2)\\omega_1\\omega_2=0$，因 $I_1=I_2$ 得 $\\dot\\omega_3=0$。前两式化为 $I_1\\dot\\omega_1=(I_1-I_3)\\omega_2\\omega_3=-\\Omega I_1\\omega_2$，$I_1\\dot\\omega_2=(I_3-I_1)\\omega_3\\omega_1=\\Omega I_1\\omega_1$，其中 $\\Omega=(I_3-I_1)\\omega_3/I_1$。于是 $(\\omega_1,\\omega_2)$ 以角频率 $\\Omega$ 匀速旋转，$\\boldsymbol\\omega$ 绕体轴 $\\mathbf e_3$ 描出圆锥——这就是无力矩对称陀螺的“晃动”（章动消失的规则进动）。注意 $\\Omega$ 是相对体轴测得的。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#7",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "对称陀螺绕对称轴以角速度 $\\omega_3$ 高速自转，支点在轴上、质心到支点距离为 $l$，质量为 $M$，横向主惯量为 $I_1$、轴向为 $I_3$。用“快陀螺”近似求稳定进动角速度，并写出该近似成立的条件。",
+    "options": [],
+    "answer": "$\\Omega_p=\\dfrac{Mgl}{I_3\\omega_3}$，条件为 $I_3\\omega_3\\gg\\sqrt{MglI_1}$（自转很快），或 $\\omega_3\\gg\\omega_c=\\dfrac{2\\sqrt{MglI_1}}{I_3}$",
+    "hint": "重力矩 $Mgl\\sin\\theta$ 等于角动量矢量端点的进动速率 $\\Omega_p L\\sin\\theta$，其中 $L\\approx I_3\\omega_3$。",
+    "explanation": "自转很快时角动量近似沿对称轴，$L\\approx I_3\\omega_3$。重力矩大小为 $Mgl\\sin\\theta$（$\\theta$ 为轴与竖直的夹角），它使 $\\mathbf L$ 绕竖直方向进动：$\\left|\\mathrm d\\mathbf L/\\mathrm dt\\right|=\\Omega_pL\\sin\\theta$。令二者相等得 $\\Omega_p=Mgl/(I_3\\omega_3)$，与倾角 $\\theta$ 无关（快陀螺进动匀速）。近似成立要求进动远慢于自转，即 $\\Omega_p\\ll\\omega_3$，等价于 $I_3\\omega_3\\gg\\sqrt{MglI_1}$；自转慢到 $\\omega_3\\sim\\omega_c$ 时必须考虑章动，用完整的拉格朗日陀螺理论。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/rigid-body-dynamics#8",
+    "node": "physics/theoretical-mechanics/rigid-body-dynamics",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：“刚体绕主惯量轴自由转动总是稳定的。”",
+    "options": [],
+    "answer": "错误",
+    "hint": "网球拍绕哪根轴旋转时会翻面？",
+    "explanation": "无力矩自由刚体绕最大主惯量轴和最小主惯量轴转动是稳定的，绕中间主惯量轴转动不稳定（网球拍定理/中间轴定理）：小的扰动会被放大，刚体发生周期性翻转。证明可由欧拉方程在 $\\omega_2\\approx0$ 附近的线性化得到，扰动增长率正比于 $\\sqrt{(I_1-I_2)(I_3-I_2)}$，中间轴时该量为正。因此“主惯量轴”只保证 $\\mathbf L\\parallel\\boldsymbol\\omega$，不保证稳定性。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#4",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于多自由度系统在稳定平衡点附近的小振动，下列说法正确的是：",
+    "options": [
+      "A. 只要势能一阶导数为零，平衡点就是稳定的",
+      "B. 一维情形下需 $V''(q_0)>0$ 才稳定；多维情形需势能二阶矩阵（Hessian）正定",
+      "C. 简正频率与振动振幅有关，振幅越大频率越高",
+      "D. 各简正模之间可以自由交换能量，因为它们是同一系统的振动"
+    ],
+    "answer": "B",
+    "hint": "$V'(q_0)=0$ 只是驻值条件；稳定性由二阶项（Hessian）的符号决定。",
+    "explanation": "平衡点要求 $V'(q_0)=0$，但稳定性取决于二阶项：一维需 $V''(q_0)>0$（势能极小），多维需 Hessian 正定，B 对、A 错。线性小振动的简正频率 $\\omega_i=\\sqrt{\\lambda_i}$ 只由质量矩阵与刚度矩阵决定，与振幅无关（这正是“线性”的含义），C 错。在线性近似下各简正模正交、能量各自守恒，不会互相交换，D 错（能量转移需要非线性耦合）。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#5",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "光滑水平面上有两个质量均为 $m$ 的质点，用劲度系数为 $k$ 的弹簧相连（无其他约束）。求系统的简正频率与简正坐标。",
+    "options": [],
+    "answer": "$\\omega_1=0$（质心平动，零模），$\\omega_2=\\sqrt{2k/m}$（相对振动）；$Q_1=(x_1+x_2)/2$，$Q_2=x_1-x_2$",
+    "hint": "写出 $T=\\frac12m(\\dot x_1^2+\\dot x_2^2)$、$V=\\frac12k(x_2-x_1)^2$，再解 $|K-\\omega^2M|=0$。",
+    "explanation": "$M=\\mathrm{diag}(m,m)$，$K=k\\begin{pmatrix}1&-1\\\\-1&1\\end{pmatrix}$。本征方程 $\\det(K-\\omega^2M)=0$ 给出 $(k-m\\omega^2)^2-k^2=0$，解得 $\\omega^2=0$ 与 $\\omega^2=2k/m$。零模对应 $x_1=x_2$ 的整体平移（质心匀速，无回复力）；另一个模对应相对振动 $x_1=-x_2$，等效为一个约化质量 $m/2$ 连在弹簧上。零模不是“没有运动”，而是能量为零的刚体式平动，这是判断自由度与简并时的重要概念。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#6",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "一维双原子链：质量 $m$ 与 $M$（$m<M$）的原子交替排列，间距 $a$，相邻原子由劲度系数 $\\kappa$ 的弹簧连接。已知色散关系 $\\omega^2=\\kappa\\left(\\dfrac1m+\\dfrac1M\\right)\\pm\\kappa\\sqrt{\\left(\\dfrac1m+\\dfrac1M\\right)^2-\\dfrac{4}{mM}\\sin^2(ka)}$。求 $k=0$ 与 $k=\\pi/(2a)$（布里渊区边界）处的频率，并说明两支的物理含义。",
+    "options": [],
+    "answer": "$k=0$：$\\omega=0$ 与 $\\omega=\\sqrt{2\\kappa\\left(\\frac1m+\\frac1M\\right)}$；$k=\\pi/(2a)$：$\\omega=\\sqrt{2\\kappa/M}$ 与 $\\sqrt{2\\kappa/m}$",
+    "hint": "先代入 $\\sin(ka)=0$ 与 $\\sin(ka)=1$，再对根号内配方成完全平方。",
+    "explanation": "$k=0$ 时 $\\sin(ka)=0$，$\\omega^2=0$ 或 $2\\kappa(1/m+1/M)$。$k=\\pi/(2a)$ 时 $\\sin^2(ka)=1$，根号内为 $(1/m-1/M)^2$，故 $\\omega^2=\\kappa(1/m+1/M)\\pm\\kappa|1/m-1/M|$，即 $2\\kappa/m$ 与 $2\\kappa/M$。低频支（声学支）在 $k\\to0$ 时 $\\omega\\to0$，对应相邻原子同相振动（长波极限为整体弹性波）；高频支（光学支）在 $k=0$ 处频率不为零，对应两子晶格反向振动、质心不动。布里渊区边界处群速度为零，形成驻波。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#7",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两个质量均为 $m$ 的质点分别由劲度系数为 $k$ 的弹簧连接到两侧固定墙上，两质点之间再由劲度系数为 $k$ 的弹簧相连（共三个弹簧，水平一维）。求系统的两个简正频率。",
+    "options": [],
+    "answer": "$\\omega_1=\\sqrt{k/m}$（两质点同向振动），$\\omega_2=\\sqrt{3k/m}$（两质点反向振动）",
+    "hint": "$K=\\begin{pmatrix}2k&-k\\\\-k&2k\\end{pmatrix}$，$M=mI$；同向模中间弹簧不变形，反向模中间弹簧被压缩两倍。",
+    "explanation": "由 $V=\\frac12k x_1^2+\\frac12k x_2^2+\\frac12k(x_1-x_2)^2$ 得 $K=\\begin{pmatrix}2k&-k\\\\-k&2k\\end{pmatrix}$，本征值 $\\lambda=k$ 与 $3k$，故 $\\omega_1=\\sqrt{k/m}$、$\\omega_2=\\sqrt{3k/m}$。对称模 $x_1=x_2$ 中中间弹簧长度不变，每质点只受自己一侧弹簧作用（有效刚度 $k$）；反对称模 $x_1=-x_2$ 中中间弹簧形变为 $2x$，额外提供 $2k$ 的回复力，故刚度变为 $3k$。这类“对称性直接给出简正模”的判断能绕开解行列式。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#4",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 Hamilton 原理 $\\delta\\int_{t_1}^{t_2}L\\,\\mathrm dt=0$ 中，要求端点变分 $\\delta q(t_1)=\\delta q(t_2)=0$。这一条件的作用是：",
+    "options": [
+      "A. 使分部积分产生的边界项消失，从而得到欧拉–拉格朗日方程",
+      "B. 保证拉格朗日量本身守恒",
+      "C. 保证作用量取最小值而不是最大值",
+      "D. 保证系统的能量守恒"
+    ],
+    "answer": "A",
+    "hint": "变分时会出现 $\\left.\\dfrac{\\partial L}{\\partial\\dot q}\\delta q\\right|_{t_1}^{t_2}$ 这样的项。",
+    "explanation": "对 $\\delta S=\\int\\left(\\dfrac{\\partial L}{\\partial q}-\\dfrac{\\mathrm d}{\\mathrm dt}\\dfrac{\\partial L}{\\partial\\dot q}\\right)\\delta q\\,\\mathrm dt+\\left[\\dfrac{\\partial L}{\\partial\\dot q}\\delta q\\right]_{t_1}^{t_2}$ 分部积分后，端点固定（$\\delta q=0$）使边界项消失，才可对任意内部 $\\delta q$ 用变分法基本引理得到 EL 方程，A 对。端点不固定时边界项给出自然边界条件 $\\partial L/\\partial\\dot q=0$，这是另一种问题。B、C、D 与此条件无关：驻值不一定是极小，$L$ 与能量守恒也不由端点条件保证。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#5",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "求平面上连接点 $(0,0)$ 与 $(1,1)$ 的最短曲线。取泛函 $S[y]=\\int_0^1\\sqrt{1+y'^2}\\,\\mathrm dx$，$y(0)=0$、$y(1)=1$。",
+    "options": [],
+    "answer": "$y=x$，长度 $\\sqrt2$",
+    "hint": "$L=\\sqrt{1+y'^2}$ 不显含 $y$，EL 方程化为 $\\dfrac{\\mathrm d}{\\mathrm dx}\\dfrac{y'}{\\sqrt{1+y'^2}}=0$。",
+    "explanation": "EL 方程 $\\dfrac{\\mathrm d}{\\mathrm dx}\\dfrac{\\partial L}{\\partial y'}=0$ 给出 $\\dfrac{y'}{\\sqrt{1+y'^2}}=C$，即 $y'$ 为常数，故 $y=x+C'$；代入端点得 $y=x$，长度为 $\\sqrt2$。几何上这正是两点间线段最短。该例说明变分法把“全局比较”化为“局部 EL 方程”，也提示：$L$ 不显含 $y$ 时共轭“动量”$\\partial L/\\partial y'$ 守恒。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#6",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求使 $S[x]=\\int_0^1\\dot x^2\\,\\mathrm dt$ 取驻值、且满足 $x(0)=0$、$x(1)$ 自由的轨道。",
+    "options": [],
+    "answer": "$x(t)\\equiv0$；自由端给出自然边界条件 $\\dot x(1)=0$",
+    "hint": "端点 $t=1$ 不固定时，边界项不消失，须令 $\\left.\\partial L/\\partial\\dot x\\right|_{t=1}=0$。",
+    "explanation": "EL 方程 $\\dfrac{\\mathrm d}{\\mathrm dt}(2\\dot x)=0$ 得 $\\ddot x=0$，$x=c_1t+c_2$，由 $x(0)=0$ 得 $x=c_1t$。由于 $x(1)$ 自由，变分后边界项为 $\\left[2\\dot x\\,\\delta x\\right]_1$，对任意 $\\delta x(1)$ 必须为零，故自然边界条件 $\\dot x(1)=0$，于是 $c_1=0$，$x\\equiv0$，$S_{\\min}=0$。要点：端点自由时边界条件不是外加的，而是由变分原理“自然”给出；在力学中它对应自由端的动量条件。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#7",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "若拉格朗日量 $L(q,\\dot q)$ 不显含时间 $t$，证明 $E=\\dot q\\,\\dfrac{\\partial L}{\\partial\\dot q}-L$ 沿运动轨道守恒（Beltrami 恒等式）。",
+    "options": [],
+    "answer": "$\\dfrac{\\mathrm dE}{\\mathrm dt}=-\\dfrac{\\partial L}{\\partial t}=0$，故 $E$ 为运动常数",
+    "hint": "直接对 $E$ 求全导数，并代入 EL 方程消去 $\\partial L/\\partial q$。",
+    "explanation": "$\\dfrac{\\mathrm dE}{\\mathrm dt}=\\ddot q\\dfrac{\\partial L}{\\partial\\dot q}+\\dot q\\dfrac{\\mathrm d}{\\mathrm dt}\\dfrac{\\partial L}{\\partial\\dot q}-\\dfrac{\\partial L}{\\partial q}\\dot q-\\dfrac{\\partial L}{\\partial\\dot q}\\ddot q$，前两项与末项中的 $\\ddot q\\,\\partial L/\\partial\\dot q$ 抵消，余 $\\dot q\\left(\\dfrac{\\mathrm d}{\\mathrm dt}\\dfrac{\\partial L}{\\partial\\dot q}-\\dfrac{\\partial L}{\\partial q}\\right)$。由 EL 方程括号为零，故 $\\mathrm dE/\\mathrm dt=-\\partial L/\\partial t=0$。这就是 Noether 定理最简单的情形：时间平移对称性 $\\Rightarrow$ 能量守恒。注意 $E$ 只在 $L$ 不显含时间时守恒，且 $E$ 不一定等于 $T+V$（见哈密顿量相关题目）。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/variational-principles#8",
+    "node": "physics/theoretical-mechanics/variational-principles",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "一根均匀柔性绳两端固定、长度为 $\\ell$，在重力下平衡时重心最低。其形状使 $\\int(y+\\lambda)\\sqrt{1+y'^2}\\,\\mathrm dx$ 取驻值（$\\lambda$ 为长度约束的乘子）。用 Beltrami 恒等式推导悬链线方程。",
+    "options": [],
+    "answer": "$y+\\lambda=c\\cosh\\dfrac{x-x_0}{c}$，即悬链线",
+    "hint": "$f=(y+\\lambda)\\sqrt{1+y'^2}$ 不显含 $x$，故 $f-y'\\dfrac{\\partial f}{\\partial y'}=\\text{const}$。",
+    "explanation": "取 $f=(y+\\lambda)\\sqrt{1+y'^2}$，因 $\\partial f/\\partial x=0$，Beltrami 恒等式给出 $f-y'\\partial f/\\partial y'=C$，即 $\\dfrac{y+\\lambda}{\\sqrt{1+y'^2}}=C\\equiv c$。于是 $1+y'^2=\\left(\\dfrac{y+\\lambda}{c}\\right)^2$，$y'=\\pm\\dfrac{\\sqrt{(y+\\lambda)^2-c^2}}{c}$，分离变量积分得 $\\operatorname{arcosh}\\dfrac{y+\\lambda}{c}=\\pm\\dfrac{x-x_0}{c}$，即 $y+\\lambda=c\\cosh\\dfrac{x-x_0}{c}$。$c$ 与 $x_0$、$\\lambda$ 由两端点与绳长确定。这说明悬链线不是抛物线（小垂度时才近似抛物线），变分法给出的精确解是双曲余弦。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/central-force#8",
+    "node": "physics/theoretical-mechanics/central-force",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某彗星沿椭圆轨道绕太阳运动，轨道偏心率 $e=0.50$，半长轴 $a$。求近日点与远日点的距离，以及两点的速率之比（只需用角动量守恒）。",
+    "options": [],
+    "answer": "$r_p=a(1-e)=0.50a$，$r_a=a(1+e)=1.50a$，$v_p/v_a=(1+e)/(1-e)=3$",
+    "hint": "近日点、远日点处速度与位矢垂直，角动量 $L=\\mu rv$ 守恒；故 $r_pv_p=r_av_a$。",
+    "explanation": "椭圆轨道上 $r=\\frac{p}{1+e\\cos\\varphi}$，近日点（$\\varphi=0$）$r_p=a(1-e)=0.50a$，远日点（$\\varphi=\\pi$）$r_a=a(1+e)=1.50a$。在近日点与远日点速度都垂直于位矢，角动量大小 $L=\\mu rv$ 守恒，故 $v_p/v_a=r_a/r_p=(1+e)/(1-e)=3$。要点：这一结论只依赖角动量守恒（中心力场即可），不需要引力平方反比的具体形式；若再用能量守恒（活力公式 $v^2=GM(2/r-1/a)$）可分别定出 $v_p$、$v_a$ 的绝对值。开普勒第二定律（面积速度 $\\mathrm dA/\\mathrm dt=L/2\\mu$ 为常量）正是角动量守恒的几何表述，因此彗星在近日点跑得最快。"
+  },
+  {
+    "id": "physics/theoretical-mechanics/small-oscillations#8",
+    "node": "physics/theoretical-mechanics/small-oscillations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某弱阻尼振子的品质因数 $Q=50$，固有角频率 $\\omega_0=10\\ \\mathrm{s^{-1}}$。求阻尼系数 $\\gamma$、对数减缩 $\\delta$，以及振幅衰减到初始值一半所需的时间。",
+    "options": [],
+    "answer": "$\\gamma=\\dfrac{\\omega_0}{2Q}=0.10\\ \\mathrm{s^{-1}}$，$\\delta=\\dfrac{\\pi}{Q}=0.063$，$t_{1/2}=\\dfrac{\\ln2}{\\gamma}\\approx6.9\\ \\mathrm s$",
+    "hint": "弱阻尼下 $Q=\\frac{\\omega_0}{2\\gamma}$，振幅按 $\\mathrm e^{-\\gamma t}$ 衰减；对数减缩 $\\delta=\\gamma T_d=\\frac{2\\pi\\gamma}{\\omega_d}\\approx\\frac{\\pi}{Q}$。",
+    "explanation": "由 $Q=\\frac{\\omega_0}{2\\gamma}$ 得 $\\gamma=\\frac{10}{2\\times50}=0.10\\ \\mathrm{s^{-1}}$。弱阻尼下 $\\omega_d=\\sqrt{\\omega_0^2-\\gamma^2}\\approx\\omega_0$，故 $\\delta=\\gamma T_d=\\frac{2\\pi\\gamma}{\\omega_0}=\\frac{\\pi}{Q}=0.0628$（振幅每经一个周期衰减为原来的 $\\mathrm e^{-0.0628}\\approx0.94$）。振幅 $A(t)=A_0\\mathrm e^{-\\gamma t}$，令 $A=A_0/2$ 得 $t_{1/2}=\\frac{\\ln2}{\\gamma}=\\frac{0.693}{0.10}\\approx6.9\\ \\mathrm s$。要点：$Q$ 越大阻尼越弱、衰减越慢（$Q=\\frac12$ 为临界阻尼附近）；$Q$ 同时等于“储能/每弧度耗能”之比，因而在共振曲线上 $Q\\approx\\frac{\\omega_0}{\\Delta\\omega}$（半功率带宽的倒数），$Q=50$ 表示共振峰相对宽度约 $2\\%$。"
   }
 ]

@@ -1,7 +1,20 @@
 <%- include('partials/layout-top') %>
+<div class="page-head">
+  <div>
+    <h1><%= heading %></h1>
+    <p class="muted"><%= message %></p>
+  </div>
+</div>
+
 <section class="panel">
-  <h1><%= heading %></h1>
-  <p class="muted"><%= message %></p>
-  <p><a class="btn" href="/">返回首页</a></p>
+  <div class="empty-hint">
+    <p class="empty-mark" aria-hidden="true">◌</p>
+    <p>这个页面还在施工中。</p>
+    <p class="muted">先把知识节点和题库用起来，其余的慢慢补。</p>
+    <p class="btn-row center">
+      <a class="btn btn-primary" href="/">回首页</a>
+      <a class="btn" href="/practice">去练习</a>
+    </p>
+  </div>
 </section>
 <%- include('partials/layout-bottom') %>

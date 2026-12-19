@@ -68,6 +68,33 @@ ssh -L 3780:127.0.0.1:3780 lpl@libep.top
 # 浏览器 http://127.0.0.1:3780
 ```
 
+## 界面与公式渲染
+
+界面为自绘的单页式多页站点（无前端框架），核心是一套 CSS 设计令牌：
+
+- 颜色 / 圆角 / 阴影 / 间距集中在 `web/public/css/app.css` 顶部的 `:root`，
+  深色模式由 `@media (prefers-color-scheme: dark)` 覆盖同一组变量，无需 JS；
+- 响应式断点 `1060 / 860 / 560px`：两栏首页与节点页在窄屏折叠为单栏，知识树与侧栏目录自动隐藏；
+- 组件化类名：`.panel` 卡片、`.btn`/`.btn-primary`/`.btn-ghost`、`.field` 表单、
+  `.tree-*` 知识树、`.quiz-card` 习题卡、`.node-body` 正文排版、`.toc-*` 目录。
+
+**公式渲染分两条链路**（都在浏览器里看到真正的 KaTeX 排版）：
+
+| 位置 | 链路 | 实现 |
+| --- | --- | --- |
+| 知识节点正文 | 服务端渲染 | `web/src/knowledge.mjs` 的 `renderMarkdown()`：先把 `$$...$$`、```` ```math ````、`$...$` 抽成占位符，`marked` 转 HTML 后用 `katex.renderToString()` 回填 |
+| 练习页（题干 / 选项 / 答案 / 解析） | 客户端渲染 | `web/public/js/math.js` 暴露 `window.MathRender.setText(el, text)`，内部用 `renderMathInElement`（auto-render），`practice.js` 所有文本都走它 |
+| 其他页面 | 客户端自动渲染 | `math.js` 加载时对 `[data-math]` 元素批量渲染 |
+
+题库 JSON 里的 `$x^2+1$`、`$$\int_0^1 x\,dx$$` 与知识节点写法一致，无需额外转义。
+
+自检脚本：
+
+```bash
+node web/scripts/smoke.mjs        # 27 项 HTTP + 页面断言（注册、静态资源、首页、练习、抽题接口、节点页公式、薄弱点、设置）
+node web/scripts/scan-classes.mjs # 检查 EJS 用到的 class 是否都在 app.css 定义
+```
+
 ## 数据位置
 
 | 路径 | 说明 |
@@ -105,8 +132,8 @@ sudo systemctl enable --now sg-learning
 ## 功能对照
 
 - 注册 / 登录：`scrypt` + Cookie `sg_sid`
-- 首页：学科→课程→节点树 + 今日推荐（前置就绪算法）
-- 节点页：Markdown + KaTeX，标记 todo / learning / mastered
-- 练习：现有 JSON 题库抽题与记分
-- 薄弱点：按节点错误率
+- 首页：顶部数据总览（节点 / 习题 / 掌握度进度条）+ 学科→课程→节点树（可搜索、一键展开）+ 今日推荐（前置就绪算法）
+- 节点页：Markdown + KaTeX 服务端渲染、侧栏自动目录（滚动高亮）、前置 / 相关节点跳转、标记 todo / learning / mastered
+- 练习：按学科 / 节点（支持标题联想）/ 题型 / 题数筛选，题库共 **1504 题**；选择题即时判分、非选择题对照答案自评；每题给出答案与解析，公式全部渲染
+- 薄弱点：按节点错误率排序 + 错误率条形图，可一键「再练」该节点
 - 设置：OpenAI 兼容 Base URL / Model / API Key，连通性探测

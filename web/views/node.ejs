@@ -2,50 +2,74 @@
 <article class="node-layout">
   <header class="node-header panel">
     <p class="breadcrumb">
-      <a href="/">首页</a> /
-      <span><%= node.course %></span> /
-      <span><%= node.title %></span>
+      <a href="/">首页</a>
+      <span class="crumb-sep">/</span>
+      <span><%= node.course %></span>
+      <span class="crumb-sep">/</span>
+      <span class="crumb-current"><%= node.title %></span>
     </p>
     <h1><%= node.title %></h1>
-    <p class="meta">
-      <%= node.id %> · 难度 <%= node.difficulty %>/5 ·
-      状态 <strong id="status-label"><%= statusLabel %></strong>
-      <% if (node.exerciseCount) { %> · <%= node.exerciseCount %> 道习题<% } %>
-    </p>
+    <div class="node-meta">
+      <span class="node-id"><code><%= node.id %></code></span>
+      <span class="diff-dots" title="难度 <%= node.difficulty %>/5">
+        <% for (var i = 1; i <= 5; i++) { %><i class="<%= i <= node.difficulty ? 'on' : '' %>"></i><% } %>
+      </span>
+      <span class="status-pill status-<%= status %>" id="status-pill"><span id="status-label"><%= statusLabel %></span></span>
+      <% if (node.exerciseCount) { %><span class="meta"><%= node.exerciseCount %> 道习题</span><% } %>
+      <% if (node.stub) { %><span class="tag">骨架节点</span><% } %>
+    </div>
     <div class="btn-row" id="progress-actions" data-node-id="<%= node.id %>">
-      <button type="button" class="btn" data-status="learning">标为学习中</button>
-      <button type="button" class="btn btn-primary" data-status="mastered">标为已掌握</button>
-      <button type="button" class="btn btn-ghost" data-status="todo">重置未开始</button>
-      <a class="btn" href="/practice?node=<%= encodeURIComponent(node.id) %>">练习本题组</a>
+      <button type="button" class="btn btn-sm" data-status="learning">标为学习中</button>
+      <button type="button" class="btn btn-primary btn-sm" data-status="mastered">标为已掌握</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-status="todo">重置未开始</button>
+      <a class="btn btn-sm" href="/practice?node=<%= encodeURIComponent(node.id) %>">练习本题组</a>
     </div>
     <p id="progress-msg" class="muted" hidden></p>
   </header>
 
-  <% if (prereqs.length) { %>
-  <section class="panel">
-    <h2>前置</h2>
-    <ul class="link-list">
-      <% prereqs.forEach(function (p) { %>
-        <li><a href="/node/<%= p.id %>"><%= p.title %></a></li>
-      <% }) %>
-    </ul>
-  </section>
-  <% } %>
+  <div class="node-grid">
+    <div class="node-main">
+      <section class="panel node-body katex-ready">
+        <%- html %>
+      </section>
 
-  <section class="panel node-body katex-ready">
-    <%- html %>
-  </section>
+      <% if (prereqs.length || related.length) { %>
+      <div class="node-links">
+        <% if (prereqs.length) { %>
+        <section class="panel link-panel">
+          <h2>前置知识</h2>
+          <ul class="link-list">
+            <% prereqs.forEach(function (p) { %>
+              <li><a href="/node/<%= p.id %>"><%= p.title %></a></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+        <% if (related.length) { %>
+        <section class="panel link-panel">
+          <h2>相关节点</h2>
+          <ul class="link-list">
+            <% related.forEach(function (p) { %>
+              <li><a href="/node/<%= p.id %>"><%= p.title %></a></li>
+            <% }) %>
+          </ul>
+        </section>
+        <% } %>
+      </div>
+      <% } %>
+    </div>
 
-  <% if (related.length) { %>
-  <section class="panel">
-    <h2>相关节点</h2>
-    <ul class="link-list">
-      <% related.forEach(function (p) { %>
-        <li><a href="/node/<%= p.id %>"><%= p.title %></a></li>
-      <% }) %>
-    </ul>
-  </section>
-  <% } %>
+    <aside class="node-aside">
+      <nav class="panel toc-panel" id="toc-panel" hidden>
+        <h2 class="toc-title">本页目录</h2>
+        <ul class="toc-list" id="toc-list"></ul>
+      </nav>
+      <div class="panel aside-actions">
+        <a class="btn btn-primary btn-block" href="/practice?node=<%= encodeURIComponent(node.id) %>">练习本题组</a>
+        <a class="btn btn-ghost btn-block" href="/">返回知识树</a>
+      </div>
+    </aside>
+  </div>
 </article>
 <script src="/public/js/node.js"></script>
 <%- include('partials/layout-bottom') %>

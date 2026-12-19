@@ -264,5 +264,425 @@
     "answer": "$f\\equiv g$",
     "hint": "令 $h=f-g$，线段上的零点有聚点，聚点在 $D$ 内；应用解析函数零点的孤立性与恒等定理。",
     "explanation": "令 $h=f-g$，则 $h$ 在 $D$ 内解析，且在线段 $L\\subset D$ 上 $h\\equiv0$。$L$ 上的每一点都是 $h$ 的零点，任取其上一聚点 $z_0\\in L\\subset D$，则 $h$ 的零点在 $D$ 内有聚点 $z_0$。由恒等定理，$h\\equiv0$ 于 $D$，即 $f\\equiv g$。直观上，解析函数的零点若在区域内有聚点，就迫使函数恒为零；线段的连续性正好提供了这样的聚点。"
+  },
+  {
+    "id": "math/complex-analysis/complex-numbers#4",
+    "node": "math/complex-analysis/complex-numbers",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $|z|=1$，则 $z+\\frac1z$ 等于：",
+    "options": [
+      "A. $2\\operatorname{Re}z$，且为实数，取值范围是 $[-2,2]$",
+      "B. $2i\\operatorname{Im}z$",
+      "C. $|z|^2=1$",
+      "D. 依赖于 $z$ 的辐角，可能为复数"
+    ],
+    "answer": "A",
+    "hint": "$|z|=1$ 时 $\\bar z=\\frac1z$（因为 $z\\bar z=1$），所以 $z+\\frac1z=z+\\bar z$。",
+    "explanation": "$|z|=1\\Rightarrow z\\bar z=1\\Rightarrow\\frac1z=\\bar z$，故 $z+\\frac1z=z+\\bar z=2\\operatorname{Re}z$，是实数。若 $z=\\cos\\theta+i\\sin\\theta$，则 $z+\\frac1z=2\\cos\\theta\\in[-2,2]$。**B** 错，虚部相消；**C** 错，$z+\\bar z$ 与 $|z|^2$ 不是一回事；**D** 错，虽然值依赖 $\\theta$，但它始终是实数。注意 $|z|=1$ 时 $\\frac1z=\\bar z$ 是常用恒等式。"
+  },
+  {
+    "id": "math/complex-analysis/complex-numbers#5",
+    "node": "math/complex-analysis/complex-numbers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求方程 $z^3=-8$ 的全部根。",
+    "options": [],
+    "answer": "$z_1=1+\\sqrt3i$，$z_2=-2$，$z_3=1-\\sqrt3i$",
+    "hint": "写成 $z^3=8e^{i\\pi}$，用 $n$ 次方根公式 $z=2e^{i(\\pi+2k\\pi)/3}$（$k=0,1,2$）。",
+    "explanation": "$-8=8e^{i(\\pi+2k\\pi)}$，故 $z=2e^{i(\\pi+2k\\pi)/3}$（$k=0,1,2$）：$k=0$ 得 $2e^{i\\pi/3}=1+\\sqrt3i$；$k=1$ 得 $2e^{i\\pi}=-2$；$k=2$ 得 $2e^{i5\\pi/3}=1-\\sqrt3i$。三个根均匀分布在半径 $2$ 的圆上，辐角相差 $\\frac{2\\pi}{3}$。**易错**：只写 $z=-2$（漏掉两个复根）；或用 $z=\\sqrt[3]{-8}$ 的实数记法而不写全 $n$ 个根。检验：$(1+\\sqrt3i)^3=8e^{i\\pi}=-8$ ✓。"
+  },
+  {
+    "id": "math/complex-analysis/complex-numbers#6",
+    "node": "math/complex-analysis/complex-numbers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "计算 $(1+\\sqrt3i)^6$。",
+    "options": [],
+    "answer": "$64$",
+    "hint": "先化三角形式：$1+\\sqrt3i=2\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)=2e^{i\\pi/3}$，再用棣莫弗公式。",
+    "explanation": "$1+\\sqrt3i$ 的模为 $\\sqrt{1+3}=2$，辐角为 $\\frac\\pi3$，故 $1+\\sqrt3i=2e^{i\\pi/3}$，于是 $(1+\\sqrt3i)^6=2^6e^{2\\pi i}=64$（实数）。**易错**：把辐角写成 $\\frac\\pi6$（那是 $\\sqrt3+i$ 的辐角）得 $2^6e^{i\\pi}=-64$；或直接硬算六次方（易出错）。要点：复数高次幂优先用指数形式 + 棣莫弗公式。"
+  },
+  {
+    "id": "math/complex-analysis/complex-numbers#7",
+    "node": "math/complex-analysis/complex-numbers",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $\\lim_{z\\to0}f(z)$ 沿实轴与沿虚轴的两个极限都存在且相等，则 $\\lim_{z\\to0}f(z)$ 存在。”",
+    "options": [],
+    "answer": "错误。反例 $f(z)=\\frac{xy}{x^2+y^2}$（$z=x+iy\\ne0$）：沿两坐标轴极限都为 $0$，但沿 $y=x$ 极限为 $\\frac12$",
+    "hint": "复极限要求沿**所有**趋近路径；只检查两条特殊路径不够，构造一条让径向极限不同的路径。",
+    "explanation": "**错误**。取 $f(z)=\\frac{xy}{x^2+y^2}$（$z=x+iy\\ne0$，可补充 $f(0)=0$）：沿实轴（$y=0$）$f=0$，沿虚轴（$x=0$）$f=0$，两个极限都是 $0$；但沿 $y=x$ 有 $f=\\frac{x^2}{2x^2}=\\frac12$，沿 $y=kx$（$k\\ne0$）有 $f=\\frac{k}{1+k^2}$，随 $k$ 变化。故 $\\lim_{z\\to0}f(z)$ 不存在。正确判据：复极限存在 $\\iff$ 对任意 $z_n\\to0$（$z_n\\ne0$）都有 $f(z_n)$ 收敛到同一值（Heine 定理的复形式）；或等价地 $u,v$ 的二元极限存在。二元极限存在需对所有路径一致，不只是两条直线，甚至不只是所有直线（如极坐标下需 $f(re^{i\\theta})$ 对 $\\theta$ 一致收敛）。"
+  },
+  {
+    "id": "math/complex-analysis/complex-numbers#8",
+    "node": "math/complex-analysis/complex-numbers",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明平行四边形恒等式：对任意 $z,w\\in\\mathbb{C}$，$|z+w|^2+|z-w|^2=2(|z|^2+|w|^2)$，并给出几何解释。",
+    "options": [],
+    "answer": "用 $|\\zeta|^2=\\zeta\\bar\\zeta$ 展开：前式 $=(z+w)(\\bar z+\\bar w)+(z-w)(\\bar z-\\bar w)=2z\\bar z+2w\\bar w$；几何上即“平行四边形四边平方和等于两对角线平方和”",
+    "hint": "把 $|\\zeta|^2$ 写成 $\\zeta\\bar\\zeta$ 展开后，交叉项 $z\\bar w+\\bar zw$ 与 $-z\\bar w-\\bar zw$ 相消为 $0$（注意它们是彼此的共轭，和为 $2\\operatorname{Re}(z\\bar w)$，一正一负抵消）。",
+    "explanation": "由 $|\\zeta|^2=\\zeta\\bar\\zeta$，$|z+w|^2=(z+w)(\\bar z+\\bar w)=|z|^2+z\\bar w+\\bar zw+|w|^2$，$|z-w|^2=(z-w)(\\bar z-\\bar w)=|z|^2-z\\bar w-\\bar zw+|w|^2$。两式相加，交叉项 $\\pm(z\\bar w+\\bar zw)$ 恰好抵消，得 $|z+w|^2+|z-w|^2=2(|z|^2+|w|^2)$。**几何解释**：把 $z,w$ 看作复平面上向量，则以 $z,w$ 为邻边的平行四边形，两条邻边长 $|z|,|w|$，对角线长分别是 $|z+w|$（长对角线）与 $|z-w|$（短对角线），公式即“四边平方和 $=2(|z|^2+|w|^2)=$ 两对角线平方和”。这是内积空间的特征恒等式，说明 $\\mathbb{C}$ 作为实二维空间是 Hilbert 空间。**易错**：误以为 $|z+w|^2=|z|^2+|w|^2$（那是正交情形 $\\operatorname{Re}(z\\bar w)=0$ 的特例）；或把交叉项算成 $2\\operatorname{Re}(zw)$（应为 $z\\bar w$）。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-functions#4",
+    "node": "math/complex-analysis/analytic-functions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $f(z)=u(x,y)+iv(x,y)$ 在区域 $D$ 内解析，则下列结论正确的是：",
+    "options": [
+      "A. $u,v$ 在 $D$ 内都是调和函数，且 $v$ 是 $u$ 的共轭调和函数",
+      "B. $u,v$ 在 $D$ 内都是常数",
+      "C. $u,v$ 中至少有一个不满足 Laplace 方程",
+      "D. $u,v$ 只需满足 $u_x=v_y$，另一方程 $u_y=-v_x$ 自动成立"
+    ],
+    "answer": "A",
+    "hint": "由 C-R 方程 $u_x=v_y$、$u_y=-v_x$ 与 $u,v$ 具有二阶连续偏导（解析函数的性质），分别对 $u_{xx}+u_{yy}$、$v_{xx}+v_{yy}$ 计算。",
+    "explanation": "解析函数 $f=u+iv$ 的实部与虚部在 $D$ 内具有任意阶连续偏导，且满足 C-R 方程。由 $u_x=v_y$、$u_y=-v_x$，得 $u_{xx}=v_{yx}=v_{xy}=-u_{yy}$，故 $u_{xx}+u_{yy}=0$，$u$ 调和；同理 $v_{xx}+v_{yy}=0$，$v$ 调和。且 $v$ 满足 C-R 的“共轭”角色，称为 $u$ 的共轭调和函数。**B** 是“$f$ 为常数”的结论，需额外条件（如 $|f|$ 为常数）；**C** 与事实相反；**D** 错，两个 C-R 方程缺一不可（例如 $u=x$、$v=x$ 满足 $u_x=v_y=1$ 但 $u_y=0\\ne-v_x=-1$，不解析）。要点：解析 $\\Rightarrow$ 实虚部调和，反之在单连通区域上调和函数 $u$ 总有共轭调和函数（构造 $f=\\int(u_x-iu_y)dz$）。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-functions#5",
+    "node": "math/complex-analysis/analytic-functions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $f(z)=u+iv$ 是解析函数，且 $u(x,y)=x^2-y^2$，求 $v(x,y)$ 与 $f(z)$（不计常数）。",
+    "options": [],
+    "answer": "$v=2xy+C$，$f(z)=z^2+iC$",
+    "hint": "用 C-R 方程：$v_y=u_x=2x$，$v_x=-u_y=2y$，先对 $y$ 积分再对 $x$ 求导校准。",
+    "explanation": "$u_x=2x$、$u_y=-2y$。由 $v_y=u_x=2x$ 对 $y$ 积分得 $v=2xy+\\varphi(x)$；再由 $v_x=-u_y=2y$ 得 $2y+\\varphi'(x)=2y$，故 $\\varphi'=0$，$\\varphi=C$。于是 $v=2xy+C$，$f=u+iv=(x^2-y^2)+2ixy+iC=z^2+iC$。**易错**：积分时漏掉“只含 $x$ 的任意函数”$\\varphi(x)$（或以为 $\\varphi$ 必为常数而不检验）；常量 $C$ 是实常数，不能丢，它对应虚部整体的平移 $iC$。检验：$z^2=(x+iy)^2=x^2-y^2+2ixy$ ✓。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-functions#6",
+    "node": "math/complex-analysis/analytic-functions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "利用指数形式计算 $\\cos(1+i)$ 的实部与虚部。",
+    "options": [],
+    "answer": "$\\cos(1+i)=\\cos1\\cosh1-i\\sin1\\sinh1$",
+    "hint": "$\\cos w=\\frac{e^{iw}+e^{-iw}}{2}$，其中 $w=1+i$；或用加法公式 $\\cos(a+b)=\\cos a\\cos b-\\sin a\\sin b$ 与 $\\cos(iy)=\\cosh y$、$\\sin(iy)=i\\sinh y$。",
+    "explanation": "由加法公式 $\\cos(1+i)=\\cos1\\cos i-\\sin1\\sin i$。又 $\\cos i=\\frac{e^{i\\cdot i}+e^{-i\\cdot i}}{2}=\\frac{e^{-1}+e}{2}=\\cosh1$，$\\sin i=\\frac{e^{i\\cdot i}-e^{-i\\cdot i}}{2i}=\\frac{e^{-1}-e}{2i}=i\\cdot\\frac{e-e^{-1}}{2}=i\\sinh1$，故 $\\cos(1+i)=\\cos1\\cosh1-i\\sin1\\sinh1$。**易错**：以为 $|\\cos z|\\le1$（复三角函数沿虚轴指数增长，$|\\cosh1|\\approx1.54$）；或把 $\\cos i$ 写成 $\\cosh(-1)$ 符号出错。要点：复三角函数无界，$\\cos(iy)=\\cosh y$、$\\sin(iy)=i\\sinh y$ 是沿虚轴的双曲对应。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-functions#7",
+    "node": "math/complex-analysis/analytic-functions",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明 $f(z)=\\bar z$ 在复平面上处处不可导，而 $g(z)=|z|^2$ 只在 $z=0$ 处可导。",
+    "options": [],
+    "answer": "对 $\\bar z$：$\\frac{\\bar z-\\bar z_0}{z-z_0}=\\frac{\\overline{z-z_0}}{z-z_0}$ 模为 $1$ 但依赖方向，极限不存在；对 $|z|^2$：$\\frac{|z_0+h|^2-|z_0|^2}{h}=\\bar z_0+\\frac{\\bar h h}{h}+z_0$？精确算得 $\\bar z_0+\\bar h z_0/h$，仅当 $z_0=0$ 时极限为 $0$",
+    "hint": "用导数定义直接算差商：$\\bar z$ 的差商是 $\\frac{\\overline{\\Delta z}}{\\Delta z}$，其值随 $\\Delta z$ 的辐角变化；$|z|^2=z\\bar z$ 的差商含 $\\frac{\\bar h}{h}$ 项。",
+    "explanation": "**$f(z)=\\bar z$**：差商 $\\frac{\\overline{z_0+h}-\\bar z_0}{h}=\\frac{\\bar h}{h}$。取 $h=t\\in\\mathbb{R}$ 得 $1$；取 $h=it$（$t>0$）得 $\\frac{-it}{it}=-1$，极限随方向不同，故处处不可导。**$g(z)=|z|^2$**：差商 $\\frac{|z_0+h|^2-|z_0|^2}{h}=\\frac{(z_0+h)(\\bar z_0+\\bar h)-z_0\\bar z_0}{h}=\\bar z_0+z_0\\frac{\\bar h}{h}+\\bar h$。当 $h\\to0$ 时 $\\bar h\\to0$，而 $\\frac{\\bar h}{h}$ 无极限（同上），故极限存在 $\\iff z_0=0$；此时差商 $=\\bar h\\to0$，$g'(0)=0$。**要点**：$g$ 在 $0$ 可导但在任何邻域内都不可解析（不满足邻域可导），这正说明“一点可导”与“解析”的差别。用 C-R 方程看：$\\bar z=x-iy$ 给 $u=x,v=-y$，$u_x=1\\ne v_y=-1$，处处不满足 C-R；$|z|^2=x^2+y^2$ 给 $u=x^2+y^2,v=0$，C-R 要求 $2x=0=2y$，仅在原点成立。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-functions#8",
+    "node": "math/complex-analysis/analytic-functions",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $f$ 在区域 $D$ 内解析，且 $|f(z)|$ 在 $D$ 内为常数，则 $f$ 在 $D$ 内为常数。”",
+    "options": [],
+    "answer": "正确。由 $|f|^2=u^2+v^2\\equiv c$ 与 C-R 方程推出 $u_x=u_y=v_x=v_y=0$（或对 $c=0$ 直接得 $f\\equiv0$）",
+    "hint": "$|f|^2\\equiv c$ 时 $u,v$ 满足 $uu_x+vv_x=0$、$uu_y+vv_y=0$，把 $v_x=-u_y$、$v_y=u_x$ 代入，解关于 $u_x,u_y$ 的线性方程组。",
+    "explanation": "$c=0$ 时 $|f|\\equiv0$ 即 $f\\equiv0$，结论成立。设 $c>0$，则 $u^2+v^2\\equiv c$，对 $x$、$y$ 求偏导：$uu_x+vv_x=0$，$uu_y+vv_y=0$。用 C-R 方程 $v_x=-u_y$、$v_y=u_x$ 代入得 $uu_x-vu_y=0$，$vu_x+uu_y=0$，即 $\\begin{pmatrix}u&-v\\\\ v&u\\end{pmatrix}\\begin{pmatrix}u_x\\\\ u_y\\end{pmatrix}=0$，其行列式 $u^2+v^2=c\\ne0$，故 $u_x=u_y=0$；同理 $v_x=v_y=0$。于是 $f'=u_x+iv_x=0$ 于 $D$，$f$ 在连通区域 $D$ 上为常数。这其实就是开映射原理/最大模原理的简单特例：非常数解析函数把开集映成开集，故其模不能取局部最大值（也不能恒为常数）。**易错**：只对 $c=0$ 论证就结束；或认为“$|f|$ 常数”等价于“$f$ 常数”在实函数中也成立（实函数如 $f(x)=\\sin x$ 无此性质，解析性是关键）。"
+  },
+  {
+    "id": "math/complex-analysis/complex-integration#4",
+    "node": "math/complex-analysis/complex-integration",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "沿单位圆 $|z|=1$ 逆时针方向，$\\oint_{|z|=1}\\bar z\\,dz$ 等于：",
+    "options": [
+      "A. $0$",
+      "B. $2\\pi i$",
+      "C. $-2\\pi i$",
+      "D. $\\pi i$"
+    ],
+    "answer": "B",
+    "hint": "在 $|z|=1$ 上 $\\bar z=\\frac1z$，所以积分化为 $\\oint\\frac{dz}{z}$；也可参数化 $z=e^{i\\theta}$ 直接算。",
+    "explanation": "在 $|z|=1$ 上 $\\bar z=\\frac{1}{z}$，故 $\\oint_{|z|=1}\\bar z\\,dz=\\oint_{|z|=1}\\frac{dz}{z}=2\\pi i$。参数化验证：$z=e^{i\\theta}$，$dz=ie^{i\\theta}d\\theta$，$\\bar z=e^{-i\\theta}$，被积式 $=e^{-i\\theta}\\cdot ie^{i\\theta}d\\theta=i\\,d\\theta$，积分 $=\\int_0^{2\\pi}i\\,d\\theta=2\\pi i$。**A** 是最常见的错误：以为 $\\bar z$ 解析（不解析！$\\bar z$ 处处不可导，Cauchy 定理不适用）。这个例子说明“被积函数简单”不代表积分容易；判据是解析性而非形式。"
+  },
+  {
+    "id": "math/complex-analysis/complex-integration#5",
+    "node": "math/complex-analysis/complex-integration",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "计算 $\\oint_{|z|=2}\\frac{z}{z^2+1}\\,dz$（逆时针方向）。",
+    "options": [],
+    "answer": "$2\\pi i$",
+    "hint": "被积函数在 $|z|<2$ 内的奇点是 $\\pm i$（都是一阶极点），可用留数定理（各留数都是 $\\frac12$），或用 Cauchy 积分公式分别挖去。",
+    "explanation": "$\\frac{z}{z^2+1}=\\frac{z}{(z-i)(z+i)}$，奇点 $z=\\pm i$ 都在 $|z|=2$ 内。留数：$\\operatorname{Res}(f,i)=\\frac{i}{i+i}=\\frac12$，$\\operatorname{Res}(f,-i)=\\frac{-i}{-i-i}=\\frac12$，故积分 $=2\\pi i\\left(\\frac12+\\frac12\\right)=2\\pi i$。也可用 Cauchy 积分公式：分别在小圆 $|z-i|=\\varepsilon$、$|z+i|=\\varepsilon$ 上应用，$\\oint_{|z|=2}=\\oint_{|z-i|=\\varepsilon}+\\oint_{|z+i|=\\varepsilon}$（复合闭路定理），得 $2\\pi i\\left[\\frac{z}{z+i}\\Big|_{z=i}+\\frac{z}{z-i}\\Big|_{z=-i}\\right]=2\\pi i\\left(\\frac12+\\frac12\\right)$。**易错**：只计一个奇点的留数得 $\\pi i$；或忘记两个奇点都在内部而试图把被积函数当解析函数得 $0$。"
+  },
+  {
+    "id": "math/complex-analysis/complex-integration#6",
+    "node": "math/complex-analysis/complex-integration",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "计算 $\\oint_{|z|=2}\\frac{e^z}{(z-1)^4}\\,dz$（逆时针方向）。",
+    "options": [],
+    "answer": "$\\frac{\\pi i}{3}e$",
+    "hint": "用高阶导数公式：$\\oint_C\\frac{f(z)}{(z-z_0)^{n+1}}dz=\\frac{2\\pi i}{n!}f^{(n)}(z_0)$，这里 $n=3$、$z_0=1$、$f(z)=e^z$。",
+    "explanation": "取 $f(z)=e^z$（在 $|z|\\le2$ 上解析）、$z_0=1$ 在圆内、$n+1=4$ 即 $n=3$。由高阶导数公式，积分 $=\\frac{2\\pi i}{3!}f^{(3)}(1)=\\frac{2\\pi i}{6}e^{1}=\\frac{\\pi i}{3}e$。**易错**：把阶数当 $n=4$ 除以 $4!$；或误以为 $e^z$ 的高阶导数在 $z=1$ 处为零；或算成 $\\frac{2\\pi i}{3!}e^{z}$ 而不代入 $z_0=1$。要点：$\\frac{2\\pi i}{n!}$ 中的 $n$ 是分母幂次减一，即 $(z-z_0)^{n+1}$ 的 $n$。"
+  },
+  {
+    "id": "math/complex-analysis/complex-integration#7",
+    "node": "math/complex-analysis/complex-integration",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "用 ML 不等式证明 $\\lim_{R\\to+\\infty}\\oint_{|z|=R}\\frac{dz}{z^2+1}=0$。",
+    "options": [],
+    "answer": "在 $|z|=R$ 上 $|z^2+1|\\ge R^2-1$，故 $\\left|\\oint\\right|\\le\\frac{2\\pi R}{R^2-1}\\to0$（$R>1$）",
+    "hint": "ML 不等式：$\\left|\\oint_Cf\\,dz\\right|\\le M\\cdot L$，其中 $M=\\max_{z\\in C}|f(z)|$，$L=2\\pi R$ 是圆周长度。",
+    "explanation": "在 $|z|=R$ 上有 $|z^2+1|\\ge|z|^2-1=R^2-1>0$（$R>1$），故 $\\left|\\frac{1}{z^2+1}\\right|\\le\\frac{1}{R^2-1}$。由 ML 不等式，$\\left|\\oint_{|z|=R}\\frac{dz}{z^2+1}\\right|\\le\\frac{1}{R^2-1}\\cdot2\\pi R=\\frac{2\\pi R}{R^2-1}\\to0$（$R\\to\\infty$）。**要点**：$M$ 必须取曲线上 $|f|$ 的上界、$L$ 取同一曲线的弧长；$\\frac{2\\pi R}{R^2-1}$ 中分母次数比分子高 $1$，故趋于 $0$。**易错**：漏掉 $R>1$ 的限制（$R^2-1$ 为负时估计无意义）；或把 $M$ 取成 $\\frac{1}{R^2}$ 后 $L$ 仍用 $2\\pi R$（虽结论相同但不严格）。"
+  },
+  {
+    "id": "math/complex-analysis/complex-integration#8",
+    "node": "math/complex-analysis/complex-integration",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $f$ 在简单闭曲线 $C$ 上解析，则 $\\oint_Cf(z)\\,dz=0$。”",
+    "options": [],
+    "answer": "错误。需要 $f$ 在 $C$ 及其**内部**所围区域内解析；例如 $f(z)=\\frac1z$ 在 $|z|=1$ 上解析，但积分 $=2\\pi i$",
+    "hint": "Cauchy–Goursat 定理的条件是“在 $C$ 上及 $C$ 内部解析”；若内部有奇点，结论失效。",
+    "explanation": "**错误**。Cauchy 积分定理要求 $f$ 在 $C$ 及其内部区域上解析（“闭曲线所围区域内解析”）。反例：$f(z)=\\frac1z$ 在圆周 $|z|=1$ 上处处解析（$0$ 不在 $C$ 上），但 $\\oint_{|z|=1}\\frac{dz}{z}=2\\pi i\\ne0$，因为 $0$ 是 $C$ 内部的奇点。**正确表述**：若 $f$ 在 $C$ 及其内部解析，则 $\\oint_Cf\\,dz=0$（Cauchy–Goursat）；若内部有奇点 $z_1,\\dots,z_n$，则 $\\oint_Cf\\,dz=2\\pi i\\sum_k\\operatorname{Res}(f,z_k)$（留数定理），这正是“内部奇点的贡献”。常见误解是把“在曲线上解析”等同于“在闭包内解析”——曲线是零测集，解析性在曲线上的信息不足以控制内部。"
+  },
+  {
+    "id": "math/complex-analysis/complex-series#4",
+    "node": "math/complex-analysis/complex-series",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "函数 $f(z)=\\frac{z}{e^z-1}$ 在 $z=0$ 处的奇点类型是：",
+    "options": [
+      "A. 可去奇点",
+      "B. 一阶极点",
+      "C. 二阶极点",
+      "D. 本性奇点"
+    ],
+    "answer": "A",
+    "hint": "$e^z-1=z+\\frac{z^2}{2}+\\cdots=z\\left(1+\\frac z2+\\cdots\\right)$，故 $\\frac{z}{e^z-1}=\\frac{1}{1+z/2+\\cdots}$ 在 $z=0$ 附近有有限极限，且可展开成幂级数。",
+    "explanation": "$\\frac{z}{e^z-1}=\\frac{1}{1+\\frac z2+\\frac{z^2}{6}+\\cdots}$，分母在 $z=0$ 附近解析且不为 $0$，故该商在 $z=0$ 的某邻域解析，$\\lim_{z\\to0}f(z)=1$。因此 $z=0$ 是**可去奇点**（补充 $f(0)=1$ 即解析）。**B、C** 错：极点要求 $|f|\\to\\infty$，而这里极限有限；**D** 错：本性奇点表现为极限不存在且无界振荡（如 $e^{1/z}$）。要点：判断奇点类型先看 $\\lim_{z\\to z_0}f(z)$——有限则大概率可去（再看是否能补定义），无穷则是极点，不存在则需查 Laurent 主部（无穷多项为本性）。"
+  },
+  {
+    "id": "math/complex-analysis/complex-series#5",
+    "node": "math/complex-analysis/complex-series",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $f(z)=\\frac{1}{z^2(1-z)}$ 在圆环 $0<|z|<1$ 内的 Laurent 展开。",
+    "options": [],
+    "answer": "$f(z)=\\frac1{z^2}+\\frac1z+1+z+z^2+\\cdots=\\sum_{n=-2}^{\\infty}z^n$",
+    "hint": "在 $|z|<1$ 内 $\\frac{1}{1-z}=\\sum_{n\\ge0}z^n$，再乘 $z^{-2}$；注意展开的“负幂项”只有 $z^{-2},z^{-1}$（因为 $z=0$ 是二阶极点）。",
+    "explanation": "$\\frac{1}{1-z}=\\sum_{n=0}^{\\infty}z^n$（$|z|<1$），两边除以 $z^2$：$\\frac{1}{z^2(1-z)}=\\sum_{n=0}^{\\infty}z^{n-2}=z^{-2}+z^{-1}+1+z+z^2+\\cdots$。主部是 $z^{-2}+z^{-1}$（有限项），故 $z=0$ 是**二阶极点**。**易错**：把它当作 $z=0$ 的简单极点（只看 $\\frac{1}{z^2}$ 或只看 $\\frac{1}{1-z}$）；或展开成 $z>1$ 时的另一种形式 $\\frac{1}{z^2(1-z)}=-\\frac{1}{z^3}\\cdot\\frac{1}{1-1/z}=-\\sum_{n=0}^{\\infty}z^{-n-3}$（那是 $|z|>1$ 的圆环，本题不适用）。Laurent 展开必须明确圆环。"
+  },
+  {
+    "id": "math/complex-analysis/complex-series#6",
+    "node": "math/complex-analysis/complex-series",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $f(z)=ze^{1/z}$ 在 $0<|z|<\\infty$ 内的 Laurent 展开，并指出 $z=0$ 的奇点类型。",
+    "options": [],
+    "answer": "$ze^{1/z}=z+1+\\frac{1}{2!z}+\\frac{1}{3!z^2}+\\cdots=\\sum_{n=0}^{\\infty}\\frac{1}{n!\\,z^{n-1}}$；$z=0$ 是本性奇点",
+    "hint": "$e^{w}=\\sum w^n/n!$ 对一切 $w$ 成立，取 $w=1/z$ 后乘 $z$；主部有无穷多项即本性奇点。",
+    "explanation": "$e^{1/z}=\\sum_{n=0}^{\\infty}\\frac{1}{n!\\,z^n}$（$0<|z|<\\infty$），乘 $z$ 得 $ze^{1/z}=\\sum_{n=0}^{\\infty}\\frac{z^{n-1}}{n!}=z+1+\\frac{1}{2!z}+\\frac{1}{3!z^2}+\\cdots$。主部（负幂项）有无穷多项，故 $z=0$ 是**本性奇点**。由 Picard 大定理，$f$ 在 $0$ 的任何去心邻域内取到（除至多一个值外的）所有复数值——例如 $ze^{1/z}=0$ 无解？实际上 $z=0$ 是唯一“缺失”的值。**易错**：只看 $e^{1/z}$ 有本性奇点就以为 $z$ 乘上去会“减弱”为极点；实际上乘 $z$ 只是把展开指标平移，主部仍无限多项，本性奇点保留。"
+  },
+  {
+    "id": "math/complex-analysis/complex-series#7",
+    "node": "math/complex-analysis/complex-series",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 $z=0$ 是 $\\frac{\\sin z}{z}$ 的可去奇点，并写出其在 $z=0$ 处的 Taylor 展开与收敛半径。",
+    "options": [],
+    "answer": "$\\frac{\\sin z}{z}=1-\\frac{z^2}{3!}+\\frac{z^4}{5!}-\\cdots=\\sum_{n=0}^{\\infty}\\frac{(-1)^n z^{2n}}{(2n+1)!}$，收敛半径 $+\\infty$",
+    "hint": "$\\sin z=\\sum_{n\\ge0}\\frac{(-1)^nz^{2n+1}}{(2n+1)!}$ 对一切 $z$ 成立，除以 $z$ 后仍是幂级数（无负幂项）。",
+    "explanation": "$\\sin z=z-\\frac{z^3}{3!}+\\frac{z^5}{5!}-\\cdots=\\sum_{n=0}^{\\infty}\\frac{(-1)^nz^{2n+1}}{(2n+1)!}$（整函数，半径 $\\infty$）。对 $z\\ne0$ 除以 $z$：$\\frac{\\sin z}{z}=\\sum_{n=0}^{\\infty}\\frac{(-1)^nz^{2n}}{(2n+1)!}=1-\\frac{z^2}{6}+\\frac{z^4}{120}-\\cdots$。右端是幂级数，在 $z=0$ 解析且值 $1$；左端在 $z\\ne0$ 与它相等，由解析延拓（或直接验证 $\\lim_{z\\to0}\\frac{\\sin z}{z}=1$）知补定义 $f(0)=1$ 后解析，故 $z=0$ 可去。收敛半径：$\\frac{\\sin z}{z}$ 的最近奇点是 $\\pm\\infty$？作为整函数延拓，它在整个 $\\mathbb{C}$ 解析，故 $R=+\\infty$（由 Cauchy–Hadamard 公式 $\\limsup|a_n|^{1/n}=0$ 也可看出）。**易错**：把 $z=0$ 误判为“一阶极点”（因为分母有 $z$），忽略分子同时有零点；或以为收敛半径等于 $1$。"
+  },
+  {
+    "id": "math/complex-analysis/complex-series#8",
+    "node": "math/complex-analysis/complex-series",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $f$ 在圆环 $r<|z-a|<R$ 内的 Laurent 展开为 $\\sum_{n=-\\infty}^{\\infty}c_n(z-a)^n$，则同一展开式在 $f$ 解析的任何圆环内都成立。”",
+    "options": [],
+    "answer": "错误。Laurent 展开的唯一性是针对**给定圆环**的；换一个圆环，系数与形式都可能不同",
+    "hint": "回忆 $\\frac{1}{1-z}$ 在不同圆环（$|z|<1$ 与 $|z|>1$）的展开；函数在更大/更小圆环的奇点分布不同。",
+    "explanation": "**错误**。Laurent 定理的表述是：在**指定的**圆环 $r<|z-a|<R$（且 $f$ 在其内解析）上，展开式唯一。若换一个圆环，例如 $R<|z-a|<R'$，系数 $c_n=\\frac{1}{2\\pi i}\\oint_{|z-a|=\\rho}\\frac{f(z)}{(z-a)^{n+1}}dz$ 依赖所的圆周 $\\rho$（只要 $\\rho$ 在相应圆环内），积分值一般会变。例：$f(z)=\\frac{1}{z(z-1)}$ 在 $0<|z|<1$ 内 $=-\\frac1z-z-z^2-\\cdots$（主部一项）；在 $1<|z|<\\infty$ 内 $=\\frac{1}{z^2}+\\frac{1}{z^3}+\\cdots$（主部无穷多项？实际是 $\\sum_{n\\ge2}z^{-n}$，负幂项无穷多个，$z=0$ 在该圆环外）。两个展开完全不同。要点：谈 Laurent 展开必须同时给出圆环；这也解释了为何留数（$c_{-1}$）是**局部**概念，只与所讨论圆环/奇点相关。"
+  },
+  {
+    "id": "math/complex-analysis/residues#4",
+    "node": "math/complex-analysis/residues",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$\\operatorname{Res}\\left(e^{1/z},0\\right)$ 等于：",
+    "options": [
+      "A. $0$",
+      "B. $1$",
+      "C. $2\\pi i$",
+      "D. 不存在（本性奇点不能求留数）"
+    ],
+    "answer": "B",
+    "hint": "留数是 Laurent 展开中 $z^{-1}$ 的系数；$e^{1/z}=\\sum_{n\\ge0}\\frac{1}{n!z^n}$。",
+    "explanation": "$e^{1/z}=1+\\frac{1}{z}+\\frac{1}{2!z^2}+\\cdots$，其中 $z^{-1}$ 的系数是 $\\frac{1}{1!}=1$，故留数为 $1$。**A** 错：不能用于本性奇点的“$\\lim(z-z_0)f(z)$”公式（该极限不存在）；**C** 混淆了留数与积分值（$\\oint=2\\pi i\\cdot\\operatorname{Res}=2\\pi i$）；**D** 错：任何孤立奇点（含本性）都有留数，留数就是 $c_{-1}$，只是需要展开来读。要点：本性奇点求留数只能靠 Laurent 展开。"
+  },
+  {
+    "id": "math/complex-analysis/residues#5",
+    "node": "math/complex-analysis/residues",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用留数计算 $\\int_{-\\infty}^{+\\infty}\\frac{dx}{(x^2+1)^2}$。",
+    "options": [],
+    "answer": "$\\frac{\\pi}{2}$",
+    "hint": "取上半圆围道，$z=i$ 是二阶极点；留数用 $\\frac{1}{(m-1)!}\\lim_{z\\to i}\\frac{d}{dz}\\left[(z-i)^2f(z)\\right]$。",
+    "explanation": "取 $f(z)=\\frac{1}{(z^2+1)^2}=\\frac{1}{(z-i)^2(z+i)^2}$，上半平面内只有二阶极点 $z=i$。$\\operatorname{Res}(f,i)=\\lim_{z\\to i}\\frac{d}{dz}\\left[\\frac{1}{(z+i)^2}\\right]=\\lim_{z\\to i}\\frac{-2}{(z+i)^3}=\\frac{-2}{(2i)^3}=\\frac{-2}{-8i}=\\frac{1}{4i}$。大圆弧积分 $\\to0$（$|f|\\sim R^{-4}$，$L=\\pi R$），故原积分 $=2\\pi i\\cdot\\frac{1}{4i}=\\frac{\\pi}{2}$。**易错**：把 $i$ 当一阶极点用 $\\lim(z-i)f(z)$（得 $0$，错）；或忘记乘 $2\\pi i$、把实轴积分当成整个围道积分（等于 $2\\pi i\\operatorname{Res}$，但需验证圆弧部分趋于 $0$，本题次数条件满足 $\\deg Q-\\deg P=4\\ge2$）。"
+  },
+  {
+    "id": "math/complex-analysis/residues#6",
+    "node": "math/complex-analysis/residues",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用留数计算 $\\int_{-\\infty}^{+\\infty}\\frac{\\cos x}{x^2+1}\\,dx$。",
+    "options": [],
+    "answer": "$\\frac{\\pi}{e}$",
+    "hint": "考虑 $\\oint\\frac{e^{iz}}{z^2+1}dz$ 沿上半圆围道，取实部；$z=i$ 是一阶极点，留数 $\\frac{e^{i\\cdot i}}{2i}=\\frac{e^{-1}}{2i}$。",
+    "explanation": "令 $g(z)=\\frac{e^{iz}}{z^2+1}$，上半平面内一阶极点 $z=i$，$\\operatorname{Res}(g,i)=\\frac{e^{i\\cdot i}}{2i}=\\frac{e^{-1}}{2i}$。$\\oint$ 上半圆 $=2\\pi i\\cdot\\frac{e^{-1}}{2i}=\\frac{\\pi}{e}$。实轴段积分 $\\to\\int_{-\\infty}^{\\infty}\\frac{e^{ix}}{x^2+1}dx$，大圆弧上 $|e^{iz}|=e^{-\\operatorname{Im}z}\\le1$ 而 $|z^2+1|\\sim R^2$，由 Jordan 引理/ML 估计积分 $\\to0$。取实部：$\\int\\frac{\\cos x}{x^2+1}dx=\\frac{\\pi}{e}$（虚部 $\\int\\frac{\\sin x}{x^2+1}dx=0$，因被积函数为奇函数）。**易错**：直接用 $\\cos z$ 做围道（$\\cos z$ 在 $\\operatorname{Im}z>0$ 上指数增长，大圆弧不趋于 $0$）；或把 $e^{i\\cdot i}$ 算成 $e^{-1}$ 时符号错、漏除以 $2i$。"
+  },
+  {
+    "id": "math/complex-analysis/residues#7",
+    "node": "math/complex-analysis/residues",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用留数计算 $\\int_0^{2\\pi}\\frac{d\\theta}{5+3\\cos\\theta}$。",
+    "options": [],
+    "answer": "$\\frac{\\pi}{2}$",
+    "hint": "令 $z=e^{i\\theta}$，$\\cos\\theta=\\frac{z+z^{-1}}{2}$，$d\\theta=\\frac{dz}{iz}$，化为单位圆上的积分；极点用求根公式，只保留 $|z|<1$ 的。",
+    "explanation": "代入 $\\cos\\theta=\\frac{z+z^{-1}}{2}$、$d\\theta=\\frac{dz}{iz}$：$\\int_0^{2\\pi}\\frac{d\\theta}{5+3\\cos\\theta}=\\oint_{|z|=1}\\frac{1}{5+\\frac32(z+z^{-1})}\\cdot\\frac{dz}{iz}=\\frac{2}{i}\\oint_{|z|=1}\\frac{dz}{3z^2+10z+3}$。分母 $3z^2+10z+3=3(z+3)(z+\\frac13)$，单位圆内只有 $z=-\\frac13$（一阶极点），$\\operatorname{Res}=\\frac{2}{i}\\cdot\\frac{1}{3(z+3)}\\Big|_{z=-1/3}=\\frac{2}{i}\\cdot\\frac{1}{3\\cdot\\frac83}=\\frac{2}{i}\\cdot\\frac{1}{8}=\\frac{1}{4i}$。故积分 $=2\\pi i\\cdot\\frac{1}{4i}=\\frac{\\pi}{2}$。**易错**：把 $z=-3$ 也算进去（在圆外）；忘记 $d\\theta=\\frac{dz}{iz}$ 的 $\\frac1i$ 因子；或漏乘 $2$（$\\cos\\theta$ 代入后系数）。通式 $\\int_0^{2\\pi}\\frac{d\\theta}{a+b\\cos\\theta}=\\frac{2\\pi}{\\sqrt{a^2-b^2}}$（$a>|b|$），本题 $=\\frac{2\\pi}{4}=\\frac\\pi2$ 可作检验。"
+  },
+  {
+    "id": "math/complex-analysis/residues#8",
+    "node": "math/complex-analysis/residues",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "用留数定理证明 $\\int_0^{2\\pi}e^{\\cos\\theta}\\cos(\\sin\\theta)\\,d\\theta=2\\pi$。",
+    "options": [],
+    "answer": "由 $e^{\\cos\\theta+i\\sin\\theta}=e^{e^{i\\theta}}$，得 $\\oint_{|z|=1}\\frac{e^z}{z}dz=i\\int_0^{2\\pi}e^{e^{i\\theta}}d\\theta$；而 $\\operatorname{Res}(e^z/z,0)=1$，故 $\\oint=2\\pi i$，于是 $\\int_0^{2\\pi}e^{e^{i\\theta}}d\\theta=2\\pi$，取实部即得",
+    "hint": "把 $e^{\\cos\\theta}\\cos(\\sin\\theta)$ 认成 $\\operatorname{Re}\\left(e^{e^{i\\theta}}\\right)$；再用 $z=e^{i\\theta}$ 把 $\\int_0^{2\\pi}e^{e^{i\\theta}}d\\theta$ 化成 $\\oint\\frac{e^z}{z}dz$ 的倍数。",
+    "explanation": "由 Euler 公式，$e^{\\cos\\theta+i\\sin\\theta}=e^{e^{i\\theta}}$，其实部为 $e^{\\cos\\theta}\\cos(\\sin\\theta)$，故所求积分为 $\\operatorname{Re}\\int_0^{2\\pi}e^{e^{i\\theta}}d\\theta$。令 $z=e^{i\\theta}$，则 $dz=ie^{i\\theta}d\\theta=iz\\,d\\theta$，即 $d\\theta=\\frac{dz}{iz}$，于是 $\\int_0^{2\\pi}e^{e^{i\\theta}}d\\theta=\\oint_{|z|=1}e^z\\frac{dz}{iz}=\\frac{1}{i}\\oint_{|z|=1}\\frac{e^z}{z}dz$。$\\frac{e^z}{z}$ 在单位圆内只有一阶极点 $z=0$，$\\operatorname{Res}=e^0=1$，故 $\\oint=2\\pi i$，从而 $\\int_0^{2\\pi}e^{e^{i\\theta}}d\\theta=\\frac{2\\pi i}{i}=2\\pi$，取实部仍为 $2\\pi$（虚部为 $0$）。**要点**：本题把“实积分”转化为“解析函数的围道积分”，$\\frac{e^z}{z}$ 的留数恰为 $1$，这正是 $e^{i\\theta}$ 在单位圆上的平均值的解析表达；**易错**：把 $e^{e^{i\\theta}}$ 拆成 $e^{\\cos\\theta}\\cdot e^{i\\sin\\theta}$ 后分别积分（都不好算），或忘记 $d\\theta=\\frac{dz}{iz}$ 的 $\\frac1i$。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-continuation#4",
+    "node": "math/complex-analysis/analytic-continuation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 $\\sqrt z$ 的支割线，下列说法正确的是：",
+    "options": [
+      "A. 支割线只能是负实轴",
+      "B. 支割线可以是从原点（分支点）出发的任意射线（或任意简单曲线），不同选择给出不同的单值分支",
+      "C. 不存在支割线，$\\sqrt z$ 在 $\\mathbb{C}\\setminus\\{0\\}$ 上单值",
+      "D. 支割线必须经过无穷远点且唯一"
+    ],
+    "answer": "B",
+    "hint": "支割线的作用是“阻止绕分支点一圈”；只要从分支点 $0$ 连到 $\\infty$ 的简单曲线都能充当，割开后的区域单连通即可。",
+    "explanation": "$\\sqrt z$ 以 $z=0$ 为分支点：绕 $0$ 一圈后 $\\sqrt z$ 变号。为得到单值分支，需割去一条从 $0$ 到 $\\infty$ 的简单曲线（支割线），使剩余区域单连通、绕 $0$ 的闭路不存在。这条曲线可任选（负实轴、正实轴、任意射线，甚至弧线），不同选择对应不同的单值分支及其定义域（在支割线两侧取值不同）。**A、D** 错在“唯一”；**C** 更错，在 $\\mathbb{C}\\setminus\\{0\\}$ 上无法定义连续单值分支（绕 $0$ 一周后符号改变）。类似地 $\\log z$ 的支割线也可任选，但主值 $\\operatorname{Log}z$ 通常约定割去负实轴。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-continuation#5",
+    "node": "math/complex-analysis/analytic-continuation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求主值 $\\operatorname{Log}i$ 与 $\\operatorname{Log}(-e)$（主辐角取 $(-\\pi,\\pi]$）。",
+    "options": [],
+    "answer": "$\\operatorname{Log}i=\\frac{\\pi i}{2}$，$\\operatorname{Log}(-e)=1+\\pi i$",
+    "hint": "$\\operatorname{Log}z=\\ln|z|+i\\operatorname{Arg}z$，$\\operatorname{Arg}$ 取 $(-\\pi,\\pi]$；注意 $-e$ 的辐角是 $\\pi$（不是 $-\\pi$）。",
+    "explanation": "$|i|=1$，$\\operatorname{Arg}i=\\frac\\pi2$，故 $\\operatorname{Log}i=0+i\\frac\\pi2=\\frac{\\pi i}{2}$。$|-e|=e$，$\\operatorname{Arg}(-e)=\\pi$（在 $(-\\pi,\\pi]$ 中取 $\\pi$），故 $\\operatorname{Log}(-e)=\\ln e+i\\pi=1+\\pi i$。**易错**：把 $\\operatorname{Arg}(-e)$ 取成 $-\\pi$（主值区间是 $(-\\pi,\\pi]$，$\\pi$ 与 $-\\pi$ 中取 $\\pi$）；或把 $\\ln|-e|$ 写成 $\\ln(-e)$。注意 $\\operatorname{Log}$ 在负实轴上不连续（左极限虚部趋 $\\pi$、右极限趋 $-\\pi$），因此负实轴是主值分支的支割线。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-continuation#6",
+    "node": "math/complex-analysis/analytic-continuation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用主值定义计算 $(1+i)^i=\\exp\\left(i\\operatorname{Log}(1+i)\\right)$。",
+    "options": [],
+    "answer": "$e^{-\\pi/4}\\left(\\cos\\ln\\sqrt2+i\\sin\\ln\\sqrt2\\right)=e^{-\\pi/4}e^{i\\ln\\sqrt2}$",
+    "hint": "先算 $\\operatorname{Log}(1+i)=\\ln\\sqrt2+i\\frac\\pi4$，再乘 $i$ 取指数；注意 $i\\cdot i\\frac\\pi4=-\\frac\\pi4$。",
+    "explanation": "$1+i$ 的模为 $\\sqrt2$、主辐角 $\\frac\\pi4$，故 $\\operatorname{Log}(1+i)=\\ln\\sqrt2+\\frac{\\pi i}{4}$。于是 $i\\operatorname{Log}(1+i)=i\\ln\\sqrt2+\\frac{i^2\\pi}{4}=-\\frac\\pi4+i\\ln\\sqrt2$，取指数得 $(1+i)^i=e^{-\\pi/4}e^{i\\ln\\sqrt2}=e^{-\\pi/4}\\left(\\cos\\ln\\sqrt2+i\\sin\\ln\\sqrt2\\right)$。**易错**：把 $i\\cdot\\frac\\pi4$ 写成 $\\frac{\\pi}{4}$（漏乘虚数单位 $i$ 的符号）；或直接用实数的幂法则 $(1+i)^i$ 认为无意义/可直接按分量算。要点：复幂 $z^\\alpha=e^{\\alpha\\operatorname{Log}z}$ 是多值的（若不用主值，需加 $e^{2k\\pi i\\alpha}$ 因子），本题按主值取定。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-continuation#7",
+    "node": "math/complex-analysis/analytic-continuation",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“将同一个解析元素（局部幂级数）沿区域 $D$ 内两条不同路径作解析延拓，只要两条路径都在 $D$ 内且延拓可行，结果必然相同。”",
+    "options": [],
+    "answer": "错误。若 $D$ 非单连通，绕不同“洞”的路径可能给出不同结果（单值性定理要求区域单连通）",
+    "hint": "回想 $\\log z$ 或 $\\sqrt z$ 沿绕原点一圈与不绕圈的路径延拓：值差 $2\\pi i$ 或变号。",
+    "explanation": "**错误**。解析延拓沿路径的结果一般依赖路径的**同伦类**；只有当区域 $D$ 单连通（且延拓在 $D$ 内处处可行）时，沿任意两条路径的结果才一致，这就是“单值性定理”。反例：$\\operatorname{Log}z$ 的某个局部元素（例如在 $z=1$ 附近的幂级数）沿绕原点一圈的路径延拓，得到的是 $\\operatorname{Log}z+2\\pi i$，与不绕圈的延拓差 $2\\pi i$；$\\sqrt z$ 则相差一个符号。这正说明多值性的来源是“绕分支点的非平凡闭路”，也正是黎曼面与分支点/支割线概念的动机。**易错**：把“解析延拓唯一”（恒等定理，指延拓结果作为解析函数在给定区域上唯一）与“沿路径延拓结果与路径无关”混淆——前者要求区域连通，后者要求单连通。"
+  },
+  {
+    "id": "math/complex-analysis/analytic-continuation#8",
+    "node": "math/complex-analysis/analytic-continuation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $f$ 在单位圆盘 $\\{|z|<1\\}$ 内解析，且 $f\\left(\\frac1n\\right)=0$ 对一切正整数 $n$ 成立。证明 $f\\equiv0$。",
+    "options": [],
+    "answer": "零点 $\\frac1n$ 有聚点 $0$，且 $0$ 在圆盘内；由解析函数的零点孤立性/恒等定理，$f$ 在 $0$ 的某邻域内恒为 $0$，再由连通性 $f\\equiv0$",
+    "hint": "关键在于“零点集的聚点在定义域内”。先用零点孤立性说明 $0$ 必是 $f$ 的零点，且 $f$ 在 $0$ 处各阶导数为 $0$，从而 Taylor 级数为 $0$。",
+    "explanation": "令 $E=\\{1/n:n\\ge1\\}$，其聚点 $0$ 属于圆盘 $\\{|z|<1\\}$。若 $f$ 不恒为 $0$，由解析函数零点的孤立性，$f$ 的每个零点是孤立的，即存在 $r>0$ 使 $f$ 在 $\\{0<|z|<r\\}$ 内无零点；但取 $n>\\frac1r$ 得 $\\frac1n<r$ 且 $f(\\frac1n)=0$，矛盾。故 $f\\equiv0$。更细致的论证：设 $f$ 在 $0$ 的 Taylor 展开为 $\\sum a_kz^k$。由连续性 $f(0)=\\lim f(1/n)=0$；再看 $f(z)/z$（$z\\ne0$），它解析且以 $\\frac1n$ 为零点，由连续性在 $0$ 处极限为 $0$ 得 $a_1=0$；依此逐阶得所有 $a_k=0$，故 $f\\equiv0$ 于圆盘（再由恒等定理延拓到 $f$ 的整个定义域）。**要点**：恒等定理的两种表述——(i) 零点集有聚点于定义域内 $\\Rightarrow f\\equiv0$；(ii) 在某个开集（或有聚点集）上 $f=g\\Rightarrow f\\equiv g$。**易错**：只写“零点有无穷多个”而不说明聚点在定义域内（如 $f(z)=\\sin\\frac1{1-z}$ 在圆盘内有零点累积于边界 $z=1$，但 $f$ 不恒为 $0$——因为 $1\\notin$ 圆盘，函数在该点甚至不解析）。"
+  },
+  {
+    "id": "math/complex-analysis/conformal-mapping#4",
+    "node": "math/complex-analysis/conformal-mapping",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "分式线性（Möbius）变换 $w=\\frac{az+b}{cz+d}$（$ad-bc\\ne0$）把平面上的直线映为：",
+    "options": [
+      "A. 一定是直线",
+      "B. 一定是圆",
+      "C. 广义圆（圆或直线），取决于像是否经过 $\\infty$",
+      "D. 无法确定，可能映成任意曲线"
+    ],
+    "answer": "C",
+    "hint": "把直线补上无穷远点看成“过 $\\infty$ 的广义圆”，利用 Möbius 变换的保圆性（在扩充复平面上把广义圆映为广义圆）。",
+    "explanation": "Möbius 变换在扩充复平面 $\\hat{\\mathbb{C}}=\\mathbb{C}\\cup\\{\\infty\\}$ 上是双射，且把**广义圆**（圆与直线，直线视为过 $\\infty$ 的圆）映为广义圆。因此一条直线 $L$ 的像若是普通圆（不含 $\\infty$），就是圆；若像过 $\\infty$（即 $L$ 上某点被映到 $\\infty$，通常是 $L$ 经过极点 $z=-d/c$），则像是直线。**A、B** 各自只对一种情形；**D** 错，保圆性是 Möbius 变换的基本性质（由它可以分解为平移、旋转伸缩、反演 $w=1/z$ 的复合，而这三者都保广义圆）。例：$w=\\frac1z$ 把直线 $\\operatorname{Re}z=1$ 映成圆 $\\left|w-\\frac12\\right|=\\frac12$（过原点）；把直线 $y=x$ 映成直线 $y=-x$。"
+  },
+  {
+    "id": "math/complex-analysis/conformal-mapping#5",
+    "node": "math/complex-analysis/conformal-mapping",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求把单位圆盘 $|z|<1$ 共形映为右半平面 $\\operatorname{Re}w>0$ 的 Möbius 变换（要求 $z=0\\mapsto w=1$）。",
+    "options": [],
+    "answer": "$w=\\frac{1+z}{1-z}$",
+    "hint": "先想“圆盘 $\\to$ 上半平面”的标准映射 $\\zeta=\\frac{1+z}{1-z}$ 或 $i\\frac{1-z}{1+z}$，再旋转/调整使像为右半平面；也可直接看边界 $|z|=1$ 被映到哪里。",
+    "explanation": "取 $w=\\frac{1+z}{1-z}$。$z=0\\mapsto1$，符合要求。边界 $|z|=1$ 上 $z=e^{i\\theta}$：$w=\\frac{1+e^{i\\theta}}{1-e^{i\\theta}}=\\frac{e^{-i\\theta/2}+e^{i\\theta/2}}{e^{-i\\theta/2}-e^{i\\theta/2}}=\\frac{2\\cos\\frac\\theta2}{-2i\\sin\\frac\\theta2}=i\\cot\\frac\\theta2$，是纯虚数，即边界映为虚轴。内部 $z=0$ 映为 $w=1$（右半平面），由边界对应原理（或保向性），圆盘映为右半平面 $\\operatorname{Re}w>0$，且 Möbius 变换在 $z\\ne1$ 处单叶共形。**易错**：把 $\\frac{1+z}{1-z}$ 与 $\\frac{z-1}{z+1}$ 混用（后者把圆盘映为左半平面）；忘记验证 $z=1$（边界点）映到 $\\infty$，它是该变换的极点，恰好对应边界上的一点。"
+  },
+  {
+    "id": "math/complex-analysis/conformal-mapping#6",
+    "node": "math/complex-analysis/conformal-mapping",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求把角域 $0<\\arg z<\\frac\\pi2$ 共形映为上半平面 $\\operatorname{Im}w>0$ 的映射。",
+    "options": [],
+    "answer": "$w=z^2$（角域张角 $\\frac\\pi2$ 经过平方后张角变为 $\\pi$，即上半平面）",
+    "hint": "幂函数 $w=z^n$ 把角域的张角放大 $n$ 倍；目标张角 $\\pi$，原张角 $\\frac\\pi2$，故 $n=2$。",
+    "explanation": "设 $z=re^{i\\theta}$（$0<\\theta<\\frac\\pi2$），则 $z^2=r^2e^{2i\\theta}$，辐角 $2\\theta\\in(0,\\pi)$，模 $r^2>0$，故像恰好是上半平面（$\\operatorname{Im}w>0$）。$z^2$ 在去掉原点的角域内单叶（$z_1^2=z_2^2\\Rightarrow z_1=\\pm z_2$，而两辐角都在 $(0,\\frac\\pi2)$ 内不能相差 $\\pi$），且 $f'(z)=2z\\ne0$，故为共形映射；边界（两条正半轴）分别映为 $\\mathbb{R}_{\\ge0}$ 与 $\\mathbb{R}_{\\le0}$ 即实轴。**易错**：用 $z^{1/2}$（缩小张角，方向反了）；或以为 $z^2$ 在整个平面上单叶（它只在角域张角 $\\le\\pi$ 的区域内单叶）。一般地 $w=z^{\\pi/\\alpha}$ 把张角为 $\\alpha$ 的角域映为上半平面。"
+  },
+  {
+    "id": "math/complex-analysis/conformal-mapping#7",
+    "node": "math/complex-analysis/conformal-mapping",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设 $f$ 在 $z_0$ 解析且 $f'(z_0)\\ne0$。证明：过 $z_0$ 的任意光滑曲线经 $w=f(z)$ 映射后，其切向量被旋转同一个角 $\\arg f'(z_0)$，且长度被放大 $|f'(z_0)|$ 倍——即映射在该点是共形的。",
+    "options": [],
+    "answer": "对曲线 $z(t)$（$z(0)=z_0$），$\\frac{d}{dt}f(z(t))\\big|_{t=0}=f'(z_0)z'(0)$；辐角相加、模相乘，故旋转角与曲线无关、伸缩率与曲线无关",
+    "hint": "链式法则给出像曲线切向量 $=f'(z_0)\\cdot$ 原切向量；复数乘法就是“伸缩 + 旋转”。",
+    "explanation": "设 $\\gamma(t)=z(t)$ 是过 $z_0=z(0)$ 的光滑曲线，切向量 $z'(0)\\ne0$。像曲线 $\\Gamma(t)=f(z(t))$ 满足 $\\Gamma'(0)=f'(z_0)z'(0)$（链式法则）。由复数乘法的几何意义：$|\\Gamma'(0)|=|f'(z_0)|\\cdot|z'(0)|$，即长度统一放大 $|f'(z_0)|$ 倍（与方向 $\\arg z'(0)$ 无关）；$\\arg\\Gamma'(0)=\\arg f'(z_0)+\\arg z'(0)$，即切向统一旋转 $\\arg f'(z_0)$（与曲线无关）。于是两曲线 $\\gamma_1,\\gamma_2$ 在 $z_0$ 的夹角 $=\\arg z_2'(0)-\\arg z_1'(0)$，像的夹角 $=\\arg f'(z_0)+\\arg z_2'(0)-\\arg f'(z_0)-\\arg z_1'(0)$，两者相等，且定向（顺/逆时针次序）保持。故 $f$ 在 $z_0$ 局部共形。**要点**：$f'(z_0)\\ne0$ 是本质条件（若 $f'=0$，$f$ 在 $z_0$ 附近形如 $(z-z_0)^{k+1}$，角度放大 $k+1$ 倍而不保角，如 $w=z^2$ 在 $0$ 处把角放大两倍）；另外这仅保证**局部**共形，整体单叶性需另证。"
+  },
+  {
+    "id": "math/complex-analysis/conformal-mapping#8",
+    "node": "math/complex-analysis/conformal-mapping",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $f$ 在区域 $D$ 内解析且单叶（一一），则 $f'(z)\\ne0$ 对一切 $z\\in D$ 成立。”",
+    "options": [],
+    "answer": "正确。若某点 $f'(z_0)=0$，则 $f$ 在 $z_0$ 附近为 $k+1\\ge2$ 重映射，局部不单叶",
+    "hint": "在 $f'(z_0)=0$ 处做 Taylor 展开 $f(z)-f(z_0)=a_k(z-z_0)^k+\\cdots$（$k\\ge2$，$a_k\\ne0$），说明小邻域内取到相同值两次。",
+    "explanation": "反设存在 $z_0\\in D$ 使 $f'(z_0)=0$。设 $k\\ge2$ 是使 $f^{(k)}(z_0)\\ne0$ 的最小阶数（存在，否则 $f$ 在邻域为常数，与单叶矛盾），则 $f(z)-f(z_0)=(z-z_0)^k g(z)$，其中 $g$ 在 $z_0$ 附近解析且 $g(z_0)\\ne0$。由开映射/辐角原理可以证明：对足够小的 $\\rho>0$，取 $w$ 充分接近 $f(z_0)$ 但 $w\\ne f(z_0)$，方程 $f(z)=w$ 在 $|z-z_0|<\\rho$ 内恰有 $k\\ge2$ 个（计重数）解，特别地存在两个不同的 $z_1\\ne z_2$ 使 $f(z_1)=f(z_2)=w$，与单叶性矛盾。故 $f'(z_0)\\ne0$。**注意**：这是单叶解析函数的必要条件，而非充分条件——$f'(z)\\ne0$ 处处成立也不能保证整体单叶（如 $e^z$ 的导数 $e^z\\ne0$，但 $e^z$ 以 $2\\pi i$ 为周期，不单叶）。局部单叶 $\\Leftrightarrow f'\\ne0$；整体单叶需额外条件（如 $D$ 单连通 + 边界行为，或使用 Koebe 定理等）。"
   }
 ]

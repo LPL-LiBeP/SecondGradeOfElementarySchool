@@ -5,7 +5,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "下列集合中是可数集合的是（　）",
-    "options": ["A. $[0,1]$", "B. $\\mathbb{R}$", "C. $\\mathbb{Q}$", "D. 无理数集 $\\mathbb{R}\\setminus\\mathbb{Q}$"],
+    "options": [
+      "A. $[0,1]$",
+      "B. $\\mathbb{R}$",
+      "C. $\\mathbb{Q}$",
+      "D. 无理数集 $\\mathbb{R}\\setminus\\mathbb{Q}$"
+    ],
     "answer": "C",
     "hint": "有理数可以按分子分母逐一枚举；区间和实数不可数。",
     "explanation": "$\\mathbb Q$ 可数：每个有理数写成既约分数后，可按 $|p|+q$ 递增枚举（也可由 $\\mathbb N\\times\\mathbb N$ 可数推出）。$[0,1]$ 与 $\\mathbb R$ 均不可数（区间套/对角线论证），故 A、B 错。无理数集不可数：若 $\\mathbb R\\setminus\\mathbb Q$ 可数，与 $\\mathbb Q$ 可数合并将得 $\\mathbb R$ 可数，矛盾，故 D 错。"
@@ -49,7 +54,12 @@
     "difficulty": 1,
     "type": "mcq",
     "question": "关于 Cantor 集 $C\\subset[0,1]$，下列说法错误的是（　）",
-    "options": ["A. $C$ 是不可数集", "B. $C$ 的 Lebesgue 测度为 $0$", "C. $C$ 是闭集", "D. $C$ 包含一个非退化区间"],
+    "options": [
+      "A. $C$ 是不可数集",
+      "B. $C$ 的 Lebesgue 测度为 $0$",
+      "C. $C$ 是闭集",
+      "D. $C$ 包含一个非退化区间"
+    ],
     "answer": "D",
     "hint": "回忆 Cantor 集由反复去掉中间三分之一开区间得到，剩余区间长度趋于零。",
     "explanation": "Cantor 集由去掉中间三分之一开区间迭代得到，$C=\\bigcap F_n$（$F_n$ 是有限个闭区间之并），故为闭集；其测度由 $m(F_n)=(2/3)^n\\to0$ 得 $m(C)=0$；用三进制展开可得 $C$ 与 $\\{0,2\\}^{\\mathbb N}$ 等势，从而不可数。它不含任何非退化区间：$F_n$ 的每个区间长度 $(1/3)^n\\to0$，任何非退化区间都不能整体留在 $C$ 中，故 D 错。"
@@ -93,7 +103,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "设 $f:E\\to\\mathbb R$，$E$ 可测。下列说法错误的是（　）",
-    "options": ["A. 若对每个 $a\\in\\mathbb R$，$\\{f>a\\}$ 可测，则 $f$ 可测", "B. 若 $f$ 可测，则 $|f|$ 可测", "C. 若 $|f|$ 可测，则 $f$ 可测", "D. 若 $f$ 可测，则对每个 $a$，$\\{f=a\\}$ 可测"],
+    "options": [
+      "A. 若对每个 $a\\in\\mathbb R$，$\\{f>a\\}$ 可测，则 $f$ 可测",
+      "B. 若 $f$ 可测，则 $|f|$ 可测",
+      "C. 若 $|f|$ 可测，则 $f$ 可测",
+      "D. 若 $f$ 可测，则对每个 $a$，$\\{f=a\\}$ 可测"
+    ],
     "answer": "C",
     "hint": "绝对值只丢掉符号信息；“$|f|$ 可测”不能区分正负支集。",
     "explanation": "A 是可测函数的等价刻画：$\\{f<b\\}=E\\setminus\\{f\\ge b\\}$，而 $\\{f\\ge b\\}=\\bigcap_n\\{f>b-1/n\\}$，由此生成 $\\sigma$-代数。B 因 $|f|$ 是连续函数与 $f$ 的复合。D 中 $\\{f=a\\}=\\{f\\ge a\\}\\cap\\{f\\le a\\}$ 可测。C 错：取 $\\mathbb R$ 中非可测集 $A$，令 $f=1_A-1_{A^c}$，则 $|f|\\equiv1$ 可测，但 $\\{f>0\\}=A$ 不可测，故 $f$ 不可测。"
@@ -137,7 +152,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "函数 $f(x)=\\dfrac{\\sin x}{x}$（$x>0$，并定义 $f(0)=1$）在 $(0,\\infty)$ 上：",
-    "options": ["A. Lebesgue 可积且 $\\int_0^\\infty|f|<\\infty$", "B. 反常积分 $\\int_0^\\infty f(x)\\,dx$ 收敛，但 $f\\notin L^1(0,\\infty)$", "C. 反常积分发散且 $f\\notin L^1$", "D. $f\\notin L^1$ 且 $f\\notin L^2$"],
+    "options": [
+      "A. Lebesgue 可积且 $\\int_0^\\infty|f|<\\infty$",
+      "B. 反常积分 $\\int_0^\\infty f(x)\\,dx$ 收敛，但 $f\\notin L^1(0,\\infty)$",
+      "C. 反常积分发散且 $f\\notin L^1$",
+      "D. $f\\notin L^1$ 且 $f\\notin L^2$"
+    ],
     "answer": "B",
     "hint": "振荡使 $\\int|\\sin x|/x$ 发散；用 Dirichlet 判别法看条件收敛。",
     "explanation": "$|\\sin x|/x$ 在 $(0,\\infty)$ 上不可积：按长度 $\\pi$ 分块，每块 $\\int_{k\\pi}^{(k+1)\\pi}|\\sin x|/x\\,dx\\ge\\frac{1}{(k+1)\\pi}\\int_0^\\pi\\sin u\\,du=\\frac{2}{(k+1)\\pi}$，级数 $\\sum1/(k+1)$ 发散。但 $\\int_0^R\\sin x/x\\,dx$ 当 $R\\to\\infty$ 收敛（Dirichlet 判别：$\\sin x$ 有有界原函数，$1/x$ 单调趋于0），故是条件收敛。D 错：$\\int|\\sin x|^2/x^2\\,dx<\\infty$，故 $f\\in L^2$。"
@@ -181,7 +201,12 @@
     "difficulty": 3,
     "type": "mcq",
     "question": "在 $\\mathbb R$ 上，$f_n=1_{[n,\\infty)}$。则 $f_n\\to0$ a.e.，但 $\\int f_n=\\infty$ 对所有 $n$，$\\int0=0$。这个例子说明：在控制收敛定理中，下列哪条假设不能去掉？",
-    "options": ["A. 每个 $f_n$ 可测", "B. $f_n\\to f$ 几乎处处", "C. 存在可积控制函数 $g\\in L^1$ 使 $|f_n|\\le g$ a.e.", "D. 测度空间有限"],
+    "options": [
+      "A. 每个 $f_n$ 可测",
+      "B. $f_n\\to f$ 几乎处处",
+      "C. 存在可积控制函数 $g\\in L^1$ 使 $|f_n|\\le g$ a.e.",
+      "D. 测度空间有限"
+    ],
     "answer": "C",
     "hint": "DCT 的结论要求积分有限；检查例子里有没有可积的 $g$ 能控制所有 $f_n$。",
     "explanation": "$f_n$ 可测（A 满足），逐点（从而 a.e.）收敛到 0（B 满足）；但任何 $g\\in L^1$ 都不能满足 $g\\ge f_n$ a.e. 对所有 $n$ 成立，否则由单调收敛 $\\int g\\ge\\int f_n=\\infty$ 对每个 $n$ 成立，与 $g\\in L^1$ 矛盾。所以控制条件不能省。D 不是 DCT 的假设：DCT 对任意测度空间成立，不论有限与否；该反例所在空间无限测度，这只说明有限测度不是 DCT 的必要条件，不能用它替代控制条件。"
@@ -225,7 +250,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "在 $[0,1]$ 上考虑 Lebesgue 测度，下列包含关系正确的是（　）",
-    "options": ["A. $L^1[0,1]\\subset L^2[0,1]$", "B. $L^2[0,1]\\subset L^1[0,1]$", "C. $L^1[0,1]\\subset L^\\infty[0,1]$", "D. 当 $p$ 增大时，$L^p[0,1]$ 关于 $p$ 严格递增"],
+    "options": [
+      "A. $L^1[0,1]\\subset L^2[0,1]$",
+      "B. $L^2[0,1]\\subset L^1[0,1]$",
+      "C. $L^1[0,1]\\subset L^\\infty[0,1]$",
+      "D. 当 $p$ 增大时，$L^p[0,1]$ 关于 $p$ 严格递增"
+    ],
     "answer": "B",
     "hint": "在有限测度空间上，$p$ 越大，空间越小；用 Hölder 不等式得到嵌入。",
     "explanation": "对 $1\\le p<q\\le\\infty$ 且 $\\mu(X)<\\infty$，由 Hölder 有 $\\|f\\|_p\\le\\mu(X)^{1/p-1/q}\\|f\\|_q$，故 $L^q\\subset L^p$。取 $q=2,p=1$ 得 B 正确。A 错：$x^{-1/2}\\in L^1(0,1)$ 但 $x^{-1}\\notin L^1$，故 $x^{-1/2}\\notin L^2$。C 错：$x^{-1/2}\\in L^1$ 但无界，不在 $L^\\infty$。D 错：方向相反，在有限测度空间上 $p$ 越大空间越小。"
@@ -280,7 +310,12 @@
     "difficulty": 2,
     "type": "mcq",
     "question": "设 $F$ 是 Cantor 函数（在 $[0,1]$ 上连续、单调不减，$F(0)=0$、$F(1)=1$，在 Cantor 集的每个间隙区间上为常数）。下列说法正确的是（　）",
-    "options": ["A. $F$ 在 $[0,1]$ 上绝对连续", "B. $F$ 在 $[0,1]$ 上处处可导", "C. $F'=0$ 几乎处处，但 $F(1)-F(0)=1\\ne\\int_0^1F'(x)\\,dx=0$", "D. $F$ 在 Cantor 集上可导且导数为 $+\\infty$"],
+    "options": [
+      "A. $F$ 在 $[0,1]$ 上绝对连续",
+      "B. $F$ 在 $[0,1]$ 上处处可导",
+      "C. $F'=0$ 几乎处处，但 $F(1)-F(0)=1\\ne\\int_0^1F'(x)\\,dx=0$",
+      "D. $F$ 在 Cantor 集上可导且导数为 $+\\infty$"
+    ],
     "answer": "C",
     "hint": "Cantor 函数在总长度为 1 的余区间上为常数，但在 Cantor 集上“攒”起了全部增量。",
     "explanation": "$F$ 单调不减，由 Lebesgue 定理几乎处处可导；$F$ 在 Cantor 集余区间（总长度 1）上为常数，故 $F'=0$ a.e.。但 $F$ 不是绝对连续的：否则由微积分基本定理 $F(1)-F(0)=\\int_0^1F'$，与上式矛盾。它在 Cantor 集上不可导（例如在 $x=1/3$ 处，右导数为 0，而左侧差商发散/不趋于 0），故 A、B、D 均错。C 正是 Cantor 函数作为奇异部分的典型特征。"
@@ -324,7 +359,12 @@
     "difficulty": 3,
     "type": "mcq",
     "question": "设 $f$ 在 $\\mathbb R^2$ 上实值可测。下列条件中，不足以推出累次积分等式 $\\int\\big(\\int f(x,y)\\,dy\\big)\\,dx=\\int\\big(\\int f(x,y)\\,dx\\big)\\,dy$（当两边有意义时）的是（　）",
-    "options": ["A. $f\\ge0$（允许积分取 $+\\infty$）", "B. $f$ 的某个累次绝对积分有限", "C. $f$ 的两个累次积分（内层积分对几乎处处的变量）都存在且有限", "D. $f$ 连续且紧支集包含于 $\\mathbb R^2$"],
+    "options": [
+      "A. $f\\ge0$（允许积分取 $+\\infty$）",
+      "B. $f$ 的某个累次绝对积分有限",
+      "C. $f$ 的两个累次积分（内层积分对几乎处处的变量）都存在且有限",
+      "D. $f$ 连续且紧支集包含于 $\\mathbb R^2$"
+    ],
     "answer": "C",
     "hint": "Tonelli 管非负情形，Fubini 管可积情形；“两个累次积分各自存在”不等于“绝对可积”。",
     "explanation": "A 是 Tonelli 定理：$f\\ge0$ 可测时等式成立（在 $[0,\\infty]$ 中）。B：若某个累次绝对积分 $\\int_X\\int_Y|f|\\,dydx<\\infty$，由 Tonelli 知 $f\\in L^1$，再用 Fubini 得等式。D：连续且紧支集有界，故 $f$ 有界可积，适用 Fubini。C 不够：$f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ 在 $(0,1)^2$ 上，两个累次积分（内层积分对几乎处处的变量）都存在且有限，分别为 $-\\pi/4$ 与 $\\pi/4$，且 $f\\notin L^1$（$\\iint|f|=\\infty$），正表明仅“累次积分存在”不能换序。"
@@ -368,7 +408,12 @@
     "difficulty": 3,
     "type": "mcq",
     "question": "设 $\\mu$ 为 $[0,1]$ 上的计数测度，$\\nu$ 为 $[0,1]$ 上的 Lebesgue 测度。下列说法正确的是（　）",
-    "options": ["A. 存在 $f\\in L^1(\\mu)$ 使 $\\nu(E)=\\int_Ef\\,d\\mu$ 对所有 Borel 集 $E$ 成立", "B. $\\nu\\ll\\mu$，但 $\\mu$ 不是 $\\sigma$-有限的，所以 Radon–Nikodym 定理不再保证密度存在，且确实不存在这样的 $f$", "C. $\\nu\\perp\\mu$", "D. $\\nu\\ll\\mu$ 不成立"],
+    "options": [
+      "A. 存在 $f\\in L^1(\\mu)$ 使 $\\nu(E)=\\int_Ef\\,d\\mu$ 对所有 Borel 集 $E$ 成立",
+      "B. $\\nu\\ll\\mu$，但 $\\mu$ 不是 $\\sigma$-有限的，所以 Radon–Nikodym 定理不再保证密度存在，且确实不存在这样的 $f$",
+      "C. $\\nu\\perp\\mu$",
+      "D. $\\nu\\ll\\mu$ 不成立"
+    ],
     "answer": "B",
     "hint": "计数测度的零测集只有空集；再检查 $\\sigma$-有限性，并假设密度存在看单点集会怎样。",
     "explanation": "计数测度 $\\mu$ 的零测集只有 $\\varnothing$，故 $\\nu\\ll\\mu$ 空洞地成立；D 错。$\\mu$ 在 $[0,1]$ 上不是 $\\sigma$-有限：任何有限计数测度的可测集是有限集，可数个有限集之并至多可数，不能覆盖 $[0,1]$。若 $\\nu(E)=\\int_Ef\\,d\\mu$，取 $E=\\{x\\}$ 得 $0=\\nu(\\{x\\})=f(x)$，故 $f\\equiv0$，与 $\\nu([0,1])=1$ 矛盾，故 A 错、B 对。$\\nu\\perp\\mu$ 不成立：若 $\\mu(S)=0$ 则 $S=\\varnothing$，但 $\\nu([0,1]\\setminus\\varnothing)=1\\ne0$，故 C 错。"
@@ -405,5 +450,435 @@
     "answer": "令 $\\rho=\\nu_{ac}-\\nu'_{ac}=\\nu'_s-\\nu_s$。则 $\\rho\\ll\\mu$ 且 $\\rho\\perp\\mu$。由 $\\rho\\perp\\mu$ 存在 $S$ 使 $|\\rho|(X\\setminus S)=0$ 且 $\\mu(S)=0$；由 $\\rho\\ll\\mu$ 有 $\\rho(S)=0$，故对任意 $E$，$\\rho(E)=\\rho(E\\cap S)+\\rho(E\\setminus S)=0+0=0$，即 $\\rho=0$。故两绝对连续部分相等，进而奇异部分相等。",
     "hint": "证明“既绝对连续又相互奇异的符号测度必为零”。",
     "explanation": "设 $\\rho=\\nu_{ac}-\\nu'_{ac}$。由绝对连续测度的线性性得 $\\rho\\ll\\mu$；由 $\\nu_s\\perp\\mu$ 与 $\\nu'_s\\perp\\mu$ 得 $\\rho=\\nu'_s-\\nu_s\\perp\\mu$（相互奇异的测度之线性组合仍相互奇异：把 $\\nu_s$、$\\nu'_s$ 分别集中的两个 $\\mu$-零测集合并起来即可）。设 $S$ 满足 $\\mu(S)=0$、$|\\rho|(X\\setminus S)=0$。由 $\\rho\\ll\\mu$ 得 $\\rho(S)=0$；又 $|\\rho|(X\\setminus S)=0$ 给 $\\rho(E\\setminus S)=0$，所以 $\\rho(E)=\\rho(E\\cap S)+\\rho(E\\setminus S)=0$ 对一切 $E$ 成立。于是 $\\nu_{ac}=\\nu'_{ac}$，再与原等式相减得 $\\nu_s=\\nu'_s$。存在性由 Radon–Nikodym 定理与奇异部分的取法给出。该唯一性在测度层面成立；密度的唯一性也只是 $\\mu$-a.e. 意义下的。"
+  },
+  {
+    "id": "math/real-analysis/convergence-theorems#5",
+    "node": "math/real-analysis/convergence-theorems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于单调收敛定理（MCT），下列说法正确的是：",
+    "options": [
+      "A. 需要序列 $f_n$ 一致有界",
+      "B. 需要一个与 $n$ 无关的可积控制函数",
+      "C. 设 $0\\le f_1\\le f_2\\le\\cdots$ 可测，$f_n\\uparrow f$ a.e.，则 $\\int f_n\\uparrow\\int f$（两端允许为 $+\\infty$）",
+      "D. 需要 $\\mu(X)<\\infty$ 才能成立"
+    ],
+    "answer": "C",
+    "hint": "MCT 的条件只有两条：非负、单调递增（可测）；结论是对**非负**积分成立，允许积分值为 $+\\infty$。可积控制是 DCT 的条件。",
+    "explanation": "MCT：若 $0\\le f_1\\le f_2\\le\\cdots$ 可测且 $f_n\\to f$ a.e.，则 $\\int f_n\\,d\\mu\\uparrow\\int f\\,d\\mu$（其中 $\\int f$ 允许为 $+\\infty$），选 **C**。**A、B** 都混淆了 DCT：一致有界/可积控制是“控制收敛定理”的条件，MCT 完全不需要，这正是 MCT 的优点（它甚至允许 $f_n$ 处处趋于 $+\\infty$）。**D** 错：MCT 对无限测度空间同样成立（如 $f_n=\\mathbf 1_{[0,n]}$ 在 $\\mathbb R$ 上 $\\int f_n=n\\to\\infty=\\int\\mathbf 1_{[0,\\infty)}$，结论正确）。MCT 是测度论积分理论的基石：简单函数的积分、非负可测函数积分、Tonelli 定理都靠它。注意递减版本（$f_n\\downarrow f$）需要额外条件 $f_1\\in L^1$：例如 $f_n=\\mathbf 1_{[n,\\infty)}$，$f_n\\downarrow0$，$\\int f_n=\\infty$ 而 $\\int0=0$。"
+  },
+  {
+    "id": "math/real-analysis/convergence-theorems#6",
+    "node": "math/real-analysis/convergence-theorems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用单调收敛定理（Tonelli 型）计算 $\\displaystyle\\int_0^1\\sum_{n=1}^{\\infty}\\frac{x^n}{n}\\,dx$，并与先求和再积分的结果对照。",
+    "options": [],
+    "answer": "$1$",
+    "hint": "被积函数是各项 $\\frac{x^n}{n}\\ge0$ 的和，可对**非负**部分交换求和与积分（MCT）；再算 $\\sum_{n\\ge1}\\int_0^1\\frac{x^n}{n}dx=\\sum_{n\\ge1}\\frac{1}{n(n+1)}$。",
+    "explanation": "令 $f_n(x)=\\sum_{k=1}^n\\frac{x^k}{k}$，它非负、递增、可测，且 $f_n\\uparrow\\sum_{n\\ge1}\\frac{x^n}{n}=-\\ln(1-x)$（$0\\le x<1$）。由 MCT，$\\int_0^1\\sum_{n\\ge1}\\frac{x^n}{n}dx=\\sum_{n\\ge1}\\frac1n\\int_0^1x^ndx=\\sum_{n\\ge1}\\frac{1}{n(n+1)}$。而 $\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1}$，故部分和 $=1-\\frac1{N+1}\\to1$，积分为 $1$。**对照**：先求和再积分得 $\\int_0^1-\\ln(1-x)dx$，令 $u=1-x$ 得 $\\int_0^1-\\ln u\\,du=[u-u\\ln u]_0^1=1$，一致 ✓。**要点**：这里交换合法，是因为被积函数非负——若换成变号的 $\\sum\\frac{(-x)^n}{n}=-\\ln(1+x)$，仍可用 Tonelli 于正部，但若只知“和函数可积”就不足以换序（需要 Fubini 的绝对可积条件）。**易错**：把 $\\sum\\frac1{n(n+1)}$ 算成调和级数发散——$\\frac1{n(n+1)}\\sim\\frac1{n^2}$ 是收敛的，把它误当 $\\sum\\frac1n$ 是常见计算错误。"
+  },
+  {
+    "id": "math/real-analysis/convergence-theorems#7",
+    "node": "math/real-analysis/convergence-theorems",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\mu(X)<\\infty$，$f_n$ 可测且 $|f_n|\\le M$（$M$ 与 $n$ 无关），$f_n\\to f$ a.e.。用 Fatou 引理证明有界收敛定理：$\\int f_n\\,d\\mu\\to\\int f\\,d\\mu$。",
+    "options": [],
+    "answer": "对 $M+f_n\\ge0$ 与 $M-f_n\\ge0$ 分别用 Fatou：$\\int(M+f)\\le\\liminf\\int(M+f_n)$ 与 $\\int(M-f)\\le\\liminf\\int(M-f_n)=-\\limsup\\int f_n+M\\mu(X)$，结合起来得 $\\limsup\\int f_n\\le\\int f\\le\\liminf\\int f_n$",
+    "hint": "关键是把可能变号的 $f_n$ 平移成非负函数：$M\\pm f_n\\ge0$，再对两者分别用 Fatou 引理；注意 $\\mu(X)<\\infty$ 时 $\\int M\\,d\\mu=M\\mu(X)$ 有限。",
+    "explanation": "因 $|f_n|\\le M$，有 $M\\pm f_n\\ge0$ 可测，且 $M\\pm f_n\\to M\\pm f$ a.e.。对 $M+f_n$ 用 Fatou：$\\int(M+f)\\le\\liminf\\int(M+f_n)=M\\mu(X)+\\liminf\\int f_n$，即 $\\int f\\le\\liminf\\int f_n$（两边减去有限的 $M\\mu(X)$，这里用到 $\\mu(X)<\\infty$）。对 $M-f_n$ 用 Fatou：$\\int(M-f)\\le\\liminf\\int(M-f_n)=M\\mu(X)-\\limsup\\int f_n$，即 $-\\int f\\le-\\limsup\\int f_n$，亦即 $\\limsup\\int f_n\\le\\int f$。合起来 $\\limsup\\int f_n\\le\\int f\\le\\liminf\\int f_n$，故极限存在且等于 $\\int f$。**条件不可省**：$\\mu(X)=\\infty$ 时反例 $f_n=\\frac1n\\mathbf 1_{[0,n]}$（有界、处处收敛到 $0$，但 $\\int f_n=1$）；去掉一致有界也不行（$f_n=n\\mathbf 1_{(0,1/n)}$）。另有 $f_n=\\mathbf 1_{[n,n+1]}\\to0$ 说明需要控制函数可积而非仅一致有界（在无限测度上）。"
+  },
+  {
+    "id": "math/real-analysis/convergence-theorems#8",
+    "node": "math/real-analysis/convergence-theorems",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $f_n$ 依测度收敛于 $f$，则 $f_n$ 本身必几乎处处收敛于 $f$。”",
+    "options": [],
+    "answer": "错误。依测度收敛只能保证存在一个几乎处处收敛的子列（Riesz 定理）；全体序列未必 a.e. 收敛，打字机序列是反例",
+    "hint": "回忆 Riesz 子列定理的证明思路：用 $\\mu(\\{|f_{n_k}-f|>2^{-k}\\})<2^{-k}$ 挑子列，再用 Borel–Cantelli。反过来 a.e. 收敛在有限测度下才推出依测度收敛。",
+    "explanation": "**错误**。依测度收敛 $f_n\\xrightarrow{\\mu}f$ 的定义是：对每个 $\\varepsilon>0$，$\\mu(\\{|f_n-f|>\\varepsilon\\})\\to0$。它可以推出（Riesz）存在子列 $f_{n_k}\\to f$ a.e.：取 $n_k$ 使 $\\mu(\\{|f_{n_k}-f|>2^{-k}\\})<2^{-k}$，则 $\\sum_k2^{-k}<\\infty$，由 Borel–Cantelli 引理（对有限测度或用收敛级数）知 a.e. 只有有限个 $k$ 使 $|f_{n_k}-f|>2^{-k}$，故 $f_{n_k}\\to f$ a.e.。但**全体序列**不必 a.e. 收敛：在 $(0,1)$ 上取“打字机序列”（行 $k$ 由 $2^k$ 个长度为 $2^{-k}$ 的区间指示函数组成，依次扫过），它依测度收敛到 $0$（每行指示函数的测度为 $2^{-k}\\to0$），但对每个 $x$，$f_n(x)=1$ 无穷多次，故不 a.e. 收敛。**反之**：a.e. 收敛在 $\\mu(X)<\\infty$ 时推出依测度收敛（Egorov 定理的推论），但在无限测度上失败（$\\mathbf 1_{(n,\\infty)}$）。要点：三种收敛的关系是 $L^p\\Rightarrow$ 依测度 $\\Rightarrow$ 存在 a.e. 收敛子列；a.e. $\\Rightarrow$ 依测度（仅有限测度）。"
+  },
+  {
+    "id": "math/real-analysis/differentiation#5",
+    "node": "math/real-analysis/differentiation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $f=\\mathbf 1_{[0,1]}$。由 Lebesgue 微分定理，$f$ 在下列哪些点处是 Lebesgue 点？",
+    "options": [
+      "A. $[0,1]$ 中所有点",
+      "B. 除 $x=0$ 与 $x=1$ 外的所有点",
+      "C. 只有 $[0,1]$ 的内点",
+      "D. 只有有理点"
+    ],
+    "answer": "B",
+    "hint": "Lebesgue 点 $x$ 的定义是 $\\frac{1}{2r}\\int_{x-r}^{x+r}|f(t)-f(x)|dt\\to0$；在 $x=0$ 处，无论 $r$ 多小，区间 $[-r,r]$ 中恰有一半落在 $[0,1]$ 内，平均值趋于 $\\frac12\\ne f(0)=1$。",
+    "explanation": "对 $x\\notin\\{0,1\\}$，当 $r$ 充分小时 $f$ 在 $(x-r,x+r)$ 上恒等于 $f(x)$（$x\\in(0,1)$ 时为 $1$，$x\\notin[0,1]$ 时为 $0$），差分为 $0$，故是 Lebesgue 点。在 $x=0$：$\\frac1{2r}\\int_{-r}^r|f(t)-1|dt=\\frac1{2r}\\cdot r=\\frac12\\not\\to0$，不是 Lebesgue 点；同理 $x=1$ 处平均值趋于 $\\frac12\\ne1$（也非 Lebesgue 点）。故选 **B**。**要点**：Lebesgue 微分定理保证 a.e. 的点是 Lebesgue 点，$\\{0,1\\}$ 是零测集，不违反定理；不能把“a.e.”读成“处处”（常见误区）。**易错**：认为 $\\mathbf 1_{[0,1]}$ 的 Lebesgue 点是它的连续点集 $(0,1)$——实际上 $[0,1]$ 之外的点也是（$f$ 局部为 $0$ 且 $f=0$），只有两个跳跃点例外。"
+  },
+  {
+    "id": "math/real-analysis/differentiation#6",
+    "node": "math/real-analysis/differentiation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "说明 $F(x)=\\sqrt x$ 在 $[0,1]$ 上绝对连续，并验证 $\\int_0^1F'(x)dx=F(1)-F(0)$。",
+    "options": [],
+    "answer": "$F'=\\frac{1}{2\\sqrt x}\\in L^1(0,1)$（因 $\\int_0^1x^{-1/2}dx=2<\\infty$），故 $F$ 绝对连续；$\\int_0^1\\frac{dx}{2\\sqrt x}=[\\sqrt x]_0^1=1=F(1)-F(0)$",
+    "hint": "判定绝对连续（AC）的实用充分条件：$F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导且 $F'\\in L^1(a,b)$，则 $F$ 是 AC 的（它等于自己的导数的积分）。这里 $F'$ 在 $0$ 无界，但可积。",
+    "explanation": "$F(x)=\\sqrt x$ 在 $[0,1]$ 连续，在 $(0,1)$ 可导且 $F'(x)=\\frac{1}{2\\sqrt x}>0$，又 $\\int_0^1\\frac{dx}{2\\sqrt x}=[\\sqrt x]_0^1=1<\\infty$，故 $F'\\in L^1(0,1)$。由“$F'$ 可积 + $F$ 连续”的准则，$F(x)=F(0)+\\int_0^xF'(t)dt$，这正说明 $F$ 绝对连续（AC 的定义是：$\\forall\\varepsilon\\exists\\delta$，任意有限个互不相交区间长度和 $<\\delta$ 时 $\\sum|F(b_i)-F(a_i)|<\\varepsilon$；由 $\\int_0^1|F'|<\\infty$ 的绝对连续性立得）。验证：$\\int_0^1\\frac{dx}{2\\sqrt x}=1=F(1)-F(0)$ ✓。**要点**：$F'$ 在任何包含 $0$ 的区间上无界，这不影响 AC（AC 只要求可积，不要求有界）；而 $F(x)=\\sqrt x$ 也确有界变差（单调）。**易错**：认为“导数无界 ⇒ 不绝对连续”（错，反例正是本题）；与此对照，Cantor 函数导数有界（$F'=0$ a.e.）却不是 AC——AC 的关键是 $F(x)=F(a)+\\int_a^xF'$，而非 $F'$ 的性质本身。"
+  },
+  {
+    "id": "math/real-analysis/differentiation#7",
+    "node": "math/real-analysis/differentiation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“$F$ 在 $[a,b]$ 上绝对连续，当且仅当 $F$ 连续且为有界变差函数。”",
+    "options": [],
+    "answer": "错误。“$\\Rightarrow$”成立（AC ⇒ 连续且 Vietoris/BV），但“$\\Leftarrow$”不成立：Cantor 函数连续、单调（故 BV），却不绝对连续",
+    "hint": "注意“连续 + 有界变差”的典型反例是 Cantor 函数：它单调不减，故总变差 $=1$，连续，但 $F'=0$ a.e.，若 AC 则应有 $\\int F'=F(1)-F(0)=1$，矛盾。",
+    "explanation": "**错误**。包含关系是：$C^1\\subset\\text{Lipschitz}\\subset AC\\subset BV\\cap C$（严格包含）。**“$\\Rightarrow$”成立**：AC 函数显然连续；且由 AC 定义取 $\\varepsilon=1$，存在 $\\delta$，把 $[a,b]$ 分成 $N$ 段长度 $<\\delta$，每段总变差 $\\le1$，故总变差 $\\le N<\\infty$，即 BV。**“$\\Leftarrow$”不成立**：Cantor 函数 $F$ 连续、单调不减，故 $F(0)=0,F(1)=1$ 且总变差 $=1$（BV）；但它在 Cantor 集的每个间隙上为常数，$F'=0$ a.e.（Cantor 集测度为 $0$）。若 $F$ 是 AC 的，则由 Lebesgue 微积分基本定理 $F(1)-F(0)=\\int_0^1F'=0$，与 $F(1)-F(0)=1$ 矛盾。故 Cantor 函数是 BV 连续但非 AC 的经典例子。**要点**：AC 的判别不能只看“连续+有界变差”，必须检验 $F(x)-F(a)=\\int_a^xF'$（或等价的“无处稠密集上的增量控制”）；Cantor 函数的所有“奇异增长”都集中在零测集上，这正是它与 AC 函数的本质差别。"
+  },
+  {
+    "id": "math/real-analysis/differentiation#8",
+    "node": "math/real-analysis/differentiation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：若 $F$ 在 $[a,b]$ 上绝对连续，则 $F$ 在 $[a,b]$ 上有界变差。",
+    "options": [],
+    "answer": "由 AC 取 $\\varepsilon=1$ 得 $\\delta>0$；把 $[a,b]$ 等分为 $N$ 段（每段长 $<\\delta$），每段上任一有限分割的变差和 $\\le1$，故总变差 $\\le N<\\infty$",
+    "hint": "$F$ 绝对连续：$\\forall\\varepsilon>0\\ \\exists\\delta>0$，只要有限个互不相交区间长度总和 $<\\delta$，就有 $\\sum|F(b_i)-F(a_i)|<\\varepsilon$。取 $\\varepsilon=1$，用 $\\delta$ 把 $[a,b]$ 切段。",
+    "explanation": "按 AC 定义，取 $\\varepsilon=1$，存在 $\\delta>0$，使得任意有限个总长 $<\\delta$ 的互不相交区间 $(a_i,b_i)\\subset[a,b]$ 满足 $\\sum_i|F(b_i)-F(a_i)|<1$。取 $N=\\lceil\\frac{b-a}{\\delta}\\rceil+1$，把 $[a,b]$ 等分成 $N$ 段 $J_k$，每段长度 $\\frac{b-a}{N}<\\delta$。对任一段 $J_k=[c_{k-1},c_k]$ 及其中任意有限分割 $c_{k-1}=t_0<t_1<\\cdots<t_m=c_k$，各小区间总长 $=c_k-c_{k-1}<\\delta$，故 $\\sum_j|F(t_j)-F(t_{j-1})|<1$，即 $J_k$ 上的变差 $\\mathrm{Var}_{J_k}(F)\\le1$。于是全变差 $\\mathrm{Var}_{[a,b]}(F)=\\sum_{k=1}^NV_{J_k}(F)\\le N<\\infty$（变差对区间分割可加），故 $F$ 是有界变差函数。**要点**：这里用到了“变差的可加性”与“AC 的增量控制对任意有限分割一致成立”这两个性质；注意 $N$ 只依赖 $b-a$ 与 $\\delta$，与分割的细度无关，结论才能真正得到一致界。**对照**：仅连续不够（$\\sin(1/x)$ 型振荡在 $[0,1]$ 上变差无穷）；仅单调则有界变差但未必 AC（Cantor 函数）。"
+  },
+  {
+    "id": "math/real-analysis/lebesgue-integral#5",
+    "node": "math/real-analysis/lebesgue-integral",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $f\\in L^1(\\mu)$，$a>0$。由 Chebyshev（Markov）不等式，$\\mu(\\{|f|\\ge a\\})$ 满足：",
+    "options": [
+      "A. $\\mu(\\{|f|\\ge a\\})\\le\\frac{\\|f\\|_1}{a}$",
+      "B. $\\mu(\\{|f|\\ge a\\})\\ge\\frac{\\|f\\|_1}{a}$",
+      "C. $\\mu(\\{|f|\\ge a\\})=\\frac{\\|f\\|_1}{a}$",
+      "D. $\\mu(\\{|f|\\ge a\\})\\le\\frac{a}{\\|f\\|_1}$"
+    ],
+    "answer": "A",
+    "hint": "证明：$\\|f\\|_1=\\int_X|f|\\ge\\int_{\\{|f|\\ge a\\}}|f|\\ge a\\,\\mu(\\{|f|\\ge a\\})$，两边除以 $a$。",
+    "explanation": "由 $\\int_X|f|\\ge\\int_{\\{|f|\\ge a\\}}|f|\\ge a\\mu(\\{|f|\\ge a\\})$ 立得 $\\mu(\\{|f|\\ge a\\})\\le\\frac{\\|f\\|_1}{a}$，选 **A**。**B** 方向反了（那是“下界”，只在特殊情形成立，如 $|f|$ 几乎取常数）；**C** 把不等式当等式，只在 $|f|=a$ a.e. 于该集合时成立；**D** 量纲都不对。**要点**：Chebyshev 不等式是测度论中最常用的“分布函数估计”，它直接推出 $f\\in L^1\\Rightarrow f$ 有限 a.e.（取 $a=n$，$\\sum\\mu(\\{|f|\\ge n\\})\\le\\|f\\|_1\\sum\\frac1n=\\infty$，需用 $\\mu(\\{|f|=\\infty\\})\\le\\mu(\\{|f|\\ge n\\})$ 对一切 $n$ 成立故为 $0$）；也是 $L^p$ 收敛推出依测度收敛、Marcinkiewicz 插值等结论的出发点。**易错**：把 $\\mu(\\{|f|>a\\})$ 与 $\\mu(\\{|f|\\ge a\\})$ 混用（当 $\\mu(\\{|f|=a\\})>0$ 时二者不同，但不等式对两者都成立）。"
+  },
+  {
+    "id": "math/real-analysis/lebesgue-integral#6",
+    "node": "math/real-analysis/lebesgue-integral",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $C\\subset[0,1]$ 为 Cantor 集。计算 $\\displaystyle\\int_0^1\\mathbf 1_C(x)\\,dx$ 与 $\\displaystyle\\int_0^1\\mathbf 1_C(x)\\,d\\mu$ 在 $C$ 的补集上的积分，并说明 $\\mathbf 1_C$ 是否 Riemann 可积。",
+    "options": [],
+    "answer": "$\\int_0^1\\mathbf 1_C\\,dx=m(C)=0$；补集上积分 $=m([0,1]\\setminus C)=1$；$\\mathbf 1_C$ 的间断点集 $\\partial C=C$ 是零测集，故它在 $[0,1]$ 上 Riemann 可积",
+    "hint": "先算 Cantor 集的测度：第 $n$ 步余下 $2^n$ 个长度 $3^{-n}$ 的区间，总长 $(2/3)^n\\to0$。再想 Riemann 可积的判据：有界函数 Riemann 可积 $\\iff$ 不连续点集是零测集。",
+    "explanation": "$\\mu(C)=\\lim_n(2/3)^n=0$，故 $\\int_0^1\\mathbf 1_C\\,dx=\\mu(C)=0$；在补集上 $\\mu([0,1]\\setminus C)=1-0=1$，$\\int\\mathbf 1_{C^c}=1$，两者相加为 $1$ ✓。**Riemann 可积性**：$\\mathbf 1_C$ 的不连续点集恰为 $\\partial C=\\overline C\\setminus C^{\\circ}$。$C$ 无内点（$C^{\\circ}=\\varnothing$）且闭，故 $\\partial C=C$，其测度为 $0$；由 Lebesgue 判据（有界函数 Riemann 可积 $\\iff$ 不连续点集零测），$\\mathbf 1_C$ **是** Riemann 可积的，两个积分都等于 $0$。**易错**：(1) 以为 Cantor 集“不可数所以测度不为零”——不可数与零测可以并存，这正是 Cantor 集的意义；(2) 以为 $\\mathbf 1_C$ 像 Dirichlet 函数一样不可积——Dirichlet 函数的间断点集是 $[0,1]$（全测度），而 $\\mathbf 1_C$ 的间断点集是零测的 $C$，二者有本质差别；(3) 把 $\\mu(C)$ 当成 $1$ 或 $\\frac23$。"
+  },
+  {
+    "id": "math/real-analysis/lebesgue-integral#7",
+    "node": "math/real-analysis/lebesgue-integral",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“Lebesgue 积分 $\\int f\\,d\\mu$ 存在（有限）当且仅当 $\\int|f|\\,d\\mu<\\infty$。”",
+    "options": [],
+    "answer": "正确。Lebesgue 积分定义为 $\\int f=\\int f^+-\\int f^-$，有限值要求两个非负积分都有限，等价于 $\\int|f|=\\int f^++\\int f^-<\\infty$（即“绝对可积”）",
+    "hint": "回忆 $f=f^+-f^-$、$|f|=f^++f^-$；若 $\\int f^+=\\int f^-=\\infty$，则 $\\infty-\\infty$ 无意义，积分为“不存在”。",
+    "explanation": "**正确**。定义：对可测 $f$，记 $f^+=\\max(f,0)$、$f^-=\\max(-f,0)$，若 $\\int f^+$ 与 $\\int f^-$ 不同时为 $+\\infty$，则定义 $\\int f=\\int f^+-\\int f^-$；称 $f$ **可积**指 $\\int|f|<\\infty$，此时 $\\int f$ 为有限值。由于 $|f|=f^++f^-$，$\\int|f|<\\infty\\iff$ 两者都有限 $\\iff\\int f$ 有限。若 $\\int f^+=\\int f^-=\\infty$，则 $\\int f$ 不存在（不是 $0$，也不是 $\\infty$）——这是与 Riemann 反常积分的关键差别：$\\int_0^{\\infty}\\frac{\\sin x}{x}dx$ 作为 Riemann 反常积分条件收敛，但 $\\int|\\cdot|=\\infty$，故 $\\frac{\\sin x}{x}\\notin L^1$，Lebesgue 意义下不可积。**易错**：(1) 以为“反常积分收敛”就等于“Lebesgue 可积”——错，Lebesgue 要求绝对收敛；(2) 把 $\\int f$ 存在与 $\\int f$ 有限混用（前者允许 $\\pm\\infty$ 单侧情形，后者要求绝对可积）；(3) 以为可测函数总有积分——非负时可以为 $+\\infty$，变号时可能不存在。"
+  },
+  {
+    "id": "math/real-analysis/lebesgue-integral#8",
+    "node": "math/real-analysis/lebesgue-integral",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明积分的绝对连续性：设 $f\\in L^1(\\mu)$，则 $\\forall\\varepsilon>0$ 存在 $\\delta>0$，使对任意可测集 $E$ 且 $\\mu(E)<\\delta$，有 $\\int_E|f|\\,d\\mu<\\varepsilon$。",
+    "options": [],
+    "answer": "用简单函数逼近 $|f|$：取有界简单函数 $s\\le|f|$ 使 $\\int(|f|-s)<\\varepsilon/2$，则 $\\int_E|f|\\le\\int_E s+\\varepsilon/2\\le\\|s\\|_\\infty\\mu(E)+\\varepsilon/2$，取 $\\delta<\\frac{\\varepsilon}{2\\|s\\|_\\infty}$ 即得",
+    "hint": "先把 $|f|$ 换成有界简单函数 $s$（差一个 $\\varepsilon/2$），再对 $s$ 用过 $\\mu(E)$ 控制；这是测度论里“先简单函数、再一般函数”的标准套路。",
+    "explanation": "取 $\\varepsilon>0$。由简单函数逼近定理，存在简单函数 $s=\\sum_{k=1}^mc_k\\mathbf 1_{A_k}$（$0\\le s\\le|f|$，$c_k\\ge0$）使 $\\int_X(|f|-s)\\,d\\mu<\\frac\\varepsilon2$（若 $|f|$ 有界则 $s$ 可设有界；一般情形用截断 $|f|\\wedge n$ 再逼近，或直接取 $s$ 有界：由 $\\int(|f|\\wedge n)\\uparrow\\int|f|$ 先选 $n$ 使 $\\int(|f|-(|f|\\wedge n))<\\varepsilon/4$，再对其作简单逼近）。于是 $\\int_E|f|=\\int_E(|f|-s)+\\int_Es\\le\\frac\\varepsilon2+\\|s\\|_\\infty\\mu(E)$。取 $M=\\|s\\|_\\infty$（有限），$\\delta=\\frac{\\varepsilon}{2(M+1)}$，则 $\\mu(E)<\\delta$ 时 $\\int_E|f|<\\frac\\varepsilon2+\\frac\\varepsilon2=\\varepsilon$。**要点**：结论对 $L^1$ 函数成立，但对“反常可积而非 Lebesgue 可积”的函数失效（如 $1/x$ 在 $(0,1)$：取 $E=(0,\\delta)$，$\\int_E\\frac{dx}{x}=\\infty$，无论 $\\delta$ 多小）；这说明绝对可积性是本质的。**应用**：绝对连续性保证 $E\\mapsto\\int_Ef$ 是（带符号）测度且关于 $\\mu$ 绝对连续，是 Radon–Nikodym 定理的一个方向。"
+  },
+  {
+    "id": "math/real-analysis/lp-spaces#6",
+    "node": "math/real-analysis/lp-spaces",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $1<p<\\infty$，$\\frac1p+\\frac1q=1$，$f\\in L^p$，$g\\in L^q$ 且 $\\|f\\|_p\\|g\\|_q>0$。Hölder 不等式取等号 $\\int|fg|=\\|f\\|_p\\|g\\|_q$ 的充要条件是：",
+    "options": [
+      "A. $|f|^{p}$ 与 $|g|^{q}$ 线性相关（即存在 $\\alpha,\\beta$ 不全为 $0$ 使 $\\alpha|f|^p=\\beta|g|^q$ a.e.）",
+      "B. $\\|f\\|_p=\\|g\\|_q$",
+      "C. $f,g$ 中有一个几乎处处为 $0$",
+      "D. $f\\cdot g\\ge0$ a.e."
+    ],
+    "answer": "A",
+    "hint": "Hölder 来自 Young 不等式 $ab\\le\\frac{a^p}{p}+\\frac{b^q}{q}$，等号当且仅当 $a^p=b^q$。代入 $a=|f(x)|/\\|f\\|_p$、$b=|g(x)|/\\|g\\|_q$，等号要求对 a.e. $x$ 有 $a^p=b^q$。",
+    "explanation": "对归一化后的 $a=\\frac{|f|}{\\|f\\|_p}$、$b=\\frac{|g|}{\\|g\\|_q}$ 用 Young 不等式（等号 $\\iff a^p=b^q$），积分得 $\\int|fg|\\le\\|f\\|_p\\|g\\|_q$；等号要求 a.e. 处 $a^p=b^q$，即 $\\frac{|f|^p}{\\|f\\|_p^p}=\\frac{|g|^q}{\\|g\\|_q^q}$，也就是 $|f|^p$ 与 $|g|^q$ 成正比（线性相关），选 **A**。**B** 只约束范数大小，与逐点形状无关；**C** 是使等号成立的平凡特例（此时两边都为 $0$），但题干已设范数乘积 $>0$，故不是充要条件；**D** 符号条件不影响 $\\int|fg|$（绝对值已去掉符号），不正确。**要点**：$p=1,q=\\infty$ 的等号条件是 $|g|=\\|g\\|_\\infty$ a.e. 于 $\\{f\\ne0\\}$；Minkowski 不等式的等号条件是 $f,g$ 同向（$f=\\lambda g$，$\\lambda\\ge0$ a.e.），常与此题对照记忆。"
+  },
+  {
+    "id": "math/real-analysis/lp-spaces#7",
+    "node": "math/real-analysis/lp-spaces",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $f(x)=x^{-1/3}$（$0<x<1$）。求 $f$ 属于 $L^p(0,1)$ 的 $p$ 的范围，并计算 $\\|f\\|_2$。",
+    "options": [],
+    "answer": "$f\\in L^p\\iff p<3$；$\\|f\\|_2=\\left(\\int_0^1x^{-2/3}dx\\right)^{1/2}=\\sqrt3$",
+    "hint": "$\\int_0^1x^{-p/3}dx<\\infty\\iff\\frac p3<1$；注意 $p\\ge1$ 且上限是开条件 $p<3$（$p=3$ 时积分为 $\\int x^{-1}=\\infty$）。",
+    "explanation": "$\\|f\\|_p^p=\\int_0^1x^{-p/3}dx=\\frac{1}{1-p/3}$（当 $p<3$），当 $p\\ge3$ 时发散（$p=3$ 时为 $\\int_0^1\\frac{dx}{x}=\\infty$）。故 $f\\in L^p(0,1)\\iff1\\le p<3$，即 $p<3$。对 $p=2$：$\\int_0^1x^{-2/3}dx=\\frac{1}{1-2/3}=3$，故 $\\|f\\|_2=\\sqrt3$。**验算**：$\\|f\\|_1=\\int_0^1x^{-1/3}=3/2$，$\\|f\\|_2=\\sqrt3\\approx1.73>1.5$，符合 $\\|f\\|_p$ 关于 $p$ 递增（有限测度下）。**易错**：(1) 把条件写成 $p\\le3$（$p=3$ 时积分对数发散）；(2) 用 $\\ell^p$ 的直觉：在 $(0,1)$（测度有限）上 $p$ 越大 $L^p$ 越小，故 $f\\in L^2\\Rightarrow f\\in L^1$，但 $f\\notin L^3$ 说明“属于 $L^p$ 的 $p$ 有一个上界”；(3) 忘记开区间下端点 $0$ 的奇性分析，直接说“$f$ 连续故属于所有 $L^p$”——$f$ 在 $0$ 附近无界。"
+  },
+  {
+    "id": "math/real-analysis/lp-spaces#8",
+    "node": "math/real-analysis/lp-spaces",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“在序列空间（$\\mathbb N$ 上计数测度）中，若 $1\\le p<q\\le\\infty$，则 $\\ell^p\\subset\\ell^q$。”",
+    "options": [],
+    "answer": "正确。$\\ell^p$ 中的序列满足 $\\sum|a_n|^p<\\infty$，故 $|a_n|\\to0$，从而 $|a_n|\\le1$（除有限项），于是 $|a_n|^q\\le|a_n|^p$，得 $\\|a\\|_q\\le\\|a\\|_p$",
+    "hint": "关键事实：$\\ell^p$ 中的序列必须趋于 $0$（否则级数不收敛），所以除有限项外 $|a_n|\\le1$，此时高次幂反而更小。这与有限测度上 $L^q\\subset L^p$ 的方向相反。",
+    "explanation": "**正确**。设 $a=(a_n)\\in\\ell^p$，则 $\\sum_n|a_n|^p<\\infty$，故 $|a_n|^p\\to0$，$|a_n|\\to0$；于是存在 $N$ 使 $n>N$ 时 $|a_n|\\le1$，从而 $|a_n|^q\\le|a_n|^p$（$q>p$）。由此 $\\sum|a_n|^q\\le\\sum_{n\\le N}|a_n|^q+\\sum_{n>N}|a_n|^p<\\infty$，即 $a\\in\\ell^q$，且 $\\|a\\|_q\\le\\|a\\|_p$（对 $q=\\infty$ 同理 $\\|a\\|_\\infty\\le\\|a\\|_p$）。故 $\\ell^1\\subset\\ell^2\\subset\\cdots\\subset\\ell^\\infty$，方向与有限测度空间上的 $L^q\\subset L^p$ 相反。**memory**：包含方向由“测度是否有界”决定——有限测度上 $p$ 越大空间越小（用 Hölder，$\\|f\\|_p\\le\\mu(X)^{1/p-1/q}\\|f\\|_q$）；计数测度（无界）上 $p$ 越大空间越大（用“远处 $|a_n|\\le1$”）。**易错**：把两个方向记混；或以为无限测度上“没有包含关系”对计数测度也成立——计数测度虽是无限测度，但因序列趋于 $0$ 而具有包含关系，反例 $f\\equiv1$（不属于任何 $\\ell^p$）说明的是“有函数不在任何 $L^p$”。"
+  },
+  {
+    "id": "math/real-analysis/measurable-functions#5",
+    "node": "math/real-analysis/measurable-functions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "Luzin 定理（几乎连续）的正确表述是：",
+    "options": [
+      "A. 可测函数在定义域上连续",
+      "B. 设 $\\mu(X)<\\infty$ 且 $f$ 可测有限值，则 $\\forall\\varepsilon>0$ 存在闭集 $F\\subset X$ 使 $\\mu(X\\setminus F)<\\varepsilon$ 且 $f|_F$ 连续",
+      "C. 可测函数除可数多个点外连续",
+      "D. 存在连续函数 $g$ 使 $f=g$ 处处成立"
+    ],
+    "answer": "B",
+    "hint": "Luzin 说的是“去掉任意小测度集后连续”（几乎连续），前提是有限测度、函数取有限值；这与“本身连续”有本质区别。",
+    "explanation": "Luzin 定理：若 $\\mu(X)<\\infty$、$f:X\\to\\mathbb R$ 可测且有限值，则对任意 $\\varepsilon>0$ 存在**闭集** $F\\subset X$ 使 $\\mu(X\\setminus F)<\\varepsilon$，且 $f$ 在 $F$ 上的限制 $f|_F$ 连续（相对于 $F$ 的子空间拓扑），选 **B**。**A** 错：$\\mathbf 1_{\\mathbb Q}$ 可测但处处不连续；**C** 错：$\\mathbf 1_{\\mathbb Q}$ 的连续点是空集（无一处连续），连“除可数多个点”都不是；**D** 错：$f=g$ 处处只对连续函数成立，Luzin 只能给出“在 $F$ 上相等”并对 $g$ 作延拓（Tietze），且一般 $f\\ne g$ 于零测/小测度集上。**要点**：Luzin 定理与 Egorov 定理对称（一个“去掉小测度集得一致连续”，一个“去掉小测度集得一致收敛”），都是可测函数“接近连续/接近极限”的定量表述，常用于证明 $C_c$ 在 $L^p$ 中稠密。"
+  },
+  {
+    "id": "math/real-analysis/measurable-functions#6",
+    "node": "math/real-analysis/measurable-functions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $(0,1)$ 上令 $f_n=n\\,\\mathbf 1_{(0,1/n)}$。求 $\\mu(\\{|f_n|>1\\})$ 与 $\\mu(\\{|f_n|>n\\})$，并说明 $f_n$ 是否依测度收敛于 $0$。",
+    "options": [],
+    "answer": "$\\mu(\\{|f_n|>1\\})=\\frac1n$，$\\mu(\\{|f_n|>n\\})=0$；对每个 $\\varepsilon>0$，$\\mu(\\{|f_n|>\\varepsilon\\})\\le\\frac1n\\to0$，故 $f_n\\xrightarrow{\\mu}0$（但 $\\int f_n=1\\not\\to0$）",
+    "hint": "$f_n$ 只在 $(0,1/n)$ 上非零且取值为 $n$；计算集合测度要分 $\\varepsilon<n$ 与 $\\varepsilon\\ge n$ 两种情形。",
+    "explanation": "$f_n$ 的支撑是 $(0,1/n)$，测度 $\\frac1n$。当 $\\varepsilon<n$ 时 $\\{|f_n|>\\varepsilon\\}=(0,1/n)$，测度 $\\frac1n$；当 $\\varepsilon\\ge n$ 时该集合为空。故对任意固定 $\\varepsilon>0$，$n>\\varepsilon$ 后 $\\mu(\\{|f_n|>\\varepsilon\\})=\\frac1n\\to0$，即 $f_n\\xrightarrow{\\mu}0$。特别地 $\\mu(\\{|f_n|>1\\})=\\frac1n$，$\\mu(\\{|f_n|>n\\})=0$。**重要对照**：$\\int_0^1f_n=1$ 对所有 $n$ 成立，而 $\\int0=0$，所以**依测度收敛不推出积分收敛**——这正是需要“一致可积”或控制函数的原因（DCT 的假设被违反：不存在可积的 $g$ 控制所有 $f_n$，且 $f_n$ 不一致可积）。**易错**：(1) 以为依测度收敛到 $0$ 就“函数值都变小了”——$f_n$ 的峰值是 $n\\to\\infty$；(2) 把 $\\mu(\\{|f_n|>\\varepsilon\\})=0$ 误算成对所有 $\\varepsilon$ 成立（漏掉 $\\varepsilon<n$ 的情形）；(3) 由 $\\int f_n=1$ 反推 $f_n$ 不依测度收敛（错，两者可以同时成立）。"
+  },
+  {
+    "id": "math/real-analysis/measurable-functions#7",
+    "node": "math/real-analysis/measurable-functions",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $f,g$ 都是 Lebesgue 可测函数，则复合 $f\\circ g$ 也 Lebesgue 可测。”",
+    "options": [],
+    "answer": "错误。安全的方向是“Borel 可测 ∘ Lebesgue 可测 = Lebesgue 可测”；两个都只是 Lebesgue 可测时复合可能失效",
+    "hint": "Lebesgue 可测只保证 Borel 集的原像可测，而 Lebesgue 可测集（含零测集子集）不一定能被 $g$ 拉回成可测集。用 Cantor 函数构造反例。",
+    "explanation": "**错误**。设 $f$ Lebesgue 可测、$g$ Borel 可测（或 $g$ 连续），则 $f\\circ g$ 可测：对 Borel 集 $B$，$(f\\circ g)^{-1}(B)=g^{-1}(f^{-1}(B))$，而 $f^{-1}(B)$ 可测、$g^{-1}$ 把（Borel 可测函数的）可测集拉回可测集。但若 $f$ 只 Lebesgue 可测，则 $f^{-1}(B)$ 可能只是一个 Lebesgue 可测集，$g$ 未必能把它拉回可测。标准反例：取 Cantor 函数 $\\varphi:[0,1]\\to[0,1]$（连续、单调、把 Cantor 集映为 $[0,1]$），取 Cantor 集的零测子集 $A$ 使 $\\varphi(A)$ 不可测（$\\varphi$ 把零测集映成不可测集，构造需用 $\\varphi^{-1}$ 的“非可测性”，即存在零测集 $N$ 使 $\\varphi(N)$ 不可测）。令 $g=\\varphi$、$f=\\mathbf 1_{\\varphi(N)}$（$\\varphi(N)$ 不可测故 $f$ 不可测，需适度调整构造）——由此可造出 $f$ Lebesgue 可测、$g$ 连续而 $f\\circ g$ 不可测。**实用记忆**：复合的顺序应为“外 Borel、内 Lebesgue”（或都 Borel）；常见误区是“两个 Lebesgue 可测随便复合”，实际安全性依赖测度的**完备性**与 Borel/Lebesgue 的区别。Borel 可测函数的复合总是 Borel 可测，这才是无条件成立的版本。"
+  },
+  {
+    "id": "math/real-analysis/measurable-functions#8",
+    "node": "math/real-analysis/measurable-functions",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：设 $f:E\\to\\overline{\\mathbb R}$，则 $f$ 可测当且仅当对每个 $a\\in\\mathbb R$，集合 $\\{f>a\\}$ 可测。",
+    "options": [],
+    "answer": "必要性：$\\{f>a\\}=f^{-1}((a,\\infty])$，$(a,\\infty]$ 是 Borel 集。充分性：对开集 $(a,b)$ 用 $\\{f>a\\}\\setminus\\{f\\ge b\\}$ 表示，其中 $\\{f\\ge b\\}=\\bigcap_n\\{f>b-1/n\\}$，再用 $\\sigma$-代数运算生成全体 Borel 集",
+    "hint": "先证 $\\{f\\ge a\\}$、$\\{f<a\\}$、$\\{f\\le a\\}$ 都可测（用可数交/补）；再说明形如 $(a,b]$ 的半开区间的原像可测，进而生成 Borel $\\sigma$-代数。",
+    "explanation": "**必要性**：若 $f$ 可测，$(a,\\infty]$ 是 Borel 集，故 $\\{f>a\\}=f^{-1}((a,\\infty])$ 可测。**充分性**：设对所有 $a$，$\\{f>a\\}$ 可测。则 $\\{f\\ge a\\}=\\bigcap_n\\{f>a-\\frac1n\\}$ 可测（可数交），$\\{f\\le a\\}=\\{f>a\\}^c$ 可测，$\\{f=a\\}=\\{f\\ge a\\}\\setminus\\{f>a\\}$ 可测。对 $a<b$，$\\{a<f\\le b\\}=\\{f>a\\}\\setminus\\{f>b\\}$ 可测；形如 $(a,b]$ 的半开区间在 $\\mathbb R$ 中生成 Borel $\\sigma$-代数（因为 $(a,b)=\\bigcup_n(a,b-\\frac1n]$，开集是可数个开区间的并），故任一 Borel 集 $B$ 的原像 $f^{-1}(B)$ 都可由这些半开区间的原像经可数并/交/补得到，从而可测。对取值为 $\\overline{\\mathbb R}$ 的情形还需检验 $\\{f=\\pm\\infty\\}$：$\\{f=\\infty\\}=\\bigcap_n\\{f>n\\}$、$\\{f=-\\infty\\}=\\bigcap_n\\{f<-n\\}$ 均可测。于是 $f$ 可测。**要点**：定义中“对每个 $a$，$\\{f>a\\}$ 可测”与“对每个 Borel $B$，$f^{-1}(B)$ 可测”等价，后者便于复合与极限运算的论证；$\\{f>a\\}$ 换成 $\\{f\\ge a\\}$、$\\{f<a\\}$、$\\{f\\le a\\}$ 也都等价（由上面互推），这是判断可测性最实用的工具。"
+  },
+  {
+    "id": "math/real-analysis/measure#5",
+    "node": "math/real-analysis/measure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Lebesgue 外测度 $m^*$，下列说法正确的是：",
+    "options": [
+      "A. $m^*$ 满足可数可加性，即对任意互不相交的可数集族有 $m^*(\\bigcup E_k)=\\sum m^*(E_k)$",
+      "B. $m^*$ 只满足次可加性 $m^*(\\bigcup E_k)\\le\\sum m^*(E_k)$；限制在 Carathéodory 可测集上才是可数可加测度",
+      "C. $m^*$ 是平移不变的，因此对任意集合都可数可加",
+      "D. $m^*(E)=0$ 当且仅当 $E$ 是空集"
+    ],
+    "answer": "B",
+    "hint": "外测度由可数开区间覆盖的下确界定义，只保证次可加；存在不可测集（Vitali 集），正说明它不能在 $\\mathcal P(\\mathbb R)$ 上可数可加。",
+    "explanation": "外测度定义 $m^*(E)=\\inf\\{\\sum|I_k|:E\\subset\\bigcup I_k\\}$，由覆盖构造天然只给出**次可加性** $m^*(\\bigcup E_k)\\le\\sum m^*(E_k)$，选 **B**。**A** 错：可数可加性正是“好集合”（Carathéodory 可测集）相对于一般集合的分水岭；若对全体集合成立，则不存在 Vitali 不可测集，与 Vitali 定理矛盾。**C** 外测度确实平移不变，但“平移不变 + 可数可加”正好被 Vitali 集否定，故 C 的后半句不成立。**D** 错：零测集可以不可数（Cantor 集），甚至可以是稠密 $G_\\delta$ 集。**要点**：Carathéodory 条件 $m^*(T)=m^*(T\\cap E)+m^*(T\\setminus E)$（对一切 $T$）把“好集合”挑出来，它们构成 $\\sigma$-代数，限制后 $m=m^*|_{\\mathcal M}$ 是可数可加、完备、平移不变的测度；外测度与测度的区别就在于“可数可加 vs 次可加”。"
+  },
+  {
+    "id": "math/real-analysis/measure#6",
+    "node": "math/real-analysis/measure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $m^*([0,1]\\cap\\mathbb Q)$ 与 $m^*([0,1]\\setminus\\mathbb Q)$，并说明后者是否可测。",
+    "options": [],
+    "answer": "$m^*([0,1]\\cap\\mathbb Q)=0$；$m^*([0,1]\\setminus\\mathbb Q)=1$；补集为可测集（$\\mathbb Q$ 可数故零测、可测），故 $[0,1]\\setminus\\mathbb Q$ 可测",
+    "hint": "可数集外测度为 $0$（单点零测 + 次可加）；再用完全性/可测性讨论补集，注意 $m([0,1])=1$。",
+    "explanation": "$\\mathbb Q\\cap[0,1]$ 可数，设为 $\\{q_1,q_2,\\dots\\}$，则 $m^*(\\{q_n\\})=0$（单点可被任意小区间覆盖），由次可加性 $m^*(\\mathbb Q\\cap[0,1])\\le\\sum_n m^*(\\{q_n\\})=0$，故外测度为 $0$。由于 $[0,1]=(\\mathbb Q\\cap[0,1])\\cup([0,1]\\setminus\\mathbb Q)$ 且 $m^*([0,1])=1$，由次可加性 $1\\le0+m^*([0,1]\\setminus\\mathbb Q)$，又该集合含于 $[0,1]$ 故 $\\le1$，得外测度为 $1$。**可测性**：$\\mathbb Q$ 可数故为 Borel 集，从而可测；$[0,1]\\setminus\\mathbb Q$ 是 Borel 集之差，也可测（甚至不需要完备性，因为 $\\mathbb Q$ 本身就是 Borel 的——这与“零测集的子集”情形不同）。**易错**：(1) 认为“$\\mathbb R\\setminus\\mathbb Q$ 外测度 $1$ 说明它可测”——外测度值本身不能推出可测，这里的可测性来自 $\\mathbb Q$ 的 Borel 性；(2) 把 $m^*(\\mathbb Q\\cap[0,1])=0$ 说成“$\\mathbb Q$ 是有限集”（错，是“可数 ⇒ 零测”）；(3) 忘记 $[0,1]$ 的测度为 $1$ 而算出补集测度 $\\infty$。"
+  },
+  {
+    "id": "math/real-analysis/measure#7",
+    "node": "math/real-analysis/measure",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“$E$ 可测（Carathéodory 意义）只需对某个固定的 $T\\subset\\mathbb R$ 检验 $m^*(T)=m^*(T\\cap E)+m^*(T\\setminus E)$。”",
+    "options": [],
+    "answer": "错误。Carathéodory 条件要求对**所有** $T\\subset\\mathbb R$ 成立；只验一个 $T$（如 $T=\\mathbb R$）是平凡等式，不蕴含可测性",
+    "hint": "取 $T=\\mathbb R$ 时等式变为 $m^*(\\mathbb R)=m^*(E)+m^*(E^c)$，这在 $E$ 与 $E^c$ 的外测度都有限时经常“碰巧”成立，但 Vitali 集也可能满足某些特殊 $T$ 的等式。",
+    "explanation": "**错误**。Carathéodory 可测的定义是：对一切 $T\\subset\\mathbb R$，$m^*(T)=m^*(T\\cap E)+m^*(T\\setminus E)$（$\\ge$ 恒成立，故只需验 $\\le$）。只对一个 $T$ 检验无法推出可测：取 $T=\\mathbb R$，等式为 $m^*(\\mathbb R)=m^*(E)+m^*(E^c)$，对 Vitali 集 $V$ 也可能“碰巧”成立（因为 $V$ 与 $V^c$ 的平移覆盖可以对称），但 $V$ 不可测。真正起作用的是“对所有测试集 $T$ 一致成立”——可测集的定义要求它“不分裂任何集合的外测度”，这比“不分裂 $\\mathbb R$”强得多。**要点**：Carathéodory 方法的价值正在于：一旦对一切 $T$ 成立，就能证明可测集族是 $\\sigma$-代数且 $m^*$ 在其上可数可加；反之，若欠定测试集，甚至连“$\\{m^*=0\\}$ 的子集可测”都推不出来（完备性靠另证）。**记忆**：可测 = “对所有 $T$ 都不产生外测度损失”；$T=\\mathbb R$ 只是其中一例，无特殊地位。"
+  },
+  {
+    "id": "math/real-analysis/measure#8",
+    "node": "math/real-analysis/measure",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明测度的下连续性（递增情形）：若 $A_1\\subset A_2\\subset\\cdots$ 可测，则 $\\mu\\left(\\bigcup_{n}A_n\\right)=\\lim_{n\\to\\infty}\\mu(A_n)$（不需要额外条件，允许两端为 $+\\infty$）。",
+    "options": [],
+    "answer": "令 $B_1=A_1$、$B_n=A_n\\setminus A_{n-1}$，则 $B_n$ 互不相交、$\\bigcup_{n\\le N}B_n=A_N$，由可数可加性 $\\mu(\\bigcup_nA_n)=\\sum_n\\mu(B_n)=\\lim_N\\sum_{n\\le N}\\mu(B_n)=\\lim_N\\mu(A_N)$",
+    "hint": "把递增序列“差分成”互不相交的序列（$B_n=A_n\\setminus A_{n-1}$），再用可数可加性；注意这与上连续性不同，**不需要** $\\mu(A_1)<\\infty$。",
+    "explanation": "取 $B_1=A_1$，$B_n=A_n\\setminus A_{n-1}$（$n\\ge2$）。则各 $B_n$ 可测、两两不交，且 $\\bigcup_{n\\le N}B_n=A_N$、$\\bigcup_{n\\ge1}B_n=\\bigcup_{n\\ge1}A_n$。由可数可加性，$\\mu\\left(\\bigcup_nA_n\\right)=\\sum_{n\\ge1}\\mu(B_n)=\\lim_{N\\to\\infty}\\sum_{n\\le N}\\mu(B_n)=\\lim_{N}\\mu(A_N)$（有限和的$\\sigma$-可加限制）。**与上连续性对照**：上连续性 $A_n\\downarrow A$ 时 $\\mu(A)=\\lim\\mu(A_n)$ 需要 $\\mu(A_1)<\\infty$，反例 $A_n=[n,\\infty)$，$\\mu(A_n)=\\infty$ 而 $\\mu(\\bigcap)=\\mu(\\varnothing)=0$；下连续性不需要这个条件，因为差分后的 $B_n$ 互不相交、逐项相加不会出现 $\\infty-\\infty$。**要点**：这个“差分技巧”是测度论中把递增极限化为级数的标准手法，也是 MCT 应用于指示函数（$\\mu(\\cup A_n)=\\int\\sup\\mathbf 1_{A_n}=\\sup\\int\\mathbf 1_{A_n}$）的测度版本。"
+  },
+  {
+    "id": "math/real-analysis/product-fubini#5",
+    "node": "math/real-analysis/product-fubini",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列函数中，可以不经验证就使用 Tonelli 定理交换两个累次积分（允许结果为 $+\\infty$）的是：",
+    "options": [
+      "A. $f\\in L^1(\\mu\\times\\nu)$",
+      "B. $f\\ge0$ 且乘积可测（非负可测）",
+      "C. $f$ 有界且乘积可测",
+      "D. $f$ 连续"
+    ],
+    "answer": "B",
+    "hint": "Tonelli 定理的条件只有“非负 + 乘积可测”，不需要可积性；可积性（$L^1$ 或某个累次积分绝对值有限）是 Fubini 的条件。",
+    "explanation": "Tonelli：若 $f\\ge0$ 且关于乘积测度可测，则 $\\int f\\,d(\\mu\\times\\nu)=\\int\\!\\int f\\,d\\nu\\,d\\mu=\\int\\!\\int f\\,d\\mu\\,d\\nu$（三项都可为 $+\\infty$），选 **B**。**A** 当然可以用（且结论有限），但那是 Fubini 的更强条件，“不经验证就能用”的普适条件正是非负；**C** 有界 + 可测不足以换序（例如 $f$ 有界但变号、两个累次积分不等的情形：把经典反例 $(x^2-y^2)/(x^2+y^2)^2$ 用有界函数修正即可构造，关键是可积性而非有界性）；**D** 连续也不够（变号的连续函数仍可能不绝对可积，如 $\\sin x/x$ 型的双重积分）。**要点**：实用顺序是“先 Tonelli 算 $\\int\\!\\int|f|$，若有限再用 Fubini 得等式”；若 $\\int\\!\\int|f|=\\infty$，Fubini 结论可能失败，此时必须另找结构（如条件收敛、主值）。"
+  },
+  {
+    "id": "math/real-analysis/product-fubini#6",
+    "node": "math/real-analysis/product-fubini",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用 Tonelli 定理与几何级数展开，计算 $\\displaystyle\\int_0^1\\!\\int_0^1\\frac{dx\\,dy}{1-xy}$（结果用 $\\zeta(2)$ 表示）。",
+    "options": [],
+    "answer": "$\\int_0^1\\!\\int_0^1\\frac{dxdy}{1-xy}=\\sum_{n\\ge0}\\frac{1}{(n+1)^2}=\\zeta(2)=\\frac{\\pi^2}{6}$",
+    "hint": "在 $(0,1)^2$ 上 $\\frac{1}{1-xy}=\\sum_{n\\ge0}(xy)^n$，各项非负，故可用 Tonelli 逐项积分：$\\int_0^1\\!\\int_0^1x^ny^ndxdy=\\frac{1}{(n+1)^2}$。",
+    "explanation": "对 $(x,y)\\in(0,1)^2$ 有 $\\frac{1}{1-xy}=\\sum_{n\\ge0}(xy)^n$（几何级数，公比 $xy<1$）。各项非负且部分和递增，由 Tonelli（或 MCT 对非负项级数）可交换求和与积分：$\\int_0^1\\!\\int_0^1\\frac{dxdy}{1-xy}=\\sum_{n\\ge0}\\int_0^1\\!\\int_0^1x^ny^n\\,dxdy=\\sum_{n\\ge0}\\frac{1}{(n+1)^2}=\\sum_{m\\ge1}\\frac{1}{m^2}=\\zeta(2)=\\frac{\\pi^2}{6}$。**要点**：$\\zeta(2)=\\frac{\\pi^2}{6}$ 由 Euler 给出（$\\sum1/n^2$），本题把它实现为一个二重积分，是“求和与积分交换”的经典应用；由于被积函数非负，Tonelli 无需先验证可积性，交换自动合法（结论有限，故也满足 Fubini）。**易错**：(1) 直接对 $\\frac{1}{1-xy}$ 求原函数（在 $y=1$ 处对数发散，需按 $x<1$ 处理）；(2) 忘记验证“非负”，若把展开用于变号级数（如 $\\frac{1}{1+xy}$）则需绝对收敛性论证；(3) 把 $\\sum_{n\\ge0}\\frac1{(n+1)^2}$ 与 $\\int$ 的次序搞反导致指标错位（$n\\ge0$ 对应 $m=n+1\\ge1$）。"
+  },
+  {
+    "id": "math/real-analysis/product-fubini#7",
+    "node": "math/real-analysis/product-fubini",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $E\\subset X\\times Y$ 满足 $(\\mu\\times\\nu)(E)=0$，则对每个 $x$，截面 $E_x=\\{y:(x,y)\\in E\\}$ 都满足 $\\nu(E_x)=0$。”",
+    "options": [],
+    "answer": "错误。只能推出对 $\\mu$-a.e. 的 $x$ 有 $\\nu(E_x)=0$；例外 $x$ 可以构成一个 $\\mu$-零测集",
+    "hint": "对 $\\mathbf 1_E$ 用 Tonelli：$0=(\\mu\\times\\nu)(E)=\\int\\nu(E_x)\\,d\\mu(x)$，非负函数积分为 $0$ 只推出几乎处处为 $0$。",
+    "explanation": "**错误**。由 Tonelli，$(\\mu\\times\\nu)(E)=\\int_X\\nu(E_x)\\,d\\mu(x)$。若乘积测度为 $0$，则非负可测函数 $x\\mapsto\\nu(E_x)$ 的积分为 $0$，由“非负函数积分为 $0\\Rightarrow$ 几乎处处为 $0$”得 $\\nu(E_x)=0$ 对 $\\mu$-a.e. $x$ 成立。**但例外点可以很多**：例如 $E=\\{x_0\\}\\times Y$ 取 $\\mu(\\{x_0\\})=0$ 但 $\\nu(Y)=\\infty$（或 $>0$），则 $(\\mu\\times\\nu)(E)=0$ 而 $\\nu(E_{x_0})=\\nu(Y)\\ne0$——这个例外恰在 $\\mu$-零测集 $\\{x_0\\}$ 上，不违反 a.e. 结论。**正确表述**：零测集的**几乎每个**截面为零测。**要点**：这是 Fubini/Tonelli 中“截面可测 + a.e. 有限”的典型样式，也是“a.e. 结论不能升级为处处结论”的又一例；同理，若 $f=0$ $\\mu\\times\\nu$-a.e.，则对 $\\mu$-a.e. $x$，$f(x,\\cdot)=0$ $\\nu$-a.e.。**易错**：把“a.e. $x$”读成“所有 $x$”；或反向认为“每个截面零测 ⇒ 乘积测度为零”（这个方向是**对的**，可由 Tonelli 得，注意区分两个方向的真假）。"
+  },
+  {
+    "id": "math/real-analysis/product-fubini#8",
+    "node": "math/real-analysis/product-fubini",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "用 Fubini/Tonelli 证明层饼公式：设 $f\\ge0$ 可测，则 $\\displaystyle\\int_Xf\\,d\\mu=\\int_0^{\\infty}\\mu(\\{f>t\\})\\,dt$。",
+    "options": [],
+    "answer": "对集合 $\\{(x,t):0<t<f(x)\\}\\subset X\\times(0,\\infty)$ 用 Tonelli，两种截面分别给出 $\\int f$ 与 $\\int_0^\\infty\\mu(\\{f>t\\})dt$",
+    "hint": "把积分写成“在 $f$ 的图像下方的面积”：$\\int f=\\int_X\\int_0^{f(x)}dt\\,d\\mu(x)$；再用 Tonelli 交换（被积函数 $\\mathbf 1_{\\{t<f(x)\\}}\\ge0$）。",
+    "explanation": "令 $E=\\{(x,t)\\in X\\times(0,\\infty):0<t<f(x)\\}$，它关于乘积 $\\sigma$-代数可测（$\\{(x,t):t<f(x)\\}$ 的可测性由 $f$ 可测与截面的可测性得到）。注意到对每个 $x$，$E_x=(0,f(x))$，故 $\\int_0^\\infty\\mathbf 1_E(x,t)dt=f(x)$；对每个 $t>0$，$E^t=\\{x:f(x)>t\\}$，故 $\\int_X\\mathbf 1_E(x,t)d\\mu=\\mu(\\{f>t\\})$。由 Tonelli（被积函数非负），$\\int_Xf\\,d\\mu=\\int_X\\!\\int_0^{\\infty}\\mathbf 1_E\\,dt\\,d\\mu=\\int_0^{\\infty}\\!\\int_X\\mathbf 1_E\\,d\\mu\\,dt=\\int_0^{\\infty}\\mu(\\{f>t\\})\\,dt$。**应用**：取 $f=|g|^p$ 并用 $\\mu(\\{|g|^p>t\\})=\\mu(\\{|g|>t^{1/p}\\})$ 可把 $L^p$ 范数化为分布函数积分 $\\int|g|^p=p\\int_0^\\infty t^{p-1}\\mu(\\{|g|>t\\})dt$，这是弱型估计与插值理论的基本工具。**易错**：(1) 用 $\\{f\\ge t\\}$ 代替 $\\{f>t\\}$（测度相同，但逻辑上应统一，且 $t=0$ 处需注意）；(2) 忘记“非负”才能无条件用 Tonelli（对变号 $f$ 应改为 $f^\\pm$ 分别处理）；(3) 把 $t$ 的积分区间写成 $(0,\\|f\\|_\\infty)$（一般 $f$ 无界，需到 $+\\infty$，只是 $t>f(x)$ 后指示函数为 $0$）。"
+  },
+  {
+    "id": "math/real-analysis/sets-cardinality#5",
+    "node": "math/real-analysis/sets-cardinality",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Cantor–Bernstein 定理，下列说法正确的是：",
+    "options": [
+      "A. 若存在单射 $A\\to B$ 与单射 $B\\to A$，则存在双射 $A\\to B$（无需选择公理）",
+      "B. 该定理等价于选择公理",
+      "C. 需先知道 $|A|$ 与 $|B|$ 的具体基数才能应用",
+      "D. 只对可数集成立"
+    ],
+    "answer": "A",
+    "hint": "Cantor–Bernstein（Schröder–Bernstein）定理：双向单射 ⇒ 双射；它是 ZF 可证的，不需要选择公理（与之对比，“任意两个集合基数可比”才需要 AC）。",
+    "explanation": "Cantor–Bernstein 定理：若存在单射 $f:A\\to B$ 与 $g:B\\to A$，则存在双射 $h:A\\to B$，故选 **A**。**B** 错：定理在 ZF 中可证（经典证明用“追踪链”构造 $h$：对每个 $a$，看它是否可从 $B$ 反向追溯到 $A$ 中不断被 $g$ 命中的点，按奇偶链归属）；真正与 AC 相关的是“任意两集合基数可比”。**C** 错：定理的价值恰恰在于不必显式构造双射或计算基数，只需给出两个单射即可——例如证明 $|\\mathbb R|=|\\mathbb R^2|$ 时常说“显然有单射 $\\mathbb R\\to\\mathbb R^2$，再构造 $\\mathbb R^2\\to\\mathbb R$ 的单射，由 CB 得等势”。**D** 错：对任意集合（包括不可数、真类需小心）成立。**应用**：$|\\mathbb Q|=|\\mathbb N|$（$\\mathbb Q$ 可数）；$|[0,1]|=|(0,1)|$（CB 给出）。"
+  },
+  {
+    "id": "math/real-analysis/sets-cardinality#6",
+    "node": "math/real-analysis/sets-cardinality",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用 Cantor–Bernstein 定理说明 $|\\mathbb R^2|=|\\mathbb R|$（连续统基数 $\\mathfrak c$ 的平方仍是 $\\mathfrak c$）。",
+    "options": [],
+    "answer": "单射 $x\\mapsto(x,0)$ 给出 $\\mathbb R\\to\\mathbb R^2$；再用 $(0,1)^2\\to(0,1)$ 的十进制交错 $0.a_1a_2\\ldots,0.b_1b_2\\ldots\\mapsto0.a_1b_1a_2b_2\\ldots$（修正尾 9 问题）给出反向单射；CB 得双射",
+    "hint": "只需两个单射。关键是把两串小数“交错拼接”；注意处理 $0.\\overline{9}=1$ 的表示不唯一问题（约定不用结尾全 9 的展开，或用二进制/连分数构造避免歧义）。",
+    "explanation": "**构造单射 $\\mathbb R\\to\\mathbb R^2$**：$x\\mapsto(x,0)$ 是单射。**构造单射 $\\mathbb R^2\\to\\mathbb R$**：把 $(x,y)\\in(0,1)^2$ 写成十进制小数 $x=0.a_1a_2\\ldots$、$y=0.b_1b_2\\ldots$（约定不用结尾全 $9$ 的展开，唯一化表示），令 $\\Phi(x,y)=0.a_1b_1a_2b_2\\ldots$。此映射是单射（交错拼接可逆），值域 $\\subset(0,1)$；再把 $\\mathbb R^2$ 分成 $(0,1)^2$ 与其余部分（可数个集合，每个可用类似方法单射到 $\\mathbb R$）拼起来，即得单射 $\\mathbb R^2\\to\\mathbb R$。由 Cantor–Bernstein 定理，存在双射 $\\mathbb R^2\\to\\mathbb R$，即 $|\\mathbb R^2|=|\\mathbb R|=\\mathfrak c$。**要点**：CB 的威力在于“分两步各造一个单射”，无需显式双射（显式双射往往很难写）；$\\mathfrak c^2=\\mathfrak c$ 由此得，进一步 $\\mathfrak c^n=\\mathfrak c$、$|\\mathbb R^{\\mathbb N}|=\\mathfrak c$ 也可类似证明。**易错**：(1) 忘记处理 $0.\\overline9$ 歧义导致 $\\Phi$ 不是单射；(2) 只造了一个方向的单射就下结论（CB 需要两个方向）；(3) 误说“$\\mathbb R$ 与 $\\mathbb R^2$ 等势所以可构造显式双射”——CB 只保证存在性。"
+  },
+  {
+    "id": "math/real-analysis/sets-cardinality#7",
+    "node": "math/real-analysis/sets-cardinality",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明 Cantor 定理：对任意集合 $A$，$|A|<|\\mathcal P(A)|$。",
+    "options": [],
+    "answer": "单射 $a\\mapsto\\{a\\}$ 给出 $|A|\\le|\\mathcal P(A)|$；若存在满射 $f:A\\to\\mathcal P(A)$，令 $D=\\{a\\in A:a\\notin f(a)\\}$，则 $D\\in\\mathcal P(A)$ 但 $D\\ne f(a)$ 对一切 $a$ 成立（对角线论证）",
+    "hint": "对角线构造：假设有满射 $f$，定义“不属于自己像”的元素组成的集合 $D$。对任意 $a$，$a\\in D\\iff a\\notin f(a)$，故 $D\\ne f(a)$。",
+    "explanation": "先看 $|A|\\le|\\mathcal P(A)|$：$a\\mapsto\\{a\\}$ 是单射。再证不存在满射 $f:A\\to\\mathcal P(A)$（从而不存在双射）。设 $f$ 是满射，定义 $D=\\{a\\in A:a\\notin f(a)\\}\\in\\mathcal P(A)$。若存在 $a_0\\in A$ 使 $D=f(a_0)$，则 $a_0\\in D\\iff a_0\\in f(a_0)\\iff a_0\\notin D$，矛盾（这正是“对角线”自指）。故 $D$ 不在 $f$ 的像中，$f$ 非满射，与假设矛盾。于是 $|A|<|\\mathcal P(A)|$。**要点**：这是 Cantor 1891 年的对角线论证，也是 Russell 悖论、停机问题不可判定性、Gödel 不完备性的共同母题；对 $A=\\mathbb N$ 给出 $|\\mathcal P(\\mathbb N)|=2^{\\aleph_0}=\\mathfrak c>\\aleph_0$，即“存在比可数更大的无穷”，由 $\\mathcal P(\\mathbb N)\\cong\\{0,1\\}^{\\mathbb N}$ 与二进展开可看出它等于连续统基数。**易错**：(1) 只造单射就断言严格小于（还需证明不可满射）；(2) 定义 $D$ 时条件写反（$a\\in f(a)$）——那样构造的集合仍可用来做对角线，但需重新推导矛盾，容易出错；(3) 以为结论依赖 AC（不需要，是 ZF 定理）。"
+  },
+  {
+    "id": "math/real-analysis/sets-cardinality#8",
+    "node": "math/real-analysis/sets-cardinality",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：“若 $A$ 是无限集，$B$ 是可数集，则 $|A\\cup B|=|A|。”",
+    "options": [],
+    "answer": "正确（在 ZFC 下）：无限集含可数子集 $C\\subset A$，则 $A\\cup B=A\\cup(B\\setminus A)$，可把 $C\\cup(B\\setminus A)$ 与 $C$ 双射，其余部分不动",
+    "hint": "无限集必含可数子集（需依赖选择公理，AC 的弱形式）；把“可数部分”重新排列即可吸收 $B$。注意对**有限**集 $A$ 结论不成立（$\\{0\\}\\cup\\{1\\}$ 有 2 个元素）。",
+    "explanation": "**正确**（在 ZFC 中）。因 $A$ 无限，可取可数子集 $C=\\{a_1,a_2,\\dots\\}\\subset A$（这一事实依赖选择公理的弱形式，即“每个无限集有可数子集”，等价于可数选择）。令 $B'=B\\setminus A$，它是可数的；则 $A\\cup B=A\\cup B'$ 且 $C\\cup B'$ 可数，取枚举 $C\\cup B'=\\{c_1,c_2,\\dots\\}$，定义双射：$c_{2k-1}\\mapsto a_k$（$a_k\\in C$），$c_{2k}\\mapsto$ $C\\cup B'$ 中其余元素的一个枚举（把 $B'$ 吸收进 $C$ 的“空位”），而 $A\\setminus C$ 上取恒等映射。这样得到 $A\\cup B\\to A$ 的双射，故 $|A\\cup B|=|A|$。**注意**：(1) 无限性是本质的（$A$ 有限时结论一般不成立）；(2) 结论依赖 AC（在 ZF 中“无限但不可数并与可数集等势”的 Dedekind 有限集可能存在），因此严格说应在 ZFC 下表述；(3) 类似地 $|A\\times\\mathbb N|=|A|$（$A$ 无限）也成立。**易错**：把“可数”当成“有限”（可数含无限可数）；或忽略 AC 的作用；或对“$A$ 无限且 $B$ 不可数”误用本结论（此时应比较 $|B|$ 与 $|A|$，如 $|\\mathbb Q\\cup\\mathbb R|=|\\mathbb R|$ 是因为 $\\mathbb Q$ 可数且 $\\mathbb R$ 无限）。"
+  },
+  {
+    "id": "math/real-analysis/signed-measure#5",
+    "node": "math/real-analysis/signed-measure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $\\mu,\\nu$ 是测度空间 $(X,\\mathcal A)$ 上的测度，$\\nu\\ll\\mu$（$\\nu$ 关于 $\\mu$ 绝对连续）的定义是：",
+    "options": [
+      "A. 对一切 $E$，$\\nu(E)\\le\\mu(E)$",
+      "B. 对一切 $E$，$\\mu(E)=0\\Rightarrow\\nu(E)=0$",
+      "C. $\\nu$ 有界，即 $\\nu(X)<\\infty$",
+      "D. $\\nu$ 与 $\\mu$ 相互奇异"
+    ],
+    "answer": "B",
+    "hint": "“绝对连续”只约束零测集上的行为，与数值大小无关；$\\nu=5\\mu$ 也满足 $\\nu\\ll\\mu$。",
+    "explanation": "定义：$\\nu\\ll\\mu$ 指 $\\mu(E)=0\\Rightarrow\\nu(E)=0$（对所有可测 $E$），选 **B**。**A** 是最常见的误解：绝对连续不比较大小，$\\nu=5\\mu$ 或 $\\nu(E)=\\int_E100\\,d\\mu$ 都满足 $\\nu\\ll\\mu$，但 $\\nu(E)$ 远大于 $\\mu(E)$；名称“绝对连续”来自函数论（$\\mu$ 零测集上 $\\nu$ 也不会“跳”），不是“$\\nu$ 小于 $\\mu$”。**C** 无关：$\\sigma$-有限测度甚至 $\\nu(X)=\\infty$ 也可绝对连续（如 Lebesgue 测度关于自身）。**D** 恰是反义：$\\nu\\perp\\mu$ 表示存在 $E$ 使 $\\nu$ 集中于 $E$、$\\mu$ 集中于 $E^c$；若 $\\nu\\ll\\mu$ 且 $\\nu\\perp\\mu$，则 $\\nu=0$（这是 Lebesgue 分解唯一性的关键）。**要点**：等价刻画是“$\\mu(E)\\to0\\Rightarrow\\nu(E)\\to0$”（对 $\\sigma$-有限 $\\nu$ 成立），即 $\\nu$ 关于 $\\mu$ 的积分的绝对连续性；Radon–Nikodym 定理说 $\\sigma$-有限时 $\\nu\\ll\\mu\\iff\\nu$ 有密度 $d\\nu=f\\,d\\mu$。"
+  },
+  {
+    "id": "math/real-analysis/signed-measure#6",
+    "node": "math/real-analysis/signed-measure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\nu$ 是 $[0,1]$ 上的符号测度，$\\nu(A)=\\int_Af\\,dm$，其中 $f(x)=3$（$0\\le x<\\frac12$），$f(x)=-1$（$\\frac12\\le x\\le1$）。求 Hahn 分解、Jordan 分解与全变差 $|\\nu|([0,1])$。",
+    "options": [],
+    "answer": "$P=[0,\\frac12)$，$N=[\\frac12,1]$；$\\nu^+(A)=3m(A\\cap P)$，$\\nu^-(A)=m(A\\cap N)$；$|\\nu|([0,1])=\\int_0^1|f|=3\\cdot\\frac12+1\\cdot\\frac12=2$",
+    "hint": "Hahn 分解中 $P$ 是 $f>0$ 处、$N$ 是 $f<0$ 处（相差 $|\\nu|$-零测集）；全变差 $|\\nu|(X)=\\int|f|\\,dm$。注意 $|\\nu|(X)=2$ 而 $\\nu([0,1])=3\\cdot\\frac12-1\\cdot\\frac12=1$。",
+    "explanation": "由 $\\nu(A)=\\int_Af\\,dm$，取 $P=\\{f>0\\}=[0,\\frac12)$、$N=\\{f<0\\}=[\\frac12,1]$，则 $P$ 是正集、$N$ 是负集（对任意 $A\\subset P$，$\\nu(A)=3m(A)\\ge0$；对 $A\\subset N$，$\\nu(A)=-m(A)\\le0$），且 $P\\cup N=[0,1]$，故 $(P,N)$ 是 Hahn 分解。Jordan 分解：$\\nu^+(A)=\\nu(A\\cap P)=3m(A\\cap P)$，$\\nu^-(A)=-\\nu(A\\cap N)=m(A\\cap N)$，$\\nu=\\nu^+-\\nu^-$。全变差 $|\\nu|=\\nu^++\\nu^-$，$|\\nu|([0,1])=3\\cdot\\frac12+1\\cdot\\frac12=2$；或用 $|\\nu|(A)=\\int_A|f|dm$ 直接得 $\\int_0^1|f|=2$。**对照**：$\\nu([0,1])=\\frac32-\\frac12=1$，而 $|\\nu|([0,1])=2>1=|\\nu([0,1])|$，说明全变差一般严格大于测度值的绝对值（常见误区）。**易错**：(1) 把 $|\\nu|(X)$ 算成 $|\\nu(X)|=1$；(2) Hahn 分解的 $P,N$ 可在 $|\\nu|$-零测集上交换（这里不需要）；(3) 把 $\\nu^-(A)$ 写成 $\\nu(A\\cap N)$ 而漏掉负号（$\\nu^-$ 是正测度，必须取 $-\\nu$）。"
+  },
+  {
+    "id": "math/real-analysis/signed-measure#7",
+    "node": "math/real-analysis/signed-measure",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：“Cantor 分布（由 Cantor 函数 $F$ 生成的测度 $\\mu_F$）关于 Lebesgue 测度绝对连续。”",
+    "options": [],
+    "answer": "错误。Cantor 分布是连续但奇异的测度：它在 Cantor 集（零 Lebesgue 测度）上承载全部质量 $1$，而 $\\mu_F(\\mathbb R\\setminus C)=0$，故 $\\mu_F\\perp m$，不可能 $\\mu_F\\ll m$",
+    "hint": "若 $\\mu_F\\ll m$，则 $m(C)=0\\Rightarrow\\mu_F(C)=0$；但 Cantor 函数在 $C$ 之外为常数，全部质量落在 $C$ 上，$\\mu_F(C)=1$，矛盾。",
+    "explanation": "**错误**。Cantor 函数 $F$ 连续、单调不减，$F(0)=0,F(1)=1$，在每个间隙区间（Cantor 集的补集分量）上为常数，故 $\\mu_F(\\mathbb R\\setminus C)=0$（即 $\\mu_F$ 集中在 Cantor 集 $C$ 上），而 $m(C)=0$。若 $\\mu_F\\ll m$，由 $m(C)=0$ 应得 $\\mu_F(C)=0$，但 $\\mu_F(C)=1-\\mu_F(\\mathbb R\\setminus C)=1$，矛盾。另一方面，取 $E=C$ 与 $E^c$ 即见 $\\mu_F\\perp m$（$\\mu_F$ 集中于 $C$，$m$ 集中于 $C^c$）。由 Lebesgue 分解定理，$\\mu_F=\\mu_{ac}+\\mu_s$，此处 $\\mu_{ac}=0$、$\\mu_s=\\mu_F$：它**没有**密度（Radon–Nikodym 导数不存在），且 $F'=0$ a.e.（与“$F$ 的导数处处”无关）。**要点**：这说明“连续分布”不等于“绝对连续分布”——分布函数连续只排除原子（离散部分），但可以存在奇异连续部分；Lebesgue 分解把任意 $\\sigma$-有限测度分成绝对连续 + 奇异连续 + 离散三部分（后两者合并为奇异）。**易错**：认为“分布函数连续 ⇒ 有密度”（错，Cantor 分布是反例）；或把奇异等同于“离散/原子”（Cantor 分布无原子但奇异）。"
+  },
+  {
+    "id": "math/real-analysis/signed-measure#8",
+    "node": "math/real-analysis/signed-measure",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：若符号测度 $\\nu$ 满足 $\\nu\\ll\\mu$ 且 $\\nu\\perp\\mu$，则 $\\nu=0$。",
+    "options": [],
+    "answer": "由 $\\nu\\perp\\mu$ 存在可测 $E$ 使 $|\\nu|(E^c)=0$、$\\mu(E)=0$；由 $\\nu\\ll\\mu$ 与 $\\mu(E)=0$ 得 $|\\nu|(E)=0$；故 $|\\nu|(X)=|\\nu|(E)+|\\nu|(E^c)=0$，$\\nu=0$",
+    "hint": "两个条件要用在对的集合上：相互奇异给出一个“$\\mu$ 零、$|\\nu|$ 全在”的集合 $E$，绝对连续则让 $|\\nu|$ 在 $E$ 上也为零。注意 $\\nu\\ll\\mu$ 可推出 $|\\nu|\\ll\\mu$。",
+    "explanation": "由 $\\nu\\perp\\mu$ 的定义，存在可测集 $E$ 使 $\\mu(E)=0$ 且 $|\\nu|(E^c)=0$（即 $\\nu$ 的质量全在 $E$ 上、$\\mu$ 的质量全在 $E^c$ 上）。又 $\\nu\\ll\\mu$ 蕴含 $|\\nu|\\ll\\mu$（因 $\\mu(A)=0\\Rightarrow\\nu(A)=0$ 且 $\\nu^\\pm\\le|\\nu|$，故 $|\\nu|(A)=0$），于是由 $\\mu(E)=0$ 得 $|\\nu|(E)=0$。因此 $|\\nu|(X)=|\\nu|(E)+|\\nu|(E^c)=0+0=0$，即 $\\nu=0$。**要点**：这一结论是 Lebesgue 分解 $\\nu=\\nu_{ac}+\\nu_s$ **唯一性**的核心：若 $\\nu_{ac}+\\nu_s=\\nu'_{ac}+\\nu'_s$，则 $\\nu_{ac}-\\nu'_{ac}=\\nu'_s-\\nu_s$，左端 $\\ll\\mu$、右端 $\\perp\\mu$，由本题得两者都为 $0$。也说明“绝对连续部分”与“奇异部分”是正交的（在 Hilbert 空间 $L^2$ 语言下）。**易错**：(1) 用错集合的归属（把 $\\mu(E)=0$ 与 $|\\nu|(E)=0$ 混为一谈，需要 $\\nu\\ll\\mu$ 才能从前推后）；(2) 忘记说明 $\\nu\\ll\\mu\\Rightarrow|\\nu|\\ll\\mu$；(3) 直接说“互相奇异又绝对连续所以矛盾”——这不构成证明，必须落实到测度值 $0$。"
   }
 ]

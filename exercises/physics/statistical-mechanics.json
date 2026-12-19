@@ -478,5 +478,309 @@
     "answer": "$\\mathbf j=n\\mu\\mathbf E-D\\nabla n=0$；电场中 $n\\propto e^{-q\\varphi/(k_BT)}$，$\\mathbf E=-\\nabla\\varphi$，所以 $\\nabla n=(q/(k_BT))n\\mathbf E$；代入得 $n(\\mu-Dq/(k_BT))\\mathbf E=0$，故 $D=\\mu k_BT/q$。FDT 将扩散系数（涨落/耗散）与迁移率（响应）联系起来，Einstein 关系是它在经典漂移–扩散输运中的具体形式；两者都来自平衡统计。",
     "hint": "静电力 $q\\mathbf E$ 的势能 $q\\varphi$，平衡粒子数密度 $n\\propto e^{-q\\varphi/(k_BT)}$；净电流/粒子流为零给出 $D$ 与 $\\mu$ 的关系。",
     "explanation": "漂移流密度（粒子流）为 $\\mathbf j_{\\rm drift}=n\\mathbf v=n\\mu\\mathbf E$，扩散流为 $\\mathbf j_{\\rm diff}=-D\\nabla n$。平衡时净流为零：$n\\mu\\mathbf E-D\\nabla n=0$。在静电场中电势 $\\mathbf E=-\\nabla\\varphi$，Boltzmann 平衡分布给出 $n(\\mathbf r)\\propto e^{-q\\varphi(\\mathbf r)/(k_BT)}$，于是 $\\nabla n=-(q/(k_BT))n\\nabla\\varphi=(q/(k_BT))n\\mathbf E$。代回得 $n(\\mu-Dq/(k_BT))\\mathbf E=0$，对任意 $\\mathbf E$ 成立要求 $D=\\mu k_BT/q$。写电导率 $\\sigma=nq\\mu=nq^2D/(k_BT)$（$q$ 为载流子电荷，正负号由 $q$ 或带符号迁移率吸收）。这一关系同时体现迁移率（线性响应/耗散）与扩散（平衡涨落导致的空间扩散）由温度与电荷联系，是涨落–耗散定理在输运中的具体实例：由 Kubo 公式，扩散系数和迁移率都可用平衡速度关联函数表示，从而满足该关系。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#6",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "按经典能量均分定理，温度 $T$ 下每个二次型自由度贡献的平均能量，以及单原子理想气体的定容摩尔热容分别是：",
+    "options": [
+      "A. $\\frac12k_BT$，$\\frac32R$",
+      "B. $k_BT$，$\\frac32R$",
+      "C. $\\frac12k_BT$，$3R$",
+      "D. $k_BT$，$\\frac52R$"
+    ],
+    "answer": "A",
+    "hint": "能量均分定理：哈密顿量中每个二次型项（$p_i^2/2m$ 或 $\\frac12kx_i^2$）平均贡献 $\\frac12k_BT$。",
+    "explanation": "能量均分定理指出，经典哈密顿量中每个二次型自由度平均能量为 $\\frac12k_BT$。单原子分子只有 3 个平动自由度（三个 $p_i^2/2m$），故平均能量 $\\frac32k_BT$，定容摩尔热容 $C_V=\\frac32R$，A 对。B 把每个自由度算成 $k_BT$（那是“每个自由度对 $C_V$ 的贡献”与“平均能量”混淆）；C 用了 6 个自由度（双原子分子的平动加转动才对，且需温度足够高使转动激发）；D 是双原子刚性分子的 $C_V=\\frac52R$（3 平动 + 2 转动），不是单原子。要点：均分定理只对经典（能量远大于能级间隔时）自由度成立，振动自由度在 $k_BT\\ll\\hbar\\omega$ 时被“冻结”。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#7",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某双原子分子的振动能级间隔 $\\hbar\\omega=0.10\\ \\mathrm{eV}$。在 $T=300\\ \\mathrm K$（$k_BT=0.0259\\ \\mathrm{eV}$）下，求其振动配分函数与平均振动能量，并说明振动自由度是否被激发。",
+    "options": [],
+    "answer": "$z_{\\rm vib}=\\dfrac{1}{1-\\mathrm e^{-\\beta\\hbar\\omega}}\\approx1.02$，$\\langle E\\rangle=\\dfrac{\\hbar\\omega}{\\mathrm e^{\\beta\\hbar\\omega}-1}\\approx2.1\\times10^{-3}\\ \\mathrm{eV}$，远小于 $k_BT$，振动被“冻结”",
+    "hint": "谐振子能级 $E_n=(n+\\frac12)\\hbar\\omega$；配分函数为等比级数，$\\beta\\hbar\\omega=0.10/0.0259\\approx3.87$。",
+    "explanation": "$\\beta\\hbar\\omega=\\frac{0.10}{0.0259}\\approx3.87$，$\\mathrm e^{-3.87}\\approx0.0209$，故 $z_{\\rm vib}=\\frac{1}{1-\\mathrm e^{-\\beta\\hbar\\omega}}\\approx\\frac{1}{0.979}\\approx1.02$。平均能量 $\\langle E\\rangle=\\hbar\\omega\\left(\\frac12+\\frac{1}{\\mathrm e^{\\beta\\hbar\\omega}-1}\\right)$，其中零点能 $\\frac12\\hbar\\omega=0.05\\ \\mathrm{eV}$ 是常数（对热容无贡献），热激发部分 $\\frac{0.10}{46.9}\\approx2.1\\times10^{-3}\\ \\mathrm{eV}\\ll k_BT$，故 $C_V$ 的振动贡献 $\\approx k_B(\\beta\\hbar\\omega)^2\\mathrm e^{-\\beta\\hbar\\omega}$ 可忽略。要点：当 $k_BT\\ll\\hbar\\omega$ 时振动自由度冻结，双原子气体 $C_V\\approx\\frac52R$（只有平动与转动）；高温 $k_BT\\gg\\hbar\\omega$ 时 $\\langle E\\rangle\\to k_BT$，每个振动自由度贡献 $R$，$C_V\\to\\frac72R$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/canonical-grand#8",
+    "node": "physics/statistical-mechanics/canonical-grand",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "巨正则系综中，粒子数涨落满足 $\\langle(\\Delta N)^2\\rangle=k_BT\\left(\\dfrac{\\partial\\langle N\\rangle}{\\partial\\mu}\\right)_{T,V}$。对经典理想气体（$\\langle N\\rangle=z\\,\\mathrm e^{\\beta\\mu}V/\\lambda^3$）求粒子数涨落，并给出相对涨落。",
+    "options": [],
+    "answer": "$\\langle(\\Delta N)^2\\rangle=\\langle N\\rangle$，相对涨落 $\\dfrac{\\sqrt{\\langle(\\Delta N)^2\\rangle}}{\\langle N\\rangle}=\\dfrac{1}{\\sqrt{\\langle N\\rangle}}$",
+    "hint": "理想气体的逸度 $z$ 与 $\\mu$ 通过 $\\langle N\\rangle\\propto\\mathrm e^{\\beta\\mu}$ 相联系，故 $\\partial\\langle N\\rangle/\\partial\\mu=\\beta\\langle N\\rangle$。",
+    "explanation": "对理想气体 $\\langle N\\rangle\\propto\\mathrm e^{\\beta\\mu}$，故 $\\left(\\frac{\\partial\\langle N\\rangle}{\\partial\\mu}\\right)_{T,V}=\\beta\\langle N\\rangle$，代入涨落公式得 $\\langle(\\Delta N)^2\\rangle=k_BT\\cdot\\frac{\\langle N\\rangle}{k_BT}=\\langle N\\rangle$，相对涨落 $1/\\sqrt{\\langle N\\rangle}$。要点：这与“粒子各自独立地落入体积 $V$”的泊松统计一致（泊松分布方差等于均值）；相对涨落随 $N$ 增大按 $N^{-1/2}$ 衰减，故宏观系统（$N\\sim10^{23}$）的相对涨落仅 $10^{-11}$，巨正则与正则系综在热力学极限下等价。涨落的大小还与压缩率有关：$\\langle(\\Delta N)^2\\rangle=N^2k_BT\\kappa_T/V$，在临界点附近 $\\kappa_T$ 发散，因此临界点处粒子数（密度）涨落异常大，导致强烈的临界乳光散射。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#6",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "克努森数定义为 $\\mathrm{Kn}=\\lambda/L$（$\\lambda$ 为分子平均自由程，$L$ 为系统特征尺度）。当 $\\mathrm{Kn}\\gg1$ 时：",
+    "options": [
+      "A. 连续介质近似成立，可用 Navier–Stokes 方程描述",
+      "B. 分子间碰撞可忽略、分子主要与器壁碰撞，进入自由分子流区",
+      "C. 系统必然处于局域平衡",
+      "D. 热导率趋于无穷大"
+    ],
+    "answer": "B",
+    "hint": "$\\mathrm{Kn}$ 衡量“两次碰撞之间的行程”与“容器尺度”之比。",
+    "explanation": "$\\mathrm{Kn}=\\lambda/L\\ll1$ 时分子频繁碰撞，速度分布趋近局域 Maxwell 分布，连续介质与流体力学方程适用（A 是 $\\mathrm{Kn}\\ll1$ 的结论）；$\\mathrm{Kn}\\gg1$ 时分子几乎不与同伴碰撞，只与器壁交换动量与能量，属自由分子流（如高空稀薄气体、真空管道、微纳通道），B 对。C 错：稀薄气体常处于非平衡（如分子束、蒸发流），局域平衡假设失效；D 错：热导率由分子输运决定，稀薄气体中表观热导率通常下降（气固接触的“温度跳跃”效应），不会趋于无穷。要点：$\\mathrm{Kn}$ 是连接宏观流体力学与微观 Boltzmann 方程的关键小参数，稀薄气体动力学、真空技术、微流控都要考虑它。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#7",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某气体在 $0\\ ^\\circ\\mathrm C$、$1\\ \\mathrm{atm}$ 下的分子数密度 $n=2.5\\times10^{25}\\ \\mathrm{m^{-3}}$，分子有效碰撞直径 $d=3.0\\times10^{-10}\\ \\mathrm m$。求平均自由程与碰撞频率（取平均速率 $\\bar v\\approx450\\ \\mathrm{m/s}$）。",
+    "options": [],
+    "answer": "$\\lambda=\\dfrac{1}{\\sqrt2\\,n\\sigma}\\approx1.0\\times10^{-7}\\ \\mathrm m$，$\\nu=\\bar v/\\lambda\\approx4.5\\times10^{9}\\ \\mathrm{s^{-1}}$",
+    "hint": "碰撞截面 $\\sigma=\\pi d^2$；$\\lambda=1/(\\sqrt2 n\\sigma)$（$\\sqrt2$ 来自相对速率修正），碰撞频率 $\\nu=\\bar v/\\lambda$。",
+    "explanation": "$\\sigma=\\pi(3.0\\times10^{-10})^2=2.83\\times10^{-19}\\ \\mathrm{m^2}$，故 $\\lambda=\\frac{1}{\\sqrt2\\times2.5\\times10^{25}\\times2.83\\times10^{-19}}=\\frac{1}{1.0\\times10^{7}}\\approx1.0\\times10^{-7}\\ \\mathrm m$（约 $100\\ \\mathrm{nm}$，相当于分子直径的 300 倍）。碰撞频率 $\\nu=\\bar v/\\lambda=450/1.0\\times10^{-7}\\approx4.5\\times10^{9}\\ \\mathrm{s^{-1}}$，即每纳秒碰撞数次。要点：$\\lambda\\propto1/n\\propto T/p$，故真空度提高或温度升高都使自由程变长（$\\mathrm{Kn}$ 增大）；$\\sqrt2$ 因子来自“分子在动、靶也在动”的相对速率修正，忽略它会高估自由程约 $41\\%$。"
+  },
+  {
+    "id": "physics/statistical-mechanics/kinetic-non-equilibrium#8",
+    "node": "physics/statistical-mechanics/kinetic-non-equilibrium",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一电阻 $R=1.0\\ \\mathrm{k\\Omega}$ 处于 $T=300\\ \\mathrm K$ 的平衡态，测量带宽 $\\Delta f=1.0\\ \\mathrm{MHz}$。用 Johnson–Nyquist 公式求其两端开路电压噪声的均方根值。",
+    "options": [],
+    "answer": "$V_{\\rm rms}=\\sqrt{4k_BTR\\Delta f}\\approx4.1\\times10^{-6}\\ \\mathrm V\\approx4\\ \\mu\\mathrm V$",
+    "hint": "$\\langle V^2\\rangle=4k_BTR\\Delta f$；$k_B=1.38\\times10^{-23}\\ \\mathrm{J/K}$。",
+    "explanation": "$4k_BTR\\Delta f=4\\times1.38\\times10^{-23}\\times300\\times1.0\\times10^{3}\\times1.0\\times10^{6}=1.66\\times10^{-11}\\ \\mathrm{V^2}$，故 $V_{\\rm rms}=\\sqrt{1.66\\times10^{-11}}\\approx4.1\\times10^{-6}\\ \\mathrm V$。要点：噪声功率与 $R$、$T$、带宽成正比，与频率无关（白噪声），这正是涨落–耗散定理的体现——耗散（电阻）与涨落（噪声）由同一微观过程决定，任何试图降低噪声的手段（降 $T$、缩带宽）都不能消除它。这种噪声不意味着平衡系统对外做功：噪声电压的平均电流为零，只有接上负载才可能提取功率，而负载本身也贡献同量级的噪声，净功率不可能从单一热源持续获得（不违反第二定律）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#6",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "二组分系统（$C=2$）在恒压条件下，最多可以有几相共存？",
+    "options": [
+      "A. 2",
+      "B. 3",
+      "C. 4",
+      "D. 1"
+    ],
+    "answer": "B",
+    "hint": "Gibbs 相律：$F=C-P+2$；恒压使 $F$ 再减 1，共存相数最多时 $F=0$。",
+    "explanation": "Gibbs 相律 $F=C-P+2$。恒压条件下自由度再减 1（只余温度、浓度），$F=C-P+1$。最多共存时 $F=0$，故 $P=C+1=3$，B 对。物理上，双组分恒压系统的三相共存是可能的（如盐水溶液与其冰、水蒸气三相，或某些合金的共晶点），但三相的温度与各相组成都被唯一确定（零自由度）。A 漏了压强这一变量被固定的效果；C、D 不符合相律。要点：单组分（$C=1$）三相点是 $P=3,F=0$；二组分恒压最大三相（如共晶点）；若为二组分变压，则 $F=0$ 时可四相共存（如某些盐的水合物系统）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#7",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "水在 $100\\ ^\\circ\\mathrm C$ 的饱和蒸气压为 $1.00\\ \\mathrm{atm}$，摩尔汽化热 $L=40.7\\ \\mathrm{kJ/mol}$。用 Clausius–Clapeyron 方程的近似积分形式估算 $110\\ ^\\circ\\mathrm C$ 时的饱和蒸气压。",
+    "options": [],
+    "answer": "$\\ln\\dfrac{p_2}{p_1}=-\\dfrac{L}{R}\\left(\\dfrac1{T_2}-\\dfrac1{T_1}\\right)\\approx0.343$，$p_2\\approx1.41\\ \\mathrm{atm}$",
+    "hint": "$\\ln\\frac{p_2}{p_1}=-\\frac{L}{R}\\left(\\frac1{T_2}-\\frac1{T_1}\\right)$（假定 $L$ 与蒸气压无关、蒸气为理想气体、液体体积可忽略）。",
+    "explanation": "$T_1=373.15\\ \\mathrm K$、$T_2=383.15\\ \\mathrm K$，$\\frac1{T_2}-\\frac1{T_1}=2.6099\\times10^{-3}-2.6799\\times10^{-3}=-7.0\\times10^{-5}\\ \\mathrm{K^{-1}}$；$\\frac LR=\\frac{40700}{8.314}=4895\\ \\mathrm K$。故 $\\ln\\frac{p_2}{p_1}=-4895\\times(-7.0\\times10^{-5})=0.343$，$p_2=1.00\\times\\mathrm e^{0.343}\\approx1.41\\ \\mathrm{atm}$。要点：蒸气压随温度按指数增长（每升高约 $10\\ ^\\circ\\mathrm C$ 增大约 $40\\%$），这正是高压锅能提高沸点、减压蒸馏能降低沸点的原因；推导中用到的近似（$L$ 为常数、蒸气理想、忽略液相体积）在离临界点不太近时误差约百分之一量级。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-equilibrium#8",
+    "node": "physics/statistical-mechanics/phase-equilibrium",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "二氧化碳的 van der Waals 常数 $a=0.364\\ \\mathrm{J\\cdot m^3/mol^2}$、$b=4.27\\times10^{-5}\\ \\mathrm{m^3/mol}$。求其临界温度、临界压强与临界摩尔体积，并与实验值（$T_c\\approx304\\ \\mathrm K$，$p_c\\approx73.8\\ \\mathrm{bar}$）比较。",
+    "options": [],
+    "answer": "$T_c=\\dfrac{8a}{27Rb}\\approx304\\ \\mathrm K$，$p_c=\\dfrac{a}{27b^2}\\approx7.4\\times10^{6}\\ \\mathrm{Pa}\\approx74\\ \\mathrm{bar}$，$V_c=3b\\approx1.28\\times10^{-4}\\ \\mathrm{m^3/mol}$",
+    "hint": "van der Waals 等温线的临界点满足 $(\\partial p/\\partial V)_T=0$ 与 $(\\partial^2p/\\partial V^2)_T=0$。",
+    "explanation": "由 $p=\\frac{RT}{V-b}-\\frac{a}{V^2}$ 的两个极值条件联立，得 $V_c=3b$、$T_c=\\frac{8a}{27Rb}$、$p_c=\\frac{a}{27b^2}$。代入：$T_c=\\frac{8\\times0.364}{27\\times8.314\\times4.27\\times10^{-5}}=\\frac{2.912}{9.59\\times10^{-3}}\\approx304\\ \\mathrm K$；$p_c=\\frac{0.364}{27\\times(4.27\\times10^{-5})^2}=\\frac{0.364}{4.92\\times10^{-8}}\\approx7.4\\times10^{6}\\ \\mathrm{Pa}$；$V_c=1.28\\times10^{-4}\\ \\mathrm{m^3/mol}$。三值与实测相当接近（$T_c$ 几乎精确，$p_c$ 误差约 $1\\%$），说明 van der Waals 方程虽形式简单却能抓住气液临界点的本质。要点：临界压缩因子 $Z_c=\\frac{p_cV_c}{RT_c}=\\frac38=0.375$ 对所有 van der Waals 流体相同（对应态原理的基础），而实测多数流体 $Z_c\\approx0.27$，是 vdW 方程的已知偏差。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#6",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "平均场理论（Landau 理论）给出的序参量临界指数 $\\beta$ 为：",
+    "options": [
+      "A. $1/2$",
+      "B. $1/3$",
+      "C. $1$",
+      "D. $0$"
+    ],
+    "answer": "A",
+    "hint": "Landau 自由能 $f=aTm^2+bm^4$，由 $\\partial f/\\partial m=0$ 得 $m\\propto(-aT/2b)^{1/2}\\propto|t|^{1/2}$。",
+    "explanation": "Landau 自由能 $f=aTm^2+bm^4$（$T<0$ 时 $aT<0$），极小条件 $2aTm+4bm^3=0$ 给出 $m^2=-\\frac{aT}{2b}\\propto(-T)$，故 $m\\propto|t|^{1/2}$，$\\beta=\\frac12$，A 对。B 的 $1/3$ 对应二维 Ising 严格解（Onsager，$\\beta=\\frac18$，不是 $1/3$）；三维 Ising 的实测 $\\beta\\approx0.326$。C 是“一级相变”式的突变；D 无物理意义。要点：平均场指数 $\\beta=\\frac12$ 与空间维数无关，只在高维（$d>4$，上临界维数之上）才与实验相符；三维真实系统的 $\\beta\\approx0.33$ 表明涨落在低维至关重要，这正是重整化群处理的对象。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#7",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某三维临界系统的关联长度 $\\xi=\\xi_0|t|^{-\\nu}$，其中 $\\xi_0=0.3\\ \\mathrm{nm}$、$\\nu=0.63$、$t=(T-T_c)/T_c$。求 $t=10^{-2}$ 与 $t=10^{-4}$ 时的关联长度，并说明其物理意义。",
+    "options": [],
+    "answer": "$\\xi(10^{-2})\\approx5.5\\ \\mathrm{nm}$，$\\xi(10^{-4})\\approx55\\ \\mathrm{nm}$；关联长度在临界点发散",
+    "hint": "$|t|^{-0.63}$：$10^{-2}$ 时 $10^{1.26}\\approx18.2$；$10^{-4}$ 时 $10^{2.52}\\approx331$。",
+    "explanation": "$t=10^{-2}$：$|t|^{-0.63}=10^{1.26}\\approx18.2$，$\\xi\\approx0.3\\times18.2\\approx5.5\\ \\mathrm{nm}$；$t=10^{-4}$：$|t|^{-0.63}=10^{2.52}\\approx331$，$\\xi\\approx99\\ \\mathrm{nm}$？精确算：$10^{2.52}=331$，$\\xi=0.3\\times331\\approx99\\ \\mathrm{nm}$。物理意义：$\\xi$ 是“涨落相关的空间范围”，在 $T\\to T_c$ 时按幂律发散，意味着宏观尺度的区域内序参量涨落彼此关联，体系出现临界乳光（密度涨落在可见光波长量级，强烈散射光）。要点：关联长度超越样品尺寸时发生有限尺寸标度（$\\xi\\sim L$ 的跨接）；由于 $\\xi$ 可以远大于晶格常数，才使临界现象对微观细节不敏感，从而形成“普适类”——不同材料在同一普适类中有相同的临界指数。"
+  },
+  {
+    "id": "physics/statistical-mechanics/phase-transitions-critical#8",
+    "node": "physics/statistical-mechanics/phase-transitions-critical",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设三维 Ising 普适类的关联长度指数 $\\nu=0.63$。用超标度关系 $2-\\alpha=d\\nu$ 求比热临界指数 $\\alpha$，并说明 $\\alpha$ 的符号意味着比热在临界点有何行为。",
+    "options": [],
+    "answer": "$\\alpha=2-d\\nu=2-3\\times0.63=0.11>0$，比热在 $T_c$ 处按 $|t|^{-\\alpha}$ 弱发散",
+    "hint": "超标度关系 $2-\\alpha=d\\nu$ 由标度假设推出；$d=3$。",
+    "explanation": "代入 $d=3$、$\\nu=0.63$：$\\alpha=2-1.89=0.11$。$\\alpha>0$ 表示比热 $C\\sim|t|^{-\\alpha}$ 在临界点发散（弱发散，指数很小）；若 $\\alpha<0$ 则是尖峰（cusp）而非发散。对平均场，$\\nu=1/2$、$d$ 取上临界维数 4 时 $\\alpha=0$（对数发散），而真实三维 $\\alpha\\approx0.11$，与实验（如液–气临界点、二元合金）相符。要点：超标度关系 $2-\\alpha=d\\nu$ 把热力学指数（$\\alpha$）与几何指数（$\\nu$）联系起来，是 Widom 标度假设的推论，其成立意味着临界指数并非彼此独立——只需两个独立指数即可确定全部六个指数（加上标度关系 $\\beta(\\delta-1)=\\gamma$ 等）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#6",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "黑体辐射的温度由 $T$ 升高到 $2T$。其辐射总功率与峰值波长分别变为：",
+    "options": [
+      "A. 功率变为 $2$ 倍，峰值波长减为 $1/2$",
+      "B. 功率变为 $16$ 倍，峰值波长减为 $1/2$",
+      "C. 功率变为 $16$ 倍，峰值波长增为 $2$ 倍",
+      "D. 功率变为 $4$ 倍，峰值波长减为 $1/4$"
+    ],
+    "answer": "B",
+    "hint": "斯特藩–玻尔兹曼定律 $I=\\sigma T^4$；维恩位移定律 $\\lambda_{\\max}T=b$。",
+    "explanation": "总辐射本领 $I=\\sigma T^4$，温度加倍则功率变为 $2^4=16$ 倍；峰值波长 $\\lambda_{\\max}=\\frac bT\\propto\\frac1T$，温度加倍则峰值波长减半，B 对。A 只算了线性增加；C 把维恩位移的方向弄反（温度升高峰值移向短波）；D 的功率指数与波长比例都不对。要点：这两条定律都可由普朗克谱导出——$\\sigma=\\frac{\\pi^2k_B^4}{60\\hbar^3c^2}$、$b=\\frac{hc}{4.965k_B}$；它们说明黑体辐射的“颜色”与“亮度”由同一温度决定，这也是用恒星光谱测温度（色温）与用辐射测高温（光学高温计）的依据。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#7",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "太阳表面温度约 $T=5800\\ \\mathrm K$。用 $u=aT^4$（$a=7.57\\times10^{-16}\\ \\mathrm{J\\,m^{-3}K^{-4}}$）与 $\\lambda_{\\max}T=2.90\\times10^{-3}\\ \\mathrm{m\\cdot K}$ 求太阳表面附近黑体辐射的能量密度与峰值波长。",
+    "options": [],
+    "answer": "$u\\approx0.86\\ \\mathrm{J/m^3}$，$\\lambda_{\\max}\\approx5.0\\times10^{-7}\\ \\mathrm m=500\\ \\mathrm{nm}$（绿光）",
+    "hint": "$T^4=(5.8\\times10^3)^4\\approx1.13\\times10^{15}$；维恩位移常数 $b\\approx2.90\\times10^{-3}\\ \\mathrm{m\\cdot K}$。",
+    "explanation": "$T^4=(5800)^4=1.13\\times10^{15}\\ \\mathrm{K^4}$，故 $u=7.57\\times10^{-16}\\times1.13\\times10^{15}\\approx0.86\\ \\mathrm{J/m^3}$。峰值波长 $\\lambda_{\\max}=\\frac{2.90\\times10^{-3}}{5800}\\approx5.0\\times10^{-7}\\ \\mathrm m=500\\ \\mathrm{nm}$，落在可见光绿区（人眼最敏感），这正是太阳光呈白色的原因。要点：$500\\ \\mathrm{nm}$ 与 $0.86\\ \\mathrm{J/m^3}$ 这两个量级说明可见光波段的太阳辐射能量密度很小，但太阳辐射的能流密度（$\\sigma T^4\\approx6.4\\times10^{7}\\ \\mathrm{W/m^2}$）很大，两者通过 $I=uc/4$ 相联系（黑体表面各向同性的辐射通量）。"
+  },
+  {
+    "id": "physics/statistical-mechanics/quantum-statistics#8",
+    "node": "physics/statistical-mechanics/quantum-statistics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "铜的自由电子数密度 $n=8.5\\times10^{28}\\ \\mathrm{m^{-3}}$，费米能 $\\varepsilon_F=7.0\\ \\mathrm{eV}$。求低温下电子热容的线性系数 $\\gamma$（$C_V=\\gamma T$），并估算室温 $300\\ \\mathrm K$ 时电子热容与经典值 $\\frac32nk_B$ 之比。",
+    "options": [],
+    "answer": "$\\gamma=\\dfrac{\\pi^2nk_B^2}{2\\varepsilon_F}\\approx7\\times10^{1}\\ \\mathrm{J\\,m^{-3}K^{-2}}$；$C_V(300\\ \\mathrm K)/\\left(\\frac32nk_B\\right)\\approx\\dfrac{k_BT}{\\varepsilon_F}\\sim10^{-2}$",
+    "hint": "$C_V=\\frac{\\pi^2}{3}g(\\varepsilon_F)k_B^2T$，三维自由电子气 $g(\\varepsilon_F)=\\frac{3n}{2\\varepsilon_F}$；也可直接记 $\\gamma=\\frac{\\pi^2nk_B^2}{2\\varepsilon_F}$。",
+    "explanation": "$\\varepsilon_F=7.0\\ \\mathrm{eV}=1.12\\times10^{-18}\\ \\mathrm J$，$\\gamma=\\frac{\\pi^2\\times8.5\\times10^{28}\\times(1.38\\times10^{-23})^2}{2\\times1.12\\times10^{-18}}\\approx\\frac{9.87\\times8.5\\times10^{28}\\times1.90\\times10^{-46}}{2.24\\times10^{-18}}\\approx7.1\\times10^{1}\\ \\mathrm{J\\,m^{-3}K^{-2}}$（实测量级 $\\sim10^{2}$，符合）。$C_V(300)=71\\times300\\approx2.1\\times10^{4}\\ \\mathrm{J\\,m^{-3}K^{-1}}$，经典值 $\\frac32nk_B=1.5\\times8.5\\times10^{28}\\times1.38\\times10^{-23}\\approx1.76\\times10^{6}$，比值约 $1.2\\times10^{-2}$。要点：只有费米面附近 $\\sim k_BT$ 范围内的电子能被热激发，故电子热容被压低约 $k_BT/\\varepsilon_F\\sim10^{-2}$ 倍；在室温以上金属的总热容由声子（$\\propto T^3$）与电子（$\\propto T$）共同决定，低温下 $\\gamma T$ 项反而占优。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#6",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在微正则系综中，温度由什么关系定义？",
+    "options": [
+      "A. $\\dfrac1T=\\left(\\dfrac{\\partial S}{\\partial E}\\right)_{V,N}$",
+      "B. $T=\\dfrac SE$",
+      "C. $T=\\left(\\dfrac{\\partial E}{\\partial T}\\right)_{V,N}$",
+      "D. 微正则系综中温度没有定义"
+    ],
+    "answer": "A",
+    "hint": "温度是熵对内能的偏导的倒数：两个系统热接触时，平衡要求 $\\partial S_1/\\partial E_1=\\partial S_2/\\partial E_2$，故定义 $1/T=\\partial S/\\partial E$。",
+    "explanation": "由熵极大原理，两个热接触系统平衡时 $\\frac{\\partial S_1}{\\partial E_1}=\\frac{\\partial S_2}{\\partial E_2}$，两边相等的量正是 $1/T$，故 $\\frac1T=\\left(\\frac{\\partial S}{\\partial E}\\right)_{V,N}$，A 对。B 用 $S/E$ 只在极特殊情形偶然成立；C 是热容的倒数形式（$C_V=(\\partial E/\\partial T)_V$），不是温度的定义；D 错：微正则系综虽固定能量，仍可通过导数定义温度（对有限系统需注意 $S$ 的离散性，能量宽度趋于零时导数需用更细致的定义）。要点：$T$、$p$、$\\mu$ 都可写成熵的偏导 $\\frac1T=\\partial_E S$、$\\frac pT=\\partial_V S$、$-\\frac\\mu T=\\partial_N S$，这是统计力学与热力学的接口。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#7",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "4 个可分辨的二能级粒子（能级 0 与 $\\varepsilon$）组成孤立系统，总能量为 $2\\varepsilon$。求该宏观态的微观态数与熵。",
+    "options": [],
+    "answer": "$\\Omega=\\dbinom42=6$，$S=k_B\\ln6\\approx2.5\\times10^{-23}\\ \\mathrm{J/K}$",
+    "hint": "总能量 $2\\varepsilon$ 意味着恰有 2 个粒子处于上能级；微观态数就是从 4 个粒子中选 2 个的方案数。",
+    "explanation": "总能量 $2\\varepsilon$ 要求 $n=2$ 个粒子在上能级，其余 2 个在下能级。可分辨粒子的微观态数 $\\Omega=\\binom{4}{2}=6$，故 $S=k_B\\ln6=1.38\\times10^{-23}\\times1.7918\\approx2.47\\times10^{-23}\\ \\mathrm{J/K}$。要点：若粒子不可分辨（如固定晶格上的全同自旋也可分辨，因位点可区分），计数方式不同；若为不可分辨的全同粒子，则只剩按占据数分类的方式，微观态数大幅减少（这是“全同粒子熵小”的根源）。由 $\\frac1T=\\frac{\\partial S}{\\partial E}$ 还可估算温度：$S(n)$ 随 $n$ 先增后减，$n=N/2$ 处温度无穷，说明该孤立系统的“温度”需由相邻宏观态的能量差与熵差估算。"
+  },
+  {
+    "id": "physics/statistical-mechanics/statistical-foundations#8",
+    "node": "physics/statistical-mechanics/statistical-foundations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "体积 $V$ 中的理想气体有 $N=1.0\\times10^{20}$ 个分子。考虑其中一半体积 $V/2$，求该子体积内分子数 $N'$ 的相对涨落。",
+    "options": [],
+    "answer": "$\\langle(\\Delta N')^2\\rangle=N\\cdot\\frac12\\cdot\\frac12=\\dfrac N4$，相对涨落 $\\dfrac{\\sqrt{N}/2}{N/2}=\\dfrac1{\\sqrt N}=1.0\\times10^{-10}$",
+    "hint": "每个分子独立地以 1/2 概率落在子体积内，$N'$ 服从二项分布（均值 $N/2$、方差 $Np(1-p)$）。",
+    "explanation": "分子各自独立地以 $p=1/2$ 落在 $V/2$ 内，故 $N'$ 服从二项分布：$\\langle N'\\rangle=Np=N/2=5\\times10^{19}$，$\\langle(\\Delta N')^2\\rangle=Np(1-p)=N/4=2.5\\times10^{19}$，标准差 $\\sqrt{N}/2\\approx5\\times10^{9}$，相对涨落 $\\frac{\\sqrt{N}/2}{N/2}=\\frac1{\\sqrt N}=1.0\\times10^{-10}$。要点：涨落随 $N^{-1/2}$ 衰减，宏观系统（$N\\sim10^{23}$）的相对涨落约 $10^{-11}$，因此热力学量几乎确定——这就是热力学极限与统计平均可靠性的基础；但涨落并非总可忽略：临界点附近、小系统（量子点、纳米器件）以及布朗运动（$N$ 很小的子系统）中涨落效应显著，反而是重要的信息来源。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#6",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于可逆卡诺热机的效率，下列说法正确的是：",
+    "options": [
+      "A. 效率与工作物质种类有关，选好工质可提高效率",
+      "B. 效率 $\\eta=1-\\dfrac{T_c}{T_h}$，只取决于两热源的温度",
+      "C. 效率可以达到 $100\\%$（当 $T_c\\to0$ 时必然为 $1$）",
+      "D. 效率与热源温度无关，只由循环的几何形状决定"
+    ],
+    "answer": "B",
+    "hint": "卡诺定理：在相同两热源间工作的一切可逆热机效率相同，且不可逆热机效率更低。",
+    "explanation": "卡诺定理指出，工作于 $T_h$ 与 $T_c$ 之间的可逆热机效率 $\\eta=1-\\frac{T_c}{T_h}$，与工质无关，B 对、A 错。C 错：只有当 $T_c=0\\ \\mathrm K$ 时效率才为 1，而热力学第三定律禁止达到绝对零度，故实际热机效率必小于 1。D 错：效率只由温度决定，循环形状（是否是卡诺循环）决定的是“能否达到该上限”。要点：提高效率的途径是提高 $T_h$ 或降低 $T_c$，这正是燃气轮机（高温）与联合循环（利用余热）的设计思路；卡诺定理同时给出了第二定律的一种表述：不可能从单一热源取热全部转化为功而不产生其他影响。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#7",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一卡诺热机工作于 $T_h=500\\ \\mathrm K$ 与 $T_c=300\\ \\mathrm K$ 之间，每个循环从高温热源吸热 $Q_h=1000\\ \\mathrm J$。求效率、对外做的功与向低温热源放出的热量。",
+    "options": [],
+    "answer": "$\\eta=1-\\dfrac{300}{500}=40\\%$，$W=\\eta Q_h=400\\ \\mathrm J$，$Q_c=600\\ \\mathrm J$",
+    "hint": "$\\eta=1-T_c/T_h$；能量守恒 $W=Q_h-Q_c$，且可逆循环中 $Q_h/T_h=Q_c/T_c$。",
+    "explanation": "$\\eta=1-\\frac{300}{500}=0.40$，故 $W=\\eta Q_h=400\\ \\mathrm J$，由能量守恒 $Q_c=Q_h-W=600\\ \\mathrm J$。检验：$\\frac{Q_h}{T_h}=\\frac{1000}{500}=2.0\\ \\mathrm{J/K}$，$\\frac{Q_c}{T_c}=\\frac{600}{300}=2.0\\ \\mathrm{J/K}$，可逆循环的熵流为零（$\\Delta S_{\\rm tot}=0$），一致。要点：若热机不可逆（存在摩擦、有限温差传热），则同样吸热 $Q_h$ 时 $W<400\\ \\mathrm J$、$Q_c>600\\ \\mathrm J$，总熵增加；卡诺效率是可逆上限，任何实际热机都无法超越。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-laws#8",
+    "node": "physics/statistical-mechanics/thermo-laws",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "将 $m=1.0\\ \\mathrm{kg}$ 的水从 $20\\ ^\\circ\\mathrm C$ 等压加热到 $80\\ ^\\circ\\mathrm C$。已知水的比热 $c=4.18\\ \\mathrm{kJ/(kg\\cdot K)}$ 近似为常数。求水的熵变，并说明该过程是否可逆。",
+    "options": [],
+    "answer": "$\\Delta S=mc\\ln\\dfrac{T_2}{T_1}=4.18\\times10^{3}\\ln\\dfrac{353.15}{293.15}\\approx7.8\\times10^{2}\\ \\mathrm{J/K}$，加热过程不可逆",
+    "hint": "熵是状态函数，$\\mathrm dS=\\frac{mc\\,\\mathrm dT}{T}$；用初末温度代入，与加热方式无关。",
+    "explanation": "$\\Delta S=\\int_{T_1}^{T_2}\\frac{mc\\,\\mathrm dT}{T}=mc\\ln\\frac{T_2}{T_1}=4180\\times\\ln\\frac{353.15}{293.15}=4180\\times\\ln1.2047\\approx4180\\times0.1863\\approx7.8\\times10^{2}\\ \\mathrm{J/K}$。注意熵变只由初末态决定，故即使过程不可逆也可这样算。但实际加热用温度更高的热源，热源熵变 $\\Delta S_{\\rm src}=-Q/T_{\\rm src}$ 的绝对值大于水的熵增（因为 $T_{\\rm src}>T_{\\rm water}$ 在每一时刻），总熵 $\\Delta S_{\\rm tot}>0$，过程不可逆。要点：若用无穷多温度略高的热源逐段加热（准静态），则 $\\Delta S_{\\rm tot}=0$，是可逆过程；判断可逆性看总熵变，而不是单个物体的熵变。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#6",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列热力学势与其自然变量配对正确的是：",
+    "options": [
+      "A. $U(S,V,N)$",
+      "B. $F(V,S,N)$",
+      "C. $G(T,V,N)$",
+      "D. $H(T,p,N)$"
+    ],
+    "answer": "A",
+    "hint": "每个热力学势的自然变量由它的微分形式 $\\mathrm dU=T\\mathrm dS-p\\mathrm dV+\\mu\\mathrm dN$ 等直接读出。",
+    "explanation": "$\\mathrm dU=T\\mathrm dS-p\\mathrm dV+\\mu\\mathrm dN$，故 $U$ 的自然变量为 $(S,V,N)$，A 对。$F=U-TS$，$\\mathrm dF=-S\\mathrm dT-p\\mathrm dV+\\mu\\mathrm dN$，自然变量 $(T,V,N)$，B 错（把 $S$ 与 $T$ 弄反）。$G=H-TS$，$\\mathrm dG=-S\\mathrm dT+V\\mathrm dp+\\mu\\mathrm dN$，自然变量 $(T,p,N)$，C 错。$H=U+pV$，$\\mathrm dH=T\\mathrm dS+V\\mathrm dp+\\mu\\mathrm dN$，自然变量 $(S,p,N)$，D 错。要点：Legendre 变换把一个广延变量换成其共轭强度变量，自然变量的选择决定了在何种约束下该势取极小（如等温等压下 $G$ 极小）；记错自然变量会导致 Maxwell 关系写错符号。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#7",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "理想气体在温度 $T$ 下等温地从压强 $p_1$ 压缩到 $p_2$。用 Maxwell 关系 $\\left(\\dfrac{\\partial S}{\\partial p}\\right)_T=-\\left(\\dfrac{\\partial V}{\\partial T}\\right)_p$ 求其熵变，并解释符号。",
+    "options": [],
+    "answer": "$\\Delta S=-nR\\ln\\dfrac{p_2}{p_1}$；等温压缩（$p_2>p_1$）时熵减小",
+    "hint": "理想气体 $V=\\frac{nRT}{p}$，故 $\\left(\\frac{\\partial V}{\\partial T}\\right)_p=\\frac{nR}{p}$。",
+    "explanation": "由 Maxwell 关系 $\\left(\\frac{\\partial S}{\\partial p}\\right)_T=-\\left(\\frac{\\partial V}{\\partial T}\\right)_p=-\\frac{nR}{p}$，沿等温路径积分得 $\\Delta S=nR\\ln\\frac{p_1}{p_2}=-nR\\ln\\frac{p_2}{p_1}$。等温压缩 $p_2>p_1$ 时 $\\Delta S<0$：体积减小使分子可占据的空间变小、微观态数减少，熵降低。这并不违反第二定律——压缩需要外界做功，同时必须向热库放热 $Q=T\\Delta S<0$，外界（含热库）的总熵增加。要点：也可直接用 $\\Delta S=nC_p\\ln\\frac{T_2}{T_1}-nR\\ln\\frac{p_2}{p_1}$，等温时第一项为零，两法一致；Maxwell 关系的作用是把难测的熵对压强的偏导换成易测的状态方程量。"
+  },
+  {
+    "id": "physics/statistical-mechanics/thermo-potentials#8",
+    "node": "physics/statistical-mechanics/thermo-potentials",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某系统的 Gibbs 自由能为 $G(T,p)=G_0-aT^2+V_0p$（$a,V_0>0$ 为常数）。求熵 $S$、体积 $V$、焓 $H$ 与定压热容 $C_p$，并说明该系统的物态方程。",
+    "options": [],
+    "answer": "$S=2aT$，$V=V_0$，$H=G+TS=G_0+aT^2+V_0p$，$C_p=T\\left(\\dfrac{\\partial S}{\\partial T}\\right)_p=2aT$；体积恒定（不可压缩）",
+    "hint": "$\\mathrm dG=-S\\mathrm dT+V\\mathrm dp$，故 $S=-\\partial G/\\partial T$、$V=\\partial G/\\partial p$；$H=G+TS$。",
+    "explanation": "由 $\\mathrm dG=-S\\mathrm dT+V\\mathrm dp$：$S=-\\left(\\frac{\\partial G}{\\partial T}\\right)_p=2aT$，$V=\\left(\\frac{\\partial G}{\\partial p}\\right)_T=V_0$。$H=G+TS=G_0-aT^2+V_0p+2aT^2=G_0+aT^2+V_0p$。$C_p=T\\left(\\frac{\\partial S}{\\partial T}\\right)_p=2aT$。物态方程 $V=V_0$ 与 $T$、$p$ 无关，说明该模型是“不可压缩”固体型系统（$\\alpha=0$、$\\kappa_T=0$）。要点：$C_p\\propto T$ 与金属中电子热容的线性行为同形；此例也展示 Gibbs–Helmholtz 关系 $H=G-T\\left(\\frac{\\partial G}{\\partial T}\\right)_p$（等价于 $H=G+TS$）的用法，以及由 $G$ 出发“一阶导数得 $S,V$、二阶导数得 $C_p,\\alpha,\\kappa_T$”的系统化流程。"
   }
 ]

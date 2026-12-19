@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T16:34:43.787Z",
+  "generatedAt": "2026-12-19T05:34:49.042Z",
   "subjects": {
     "math": {
       "name": "数学",
@@ -673,7 +673,7 @@
       ],
       "link": "../knowledge/math/analysis/real-numbers.md",
       "summary": "数学分析的逻辑起点。分析中的极限、连续、积分都建立在实数系 $\\mathbb{R}$ 的完备性（连续性）之上。本节点建立实数系的公理结构与确界原理，它既是后续数列极限理论的基石，也是理解\"为什么有理数不够用\"的入口。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/sequences",
@@ -696,7 +696,7 @@
       ],
       "link": "../knowledge/math/analysis/sequences.md",
       "summary": "极限概念的第一个严格实现。本节把\"无限接近\"翻译成 $\\varepsilon$-$N$ 语言，建立收敛数列的性质与判别准则（夹逼、单调有界、Cauchy 准则），后续函数极限、级数、连续性都以它为基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/limits-continuity",
@@ -719,7 +719,7 @@
       ],
       "link": "../knowledge/math/analysis/limits-continuity.md",
       "summary": "把数列极限推广到函数极限，并从中推出连续性。连续性是微分学与积分学的共同入口；闭区间上连续函数的性质（最值、介值、一致连续）是后续中值定理、定积分存在性证明的基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/derivative",
@@ -742,7 +742,7 @@
       ],
       "link": "../knowledge/math/analysis/derivative.md",
       "summary": "导数刻画函数在一点处的瞬时变化率，是极限思想在\"变化\"问题上的第一次真正应用：它把曲线切线的几何问题、运动速度的物理问题统一为差商的极限。本节点承接函数极限与连续，又是微分中值定理、不定积分以及一切\"以直代曲\"方法的起点。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/mean-value-theorem",
@@ -763,7 +763,7 @@
       ],
       "link": "../knowledge/math/analysis/mean-value-theorem.md",
       "summary": "微分中值定理把\"导数的局部信息\"转化为\"函数在区间上的整体信息\"，是讨论单调性、极值、凹凸性、不等式与方程根的理论核心；Taylor 公式用多项式逼近函数，是中值定理的高阶推广。它深化导数节点，也为定积分的换元、分部与误差估计提供工具。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/antiderivative",
@@ -784,7 +784,7 @@
       ],
       "link": "../knowledge/math/analysis/antiderivative.md",
       "summary": "不定积分是求导的逆运算：已知变化率，找回原函数。它一方面衔接导数与微分，另一方面为定积分的 Newton–Leibniz 公式做准备。核心不是背公式，而是掌握把陌生积分转化为基本积分表的几类手段：凑微分、换元、分部、部分分式。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/definite-integral",
@@ -806,7 +806,7 @@
       ],
       "link": "../knowledge/math/analysis/definite-integral.md",
       "summary": "定积分把\"分割、近似、求和、取极限\"的求面积思想精确化，是从离散和过渡到连续累积量的桥梁；微积分基本定理把定积分与不定积分连接起来，使积分计算成为可能。它是反常积分、重积分、曲线积分以及概率、物理应用的基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/improper-integral",
@@ -827,7 +827,7 @@
       ],
       "link": "../knowledge/math/analysis/improper-integral.md",
       "summary": "定积分要求积分区间有限、被积函数有界，但物理与概率中常遇到无限区间或无界函数。反常积分用极限定义这两类\"广义积分\"，把收敛性判断化归为极限存在性；它是概率密度归一化、Gamma 函数与 Fourier 分析的基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/series",
@@ -849,7 +849,7 @@
       ],
       "link": "../knowledge/math/analysis/series.md",
       "summary": "级数是无穷多项求和的严格化：把\"无限相加\"定义为部分和数列的极限，于是收敛问题归结为数列极限。它是函数项级数（尤其是幂级数与 Fourier 级数）的基础，也为\"无穷和能否逐项处理\"提供首批反例与判据。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/function-series",
@@ -871,7 +871,7 @@
       ],
       "link": "../knowledge/math/analysis/function-series.md",
       "summary": "从\"数的收敛\"上升到\"函数的收敛\"，核心新问题是收敛方式：逐点收敛不足以保证极限函数的连续性、可积性与可导性，一致收敛提供了所需的统一控制。幂级数是函数项级数中最重要的一类，Taylor 级数把函数展开成幂级数，是近似计算与后续复变、物理应用的桥梁。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/fourier-series",
@@ -890,7 +890,7 @@
       "related": [],
       "link": "../knowledge/math/analysis/fourier-series.md",
       "summary": "Fourier 级数用正弦、余弦（或复指数）函数的叠加表示周期函数，是把函数\"按频率分解\"的方法。它建立在函数项级数、一致收敛与正交函数系之上，并直接服务于波动、热传导、信号分析等物理问题。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/multivariable-differential",
@@ -913,7 +913,7 @@
       ],
       "link": "../knowledge/math/analysis/multivariable-differential.md",
       "summary": "把一元微分学推广到 $\\mathbb R^n$ 上的函数。核心问题从\"一条曲线上的变化率\"变为\"沿各个方向的变化率以及能否用一个线性函数局部逼近\"，由此引出偏导数、方向导数、全微分、复合函数求导、隐函数存在定理与多元极值。多元情形下\"偏导数存在\"与\"可微\"不再等价，这是本章与一元情形最本质的差别。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/multiple-integral",
@@ -934,7 +934,7 @@
       ],
       "link": "../knowledge/math/analysis/multiple-integral.md",
       "summary": "把定积分从一维推广到二维、三维：二重积分的几何意义是曲顶柱体体积（或平面区域上的\"总量\"），三重积分是空间区域上的总量。计算上通过化为累次积分（Fubini 定理）与变量代换（Jacobi 行列式）化归为一元定积分；它也是曲线/曲面积分、物理场论与概率论的基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/line-surface-integral",
@@ -957,7 +957,7 @@
       ],
       "link": "../knowledge/math/analysis/line-surface-integral.md",
       "summary": "把积分推广到曲线与曲面上：第一类曲线/曲面积分是\"沿曲线/曲面的总量\"（如弧长、质量、通量），第二类是向量场沿曲线或曲面的\"环量/通量\"。Green、Gauss、Stokes 三个公式把低维积分与高维积分联系起来，是场论与微分形式的雏形，也是电学、流体中守恒律的数学表达。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analysis/parametric-integral",
@@ -975,7 +975,7 @@
       "related": [],
       "link": "../knowledge/math/analysis/parametric-integral.md",
       "summary": "含参变量积分把积分看成参数的函数：$I(x)=\\int_a^b f(x,t)\\,dt$ 或 $I(x)=\\int_a^{\\infty}f(x,t)\\,dt$。研究它是否连续、可导、可积，以及能否交换积分号与极限/求导/积分次序。这是微积分中\"带参数的极限过程\"的最终综合运用：一致收敛控制极限，Leibniz 法则给出求…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/polynomials",
@@ -996,7 +996,7 @@
       ],
       "link": "../knowledge/math/algebra/polynomials.md",
       "summary": "多项式是高等代数处理\"一元代数方程\"的基本语言。整系数多项式的分解、根与重根的结构，既是后续线性变换特征多项式、Jordan 标准形的预备，也是抽象代数中整环与唯一分解整环的具体模型。本节点把中学的因式分解提升为有严格证明的代数理论。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/determinant",
@@ -1017,7 +1017,7 @@
       ],
       "link": "../knowledge/math/algebra/determinant.md",
       "summary": "行列式是方阵的一个数值不变量，用来判定线性方程组是否有唯一解、矩阵是否可逆，并给出 Cramer 公式与特征多项式。它是后续矩阵秩、基变换、特征值理论的起点。本节点从排列的逆序数定义出发，建立行列式的性质、展开定理与典型计算。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/linear-systems",
@@ -1038,7 +1038,7 @@
       ],
       "link": "../knowledge/math/algebra/linear-systems.md",
       "summary": "线性方程组是高等代数的核心应用对象。矩阵把方程组的信息压缩成一个数表，初等行变换与秩把\"解的存在性、唯一性、解的结构\"统一成一套可计算的理论。本节点是从具体方程组过渡到线性空间（把解看成向量空间）的桥梁。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/linear-space",
@@ -1062,7 +1062,7 @@
       ],
       "link": "../knowledge/math/algebra/linear-space.md",
       "summary": "线性空间把\"向量\"从 $\\mathbb{R}^n$ 的坐标中解放出来：只要满足加法和数乘的八条公理，多项式、矩阵、函数都可以是向量。基与维数给出统一的结构刻画，子空间与直和分解是后续线性变换与 Jordan 标准形的舞台。本节点是高等代数\"抽象化\"的关键一步。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/linear-transformation",
@@ -1083,7 +1083,7 @@
       ],
       "link": "../knowledge/math/algebra/linear-transformation.md",
       "summary": "线性变换是线性空间之间的保结构映射，是高等代数的核心研究对象。取定基后，线性变换等于一个矩阵；但\"变换\"的观点（核、像、不变子空间、特征子空间）比矩阵更本质，能解释为什么不同矩阵描述同一个变换。本节点为特征值与 Jordan 标准形铺路。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/eigenvalues-jordan",
@@ -1105,7 +1105,7 @@
       ],
       "link": "../knowledge/math/algebra/eigenvalues-jordan.md",
       "summary": "不是每个线性变换都能对角化，但每个复方阵都可以化为 Jordan 标准形——这是矩阵相似分类的最终答案。本节点从特征多项式与最小多项式出发，给出可对角化的充要条件、Cayley–Hamilton 定理，以及 Jordan 标准形的存在与唯一性。它是理解线性变换结构与动力系统 $A^k$ 的基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/euclidean-space",
@@ -1126,7 +1126,7 @@
       ],
       "link": "../knowledge/math/algebra/euclidean-space.md",
       "summary": "线性空间只有线性结构，没有长度与角度。引入内积后得到欧氏空间，可以谈论正交、投影、长度、夹角，从而有 Gram–Schmidt 正交化、正交变换、最小二乘与实对称矩阵的正交对角化。本节点为二次型与谱定理作准备，也是分析中 Hilbert 空间的有限维原型。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/algebra/quadratic-forms",
@@ -1145,7 +1145,7 @@
       "related": [],
       "link": "../knowledge/math/algebra/quadratic-forms.md",
       "summary": "二次型是 $n$ 个变量的二次齐次多项式，等价于一个对称矩阵。通过合同变换（换变量）化为标准形，通过惯性定理把握其\"正负方向\"的数量不变量，并判定正定性。它是线性代数与解析几何、最优化、多元微积分的交汇点，也是欧氏空间中对称矩阵谱定理的直接应用。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/groups",
@@ -1167,7 +1167,7 @@
       ],
       "link": "../knowledge/math/abstract-algebra/groups.md",
       "summary": "群是抽象代数最基础的研究对象，把\"可逆变换\"的乘法结构公理化。它同时统一了整数加法、模运算、数域上的可逆线性变换、图形对称与置换。本节点建立群的定义、基本例子、元素的阶与循环群，并介绍置换群与二面体群，为子群、同态与 Lagrange 定理作准备。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/subgroups-cosets",
@@ -1186,7 +1186,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/subgroups-cosets.md",
       "summary": "子群是群内部的结构单元；陪集把群按子群\"等分\"成若干块，是证明 Lagrange 定理与构造商群的关键技术。本节点建立子群判别、陪集分解与 Lagrange 定理，并引入正规化子、中心等基本子群。这些是后续正规子群、同态与群作用的基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/normal-subgroups-quotient",
@@ -1205,7 +1205,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/normal-subgroups-quotient.md",
       "summary": "不是每个子群都能作为\"商群\"的分母：要让陪集上的乘法良定义，必须要求子群在共轭下不变，这就是正规子群。正规子群与商群把\"群的结构分解\"变成可能，同态基本定理则是这一分解的精确表达。本节点是群论从子群计数走向结构理论的分水岭。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/group-homomorphisms",
@@ -1224,7 +1224,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/group-homomorphisms.md",
       "summary": "同态是群之间保持运算的映射，它让我们能把一个群\"映入\"另一个群，并借助同态基本定理识别结构。群作用是本节的核心：它让抽象群\"动起来\"，作用于集合上，从而给出轨道-稳定子定理、Burnside 引理、Cayley 定理与 Sylow 定理的证明。本节点是群论结构与计数应用的概览。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/rings-ideals",
@@ -1244,7 +1244,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/rings-ideals.md",
       "summary": "环是把加法与乘法两种运算结合起来的代数结构，整数、模 $n$ 剩余类、多项式、矩阵、函数都生活在环中。理想是环中\"可作商\"的特殊子集，商环与环同态基本定理把\"环的结构\"进一步分解。本节点把群论中的正规子群—商群—同态基本定理这条主线平行搬到环上，是整环、域、代数数论与代数几何的起点。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/ufd-pid",
@@ -1264,7 +1264,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/ufd-pid.md",
       "summary": "整数的唯一分解定理可以推广到哪些环？不可约元与素元何时一致？主理想整环为什么自动有唯一分解？本节点建立\"欧氏环 $\\Rightarrow$ 主理想整环 $\\Rightarrow$ 唯一分解整环\"的层次，并用 $\\mathbb{Z}$、$F[x]$、$\\mathbb{Z}[i]$、$\\mathbb{Z}[x]$、$\\ma…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/fields-extensions",
@@ -1283,7 +1283,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/fields-extensions.md",
       "summary": "域扩张是\"给域添加新元素\"的理论：在 $\\mathbb{Q}$ 上添加 $\\sqrt2$、$i$、$\\sqrt[3]{2}$ 等，得到更大的域。扩张的次数、代数元与极小多项式、分裂域构成 Galois 理论的直接前提；尺规作图与有限域的分类都是其应用。本节点从最基础的定义入手，建立次数公式、单扩张结构与代数扩张的基本性…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/abstract-algebra/galois-theory",
@@ -1302,7 +1302,7 @@
       "related": [],
       "link": "../knowledge/math/abstract-algebra/galois-theory.md",
       "summary": "Galois 理论把\"域扩张\"与\"群\"精确对应：中间域对应子群，正规扩张对应正规子群，扩张次数对应群的阶。这一对应把解多项式方程的问题翻译成群论问题：方程可用根式求解，当且仅当其 Galois 群可解。本节点给出 Galois 群、基本定理与可解性的核心陈述与直观，是抽象代数与方程理论的交汇。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/complex-numbers",
@@ -1321,7 +1321,7 @@
       "related": [],
       "link": "../knowledge/math/complex-analysis/complex-numbers.md",
       "summary": "本节点是复变函数的入口：把实数域扩充为复数域，建立复平面上的代数、几何与拓扑语言，并定义复变函数的极限与连续。后续的解析函数、复积分都以这里的\"区域\"\"邻域\"\"路径\"等概念为载体，因此这里的几何直觉比代数技巧更关键。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/analytic-functions",
@@ -1340,7 +1340,7 @@
       "related": [],
       "link": "../knowledge/math/complex-analysis/analytic-functions.md",
       "summary": "解析函数是复变函数课程的中心对象。本节点从复导数出发，用 Cauchy–Riemann 方程把\"复可导\"翻译成实部的偏导关系，说明解析函数为何比实可导函数强得多；并在此框架下系统整理指数、对数、幂、三角等初等复函数。后面的积分定理、级数展开、留数计算都默认函数解析。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/complex-integration",
@@ -1359,7 +1359,7 @@
       "related": [],
       "link": "../knowledge/math/complex-analysis/complex-integration.md",
       "summary": "复积分是复变函数的\"第二条主线\"。本节点从路径积分的定义出发，得到解析函数最核心的积分定理——Cauchy–Goursat 定理，并由此推出路径无关、原函数、Cauchy 积分公式与高阶导数公式。它解释了\"解析\"为何能推出\"无穷次可导\"，也是后面级数展开与留数定理的直接工具。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/complex-series",
@@ -1378,7 +1378,7 @@
       "related": [],
       "link": "../knowledge/math/complex-analysis/complex-series.md",
       "summary": "本节点把实分析的幂级数理论搬到复平面，并得到两个核心结果：解析函数在圆盘内可展成 Taylor 级数，在圆环内可展成 Laurent 级数。Taylor 展开说明\"解析 $\\iff$ 局部可展开为幂级数\"，Laurent 展开则把有奇点的函数按负幂部分分离，是下一节点留数定理的直接基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/residues",
@@ -1400,7 +1400,7 @@
       ],
       "link": "../knowledge/math/complex-analysis/residues.md",
       "summary": "留数定理把\"闭路积分\"化为\"奇点处留数之和\"，是复积分计算的总公式。它一方面统一了 Cauchy 积分公式与复合闭路定理，另一方面提供了计算实积分、无穷级数和与计数零点/极点的有效方法（辐角原理、Rouché 定理）。在物理中，它对应格林函数与频域响应的围道积分计算。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/conformal-mapping",
@@ -1419,7 +1419,7 @@
       "related": [],
       "link": "../knowledge/math/complex-analysis/conformal-mapping.md",
       "summary": "共形映射是解析函数的几何侧面：解析函数在导数不为零处局部表现为\"伸缩加旋转\"，因此保持角度不变。本节点研究保角变换、分式线性变换（Möbius 变换）与初等映射，并用它们把复杂区域化为简单区域。它既是复变函数理论的综合应用，也是流体力学、静电场边值问题的几何工具。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/complex-analysis/analytic-continuation",
@@ -1438,7 +1438,7 @@
       "related": [],
       "link": "../knowledge/math/complex-analysis/analytic-continuation.md",
       "summary": "解析延拓回答\"一个局部定义的解析函数能扩展到哪里\"。它由解析函数的唯一性定理保证延拓唯一，同时揭示了 $\\log z$、$z^\\alpha$、$\\sqrt z$ 等函数多值性的拓扑根源。为理解这种多值性，需要引入分支、支割线与黎曼面的概念；这是复变函数课程中理论性最强的节点之一。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/probability-space",
@@ -1461,7 +1461,7 @@
       ],
       "link": "../knowledge/math/probability/probability-space.md",
       "summary": "本节点是概率论的公理化起点：把\"随机试验的结果\"抽象成样本空间与事件，用三条公理定义概率，再引入条件概率、全概率公式、贝叶斯公式与独立性。它既是后续随机变量、分布与统计推断的语言基础，也是把\"频率直觉\"提升为严格数学的桥梁。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/random-variables",
@@ -1482,7 +1482,7 @@
       ],
       "link": "../knowledge/math/probability/random-variables.md",
       "summary": "随机变量把样本点映射为实数，使概率问题转化为实数轴上的分布问题。分布函数是刻画随机变量最一般的工具；离散型和连续型是两类最重要的特例，常见分布（二项、泊松、均匀、指数、正态）是后续期望、极限定理与统计推断的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/expectation-variance",
@@ -1504,7 +1504,7 @@
       ],
       "link": "../knowledge/math/probability/expectation-variance.md",
       "summary": "期望是随机变量的\"平均水平\"，方差刻画其\"分散程度\"，协方差与相关系数刻画两个变量的线性关联。本节点给出这些数字特征的严格定义与运算性质，并整理常用分布的期望方差与 Markov、Chebyshev 等不等式。它们是极限定理（大数定律、中心极限定理）与参数估计的必备工具。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/multivariate-random-variables",
@@ -1526,7 +1526,7 @@
       ],
       "link": "../knowledge/math/probability/multivariate-random-variables.md",
       "summary": "多维随机变量用联合分布描述多个随机变量的相互关系。本节点定义联合分布、边缘分布与条件分布，给出独立性的判别方法，并重点研究随机变量和的分布（卷积）与简单变换。它把一维分布论推广到二维及以上，是后续大数定律、抽样分布与回归分析的共同基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/limit-theorems",
@@ -1547,7 +1547,7 @@
       ],
       "link": "../knowledge/math/probability/limit-theorems.md",
       "summary": "大数定律说明\"样本均值随样本量增大而稳定到总体均值\"，中心极限定理说明\"样本均值的标准化波动近似服从正态分布\"。二者是概率论从\"描述分布\"走向\"极限近似\"的枢纽，也是数理统计中参数估计与假设检验的理论依据。本节点先梳理随机变量序列的几种收敛，再陈述并证明（或直观解释）主要极限定理。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/sampling-distribution",
@@ -1567,7 +1567,7 @@
       "related": [],
       "link": "../knowledge/math/probability/sampling-distribution.md",
       "summary": "数理统计从\"抽样\"开始：总体未知，只能通过样本推断。本节点定义总体、简单随机样本与统计量，介绍由正态总体导出的三大抽样分布（$\\chi^2$ 分布、$t$ 分布、$F$ 分布），并给出正态总体下样本均值与样本方差的分布定理。这些结果是参数估计与假设检验中构造置信区间、检验统计量的依据。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/parameter-estimation",
@@ -1586,7 +1586,7 @@
       "related": [],
       "link": "../knowledge/math/probability/parameter-estimation.md",
       "summary": "参数估计用样本推断总体分布中的未知参数，是数理统计的核心任务。点估计给出一个\"最优猜测\"（矩估计、极大似然估计），并用无偏性、有效性、一致性评价其好坏；区间估计给出一个以给定置信水平覆盖真值的区间。本节点直接使用上一节点的抽样分布，也为假设检验与回归分析提供基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/hypothesis-testing",
@@ -1605,7 +1605,7 @@
       "related": [],
       "link": "../knowledge/math/probability/hypothesis-testing.md",
       "summary": "假设检验回答\"样本数据是否足以否定关于总体的某个说法\"。它建立在参数估计与抽样分布之上：先提出原假设与备择假设，再构造在 $H_0$ 下分布已知的检验统计量，依据小概率原理给出拒绝域。本节点是统计推断的最后一环，也是回归分析中系数显著性检验的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/probability/regression",
@@ -1624,7 +1624,7 @@
       "related": [],
       "link": "../knowledge/math/probability/regression.md",
       "summary": "回归分析研究变量之间的定量依赖关系，是数理统计中最常用的建模工具。本节点以一元线性回归为主线：建立模型、用最小二乘估计参数、用平方和分解与 $F$/$t$ 检验评价模型，并说明相关系数与回归的关系以及预测方法。它综合了期望、方差、参数估计与假设检验，也指向多元回归与更一般的统计建模。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/sets-cardinality",
@@ -1644,7 +1644,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/sets-cardinality.md",
       "summary": "测度论要回答\"一个集合有多大\"。在给出长度、面积之前，必须先分清有限与无限，以及无限之中哪些还能排成一列。本节复习集合运算与映射，建立可数集、不可数集与基数比较的基本工具，为下一节 Lebesgue 外测度与零测集做准备。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/measure",
@@ -1663,7 +1663,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/measure.md",
       "summary": "Riemann 积分用\"分割区间\"的方式计算面积，对函数连续性要求较高。Lebesgue 的改进是先把\"长度\"推广为定义在集合上的**测度**，再在可测集上定义积分。本节用外测度加 Carathéodory 条件构造 Lebesgue 测度，说明哪些集合可以测量、哪些不可以，是整个实变函数课程的地基。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/measurable-functions",
@@ -1682,7 +1682,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/measurable-functions.md",
       "summary": "有了测度，下一步是把\"函数\"放进测度空间。Lebesgue 积分不能对任意函数定义，必须先挑出足够好的一类——**可测函数**；它也是概率论中\"随机变量\"的严格定义。本节给可测性、简单函数逼近与各种收敛方式，为第 4 节定义积分和第 5 节证明收敛定理做准备。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/lebesgue-integral",
@@ -1701,7 +1701,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/lebesgue-integral.md",
       "summary": "测度与可测函数是为积分准备的工具。本节把 Riemann 积分\"沿定义域分割\"的做法改成\"沿值域分割\"，定义 Lebesgue 积分，使之能处理更一般的函数与集合，并让\"积分与极限交换\"有系统的定理（下一节）。它是后续 $L^p$ 空间、微分定理、Fubini 定理的共同基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/convergence-theorems",
@@ -1722,7 +1722,7 @@
       ],
       "link": "../knowledge/math/real-analysis/convergence-theorems.md",
       "summary": "Lebesgue 积分真正的威力不在于能积更多函数，而在于它给出了一套系统的\"积分与极限交换\"定理。本节在 Lebesgue 积分定义的基础上证明单调收敛定理、Fatou 引理与控制收敛定理，并梳理几乎处处收敛、依测度收敛与 $L^1$ 收敛的关系。它上承积分定义，下接 $L^p$ 空间与 Fubini 定理的证明，也…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/lp-spaces",
@@ -1741,7 +1741,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/lp-spaces.md",
       "summary": "Lebesgue 积分不仅给出面积，还给出衡量函数\"大小\"的尺度。$L^p$ 空间把 $p$ 次幂可积的函数放在一起，赋予范数，是泛函分析、偏微分方程与概率论的基本工作空间。本节在收敛定理之后建立 $L^p$ 与 $L^\\infty$ 的定义、Hölder 与 Minkowski 不等式以及完备性（Riesz–Fisc…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/differentiation",
@@ -1760,7 +1760,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/differentiation.md",
       "summary": "Lebesgue 积分把\"面积\"推广到很一般的函数，那么微积分基本定理还剩多少？Riemann 微积分中，连续函数的变上限积分可导回原函数；但在 Lebesgue 理论里，变上限积分只是一类特殊的函数——绝对连续函数，而连续的单调函数未必是某个函数的积分（Cantor 函数）。本节用 Hardy–Littlewood …",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/product-fubini",
@@ -1778,7 +1778,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/product-fubini.md",
       "summary": "一维积分与多重积分、累次积分之间的换算，是分析中几乎每天都要用的技术。本节在 $\\sigma$-有限测度空间上构造乘积测度，证明 Tonelli 定理与 Fubini 定理，给出\"先对哪个变量积分都一样\"的精确条件，并澄清忽略条件时的著名反例。它在概率论中是独立随机变量与乘积分布的基础，也是卷积、层饼表示与\"切片再积分…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/real-analysis/signed-measure",
@@ -1797,7 +1797,7 @@
       "related": [],
       "link": "../knowledge/math/real-analysis/signed-measure.md",
       "summary": "前几节的测度都非负。实际中常遇到\"带符号的量\"：电荷分布、正负质量、概率密度与 Dirac 测度之差、变上限积分之差。本节把测度推广为符号测度，建立 Hahn–Jordan 分解，证明 Radon–Nikodym 定理与 Lebesgue 分解。它是测度论的高潮，也是概率论中条件期望、密度与测度变换，以及泛函分析中\"绝…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "math/analytic-geometry/vectors-coordinates",
@@ -4615,7 +4615,7 @@
       ],
       "link": "../knowledge/physics/mechanics/kinematics.md",
       "summary": "质点运动学研究\"如何描述运动\"：它用位置矢量、速度和加速度刻画质点随时间的变化，回答运动的几何与时空描述问题，而不追问运动的原因（那是牛顿定律的任务）。导数提供瞬时速度与加速度，积分则从加速度反求速度与轨迹；因此它是整门力学课程以及后续振动、波动、刚体转动的语言基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/newton-laws",
@@ -4634,7 +4634,7 @@
       "related": [],
       "link": "../knowledge/physics/mechanics/newton-laws.md",
       "summary": "牛顿运动定律把\"运动如何变化\"与\"力\"联系起来，是经典力学的核心。第一定律定义惯性参考系，第二定律给出力与加速度的定量关系，第三定律揭示相互作用的成对性。它上承质点运动学，下启动量、能量、刚体与振动；非惯性系中的惯性力则是工程与转动力学的重要工具。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/momentum",
@@ -4655,7 +4655,7 @@
       ],
       "link": "../knowledge/physics/mechanics/momentum.md",
       "summary": "动量与角动量是牛顿定律的积分形式，把\"力的瞬时作用\"变成\"力在一段时间或空间中的累积效应\"。动量守恒与角动量守恒能绕开复杂的内力细节，直接处理碰撞、爆炸、变质量系统和转动问题；质心概念则把多质点系统的整体运动化为单个质点的运动。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/work-energy",
@@ -4676,7 +4676,7 @@
       ],
       "link": "../knowledge/physics/mechanics/work-energy.md",
       "summary": "功和能量把力的效果从一个瞬时的加速度，推广到一段过程上的累积，是处理变力与复杂系统的最有力工具。动能定理建立了功与动能变化的联系，保守力引入势能后得到机械能守恒；它下接刚体转动的转动动能、振动能量，并延伸到热力学与电磁学中的能量观念。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/rigid-body",
@@ -4695,7 +4695,7 @@
       "related": [],
       "link": "../knowledge/physics/mechanics/rigid-body.md",
       "summary": "刚体定轴转动把质点的平动描述推广到绕固定轴转动的刚体：用角量描述转动，用转动惯量描述惯性，用转动动能描述能量。它是动量、角动量与能量守恒在转动中的对应版本，也是后续振动、波动和陀螺运动的基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/oscillations",
@@ -4716,7 +4716,7 @@
       ],
       "link": "../knowledge/physics/mechanics/oscillations.md",
       "summary": "振动是系统在平衡位置附近的往复运动，简谐运动是最基本的振动形式。它由线性恢复力与惯性共同决定，既是力学中能量守恒与圆周运动投影的统一，也是波动（机械波、电磁波）和量子谐振子的原型。学习本节要掌握简谐运动的运动学、动力学与能量三个描述层面。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/waves",
@@ -4737,7 +4737,7 @@
       ],
       "link": "../knowledge/physics/mechanics/waves.md",
       "summary": "机械波是振动在弹性介质中的传播，是能量与信息传递的方式。它把简谐运动的描述\"搬到空间\"：不仅要看某一点怎样随时间振动，还要看同一时刻各点怎样随位置分布。波动的叠加与干涉、驻波、多普勒效应是后续光学、声学以及量子力学中波粒二象性的直观基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/mechanics/fluids",
@@ -4756,7 +4756,7 @@
       "related": [],
       "link": "../knowledge/physics/mechanics/fluids.md",
       "summary": "流体力学初步把质点力学的守恒思想用到连续介质：用连续性方程表达质量守恒，用伯努利方程表达机械能守恒，用粘滞规律描述不可逆的耗散。它连接了静力学与能量守恒，也是气象、生物流动、工程管流等问题的基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/temperature-state",
@@ -4777,7 +4777,7 @@
       ],
       "link": "../knowledge/physics/thermology/temperature-state.md",
       "summary": "热学研究由大量分子组成的系统的宏观性质及其规律。本节从温度这个最基本的宏观量入手，建立热力学第零定律、温标与理想气体状态方程，为分子动理论、热力学定律及相变提供描述工具。它是整个热学课程的起点，也是连接宏观热现象与微观分子运动的桥梁。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/kinetic-theory",
@@ -4798,7 +4798,7 @@
       ],
       "link": "../knowledge/physics/thermology/kinetic-theory.md",
       "summary": "分子动理论用大量分子的微观运动去解释气体的宏观性质（压强、温度、内能）。本节由动量定理推出气体压强公式，揭示温度是分子平均平动动能的宏观表现，并介绍能量均分定理与麦克斯韦速率分布，为热力学第一定律中的内能与热容打下微观基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/first-law",
@@ -4817,7 +4817,7 @@
       "related": [],
       "link": "../knowledge/physics/thermology/first-law.md",
       "summary": "热力学第一定律是能量守恒定律在热现象中的表述，把做功、传热与内能变化三者联系起来。它规定了热量、功与内能之间的定量关系，是分析一切热过程的基础；本节先明确内能、功和热量的概念与符号约定，再讨论准静态过程的体积功与热容。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/second-law",
@@ -4838,7 +4838,7 @@
       ],
       "link": "../knowledge/physics/thermology/second-law.md",
       "summary": "第一定律规定能量守恒，却不能说明能量转化的方向：为什么热只能自发地从高温传向低温、为什么热机效率不能达到 100%。第二定律给出过程进行的方向与限度，引入熵作为方向性的度量，并由此得到卡诺定理与熵增原理，是热学中层次最高、也最抽象的规律。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/processes",
@@ -4857,7 +4857,7 @@
       "related": [],
       "link": "../knowledge/physics/thermology/processes.md",
       "summary": "把热力学第一、第二定律应用到具体的准静态过程，是解决热学计算问题的核心技能。本节系统比较等容、等压、等温、绝热（及多方）四类基本过程的功、热量与内能变化，并讨论循环过程、热机效率与制冷系数，为分析实际热机与热泵建立框架。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/phase-transition",
@@ -4876,7 +4876,7 @@
       "related": [],
       "link": "../knowledge/physics/thermology/phase-transition.md",
       "summary": "相变是物质从一种物态（相）转变为另一种物态的过程，涉及潜热、饱和蒸汽压、相图等概念，是热学从\"单一气体\"推广到\"多相系统\"的关键一步。它用热力学第二定律的相平衡条件解释熔点、沸点、过冷过热等常见现象，也是理解气候、材料处理、制冷的基本知识。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/thermology/transport",
@@ -4895,7 +4895,7 @@
       "related": [],
       "link": "../knowledge/physics/thermology/transport.md",
       "summary": "输运现象是气体（或液体）中由于浓度差、温度差或流速差引起的物质、能量或动量迁移，包括扩散、热传导和内摩擦（粘滞）。分子动理论把它们统一解释为分子热运动与碰撞导致的动量、能量和质量的交换，也是理解气象、材料、生物输运过程的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/electrostatic-field",
@@ -4917,7 +4917,7 @@
       ],
       "link": "../knowledge/physics/electromagnetism/electrostatic-field.md",
       "summary": "静电场是电磁学的起点：静止电荷在周围空间激发电场，电场又对置于其中的电荷施力。本节点用库仑定律和叠加原理回答\"场从哪来、怎样算\"，并引入电场强度 $\\mathbf E$ 与电势 $\\varphi$ 两个基本量，为后续高斯定理、导体与电介质、稳恒电流提供语言。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/gauss-law",
@@ -4935,7 +4935,7 @@
       "related": [],
       "link": "../knowledge/physics/electromagnetism/gauss-law.md",
       "summary": "高斯定理把\"库仑平方反比律 + 叠加原理\"改写成一个与高斯面形状无关的通量关系，是静电场的基本方程之一（微分形式即 $\\nabla\\cdot\\mathbf E=\\rho/\\varepsilon_0$）。它既能给出电场\"有源\"的结构性认识，又能在高度对称的情形下把求场强的问题化为代数运算，是后续导体、电介质和麦克斯韦方程…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/conductors-dielectrics",
@@ -4955,7 +4955,7 @@
       "related": [],
       "link": "../knowledge/physics/electromagnetism/conductors-dielectrics.md",
       "summary": "真实空间里总有导体和电介质，它们会在静电场中发生电荷重新分布或极化，从而反过来改变电场。本节点回答\"加上物质后电场怎样变、电容怎样算\"：导体的静电平衡与静电屏蔽、电介质的极化与 $\\mathbf D$ 的引入、电容与电场能量。它上承高斯定理，下接稳恒电流与麦克斯韦方程组。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/current-circuits",
@@ -4974,7 +4974,7 @@
       "related": [],
       "link": "../knowledge/physics/electromagnetism/current-circuits.md",
       "summary": "从静电学过渡到\"运动电荷\"的第一步。本节点建立电流、电流密度、电动势等描述稳恒电流的基本量，给出欧姆定律的宏观与微观形式，并用基尔霍夫定律处理一般电路。它既依赖导体静电平衡与电势差的概念，又为磁场（电流产生磁场）和电磁感应（变化电流的暂态）提供基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/magnetic-field",
@@ -4993,7 +4993,7 @@
       "related": [],
       "link": "../knowledge/physics/electromagnetism/magnetic-field.md",
       "summary": "电荷运动产生磁场，磁场又对运动电荷施力。本节点与静电场部分平行建立\"源—场—力\"的框架：毕奥—萨伐尔定律给出稳恒电流的磁场，安培环路定理给出对称情形下的快捷计算，洛伦兹力与安培力描述磁场对运动电荷与载流导线的作用。它是电磁感应与麦克斯韦方程组的直接基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/magnetic-media",
@@ -5012,7 +5012,7 @@
       "related": [],
       "link": "../knowledge/physics/electromagnetism/magnetic-media.md",
       "summary": "真空中的磁场由传导电流产生；放入磁介质后，介质被磁化，产生附加磁场，使总磁场改变。本节点平行于\"导体与电介质\"，建立磁化强度、磁场强度 $\\mathbf H$ 与磁导率的概念，讨论顺磁、抗磁、铁磁三类介质的特性与磁路计算，是理解变压器、电磁铁与电磁波在介质中传播的前提。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/electromagnetic-induction",
@@ -5031,7 +5031,7 @@
       "related": [],
       "link": "../knowledge/physics/electromagnetism/electromagnetic-induction.md",
       "summary": "变化的磁通会在回路中产生电动势，这是电场与磁场相互转化的第一块基石。本节点给出法拉第电磁感应定律与楞次定律，区分动生与感生电动势，引入自感、互感与磁场能量，并求解 $RL$、$RC$、$LC$ 电路的暂态与振荡。它直接通向麦克斯韦方程组，也是发电机、变压器与电感器件的理论核心。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/electromagnetism/maxwell-equations",
@@ -5053,7 +5053,7 @@
       ],
       "link": "../knowledge/physics/electromagnetism/maxwell-equations.md",
       "summary": "这是电磁学的总结与升华：麦克斯韦在法拉第电磁感应定律中加入\"位移电流\"假设，把电场与磁场统一为相互激发、彼此耦合的方程组，并预言以光速传播的电磁波。本节点给出方程组的积分与微分形式、位移电流的物理来源、电磁波的产生与传播规律、坡印廷矢量与辐射压，并说明电磁波谱。它是相对论电动力学和量子光学之前的经典电磁学顶峰。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/optics/geometric-optics",
@@ -5075,7 +5075,7 @@
       ],
       "link": "../knowledge/physics/optics/geometric-optics.md",
       "summary": "光学从\"光沿直线传播\"这一近似出发，用光线的几何作图研究反射、折射与成像。几何光学是波动光学的短波极限（$\\lambda\\to0$），适用于装置尺度远大于光波长的情形，是透镜、面镜、光纤与光学仪器设计的基础。本节点讨论反射与折射定律、全反射、理想成像、薄透镜公式与典型光学仪器。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/optics/interference",
@@ -5098,7 +5098,7 @@
       ],
       "link": "../knowledge/physics/optics/interference.md",
       "summary": "几何光学把光当作直线传播的光线，但光具有波动性，最直接的证据就是干涉。两条或多条相干光波叠加时，在空间形成强弱相间的稳定分布，这就是光的干涉。本节点建立光程差与相位差的关系，讨论相干条件、杨氏双缝干涉、薄膜干涉（等倾/等厚）与半波损失，并用相位差统一各类干涉现象。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/optics/diffraction",
@@ -5117,7 +5117,7 @@
       "related": [],
       "link": "../knowledge/physics/optics/diffraction.md",
       "summary": "光绕过障碍物、偏离直线传播并在几何阴影区出现明暗条纹的现象称为衍射。它是波动性的又一直接证据，也是干涉\"分波前\"的极端形式：同一波面的无穷多个次波相互干涉。衍射限制了光学仪器的分辨本领，又为光栅光谱分析提供基础。本节点讨论惠更斯-菲涅耳原理、单缝衍射、圆孔衍射与瑞利判据、衍射光栅与光栅光谱。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/optics/polarization",
@@ -5136,7 +5136,7 @@
       "related": [],
       "link": "../knowledge/physics/optics/polarization.md",
       "summary": "光除了具有波动性（干涉、衍射）外，还是**横波**——其电场振动方向垂直于传播方向，这一性质表现为偏振。偏振是横波区别于纵波的根本特征，也是研究晶体各向异性、应力分布与光通信的基础。本节点讨论自然光与线偏振光、偏振片与马吕斯定律、布儒斯特定律、双折射与波片、旋光以及散射偏振。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/optics/dispersion-absorption",
@@ -5154,7 +5154,7 @@
       "related": [],
       "link": "../knowledge/physics/optics/dispersion-absorption.md",
       "summary": "前面的节点把光当作理想的无损耗、无色散的波或光线，而真实介质中光的传播速度随波长改变（色散）、强度沿路径衰减（吸收），一部分能量还会被偏折到其他方向（散射）。这三者都来源于光与介质微观结构的相互作用。本节点从电磁波与物质响应的角度说明色散的规律、吸收定律和散射谱，是理解棱镜分光、光纤损耗、天空颜色，并过渡到激光与量子光…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/optics/laser-quantum-optics",
@@ -5175,7 +5175,7 @@
       ],
       "link": "../knowledge/physics/optics/laser-quantum-optics.md",
       "summary": "前面各节点把光描述为经典电磁波，但黑体辐射、光电效应与康普顿散射表明，光与物质的能量交换是一份一份进行的，必须引入光子。本节点从光的量子性出发，用三种辐射过程解释激光的物理基础（受激辐射、粒子数反转、谐振腔与阈值），再介绍光子统计、反聚束与纠缠光子等量子光学概念，把波动光学与量子力学连接起来。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/lagrangian-mechanics",
@@ -5196,7 +5196,7 @@
       ],
       "link": "../knowledge/physics/theoretical-mechanics/lagrangian-mechanics.md",
       "summary": "分析力学的起点。它把牛顿方程改写成用**广义坐标**表述的 Euler–Lagrange 方程，从而系统处理约束、减少自由度，并自然导出动量与能量守恒。本节点是后续变分原理、哈密顿力学、正则变换与场论的共同基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/variational-principles",
@@ -5214,7 +5214,7 @@
       "related": [],
       "link": "../knowledge/physics/theoretical-mechanics/variational-principles.md",
       "summary": "把拉格朗日力学统一到一条变分原理之下：真实轨道使作用量取驻值。它是分析力学的逻辑起点，也是后续场论中变分求场方程、Noether 定理与路径积分的思想源头。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/central-force",
@@ -5235,7 +5235,7 @@
       ],
       "link": "../knowledge/physics/theoretical-mechanics/central-force.md",
       "summary": "二体问题在质心系中归结为一个质点在中心力场中的运动。中心力场是拉格朗日力学最成功的应用：用广义坐标与守恒律即可求出轨道，并解释开普勒行星运动定律。它也是量子力学中氢原子问题的经典对应。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/hamilton-equations",
@@ -5254,7 +5254,7 @@
       "related": [],
       "link": "../knowledge/physics/theoretical-mechanics/hamilton-equations.md",
       "summary": "拉格朗日力学的等价改写：用 Legendre 变换把广义速度换成广义动量，得到坐标与动量对称的一阶方程组。它把 $2s$ 维相空间引入力学，是正则变换、哈密顿–雅可比理论、统计力学与量子力学的共同语言。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/canonical-transformations",
@@ -5273,7 +5273,7 @@
       "related": [],
       "link": "../knowledge/physics/theoretical-mechanics/canonical-transformations.md",
       "summary": "研究相空间中的坐标变换：哪些变换保持正则方程的形式不变，以及如何借助生成函数把哈密顿量化简。泊松括号给出正则方程与守恒量的统一代数表述，是通向哈密顿–雅可比理论、统计力学与量子力学的关键一步。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/rigid-body-dynamics",
@@ -5292,7 +5292,7 @@
       "related": [],
       "link": "../knowledge/physics/theoretical-mechanics/rigid-body-dynamics.md",
       "summary": "把拉格朗日/哈密顿方法用于具有有限转动自由度的刚体：用欧拉角参数化姿态，用惯量张量描述质量分布，得到质心平动、绕定点转动与自由转动的方程。它是机器人、航天器姿态动力学与陀螺仪的理论基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/small-oscillations",
@@ -5311,7 +5311,7 @@
       "related": [],
       "link": "../knowledge/physics/theoretical-mechanics/small-oscillations.md",
       "summary": "多自由度系统在稳定平衡点附近的小振动，总能化为互不耦合的谐振子之和。它把拉格朗日力学的二次型线性代数化，给出简正频率与简正模，是分子振动、晶格声子、电路与量子场论中“模式分解”的经典原型。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/theoretical-mechanics/hamilton-jacobi",
@@ -5329,7 +5329,7 @@
       "related": [],
       "link": "../knowledge/physics/theoretical-mechanics/hamilton-jacobi.md",
       "summary": "正则变换理论的终极应用：寻找一个使新哈密顿量 $K=0$ 的正则变换，把求解运动方程归结为求解一个一阶偏微分方程（Hamilton–Jacobi 方程）。它连接经典力学的“作用量”与波动方程、量子力学的 WKB 近似，也是可积系统与分析力学数值方法（作用量–角变量）的入口。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/vector-calculus",
@@ -5351,7 +5351,7 @@
       ],
       "link": "../knowledge/physics/electrodynamics/vector-calculus.md",
       "summary": "电动力学全书的数学语言。麦克斯韦方程组以散度、旋度写成微分形式，其积分形式依赖 Gauss、Stokes 定理。本节点系统整理梯度、散度、旋度、拉普拉斯算子、积分定理与 $\\delta$ 函数，为后续边值问题、波动与相对论电动力学做准备。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/electrostatic-bv",
@@ -5370,7 +5370,7 @@
       "related": [],
       "link": "../knowledge/physics/electrodynamics/electrostatic-bv.md",
       "summary": "静电学从“已知全部电荷求场”转向“给定边界条件求区域内的势”。核心是求解泊松方程/拉普拉斯方程，常用方法有镜像法、分离变量、格林函数与多极展开。它是电动力学中解边值问题的模型，也是热传导、流体等椭圆型方程的通用方法。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/magnetostatic-bv",
@@ -5388,7 +5388,7 @@
       "related": [],
       "link": "../knowledge/physics/electrodynamics/magnetostatic-bv.md",
       "summary": "静磁场的势方法与静电边值问题的对应：用磁矢势 $\\mathbf A$（或磁标势）把 $\\nabla\\cdot\\mathbf B=0$ 与 $\\nabla\\times\\mathbf B=\\mu_0\\mathbf J$ 化为泊松方程，处理磁介质边界、磁偶极与磁多极。它是理解“规范”与超导（Meissner 效应）的门口。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/electromagnetic-waves",
@@ -5410,7 +5410,7 @@
       ],
       "link": "../knowledge/physics/electrodynamics/electromagnetic-waves.md",
       "summary": "麦克斯韦方程组在无源区域的解：电磁波。它把时变电场与磁场自持耦合，导出光速、能量流与辐射压，并处理介质中的折射、色散、波导与边界问题。它上承静电/静磁边值，下接辐射、相对论与光学。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/radiation",
@@ -5429,7 +5429,7 @@
       "related": [],
       "link": "../knowledge/physics/electrodynamics/radiation.md",
       "summary": "从“给定源求场”走向“加速电荷产生的时变场如何向外辐射能量”。推迟势与偶极近似给出辐射功率、角分布与阻尼，是天线、加速器同步辐射、原子光谱线宽与量子电动力学修正的经典基础。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/relativity-em",
@@ -5448,7 +5448,7 @@
       "related": [],
       "link": "../knowledge/physics/electrodynamics/relativity-em.md",
       "summary": "麦克斯韦方程组本身就隐含狭义相对论：真空光速对所有惯性系相同，因此需重新定义时间与空间。本节点用四维矢量和张量把电动力学写成协变形式，统一电场与磁场、能量与动量，并讨论相对论粒子的运动与辐射。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/electrodynamics/field-lagrangian",
@@ -5467,7 +5467,7 @@
       "related": [],
       "link": "../knowledge/physics/electrodynamics/field-lagrangian.md",
       "summary": "把拉格朗日力学的变分原理推广到连续场，写出电磁场（及与带电物质耦合）的作用量，从对称性导出守恒律与规范结构。它是粒子物理标准模型、规范场论与格点场论的概念起点，也是理解“为什么 Maxwell 方程是这样”的框架。",
-      "exerciseCount": 3
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/wave-function",
@@ -5490,7 +5490,7 @@
       ],
       "link": "../knowledge/physics/quantum-mechanics/wave-function.md",
       "summary": "这是量子力学的第一性原理入口。经典力学用相空间中的确定轨道描述粒子，量子力学则改用复值波函数 $\\psi(\\mathbf r,t)$ 描述状态，其模方给出概率密度。本节点建立概率诠释、Schrödinger 方程与定态解法，是后续算符与表象、一维势、角动量等全部内容的出发点。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/operators",
@@ -5512,7 +5512,7 @@
       ],
       "link": "../knowledge/physics/quantum-mechanics/operators.md",
       "summary": "本节点把波函数语言提升为抽象的希尔伯特空间语言：可观测量对应厄米算符，测量结果为其本征值，对易关系决定不确定性与守恒量。它是角动量、自旋、微扰论等所有后续内容的共同基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/one-dim-potentials",
@@ -5531,7 +5531,7 @@
       "related": [],
       "link": "../knowledge/physics/quantum-mechanics/one-dim-potentials.md",
       "summary": "一维定态问题是量子力学中最基本、最可解的模型集合：无限深势阱展示能量量子化与零点能，有限深势阱展示束缚态与连续谱的过渡，简谐振子给出等间距能谱与升降算符方法，势垒穿透揭示量子隧穿。它们既是方法论训练场，也是后续近似方法与三维问题的参照。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/angular-momentum",
@@ -5550,7 +5550,7 @@
       "related": [],
       "link": "../knowledge/physics/quantum-mechanics/angular-momentum.md",
       "summary": "在球对称势中角动量守恒，角动量的量子化决定了原子光谱的骨架。本节点用代数方法求 $\\hat L^2$ 与 $\\hat L_z$ 的本征值，再解中心力场的径向方程，得到氢原子的能级、量子数与简并。它既是三维定态问题的范式，也是自旋、多电子原子和光谱选择的出发点。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/spin",
@@ -5569,7 +5569,7 @@
       "related": [],
       "link": "../knowledge/physics/quantum-mechanics/spin.md",
       "summary": "自旋是粒子内禀角动量，不能由轨道角动量解释。它解释了 Stern–Gerlach 分裂、反常 Zeeman 效应、原子精细结构与 Pauli 不相容原理。本节点建立自旋-1/2 的形式、两自旋耦合、自旋-轨道耦合与 Pauli 方程，是从单粒子量子力学走向多体与量子统计的枢纽。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/perturbation",
@@ -5588,7 +5588,7 @@
       "related": [],
       "link": "../knowledge/physics/quantum-mechanics/perturbation.md",
       "summary": "精确可解的量子体系很少，微扰论在弱微扰下系统展开，求能级与波函数的一阶、二阶修正；遇到简并时必须使用简并微扰。它是原子外场效应、精细结构、选择定则与氦原子能级等问题的标准工具，也为后续变分法、WKB 与散射近似提供铺垫。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/variational-wkb",
@@ -5606,7 +5606,7 @@
       "related": [],
       "link": "../knowledge/physics/quantum-mechanics/variational-wkb.md",
       "summary": "微扰论要求小参数，很多实际问题并不满足。变分法从能量泛函的驻值性质出发给出基态能量的上界，适合试波函数；WKB 近似在 $\\hbar$ 小（或德布罗意波长随位置缓慢变化）时把波函数写成相位与振幅的准经典形式，适合半经典势阱与隧穿。两者分别是“全局估计”和“局部准经典展开”的代表方法，也是理解量子-经典对应的入口。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/scattering",
@@ -5625,7 +5625,7 @@
       "related": [],
       "link": "../knowledge/physics/quantum-mechanics/scattering.md",
       "summary": "散射实验是探测微观相互作用最直接的途径。散射理论把远场波函数分解为入射平面波与出射球面波，用散射振幅与截面刻画相互作用；分波法处理球对称短程势，玻恩近似处理弱势，光学定理联系前向振幅与总截面。它是理解 Rutherford 散射、核散射、电子-原子散射以及粒子物理散射振幅的入门框架，也是将量子力学与实验观测联系起来的关…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/quantum-mechanics/identical-particles",
@@ -5646,7 +5646,7 @@
       ],
       "link": "../knowledge/physics/quantum-mechanics/identical-particles.md",
       "summary": "微观粒子不可分辨，这要求多粒子波函数在交换任意两个全同粒子时只差一个常数相位。交换算符平方为恒等，故本征值只能是 $\\pm1$：费米子取反对称，玻色子取对称，自旋统计定理把这一对称性与粒子的自旋联系起来。本节点把不可分辨性、Pauli 不相容原理、Slater 行列式与交换能讲清楚，并用氢分子和氦原子为例说明交换效应对…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/thermo-laws",
@@ -5665,7 +5665,7 @@
       "related": [],
       "link": "../knowledge/physics/statistical-mechanics/thermo-laws.md",
       "summary": "热力学与统计物理从热力学定律出发建立宏观描述，再用微观统计解释这些定律。本节点把三条定律写成可用的微分形式，引入基本方程 $dU=TdS-pdV+\\mu dN$、广延量与强度量、Euler 关系与 Gibbs–Duhem 关系，并说明热容、绝热过程与熵的判据。它是后续引入热力学势、相平衡与统计系综的出发点，也连接热学课…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/thermo-potentials",
@@ -5684,7 +5684,7 @@
       "related": [],
       "link": "../knowledge/physics/statistical-mechanics/thermo-potentials.md",
       "summary": "内能的自然变量是 $(S,V,N)$；实验中常固定的是 $(T,V,N)$ 或 $(T,p,N)$。Legendre 变换给出焓 $H$、Helmholtz 自由能 $F$、Gibbs 自由能 $G$ 与巨势 $\\Omega$，它们分别是不同约束下的热力学势，平衡判据与稳定性条件都归结为相应势的极小。Maxwell 关…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/phase-equilibrium",
@@ -5704,7 +5704,7 @@
       ],
       "link": "../knowledge/physics/statistical-mechanics/phase-equilibrium.md",
       "summary": "多相共存是热力学最直观的现象：冰-水、液-气、气-液-超临界。相平衡条件由化学势相等给出，相律限制自由度，Clausius–Clapeyron 方程给出相界斜率，van der Waals 方程与 Maxwell 构造展示气-液转变是连续与不连续的交界。它把热力学势、稳定性与统计模型联系起来，是后续临界现象与标度律的入…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/statistical-foundations",
@@ -5725,7 +5725,7 @@
       ],
       "link": "../knowledge/physics/statistical-mechanics/statistical-foundations.md",
       "summary": "统计物理从微观力学过渡到宏观热力学。基本假设是：对孤立平衡系统，所有可达微观态等概率。由此定义微正则系综，得到 $S=k_B\\ln\\Omega$、温度与压强的统计定义，并说明为什么宏观系统会自发走向熵最大。本节点建立系综语言，是正则、巨正则与量子统计的起点，也澄清“概率”“系综”“时间平均”之间的关系。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/canonical-grand",
@@ -5746,7 +5746,7 @@
       ],
       "link": "../knowledge/physics/statistical-mechanics/canonical-grand.md",
       "summary": "微正则系综把能量、体积、粒子数全部固定，但真实的实验体系几乎总是与热库或粒子源接触。本节点先引入只固定 $T,V,N$ 的正则系综，再引入同时允许粒子数涨落的巨正则系综，推导配分函数与热力学量的统计表达式，并用涨落公式解释为什么宏观世界里能量、粒子数看起来是确定的。它是微正则系综与量子统计、相变理论之间的桥梁，也是“用…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/quantum-statistics",
@@ -5764,7 +5764,7 @@
       "related": [],
       "link": "../knowledge/physics/statistical-mechanics/quantum-statistics.md",
       "summary": "经典 Maxwell–Boltzmann 统计把粒子当作可分辨的，在低温、高密度或轻粒子体系（如金属电子气、光子气体、液氦）中彻底失效。本节点把全同粒子的不可分辨性纳入统计，从巨正则系综导出玻色–爱因斯坦（Bose–Einstein）与费米–狄拉克（Fermi–Dirac）分布，处理态密度、费米能、简并压、黑体辐射与玻…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/phase-transitions-critical",
@@ -5783,7 +5783,7 @@
       "related": [],
       "link": "../knowledge/physics/statistical-mechanics/phase-transitions-critical.md",
       "summary": "相平衡节点处理的是两相共存、潜热与平均场状态方程；本节点转向连续相变：当温度穿过临界点 $T_c$ 时，序参量连续变为零，而响应函数和关联长度发散。我们将定义序参量与临界指数，学习 Landau 平均场理论及其失效条件，用 Ising 模型和重整化群说明为什么临界指数只依赖对称性与空间维度。这是统计物理中“涨落与普适性…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/statistical-mechanics/kinetic-non-equilibrium",
@@ -5802,7 +5802,7 @@
       "related": [],
       "link": "../knowledge/physics/statistical-mechanics/kinetic-non-equilibrium.md",
       "summary": "前面节点讨论平衡态。本节点建立描述输运、弛豫与不可逆过程的基本语言：分布函数与 Boltzmann 输运方程、H 定理与分子混沌、弛豫时间近似下的输运系数、线性响应与涨落–耗散定理，以及局域平衡与 Onsager 倒易关系；同时说明近平衡理论的适用边界。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "physics/atomic-physics/early-quantum",
@@ -7784,7 +7784,7 @@
       ],
       "link": "../knowledge/chemistry/inorganic/atomic-structure.md",
       "summary": "这是无机化学的起点：把量子力学关于原子中电子运动的基本结论（能级、轨道、自旋）落实到多电子原子的电子排布上，再由排布解释元素性质的周期递变。后面分子结构、晶体结构和元素化学的许多规律，都要回到本节的有效核电荷与能级思想。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/molecular-structure",
@@ -7805,7 +7805,7 @@
       ],
       "link": "../knowledge/chemistry/inorganic/molecular-structure.md",
       "summary": "从原子的量子化能级走向原子之间如何成键：离子键、共价键、金属键的物理本质，Lewis 结构与 VSEPR 预测几何，价键理论（VBT）与分子轨道理论（MOT）解释键级、磁性与光谱，分子间作用力解释熔沸点、溶解性与生物大分子构象。它是理解元素化学与有机化学的结构基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/crystal-structure",
@@ -7824,7 +7824,7 @@
       "related": [],
       "link": "../knowledge/chemistry/inorganic/crystal-structure.md",
       "summary": "分子结构讨论的是孤立分子的成键；本节讨论原子/离子/分子在晶体中的长程有序排列如何决定固体的物理化学性质。它承接化学键，也是理解金属、离子化合物、原子晶体和材料化学（半导体、超导、缺陷）的桥梁。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/acids-bases",
@@ -7843,7 +7843,7 @@
       "related": [],
       "link": "../knowledge/chemistry/inorganic/acids-bases.md",
       "summary": "本节是溶液化学的核心：用水溶液中的质子转移与难溶盐溶解—沉淀平衡，把无机反应从\"方程式\"变成可定量计算、可预测方向的体系。它为氧化还原（能斯特方程中的 $H^+$、配合物稳定常数中的质子化竞争）和元素化学中的溶解性规律提供工具。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/redox",
@@ -7864,7 +7864,7 @@
       ],
       "link": "../knowledge/chemistry/inorganic/redox.md",
       "summary": "把电子转移反应与热力学、平衡联系起来：氧化数、电子转移方向的判断、电池电动势与自由能、Nernst 方程、元素电势图。它是元素化学中判断反应能否进行、产物是什么的核心工具，也是后续物理化学电化学章节的入口。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/coordination",
@@ -7883,7 +7883,7 @@
       "related": [],
       "link": "../knowledge/chemistry/inorganic/coordination.md",
       "summary": "配位化合物（配合物）是无机化学与生物化学、材料化学交叉最多的部分。本节从组成、命名与构型出发，用价键理论、晶体场理论解释配合物的颜色、磁性与稳定性，为氧化还原（借助配位改变电势）、元素化学（过渡金属配合物）和生物无机（血红素、钴胺素等）奠基。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/main-group-elements",
@@ -7902,7 +7902,7 @@
       "related": [],
       "link": "../knowledge/chemistry/inorganic/main-group-elements.md",
       "summary": "把原子结构、分子结构、酸碱与 redox 原理用于 s 区和 p 区元素：单质的制备与性质、重要化合物的结构/反应规律、以及周期递变。这是元素化学的主体，也为分析化学（定性/定量检验）与材料化学打底。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/transition-metals",
@@ -7921,7 +7921,7 @@
       "related": [],
       "link": "../knowledge/chemistry/inorganic/transition-metals.md",
       "summary": "d 区与 ds 区元素（Sc–Zn、Y–Cd、La–Hg）的化学：多变氧化态、配位倾向强、颜色与磁性来自未充满 d 轨道。本节把配位场、电极电势、酸碱性与元素化学结合起来，是材料、催化与生物无机（Fe、Co、Cu、Zn）的共同基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/inorganic/nuclear-bioinorganic",
@@ -7940,7 +7940,7 @@
       "related": [],
       "link": "../knowledge/chemistry/inorganic/nuclear-bioinorganic.md",
       "summary": "无机化学的两个延伸方向：一端是原子核层面的变化（放射性、核反应、核能），另一端是生命体系中的金属元素（金属酶、载氧蛋白、离子通道、生物矿化与金属毒理）。前者建立在原子结构与核稳定性基础上，后者把配位化学、氧化还原与元素化学用到生物大分子，是化学与生物学交叉的窗口。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/alkanes-stereochemistry",
@@ -7959,7 +7959,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/alkanes-stereochemistry.md",
       "summary": "有机化学从碳氢化合物的骨架开始。烷烃只含 C–C 与 C–H 单键（均为 σ 键），是理解杂化、构象、自由基反应与立体化学的起点；立体化学的构象/构型、手性、R/S 等概念则贯穿后面每一章（烯烃顺反、亲核取代的构型翻转、糖的 D/L 等）。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/alkenes-alkynes",
@@ -7978,7 +7978,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/alkenes-alkynes.md",
       "summary": "不饱和烃是有机化学中最基本的反应官能团：C=C 与 C≡C 的 π 键富电子、易发生亲电加成，也是氧化、聚合、加氢的位点。理解烯烃/炔烃的立体电子效应（顺反、马氏规则、反马氏加成）是后续芳烃、卤代烃、羰基化学的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/aromatic-hydrocarbons",
@@ -7997,7 +7997,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/aromatic-hydrocarbons.md",
       "summary": "苯及其同系物代表一类特殊的稳定 π 体系：芳香性（离域能、Hückel 规则）解释了苯为何发生亲电取代而非加成；亲电取代的定位效应则是合成芳香化合物的核心策略。本节上承不饱和烃，下启卤代芳烃、酚、胺、重氮盐与周环反应。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/haloalkanes",
@@ -8016,7 +8016,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/haloalkanes.md",
       "summary": "卤代烃（haloalkane）以 C–X 键为官能团，是合成上\"可更换的官能团\"：可由烷烃卤代、烯烃加成或醇转化制得，再经亲核取代或消除转化为醇、醚、胺、腈、炔与烯烃。本节点上承烷烃的构象与自由基化学，下启醇、胺与羰基化合物，核心是 SN1/SN2、E1/E2 的机理、立体化学、活性次序与条件选择。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/alcohols-phenols-ethers",
@@ -8035,7 +8035,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/alcohols-phenols-ethers.md",
       "summary": "醇、酚与醚都含 C–O 键，但氧所连基团不同：醇为 R–OH、酚为 Ar–OH、醚为 R–O–R′。三者共同构成含氧官能团的主线：醇可经取代、脱水、氧化转变为卤代烃、烯烃、羰基化合物；酚以苯环与羟基的共轭为特征，显酸性并易发生芳环亲电取代；醚主要作为溶剂与合成中间体，环氧醚的开环是构建醇的重要方法。本节点承接卤代烃的亲…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/carbonyl-compounds",
@@ -8055,7 +8055,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/carbonyl-compounds.md",
       "summary": "羰基（C=O）是有机化学中最重要的极性官能团：醛、酮以亲核加成为主，羧酸及其衍生物以亲核酰基取代为主。羰基的极性、α-H 的酸性、烯醇化、缩合与氧化还原构成了合成化学的核心工具箱。本节点承接醇的氧化与卤代烃的取代，向胺、糖、氨基酸与波谱分析延伸。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/amines",
@@ -8074,7 +8074,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/amines.md",
       "summary": "胺是氨的烃基衍生物，是最重要的含氮有机化合物：氨基酸、蛋白质、生物碱、药物中普遍存在氨基；芳香胺与重氮盐是引入卤素、羟基、氰基等官能团的重要枢纽，也是偶氮染料的基础。本节点承接羰基的还原胺化与酰胺化学，下启氨基酸、糖胺、杂环与生物大分子。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/spectroscopy",
@@ -8096,7 +8096,7 @@
       ],
       "link": "../knowledge/chemistry/organic/spectroscopy.md",
       "summary": "有机波谱学是用物理方法确定有机分子结构的核心工具：红外光谱（IR）识别官能团，核磁共振（NMR）给出氢/碳骨架与相对位置，质谱（MS）给出分子量与碎片信息，紫外-可见光谱（UV-Vis）反映共轭体系。本节点把前面各章的官能团知识与谱图特征联系起来，是结构推测、反应鉴定与实验表征的综合应用，需与卤代烃、醇、羰基、胺与芳烃…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/pericyclic-reactions",
@@ -8115,7 +8115,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/pericyclic-reactions.md",
       "summary": "周环反应（pericyclic reaction）是在环状过渡态中协同完成的反应：成键与断键同时进行、无中间体、受轨道对称性守恒支配。它统一解释了为什么某些环化/重排只能在加热或光照之一条件下发生。本节点上承共轭二烯与芳烃的电子结构，是分子轨道理论在前线轨道与 Woodward–Hoffmann 规则层面的应用，与 D…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/organic/biomolecules",
@@ -8134,7 +8134,7 @@
       "related": [],
       "link": "../knowledge/chemistry/organic/biomolecules.md",
       "summary": "生物大分子（糖、蛋白质、核酸）是前面官能团化学的自然延伸：糖是含羰基的多羟基化合物，氨基酸兼有羧酸与胺，蛋白质由肽键（酰胺键）连接，核酸由磷酸二酯键连接。本节点用羰基加成、缩合、氧化还原、酸碱与立体化学等原理解释生物分子的结构与性质，是课程的综合与出口，也衔接生物化学。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/error-data",
@@ -8153,7 +8153,7 @@
       "related": [],
       "link": "../knowledge/chemistry/analytical/error-data.md",
       "summary": "误差分析与数据处理是分析化学的\"度量衡\"：它回答\"一个测量结果能信到什么程度\"。后续的滴定、重量、电化学、光谱、色谱各章都依赖由此建立的准确度、精密度、有效数字、显著性检验与校准曲线概念；它也是把化学测量变成可判断、可比较的定量结论的工具。前置的概率统计知识（期望、方差）在这里落实为具体的实验数据处理规则。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/acid-base-titration",
@@ -8172,7 +8172,7 @@
       "related": [],
       "link": "../knowledge/chemistry/analytical/acid-base-titration.md",
       "summary": "酸碱滴定是容量分析（titrimetric analysis）的入门范式，把酸碱平衡、缓冲溶液与指示剂变色原理用于定量测定。它确立了滴定分析的共同框架——标准溶液、化学计量点、终点、指示剂选择与终点误差——后续配位、氧化还原、沉淀滴定沿用同一套逻辑。它是衔接无机化学酸碱理论与分析化学定量方法的桥梁。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/complex-redox-precipitation-titration",
@@ -8193,7 +8193,7 @@
       ],
       "link": "../knowledge/chemistry/analytical/complex-redox-precipitation-titration.md",
       "summary": "这是容量分析中除酸碱滴定外的三大平衡类型。配位滴定以 EDTA 与金属离子的螯合平衡为核心，氧化还原滴定以能斯特方程和电子转移条件为核心，沉淀滴定以溶度积与分步沉淀为核心。它们共享\"定量反应 + 指示终点\"的滴定框架，但必须针对各自平衡设计条件（酸度、配体、介质、指示剂），是前面平衡理论与后续电化学、重量分析的连接点。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/gravimetric",
@@ -8212,7 +8212,7 @@
       "related": [],
       "link": "../knowledge/chemistry/analytical/gravimetric.md",
       "summary": "重量分析（gravimetric analysis）是经典定量方法中准确度最高的一类：通过沉淀、挥发或电解等操作把待测组分转化为组成确定的物质，再称其质量。它是沉淀平衡（溶度积）与晶体/无定形沉淀行为的集中应用，也是理解\"化学计量关系换算因子\"和分离效率的范本。相比容量分析，它不依赖标准溶液，但操作周期长、对沉淀条件要…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/electroanalytical",
@@ -8232,7 +8232,7 @@
       "related": [],
       "link": "../knowledge/chemistry/analytical/electroanalytical.md",
       "summary": "电化学分析（electrochemical analysis）把溶液的电化学性质（电位、电流、电导、电量）与待测物浓度关联起来，是把热力学、电极动力学转化为分析信号的桥梁。它承接氧化还原与电极电势，向下连接仪器分析中的电位滴定、pH 测定、离子选择性电极、伏安法和电导分析，核心是能斯特方程与电极过程的控制条件。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/optical-analysis",
@@ -8252,7 +8252,7 @@
       "related": [],
       "link": "../knowledge/chemistry/analytical/optical-analysis.md",
       "summary": "光谱分析（optical/spectroscopic analysis）利用物质与电磁辐射相互作用产生的吸收、发射或散射信号进行定性与定量。它承接原子结构（能级、跃迁）与分子轨道概念，是仪器分析的主干：紫外-可见吸收光度法、原子吸收光谱、原子发射光谱、荧光/磷光以及红外光谱都在此框架下。核心定量关系是朗伯-比尔定律，核…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/chromatography-mass",
@@ -8274,7 +8274,7 @@
       ],
       "link": "../knowledge/chemistry/analytical/chromatography-mass.md",
       "summary": "色谱与质谱是现代分离分析与结构鉴定的核心工具。色谱解决\"复杂混合物如何分开并定量\"，质谱解决\"是什么、有多大、有多少\"的结构信息问题。二者联用（GC-MS、LC-MS）把分离与鉴定合为一体，是环境、药物、代谢组学、食品安全等领域的标准手段。本章建立塔板理论、速率理论与质谱离子化/碎裂的基本框架，并区别于前面的滴定与光谱…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/analytical/sample-prep",
@@ -8294,7 +8294,7 @@
       "related": [],
       "link": "../knowledge/chemistry/analytical/sample-prep.md",
       "summary": "样品前处理（sample preparation）决定分析能否进行以及结果是否可靠：要把待测物从复杂基体中释放、除去干扰、浓缩至检出限以上并保持形态。它是萃取、沉淀、色谱等分离平衡原理的综合应用，也是痕量与环境/食品/生物样品分析的关键。核心流程：**代表性取样 → 消解/提取 → 分离净化 → 富集 → 适配测定**…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/thermo-first",
@@ -8313,7 +8313,7 @@
       "related": [],
       "link": "../knowledge/chemistry/physical-chem/thermo-first.md",
       "summary": "热力学第一定律是化学热力学的能量记账基础：它把大学物理中的功、热与能量守恒改写成适合化学反应的 $\\Delta U$、$\\Delta H$ 计算。本节点承接物理热学，又为第二定律、化学平衡、相平衡和电化学中的自由能计算提供焓、热容与热化学数据。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/thermo-second",
@@ -8334,7 +8334,7 @@
       ],
       "link": "../knowledge/chemistry/physical-chem/thermo-second.md",
       "summary": "第一定律只保证能量守恒，不能判断过程能否自发、进行到哪里停止。第二定律引入熵与吉布斯函数，给出\"方向与限度\"的判据；它是化学平衡、相平衡、电化学和统计热力学的共同根基。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/solution-thermo",
@@ -8353,7 +8353,7 @@
       "related": [],
       "link": "../knowledge/chemistry/physical-chem/solution-thermo.md",
       "summary": "前两章讨论组成固定的体系；实际体系多是多组分且组成可变。本章引入偏摩尔量与化学势，给出描述溶液、相平衡和化学平衡的统一语言；理想溶液、稀溶液、活度与依数性是后续相图和平衡计算的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/chemical-equilibrium",
@@ -8374,7 +8374,7 @@
       ],
       "link": "../knowledge/chemistry/physical-chem/chemical-equilibrium.md",
       "summary": "用化学势与吉布斯能定量刻画可逆反应的方向与限度：标准平衡常数、范特霍夫等温式、温度依赖与平衡组成计算。它是无机、分析中酸碱、沉淀、配位平衡，以及化工合成条件选择的热力学依据。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/phase-equilibrium",
@@ -8393,7 +8393,7 @@
       "related": [],
       "link": "../knowledge/chemistry/physical-chem/phase-equilibrium.md",
       "summary": "研究多相体系在温度、压力、组成变化时的平衡规律与相变过程。通过相律、相图和杠杆规则确定相数、自由度与各相组成，是蒸馏、结晶、萃取等分离提纯和材料相变分析的理论基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/electrochemistry",
@@ -8412,7 +8412,7 @@
       "related": [],
       "link": "../knowledge/chemistry/physical-chem/electrochemistry.md",
       "summary": "把氧化还原反应的电能转化与热力学、平衡联系起来：电解质溶液的电导，可逆电池、电极电势、Nernst 方程与电化学热力学；它是无机氧化还原判断、电解工业、化学电源和金属腐蚀防护的理论支柱，也为电极动力学埋下伏笔。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/surface-colloid",
@@ -8431,7 +8431,7 @@
       "related": [],
       "link": "../knowledge/chemistry/physical-chem/surface-colloid.md",
       "summary": "热力学在界面上的延伸：研究界面薄层的特殊性质与高度分散体系的稳定性，包括表面张力、弯曲液面、吸附、润湿、表面活性剂、溶胶与胶团结构。它是多相催化、纳米材料、洗涤乳化、气溶胶等问题的共同基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/kinetics",
@@ -8452,7 +8452,7 @@
       ],
       "link": "../knowledge/chemistry/physical-chem/kinetics.md",
       "summary": "热力学只回答\"能否发生、进行到何种程度\"，动力学回答\"多快、经过什么步骤\"。本章建立速率方程、反应级数、Arrhenius 方程与复杂反应的近似处理方法，是催化、电极过程与生化反应分析的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/catalysis",
@@ -8471,7 +8471,7 @@
       "related": [],
       "link": "../knowledge/chemistry/physical-chem/catalysis.md",
       "summary": "在速率方程与速率理论的基础上，讨论催化剂如何改变反应路径、降低活化能而不改变平衡；涵盖均相、多相与酶催化，以及碰撞理论、过渡态理论对活化能的微观解释。它是合成氨、石油裂化、汽车尾气处理等实际过程的理论基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/physical-chem/quantum-statistical-chem",
@@ -8492,7 +8492,7 @@
       ],
       "link": "../knowledge/chemistry/physical-chem/quantum-statistical-chem.md",
       "summary": "从微观角度解释宏观热力学量与化学反应性：量子化学给出分子能级与波函数，统计热力学把分子能级分布与 $U$、$S$、$G$、$K$ 联系起来。它是理解化学键、光谱、速率理论指前因子和反应平衡的微观基础，连接物理化学与结构化学。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "chemistry/general-chemistry/matter-measurement",
@@ -10225,7 +10225,7 @@
       ],
       "link": "../knowledge/cs/computer-organization/overview.md",
       "summary": "本章是计算机组成原理的绪论，回答三个问题：计算机由哪些部件组成、程序如何在这些部件上执行、如何用统一的口径衡量计算机的快慢。后续的存储系统、指令系统、CPU 与流水线各章都可以看成在“冯·诺依曼结构 + 性能公式”这两个框架下的展开；性能指标（CPI、时钟周期、执行时间）会贯穿全课程，用于比较改进前后的收益。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/data-representation",
@@ -10244,7 +10244,7 @@
       "related": [],
       "link": "../knowledge/cs/computer-organization/data-representation.md",
       "summary": "计算机内部一切数据都以二进制编码存放，本章解决“数据如何表示”和“运算如何正确进行”两个基础问题。它是后续指令系统（立即数、寄存器位数）、存储系统（地址与容量单位）、数据通路（ALU 与标志位）乃至浮点流水线的共同前提；没有补码与 IEEE 754 的概念，就无法理解溢出、精度与舍入。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/memory-system",
@@ -10263,7 +10263,7 @@
       "related": [],
       "link": "../knowledge/cs/computer-organization/memory-system.md",
       "summary": "存储器是计算机的“仓库”，也是现代处理器性能的主要瓶颈。本章从存储层次结构出发，说明为何要引入 Cache，掌握 Cache 的映射方式、替换算法、写策略与性能计算，并了解虚存与磁盘的基本概念。它是理解 CPU 数据通路访存阶段、后续流水线停顿以及多核缓存一致性的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/instruction-set",
@@ -10282,7 +10282,7 @@
       "related": [],
       "link": "../knowledge/cs/computer-organization/instruction-set.md",
       "summary": "指令系统（Instruction Set Architecture，ISA）是软件与硬件之间的契约：编译器按它生成机器码，硬件按它实现取指、译码与执行。本章规定指令的格式、寻址方式与指令类型，并比较 RISC 与 CISC 两种设计取向。它承接数据表示（操作数如何编码），又直接支撑数据通路、控制器与流水线的设计。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/cpu-datapath",
@@ -10301,7 +10301,7 @@
       "related": [],
       "link": "../knowledge/cs/computer-organization/cpu-datapath.md",
       "summary": "指令系统规定了“做什么”，数据通路与控制器要回答“由哪些部件、按什么时序、发出哪些控制信号去做”。本章把指令执行拆成取指、译码、执行、访存、写回等阶段，给出寄存器传输级（RTL）的描述，比较硬布线控制器与微程序控制器的实现方式。它是理解后续流水线各阶段如何划分、冒险为何产生的直接基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/pipeline",
@@ -10322,7 +10322,7 @@
       ],
       "link": "../knowledge/cs/computer-organization/pipeline.md",
       "summary": "流水线是提高 CPU 吞吐率的核心技术：把一条指令的执行拆成多个阶段，让不同指令在不同阶段重叠执行。本章讨论流水线的性能度量、三类冒险及其处理，并进一步介绍超标量、乱序执行、分支预测等指令级并行（ILP）技术。它建立在数据通路的阶段划分之上，又是理解多核与并行体系结构的前置知识。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/bus-io",
@@ -10343,7 +10343,7 @@
       ],
       "link": "../knowledge/cs/computer-organization/bus-io.md",
       "summary": "CPU 与存储器、外设之间的信息交换要通过总线，而外设的速度、格式与 CPU 差别巨大，必须由 I/O 接口与 I/O 控制方式加以协调。本章介绍总线的分类、性能指标、仲裁与定时，以及程序查询、中断、DMA 三种 I/O 方式的工作过程，并了解磁盘等外存的基本指标。它是理解计算机系统整体协作与后续多处理器互连网络的基础…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/computer-organization/multiprocessor",
@@ -10362,7 +10362,7 @@
       "related": [],
       "link": "../knowledge/cs/computer-organization/multiprocessor.md",
       "summary": "单核性能的提升受功耗与指令级并行上限的制约，计算机体系结构由此走向多核与并行计算。本章介绍并行体系结构的分类、共享存储与消息传递模型、多核处理器的缓存一致性问题、存储一致性模型与互连网络，并回顾 Amdahl 与 Gustafson 定律对并行收益的不同刻画。它把前面 CPU、Cache、总线与流水线的知识综合到一个多…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/complexity",
@@ -10384,7 +10384,7 @@
       ],
       "link": "../knowledge/cs/data-structures/complexity.md",
       "summary": "复杂度分析是数据结构与算法课程的语言基础：它回答\"这个算法在输入规模增大时，代价按什么规律增长、能否接受\"。本节用渐进记号比较函数的增长，用递归式与主定理分析递归算法，用均摊分析解释动态数组等\"偶尔昂贵、长期便宜\"的操作。后续线性表、树、图、查找、排序各节的复杂度结论都以本节为工具；其数学基础是数列极限（参见 `mat…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/linear-lists",
@@ -10403,7 +10403,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/linear-lists.md",
       "summary": "线性表是课程中第一个、也是最基础的数据结构。它把\"元素排成一列\"这一常见需求抽象出来，讨论两种基本存储方式——顺序存储（顺序表）与链式存储（链表），以及由它们组合出的双向、循环、静态链表。后续的栈、队列是操作受限的线性表，树的孩子兄弟表示、图的邻接表也以链表为构件。本节的核心是：理解\"逻辑结构相同、物理存储不同\"如何导…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/stacks-queues",
@@ -10422,7 +10422,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/stacks-queues.md",
       "summary": "栈与队列都是**操作受限的线性表**：栈只允许在一端插入和删除（后进先出，LIFO），队列只允许在一端插入、另一端删除（先进先出，FIFO）。它们的操作更少，却因此更专用、更高效，也更容易保证正确性。栈是函数调用、递归、括号匹配、表达式求值、深度优先搜索的实现基础；队列是层次遍历、广度优先搜索、缓冲区、调度算法的实现基…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/trees",
@@ -10442,7 +10442,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/trees.md",
       "summary": "树是一种**层次结构**（一对多）的非线性数据结构，用来表示目录、组织结构、表达式、家族关系等具有层级或分支的对象。二叉树是树的特例与\"标准形\"：任何树或森林都能用孩子兄弟表示法转成二叉树，因此二叉树的存储与遍历技术是树结构的总入口。本节的概念是后续二叉排序树、平衡树、堆、哈夫曼编码以及图论中生成树的基础；遍历序列与重…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/heaps",
@@ -10461,7 +10461,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/heaps.md",
       "summary": "优先队列不是按\"先进先出\"而是按**优先级**出队的数据结构：每次取出当前优先级最高（或最低）的元素。它是操作系统调度、事件模拟、Dijkstra 最短路径、哈夫曼编码、Top-k 问题等算法的核心工具。数组、有序数组、堆都可以实现优先队列，但只有堆能同时做到插入与删除最值均为 $O(\\log n)$、取最值为 $O(…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/graphs",
@@ -10483,7 +10483,7 @@
       ],
       "link": "../knowledge/cs/data-structures/graphs.md",
       "summary": "图（graph）用顶点（vertex）和边（edge）描述\"多对多\"的关系：社交网络、道路网、任务依赖、计算机网络拓扑都是图。它是线性表与树的推广——线性表是\"每个结点至多一个前驱、一个后继\"，树是\"每个结点至多一个前驱、多个后继且无环\"，图则任意两点间都可能有边。本节先建立图的存储与遍历这套基础设施，再讨论三类经典问…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/searching",
@@ -10502,7 +10502,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/searching.md",
       "summary": "查找（search）是在数据集合中按关键字找到目标记录的过程，衡量查找算法好坏的主要指标是**平均查找长度（ASL, average search length）**。前面几章的数据结构多按\"存储方便\"组织，本节则面向\"查找快\"来组织数据：从最简单的顺序查找、折半查找，到动态查找表所需的二叉排序树，再到为了克服 BST…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/hash",
@@ -10521,7 +10521,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/hash.md",
       "summary": "前面几节的查找都建立在\"比较关键字\"的基础上，折半查找最高也只能做到 $O(\\log n)$。散列（hashing，也称哈希）换了一条思路：**不比较，而是用散列函数直接把关键字映射到表中的位置**，理想情况下一次定位，平均查找时间为 $O(1)$。这是\"以空间换时间\"的典型，也是字典、集合、缓存、数据库索引、去重与布…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/sorting",
@@ -10541,7 +10541,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/sorting.md",
       "summary": "排序（sorting）是把记录按关键字递增或递减重新排列的过程。它既是独立的操作，也是大量算法的前置步骤：折半查找要求有序、Kruskal 要先按边权排序、许多贪心与分治算法都依赖排序。排序算法种类繁多，但分析框架统一：看时间复杂度（最好/平均/最坏）、额外空间、**稳定性**以及适用条件。本节按\"插入、交换、选择、归…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/data-structures/advanced-structures",
@@ -10560,7 +10560,7 @@
       "related": [],
       "link": "../knowledge/cs/data-structures/advanced-structures.md",
       "summary": "前面各节的数据结构大多面向单一、静态的操作：数组随机访问、链表插入删除、树形查找、散列等值查找。实际算法与工程中还常需要一些\"组合能力\"：动态维护元素之间的连通关系（并查集）、按前缀批量检索字符串（Trie）、在序列上做区间查询与修改（线段树、树状数组），以及概率平衡的有序表（跳表）和可合并的堆。这些结构往往用树或森林…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/architecture",
@@ -10582,7 +10582,7 @@
       ],
       "link": "../knowledge/cs/networks/architecture.md",
       "summary": "本节点是计算机网络的起点，回答“复杂网络通信为什么以及如何被拆成若干层来设计”。它建立的分层、协议、服务、封装等概念贯穿物理层到应用层的全部后续节点，也是理解 OSI 参考模型与 TCP/IP 协议族对应关系的总纲。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/physical-layer",
@@ -10602,7 +10602,7 @@
       "related": [],
       "link": "../knowledge/cs/networks/physical-layer.md",
       "summary": "物理层是计算机网络的最底层，负责在传输介质上透明地传送比特流，为数据链路层提供比特级服务。它不关心比特的含义，只解决“0 和 1 如何变成信号、在介质上能传多远、多快、多可靠”的问题。本节点与信号、信道容量等概念直接相关，也是理解链路层帧、带宽与时延的物理基础。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/data-link-layer",
@@ -10621,7 +10621,7 @@
       "related": [],
       "link": "../knowledge/cs/networks/data-link-layer.md",
       "summary": "数据链路层位于物理层之上、网络层之下，解决**相邻节点**之间如何可靠、有序地传送帧。它把物理层“可能出错的比特流”变成网络层可用的“帧”，包括封装成帧、透明传输、差错检测、流量控制和介质访问控制。理解它是理解以太网、交换机和局域网的前提，也是网络层“逐跳转发”的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/network-layer",
@@ -10643,7 +10643,7 @@
       ],
       "link": "../knowledge/cs/networks/network-layer.md",
       "summary": "网络层负责把分组从源主机经多个网络交付到目的主机，核心是**分组转发**（逐跳依据转发表）与**路由选择**（构建转发表）。它对上为传输层屏蔽网络拓扑与异构性，对下依赖数据链路层的逐跳传输。它是整个 TCP/IP 体系的核心层，IP 地址、子网划分、CIDR、ARP、ICMP 与路由协议都属于本层。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/transport-layer",
@@ -10663,7 +10663,7 @@
       "related": [],
       "link": "../knowledge/cs/networks/transport-layer.md",
       "summary": "传输层为**应用进程**提供端到端的通信服务，是协议栈中真正端到端的层次。它向上通过端口复用与分用进程，向下利用网络层的分组传输服务。核心是 TCP 与 UDP 两套协议：UDP 简单无连接，TCP 面向连接、可靠，并具有流量控制与拥塞控制。本节点是后续应用层与网络安全的基础。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/application-layer",
@@ -10683,7 +10683,7 @@
       "related": [],
       "link": "../knowledge/cs/networks/application-layer.md",
       "summary": "应用层直接为用户的网络应用提供协议支持，位于协议栈最顶层。它构建在传输层（TCP/UDP）之上，由具体应用协议组成，包括域名系统 DNS、超文本传输协议 HTTP、文件传送协议 FTP、电子邮件协议 SMTP/POP3/IMAP 等。核心问题是：如何把分布式应用的需求映射到网络服务上。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/networks/network-security",
@@ -10703,7 +10703,7 @@
       "related": [],
       "link": "../knowledge/cs/networks/network-security.md",
       "summary": "网络安全基础位于课程末段，讨论网络与通信中的机密性、完整性与身份认证问题，是对物理层到应用层各协议的安全补充。它以上层的协议（TCP/IP、HTTP、DNS）和底层的密码学为工具，重点回答：通信为什么会被攻击、怎样加密和认证、TLS 如何保护 HTTP、防火墙与入侵检测如何部署。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/overview",
@@ -10722,7 +10722,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/overview.md",
       "summary": "本节点是操作系统课程的总体入口，回答“操作系统是什么、为什么需要它、它由哪些部件构成、应用程序如何请求它服务”这四个问题。它上承计算机组成原理的硬件视角，下启进程、内存、文件与 I/O 各章：后面所有的抽象（进程、地址空间、文件）都建立在“把硬件资源虚拟化并向用户程序提供受控接口”这一基本思想上。",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/processes",
@@ -10741,7 +10741,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/processes.md",
       "summary": "本节点是并发程序设计的基础：在操作系统已经把硬件抽象为“可调用服务”之后，进一步把“正在运行的程序”抽象为可管理、可调度、可通信的实体。进程解决程序并发执行的资源分配与隔离问题，线程解决进程内部轻量并发与调度效率问题，进程间通信（IPC）解决彼此隔离的进程如何交换数据。它为后续的处理机调度、同步互斥、内存管理以及虚拟化…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/scheduling",
@@ -10762,7 +10762,7 @@
       ],
       "link": "../knowledge/cs/operating-systems/scheduling.md",
       "summary": "本节点回答“CPU 该给哪个就绪进程、给多久”的问题，是进程管理的核心功能之一，也是评价操作系统性能的直接依据。它依赖上一节的就绪/运行/阻塞状态转换与 PCB 中的调度信息，为下一节的同步互斥提供“何时切换、切换代价”的背景；同时与计算机组成原理中的流水线、CPI 等性能概念相呼应。理解调度算法不能只背名称，关键是掌…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/synchronization",
@@ -10782,7 +10782,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/synchronization.md",
       "summary": "本节点是操作系统课程中并发部分的核心与难点。上一章说明了进程/线程可以并发执行，本章解决并发带来的**正确性**问题：共享资源如何互斥访问、线程之间如何按序协作，以及最坏情况下的**死锁**如何预防、避免、检测与恢复。它直接支撑本章之后所有涉及并发的知识（缓冲区、文件系统锁、内核自旋锁、虚拟化中的资源隔离），也是实际并…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/memory-management",
@@ -10801,7 +10801,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/memory-management.md",
       "summary": "本节点解决“多个进程如何共享有限物理内存而不互相破坏”的问题。它建立在计算机组成原理的存储器层次结构之上，是进程能够拥有独立“地址空间”的关键；也是下一节虚拟内存（请求分页、页面置换）的直接前提。学习重点有三：地址转换的硬件机制、连续/离散分配的区别与碎片，以及分页与分段两种抽象各自的动机。",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/virtual-memory",
@@ -10820,7 +10820,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/virtual-memory.md",
       "summary": "在分页/分段的基础上，虚拟内存进一步回答“能否只把程序当前需要的部分放入内存、其余留在外存，从而运行比物理内存更大的程序，并把物理内存作为透明的缓存”。它是现代操作系统内存管理的核心：缺页异常、页面置换、工作集与抖动等概念都建立于此。本节既依赖分页的地址变换与页表结构，也为文件系统（mmap、按需调页）和虚拟化（内存虚…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/file-system",
@@ -10841,7 +10841,7 @@
       ],
       "link": "../knowledge/cs/operating-systems/file-system.md",
       "summary": "文件系统是操作系统把外存（磁盘、SSD、U 盘等）抽象为**持久、可按名访问、可共享和保护的数据集合**的子系统。它向上为进程提供统一的文件接口（open/read/write/close），向下把逻辑文件映射为物理块并调度磁盘 I/O。它综合运用了进程与并发（目录/文件共享的同步）、内存管理（页缓存、mmap）和 I…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/io-management",
@@ -10861,7 +10861,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/io-management.md",
       "summary": "本节点研究操作系统如何管理形态各异的外部设备、把设备差异屏蔽在统一的接口之下。它是“虚拟化硬件资源”主题在 I/O 领域的体现：CPU 通过中断、DMA、通道等方式与设备协同，OS 通过分层软件（用户层 I/O、设备独立性软件、驱动程序、中断处理）把设备抽象为设备文件或块设备。内容与计算机组成原理的总线/中断/IO 知…",
-      "exerciseCount": 4
+      "exerciseCount": 8
     },
     {
       "id": "cs/operating-systems/virtualization-security",
@@ -10880,7 +10880,7 @@
       "related": [],
       "link": "../knowledge/cs/operating-systems/virtualization-security.md",
       "summary": "本节点把操作系统课程提供的机制（特权级、地址空间、进程、文件、I/O）放到现代计算环境中重新审视：**虚拟化**研究如何用一套硬件“造出”多个逻辑计算机或隔离环境，**操作系统安全**研究如何保护系统资源不被未授权访问与破坏。二者共享“隔离与访问控制”这一核心主题；既是前面各章的综合性应用，也解释云计算、容器技术与系统…",
-      "exerciseCount": 5
+      "exerciseCount": 8
     },
     {
       "id": "cs/discrete-math/logic-proofs",
@@ -16547,5 +16547,5 @@
       "type": "prereq"
     }
   ],
-  "exerciseCount": 828
+  "exerciseCount": 1504
 }

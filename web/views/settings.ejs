@@ -1,31 +1,65 @@
 <%- include('partials/layout-top') %>
-<section class="panel settings-panel">
-  <h1>大模型 API 设置</h1>
-  <p class="muted">配置保存在本机 SQLite。一期仅做连通性探测；智能出题与拍照批改为二期。</p>
+<div class="page-head">
+  <div>
+    <h1>设置</h1>
+    <p class="muted">大模型 API 配置保存在本机 SQLite。一期只做连通性探测；智能出题与拍照批改为二期。</p>
+  </div>
+</div>
 
-  <form id="llm-form" class="form">
-    <label>Base URL（OpenAI 兼容，勿尾斜杠亦可）
+<section class="panel settings-panel">
+  <div class="panel-head">
+    <h2>大模型 API</h2>
+    <span class="badge"><%= llm.apiKeySet ? '已配置密钥' : '未配置' %></span>
+  </div>
+
+  <form id="llm-form" class="form form-grid">
+    <label class="field field-wide">
+      <span class="field-label">Base URL</span>
       <input name="baseUrl" id="llm-base" value="<%= llm.baseUrl %>"
-             placeholder="https://api.openai.com/v1">
+             placeholder="https://api.openai.com/v1" autocomplete="off">
+      <span class="field-help">OpenAI 兼容接口地址，结尾有没有 <code>/</code> 都可以。</span>
     </label>
-    <label>Model
+
+    <label class="field">
+      <span class="field-label">Model</span>
       <input name="model" id="llm-model" value="<%= llm.model %>"
-             placeholder="gpt-4o-mini">
+             placeholder="gpt-4o-mini" autocomplete="off">
     </label>
-    <label>API Key<%= llm.apiKeySet ? '（已保存，留空则保持原值）' : '' %>
+
+    <label class="field">
+      <span class="field-label">API Key<%= llm.apiKeySet ? '（已保存）' : '' %></span>
       <input type="password" name="apiKey" id="llm-key" value=""
-             autocomplete="off" placeholder="<%= llm.apiKeySet ? '••••••••' : 'sk-...' %>">
+             autocomplete="off" placeholder="<%= llm.apiKeySet ? '••••••••（留空则不修改）' : 'sk-...' %>">
     </label>
-    <div class="btn-row">
-      <button type="submit" class="btn btn-primary">保存</button>
-      <button type="button" class="btn" id="llm-test">测试连通</button>
-      <a class="btn btn-ghost" href="/photo-grade">拍照批改（占位）</a>
+
+    <div class="field field-wide">
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn" id="llm-test">测试连通</button>
+        <a class="btn btn-ghost" href="/photo-grade">拍照批改（占位）</a>
+      </div>
+      <p id="llm-msg" class="field-help" role="status"></p>
     </div>
   </form>
-  <p id="llm-msg" class="muted"></p>
+
   <% if (llm.updatedAt) { %>
     <p class="meta">上次更新：<%= llm.updatedAt %></p>
   <% } %>
 </section>
+
+<section class="panel">
+  <div class="panel-head"><h2>其他</h2></div>
+  <ul class="daily-list">
+    <li>
+      <span class="daily-title">题库与知识库</span>
+      <p class="daily-meta">知识节点来自本仓库 <code>knowledge/</code>，习题来自 <code>exercises/</code>；修改后重新运行导入脚本即可刷新。</p>
+    </li>
+    <li>
+      <span class="daily-title">学习进度</span>
+      <p class="daily-meta">节点状态（未开始 / 学习中 / 已掌握）与答题记录都存在本机数据库，不上传。</p>
+    </li>
+  </ul>
+</section>
+
 <script src="/public/js/settings.js"></script>
 <%- include('partials/layout-bottom') %>
