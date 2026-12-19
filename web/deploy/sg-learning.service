@@ -1,0 +1,19 @@
+[Unit]
+Description=SG Knowledge Learning Site (本科+研究生知识体系学习站)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/SecondGradeOfElementarySchool/web
+# 用 login shell 载入 nvm，再 exec node（便于 nvm 环境下的 Node）
+ExecStart=/bin/bash -lc 'export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh" >/dev/null 2>&1; exec node server.mjs'
+Restart=always
+RestartSec=5
+Environment=HOST=0.0.0.0
+Environment=PORT=3780
+Environment=NODE_ENV=production
+StandardOutput=append:%h/logs/sg-learning.log
+StandardError=append:%h/logs/sg-learning.log
+
+[Install]
+WantedBy=default.target

@@ -49,17 +49,31 @@ HOST=127.0.0.1 PORT=3780 npm start
 
 脚本见 [`deploy/`](deploy/)：
 
-| 脚本 | 作用 |
+| 脚本 / 文件 | 作用 |
 | --- | --- |
-| `remote-start.sh` | `nohup` 启动 Node（日志 `~/logs/sg-learning.log`） |
-| `remote-proxy.sh` | Docker Nginx 反代 `8445` → `127.0.0.1:3780` |
+| `install-service.sh` **（推荐）** | systemd **用户**服务：开机自启 + 崩溃自动拉起，不需要 sudo |
+| `sg-learning.service` | 上面脚本安装的 unit 文件 |
+| `remote-start.sh` | 退路：`nohup` 启动（前台进程，重启后需手动执行） |
+| `remote-proxy.sh` | Docker Nginx 反代 `8445` → `127.0.0.1:3780`（`--restart unless-stopped`） |
 | `nginx-learning-host.conf` | 宿主机 Nginx 备选（Docker 拉镜像失败时） |
 
 ```bash
 cd ~/SecondGradeOfElementarySchool/web
-bash deploy/remote-start.sh
-bash deploy/remote-proxy.sh   # 需 Docker；镜像源不可用则用 nginx-learning-host.conf + sudo reload
+bash deploy/install-service.sh   # 托管 + 自启（首次部署）
+bash deploy/remote-proxy.sh      # 8445 反代；已在跑可跳过
 ```
+
+日常运维：
+
+```bash
+systemctl --user status sg-learning   # 状态
+systemctl --user restart sg-learning  # 重启（改完代码后）
+journalctl --user -u sg-learning -n 50 --no-pager   # 服务日志
+tail -f ~/logs/sg-learning.log                      # 应用日志
+```
+
+> 若 `systemctl --user` 提示没有运行中的用户实例，先执行
+> `loginctl enable-linger $USER` 并重新登录一次；该命令让用户服务在未登录时也继续运行。
 
 公网 HTTPS：`https://libep.top:8445`（需在防火墙/安全组放行 **TCP 8445**）。未放行前可用隧道：
 
