@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:19:26.599Z",
+  "generatedAt": "2026-12-22T13:38:04.968Z",
   "subjects": {
     "math": {
       "name": "数学",
@@ -2243,11 +2243,11 @@
         "连续映射",
         "同胚"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/topology/topological-spaces.md",
-      "summary": "（待撰写）",
-      "exerciseCount": 0
+      "summary": "拓扑学把“连续”从距离和 $\\varepsilon$-$\\delta$ 语言中抽象出来，只保留“哪些集合是开集”这一结构。本节点给出拓扑空间的定义、基本例子与连续映射的等价刻画，是整门课程的出发点；后面的基、子空间、紧致性、连通性与商空间都建立在这套语言之上。",
+      "exerciseCount": 8
     },
     {
       "id": "math/topology/basis-subspace",
@@ -2262,11 +2262,11 @@
         "积拓扑",
         "商拓扑"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/topology/basis-subspace.md",
-      "summary": "（待撰写）",
-      "exerciseCount": 0
+      "summary": "给出拓扑的常见方式是用基（basis）生成拓扑，而不是直接列举全部开集。本节点讨论基与子基、子空间拓扑、积拓扑与商拓扑，它们是从已有空间构造新空间的标准手段，也是以后讨论流形、积空间上紧致性与连通性、以及自由积等概念的工具。",
+      "exerciseCount": 8
     },
     {
       "id": "math/topology/connectedness",
@@ -2281,11 +2281,11 @@
         "连通分支",
         "介值性"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/topology/connectedness.md",
-      "summary": "（待撰写）",
-      "exerciseCount": 0
+      "summary": "连通性刻画空间“不能分成两块”的直观性质。它是微积分中区间连续函数取中间值的拓扑本质，也是代数拓扑、微分几何与复分析（解析函数唯一性、区域）中的基本概念。本节点讨论连通、道路连通、连通分支及相关性质。",
+      "exerciseCount": 8
     },
     {
       "id": "math/topology/compactness",
@@ -2300,11 +2300,11 @@
         "Tychonoff",
         "序列紧"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/topology/compactness.md",
-      "summary": "（待撰写）",
-      "exerciseCount": 0
+      "summary": "紧致性是拓扑空间中最重要也最“好用”的有限性条件：紧集上的连续函数有界并取到最值、紧致空间上的连续双射是同胚、紧空间的闭子集仍紧。它是分析中“有限覆盖”思想与“极端值定理”的抽象。本节点讨论紧致性的定义、等价刻画、基本性质与常见判据。",
+      "exerciseCount": 8
     },
     {
       "id": "math/topology/separation-axioms",
@@ -2319,11 +2319,11 @@
         "正规空间",
         "Urysohn引理"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/topology/separation-axioms.md",
-      "summary": "（待撰写）",
-      "exerciseCount": 0
+      "summary": "拓扑分离公理用“开集能把点与点、点与闭集、闭集与闭集分开”的程度来区分空间。Hausdorff 空间保证极限唯一，正则与正规空间引出 Urysohn 引理与 Tietze 扩张定理，是分析、几何与代数中讨论函数存在性的常见前提。本节点梳理 $T_0$–$T_4$ 分离性、它们的层级关系以及度量空间与其他特殊空间的关系。",
+      "exerciseCount": 8
     },
     {
       "id": "math/topology/quotient-homotopy",
@@ -2338,11 +2338,11 @@
         "同伦",
         "圆周"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/topology/quotient-homotopy.md",
-      "summary": "（待撰写）",
-      "exerciseCount": 0
+      "summary": "本节点是拓扑学课程向代数拓扑的过渡：先复习商拓扑（把空间粘合得到新空间），再引入道路同伦与基本群 $\\pi_1(X,x_0)$，并用它区分圆周与欧氏平面、证明圆周的基本群是 $\\mathbb Z$。基本群把拓扑问题翻译成群论问题，是代数拓扑的起点。",
+      "exerciseCount": 8
     },
     {
       "id": "math/functional-analysis/metric-spaces",
@@ -3026,10 +3026,10 @@
         "度数",
         "同构"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/graph-theory/basic-graphs.md",
-      "summary": "（待撰写）",
+      "summary": "图论研究顶点之间的连接关系。本节点建立顶点、边、度、路径、连通、二部图等基本语言，并集中讨论树这一最简单也最有用的图类。后面的欧拉回路、哈密顿圈、匹配、着色与极图问题，都要用到这里的计数工具（握手定理）和结构结论（树、成树、二部图判定）。",
       "exerciseCount": 0
     },
     {
@@ -3045,10 +3045,10 @@
         "哈密顿图",
         "割集"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/graph-theory/connectivity.md",
-      "summary": "（待撰写）",
+      "summary": "有了“连通”这个基本概念后，本节点把它量化：用割点、割边、点连通度与边连通度衡量图有多难被拆开，并介绍 Menger 定理这一“极小割等于极大不交路”的典型极小极大定理。接着讨论两类遍历问题：欧拉问题问“能否把每条边恰走一次”，有漂亮的充要条件；哈密顿问题问“能否把每个顶点恰访问一次”，条件复杂得多，是 NP 完全的。…",
       "exerciseCount": 0
     },
     {
@@ -3121,10 +3121,10 @@
         "范式",
         "可满足性"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/mathematical-logic/propositional.md",
-      "summary": "（待撰写）",
+      "summary": "命题逻辑（propositional logic）是数理逻辑的第一层：它把陈述句抽象为只取真、假二值的命题，研究联结词如何组合命题，以及一个公式在何种情况下为真。后续一阶谓词逻辑保留这里的全部联结词与语义框架、再添上量词与谓词；而\"形式系统—可靠性—完备性\"的一般框架也先在命题逻辑里看清。由于赋值只有有限多种，命题逻辑…",
       "exerciseCount": 0
     },
     {
@@ -4493,10 +4493,10 @@
         "Sobolev嵌入",
         "紧嵌入"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/advanced-pde/sobolev-spaces.md",
-      "summary": "（待撰写）",
+      "summary": "这是偏微分方程 II 的起点。古典解要求函数连续可微，但能量法从 $L^2$ 数据出发只能得到\"平方可积的导数\"。本节引入弱导数与 Sobolev 空间，把解放进完备的 Banach／Hilbert 空间，并给出嵌入定理与紧嵌入定理。后面的弱解存在性、椭圆正则性和抛物方程都要反复调用这里的语言。",
       "exerciseCount": 0
     },
     {
@@ -4512,10 +4512,10 @@
         "Lax-Milgram",
         "存在唯一性"
       ],
-      "stub": true,
+      "stub": false,
       "related": [],
       "link": "../knowledge/math/advanced-pde/weak-solutions.md",
-      "summary": "（待撰写）",
+      "summary": "在 Sobolev 空间的语言下，把二阶椭圆方程 $-\\operatorname{div}(A\\nabla u)+cu=f$ 的古典求解转化为 Hilbert 空间中的线性方程。本节建立变分形式、证明 Lax–Milgram 定理与能量估计，说明弱解何时、在何种意义下存在唯一，并区分本质边界条件与自然边界条件。这是后续…",
       "exerciseCount": 0
     },
     {
@@ -16547,5 +16547,5 @@
       "type": "prereq"
     }
   ],
-  "exerciseCount": 1504
+  "exerciseCount": 1552
 }

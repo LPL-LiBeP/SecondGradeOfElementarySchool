@@ -2,7 +2,7 @@
 
 > 自动生成，请勿手改。命令：`node scripts/build-graph.mjs`
 
-节点 611 个 · 边 810 条 · 习题 1504 道
+节点 611 个 · 边 810 条 · 习题 1552 道
 
 ## 数学
 
@@ -116,12 +116,12 @@
 
 ### 拓扑学
 
-- [拓扑空间与连续映射](../knowledge/math/topology/topological-spaces.md) · 难度 ★★★☆☆ · 习题 0
-- [基、子空间与积空间](../knowledge/math/topology/basis-subspace.md) · 难度 ★★★☆☆ · 习题 0
-- [连通性](../knowledge/math/topology/connectedness.md) · 难度 ★★★☆☆ · 习题 0
-- [紧致性](../knowledge/math/topology/compactness.md) · 难度 ★★★★☆ · 习题 0
-- [分离公理与度量空间](../knowledge/math/topology/separation-axioms.md) · 难度 ★★★★☆ · 习题 0
-- [商空间与基本群初步](../knowledge/math/topology/quotient-homotopy.md) · 难度 ★★★★☆ · 习题 0
+- [拓扑空间与连续映射](../knowledge/math/topology/topological-spaces.md) · 难度 ★★★☆☆ · 习题 8
+- [基、子空间与积空间](../knowledge/math/topology/basis-subspace.md) · 难度 ★★★☆☆ · 习题 8
+- [连通性](../knowledge/math/topology/connectedness.md) · 难度 ★★★☆☆ · 习题 8
+- [紧致性](../knowledge/math/topology/compactness.md) · 难度 ★★★★☆ · 习题 8
+- [分离公理与度量空间](../knowledge/math/topology/separation-axioms.md) · 难度 ★★★★☆ · 习题 8
+- [商空间与基本群初步](../knowledge/math/topology/quotient-homotopy.md) · 难度 ★★★★☆ · 习题 8
 
 ### 泛函分析
 
