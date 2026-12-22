@@ -1,0 +1,620 @@
+[
+  {
+    "id": "math/advanced-pde/sobolev-spaces#1",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $u\\in L^1_{\\mathrm{loc}}(\\Omega)$，$v\\in L^1_{\\mathrm{loc}}(\\Omega)$。$v$ 称为 $u$ 的 $\\alpha$ 阶弱导数，是指下列哪一条件？",
+    "options": [
+      "A. 对一切 $\\varphi\\in C_c^\\infty(\\Omega)$，$\\int_\\Omega u\\,\\partial^\\alpha\\varphi\\,dx=(-1)^{|\\alpha|}\\int_\\Omega v\\,\\varphi\\,dx$",
+      "B. 对一切 $\\varphi\\in C_c^\\infty(\\Omega)$，$\\int_\\Omega u\\,\\varphi\\,dx=\\int_\\Omega v\\,\\partial^\\alpha\\varphi\\,dx$",
+      "C. $v$ 与 $u$ 的古典 $\\alpha$ 阶导数几乎处处相等",
+      "D. $u$ 与 $v$ 的 $\\alpha$ 阶分布导数都为零"
+    ],
+    "answer": "A",
+    "hint": "弱导数的定义就是把分部积分公式作为定义。",
+    "explanation": "定义要求 $\\int u\\,\\partial^\\alpha\\varphi=(-1)^{|\\alpha|}\\int v\\,\\varphi$ 对一切检验函数成立，A 正确。B 漏掉符号且指标位置不对；C 只说明古典可导的情形；D 与导数概念无关。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#2",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $n=3$，$p=2$。在 Sobolev 嵌入 $W^{1,p}(\\mathbb R^n)\\hookrightarrow L^{p^*}$ 中，$p^*$ 等于：",
+    "options": [
+      "A. $6$",
+      "B. $3$",
+      "C. $2$",
+      "D. $\\infty$"
+    ],
+    "answer": "A",
+    "hint": "用 $p^*=\\frac{np}{n-p}$。",
+    "explanation": "直接计算 $p^*=\\frac{3\\cdot2}{3-2}=6$，选 A。$p>n$（即 $3>2$）时其实还有更精细的 Hölder 嵌入陈述，但题设的临界嵌入公式在 $p<n$ 使用；这里 $n=3,p=2$ 正好 $p<n$，结果为 6。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#3",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 $H^1_0(\\Omega)$ 与 $H^1(\\Omega)$，下列说法正确的是：",
+    "options": [
+      "A. 对任意有界区域，$H^1_0(\\Omega)=H^1(\\Omega)$",
+      "B. $H^1_0(\\Omega)$ 是 $H^1(\\Omega)$ 的闭子空间，由迹为零的函数组成；常数 $1$ 属于 $H^1$ 但不属于 $H^1_0$",
+      "C. $H^1_0(\\Omega)$ 恰为所有在每个边界点都取零值的 $C^1$ 函数",
+      "D. 只要 $u\\in H^1$ 且在边界上几乎处处为零，就有 $u\\in H^1_0$"
+    ],
+    "answer": "B",
+    "hint": "$H^1_0$ 是 $C_c^\\infty$ 在 $H^1$ 中的闭包，也可用迹刻画。",
+    "explanation": "$H^1_0$ 是闭子空间，且 $H^1_0=\\{u\\in H^1:\\gamma u=0\\}$；常数 $1$ 的梯度为零但迹为 $1$，故 $1\\in H^1\\setminus H^1_0$。$H^1$ 函数没有逐点边界值，C 错误；D 中的“边界上几乎处处为零”不是 $W^{1,p}$ 的合法语言，须用迹表述。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#4",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述 $W^{1,p}_0(\\Omega)$ 上的 Poincaré 不等式，并说明它对一般 $W^{1,p}(\\Omega)$ 函数为何不成立、应如何修改。",
+    "options": [],
+    "answer": "$\\|u\\|_{L^p}\\le C\\|\\nabla u\\|_{L^p}$ 对 $u\\in W^{1,p}_0(\\Omega)$ 成立（$\\Omega$ 有界或至少一个方向宽度有限）；一般情形改为 $\\|u-\\bar u\\|_{L^p}\\le C\\|\\nabla u\\|_{L^p}$。",
+    "hint": "在够好的有界区域上，由沿坐标方向的积分与 Hölder 估计可得。",
+    "explanation": "对 $u\\in W^{1,p}_0$，函数在边界“钉死为零”，值由导数的累积控制，故 $\\|u\\|_p\\le C\\|\\nabla u\\|_p$。对一般 $W^{1,p}$，取常数函数 $1$：右端为零而左端为正，故原不等式不可能成立；去掉常数自由度后才可成立，即 $\\|u-\\bar u\\|_p\\le C\\|\\nabla u\\|_p$。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#5",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $u(x)=|x|$，$x\\in(-1,1)$。求其弱导数，并判断 $u$ 是否属于 $H^1$、$H^2$；若不属于 $H^2$，说明障碍所在。",
+    "options": [],
+    "answer": "$u'=\\operatorname{sgn}x\\in L^2$，故 $u\\in H^1$；但 $u''=2\\delta_0$ 不是 $L^2$ 函数，故 $u\\notin H^2$。",
+    "hint": "在分段光滑处求导，再检查弱导数。",
+    "explanation": "对一切 $\\varphi\\in C_c^\\infty$，分部积分得 $\\int_{-1}^1 |x|\\varphi'\\,dx=-\\int_{-1}^1 \\operatorname{sgn}(x)\\varphi\\,dx$，故弱导数为 $\\operatorname{sgn}x$，属于 $L^2$，所以 $u\\in H^1$。再求一次：$\\operatorname{sgn}$ 的分布导数是 $2\\delta_0$，它不在 $L^2$。若存在 $v\\in L^2$ 使 $\\int\\operatorname{sgn}x\\,\\varphi'=-\\int v\\varphi$，则对 $\\varphi$ 取支撑避开 0 可得 $v=0$ a.e.，但对 $\\varphi(0)\\ne0$ 得 $2\\varphi(0)=0$，矛盾；故 $u\\notin H^2$。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#6",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "令 $u_\\lambda(x)=u(\\lambda x)$。计算 $\\|\\nabla u_\\lambda\\|_{L^p}$ 与 $\\|u_\\lambda\\|_{L^q}$，并确定 $q$ 使嵌入在伸缩下范数指数相配；写出 $q=p^*$。",
+    "options": [],
+    "answer": "$\\|\\nabla u_\\lambda\\|_{L^p}=\\lambda^{1-n/p}\\|\\nabla u\\|_{L^p}$，$\\|u_\\lambda\\|_{L^q}=\\lambda^{-n/q}\\|u\\|_{L^q}$；令 $1-n/p=-n/q$ 得 $q=\\frac{np}{n-p}$。",
+    "hint": "用变量代换 $y=\\lambda x$。",
+    "explanation": "由 $y=\\lambda x$ 得 $\\nabla u_\\lambda(x)=\\lambda(\\nabla u)(\\lambda x)$、$\\partial y=\\lambda^n\\partial x$，于是 $\\|\\nabla u_\\lambda\\|_p^p=\\lambda^p\\lambda^{-n}\\|\\nabla u\\|_p^p$，开 $p$ 次方得 $\\lambda^{1-n/p}$。同理 $\\|u_\\lambda\\|_q^q=\\lambda^{-n}\\|u\\|_q^q$，故 $\\|u_\\lambda\\|_q=\\lambda^{-n/q}\\|u\\|_q$。嵌入不等式两边在缩放后保持同一数量级，需两端指数相等，$1-n/p=-n/q$，即 $1/q=1/p-1/n$，解得 $q=np/(n-p)=p^*$。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#7",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "说明为什么 $W^{1,p}_0(\\Omega)\\hookrightarrow L^{p^*}(\\Omega)$ 不是紧嵌入。令 $u_\\lambda(x)=\\lambda^{(n-p)/p}\\varphi(\\lambda x)$，$\\varphi\\in C_c^\\infty(\\Omega)$ 非零，考察 $\\lambda\\to\\infty$。",
+    "options": [],
+    "answer": "$W^{1,p}$ 范数一致有界且 $L^{p^*}$ 范数保持为正常数，但在 $L^q$（$q<p^*$）中趋于零；质量集中到一点，故无 $L^{p^*}$ 收敛子列。",
+    "hint": "先算两个范数，再比较 $q<p^*$ 时的衰减。",
+    "explanation": "计算得 $\\|\\nabla u_\\lambda\\|_p=\\lambda^{1-n/p}\\lambda^{(n-p)/p}\\|\\nabla\\varphi\\|_p=\\|\\nabla\\varphi\\|_p$，类似 $\\|u_\\lambda\\|_{p^*}=\\|\\varphi\\|_{p^*}$；而对 $q<p^*$，$\\|u_\\lambda\\|_q=\\lambda^{(n-p)/p-n/q}\\|\\varphi\\|_q$，指数为负，趋于零。于是 $u_\\lambda\\rightharpoonup0$ 于 $W^{1,p}$，但 $\\|u_\\lambda\\|_{p^*}$ 不趋于 0；若某个子列在 $L^{p^*}$ 收敛到 $g$，则在有限测度上弱/强收敛蕴含 $L^1$ 收敛，由 $u_\\lambda\\to0$ a.e. 得 $g=0$，与范数不趋于 0 矛盾。故不紧。"
+  },
+  {
+    "id": "math/advanced-pde/sobolev-spaces#8",
+    "node": "math/advanced-pde/sobolev-spaces",
+    "difficulty": 5,
+    "type": "short",
+    "question": "判断：$W^{1,n}(\\Omega)$ 是否可嵌入 $L^\\infty(\\Omega)$？用 $u(x)=\\log\\log(1/|x|)$（$0<|x|<1$）说明。",
+    "options": [],
+    "answer": "不能。该函数属于 $W^{1,n}$ 但在 $x=0$ 附近无界，所以 $W^{1,n}\\not\\hookrightarrow L^\\infty$；$p=n$ 时只能嵌入任意 $L^q$（$q<\\infty$）。",
+    "hint": "计算 $|\\nabla u|$ 并作径向积分。",
+    "explanation": "$|\\nabla u(x)|=\\frac{1}{|x|\\log(1/|x|)}$，于是 $\\int_{B_1}|\\nabla u|^n dx=\\omega_{n-1}\\int_0^1 r^{-1}(\\log(1/r))^{-n}dr$。令 $t=\\log(1/r)$，$dr/r=-dt$，积分变为 $\\omega_{n-1}\\int_1^\\infty t^{-n}dt<\\infty$，故 $u\\in W^{1,n}$；而 $u\\in L^n$ 且当 $x\\to0$ 时 $u\\to+\\infty$，所以无界。于是 $W^{1,n}$ 不能嵌入 $L^\\infty$，只能嵌入每个 $L^q$（$q<\\infty$）。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#1",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Lax–Milgram 定理保证存在唯一弱解，所需的核心假设是：",
+    "options": [
+      "A. $B$ 对称",
+      "B. 仅有 $B$ 的连续性",
+      "C. $B$ 连续且存在 $\\alpha>0$ 使 $B(v,v)\\ge\\alpha\\|v\\|^2$",
+      "D. $B$ 对应的算子是紧算子"
+    ],
+    "answer": "C",
+    "hint": "强制性和连续性缺一不可。",
+    "explanation": "Lax–Milgram 只要求 $B$ 连续（有界）与强制（coercive），对称性不是必需的；对称性用于得到变分极小值结构。故 C 正确。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#2",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $B(u,v)=\\int_\\Omega(a^{ij}\\partial_i u\\,\\partial_j v+cu v)\\,dx$，$\\lambda|\\xi|^2\\le a^{ij}\\xi_i\\xi_j$，$c\\ge0$。由 Poincaré 不等式 $\\|u\\|_{L^2}\\le C_P\\|\\nabla u\\|_{L^2}$，可取的强制常数为：",
+    "options": [
+      "A. $\\lambda$",
+      "B. $\\frac{\\lambda}{1+C_P^2}$",
+      "C. $\\Lambda$",
+      "D. $\\lambda-C_P$"
+    ],
+    "answer": "B",
+    "hint": "先得 $B(u,u)\\ge\\lambda\\|\\nabla u\\|^2$，再与 $\\|u\\|_{H^1}$ 比较。",
+    "explanation": "$B(u,u)\\ge\\lambda\\|\\nabla u\\|_2^2$；又 $\\|u\\|_{H^1}^2\\le(1+C_P^2)\\|\\nabla u\\|_2^2$，故 $B(u,u)\\ge\\frac{\\lambda}{1+C_P^2}\\|u\\|_{H^1}^2$。选 B。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#3",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于二阶椭圆方程的边界条件，下列对应正确的是：",
+    "options": [
+      "A. Dirichlet 条件是本质边界条件，Neumann 条件是自然边界条件",
+      "B. Dirichlet 条件是自然边界条件，Neumann 条件是本质边界条件",
+      "C. 两者都是本质边界条件",
+      "D. 两者都是自然边界条件"
+    ],
+    "answer": "A",
+    "hint": "看弱形式中边界项是否自动消失。",
+    "explanation": "取检验函数 $\\varphi\\in H^1_0$ 时，分部积分的边界项为零，故 Dirichlet 数据需写进解空间（本质条件）；若把检验函数放宽到 $H^1$，边界项保留，令其为零就得到自然条件的弱形式。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#4",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 $-\\partial_j(a^{ij}\\partial_i u)+cu=f$ 于 $\\Omega$、$u=0$ 于 $\\partial\\Omega$ 的弱形式，并说明为何检验函数取 $H^1_0(\\Omega)$。",
+    "options": [],
+    "answer": "求 $u\\in H^1_0(\\Omega)$ 使 $\\int_\\Omega(a^{ij}\\partial_i u\\,\\partial_j\\varphi+cu\\varphi)\\,dx=\\int_\\Omega f\\varphi\\,dx$ 对一切 $\\varphi\\in H^1_0(\\Omega)$ 成立。",
+    "hint": "从方程乘检验函数并分部积分。",
+    "explanation": "设 $u\\in H^1_0$ 是弱解，即对一切 $\\varphi\\in H^1_0$ 有 $B(u,\\varphi)=\\int f\\varphi$。之所以取 $H^1_0$ 作检验函数，是因为 $\\varphi$ 在边界为零，分部积分的边界项 $\\int_{\\partial\\Omega}(A\\nabla u\\cdot\\nu)\\varphi$ 恰好消失；$\\varphi$ 的边界值没有意义，只能通过迹为零来理解。Dirichlet 数据 $u=0$ 则通过解空间 $H^1_0$ 施加。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#5",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $B$ 连续且强制，$u\\in H$ 满足 $B(u,\\varphi)=l(\\varphi)$ 对一切 $\\varphi\\in H$，其中 $|l(\\varphi)|\\le C\\|\\varphi\\|$。证明 $\\|u\\|_H\\le\\alpha^{-1}C$。",
+    "options": [],
+    "answer": "取 $\\varphi=u$，用强制性：$\\alpha\\|u\\|^2\\le B(u,u)=l(u)\\le C\\|u\\|$，故 $\\|u\\|\\le C/\\alpha$。",
+    "hint": "检验函数取解本身。",
+    "explanation": "在弱形式中取 $\\varphi=u$：$\\alpha\\|u\\|_H^2\\le B(u,u)=l(u)\\le C\\|u\\|_H$。若 $u\\ne0$ 两边除以 $\\|u\\|_H$ 得 $\\|u\\|_H\\le C/\\alpha$；$u=0$ 时平凡。故解连续依赖数据，这就是能量估计的原型。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#6",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "在 Lax–Milgram 定理的证明中，由 $B(u,\\varphi)=(Tu,\\varphi)$ 定义 $T:H\\to H$。证明 $T$ 单射、值域闭，并利用正交补证明 $T$ 满射。",
+    "options": [],
+    "answer": "强制性与连续性给出 $\\alpha\\|u\\|\\le\\|Tu\\|\\le C\\|u\\|$；由 $\\overline{\\operatorname{Ran}T}\\neq H$ 可找到 $0\\ne w\\perp\\operatorname{Ran}T$，取 $u=w$ 得矛盾。",
+    "hint": "Riesz 表示与投影定理。",
+    "explanation": "由连续性，$T$ 有界；由强制性 $\\alpha\\|u\\|^2\\le B(u,u)=(Tu,u)\\le\\|Tu\\|\\|u\\|$，得 $\\alpha\\|u\\|\\le\\|Tu\\|$，故 $T$ 单射且逆有界。若 $w\\in(\\operatorname{Ran}T)^\\perp$，则对一切 $u$，$0=(w,Tu)=B(u,w)$；取 $u=w$ 得 $\\alpha\\|w\\|^2\\le B(w,w)=0$，故 $w=0$，于是 $\\overline{\\operatorname{Ran}T}=H$。又 $T$ 单射且逆有界，故 $\\operatorname{Ran}T$ 是闭子空间（若 $Tu_k\\to y$，则 $\\{Tu_k\\}$ Cauchy 蕴含 $\\{u_k\\}$ Cauchy，收敛于 $u$，$y=Tu$），于是 $\\operatorname{Ran}T=H$，$T$ 为同构。最后 $l$ 由 Riesz 表示给出 $w$，$u=T^{-1}w$ 即为所求。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#7",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "若 $B$ 不对称，弱解是否仍是某个能量泛函的极小值点？对称情形又如何？",
+    "options": [],
+    "answer": "对称且强制时，弱解是 $E(v)=\\frac12B(v,v)-l(v)$ 的唯一极小值点；非对称时一般没有这样的能量泛函，弱解不必是极小值点，但 Lax–Milgram 仍保证存在唯一性。",
+    "hint": "计算 $E(u+v)-E(u)$。",
+    "explanation": "若 $B$ 对称，$E(v)=\\frac12B(v,v)-l(v)$ 是凸泛函，且 $E(u+\\varphi)-E(u)=B(u,\\varphi)-l(\\varphi)+\\frac12B(\\varphi,\\varphi)$；由 $B(u,\\varphi)=l(\\varphi)$ 得 $E(u+\\varphi)\\ge E(u)$，等号仅当 $\\varphi=0$（强制性），故 $u$ 是唯一极小值点。若 $B$ 不对称，$B$ 一般不是某个二次型 $E$ 的导数（其导数的对称部分才是），弱解与变分极值脱钩；Lax–Milgram 证明只用连续性与强制性，故存在唯一性不受影响。"
+  },
+  {
+    "id": "math/advanced-pde/weak-solutions#8",
+    "node": "math/advanced-pde/weak-solutions",
+    "difficulty": 5,
+    "type": "short",
+    "question": "考虑 $-\\Delta u=\\lambda u$ 于有界区域 $\\Omega$，$u=0$ 于 $\\partial\\Omega$。说明 $c<0$ 如何破坏强制性、核与 Dirichlet 特征值的关系，以及 Fredholm 二择一如何处理。",
+    "options": [],
+    "answer": "$B(u,v)=\\int(\\nabla u\\cdot\\nabla v-\\lambda uv)$；当 $\\lambda$ 较大时 $B$ 不强制。核非平凡当且仅当 $\\lambda$ 是 $-\\Delta$ 的 Dirichlet 特征值；若 $\\lambda$ 非特征值，解存在唯一；若 $\\lambda$ 是特征值，则 $f$ 须与所有对应特征函数正交才可解，且解不唯一。",
+    "hint": "取 $\\varphi=u$ 考察 $B(u,u)$；再用第一特征值展开或 Fredholm 理论。",
+    "explanation": "$B(u,u)=\\int|\\nabla u|^2-\\lambda\\int u^2$；把 $u$ 按 Dirichlet 特征函数展开，最小能量比 $\\int|\\nabla u|^2/\\int u^2=\\lambda_1$，故 $\\lambda\\ge\\lambda_1$ 时 $B$ 不再强制（$\\lambda=\\lambda_1$ 时核非零）。核 $\\{u:B(u,\\varphi)=0\\ \\forall\\varphi\\}$ 恰为 $-\\Delta$ 的特征函数空间，对应特征值 $\\lambda$。由 Fredholm 二择一：$\\lambda$ 非特征值时 $T$ 可逆，解存在唯一；$\\lambda$ 为特征值时，$L$ 的像等于核的正交补，故必须 $\\int f\\varphi=0$ 对所有相应特征函数成立，且解不唯一。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#1",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设系数 $a^{ij}\\in C^{0,\\alpha}(\\Omega)$，$f\\in C^{0,\\alpha}(\\Omega)$，$u\\in H^1(\\Omega)$ 为散度型一致椭圆方程 $-\\partial_j(a^{ij}\\partial_i u)+cu=f$ 的弱解（$c\\in L^\\infty$）。内部 Schauder 理论给出：",
+    "options": [
+      "A. $u\\in C^\\infty(\\Omega)$",
+      "B. $u\\in C^{1,\\alpha}(\\Omega)$",
+      "C. $u\\in C^{2,\\alpha}(\\Omega)$",
+      "D. $u\\in C^{0,1}(\\Omega)$"
+    ],
+    "answer": "C",
+    "hint": "Schauder 估计把系数的 $C^{0,\\alpha}$ 正则性提升到解的 $C^{2,\\alpha}$。",
+    "explanation": "$C^{0,\\alpha}$ 系数经过二阶算子作用，解的导数提升两阶且 Hölder 指数保持；仅 $C^{1,\\alpha}$ 或 $C^{0,1}$ 是不够精确的。故内部 $u\\in C^{2,\\alpha}$，选 C。$C^\\infty$ 需要系数和 $f$ 都 $C^\\infty$。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#2",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在内点区域证明 $u\\in H^2$（$H^2$ 正则性）的常用方法是：",
+    "options": [
+      "A. 能量方法直接对 $u$ 本身积分",
+      "B. 差商法（difference quotients）",
+      "C. 最大模原理",
+      "D. Hopf 引理"
+    ],
+    "answer": "B",
+    "hint": "对平移后的方程做差商，再取极限。",
+    "explanation": "用差商 $D_h^k u$ 作检验函数（或对 $D_h^k u$ 满足的方程作能量估计），得到 $\\|D_h\\nabla u\\|_2$ 一致有界，令 $h\\to0$ 得 $u\\in H^2$。最大模原理与 Hopf 引理用于极值与边界行为，不用于 $H^2$ 提升。故 B 正确。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#3",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "De Giorgi–Nash–Moser 理论适用于下列哪类方程？",
+    "options": [
+      "A. 散度型椭圆/抛物方程，系数仅可测有界、一致椭圆时，得到弱解的局部 Hölder 连续性（及 Harnack）",
+      "B. 仅常系数方程，得到 $C^{2,\\alpha}$ 解",
+      "C. 仅解析系数方程，得到解析解",
+      "D. 仅一维问题，得到解的整体光滑性"
+    ],
+    "answer": "A",
+    "hint": "DGNM 的关键是无需系数正则性，只需一致椭圆与有界可测。",
+    "explanation": "De Giorgi（椭圆）、Nash、Moser（抛物）用 De Giorgi 类与 Moser 迭代处理仅有 $L^\\infty$ 系数的散度型方程，证明弱解的局部 Hölder 连续性、振荡衰减与 Harnack 不等式；不给出 $C^{2,\\alpha}$。故 A 正确。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#4",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述弱解的 Harnack 不等式与强最大原理，并指出它们对解符号与系数正则性的要求。",
+    "options": [],
+    "answer": "Harnack：非负弱解 $u$ 在球内满足 $\\sup_{B_r}u\\le C\\inf_{B_r}u$；强最大原理：非负弱解若在某内点取零则恒为零。二者对系数仅需有界可测（散度型）、一致椭圆，但都需 $u\\ge0$（或对 $u$ 作符号假设）。",
+    "hint": "从 De Giorgi–Nash–Moser 振荡估计出发。",
+    "explanation": "Harnack 不等式：若 $u\\ge0$ 是 $Lu=0$ 的弱解，在有界区域内的同心球 $B_r\\subset\\subset B_R$ 上有 $\\sup_{B_r}u\\le C\\inf_{B_r}u$，$C$ 依赖 $n,\\lambda,\\Lambda,R/r$ 及系数界。强最大原理：若 $u\\ge0$ 是弱解且 $u(x_0)=0$ 于某内点，则 $u\\equiv0$。两者都要求 $u\\ge0$（否则可加负号或取正部），且系数只要一致椭圆、有界可测；它们也说明非负解有严格的正性，不能“中途碰到零”。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#5",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "验证 $u(x)=\\log|x|$ 满足 $-\\Delta u=2\\pi\\delta_0$（分布意义，$\\mathbb R^2$），并说明它为何不在 $H^1_{\\mathrm{loc}}$。",
+    "options": [],
+    "answer": "$|x|>0$ 时 $\\Delta\\log|x|=0$；对 $\\varphi\\in C_c^\\infty$，边界积分给出 $-\\Delta u=2\\pi\\delta_0$。$|\\nabla u|=1/|x|$ 在二维的 $L^2$ 范数发散，故 $u\\notin H^1_{\\mathrm{loc}}$。",
+    "hint": "挖去小球，用散度定理。",
+    "explanation": "令 $B_\\varepsilon=\\{x:|x|<\\varepsilon\\}$。对 $x\\ne0$ 有 $\\Delta\\log|x|=0$。对 $\\varphi\\in C_c^\\infty$，$\\int \\nabla\\log|x|\\cdot\\nabla\\varphi\\,dx=\\lim_{\\varepsilon\\to0}\\int_{\\mathbb R^2\\setminus B_\\varepsilon}\\nabla\\log|x|\\cdot\\nabla\\varphi=-\\lim\\int_{\\partial B_\\varepsilon}\\partial_\\nu\\log|x|\\,\\varphi$（用 $\\Delta\\log|x|=0$ 与散度定理），其中 $\\partial_\\nu(\\log|x|)=\\frac1{\\partial r}=\\frac1r$，边界积分 $\\to2\\pi\\varphi(0)$。故 $-\\Delta(\\log|x|)=2\\pi\\delta_0$。梯度 $\\nabla\\log|x|=x/|x|^2$ 的模为 $1/|x|$，而 $\\int_{B_1}|x|^{-2}dx=2\\pi\\int_0^1\\frac{dr}{r}=+\\infty$，所以不在 $H^1_{\\mathrm{loc}}$。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#6",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\Omega\\subset\\mathbb R^n$ 光滑有界，$u\\in H^1_0(\\Omega)$ 满足 $-\\Delta u=f\\in L^2(\\Omega)$。用差商法证明 $u\\in H^2(\\Omega)$，并写出先验估计的形式。",
+    "options": [],
+    "answer": "取 $v=-D_h^{-k}D_h^k u$ 作检验函数，得到 $\\|D_h^k\\nabla u\\|_2^2\\le C(\\|f\\|_2+\\|u\\|_2)\\|D_h^k\\nabla u\\|_2$，令 $h\\to0$ 得 $u\\in H^2$，且 $\\|u\\|_{H^2}\\le C(\\|f\\|_2+\\|u\\|_2)$。",
+    "hint": "用差商与弱方程；边界需局部拉平。",
+    "explanation": "记 $D_h^k$ 为沿 $e_k$ 的差商，取 $v=-D_h^{-k}D_h^k u$（先支撑在 $\\Omega$ 内；一般情形用截断与边界拉平）。由 $-\\Delta u=f$ 的弱形式 $\\int\\nabla u\\cdot\\nabla v=\\int fv$ 得 $\\|D_h^k\\nabla u\\|_2^2=\\int f\\cdot(-D_h^{-k}D_h^k u)\\,dx$，分部求和后右端 $\\le\\|f\\|_2\\|D_h^k u\\|_2\\le C\\|f\\|_2\\|D_h^k\\nabla u\\|_2$（或用 $u$ 的 $H^1$ 界），于是 $\\|D_h^k\\nabla u\\|_2\\le C(\\|f\\|_2+\\|u\\|_2)$ 一致有界。令 $h\\to0$ 并由弱紧性得 $\\partial_k u\\in H^1$ 对所有 $k$，故 $u\\in H^2$，且 $\\|\\nabla^2 u\\|_2\\le C(\\|f\\|_2+\\|u\\|_2)$。结合椭圆估计（或 $\\|u\\|_{H^1}\\le C(\\|f\\|_2+\\|u\\|_2)$）得所需形式。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#7",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "系数仅有界可测时，能否期望弱解具有 $C^{2,\\alpha}$ 内部正则性？De Giorgi 理论能给出什么、不能给出什么？",
+    "options": [],
+    "answer": "不能。仅有界可测系数时，弱解一般只有 Hölder 连续（$C^{0,\\alpha}$）与 Harnack 等；$C^{2,\\alpha}$ 需系数 $C^{0,\\alpha}$ 的 Schauder 理论。De Giorgi 理论给出弱解的局部 Hölder 连续、局部有界、振荡衰减与 Harnack，但不给出导数的连续性或 $C^2$ 正则。",
+    "hint": "比较假设：Schauder 需系数 Hölder；De Giorgi 只需系数 $L^\\infty$。",
+    "explanation": "若 $a^{ij}$ 只有界可测，不能做关于 $x$ 的求导或 Schauder 估计，弱解可能不连续可微（只保证 $u\\in H^1$，以及 De Giorgi 意义下 Hölder 连续）。Schauder 理论则以 $a^{ij}\\in C^{0,\\alpha}$ 为前提，把 $f\\in C^{0,\\alpha}$ 提升为 $u\\in C^{2,\\alpha}$。二者边界清晰：De Giorgi 解决“正则性假设最低能保证连续性吗”，答案是能到 Hölder，但不能到 $C^2$；要 $C^{2,\\alpha}$ 必须加强系数正则性。"
+  },
+  {
+    "id": "math/advanced-pde/elliptic-regularity#8",
+    "node": "math/advanced-pde/elliptic-regularity",
+    "difficulty": 4,
+    "type": "short",
+    "question": "设 $\\partial\\Omega$ 为 $C^{2,\\alpha}$，$a^{ij},f\\in C^{0,\\alpha}$，$u\\in H^1_0(\\Omega)$ 为 $-\\partial_j(a^{ij}\\partial_i u)+cu=f$ 的弱解。说明边界附近的正则性结论，以及为什么需要边界光滑与边界相容性。",
+    "options": [],
+    "answer": "在 $C^{2,\\alpha}$ 边界与 $C^{0,\\alpha}$ 系数、数据下，弱解满足 $u\\in C^{2,\\alpha}(\\bar\\Omega)$（全局 Schauder）；边界光滑性用于局部拉平边界以使用半空间 Schauder 估计，Dirichlet 数据 $0$ 与系数在边界的相容性（如 $u|_{\\partial\\Omega}=0$ 与方程在边界的匹配）是获得 $C^{2,\\alpha}$ 到边界的前提。若边界有角点或不同光滑性，通常只能在局部光滑片附近得到相应正则性。",
+    "hint": "局部坐标拉平边界，反射/延拓后用半空间 Schauder。",
+    "explanation": "边界正则性通过局部化与把 $\\partial\\Omega$ 拉平为半空间实现：在 $C^{2,\\alpha}$ 边界上，系数在局部坐标中仍是 $C^{0,\\alpha}$，然后对半空间问题使用 Schauder 估计；$u=0$ 的 Dirichlet 条件可经奇/偶延拓化归为内部或全空间问题。由于要求到边界，必须让边界数据与方程相容（如 $f$ 在边界附近的行为与 $u=0$ 匹配），否则导数在边界附近可能出现不连续。结论为 $u\\in C^{2,\\alpha}(\\bar\\Omega)$；若只要求内部正则性，则边界光滑与否不影响 $C^{2,\\alpha}(\\Omega)$。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#1",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对波动方程 $u_{tt}-\\Delta u=0$（$u=0$ 于 $\\partial\\Omega$），能量 $E(t)=\\frac12\\int_\\Omega(u_t^2+|\\nabla u|^2)\\,dx$ 满足：",
+    "options": [
+      "A. $E'(t)=0$",
+      "B. $E'(t)=\\int_\\Omega u_t^2\\,dx$",
+      "C. $E'(t)=-\\int_\\Omega u_t^2\\,dx$",
+      "D. $E'(t)=\\int_\\Omega|\\nabla u|^2\\,dx$"
+    ],
+    "answer": "A",
+    "hint": "乘以 $u_t$ 并分部积分。",
+    "explanation": "$E'=\\int(u_tu_{tt}+\\nabla u\\cdot\\nabla u_t)=\\int u_t(u_{tt}-\\Delta u)=0$（边界项为零），故能量守恒，选 A。$E'=-\\int u_t^2$ 是热方程的情形，不要混淆。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#2",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "波动方程的有限传播速度原理的正确表述是：",
+    "options": [
+      "A. 若 $u(0,\\cdot)=u_t(0,\\cdot)=0$ 于球 $B(x_0,R)$，则 $u=0$ 于锥 $\\{(x,t):|x-x_0|<R-t,\\ 0<t<R\\}$",
+      "B. 解在 $(x,t)$ 处只依赖整个空间上的初值",
+      "C. 初值只要在某一点为零，解就恒为零",
+      "D. 任意时刻解都只依赖 $t=0$ 时同一点的初值"
+    ],
+    "answer": "A",
+    "hint": "影响区域是向后的光锥 $\\{|y-x|\\le t\\}$；初始零数据在球内导致锥内解为零。",
+    "explanation": "A 正是“影响区域/依赖区域”的表述：$u(x,t)$ 只依赖 $t=0$ 时 $|y-x|\\le t$ 内的初值，故当整个依赖球落在初始零数据区域时解为零。B、D 错误；C 显然错误。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#3",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "在三维空间中，强 Huygens 原理断言：",
+    "options": [
+      "A. 解在 $(x,t)$ 处只依赖初值在光锥球面 $|y-x|=t$ 上的信息",
+      "B. 解在 $(x,t)$ 处依赖光锥内部 $|y-x|<t$ 的全部初值",
+      "C. 解依赖全空间初值",
+      "D. 解不依赖初值"
+    ],
+    "answer": "A",
+    "hint": "三维波动方程的 Kirchhoff 公式是球面平均。",
+    "explanation": "三维 Kirchhoff 公式用初始位移与速度在球面 $|y-x|=t$ 上的平均表示解，因此波前过后没有尾迹（强 Huygens）；偶数维一般有尾迹。这是 A 的含义，B、C 错误，D 荒谬。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#4",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 2,
+    "type": "short",
+    "question": "对波动方程 $u_{tt}-\\Delta u=0$ 并写能量 $E(t)=\\frac12\\int_\\Omega(u_t^2+|\\nabla u|^2)$，推导 $E'(t)=0$（$\\Omega$ 有界、$u=0$ 于 $\\partial\\Omega$）。",
+    "options": [],
+    "answer": "$E'=\\int_\\Omega(u_tu_{tt}+\\nabla u\\cdot\\nabla u_t)=\\int_\\Omega u_t(u_{tt}-\\Delta u)+\\int_{\\partial\\Omega}\\partial_\\nu u\\,u_t=0$，因方程成立且边界上 $u=0$ 蕴含 $u_t=0$。",
+    "hint": "分部积分与边界条件。",
+    "explanation": "在内部 $u_{tt}=\\Delta u$。由散度定理，$\\int_\\Omega\\nabla u\\cdot\\nabla u_t=-\\int_\\Omega\\Delta u\\,u_t+\\int_{\\partial\\Omega}\\partial_\\nu u\\,u_t$。边界上 $u\\equiv0$ 对时间求导得 $u_t=0$ 于 $\\partial\\Omega$，故边界项为零，于是 $E'=\\int_\\Omega u_t(u_{tt}-\\Delta u)=0$。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#5",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解 $u_{tt}-u_{xx}=0$，$u(0,x)=x^2$，$u_t(0,x)=0$。",
+    "options": [],
+    "answer": "$u(t,x)=\\frac{(x+t)^2+(x-t)^2}{2}=x^2+t^2$。",
+    "hint": "d'Alembert 公式：$u(t,x)=\\frac{\\varphi(x+t)+\\varphi(x-t)}{2}+\\frac12\\int_{x-t}^{x+t}\\psi(s)ds$，其中 $\\varphi=x^2$，$\\psi=0$。",
+    "explanation": "由一维 d'Alembert 公式，$u(t,x)=\\frac{\\varphi(x+t)+\\varphi(x-t)}{2}+\\frac12\\int_{x-t}^{x+t}\\psi(s)\\,ds$。代入 $\\varphi(x)=x^2$、$\\psi=0$ 得 $u(t,x)=\\frac{(x+t)^2+(x-t)^2}{2}=x^2+t^2$。验证：$u_{tt}=2$，$u_{xx}=2$，方程成立，初值也符合。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#6",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明有限传播速度：设 $u$ 解 $u_{tt}-\\Delta u=0$，且在 $t=0$ 时 $u=u_t=0$ 于球 $B(0,R)$。令 $\\Omega_t=\\{|x|<R-t\\}$，$E(t)=\\frac12\\int_{\\Omega_t}(u_t^2+|\\nabla u|^2)$，证明 $u\\equiv0$ 于锥 $|x|<R-t$（$0<t<R$）。",
+    "options": [],
+    "answer": "证明 $E'(t)=-\\frac12\\int_{\\partial\\Omega_t}(u_t-\\partial_\\nu u)^2\\,dS\\le0$，且 $E(0)=0$，故 $E(t)=0$；于是 $\\nabla u=u_t=0$ 于 $\\Omega_t$，结合 $t=0$ 时 $u=0$ 得 $u\\equiv0$。",
+    "hint": "移动边界的 Leibniz 公式 + 散度定理。",
+    "explanation": "边界 $\\partial\\Omega_t$ 沿内法向以速度 1 收缩，故 $E'(t)=\\int_{\\Omega_t}(u_tu_{tt}+\\nabla u\\cdot\\nabla u_t)-\\frac12\\int_{\\partial\\Omega_t}(u_t^2+|\\nabla u|^2)$。由方程及散度定理，第一项 $=\\int_{\\partial\\Omega_t}u_t\\partial_\\nu u-\\int_{\\Omega_t}u_t(u_{tt}-\\Delta u)=\\int_{\\partial\\Omega_t}u_t\\partial_\\nu u$。与边界积分合并得 $E'=-\\frac12\\int_{\\partial\\Omega_t}(u_t^2+|\\nabla u|^2-2u_t\\partial_\\nu u)=-\\frac12\\int_{\\partial\\Omega_t}(u_t-\\partial_\\nu u)^2\\le0$。又 $E(0)=\\frac12\\int_{B(0,R)}(0)=0$，故 $E(t)=0$；从而在 $\\Omega_t$ 中 $\\nabla u=0$、$u_t=0$，$u$ 为仅依赖时间的常数，由 $t=0$ 时球内 $u=0$ 得该常数为零。对任意锥内点取合适 $t$ 即得结论。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#7",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "能量守恒能否直接推出非线性波动方程的整体存在性？",
+    "options": [],
+    "answer": "不能直接推出。能量守恒只给出先验界；要得到整体解，还需局部存在性、解对初值的连续依赖、以及“能量界足以控制延拓所需范数”等条件；对非线性方程能量还可能不强制、甚至不变号。能量守恒是必要条件而非充分条件。",
+    "hint": "区分“先验界”与“全局存在”；考察能量泛函的正性与控制量。",
+    "explanation": "对线性波动方程，能量守恒给出 $\\|u_t\\|_2,\\|\\nabla u\\|_2$ 的界；在有界区域上由 Poincaré 还控制 $\\|u\\|_2$，结合局部存在性即可延拓到全局。但对非线性波动方程（如 $u_{tt}-\\Delta u=|u|^{p-1}u$），能量可能不强制（$p$ 大时），守恒的能量不能控制后来需要的 $H^1$ 范数；证明整体存在需额外的单调性或小性条件。即使能量强制，也要保证局部存在时间只依赖该能量界，否则仍可能有限时间爆破。故“能量守恒”本身不自动等于整体存在。"
+  },
+  {
+    "id": "math/advanced-pde/energy-methods#8",
+    "node": "math/advanced-pde/energy-methods",
+    "difficulty": 5,
+    "type": "short",
+    "question": "对 $u_{tt}-\\Delta u=f$（适当齐次边界条件），定义 $E(t)=\\frac12\\int_\\Omega(u_t^2+|\\nabla u|^2)$。证明 $\\sqrt{E(t)}\\le\\sqrt{E(0)}+\\frac1{\\sqrt2}\\int_0^t\\|f(s)\\|_{L^2}\\,ds$。",
+    "options": [],
+    "answer": "$E'=\\int_\\Omega f u_t\\le\\|f\\|_2\\|u_t\\|_2\\le\\|f\\|_2\\sqrt{2E}$，故 $(\\sqrt E)'=\\frac{E'}{2\\sqrt E}\\le\\frac1{\\sqrt2}\\|f\\|_2$，积分即得。",
+    "hint": "用 Cauchy–Schwarz 与 $\\|u_t\\|_2^2\\le2E$。",
+    "explanation": "由方程，$E'=\\int_\\Omega(u_tu_{tt}+\\nabla u\\cdot\\nabla u_t)=\\int_\\Omega u_t(u_{tt}-\\Delta u)+\\int_{\\partial\\Omega}\\partial_\\nu u\\,u_t$。边界项为零（Dirichlet），故 $E'=\\int_\\Omega f u_t\\le\\|f\\|_2\\|u_t\\|_2\\le\\|f\\|_2\\sqrt{2E}$。若 $E>0$，则 $(\\sqrt E)'=E'/(2\\sqrt E)\\le\\|f\\|_2/\\sqrt2$；$E=0$ 时不等式平凡。积分得 $\\sqrt{E(t)}\\le\\sqrt{E(0)}+\\frac1{\\sqrt2}\\int_0^t\\|f(s)\\|_2\\,ds$。这说明源项通过“半能量”线性增长控制。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#1",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列哪个算子生成 $L^2(\\mathbb R^n)$ 上的热半群 $e^{t\\Delta}$？",
+    "options": [
+      "A. $\\Delta$，定义域 $H^2(\\mathbb R^n)$",
+      "B. 乘以 $|\\xi|$ 的乘子",
+      "C. $\\partial_x$",
+      "D. 恒等算子"
+    ],
+    "answer": "A",
+    "hint": "Fourier 变换把 $e^{t\\Delta}$ 变成乘子 $e^{-t|\\xi|^2}$。",
+    "explanation": "在 Fourier 侧，$e^{t\\Delta}$ 是乘子 $e^{-t|\\xi|^2}$；其生成元是乘子 $-|\\xi|^2$，对应物理侧的 $\\Delta$，定义域为 $H^2$。乘以 $|\\xi|$ 生成 $e^{t|\\xi|}$（增长），$\\partial_x$ 生成平移，均不对。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#2",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$A$ 生成 $C_0$ 半群的 Hille–Yosida 条件（常数 $\\omega$）是：",
+    "options": [
+      "A. $A$ 闭、稠定，且 $\\|(\\lambda-A)^{-k}\\|\\le\\frac{M}{(\\lambda-\\omega)^k}$ 对一切 $k\\ge1$、$\\lambda>\\omega$ 成立",
+      "B. $A$ 有界",
+      "C. $A$ 自伴",
+      "D. $A$ 是紧算子"
+    ],
+    "answer": "A",
+    "hint": "生成元的谱条件；闭性与稠定是前提。",
+    "explanation": "Hille–Yosida 定理：$A$ 生成 $C_0$ 半群当且仅当 $A$ 闭、稠定，且存在 $\\omega\\in\\mathbb R$、$M\\ge1$ 使对一切 $\\lambda>\\omega$ 与 $k=1,2,\\dots$ 有 $\\|(\\lambda-A)^{-k}\\|\\le M/(\\lambda-\\omega)^k$。故 A 正确；有界、自伴、紧都不是一般生成元的必要条件。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#3",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "解析半群 $e^{tA}$ 的平滑性（$t>0$）表现为：",
+    "options": [
+      "A. $e^{tA}$ 把 $X$ 映入 $D(A^k)$，且 $\\|A^ke^{tA}\\|\\le C_kt^{-k}$（$k\\ge1$）",
+      "B. $e^{tA}$ 总是紧算子",
+      "C. $\\|A^ke^{tA}\\|\\le C_kt^{k}$",
+      "D. $e^{tA}$ 只是有界但不平滑"
+    ],
+    "answer": "A",
+    "hint": "解析半群在正时间立刻平滑。",
+    "explanation": "解析半群的扇形估计蕴含 $A^k e^{tA}$ 的 $t^{-k}$ 型界，故 $t>0$ 时 $e^{tA}x\\in D(A^k)$ 对一切 $k$；这是“即时平滑”的精确表述。B 需额外紧性（如热方程在区域上的紧预解），并非解析性自动给出；C 的幂次方向反了。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#4",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 $u_t=Au+f(t)$、$u(0)=u_0$ 的温和解公式，并说明各项意义。",
+    "options": [],
+    "answer": "$u(t)=e^{tA}u_0+\\int_0^t e^{(t-s)A}f(s)\\,ds$。第一项是齐次方程解，第二项是 Duhamel 卷积项，表示 $s$ 时刻的源 $f(s)$ 经半群传播到 $t$ 时刻。",
+    "hint": "对 $e^{(t-s)A}u(s)$ 关于 $s$ 求导。",
+    "explanation": "设 $u$ 满足 $u_t=Au+f$，$u$ 充分正则。则 $\\frac{d}{ds}[e^{(t-s)A}u(s)]=e^{(t-s)A}(u'(s)-Au(s))=e^{(t-s)A}f(s)$。在 $[0,t]$ 积分得 $u(t)-e^{tA}u_0=\\int_0^t e^{(t-s)A}f(s)ds$，移项即为温和解公式。$e^{tA}u_0$ 解齐次问题，积分项是源的 Duhamel（变参数）卷积项。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#5",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $G_t(x)=(4\\pi t)^{-n/2}e^{-|x|^2/(4t)}$，$u(t)=G_t*f$。证明 $\\|u(t)\\|_{L^\\infty}\\le(4\\pi t)^{-n/2}\\|f\\|_{L^1}$。",
+    "options": [],
+    "answer": "$|u(t,x)|\\le\\int G_t(x-y)|f(y)|dy\\le\\|G_t\\|_\\infty\\|f\\|_1$，而 $\\|G_t\\|_\\infty=(4\\pi t)^{-n/2}$。",
+    "hint": "把卷积用 Hölder 或直接估计。",
+    "explanation": "由卷积定义 $u(t,x)=\\int G_t(x-y)f(y)\\,dy$。于是 $|u(t,x)|\\le\\int G_t(x-y)|f(y)|\\,dy\\le\\sup_y G_t(x-y)\\int|f(y)|dy=\\|G_t\\|_\\infty\\|f\\|_1$。$G_t$ 在 $x=0$ 取最大值 $(4\\pi t)^{-n/2}$，故 $\\|u(t)\\|_\\infty\\le(4\\pi t)^{-n/2}\\|f\\|_1$。这是 $L^1\\to L^\\infty$ 的衰减估计。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#6",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 $A=\\Delta$（定义域 $H^2(\\mathbb R^n)$）生成 $L^2(\\mathbb R^n)$ 上的 $C_0$ 半群 $e^{tA}$，且该半群由热核卷积给出。",
+    "options": [],
+    "answer": "在 Fourier 侧 $e^{tA}$ 是乘子 $e^{-t|\\xi|^2}$；由控制收敛得强连续，半群性质显然，$t\\to0^+$ 时 $(e^{tA}-I)f\\to0$，生成元由 $(e^{tA}f-f)/t\\to-|\\xi|^2\\hat f$ 得出为 $\\Delta$，定义域 $H^2$。",
+    "hint": "Plancherel + Fourier 乘子；也可用 $e^{t\\Delta}f=G_t*f$。",
+    "explanation": "设 $\\mathcal F$ 为 Fourier 变换。对 $f\\in L^2$，定义 $e^{tA}f=\\mathcal F^{-1}(e^{-t|\\xi|^2}\\mathcal F f)$。则：$\\|e^{tA}f\\|_2\\le\\|f\\|_2$；$e^{tA}e^{sA}=e^{(t+s)A}$；由控制收敛，$t\\to t_0$ 时 $\\|e^{tA}f-e^{t_0A}f\\|_2\\to0$；$t\\to0^+$ 时同样有强连续性。对 Schwartz 函数 $f$，$(e^{tA}f-f)/t$ 的 Fourier 变换为 $\\frac{e^{-t|\\xi|^2}-1}{t}\\hat f\\to-|\\xi|^2\\hat f$，即 $\\Delta f$。因此生成元是 $\\Delta$ 在 $H^2$ 上的延拓（$A$ 闭、稠定）。又乘法在 Fourier 侧对应于卷积，$\\mathcal F^{-1}(e^{-t|\\xi|^2}\\mathcal F f)=G_t*f$。故结论成立。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#7",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "对 $u_t-\\Delta u=0$（$u_0\\ge0$），说明解为何非负，并写出极大值原理；若 $u_0$ 有界，能得到什么界？",
+    "options": [],
+    "answer": "热核 $G_t>0$，$u=G_t*u_0\\ge0$；若 $0\\le u_0\\le M$ 则 $0\\le u(t,x)\\le M$（$\\|u(t)\\|_\\infty\\le\\|u_0\\|_\\infty$）；有界解的最大值不超过初始上确界，这体现比较原理。",
+    "hint": "用 $G_t$ 的卷积与 $\\int G_t=1$。",
+    "explanation": "$u(t,x)=\\int G_t(x-y)u_0(y)dy$，而 $G_t>0$，故 $u_0\\ge0$ 蕴含 $u(t,x)\\ge0$。若 $0\\le u_0\\le M$，则 $0\\le u(t,x)\\le M\\int G_t(x-y)dy=M$，即 $\\|u(t)\\|_\\infty\\le\\|u_0\\|_\\infty$。更一般地，比较原理：若 $u\\le v$ 在抛物边界上，则 $u\\le v$ 在内部；对全体空间情形，就是 $G_t$ 保正性所给出的热方程最大/最小原理。"
+  },
+  {
+    "id": "math/advanced-pde/semigroup-parabolic#8",
+    "node": "math/advanced-pde/semigroup-parabolic",
+    "difficulty": 5,
+    "type": "short",
+    "question": "为什么解析半群适合处理半线性抛物方程 $u_t+Au=f(u)$ 的局部存在性？请提及分数幂与平滑估计。",
+    "options": [],
+    "answer": "解析半群满足 $\\|A^\\theta e^{tA}\\|\\le C_\\theta t^{-\\theta}$（$0\\le\\theta\\le1$）与 $t>0$ 的平滑性；把非线性项 $f(u)$ 放入适当的分数幂空间 $X_\\gamma=D(A^\\gamma)$（或插值空间），用 Duhamel 公式在 $C([0,T];X_\\gamma)$（或 $L^p$ 空间）中作压缩映射，可在短时间 $T$ 内得到局部温和解；对粗糙初值也有意义。",
+    "hint": "Duhamel 公式 + 压缩映射 + 解析半群估计。",
+    "explanation": "半线性方程 $u_t+Au=f(u)$ 的温和解为 $u(t)=e^{-tA}u_0+\\int_0^t e^{-(t-s)A}f(u(s))ds$（符号按定义调整）。解析性给出：对每个 $t>0$，$e^{-tA}:X\\to D(A^k)$ 有界且 $\\|A^ke^{-tA}\\|\\le C_kt^{-k}$；分数幂 $A^\\theta$（$0<\\theta<1$）满足 $\\|A^\\theta e^{-tA}\\|\\le C_\\theta t^{-\\theta}$，且 $D(A^\\theta)$ 是内插空间。于是非线性项在 $D(A^\\theta)$ 中的 Lipschitz 性（$f$ 足够光滑、$n$ 与 $p$ 次临界）使 Duhamel 算子在小 $T$ 上成为压缩映射，从而局部存在；对初值只需在 $X$ 中，解在 $t>0$ 后立即进入更光滑的空间。这比只依赖 $C_0$ 半群的框架更灵活。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#1",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对 $n\\ge3$，方程 $-\\Delta u=|u|^{p-1}u$ 的临界增长指数（$H^1_0\\hookrightarrow L^{p+1}$ 的临界点对应的 $p$）是：",
+    "options": [
+      "A. $p=\\frac{n+2}{n-2}$",
+      "B. $p=\\frac{2n}{n-2}$",
+      "C. $p=\\frac{n}{n-2}$",
+      "D. $p=1+\\frac2n$"
+    ],
+    "answer": "A",
+    "hint": "临界 Sobolev 指数是 $2^*=\\frac{2n}{n-2}$，临界 $p$ 满足 $p+1=2^*$。",
+    "explanation": "$2^*=\\frac{2n}{n-2}$，故 $p=2^*-1=\\frac{2n}{n-2}-1=\\frac{n+2}{n-2}$，选 A。B 是 $2^*$ 本身；D 是 Fujita 指数（热方程）。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#2",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "全空间 $\\mathbb R^n$ 上 $u_t-\\Delta u=u^p$（$u\\ge0$）的 Fujita 临界指数是：",
+    "options": [
+      "A. $1+\\frac2n$",
+      "B. $1+\\frac4n$",
+      "C. $\\frac{n+2}{n-2}$",
+      "D. $\\frac{n}{n-2}$"
+    ],
+    "answer": "A",
+    "hint": "Fujita 临界指数 $p_c=1+2/n$。",
+    "explanation": "Fujita 定理：$1<p\\le1+2/n$ 时任意非平凡非负解有限时间爆破；$p>1+2/n$ 时存在小初值的全局正解。故 $p_c=1+2/n$，选 A。该指数来自伸缩 $\\lambda^{2/(p-1)-n}$ 的平衡（见本节点习题 8）。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#3",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "山路引理（mountain pass lemma）所需的核心假设是：",
+    "options": [
+      "A. $E(0)=0$，存在 $e$ 使 $E(e)<0$，存在 $r>0$ 使 $\\|u\\|=r$ 时 $E(u)>0$，并且 $E$ 满足 Palais–Smale 条件（或相应紧性）",
+      "B. $E$ 是凸泛函",
+      "C. $E$ 有界",
+      "D. $E$ 强制且弱下半连续"
+    ],
+    "answer": "A",
+    "hint": "山路几何是“正能球面 + 负能点 + 紧性”。",
+    "explanation": "山路引理要求泛函从原点附近的正能球面“翻过山”到负能区域，若没有临界点就会与 PS 条件矛盾；故需 A 中的几何与紧性。B、D 属于直接方法的范畴；C 与几何无关。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#4",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述 Palais–Smale 条件与 Ambrosetti–Rabinowitz 条件，并说明 AR 条件如何帮助验证 PS 条件。",
+    "options": [],
+    "answer": "PS：若 $E(u_k)$ 有界且 $E'(u_k)\\to0$，则 $\\{u_k\\}$ 有收敛子列（或弱收敛于临界点）。AR：存在 $\\mu>2$、$R>0$ 使 $0<\\mu F(x,u)\\le uf(x,u)$ 对 $|u|\\ge R$ 成立（$F'=f$）。AR 先给出 $\\|u_k\\|$ 的一致界，再利用 Sobolev 紧嵌入（次临界）抽出收敛子列，因此验证 PS。",
+    "hint": "AR 配 $\\mu E(u_k)-\\langle E'(u_k),u_k\\rangle$。",
+    "explanation": "Palais–Smale 条件（PS）：任何满足 $\\sup_k E(u_k)<\\infty$、$E'(u_k)\\to0$ 的序列都有强收敛子列。Ambrosetti–Rabinowitz 条件：存在 $\\mu>2$ 与 $R>0$ 使 $0<\\mu F(x,u)\\le uf(x,u)$（$|u|\\ge R$）。它给出 $\\mu E(u)-\\langle E'(u),u\\rangle$ 中二次项的正控制，从而 PS 序列有界；在有界区域且 $f$ 次临界时，$\\|u_k\\|_{H^1}$ 有界结合 Rellich 紧嵌入得到强收敛子列（对 $L^q$ 或 $H^1$ 的收敛需用方程一致）。故 AR 条件保证 PS。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#5",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $\\Omega$ 星形，$u$ 是 $-\\Delta u=|u|^{p-1}u$ 于 $\\Omega$、$u=0$ 于 $\\partial\\Omega$ 的非平凡弱解。由 Pohozaev 恒等式说明当 $p\\ge\\frac{n+2}{n-2}$ 时导出矛盾。",
+    "options": [],
+    "answer": "Pohozaev：$\\frac{n-2}{2}\\int|\\nabla u|^2-\\frac{n}{p+1}\\int|u|^{p+1}=-\\frac12\\int_{\\partial\\Omega}(x\\cdot\\nu)(\\partial_\\nu u)^2$。结合 $\\int|\\nabla u|^2=\\int|u|^{p+1}$，当 $p>\\frac{n+2}{n-2}$ 时左端严格正而右端 $\\le0$，矛盾；$p=\\frac{n+2}{n-2}$ 时右端为零，得 $\\partial_\\nu u=0$，结合 $u=0$ 与唯一延拓得 $u\\equiv0$；故 $p\\ge\\frac{n+2}{n-2}$ 时无非平凡解。",
+    "hint": "乘以 $x\\cdot\\nabla u$；星形区域 $x\\cdot\\nu\\ge0$。",
+    "explanation": "Pohozaev 恒等式可由方程乘 $x\\cdot\\nabla u$、分部积分得到（见正文推导）：$\\frac{n-2}{2}\\int|\\nabla u|^2-\\frac{n}{p+1}\\int|u|^{p+1}=-\\frac12\\int_{\\partial\\Omega}(x\\cdot\\nu)(\\partial_\\nu u)^2dS$。对方程乘 $u$ 得 $\\int|\\nabla u|^2=\\int|u|^{p+1}$。代入后左端为 $[\\frac{n-2}{2}-\\frac{n}{p+1}]\\int|u|^{p+1}$，系数在 $p=\\frac{n+2}{n-2}$ 为零、在 $p>\\frac{n+2}{n-2}$ 为正。若 $p>\\frac{n+2}{n-2}$，左端正而右端非正，矛盾；若 $p=\\frac{n+2}{n-2}$，左端为零，右端非正且 $x\\cdot\\nu\\ge0$，故 $\\partial_\\nu u=0$ 于 $\\partial\\Omega$。与 $u=0$ 一起为超定边界条件，由唯一延拓（或对正解用 Hopf 引理）得 $u\\equiv0$。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#6",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $u\\ge0$ 是 $u_t-\\Delta u=u^p$ 在有界区域上满足齐次 Dirichlet 条件的解（$p>1$）。取 $-\\Delta\\varphi_1=\\lambda_1\\varphi_1$、$\\varphi_1>0$，令 $y(t)=\\int_\\Omega u\\varphi_1$。证明 $y'(t)\\ge-\\lambda_1y(t)+cy(t)^p$，并说明大初值导致有限时间爆破。",
+    "options": [],
+    "answer": "$y'=\\int(u_t\\varphi_1)=\\int(\\Delta u+u^p)\\varphi_1=-\\lambda_1y+\\int u^p\\varphi_1$；由 Jensen（权重 $\\varphi_1$）得 $\\int u^p\\varphi_1\\ge(\\int u\\varphi_1)^p/(\\int\\varphi_1)^{p-1}$，即 $c=(\\int\\varphi_1)^{1-p}>0$。于是 $y'\\ge-\\lambda_1y+cy^p$，$y$ 超过阈值 $\\lambda_1/c$ 的 $1/(p-1)$ 次幂时按常微分方程比较在有限时间爆破。",
+    "hint": "乘 $\\varphi_1$ 积分 + Jensen；再与 ODE 比较。",
+    "explanation": "$-\\Delta\\varphi_1=\\lambda_1\\varphi_1$，分部积分（$u,\\varphi_1$ 均零边界）得 $\\int\\Delta u\\,\\varphi_1=\\int u\\Delta\\varphi_1=-\\lambda_1y$，故 $y'=-\\lambda_1y+\\int u^p\\varphi_1$。由 Hölder/Jensen（概率测度 $d\\mu=\\varphi_1/\\int\\varphi_1$）：$\\int u^p\\varphi_1=(\\int\\varphi_1)\\int u^p d\\mu\\ge(\\int\\varphi_1)(\\int u\\,d\\mu)^p=y^p/(\\int\\varphi_1)^{p-1}$。令 $c=(\\int\\varphi_1)^{1-p}>0$。得 $y'\\ge-\\lambda_1y+cy^p$。若 $y(0)>(\\lambda_1/c)^{1/(p-1)}$，则比较定理给出 $y(t)$ 在有限时间趋于 $+\\infty$，于是 $\\int u\\varphi_1$ 爆破，$u$ 不可能全局存在。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#7",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明：Fujita 定理说明当 $p>p_c$ 时，$u_t-\\Delta u=u^p$ 在 $\\mathbb R^n$ 上的所有非负解都全局存在。",
+    "options": [],
+    "answer": "错误。$p>p_c$ 时只保证**小**初值的全局存在（且可一致有界）；大初值仍可能在有限时间爆破。$1<p\\le p_c$ 时任意非平凡非负解都爆破。",
+    "hint": "Fujita 定理的两半：临界及以下全爆破，超临界小数据全局。",
+    "explanation": "Fujita 定理：$1<p\\le p_c=1+2/n$ 时，任意非平凡非负解有限时间爆破；$p>p_c$ 时，存在 $\\varepsilon>0$，当初值足够小（如 $\\|u_0\\|_{L^1}$ 或适当范数小）时解全局存在且一致有界。但大初值（例如常数大初值）可使解在有限时间爆破，所以“所有解全局存在”是错的。"
+  },
+  {
+    "id": "math/advanced-pde/nonlinear-pde#8",
+    "node": "math/advanced-pde/nonlinear-pde",
+    "difficulty": 5,
+    "type": "short",
+    "question": "令 $u_\\lambda(x,t)=\\lambda^{2/(p-1)}u(\\lambda x,\\lambda^2t)$。验证它仍是 $u_t-\\Delta u=u^p$ 的解，并计算 $\\|u_\\lambda(0)\\|_{L^1}$，据此解释 $p_c=1+2/n$。",
+    "options": [],
+    "answer": "$\\partial_t u_\\lambda=\\lambda^{2/(p-1)+2}u_t$，$\\Delta u_\\lambda=\\lambda^{2/(p-1)+2}\\Delta u$，$u_\\lambda^p=\\lambda^{2p/(p-1)}u^p$，而 $\\frac{2}{p-1}+2=\\frac{2p}{p-1}$，故方程不变。$\\|u_\\lambda(0)\\|_{L^1}=\\lambda^{\\frac{2}{p-1}-n}\\|u_0\\|_{L^1}$；临界 $p$ 恰使该指数为零：$\\frac{2}{p-1}=n$，即 $p=1+\\frac2n$。",
+    "hint": "链式法则；变量代换 $y=\\lambda x$。",
+    "explanation": "$u_\\lambda(x,t)=\\lambda^a u(\\lambda x,\\lambda^2t)$，$a=\\frac{2}{p-1}$。则 $\\partial_tu_\\lambda=\\lambda^{a+2}u_t$，$\\Delta u_\\lambda=\\lambda^{a+2}\\Delta u$，$u_\\lambda^p=\\lambda^{ap}u^p$。因 $a+2=\\frac{2}{p-1}+2=\\frac{2p}{p-1}=ap$，故 $u_\\lambda$ 仍满足方程。$\\|u_\\lambda(0)\\|_{L^1}=\\lambda^a\\int|u_0(\\lambda x)|dx=\\lambda^{a-n}\\|u_0\\|_{L^1}$。当 $p=1+2/n$ 时 $a=n$，$L^1$ 范数不变；$p<1+2/n$ 时 $L^1$ 范数随 $\\lambda$ 增大而增大，$p>1+2/n$ 时减小。这一标度平衡正是 Fujita 临界指数的来源。"
+  }
+]

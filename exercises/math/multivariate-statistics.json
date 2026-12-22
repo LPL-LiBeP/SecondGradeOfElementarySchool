@@ -1,0 +1,497 @@
+[
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#1",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $X\\sim N_p(\\mu,\\Sigma)$，$A$ 为 $m\\times p$ 常数矩阵，$b\\in\\mathbb R^m$。则 $AX+b$ 的分布为（ ）",
+    "options": [
+      "A. $N_m(A\\mu+b,\\ A\\Sigma A^T)$",
+      "B. $N_m(A\\mu+b,\\ A\\Sigma)$",
+      "C. $N_m(\\mu+b,\\ A\\Sigma A^T)$",
+      "D. $N_p(A\\mu+b,\\ A\\Sigma A^T)$"
+    ],
+    "answer": "A",
+    "hint": "利用线性变换下均值与协方差矩阵的变换公式：$E(AX+b)=A\\mu+b$，$\\operatorname{Cov}(AX+b)=A\\Sigma A^T$。",
+    "explanation": "多元正态分布在线性（仿射）变换下仍为正态分布：若 $Y=AX+b$，则 $E(Y)=A\\mu+b$，$\\operatorname{Cov}(Y)=A\\operatorname{Cov}(X)A^T=A\\Sigma A^T$。因此 $AX+b\\sim N_m(A\\mu+b,A\\Sigma A^T)$。选项 A 正确。B 的协方差维度与 $A\\Sigma$ 不符；C 的均值错误；D 的维数错误（结果应为 $m$ 维）。$A\\Sigma A^T$ 是半正定矩阵，允许奇异，此时分布退化到 $\\mathbb R^m$ 的某个仿射子空间上。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#2",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X\\sim N_p(\\mu,\\Sigma)$，将 $X$、$\\mu$、$\\Sigma$ 按 $p_1+p_2=p$ 分块，且 $\\Sigma_{22}$ 正定。则条件分布 $X_1\\mid X_2=x_2$ 为（ ）",
+    "options": [
+      "A. $N_{p_1}\\big(\\mu_1+\\Sigma_{12}\\Sigma_{22}^{-1}(x_2-\\mu_2),\\ \\Sigma_{11}-\\Sigma_{12}\\Sigma_{22}^{-1}\\Sigma_{21}\\big)$",
+      "B. $N_{p_1}\\big(\\mu_1,\\ \\Sigma_{11}\\big)$",
+      "C. $N_{p_1}\\big(\\mu_1+\\Sigma_{12}(x_2-\\mu_2),\\ \\Sigma_{11}-\\Sigma_{12}\\Sigma_{22}\\Sigma_{21}\\big)$",
+      "D. $N_{p_2}\\big(\\mu_2+\\Sigma_{21}\\Sigma_{11}^{-1}(x_1-\\mu_1),\\ \\Sigma_{22}-\\Sigma_{21}\\Sigma_{11}^{-1}\\Sigma_{12}\\big)$"
+    ],
+    "answer": "A",
+    "hint": "把条件分布理解为 $X_1$ 对 $X_2$ 的线性回归：均值是回归函数，协方差是 Schur 补。",
+    "explanation": "对联合正态，条件分布也是正态，且 $E(X_1\\mid X_2=x_2)=\\mu_1+\\Sigma_{12}\\Sigma_{22}^{-1}(x_2-\\mu_2)$，$\\operatorname{Cov}(X_1\\mid X_2=x_2)=\\Sigma_{11}-\\Sigma_{12}\\Sigma_{22}^{-1}\\Sigma_{21}$。这个条件协方差与 $x_2$ 无关，正是 Schur 补 $\\Sigma_{11\\cdot2}$。A 正确。B 忽略了条件信息；C 的协方差缺逆矩阵且指数错误；D 是 $X_2\\mid X_1=x_1$ 的公式，不是 $X_1\\mid X_2$。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#3",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述多元正态分布 $N_p(\\mu,\\Sigma)$ 的密度函数（$\\Sigma$ 正定时）与特征函数，并说明 $\\Sigma$ 需要满足的条件。",
+    "options": [],
+    "answer": "密度为 $f(x)=(2\\pi)^{-p/2}|\\Sigma|^{-1/2}\\exp\\{-\\frac12(x-\\mu)^T\\Sigma^{-1}(x-\\mu)\\}$；特征函数为 $\\varphi_X(t)=\\exp\\{it^T\\mu-\\frac12 t^T\\Sigma t\\}$。要求 $\\Sigma$ 为对称正定矩阵（若只半正定，则分布退化为低维仿射子空间上的正态，不存在 $\\mathbb R^p$ 上的密度）。",
+    "hint": "密度与一元正态形式类似，指数中的 $(x-\\mu)^2/\\sigma^2$ 换成二次型；特征函数由均值与协方差完全决定。",
+    "explanation": "若 $\\Sigma$ 正定，则 $N_p(\\mu,\\Sigma)$ 的密度为 $f(x)=(2\\pi)^{-p/2}|\\Sigma|^{-1/2}\\exp\\{-\\frac12(x-\\mu)^T\\Sigma^{-1}(x-\\mu)\\}$，可视为 $X=\\mu+\\Sigma^{1/2}Z$（$Z\\sim N_p(0,I_p)$）的线性变换再作变量替换。其特征函数为 $\\varphi_X(t)=E[e^{it^TX}]=\\exp\\{it^T\\mu-\\frac12 t^T\\Sigma t\\}$。$\\Sigma$ 必须对称半正定；要使密度存在（即分布在 $\\mathbb R^p$ 中有正的 Lebesgue 密度），需要 $\\Sigma$ 正定。若 $\\Sigma$ 奇异，分布退化到某个低维仿射子空间，但特征函数仍有效并唯一确定分布。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#4",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设 $(X_1,X_2)$ 服从二元正态分布，$E(X_1)=\\mu_1$，$E(X_2)=\\mu_2$，$\\operatorname{Var}(X_1)=4$，$\\operatorname{Var}(X_2)=9$，$\\operatorname{Cov}(X_1,X_2)=2$。求条件分布 $X_1\\mid X_2=x_2$ 的均值与方差。",
+    "options": [],
+    "answer": "条件均值 $E(X_1\\mid X_2=x_2)=\\mu_1+\\frac29(x_2-\\mu_2)$，条件方差 $\\operatorname{Var}(X_1\\mid X_2=x_2)=4-\\frac{2^2}{9}=\\frac{32}{9}$。",
+    "hint": "二元情形的条件均值为 $\\mu_1+\\frac{\\sigma_{12}}{\\sigma_2^2}(x_2-\\mu_2)$，条件方差为 $\\sigma_1^2-\\frac{\\sigma_{12}^2}{\\sigma_2^2}$。",
+    "explanation": "这里 $\\sigma_{12}=\\operatorname{Cov}(X_1,X_2)=2$，$\\sigma_2^2=9$，$\\sigma_1^2=4$。由联合正态的条件分布公式，$E(X_1\\mid X_2=x_2)=\\mu_1+\\frac{2}{9}(x_2-\\mu_2)$，$\\operatorname{Var}(X_1\\mid X_2=x_2)=4-\\frac{2^2}{9}=4-\\frac49=\\frac{32}{9}$。条件方差与 $x_2$ 无关，体现了同方差性；条件均值对 $x_2$ 是线性的。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#5",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_n$ 独立同分布于 $N_2(\\mu,\\Sigma)$，$n=5$。已知样本均值 $\\bar X=(2,3)^T$，样本协方差矩阵 $S$ 满足 $S_{11}=2$，$S_{22}=3$，$S_{12}=S_{21}=1$。检验 $H_0:\\mu=(0,0)^T$ 时，计算 Hotelling $T^2$ 统计量及其对应的 $F$ 统计量。",
+    "options": [],
+    "answer": "$T^2=18$，相应地 $F=\\frac{n-p}{p(n-1)}T^2=\\frac38\\times18=\\frac{27}{4}=6.75$。",
+    "hint": "$T^2=n(\\bar X-\\mu_0)^TS^{-1}(\\bar X-\\mu_0)$；在 $H_0$ 下 $T^2\\sim\\frac{p(n-1)}{n-p}F_{p,n-p}$。",
+    "explanation": "先求 $S^{-1}$。对 $S=\\begin{pmatrix}2&1\\\\1&3\\end{pmatrix}$，$|S|=6-1=5$，故 $S^{-1}=\\frac15\\begin{pmatrix}3&-1\\\\-1&2\\end{pmatrix}$。于是 $S^{-1}\\bar X=\\frac15(6-3,\\ -2+6)^T=(\\frac35,\\frac45)^T$，$\\bar X^TS^{-1}\\bar X=2\\cdot\\frac35+3\\cdot\\frac45=\\frac{18}{5}$。故 $T^2=5\\cdot\\frac{18}{5}=18$。在 $H_0$ 下 $T^2\\sim\\frac{p(n-1)}{n-p}F_{p,n-p}=\\frac{2\\cdot4}{3}F_{2,3}$，所以 $F=\\frac{n-p}{p(n-1)}T^2=\\frac{3}{8}\\cdot18=\\frac{27}{4}=6.75$。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#6",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断：若 $\\operatorname{Cov}(X,Y)=0$，则 $X$ 与 $Y$ 独立。这对联合正态分布是否成立？请对一般分布给出一个反例。",
+    "options": [],
+    "answer": "一般分布下不成立；若 $(X,Y)$ 联合正态，则协方差为 $0$ 等价于独立。反例：取 $X\\sim N(0,1)$，$Y=X^2$，则 $\\operatorname{Cov}(X,Y)=E(X^3)-E(X)E(X^2)=0$，但 $Y$ 由 $X$ 完全决定，二者不独立。",
+    "hint": "协方差只刻画线性相关；联合正态时协方差矩阵完全决定分布，而对一般分布分布的高阶结构不受协方差控制。",
+    "explanation": "协方差为零只排除线性相关，不能排除非线性依赖。反例：$X\\sim N(0,1)$，$Y=X^2$。则 $E(X)=0$，$E(X^3)=0$，故 $\\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)=E(X^3)-0=0$；但给定 $X$ 就完全知道 $Y=X^2$，例如 $P(Y\\le1\\mid X=2)=0\\ne P(Y\\le1)$，故不独立。若 $(X,Y)$ 联合正态，则均值向量与协方差矩阵完全决定联合分布；$\\operatorname{Cov}(X,Y)=0$ 使协方差矩阵成为对角矩阵，联合密度分解为两个边缘密度的乘积，因此 $X$ 与 $Y$ 独立。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#7",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $X_1,\\dots,X_n$（$n>p$）独立同分布于 $N_p(\\mu,\\Sigma)$。证明 $\\mu$ 与 $\\Sigma$ 的极大似然估计分别为 $\\hat\\mu=\\bar X$ 与 $\\hat\\Sigma=\\frac1n\\sum_{i=1}^n(X_i-\\bar X)(X_i-\\bar X)^T$。",
+    "options": [],
+    "answer": "对数似然为 $\\ell(\\mu,\\Sigma)=-\\frac{np}{2}\\log(2\\pi)-\\frac n2\\log|\\Sigma|-\\frac12\\operatorname{tr}\\{\\Sigma^{-1}\\sum_i(X_i-\\mu)(X_i-\\mu)^T\\}$。对 $\\mu$ 求导得 $\\hat\\mu=\\bar X$；代入后对 $\\Sigma$ 求导，令导数为零得 $\\Sigma=\\frac1n\\sum_i(X_i-\\bar X)(X_i-\\bar X)^T$。",
+    "hint": "写对数似然时用迹来组织求和；使用矩阵微积分公式 $\\partial\\log|\\Sigma|/\\partial\\Sigma=\\Sigma^{-1}$ 与 $\\partial\\operatorname{tr}(\\Sigma^{-1}A)/\\partial\\Sigma=-\\Sigma^{-1}A\\Sigma^{-1}$。",
+    "explanation": "似然函数为 $L=(2\\pi)^{-np/2}|\\Sigma|^{-n/2}\\exp\\{-\\frac12\\sum_i(X_i-\\mu)^T\\Sigma^{-1}(X_i-\\mu)\\}$。取其对数：$\\ell=-\\frac{np}{2}\\log(2\\pi)-\\frac n2\\log|\\Sigma|-\\frac12\\sum_i(X_i-\\mu)^T\\Sigma^{-1}(X_i-\\mu)$。关于 $\\mu$ 求导，得 $\\Sigma^{-1}\\sum_i(X_i-\\mu)=0$，因 $\\Sigma$ 正定，故 $\\sum_i(X_i-\\mu)=0$，$\\hat\\mu=\\bar X$。把 $\\hat\\mu$ 代回并记 $A=\\sum_i(X_i-\\bar X)(X_i-\\bar X)^T$，则 $\\ell=-\\frac{np}{2}\\log(2\\pi)-\\frac n2\\log|\\Sigma|-\\frac12\\operatorname{tr}(\\Sigma^{-1}A)$。关于 $\\Sigma$ 求导并令为零：$-\\frac n2\\Sigma^{-1}+\\frac12\\Sigma^{-1}A\\Sigma^{-1}=0$，左乘右乘 $\\Sigma$ 得 $A=n\\Sigma$，故 $\\hat\\Sigma=A/n$。有 $n>p$ 时 $A$ 几乎必然正定，MLE 存在且唯一；$n\\le p$ 时 $A$ 奇异，否则密度问题需要单独处理。"
+  },
+  {
+    "id": "math/multivariate-statistics/multivariate-distributions#8",
+    "node": "math/multivariate-statistics/multivariate-distributions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $X_1,\\dots,X_n$ 独立同分布于 $N_p(\\mu,\\Sigma)$，样本均值 $\\bar X=\\frac1n\\sum_iX_i$，样本协方差矩阵 $S=\\frac1{n-1}\\sum_i(X_i-\\bar X)(X_i-\\bar X)^T$。下列结论正确的是（ ）",
+    "options": [
+      "A. $\\bar X\\sim N_p(\\mu,\\Sigma/n)$，$(n-1)S\\sim W_p(n-1,\\Sigma)$，且 $\\bar X$ 与 $S$ 独立",
+      "B. $\\bar X\\sim N_p(\\mu,\\Sigma)$，$(n-1)S\\sim W_p(n-1,\\Sigma)$，且 $\\bar X$ 与 $S$ 独立",
+      "C. $\\bar X\\sim N_p(\\mu,\\Sigma/n)$，$(n-1)S\\sim W_p(n,\\Sigma)$，且 $\\bar X$ 与 $S$ 不独立",
+      "D. $\\bar X\\sim N_p(\\mu,\\Sigma/n)$，$S\\sim W_p(n-1,\\Sigma)$，且 $\\bar X$ 与 $S$ 独立"
+    ],
+    "answer": "A",
+    "hint": "样本均值的协方差是 $\\Sigma/n$；样本协方差的 Wishart 分布自由度是 $n-1$，且 $(n-1)S$ 才是 Wishart，不是 $S$。",
+    "explanation": "先看 $\\bar X$：$E(\\bar X)=\\mu$，$\\operatorname{Cov}(\\bar X)=\\Sigma/n$，故 $\\bar X\\sim N_p(\\mu,\\Sigma/n)$，B 错。正态样本下，$\\bar X$ 与离差矩阵相互独立（可用正态向量的正交变换或特征函数证明），C 中“不独立”错。对于 $S=\\frac1{n-1}A$，$A=\\sum_i(X_i-\\bar X)(X_i-\\bar X)^T\\sim W_p(n-1,\\Sigma)$，所以 $(n-1)S\\sim W_p(n-1,\\Sigma)$，A 正确；D 少乘了 $n-1$，$S$ 本身服从的是缩放后的 Wishart 分布。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#1",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "第一主成分是（ ）",
+    "options": [
+      "A. 在合法系数约束下使 $a^TX$ 方差最大的线性组合",
+      "B. 均值最大的线性组合",
+      "C. 系数绝对值最大的线性组合",
+      "D. 与原始变量相关性最小的线性组合"
+    ],
+    "answer": "A",
+    "hint": "主成分分析把注意力放在方差上；约束通常是 $a^Ta=1$（或等价的归一化）。",
+    "explanation": "主成分分析的目标是找 $a$（$a^Ta=1$）使 $\\operatorname{Var}(a^TX)$ 最大。第一主成分就是 $a=e_1$ 对应的 $e_1^TX$，其中 $e_1$ 是协方差矩阵最大特征值对应的单位特征向量。它不是均值最大或系数绝对值最大；也不要求与原始变量相关性最小。方差最大化来自“保留最多变异”的目标。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#2",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对三个标准化变量作主成分分析，若相关系数矩阵的特征值为 $2.0,1.0,1.0$，则第一主成分的方差贡献率为（ ）",
+    "options": [
+      "A. $50\\%$",
+      "B. $25\\%$",
+      "C. $33.3\\%$",
+      "D. $75\\%$"
+    ],
+    "answer": "A",
+    "hint": "标准化后总方差等于变量个数（即特征值之和）；贡献率为 $\\lambda_1/\\sum_i\\lambda_i$。",
+    "explanation": "特征值之和为 $2.0+1.0+1.0=4.0$，这也是标准化后三个变量的总方差。第一主成分的贡献率为 $\\frac{2.0}{4.0}=50\\%$。第二、第三主成分各贡献 $25\\%$。注意贡献率看的是相对比例，不能只看 $\\lambda_1$ 的绝对大小。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#3",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 2,
+    "type": "short",
+    "question": "简述主成分分析与因子分析在模型设定、方差解释和旋转方面的主要区别。",
+    "options": [],
+    "answer": "主成分分析是把原始变量线性变换为互不相关的主成分，是确定性的变量变换，不带测量误差或潜变量模型；因子分析则设定 $X=\\mu+\\Lambda f+\\varepsilon$，其中 $f$ 是潜在公共因子、$\\varepsilon$ 是特殊因子，模型推出 $\\Sigma=\\Lambda\\Lambda^T+\\Psi$，强调公共方差（共性）与独特方差，并可作因子旋转以提高解释性。",
+    "hint": "从“是否有潜变量模型”“是否把总方差分解为公共部分与特殊部分”“是否可旋转”三个方面比较。",
+    "explanation": "主成分分析（PCA）是变量变换：第 $k$ 个主成分是原始变量的线性组合，主成分的方差为协方差矩阵的特征值，所有主成分的方差之和等于原始总方差；它没有误差项，也不假设数据由潜变量生成，常配合标准化后的相关矩阵使用。因子分析（FA）则是生成模型：$X=\\mu+\\Lambda f+\\varepsilon$，$\\operatorname{Cov}(f)=I$，$\\operatorname{Cov}(\\varepsilon)=\\Psi$（对角），于是 $\\Sigma=\\Lambda\\Lambda^T+\\Psi$；对角元 $h_i^2=\\sum_j\\lambda_{ij}^2$ 是公共因子解释的共性方差，$\\psi_i$ 是特殊方差。FA 的载荷不唯一，可作正交或斜交旋转（如 Varimax）以增强解释性；PCA 的主成分方向由协方差矩阵唯一确定，变换意义更直接。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#4",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设两个标准化变量的相关系数矩阵为 $R=\\begin{pmatrix}1&0.6\\\\0.6&1\\end{pmatrix}$。求 $R$ 的特征值、第一主成分及第一主成分的方差贡献率。",
+    "options": [],
+    "answer": "特征值为 $1.6$ 与 $0.4$；第一主成分为 $\\frac1{\\sqrt2}(X_1+X_2)$（或乘以 $-1$），方差贡献率为 $80\\%$。",
+    "hint": "二阶相关系数矩阵 $\\begin{pmatrix}1&r\\\\r&1\\end{pmatrix}$ 的特征值为 $1\\pm r$；对应最大特征值的特征向量满足 $a_1=a_2$。",
+    "explanation": "矩阵 $R$ 的迹为 $2$，行列式为 $1-0.6^2=0.64$，故特征值满足 $\\lambda_1+\\lambda_2=2$、$\\lambda_1\\lambda_2=0.64$，解得 $\\lambda_1=1.6$、$\\lambda_2=0.4$。对 $\\lambda_1=1.6$，解 $(R-1.6I)a=0$，即 $-0.6a_1+0.6a_2=0$，得 $a_1=a_2$，单位化得 $a=(1,1)^T/\\sqrt2$。因此第一主成分为 $(X_1+X_2)/\\sqrt2$，方差为 $1.6$；总方差为 $2$，贡献率 $1.6/2=80\\%$。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#5",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对三个标准化变量作主成分分析，其相关系数矩阵的特征值为 $1.8,0.9,0.3$。求第一、第二主成分各自的方差贡献率及累计贡献率；若要求累计解释方差不少于 $85\\%$，应保留几个主成分？",
+    "options": [],
+    "answer": "第一主成分贡献率 $60\\%$，第二主成分贡献率 $30\\%$，前两个累计 $90\\%$；保留 $2$ 个主成分即可。",
+    "hint": "标准化后总方差等于 $3$，各贡献率用 $\\lambda_i/3$ 计算；累计贡献率逐一相加。",
+    "explanation": "特征值之和 $1.8+0.9+0.3=3$，恰为三个标准化变量的总方差。第一主成分贡献率 $1.8/3=60\\%$，第二主成分 $0.9/3=30\\%$，前两个累计 $90\\%$，第三主成分仅 $10\\%$。由于只保留第一主成分时累计贡献率为 $60\\%<85\\%$，保留两个时 $90\\%\\ge85\\%$，故应保留 $2$ 个主成分。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#6",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断：主成分分析得到的主成分一定相互独立。这个说法是否成立？请区分“不相关”与“独立”，并说明联合正态时的结论。",
+    "options": [],
+    "answer": "不一定。主成分之间保证的是不相关（协方差为零）；不相关一般不推出独立。对联合正态的原始变量，主成分仍是联合正态，此时不相关等价于独立。",
+    "hint": "主成分的构造只对协方差矩阵作正交对角化，因此控制的是二阶矩；独立性是分布层面的性质。",
+    "explanation": "主成分方向的选取使样本协方差矩阵（或总体协方差矩阵）对角化，所以不同主成分之间的协方差为零（常称互不相关）。但“不相关”只刻画线性关系，一般分布下不相关的变量仍可以有非线性依赖。例如两个非正态变量可以协方差为零但不独立。若原始向量 $X$ 服从多元正态，则正交线性变换后 $U=EX$（这里 $E$ 为特征向量矩阵）仍服从多元正态；正态情形下协方差为零蕴含独立，所以此时主成分独立。因此题中“一定独立”应改为“一定不相关；联合正态时独立”。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#7",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $\\Sigma$ 是 $p$ 维正定协方差矩阵，特征值 $\\lambda_1\\ge\\lambda_2\\ge\\cdots\\ge\\lambda_p>0$，对应一组单位正交特征向量 $e_1,\\dots,e_p$。证明：在约束 $a^Ta=1$ 下，$a^T\\Sigma a$ 的最大值为 $\\lambda_1$，在 $a=\\pm e_1$ 处取得；并说明第 $k$ 个主成分对应 $e_k$。",
+    "options": [],
+    "answer": "对第一个结论构造拉格朗日函数 $L(a,\\lambda)=a^T\\Sigma a-\\lambda(a^Ta-1)$，驻点满足 $\\Sigma a=\\lambda a$，故 $\\lambda$ 为特征值、$a$ 为特征向量，此时目标值为 $\\lambda$，最大值 $\\lambda_1$ 在 $\\pm e_1$ 取得。对第 $k$ 个主成分，在 $a^Ta=1$ 且 $a\\perp e_1,\\dots,e_{k-1}$ 下最大化 $a^T\\Sigma a$；写 $a=\\sum_{j\\ge k}c_je_j$，用谱分解得目标 $\\sum_{j\\ge k}\\lambda_jc_j^2\\le\\lambda_k\\sum c_j^2=\\lambda_k$，等号在 $a=\\pm e_k$ 取得。",
+    "hint": "第一个主成分用拉格朗日乘子法；第 $k$ 个要额外加上与前 $k-1$ 个特征向量正交的约束，再用谱分解比较系数。",
+    "explanation": "第一主成分：构造 $L=a^T\\Sigma a-\\lambda(a^Ta-1)$，对 $a$ 求导得 $2\\Sigma a-2\\lambda a=0$，即 $\\Sigma a=\\lambda a$；再乘 $a^T$ 得 $a^T\\Sigma a=\\lambda$。因为 $\\Sigma$ 的二次型在单位球上的最大值为最大特征值 $\\lambda_1$，且特征向量单位化后给出 $\\pm e_1$，所以 $\\operatorname{Var}(e_1^TX)=e_1^T\\Sigma e_1=\\lambda_1$，这是最大可能的方差。第 $k$ 个主成分需与前面所有主成分不相关，即 $a^Te_j=0$（$j<k$）。由谱分解 $\\Sigma=\\sum_j\\lambda_je_je_j^T$，写 $a=\\sum_{j=1}^p c_je_j$，约束给出 $\\sum c_j^2=1$ 且 $c_1=\\dots=c_{k-1}=0$，目标为 $\\sum_{j=k}^p\\lambda_jc_j^2\\le\\lambda_k\\sum_{j=k}^p c_j^2=\\lambda_k$。等号在 $a=\\pm e_k$ 时取得，故第 $k$ 个主成分方向为 $e_k$，方差为 $\\lambda_k$。"
+  },
+  {
+    "id": "math/multivariate-statistics/principal-components#8",
+    "node": "math/multivariate-statistics/principal-components",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对三个标准化变量作因子分析，设载荷矩阵为 $\\Lambda$，其行向量依次为 $(0.8,0)$、$(0.7,0.1)$、$(0.6,0.2)$。求三个变量的共性方差、特殊方差以及公共因子解释的总方差（占总方差的比例）。",
+    "options": [],
+    "answer": "共性方差依次为 $0.64,0.50,0.40$；特殊方差依次为 $0.36,0.50,0.60$；公共因子解释的总方差为 $1.54$，占标准化总方差 $3$ 的约 $51.3\\%$。",
+    "hint": "共性 $h_i^2=\\sum_j\\lambda_{ij}^2$；标准化变量的方差为 $1$，故特殊方差 $\\psi_i=1-h_i^2$；总方差为变量个数 $3$。",
+    "explanation": "第 $i$ 个变量的共性方差为载荷行平方和：$h_1^2=0.8^2=0.64$，$h_2^2=0.7^2+0.1^2=0.50$，$h_3^2=0.6^2+0.2^2=0.40$。标准化变量总方差为 $1$，故特殊方差分别为 $1-0.64=0.36$、$1-0.50=0.50$、$1-0.40=0.60$。公共因子解释的总方差为 $\\sum h_i^2=0.64+0.50+0.40=1.54$；三个标准化变量的总方差为 $3$，解释比例为 $1.54/3\\approx51.33\\%$。注意这是主因子/因子分析的方差分解，不是主成分分析中各特征值的贡献。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#1",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 $0$–$1$ 损失下，Bayes 判别规则是（ ）",
+    "options": [
+      "A. 将样本判给后验概率最大的类别",
+      "B. 将样本判给先验概率最大的类别",
+      "C. 将样本判给与样本欧氏距离最近的类别中心",
+      "D. 将样本判给协方差行列式最大的类别"
+    ],
+    "answer": "A",
+    "hint": "在 $0$–$1$ 损失下，误判的期望损失等于被错判的概率；使这个概率最小等价于选后验概率最大的类别。",
+    "explanation": "设观测为 $x$，判别为类别 $k$ 时的条件风险为 $R(k\\mid x)=\\sum_{j\\ne k}P(j\\mid x)$（$0$–$1$ 损失），它等于 $1-P(k\\mid x)$。因此最小化条件风险等价于最大化 $P(k\\mid x)$，即把 $x$ 判给后验概率最大的类别。这一步对任意先验与任意类条件分布都成立；B、C、D 只在特殊条件下可能与 Bayes 规则重合，不是一般原则。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#2",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两总体 $N_p(\\mu_1,\\Sigma)$ 与 $N_p(\\mu_2,\\Sigma)$ 协方差相同，且先验相等。则 Bayes 判别边界是（ ）",
+    "options": [
+      "A. 过两均值中点的超平面，法向量方向为 $\\Sigma^{-1}(\\mu_1-\\mu_2)$",
+      "B. 过两均值中点的球面",
+      "C. 与 $\\Sigma$ 无关的超平面",
+      "D. 二次曲面"
+    ],
+    "answer": "A",
+    "hint": "比较两个正态密度的对数；二次项 $x^T\\Sigma^{-1}x$ 因协方差相同而相消。",
+    "explanation": "两类的对数似然比（先验相等）为 $\\log f_1(x)-\\log f_2(x)=\\frac12[(x-\\mu_2)^T\\Sigma^{-1}(x-\\mu_2)-(x-\\mu_1)^T\\Sigma^{-1}(x-\\mu_1)]$。展开后 $x^T\\Sigma^{-1}x$ 抵消，剩下 $x^T\\Sigma^{-1}(\\mu_1-\\mu_2)-\\frac12(\\mu_1^T\\Sigma^{-1}\\mu_1-\\mu_2^T\\Sigma^{-1}\\mu_2)$，是关于 $x$ 的线性函数，判别边界为超平面，其法向量为 $\\Sigma^{-1}(\\mu_1-\\mu_2)$。等先验时该平面经过两均值的中点。因此 A 正确，B、D 错误；C 错在边界随 $\\Sigma$ 变化。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#3",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述两总体 Fisher 线性判别方向，并说明它在什么条件下与等协方差正态总体的 Bayes 判别方向一致。",
+    "options": [],
+    "answer": "Fisher 线性判别找 $w$ 使 $\\frac{(w^T(\\mu_1-\\mu_2))^2}{w^T\\Sigma w}$ 最大（$\\Sigma$ 为两类的共同或合并类内协方差矩阵），解为 $w\\propto\\Sigma^{-1}(\\mu_1-\\mu_2)$。当两总体均为正态且协方差相等时，这正是 Bayes 判别函数的法向量方向，因此二者一致（阈值/常数项随先验与均值而变）。",
+    "hint": "Fisher 准则最大化类间差异与类内方差之比；对 $w$ 求导或利用广义特征值。",
+    "explanation": "Fisher 线性判别不假设具体分布，只利用一阶、二阶矩：令 $w$ 为投影方向，要求类间均值投影差尽量大、类内方差尽量小，准则为 $J(w)=\\frac{(w^T(\\mu_1-\\mu_2))^2}{w^T\\Sigma w}$。令 $w=\\Sigma^{-1}(\\mu_1-\\mu_2)$，由 Cauchy–Schwarz 不等式（在 $\\Sigma$ 内积下）可知它使 $J(w)$ 最大。正态、等协方差时，Bayes 判别边界由 $\\log(f_1/f_2)$ 的线性部分决定，法向量正是 $\\Sigma^{-1}(\\mu_1-\\mu_2)$；两类先验不等时只是把边界平移，方向不变。所以两者方向一致；但 Fisher 判别本身不构造概率模型，阈值可按不同准则另定。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#4",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设两类总体分别服从 $N(0,1)$ 与 $N(2,1)$，先验概率分别为 $\\pi_1=0.6$、$\\pi_2=0.4$。在 $0$–$1$ 损失下，求 Bayes 判别边界。",
+    "options": [],
+    "answer": "判别边界为 $x=1+\\frac12\\ln\\frac32\\approx1.203$；$x$ 小于该值时判为第一类，大于该值时判为第二类。",
+    "hint": "令后验概率相等：$\\pi_1\\phi(x)=\\pi_2\\phi(x-2)$，其中 $\\phi$ 是标准正态密度；取对数后解 $x$。",
+    "explanation": "判别边界由 $P(1\\mid x)=P(2\\mid x)$ 给出，等价于 $0.6\\cdot\\phi(x)=0.4\\cdot\\phi(x-2)$，其中 $\\phi$ 为标准正态密度。取对数：$\\ln1.5-\\frac{x^2}{2}=-\\frac{(x-2)^2}{2}$，化简得 $\\ln1.5=2x-2$，所以 $x=1+\\frac12\\ln1.5\\approx1.2027$。由于先验偏向右（第一类）？注意第一类均值 $0$、第二类均值 $2$；先验 $0.6$ 比 $0.4$ 更偏向第一类，边界从 $1$ 向右移到约 $1.203$（更大的 $x$ 才判为第二类），符合直觉。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#5",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设二维随机向量 $X\\sim N_2(\\mu,\\Sigma)$，$\\mu=(0,0)^T$，$\\Sigma$ 的对角元均为 $2$，非对角元均为 $1$。求点 $x=(2,2)^T$ 到 $\\mu$ 的马氏距离 $d(x,\\mu)=\\sqrt{(x-\\mu)^T\\Sigma^{-1}(x-\\mu)}$。",
+    "options": [],
+    "answer": "$d(x,\\mu)=\\sqrt{8/3}=\\frac{2\\sqrt6}{3}\\approx1.633$。",
+    "hint": "先求 $\\Sigma^{-1}$：对 $\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$，其逆为 $\\frac13\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$；再作二次型。",
+    "explanation": "这里 $\\Sigma=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$，行列式为 $3$，逆矩阵为 $\\frac13\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$。于是 $\\Sigma^{-1}x=\\frac13(4-2,\\ -2+4)^T=(\\frac23,\\frac23)^T$，所以 $x^T\\Sigma^{-1}x=2\\cdot\\frac23+2\\cdot\\frac23=\\frac83$，$d(x,\\mu)=\\sqrt{8/3}=\\frac{2\\sqrt6}{3}\\approx1.633$。马氏距离用 $\\Sigma^{-1}$ 加权，考虑了变量间的相关性，与欧氏距离 $\\sqrt8$ 不同。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#6",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断：当两类的协方差矩阵不同时，两总体正态的 Bayes 判别边界仍一定是线性的，且 Fisher 线性判别仍是最优 Bayes 规则。",
+    "options": [],
+    "answer": "说法错误。协方差不同时，对数后验比中含有 $x^T(\\Sigma_1^{-1}-\\Sigma_2^{-1})x$ 的二次项，Bayes 边界一般为二次曲面（QDA）；Fisher 线性判别只给出线性投影方向，在协方差不等时不一定与 Bayes 最优规则一致。",
+    "hint": "写出 $\\Sigma_1\\ne\\Sigma_2$ 时的对数似然比，观察二次项是否相消；Fisher 判别只优化线性准则。",
+    "explanation": "正态判别中，类条件密度 $\\log f_i(x)=-\\frac12\\log|\\Sigma_i|-\\frac12(x-\\mu_i)^T\\Sigma_i^{-1}(x-\\mu_i)$（加常数）。当 $\\Sigma_1=\\Sigma_2$ 时 $x^T\\Sigma^{-1}x$ 相消，边界线性；当 $\\Sigma_1\\ne\\Sigma_2$ 时，二次型 $x^T(\\Sigma_1^{-1}-\\Sigma_2^{-1})x$ 保留，判别边界为二次曲面，这对应 QDA。它需要估计两组协方差，参数更多，样本量不足时方差较大。Fisher 线性判别最大化的是投影后的类间/类内比，只使用线性变换；当协方差不同，Bayes 规则非线性，Fisher 线性规则便不再等同于 Bayes 最优，只能视为一种降维或近似分类方法。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#7",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设两类总体分别服从 $N_p(\\mu_1,\\Sigma)$ 与 $N_p(\\mu_2,\\Sigma)$（协方差相同），先验概率为 $\\pi_1,\\pi_2$。证明按后验概率最大判别的边界是线性方程，并写出其法向量方向。",
+    "options": [],
+    "answer": "后验对数比为 $\\log\\frac{P(1\\mid x)}{P(2\\mid x)}=\\log\\frac{\\pi_1}{\\pi_2}+x^T\\Sigma^{-1}(\\mu_1-\\mu_2)-\\frac12(\\mu_1^T\\Sigma^{-1}\\mu_1-\\mu_2^T\\Sigma^{-1}\\mu_2)$。判别边界是它等于 $0$ 的线性方程，法向量 $\\Sigma^{-1}(\\mu_1-\\mu_2)$。",
+    "hint": "用 Bayes 公式写出后验比，取对数；代入两个正态密度，展开并注意二次项相消。",
+    "explanation": "由 Bayes 公式，$P(1\\mid x)/P(2\\mid x)=\\frac{\\pi_1}{\\pi_2}\\cdot\\frac{f_1(x)}{f_2(x)}$。代入 $f_i(x)=(2\\pi)^{-p/2}|\\Sigma|^{-1/2}\\exp\\{-\\frac12(x-\\mu_i)^T\\Sigma^{-1}(x-\\mu_i)\\}$，取对数得 $\\log\\frac{\\pi_1}{\\pi_2}-\\frac12(x-\\mu_1)^T\\Sigma^{-1}(x-\\mu_1)+\\frac12(x-\\mu_2)^T\\Sigma^{-1}(x-\\mu_2)$。展开时 $x^T\\Sigma^{-1}x$ 相消，剩下的项为 $x^T\\Sigma^{-1}(\\mu_1-\\mu_2)-\\frac12(\\mu_1^T\\Sigma^{-1}\\mu_1-\\mu_2^T\\Sigma^{-1}\\mu_2)+\\log\\frac{\\pi_1}{\\pi_2}$。所以判别函数 $\\delta(x)$ 是 $x$ 的线性函数；边界 $\\delta(x)=0$ 是超平面，其法向量为 $\\Sigma^{-1}(\\mu_1-\\mu_2)$。先验比只影响阈值位置，不影响方向；这也说明等协方差时为线性判别（LDA）。"
+  },
+  {
+    "id": "math/multivariate-statistics/discriminant#8",
+    "node": "math/multivariate-statistics/discriminant",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个二分类问题共 $100$ 个样本：实际为正类的 $50$ 个样本中，$40$ 个判为正类、$10$ 个判为负类；实际为负类的 $50$ 个样本中，$5$ 个判为正类、$45$ 个判为负类。求准确率、灵敏度（正类召回率）、特异度与正类精确率。",
+    "options": [],
+    "answer": "准确率 $85\\%$，灵敏度 $80\\%$，特异度 $90\\%$，正类精确率 $40/45\\approx88.9\\%$。",
+    "hint": "画混淆矩阵：$TP=40$，$FN=10$，$FP=5$，$TN=45$；灵敏度 $=TP/(TP+FN)$，特异度 $=TN/(TN+FP)$，精确率 $=TP/(TP+FP)$。",
+    "explanation": "由题意，真正例 $TP=40$，假负例 $FN=10$，假正例 $FP=5$，真负例 $TN=45$。准确率 $=(TP+TN)/100=(40+45)/100=85\\%$。灵敏度（正类召回率）$=TP/(TP+FN)=40/50=80\\%$。特异度 $=TN/(TN+FP)=45/50=90\\%$。正类精确率 $=TP/(TP+FP)=40/45\\approx88.9\\%$。注意准确率受两类样本比例影响，类别不平衡时应同时关注召回率与精确率。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#1",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "$K$-means 聚类最小化的目标函数是（ ）",
+    "options": [
+      "A. 各簇内样本到各自簇中心的平方欧氏距离之和",
+      "B. 各簇中心两两之间的欧氏距离之和",
+      "C. 所有样本两两欧氏距离的平均值",
+      "D. 各簇样本数之和"
+    ],
+    "answer": "A",
+    "hint": "$K$-means 的目标是让簇内紧凑，写作 $\\sum_{k=1}^K\\sum_{x\\in C_k}\\|x-\\bar x_k\\|^2$，其中 $\\bar x_k$ 为第 $k$ 簇均值。",
+    "explanation": "$K$-means 的目标是 $J=\\sum_{k=1}^K\\sum_{x\\in C_k}\\|x-\\bar x_k\\|^2$，即每个样本到其所属簇中心的平方距离之和，也称簇内平方和（WCSS）。B 只涉及簇中心，不能反映样本分配；C 与簇划分无关；D 恒为样本总数，没有意义。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#2",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "层次聚类中，Ward 法每次合并的准则是（ ）",
+    "options": [
+      "A. 使合并后簇内平方和的增量最小的两个簇",
+      "B. 两簇间最远样本距离最小的两个簇",
+      "C. 两簇间最近样本距离最小的两个簇",
+      "D. 两簇中心的欧氏距离最大的两个簇"
+    ],
+    "answer": "A",
+    "hint": "Ward 准则是“最小化合并带来的类内平方和增加”，而不是直接定义某种簇间距离。",
+    "explanation": "Ward 法属于凝聚式层次聚类：每一步尝试合并各对簇，并选择使合并后簇内平方和（或信息损失）增加最小的那一对。B 是 complete linkage 的准则，C 是 single linkage 的准则，D 既不是合并距离最小，也不符合 Ward 的目标。Ward 法倾向于产生大小较均衡、内部紧凑的簇。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#3",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 2,
+    "type": "short",
+    "question": "比较层次聚类与 $K$-means 的主要差异。请从是否需要预设簇数、输出结构、计算复杂度和合并/分配是否可逆等方面说明。",
+    "options": [],
+    "answer": "层次聚类无需预设簇数，但需要事后选择切割位置；输出是嵌套的树状图，合并一旦完成通常不可逆（贪心），常见的 $O(n^2)$ 时间/空间取决于实现与连结方式。$K$-means 必须预先给定 $K$，输出是平坦划分，迭代交替分配和更新中心，每轮通常 $O(nKp)$，对初始中心敏感，只保证局部最优且分配可反复调整。",
+    "hint": "层次聚类自底向上或自顶向下构造树；$K$-means 直接优化划分并有迭代交替步骤。",
+    "explanation": "层次聚类从每个样本为一个簇（或全部样本为一个簇）开始，反复按某种准则合并（或分裂），形成树状图（dendrogram）。它不必事先给定簇数，但需要事后在某个高度切割得到划分；合并步骤是贪心的，一旦合并难以撤销，时间复杂度通常至少 $O(n^2)$（不同 linkage 的最坏实现不同）。$K$-means 先指定 $K$ 和初始中心，然后在“按最近中心分配样本”和“用簇均值更新中心”之间交替，目标函数不增并收敛到局部最优；每轮需要计算样本到 $K$ 个中心的距离，通常为 $O(nKp)$，对大数据更常用，但对 $K$、初始中心、量纲和异常值敏感。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#4",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "实数轴上的三个点 $A=0$、$B=1$、$C=3$。先将 $A,B$ 合并为一个簇 $\\{A,B\\}$，分别按 single linkage（最短距离）与 complete linkage（最长距离）计算簇 $\\{A,B\\}$ 到 $C$ 的距离。",
+    "options": [],
+    "answer": "single linkage 距离为 $\\min(3,2)=2$；complete linkage 距离为 $\\max(3,2)=3$。",
+    "hint": "single linkage 取两簇样本对距离的最小值；complete linkage 取最大值。",
+    "explanation": "$\\{A,B\\}$ 到 $C$ 的距离在 single linkage 下为 $\\min(d(A,C),d(B,C))=\\min(3,2)=2$；在 complete linkage 下为 $\\max(d(A,C),d(B,C))=\\max(3,2)=3$。两者决定了后续合并顺序可能不同：single linkage 倾向产生“链状”簇，complete linkage 倾向产生较紧凑的簇。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#5",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对聚类结果中的某样本 $i$，设它到同簇其他样本的平均距离为 $a(i)=2$，到最近的其他簇中所有样本的平均距离为 $b(i)=5$。求它的轮廓系数 $s(i)$，并说明 $s(i)$ 接近 $1$、接近 $0$、为负数分别表示什么。",
+    "options": [],
+    "answer": "$s(i)=\\frac{b(i)-a(i)}{\\max\\{a(i),b(i)\\}}=\\frac{5-2}{5}=0.6$。接近 $1$ 说明样本与本簇更紧密、与其他簇分离良好；接近 $0$ 说明处于两簇边界附近；为负说明可能被分错簇。",
+    "hint": "轮廓系数定义 $s(i)=\\frac{b(i)-a(i)}{\\max\\{a(i),b(i)\\}}$，取值范围 $[-1,1]$。",
+    "explanation": "代入定义得 $s(i)=(5-2)/\\max(2,5)=3/5=0.6$。轮廓系数衡量样本的“内紧外疏”程度：$a(i)$ 越小、$b(i)$ 越大，$s(i)$ 越接近 $1$，说明聚类合理。若 $a(i)\\approx b(i)$，则 $s(i)\\approx0$，样本位于簇边界、归属不明确；若 $b(i)<a(i)$，则 $s(i)<0$，说明样本到其他簇反而更近，可能被错误分类。平均轮廓系数可用于比较不同 $K$ 或不同聚类方法的整体质量。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#6",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断：$K$-means 的聚类结果对初始中心不敏感，且对各变量的量纲不敏感。这个说法是否成立？请说明理由。",
+    "options": [],
+    "answer": "不成立。$K$-means 的目标依赖欧氏距离，初始中心不同可能收敛到不同的局部最优；变量量纲不同时，数值范围大的变量会主导距离，因此通常需要先标准化或归一化。",
+    "hint": "目标函数是什么距离？迭代算法保证全局最优吗？",
+    "explanation": "首先，$K$-means 目标函数是非凸的，交替优化只保证目标函数不增并收敛到局部最优；不同的初始中心可能落入不同的局部极小值，从而给出不同划分，实践中常用 $k$-means++ 或多次随机重启取最优。其次，目标中的距离是欧氏距离，若某变量单位很大（如收入用元、年龄用年），其数值差异会在距离平方中占主导，导致其他变量几乎不起作用；因此通常先对变量作标准化（z-score）或按业务含义缩放。注意标准化后簇的结构会改变，需要结合业务解释。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#7",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对 $K$-means 的目标函数 $J(C,\\mu)=\\sum_{k=1}^K\\sum_{x\\in C_k}\\|x-\\mu_k\\|^2$，证明 Lloyd 算法的两步（固定中心重新分配样本、固定分配更新中心为簇均值）都不会增大 $J$，并说明为什么它只保证收敛到局部最优。",
+    "options": [],
+    "answer": "固定中心时，把每个 $x$ 分配到最近中心使该样本的平方距离最小，故 $J$ 不增；固定分配时，对每个簇关于 $\\mu_k$ 求导得最优中心为该簇样本均值，故 $J$ 也不增。由于样本的分配方式只有有限种且 $J$ 单调不增，算法最终停止；但每一步只做局部最优选择，目标函数非凸，不同初始中心可收敛到不同的局部极小值，因此不能保证全局最优。",
+    "hint": "分别固定一个变量看另一个变量：分配时每个样本独立选最近中心；更新时二次函数求导取均值。",
+    "explanation": "记 $J=\\sum_k\\sum_{x\\in C_k}\\|x-\\mu_k\\|^2$。第一步固定 $\\mu_1,\\dots,\\mu_K$，对每个样本 $x$ 独立选择使 $\\|x-\\mu_k\\|^2$ 最小的 $k$，把它移入该簇；每个样本的贡献不增，总和 $J$ 不增（若并列可有多个选择）。第二步固定划分 $C_k$，对每个 $\\mu_k$ 求导：$\\frac{\\partial}{\\partial\\mu_k}\\sum_{x\\in C_k}\\|x-\\mu_k\\|^2=-2\\sum_{x\\in C_k}(x-\\mu_k)$，令其为零得 $\\mu_k=\\frac1{|C_k|}\\sum_{x\\in C_k}x$，二阶导数为正，故是使该项最小的均值；将旧中心换成均值后 $J$ 不增。由于 $J$ 非负有下界，且可能的样本分配只有有限种，$J$ 最终不再严格下降，算法停止。但两步都是贪心局部最优：目标函数 $J$ 关于离散分配和中心并非联合凸，所以算法可能停在某个局部最优，结果依赖初始化，不能保证全局最小。"
+  },
+  {
+    "id": "math/multivariate-statistics/cluster#8",
+    "node": "math/multivariate-statistics/cluster",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对一维数据 $0,2,4,10,12$ 做 $K$-means，$K=2$，初始中心 $c_1=0$、$c_2=10$。求第一次分配后各类的样本以及更新后的两个中心。",
+    "options": [],
+    "answer": "第一次分配：$\\{0,2,4\\}$ 归 $c_1$，$\\{10,12\\}$ 归 $c_2$；更新后中心为 $2$ 与 $11$。",
+    "hint": "分别计算每个点到两个初始中心的距离，取距离较小者；新中心取该簇样本的均值。",
+    "explanation": "到 $c_1=0$ 与 $c_2=10$ 的距离：点 $0$ 为 $0$ 和 $10$，归 $c_1$；$2$ 为 $2$ 和 $8$，归 $c_1$；$4$ 为 $4$ 和 $6$，归 $c_1$；$10$ 为 $10$ 和 $0$，归 $c_2$；$12$ 为 $12$ 和 $2$，归 $c_2$。所以两簇为 $\\{0,2,4\\}$ 与 $\\{10,12\\}$。更新中心：$c_1=(0+2+4)/3=2$，$c_2=(10+12)/2=11$。下一步再按 $2$、$11$ 重新分配，可得相同划分；目标函数从初始值下降后不再变化。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#1",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设多元线性回归模型 $Y=XB+E$，其中 $Y$ 为 $n\\times p$，$X$ 为 $n\\times q$ 且列满秩，$E$ 的行独立同分布于 $N_p(0,\\Sigma)$。则 $B$ 的最小二乘估计为（ ）",
+    "options": [
+      "A. $(X^TX)^{-1}X^TY$",
+      "B. $(X^TX)^{-1}Y$",
+      "C. $X^TY(X^TX)^{-1}$",
+      "D. $Y(X^TX)^{-1}X^T$"
+    ],
+    "answer": "A",
+    "hint": "最小化 $\\operatorname{tr}\\{(Y-XB)^T(Y-XB)\\}$，对 $B$ 求导并令其为零。",
+    "explanation": "最小二乘估计使 $\\operatorname{tr}\\{(Y-XB)^T(Y-XB)\\}$ 最小。展开并对 $B$ 求导：$-2X^TY+2X^TXB=0$，因 $X$ 列满秩，$X^TX$ 可逆，故 $\\hat B=(X^TX)^{-1}X^TY$。这是每个响应分量分别作最小二乘回归的矩阵形式。B、C、D 的维度或乘法次序不对，不能作为一般公式。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#2",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "检验多元回归 $H_0:B=0$（$p$ 维响应）时，Wilks 统计量 $\\Lambda=\\frac{|E|}{|E+H|}$。在显著性水平 $\\alpha$ 下，拒绝 $H_0$ 的区域为（ ）",
+    "options": [
+      "A. $\\Lambda$ 较小（如 $\\Lambda<\\Lambda_\\alpha$）",
+      "B. $\\Lambda$ 较大",
+      "C. $|E|$ 较大",
+      "D. $|H|$ 较小"
+    ],
+    "answer": "A",
+    "hint": "$E$ 是残差平方和矩阵，$H$ 是回归（假设）平方和矩阵；$H_0$ 不成立时 $H$ 相对 $E$ 变大，$\\Lambda$ 变小。",
+    "explanation": "Wilks 似然比统计量为 $\\Lambda=|E|/|E+H|$，取值在 $[0,1]$。$E$ 是残差矩阵（误差部分），$H$ 是回归平方和矩阵（可由模型解释的部分）。当 $H_0$ 成立时 $H$ 相对较小，$\\Lambda$ 接近 $1$；当 $H_0$ 不成立时，回归解释的部分相对增大，$\\Lambda$ 变小。所以拒绝域是“$\\Lambda$ 足够小”，即 $\\Lambda<\\Lambda_\\alpha$。相应地，$|E|$ 大或 $|H|$ 小更支持 $H_0$，不是拒绝方向。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#3",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 2,
+    "type": "short",
+    "question": "简述典型相关分析（CCA）的目标：如何定义 $X$ 与 $Y$ 的第一对典型变量与第一典型相关系数？",
+    "options": [],
+    "answer": "典型相关分析寻找线性组合 $U=a^TX$ 与 $V=b^TY$，使它们的相关系数最大；第一对典型变量是使 $\\operatorname{Corr}(a^TX,b^TY)$ 达到最大值的 $U_1,V_1$，该最大相关系数称为第一典型相关系数。通常对 $a,b$ 加上方差归一化约束，后续各对在“与前面各对不相关”的约束下依次最大化相关系数。",
+    "hint": "把“两个变量集之间最大的相关”形式化为 $\\max_{a,b}\\operatorname{Corr}(a^TX,b^TY)$，并注意归一化。",
+    "explanation": "定义第一典型相关系数为 $\\rho_1=\\max_{a,b}\\operatorname{Corr}(a^TX,b^TY)$。由于相关系数对伸缩不变，可加约束 $\\operatorname{Var}(a^TX)=\\operatorname{Var}(b^TY)=1$，即 $a^T\\Sigma_{XX}a=b^T\\Sigma_{YY}b=1$。达到最大值的 $a_1,b_1$ 给出第一对典型变量 $U_1=a_1^TX$、$V_1=b_1^TY$。在所有与 $U_1,V_1$ 不相关的线性组合中再最大化相关系数，得到第二对，依次类推；典型变量的对数等于 $\\min(p,q)$。CCA 可以看作“找两个变量集各自的最相关方向”，与主成分分析“找单个变量集的最大方差方向”形成对照。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#4",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "已知三个变量的样本相关系数 $r_{12}=0.6$，$r_{13}=0.4$，$r_{23}=0.5$。计算控制变量 $X_3$ 后 $X_1$ 与 $X_2$ 的偏相关系数 $r_{12\\cdot3}$。",
+    "options": [],
+    "answer": "$r_{12\\cdot3}=\\frac{r_{12}-r_{13}r_{23}}{\\sqrt{(1-r_{13}^2)(1-r_{23}^2)}}=\\frac{0.6-0.4\\times0.5}{\\sqrt{0.84\\times0.75}}=\\frac{0.4}{\\sqrt{0.63}}=\\frac{4}{3\\sqrt7}\\approx0.504$。",
+    "hint": "一阶偏相关公式 $r_{12\\cdot3}=\\frac{r_{12}-r_{13}r_{23}}{\\sqrt{(1-r_{13}^2)(1-r_{23}^2)}}$。",
+    "explanation": "代入 $r_{12}=0.6$、$r_{13}=0.4$、$r_{23}=0.5$：分子 $0.6-0.4\\cdot0.5=0.6-0.2=0.4$；分母 $\\sqrt{(1-0.16)(1-0.25)}=\\sqrt{0.84\\cdot0.75}=\\sqrt{0.63}\\approx0.7937$。故 $r_{12\\cdot3}\\approx0.4/0.7937\\approx0.504$。它表示在 $X_3$ 保持不变的线性意义下，$X_1$ 与 $X_2$ 仍有中等程度的正相关；与原始相关 $0.6$ 相比有所下降。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#5",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两独立样本各 $n_1=n_2=10$，变量维数 $p=2$。样本均值差 $\\bar X_1-\\bar X_2=(1,0)^T$，合并样本协方差矩阵 $S_p=I_2$。计算两样本 Hotelling $T^2$ 及相应的 $F$ 统计量。",
+    "options": [],
+    "answer": "$T^2=\\frac{n_1n_2}{n_1+n_2}(\\bar X_1-\\bar X_2)^TS_p^{-1}(\\bar X_1-\\bar X_2)=\\frac{100}{20}\\cdot1=5$；$F=\\frac{n_1+n_2-p-1}{p(n_1+n_2-2)}T^2=\\frac{17}{36}\\cdot5=\\frac{85}{36}\\approx2.36$。",
+    "hint": "两样本 $T^2$ 公式中含因子 $n_1n_2/(n_1+n_2)$；在 $H_0$ 下 $F=\\frac{n_1+n_2-p-1}{p(n_1+n_2-2)}T^2\\sim F_{p,n_1+n_2-p-1}$。",
+    "explanation": "这里 $S_p^{-1}=I_2$，$d=(1,0)^T$，所以 $d^TS_p^{-1}d=1$。两样本 Hotelling 统计量为 $T^2=\\frac{n_1n_2}{n_1+n_2}d^TS_p^{-1}d=\\frac{10\\cdot10}{20}\\cdot1=5$。在两组均值相等的原假设下，$F=\\frac{n_1+n_2-p-1}{p(n_1+n_2-2)}T^2\\sim F_{p,n_1+n_2-p-1}$。代入 $n_1+n_2=20$、$p=2$：系数为 $\\frac{20-2-1}{2(20-2)}=\\frac{17}{36}$，所以 $F=\\frac{17}{36}\\cdot5=\\frac{85}{36}\\approx2.36$。若给出 $F$ 临界值即可作检验；这里只计算统计量。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#6",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断：在联合正态分布下，控制其余变量后 $X_i$ 与 $X_j$ 的偏相关系数为 $0$，等价于它们在给定其余变量时条件独立。对一般分布是否仍成立？",
+    "options": [],
+    "answer": "联合正态下成立；一般分布下不成立。偏相关系数为 $0$ 只表示在给定其余变量后条件协方差（条件线性相关）为 $0$，条件独立是更强的分布性质；非正态条件下可以有零偏相关但非线性条件依赖。",
+    "hint": "偏相关控制的是条件协方差；条件独立要求整个条件分布分解。可由联合正态条件分布的公式看出结论。",
+    "explanation": "在联合正态下，条件分布 $X_i\\mid X_{-(i,j)},X_j$ 以及 $X_i\\mid X_{-(i,j)}$ 仍是正态，条件协方差可由协方差矩阵的 Schur 补给出；偏相关系数为零等价于条件协方差矩阵中对应元素为零。由于条件分布是多元正态，协方差为零就等价于条件独立（把 $X$ 分块后条件协方差块对角）。一般分布下，偏相关系数只度量条件线性关系；可以出现偏相关为零但条件分布仍通过高阶项（如平方、方差变化）依赖的情形，因此“零偏相关”不能推出条件独立。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#7",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设随机向量 $(X,Y)$ 的协方差矩阵正定，分块为 $\\Sigma_{XX},\\Sigma_{XY},\\Sigma_{YX},\\Sigma_{YY}$。证明：$X$ 与 $Y$ 的典型相关系数 $\\rho_1\\ge\\rho_2\\ge\\cdots$ 的平方为矩阵 $\\Sigma_{XX}^{-1}\\Sigma_{XY}\\Sigma_{YY}^{-1}\\Sigma_{YX}$ 的特征值。",
+    "options": [],
+    "answer": "第一典型相关系数由 $\\max_{a,b}a^T\\Sigma_{XY}b$（约束 $a^T\\Sigma_{XX}a=b^T\\Sigma_{YY}b=1$）定义。对 $a,b$ 构造拉格朗日函数，得 $\\Sigma_{XY}b=\\rho\\Sigma_{XX}a$、$\\Sigma_{YX}a=\\rho\\Sigma_{YY}b$。消去 $b$ 得 $\\Sigma_{XX}^{-1}\\Sigma_{XY}\\Sigma_{YY}^{-1}\\Sigma_{YX}a=\\rho^2a$，故 $\\rho^2$ 为特征值；对每个特征向量可由上式构造对应的 $b$，反之亦然，故所有典型相关系数的平方正是该矩阵的特征值（按从大到小排列）。",
+    "hint": "先写典型相关的约束优化问题，利用拉格朗日乘子得到两个方程；从第二个方程解出 $b$，再代回第一个。",
+    "explanation": "典型相关系数的平方 $\\rho_1^2$ 是以下问题的最大值：$\\max_{a,b}(a^T\\Sigma_{XY}b)^2$，约束为 $a^T\\Sigma_{XX}a=1$、$b^T\\Sigma_{YY}b=1$。由于 $\\Sigma_{XX},\\Sigma_{YY}$ 正定，可在约束下对 $a,b$ 作拉格朗日乘子：$L=a^T\\Sigma_{XY}b-\\frac\\lambda2(a^T\\Sigma_{XX}a-1)-\\frac\\mu2(b^T\\Sigma_{YY}b-1)$。驻点方程之一为 $\\Sigma_{XY}b=\\lambda\\Sigma_{XX}a$，将其左乘 $a^T$ 得 $a^T\\Sigma_{XY}b=\\lambda$（约束 $a^T\\Sigma_{XX}a=1$），故 $\\lambda$ 就是典型相关系数。另一驻点方程为 $\\Sigma_{YX}a=\\mu\\Sigma_{YY}b$，同乘 $b^T$ 得 $\\mu=a^T\\Sigma_{XY}b=\\lambda$。由 $\\Sigma_{YY}$ 可逆，$b=\\frac1\\lambda\\Sigma_{YY}^{-1}\\Sigma_{YX}a$；代回第一个方程，$\\Sigma_{XY}\\Sigma_{YY}^{-1}\\Sigma_{YX}a=\\lambda^2\\Sigma_{XX}a$，即 $\\Sigma_{XX}^{-1}\\Sigma_{XY}\\Sigma_{YY}^{-1}\\Sigma_{YX}a=\\lambda^2a$。因此可能的 $\\lambda^2$ 是该矩阵的特征值；反之，该矩阵的每个非零特征值与特征向量也给出满足条件的一组 $a,b$，对应一个典型相关系数。按大小排序即得 $\\rho_i^2$ 是特征值。"
+  },
+  {
+    "id": "math/multivariate-statistics/correlation#8",
+    "node": "math/multivariate-statistics/correlation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X=(X_1,X_2)^T$，$Y$ 为一维随机变量，$\\Sigma_{XX}=I_2$，$\\Sigma_{XY}=(0.6,0.8)^T$，$\\Sigma_{YY}=2$。求它们唯一的典型相关系数，并写出相应的第一典型变量（取 $a^T\\Sigma_{XX}a=1$）。",
+    "options": [],
+    "answer": "$\\rho=\\sqrt{\\frac{\\Sigma_{YX}\\Sigma_{XX}^{-1}\\Sigma_{XY}}{\\Sigma_{YY}}}=\\sqrt{\\frac{0.36+0.64}{2}}=\\frac1{\\sqrt2}\\approx0.707$；典型变量为 $U=0.6X_1+0.8X_2$ 与 $V=Y$。",
+    "hint": "当 $Y$ 是一维时，典型相关系数就是 $Y$ 与 $X$ 的最佳线性组合之间的复相关系数；平方为 $\\Sigma_{YX}\\Sigma_{XX}^{-1}\\Sigma_{XY}/\\Sigma_{YY}$。",
+    "explanation": "当 $Y$ 为一维，只有一个典型相关。令 $a\\in\\mathbb R^2$，$U=a^TX$，$V=Y$。由于 $a^T\\Sigma_{XX}a=a^Ta$，对 $a$ 归一化后 $\\operatorname{Corr}(U,Y)=\\frac{a^T\\Sigma_{XY}}{\\sqrt{a^Ta\\cdot\\Sigma_{YY}}}$，最大值的平方为 $\\frac{\\Sigma_{YX}\\Sigma_{XX}^{-1}\\Sigma_{XY}}{\\Sigma_{YY}}=\\frac{0.6^2+0.8^2}{2}=\\frac{1}{2}$，故 $\\rho=1/\\sqrt2$。取 $a=\\Sigma_{XX}^{-1}\\Sigma_{XY}=(0.6,0.8)^T$，其长度恰为 $1$，故 $U=0.6X_1+0.8X_2$；取 $V=Y$。验证 $\\operatorname{Cov}(U,Y)=a^T\\Sigma_{XY}=0.36+0.64=1$，$\\operatorname{Var}(U)=1$，$\\operatorname{Var}(Y)=2$，相关系数为 $1/\\sqrt2$。"
+  }
+]

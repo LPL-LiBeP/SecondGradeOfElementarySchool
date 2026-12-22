@@ -1,0 +1,492 @@
+[
+  {
+    "id": "math/number-theory/divisibility#1",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $p$ 为素数，$a,b$ 为整数。若 $p\\mid ab$，则下列结论一定成立的是（ ）",
+    "options": [
+      "A. $p\\mid a$ 或 $p\\mid b$",
+      "B. $p\\mid a$ 且 $p\\mid b$",
+      "C. $p\\mid (a-b)$",
+      "D. $p\\mid (a+b)$"
+    ],
+    "answer": "A",
+    "hint": "利用 $(p,a)=1$ 时的 Bézout 等式，或直接使用素数的欧几里得引理。",
+    "explanation": "这是欧几里得引理：若 $p\\nmid a$，则 $\\gcd(p,a)=1$，存在 $u,v$ 使 $pu+av=1$。乘以 $b$ 得 $b=p(ub)+v(ab)$，由 $p\\mid ab$ 知 $p\\mid b$。因此 $p\\mid a$ 或 $p\\mid b$，A 正确。B 的反例为 $p=2,a=1,b=2$；C 的反例同上，此时 $a-b=-1$；D 的反例同上，此时 $a+b=3$，$2\\nmid3$。"
+  },
+  {
+    "id": "math/number-theory/divisibility#2",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $a=84$，$b=36$，则最大公因数 $(a,b)$ 与最小公倍数 $[a,b]$ 分别为（ ）",
+    "options": [
+      "A. $(12,252)$",
+      "B. $(6,504)$",
+      "C. $(12,504)$",
+      "D. $(6,252)$"
+    ],
+    "answer": "A",
+    "hint": "先做素因子分解，或利用 $(a,b)[a,b]=ab$。",
+    "explanation": "$84=2^2\\cdot3\\cdot7$，$36=2^2\\cdot3^2$，故 $(84,36)=2^2\\cdot3=12$，$[84,36]=2^2\\cdot3^2\\cdot7=252$。也可先算 $(84,36)=12$，再用 $(a,b)[a,b]=ab$ 得 $[a,b]=84\\cdot36/12=252$。"
+  },
+  {
+    "id": "math/number-theory/divisibility#3",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 2,
+    "type": "short",
+    "question": "证明：对任意正整数 $a,b$，有 $(a,b)\\cdot[a,b]=ab$。至少给出一种证明思路。",
+    "options": [],
+    "answer": "设 $d=(a,b)$，写 $a=dx,\\ b=dy$，其中 $(x,y)=1$，则 $[a,b]=dxy$，于是 $(a,b)[a,b]=d\\cdot dxy=ab$。",
+    "hint": "先提出最大公因数，剩下的部分互素。",
+    "explanation": "令 $d=(a,b)$，则 $a=dx$、$b=dy$ 且 $(x,y)=1$。由于 $a,b$ 的公倍数必为 $dx$ 与 $dy$ 的公倍数，而 $x,y$ 互素，最小公倍数为 $dxy$。因此 $(a,b)[a,b]=d\\cdot dxy=d^2xy=(dx)(dy)=ab$。另一种证明是写素因子分解 $a=\\prod p^{\\alpha_p}$、$b=\\prod p^{\\beta_p}$，逐素数比较 $\\min+\\max=\\alpha_p+\\beta_p$。"
+  },
+  {
+    "id": "math/number-theory/divisibility#4",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断命题：若整数 $a,b,c$ 满足 $a\\mid bc$，则 $a\\mid b$ 或 $a\\mid c$。分别对 $a$ 为素数和 $a$ 为合数讨论，并说明理由。",
+    "options": [],
+    "answer": "命题对素数成立（欧几里得引理），对合数不成立。反例：$6\\mid4\\cdot3$，但 $6\\nmid4$ 且 $6\\nmid3$。",
+    "hint": "素数情形用 Bézout 等式证明；合数情形寻找两个因子的例子。",
+    "explanation": "当 $a$ 为素数 $p$ 时，由 $p\\mid bc$ 可推出 $p\\mid b$ 或 $p\\mid c$，这就是素数的欧几里得引理，也是算术基本定理唯一性的关键。当 $a$ 为合数时结论不成立：$4\\cdot3=12$ 被 $6$ 整除，但 $6$ 既不整除 $4$ 也不整除 $3$。合数有多个素因子，两个因子可以分别承担不同的素因子，所以“整除乘积”不迫使整个 $a$ 整除某一个因子。"
+  },
+  {
+    "id": "math/number-theory/divisibility#5",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用辗转相除法求 $(2024,1122)$，并求整数 $u,v$ 使 $2024u+1122v=22$。",
+    "options": [],
+    "answer": "$(2024,1122)=22$，可取 $u=5,\\ v=-9$。",
+    "hint": "先逐步作带余除法，得到 22 后再把每一步倒推回去。",
+    "explanation": "带余除法：$2024=1\\cdot1122+902$；$1122=1\\cdot902+220$；$902=4\\cdot220+22$；$220=10\\cdot22+0$。故最大公因数为 $22$。倒推：$22=902-4\\cdot220=902-4(1122-902)=5\\cdot902-4\\cdot1122=5(2024-1122)-4\\cdot1122=5\\cdot2024-9\\cdot1122$。因此 $u=5,v=-9$，可直接验证 $5\\cdot2024-9\\cdot1122=10120-10098=22$。"
+  },
+  {
+    "id": "math/number-theory/divisibility#6",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明素数有无穷多个。",
+    "options": [],
+    "answer": "若只有有限个素数 $p_1,\\dots,p_n$，令 $N=p_1\\cdots p_n+1$。$N>1$ 有素因子 $q$；$q$ 不等于任何 $p_i$，否则 $q\\mid N$ 且 $q\\mid p_1\\cdots p_n$，与 $N$ 比乘积大 $1$ 矛盾。故存在新的素数，矛盾。",
+    "hint": "用反证法，构造一个比所假定的全部素数乘积大 1 的数。",
+    "explanation": "假设素数只有 $p_1,\\dots,p_n$。令 $N=p_1\\cdots p_n+1$。由算术基本定理，$N>1$ 必有素因子 $q$。若 $q=p_i$ 对某个 $i$ 成立，则 $q$ 整除 $p_1\\cdots p_n$，同时 $q$ 整除 $N$，于是 $q$ 整除 $N-p_1\\cdots p_n=1$，矛盾。因此 $q$ 是未被列出的素数。注意这个构造并不要求 $N$ 本身是素数，只需要它的某个素因子不在原列表中。"
+  },
+  {
+    "id": "math/number-theory/divisibility#7",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $n\\ge1$。若 $2^n-1$ 是素数，证明 $n$ 是素数；并判断其逆命题是否成立，结合 $n=11$ 说明。",
+    "options": [],
+    "answer": "若 $n=ab$ 且 $a,b>1$，则 $2^n-1=(2^a-1)(2^{a(b-1)}+2^{a(b-2)}+\\cdots+2^a+1)$ 为合数，矛盾，故 $n$ 必为素数。逆命题不成立：$n=11$ 为素数，但 $2^{11}-1=2047=23\\times89$。",
+    "hint": "把 $2^{ab}-1$ 看成 $x^b-1$ 在 $x=2^a$ 处的因式分解。",
+    "explanation": "若 $n$ 为合数，写 $n=ab$，$a,b>1$。令 $x=2^a$，则 $x-1=2^a-1>1$ 整除 $x^b-1=2^n-1$，且 $x^b-1$ 还有因子 $x^{b-1}+\\cdots+x+1>1$，故 $2^n-1$ 为合数。因此 $2^n-1$ 为素数时 $n$ 必为素数。反过来不成立：$n=11$ 是素数，但 $2^{11}-1=2047=23\\times89$。所以“$n$ 素数”是必要条件而非充分条件；这也提示梅森素数（形如 $2^p-1$ 的素数）需要额外筛选。"
+  },
+  {
+    "id": "math/number-theory/divisibility#8",
+    "node": "math/number-theory/divisibility",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $a\\ge2$ 为整数，$m,n$ 为正整数。证明 $(a^m-1,a^n-1)=a^{(m,n)}-1$。",
+    "options": [],
+    "answer": "不妨设 $m\\ge n$。由 $a^m-1=a^{m-n}(a^n-1)+(a^{m-n}-1)$ 得 $(a^m-1,a^n-1)=(a^n-1,a^{m-n}-1)$。对指数 $(m,n)$ 反复使用欧几里得算法，直到余数为 0，最后得到 $(a^{(m,n)}-1,a^0-1)$。由于 $a^0-1=0$，且 $(X,0)=X$（$X>0$），故结果为 $a^{(m,n)}-1$。",
+    "hint": "对指数做带余除法：$m=qn+r$ 时，$a^r-1$ 是 $a^m-1$ 与 $a^n-1$ 相减后的余式。",
+    "explanation": "设 $m\\ge n$。注意到 $a^m-1-a^{m-n}(a^n-1)=a^{m-n}-1$，且 $a^n-1$ 整除 $a^{m-n}(a^n-1)$，故最大公因数满足 $(a^m-1,a^n-1)=(a^n-1,a^{m-n}-1)$。对指数对 $(m,n)$ 重复这一“带余”操作，过程与求 $(m,n)$ 的欧几里得算法一模一样，每步都把第一个指数换成余数。由于 $(m,n)$ 的欧几里得算法最终得到最大公因数 $g$，对应的幂减 $1$ 的最大公因数最终为 $(a^g-1,a^0-1)$。$a^0-1=0$，而 $(a^g-1,0)=a^g-1$（因为 $a^g-1>0$），所以 $(a^m-1,a^n-1)=a^g-1$。"
+  },
+  {
+    "id": "math/number-theory/congruences#1",
+    "node": "math/number-theory/congruences",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "求 $3^{100}\\bmod 7$ 的值（ ）",
+    "options": [
+      "A. 1",
+      "B. 2",
+      "C. 4",
+      "D. 6"
+    ],
+    "answer": "C",
+    "hint": "先求 $3$ 模 $7$ 的阶，或直接用费马小定理把指数模 $6$ 化简。",
+    "explanation": "由费马小定理（或直接计算）$3^6\\equiv1\\pmod7$。因为 $100=16\\cdot6+4$，所以 $3^{100}\\equiv3^4=81\\equiv4\\pmod7$（$81-77=4$）。故答案为 4。"
+  },
+  {
+    "id": "math/number-theory/congruences#2",
+    "node": "math/number-theory/congruences",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "欧拉函数 $\\varphi(36)$ 的值为（ ）",
+    "options": [
+      "A. 12",
+      "B. 18",
+      "C. 24",
+      "D. 6"
+    ],
+    "answer": "A",
+    "hint": "用 $\\varphi(n)=n\\prod_{p\\mid n}(1-1/p)$，其中 $p$ 取 $n$ 的不同素因子。",
+    "explanation": "$36=2^2\\cdot3^2$，不同素因子为 $2,3$，故 $\\varphi(36)=36(1-1/2)(1-1/3)=36\\cdot\\frac12\\cdot\\frac23=12$。也可直接数 $1$ 到 $36$ 中与 $36$ 互素的数：$1,5,7,11,13,17,19,23,25,29,31,35$，共 $12$ 个。"
+  },
+  {
+    "id": "math/number-theory/congruences#3",
+    "node": "math/number-theory/congruences",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述欧拉定理，并举例说明条件 $(a,m)=1$ 不可缺少。",
+    "options": [],
+    "answer": "若 $(a,m)=1$，则 $a^{\\varphi(m)}\\equiv1\\pmod m$。条件不可去：例如 $a=2,m=4$ 时 $(a,m)=2\\ne1$，$2^{\\varphi(4)}=2^2=4\\equiv0\\not\\equiv1\\pmod4$。",
+    "hint": "回忆既约剩余系在乘法下构成群；条件不满足时试着找一个 $a^{\\varphi(m)}\\not\\equiv1$ 的例子。",
+    "explanation": "欧拉定理：若 $a$ 与 $m$ 互素，则 $a$ 在模 $m$ 的既约剩余系中，而模 $m$ 的所有既约剩余类构成阶为 $\\varphi(m)$ 的乘法群，故群元 $a$ 的阶整除 $\\varphi(m)$，从而 $a^{\\varphi(m)}\\equiv1\\pmod m$。条件 $(a,m)=1$ 用来保证 $a$ 属于该乘法群；若 $a$ 与 $m$ 不互素，$a^k$ 永远被 $m$ 的某个非平凡因子整除，不可能同余于 $1$。例如 $2^2\\equiv0\\pmod4$。"
+  },
+  {
+    "id": "math/number-theory/congruences#4",
+    "node": "math/number-theory/congruences",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "解同余方程 $35x\\equiv14\\pmod{56}$，并写出模 $56$ 的全部解。",
+    "options": [],
+    "answer": "$x\\equiv2,10,18,26,34,42,50\\pmod{56}$。",
+    "hint": "先计算 $\\gcd(35,56)$，判断它是否整除 14；若可以，约去公因数并把模数也除以它。",
+    "explanation": "$\\gcd(35,56)=7$，且 $7\\mid14$，故有解。方程两边除以 $7$，模数也除以 $7$，得 $5x\\equiv2\\pmod8$。因为 $5^{-1}\\equiv5\\pmod8$（$5\\cdot5=25\\equiv1$），所以 $x\\equiv10\\equiv2\\pmod8$。还原到模 $56$：$x=2+8t$，$t=0,1,\\dots,6$，即 $2,10,18,26,34,42,50$，共 $7$ 个解。"
+  },
+  {
+    "id": "math/number-theory/congruences#5",
+    "node": "math/number-theory/congruences",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "解同余方程组 $x\\equiv2\\pmod3$，$x\\equiv3\\pmod5$，$x\\equiv2\\pmod7$。",
+    "options": [],
+    "answer": "$x\\equiv23\\pmod{105}$。",
+    "hint": "先合并 $\\bmod 5$ 与 $\\bmod 7$ 的两个条件，再检查 $\\bmod 3$。",
+    "explanation": "模 $5$ 与模 $7$ 互素，合并得模 $35$ 的唯一解。在 $x\\equiv3\\pmod5$ 的数 $3,8,13,18,23,28,33$ 中，满足 $x\\equiv2\\pmod7$ 的是 $23$（$23\\equiv2$）。所以 $x\\equiv23\\pmod{35}$。再看模 $3$：$23=7\\cdot3+2$，恰好 $23\\equiv2\\pmod3$。因此三个条件同时满足，由中国剩余定理，解为 $x\\equiv23\\pmod{3\\cdot5\\cdot7}=105$。"
+  },
+  {
+    "id": "math/number-theory/congruences#6",
+    "node": "math/number-theory/congruences",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明 Wilson 定理：若 $p$ 为素数，则 $(p-1)!\\equiv-1\\pmod p$。",
+    "options": [],
+    "answer": "在 $\\mathbb F_p^\\times$ 中把每个元素与它的逆元配对。若 $a^2\\equiv1$，则 $a\\equiv\\pm1$；其余 $a$ 与 $a^{-1}$ 不同，成对且乘积为 $1$。故总和 $(p-1)!$ 只剩 $1$ 与 $-1$ 的乘积，即 $-1$。",
+    "hint": "考虑乘法逆元配对，并解出“自逆”的元素 $x^2\\equiv1$。",
+    "explanation": "当 $p=2$ 时即 $1!\\equiv-1\\pmod2$，成立。设 $p$ 为奇素数。模 $p$ 的非零剩余类在乘法下构成域，每个 $a\\in\\{1,\\dots,p-1\\}$ 有唯一逆元 $a^{-1}$。将 $a$ 与 $a^{-1}$ 配对；若 $a=a^{-1}$，则 $a^2\\equiv1\\pmod p$，即 $(a-1)(a+1)\\equiv0\\pmod p$，故 $a\\equiv1$ 或 $p-1$。除这两个自逆元外，其余元素两两配对，每对乘积为 $1$。因此 $(p-1)!\\equiv1\\cdot(p-1)\\equiv-1\\pmod p$。"
+  },
+  {
+    "id": "math/number-theory/congruences#7",
+    "node": "math/number-theory/congruences",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "中国剩余定理通常要求模数两两互素。判断同余组 $x\\equiv1\\pmod4$，$x\\equiv3\\pmod6$ 是否有解；再判断 $x\\equiv1\\pmod4$，$x\\equiv2\\pmod6$ 是否有解，并说明一般的相容条件。",
+    "options": [],
+    "answer": "第一组有解 $x\\equiv9\\pmod{12}$；第二组无解。一般地，$x\\equiv a_i\\pmod{m_i}$ 有解当且仅当对任意 $i,j$，有 $\\gcd(m_i,m_j)\\mid(a_i-a_j)$。",
+    "hint": "两个同余式可合并的相容条件是 $a_i\\equiv a_j\\pmod{\\gcd(m_i,m_j)}$，即差被最大公因数整除。",
+    "explanation": "第一组：$x\\equiv1\\pmod4$ 在模 $12$ 下的候选为 $1,5,9$；其中满足 $x\\equiv3\\pmod6$ 的是 $9$（$9\\equiv3\\pmod6$），故解为 $x\\equiv9\\pmod{12}$。第二组：模 $4$ 候选仍为 $1,5,9$，模 $6$ 为 $2$ 的剩余类是 $2,8$，两者在模 $12$ 下没有交集，故无解。一般相容条件：对每个 $i,j$，$\\gcd(m_i,m_j)$ 必须整除 $a_i-a_j$。这是因为两个同余式同时成立时，$a_i-a_j$ 必须被两者的任一公因数整除；反过来，两两相容即可逐对合并。"
+  },
+  {
+    "id": "math/number-theory/congruences#8",
+    "node": "math/number-theory/congruences",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：当 $n>2$ 时，欧拉函数 $\\varphi(n)$ 为偶数。",
+    "options": [],
+    "answer": "把 $1\\le a<n$ 且 $(a,n)=1$ 的 $a$ 与 $n-a$ 配对：$(n-a,n)=(a,n)=1$。若 $a=n-a$，则 $a=n/2$，但 $n>2$ 时 $\\gcd(n/2,n)=n/2>1$（$n$ 偶数情形），$n$ 奇数时无此固定点。故既约剩余类两两成对，$\\varphi(n)$ 为偶数。",
+    "hint": "若 $a$ 与 $n$ 互素，则 $n-a$ 也与 $n$ 互素；检查是否有元素与它的配对数相等。",
+    "explanation": "既约剩余系为集合 $S=\\{1\\le a\\le n-1:\\gcd(a,n)=1\\}$，其大小为 $\\varphi(n)$。映射 $a\\mapsto n-a$ 将 $S$ 映入自身，因为 $(n-a,n)=(a,n)=1$，且它的平方为恒等映射。只需证明 $n>2$ 时该映射没有不动点：若 $a=n-a$，则 $2a=n$，即 $a=n/2$。若 $n=2a$ 为偶数，$n>2$ 时 $a>1$，于是 $\\gcd(n/2,n)=a>1$，与 $(a,n)=1$ 矛盾；若 $n$ 为奇数，$a=n/2$ 不是整数。因此 $S$ 中的元素两两配对，$\\varphi(n)$ 必为偶数。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#1",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Legendre 符号 $\\big(\\frac27\\big)$ 的值为（ ）",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. $-1$",
+      "D. 7"
+    ],
+    "answer": "B",
+    "hint": "用补充律 $(2/p)=(-1)^{(p^2-1)/8}$，或直接找一个平方数模 7 等于 2。",
+    "explanation": "因为 $7\\equiv-1\\pmod8$，由 $(2/p)=(-1)^{(p^2-1)/8}$ 得 $\\big(\\frac27\\big)=1$。也可直接验证 $3^2=9\\equiv2\\pmod7$。注意 $p\\nmid2$，符号不为 $0$。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#2",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Legendre 符号 $\\big(\\frac{-1}7\\big)$ 的值为（ ）",
+    "options": [
+      "A. 1",
+      "B. $-1$",
+      "C. 0",
+      "D. 3"
+    ],
+    "answer": "B",
+    "hint": "用补充律 $(-1/p)=(-1)^{(p-1)/2}$。",
+    "explanation": "$7\\equiv3\\pmod4$，故 $(p-1)/2=3$ 为奇数，$(−1)$ 的 Legendre 符号为 $(-1)^3=-1$。也就是说模 $7$ 的平方剩余（$1,2,4$）中不含 $-1\\equiv6$。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#3",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述 Euler 判别法，并计算 $\\big(\\frac37\\big)$。",
+    "options": [],
+    "answer": "对奇素数 $p$ 与整数 $a$，有 $\\big(\\frac ap\\big)\\equiv a^{(p-1)/2}\\pmod p$。由于 $3^3=27\\equiv6\\equiv-1\\pmod7$，故 $\\big(\\frac37\\big)=-1$。",
+    "hint": "指数是 $(p-1)/2$；算出的同余值只能是 $1$ 或 $-1$（$p\\nmid a$ 时）。",
+    "explanation": "Euler 判别法：$a$ 是模奇素数 $p$ 的二次剩余（即 $a\\not\\equiv0$）时 $a^{(p-1)/2}\\equiv1\\pmod p$；不是二次剩余时 $a^{(p-1)/2}\\equiv-1\\pmod p$。对 $p=7,a=3$，$(p-1)/2=3$，$3^3=27\\equiv-1\\pmod7$，所以 $\\big(\\frac37\\big)=-1$，$3$ 是模 $7$ 的二次非剩余。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#4",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用二次互反律计算 $\\big(\\frac{15}{23}\\big)$。",
+    "options": [],
+    "answer": "$\\big(\\frac{15}{23}\\big)=-1$。",
+    "hint": "把 $15$ 分解为 $3\\cdot5$，分别算 $\\big(\\frac3{23}\\big)$ 与 $\\big(\\frac5{23}\\big)$；二者都模 $4$ 余 $3$ 时互反律带负号。",
+    "explanation": "先算 $\\big(\\frac3{23}\\big)$。因为 $3\\equiv3\\pmod4$、$23\\equiv3\\pmod4$，互反律给出 $\\big(\\frac3{23}\\big)=-\\big(\\frac{23}3\\big)=-\\big(\\frac23\\big)$。而 $3\\equiv3\\pmod8$，故 $\\big(\\frac23\\big)=-1$，于是 $\\big(\\frac3{23}\\big)=1$。再算 $\\big(\\frac5{23}\\big)$：$5\\equiv1\\pmod4$，互反律不带符号，$\\big(\\frac5{23}\\big)=\\big(\\frac{23}5\\big)=\\big(\\frac35\\big)=-1$（模 $5$ 的平方剩余为 $1,4$）。最后 $\\big(\\frac{15}{23}\\big)=\\big(\\frac3{23}\\big)\\big(\\frac5{23}\\big)=1\\cdot(-1)=-1$。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#5",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解同余方程 $x^2\\equiv2\\pmod{23}$。",
+    "options": [],
+    "answer": "$x\\equiv5$ 或 $x\\equiv18\\pmod{23}$。",
+    "hint": "先试出一个小解（$5^2=25$）；二次同余方程模素数至多有两个解，解为 $\\pm x_0$。",
+    "explanation": "直接计算 $5^2=25\\equiv2\\pmod{23}$，故 $5$ 是一个解。由于 $p=23$ 为素数，$x^2\\equiv2\\pmod{23}$ 是二次方程，在域 $\\mathbb F_{23}$ 中至多有两个解；而 $x$ 与 $-x$ 给出同一平方，故全部解为 $x\\equiv5$ 与 $x\\equiv-5\\equiv18\\pmod{23}$。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#6",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设 $p$ 为奇素数。证明 $\\big(\\frac{-1}p\\big)=1$ 当且仅当 $p\\equiv1\\pmod4$。",
+    "options": [],
+    "answer": "由 Euler 判别法，$\\big(\\frac{-1}p\\big)\\equiv(-1)^{(p-1)/2}\\pmod p$，左边取值 $\\pm1$，故等号成立。$(p-1)/2$ 为偶数当且仅当 $p\\equiv1\\pmod4$，故符号为 $1$ 当且仅当 $p\\equiv1\\pmod4$。",
+    "hint": "直接对 $a=-1$ 使用 Euler 判别法，注意同余式两边都在 $\\{\\pm1\\}$ 中。",
+    "explanation": "Euler 判别法给出 $\\big(\\frac{-1}p\\big)\\equiv(-1)^{(p-1)/2}\\pmod p$。由于 $p$ 为奇素数，$(-1)^{(p-1)/2}\\in\\{1,-1\\}$，且 Legendre 符号也只取 $\\pm1$，模 $p$ 同余即相等。如果 $p\\equiv1\\pmod4$，则 $(p-1)/2$ 为偶数，符号为 $1$；如果 $p\\equiv3\\pmod4$，则 $(p-1)/2$ 为奇数，符号为 $-1$。所以 $-1$ 是模 $p$ 的二次剩余当且仅当 $p\\equiv1\\pmod4$，这也常被表述为“每个形如 $4k+1$ 的素数都是两个平方数之和”的核心判据。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#7",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断：由 Jacobi 符号 $\\big(\\frac{2}{15}\\big)=1$ 能否推出 $2$ 是模 $15$ 的二次剩余？请计算 $\\big(\\frac23\\big)$、$\\big(\\frac25\\big)$ 并用模 $15$ 的平方剩余说明。",
+    "options": [],
+    "answer": "不能。$\\big(\\frac{2}{15}\\big)=\\big(\\frac23\\big)\\big(\\frac25\\big)=(-1)(-1)=1$，但 $2$ 不是模 $15$ 的二次剩余：$x^2\\bmod15$ 只取 $0,1,4,6,9,10$。",
+    "hint": "Jacobi 符号是各素因子 Legendre 符号的乘积；为 $1$ 可能两个因子都是 $-1$。再列出模 $15$ 的所有平方。",
+    "explanation": "按 Jacobi 符号定义，$\\big(\\frac2{15}\\big)=\\big(\\frac23\\big)\\big(\\frac25\\big)$。因为 $3\\equiv3\\pmod8$，$\\big(\\frac23\\big)=-1$；因为 $5\\equiv5\\pmod8$，$\\big(\\frac25\\big)=-1$，乘积为 $1$。然而 $2$ 不是模 $15$ 的平方：计算 $0^2,1^2,\\dots,7^2$ 模 $15$ 得 $0,1,4,9,1,10,6,4$，所有平方剩余为 $0,1,4,6,9,10$，不含 $2$。原因是 Jacobi 符号为 $1$ 只表示“使符号为 $-1$ 的素因子个数为偶数”，并不保证每个素因子处都是二次剩余；而模 $15$ 有平方解要求同时模 $3$ 与模 $5$ 有解。Jacobi 符号为 $-1$ 时才能断定不是二次剩余。"
+  },
+  {
+    "id": "math/number-theory/quadratic-residues#8",
+    "node": "math/number-theory/quadratic-residues",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $p\\ge5$ 为素数。证明：同余方程 $x^2+x+1\\equiv0\\pmod p$ 有解当且仅当 $p\\equiv1\\pmod3$。",
+    "options": [],
+    "answer": "配方 $4(x^2+x+1)=(2x+1)^2+3$，因 $p$ 为奇素数，$x\\mapsto2x+1$ 是双射，原方程等价于 $(2x+1)^2\\equiv-3\\pmod p$。这有解当且仅当 $\\big(\\frac{-3}p\\big)=1$。由二次互反律可验证 $\\big(\\frac{-3}p\\big)=\\big(\\frac p3\\big)$，而 $\\big(\\frac p3\\big)=1$ 当且仅当 $p\\equiv1\\pmod3$。",
+    "hint": "乘以 $4$ 后配方，化为判别式型二次同余 $y^2\\equiv-3$；再用互反律把 $(-3/p)$ 化为 $(p/3)$。",
+    "explanation": "原方程等价于 $4x^2+4x+4\\equiv0$，即 $(2x+1)^2\\equiv-3\\pmod p$。因为 $p$ 为奇素数，映射 $x\\mapsto2x+1$ 是 $\\mathbb F_p$ 上的双射，所以原方程有解当且仅当 $-3$ 是模 $p$ 的二次剩余，即 $\\big(\\frac{-3}p\\big)=1$。现计算该符号：$\\big(\\frac{-3}p\\big)=\\big(\\frac{-1}p\\big)\\big(\\frac3p\\big)$。由补充律与互反律，逐项按 $p\\bmod12$ 讨论，可得 $\\big(\\frac{-3}p\\big)=\\big(\\frac p3\\big)$。而模 $3$ 的平方剩余只有 $0,1$，故 $p\\not\\equiv0\\pmod3$ 时 $\\big(\\frac p3\\big)=1$ 当且仅当 $p\\equiv1\\pmod3$。因此原方程有解当且仅当 $p\\equiv1\\pmod3$。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#1",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "元素 $2$ 模 $7$ 的阶 $\\operatorname{ord}_7(2)$ 等于（ ）",
+    "options": [
+      "A. 1",
+      "B. 3",
+      "C. 6",
+      "D. 2"
+    ],
+    "answer": "B",
+    "hint": "依次计算 $2^1,2^2,2^3$ 模 7，找到第一次等于 1 的指数。",
+    "explanation": "$2^1\\equiv2$，$2^2\\equiv4$，$2^3\\equiv8\\equiv1\\pmod7$，所以阶为 $3$。注意阶一定整除 $\\varphi(7)=6$，但不必等于 $6$；$2$ 不是模 $7$ 的原根（模 $7$ 的一个原根是 $3$，$3$ 的阶为 $6$）。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#2",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列模数中，存在原根的是（ ）",
+    "options": [
+      "A. $8$",
+      "B. $12$",
+      "C. $15$",
+      "D. $25$"
+    ],
+    "answer": "D",
+    "hint": "原根存在的充要条件是 $m=2,4,p^\\alpha,2p^\\alpha$，其中 $p$ 为奇素数、$\\alpha\\ge1$。",
+    "explanation": "逐一判断：$8=2^3$（$\\alpha\\ge3$，不存在）；$12=4\\cdot3$（既非 $2p^\\alpha$ 也非 $p^\\alpha$，不存在）；$15=3\\cdot5$（两个不同奇素数，不存在）；$25=5^2$，属于 $p^\\alpha$，存在原根（例如 $2$）。此外，模 $25$ 的原根个数为 $\\varphi(\\varphi(25))=\\varphi(20)=8$。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#3",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 2,
+    "type": "short",
+    "question": "求 $3$ 模 $13$ 的阶，并判断它是否为模 $13$ 的原根。",
+    "options": [],
+    "answer": "$\\operatorname{ord}_{13}(3)=3$。因为 $\\varphi(13)=12\\ne3$，所以 $3$ 不是模 $13$ 的原根。",
+    "hint": "计算 $3^1,3^2,3^3$ 模 $13$；原根的阶必须等于 $\\varphi(13)$。",
+    "explanation": "$3^1=3$，$3^2=9$，$3^3=27\\equiv1\\pmod{13}$，且更小的指数都不为 $1$，故阶为 $3$。模 $13$ 的原根要求阶等于 $\\varphi(13)=12$，所以 $3$ 不是原根。可以再找一个原根，例如 $2$：$2^6=64\\equiv-1\\pmod{13}$，$2^{12}\\equiv1$，故 $2$ 的阶为 $12$。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#4",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求模 $17$ 的一个原根，并加以验证。",
+    "options": [],
+    "answer": "$3$ 是模 $17$ 的一个原根。",
+    "hint": "$\\varphi(17)=16$，唯一素因子为 $2$，只需验证 $g^8\\not\\equiv1\\pmod{17}$。",
+    "explanation": "因为 $\\varphi(17)=16=2^4$，素因子只有 $2$。根据原根判定定理，只需验证 $g^{16/2}=g^8\\not\\equiv1\\pmod{17}$。取 $g=3$：$3^2=9$，$3^4=81\\equiv13$，$3^8\\equiv13^2=169\\equiv16\\equiv-1\\pmod{17}$（$17\\cdot9=153$，余 $16$）。$3^8\\equiv-1\\not\\equiv1$，且 $3^{16}\\equiv1$，所以 $3$ 的阶不是 $8$ 的约数；结合阶整除 $16$，阶只能为 $16$，故 $3$ 是原根。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#5",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "利用原根与指标解同余方程 $x^3\\equiv6\\pmod7$。",
+    "options": [],
+    "answer": "$x\\equiv3,5,6\\pmod7$。",
+    "hint": "取原根 $g=3$，写出 $6$ 关于 $3$ 的指标，把方程化为 $3y\\equiv\\operatorname{ind}_3(6)\\pmod6$。",
+    "explanation": "取模 $7$ 的原根 $g=3$，其幂依次为 $3^1=3$，$3^2=2$，$3^3=6$，$3^6=1$，所以 $\\operatorname{ind}_3(6)=3$。令 $x\\equiv3^y\\pmod7$，则 $x^3\\equiv6$ 等价于 $3^3y\\equiv3\\pmod6$，即 $3y\\equiv3\\pmod6$，化简得 $y\\equiv1\\pmod2$。模 $6$ 的解为 $y=1,3,5$，分别对应 $x=3^1=3$，$x=3^3=6$，$x=3^5\\equiv5$（$3^5=243\\equiv5$）。所以解为 $x\\equiv3,5,6\\pmod7$。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#6",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明原根判定定理：设 $(g,m)=1$，则 $g$ 是模 $m$ 的原根当且仅当对 $\\varphi(m)$ 的每个素因子 $q$，都有 $g^{\\varphi(m)/q}\\not\\equiv1\\pmod m$。",
+    "options": [],
+    "answer": "必要性：若 $g$ 为原根，则 $\\operatorname{ord}_m(g)=\\varphi(m)$，而对素因子 $q$ 有 $\\varphi(m)/q<\\varphi(m)$，故 $g^{\\varphi(m)/q}\\not\\equiv1$。充分性：若 $\\operatorname{ord}_m(g)=d<\\varphi(m)$，则 $d\\mid\\varphi(m)$ 且 $\\varphi(m)/d>1$ 有素因子 $q$，于是 $d\\mid\\varphi(m)/q$，从而 $g^{\\varphi(m)/q}\\equiv1$，矛盾。",
+    "hint": "若阶 $d$ 严格小于 $\\varphi(m)$，则商 $\\varphi(m)/d$ 有一个素因子；与之前学过的阶的整除性质联用。",
+    "explanation": "设 $N=\\varphi(m)$。必要性：$g$ 为原根时 $\\operatorname{ord}(g)=N$；对任意 $N$ 的素因子 $q$，$N/q<N$，若 $g^{N/q}\\equiv1$，则阶整除 $N/q$，矛盾，故 $g^{N/q}\\not\\equiv1$。充分性：设 $g^{N/q}\\not\\equiv1$ 对所有素因子 $q$ 成立，但令 $d=\\operatorname{ord}(g)<N$。因为 $d\\mid N$，商 $N/d>1$ 有素因子 $q$，于是 $d\\mid N/q$，由“$a^k\\equiv1$ 当且仅当阶整除 $k$”得 $g^{N/q}\\equiv1$，与假设矛盾。因此 $d=N$，$g$ 是原根。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#7",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "设 $g$ 是模奇素数 $p$ 的原根。判断并解释：$a$ 是模 $p$ 的二次剩余当且仅当 $\\operatorname{ind}_g(a)$ 为偶数。",
+    "options": [],
+    "answer": "正确。写 $a\\equiv g^r\\pmod p$。$a$ 是二次剩余当且仅当存在 $y$ 使 $a\\equiv(g^y)^2=g^{2y}$，即 $g^r\\equiv g^{2y}$，等价于 $r\\equiv2y\\pmod{p-1}$，这等价于 $r$ 为偶数。",
+    "hint": "在循环群 $\\mathbb F_p^\\times=\\langle g\\rangle$ 中，平方映射把 $g^y$ 送到 $g^{2y}$；两个同余的幂指数模 $p-1$ 相等。",
+    "explanation": "原根 $g$ 把乘法群 $\\mathbb F_p^\\times$ 同构到加法群 $\\mathbb Z/(p-1)\\mathbb Z$：$g^r\\leftrightarrow r$。元素 $a=g^r$ 是平方元当且仅当存在 $y$ 使 $g^{2y}=g^r$，因为 $g$ 的阶是 $p-1$，这等价于 $2y\\equiv r\\pmod{p-1}$。该一次同余有解当且仅当 $\\gcd(2,p-1)=2$ 整除 $r$，即 $r$ 为偶数。因此二次剩余恰好对应偶指标，非剩余对应奇指标。注意 $0$ 不在单位群中，通常单独处理；且换一个原根时指标会乘一个与 $p-1$ 互素的奇数，奇偶性保持不变。"
+  },
+  {
+    "id": "math/number-theory/primitive-roots#8",
+    "node": "math/number-theory/primitive-roots",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：对奇素数 $p$，模 $p$ 的原根存在。",
+    "options": [],
+    "answer": "将 $p-1$ 分解为 $\\prod q_i^{e_i}$。对每个 $q_i$，多项式 $X^{(p-1)/q_i}-1$ 在 $\\mathbb F_p$ 中次数小于 $p-1$，根至多 $(p-1)/q_i$ 个，故存在 $a_i$ 使 $a_i^{(p-1)/q_i}\\not\\equiv1$。于是 $q_i^{e_i}\\mid\\operatorname{ord}_p(a_i)$；取 $b_i=a_i^{\\operatorname{ord}(a_i)/q_i^{e_i}}$，则 $\\operatorname{ord}(b_i)=q_i^{e_i}$。各 $q_i^{e_i}$ 两两互素，故 $b=\\prod b_i$ 的阶为 $\\prod q_i^{e_i}=p-1$，即 $b$ 为原根。",
+    "hint": "对每个素因子 $q_i$ 先找一个阶含 $q_i^{e_i}$ 的元素，再取幂把它压成阶恰为 $q_i^{e_i}$ 的元素；最后相乘。",
+    "explanation": "写 $p-1=\\prod_{i=1}^s q_i^{e_i}$。对固定的 $i$，多项式 $f_i(X)=X^{(p-1)/q_i}-1$ 在域 $\\mathbb F_p$ 中次数为 $(p-1)/q_i$，至多有这么多个根；而 $\\mathbb F_p$ 有 $p-1$ 个元素，数量更多，故可取 $a_i$ 使 $a_i^{(p-1)/q_i}\\not\\equiv1$。设 $r_i=\\operatorname{ord}_p(a_i)$，则 $r_i\\mid p-1$（由费马小定理），但 $r_i\\nmid(p-1)/q_i$。由于 $q_i^{e_i}$ 是 $p-1$ 中 $q_i$ 的最高幂，这迫使 $q_i^{e_i}\\mid r_i$。令 $b_i=a_i^{r_i/q_i^{e_i}}$；因为 $a_i$ 的阶为 $r_i$，$b_i$ 的阶为 $r_i/\\gcd(r_i,r_i/q_i^{e_i})=q_i^{e_i}$。不同 $i$ 的 $q_i^{e_i}$ 两两互素，而在交换群中阶分别为互素数的元素之积阶为乘积，故 $b=\\prod_i b_i$ 的阶为 $\\prod_i q_i^{e_i}=p-1$。由于 $\\mathbb F_p^\\times$ 的阶就是 $p-1$，$b$ 的阶达到最大值，故 $b$ 是原根。"
+  },
+  {
+    "id": "math/number-theory/diophantine#1",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "方程 $ax+by=c$（$a,b$ 不全为 $0$）有整数解的充要条件是（ ）",
+    "options": [
+      "A. $\\gcd(a,b)\\mid c$",
+      "B. $c\\mid\\gcd(a,b)$",
+      "C. $a\\mid c$ 且 $b\\mid c$",
+      "D. $\\gcd(a,b)=1$"
+    ],
+    "answer": "A",
+    "hint": "利用 Bézout 等式 $au+bv=\\gcd(a,b)$，两边乘以适当的数。",
+    "explanation": "充分性：由 Bézout 等式存在 $u,v$ 使 $au+bv=d=\\gcd(a,b)$；若 $d\\mid c$，令 $c=d\\cdot k$，则 $a(ku)+b(kv)=c$，得到一组整数解。必要性：若 $ax_0+by_0=c$，则 $d=\\gcd(a,b)$ 整除 $ax_0$ 与 $by_0$，从而整除它们的和 $c$。B、C、D 均不是必要条件：例如 $2x+4y=6$ 有解，但 $\\gcd(2,4)=2\\ne1$；$4\\nmid6$、$2\\nmid6$ 也不成立。"
+  },
+  {
+    "id": "math/number-theory/diophantine#2",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "方程 $7x+11y=100$ 的非负整数解共有（ ）组。",
+    "options": [
+      "A. $0$",
+      "B. $1$",
+      "C. $2$",
+      "D. 无穷多"
+    ],
+    "answer": "B",
+    "hint": "先猜出一组解（如 $x=8,y=4$），再写通解并限制 $x,y\\ge0$。",
+    "explanation": "注意 $7\\cdot8+11\\cdot4=56+44=100$，故 $(8,4)$ 是一组解。全部整数解为 $x=8+11t$，$y=4-7t$（$t\\in\\mathbb Z$）。要求 $x\\ge0$ 得 $t\\ge-8/11$；要求 $y\\ge0$ 得 $t\\le4/7$。满足的整数只有 $t=0$，所以只有 $(8,4)$ 一组非负解。"
+  },
+  {
+    "id": "math/number-theory/diophantine#3",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述本原勾股数的参数化，并判断 $m=2,n=1$ 与 $m=3,n=1$ 给出的数组是否本原。",
+    "options": [],
+    "answer": "本原勾股数为 $a=m^2-n^2$，$b=2mn$，$c=m^2+n^2$，其中 $m>n\\ge1$，$(m,n)=1$，且 $m,n$ 一奇一偶（不计 $a,b$ 互换）。$m=2,n=1$ 得 $(3,4,5)$，是本原解；$m=3,n=1$ 得 $(8,6,10)$，不是本原解（$m,n$ 同为奇数）。",
+    "hint": "除了 $m>n$，还要检查 $(m,n)=1$ 与奇偶性。",
+    "explanation": "参数化定理：本原勾股数组（两两互素且满足 $a^2+b^2=c^2$ 的正整数组）恰为 $a=m^2-n^2,b=2mn,c=m^2+n^2$ 与 $a,b$ 互换，其中 $m>n\\ge1$，$(m,n)=1$，$m,n$ 一奇一偶。$m=2,n=1$ 满足条件，得 $(3,4,5)$；$m=3,n=1$ 虽互素但同为奇数，得 $(8,6,10)=2(4,3,5)$，不本原，且它对应的勾股数组只是 $(3,4,5)$ 的缩放（重新排序后）。"
+  },
+  {
+    "id": "math/number-theory/diophantine#4",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "判断下列各数能否表示为两个整数平方之和：$21,45,18,50$。能表示的写出一个表示。",
+    "options": [],
+    "answer": "$45=6^2+3^2$，$18=3^2+3^2$，$50=7^2+1^2$（也可 $50=5^2+5^2$）；$21$ 不能表示。",
+    "hint": "使用二平方和定理：检查每个 $p\\equiv3\\pmod4$ 的素因子指数是否为偶数。",
+    "explanation": "把各数分解：$21=3\\cdot7$，其中 $3\\equiv3\\pmod4$ 与 $7\\equiv3\\pmod4$ 的指数都是 $1$（奇数），故 $21$ 不是二平方和。$45=3^2\\cdot5$，$3$ 的指数为 $2$（偶），$45=36+9=6^2+3^2$。$18=2\\cdot3^2$，$3$ 的指数为 $2$，$18=9+9=3^2+3^2$。$50=2\\cdot5^2$，没有 $p\\equiv3\\pmod4$ 的素因子，$50=49+1=7^2+1^2$。注意二平方和定理看的是所有 $4k+3$ 型素因子的指数是否全为偶数，而不是单纯看 $n\\bmod4$。"
+  },
+  {
+    "id": "math/number-theory/diophantine#5",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $x^2-2y^2=1$ 的最小正整数解，并给出下一组正整数解；再写出 $x^2-2y^2=-1$ 的一组正整数解。",
+    "options": [],
+    "answer": "正方程最小正整数解为 $(3,2)$，下一组为 $(17,12)$；负方程的一组解为 $(1,1)$。",
+    "hint": "$\\sqrt2$ 的连分数为 $[1;\\overline2]$；也可注意 $(1+\\sqrt2)^2=3+2\\sqrt2$。",
+    "explanation": "$D=2$ 时，$(1+\\sqrt2)(1-\\sqrt2)=-1$，其范数为 $-1$，所以 $(1,1)$ 是负 Pell 方程 $x^2-2y^2=-1$ 的解。取 $(1+\\sqrt2)^2=3+2\\sqrt2$，得 $3^2-2\\cdot2^2=1$，即 $(3,2)$ 为正方程的解；这是因为 $(1+\\sqrt2)^1$ 已是负方程最小解，正方程最小解是单位群中 $x>1$ 最小的范数为 $1$ 的单位。继续平方得 $(3+2\\sqrt2)^2=17+12\\sqrt2$，即下一组解 $(17,12)$。"
+  },
+  {
+    "id": "math/number-theory/diophantine#6",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明方程 $x^4+y^4=z^2$ 没有正整数解。",
+    "options": [],
+    "answer": "用无穷递降。取使 $z$ 最小的正整数解，可设 $(x,y)=1$。$x,y$ 必一奇一偶，设 $x$ 偶、$y$ 奇。则 $(x^2,y^2,z)$ 是本原勾股数组，存在互素且一奇一偶的 $m>n$ 使 $x^2=2mn$，$y^2=m^2-n^2$，$z=m^2+n^2$。由奇偶与互素得 $m=u^2$，$n=2v^2$。于是 $y^2=u^4-4v^4$，即 $y^2+(2v^2)^2=(u^2)^2$，这仍是本原勾股数组，故存在互素且一奇一偶的 $p>q$ 使 $2v^2=2pq$；由 $v^2=pq$ 得 $p=r^2,q=s^2$。于是 $u^2=p^2+q^2=r^4+s^4$，即 $(r,s,u)$ 是原方程的更小正整数解，且 $u<z$，与 $z$ 的最小性矛盾。",
+    "hint": "对 $z$ 取最小解，把 $(x^2,y^2,z)$ 看成勾股数组，再用一次参数化勾股数组的构造。",
+    "explanation": "详细写出递降链条：取 $x^4+y^4=z^2$ 的正整数解中 $z$ 最小的一组。若 $(x,y)=d>1$，则 $(x/d)^4+(y/d)^4=(z/d^2)^2$ 给出 $z$ 更小的解，故可设 $(x,y)=1$。若 $x,y$ 同为奇数，则 $x^4+y^4\\equiv1+1\\equiv2\\pmod4$，但 $z^2\\equiv0,1\\pmod4$，矛盾；又 $(x,y)=1$ 排除同为偶数，故不妨设 $x$ 偶、$y$ 奇。于是 $x^2,y^2$ 一偶一奇且互素，$(x^2,y^2,z)$ 是本原勾股数组，存在 $m>n$、$(m,n)=1$、一奇一偶使 $x^2=2mn$，$y^2=m^2-n^2$，$z=m^2+n^2$。因 $y$ 奇，$y^2=m^2-n^2\\equiv1\\pmod4$；若 $m$ 偶 $n$ 奇，则左边 $\\equiv0-1\\equiv3\\pmod4$，矛盾，故 $m$ 奇、$n$ 偶。由 $x^2=2mn$ 且 $m,n$ 互素，得 $m=u^2$、$n=2v^2$。代入 $y^2=m^2-n^2$ 得 $y^2+(2v^2)^2=(u^2)^2$。该三元组本原（可验证 $\\gcd(y,2v^2)=1$），故对 $y$ 奇、$2v^2$ 偶的情形再次使用参数化：$2v^2=2pq$，$p>q$、$(p,q)=1$、一奇一偶，且 $v^2=pq$。由互素得 $p=r^2$、$q=s^2$，于是 $u^2=p^2+q^2=r^4+s^4$。因此 $(r,s,u)$ 满足原方程，而 $u<m<z$（$m=u^2$，$u\\ge2$），与 $z$ 的最小性矛盾。故原方程无正整数解。"
+  },
+  {
+    "id": "math/number-theory/diophantine#7",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "费马素性检验：若对某个与 $n$ 互素的 $a$ 有 $a^{n-1}\\equiv1\\pmod n$，能否断定 $n$ 是素数？以 $n=561=3\\cdot11\\cdot17$ 说明。",
+    "options": [],
+    "answer": "不能。$561$ 是 Carmichael 数：对一切满足 $(a,561)=1$ 的 $a$，都有 $a^{560}\\equiv1\\pmod{561}$，但 $561$ 是合数。",
+    "hint": "Carmichael 数满足：对每个素因子 $p\\mid n$，$p-1\\mid n-1$，且 $n$ 无平方因子。对 $561$ 检查 $\\operatorname{lcm}(2,10,16)$ 是否整除 $560$。",
+    "explanation": "费马小定理只给出“$n$ 为素数且 $(a,n)=1$ $\\Rightarrow$ $a^{n-1}\\equiv1\\pmod n$”，其逆命题不成立：若 $a^{n-1}\\not\\equiv1\\pmod n$，则可断定 $n$ 为合数；但等于 $1$ 时不能断定。$561=3\\cdot11\\cdot17$ 无平方因子，且 $3-1=2$、$11-1=10$、$17-1=16$ 都整除 $560$（$560=7\\cdot lcm(2,10,16)=7\\cdot80$），由 Korselt 判别法知 $561$ 是 Carmichael 数。于是对每个与 $561$ 互素的 $a$，$a^{560}\\equiv1\\pmod{561}$。因此仅凭一次 Fermat 检验无法确认素数；实际中需用 Miller–Rabin 等多轮概率检验或确定性算法。"
+  },
+  {
+    "id": "math/number-theory/diophantine#8",
+    "node": "math/number-theory/diophantine",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "RSA 中取 $p=5,q=7,e=5$。求 $n,\\varphi(n)$ 与私钥 $d$；并对 $m=2$ 验证加密与解密。",
+    "options": [],
+    "answer": "$n=35$，$\\varphi(n)=24$，$d=5$（$5\\cdot5=25\\equiv1\\pmod{24}$）。加密 $c\\equiv2^5\\equiv32\\pmod{35}$；解密 $32^5\\equiv2\\pmod{35}$。",
+    "hint": "$d$ 是 $e$ 模 $\\varphi(n)$ 的逆元；解密只需计算 $c^d\\bmod n$。",
+    "explanation": "$n=pq=35$，$\\varphi(n)=(5-1)(7-1)=24$。要求 $ed\\equiv1\\pmod{24}$：$e=5$，而 $5\\cdot5=25\\equiv1\\pmod{24}$，故 $d=5$。加密：$c\\equiv2^5=32\\pmod{35}$。解密：$c^d=32^5\\bmod35$。把 $32\\equiv-3\\pmod{35}$，则 $(-3)^5=-243$，而 $35\\cdot7=245$，故 $-243\\equiv2\\pmod{35}$，恢复明文 $m=2$。这里 $\\gcd(2,35)=1$，因此也可直接用欧拉定理：$2^{\\varphi(35)}=2^{24}\\equiv1$，而 $ed=25=1+24$，故 $2^{25}\\equiv2\\pmod{35}$。"
+  }
+]

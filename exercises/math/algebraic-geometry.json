@@ -1,0 +1,625 @@
+[
+  {
+    "id": "math/algebraic-geometry/varieties#1",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $k$ 为代数闭域，$I\\subset k[x_1,\\dots,x_n]$ 为理想。集合 $V(I)$ 的定义是：",
+    "options": [
+      "A. 所有满足 $f(x)=0$ 对一切 $f\\in I$ 成立的点 $x\\in\\mathbb A^n$",
+      "B. 所有满足 $f(x)\\neq0$ 对一切 $f\\in I$ 成立的点",
+      "C. 所有以 $I$ 为理想的多项式集合",
+      "D. 所有包含 $I$ 的极大理想组成的集合"
+    ],
+    "answer": "A",
+    "hint": "$V(I)$ 是 $I$ 中多项式的公共零点集。",
+    "explanation": "$V(I)=\\{x\\in\\mathbb A^n: f(x)=0\\ \\forall f\\in I\\}$，A 正确。B 是补集类型；C 把点与多项式混淆；D 描述的是仿射概形/簇上的闭点，与 $V(I)$ 的“零点集”定义不同（虽有关联）。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#2",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在代数闭域 $k$ 上，对理想 $I\\subset k[x_1,\\dots,x_n]$，Hilbert 零点定理（强形式）断言 $I(V(I))$ 等于：",
+    "options": [
+      "A. $\\sqrt{I}$",
+      "B. $I$",
+      "C. 某个极大理想",
+      "D. $\\{0\\}$"
+    ],
+    "answer": "A",
+    "hint": "$I(V(I))$ 是 $I$ 的根。",
+    "explanation": "强零点定理：$I(V(I))=\\sqrt{I}=\\{f: f^N\\in I\\ \\text{对某 }N\\ge1\\}$。故 A 正确；$I$ 本身未必是根理想（如 $I=(x^2)$，$V(I)=\\{x=0\\}$，$I(V(I))=(x)$）。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#3",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $k$ 代数闭，$I$ 是 $k[x_1,\\dots,x_n]$ 的理想。下列哪一条件等价于 $V(I)=\\varnothing$？",
+    "options": [
+      "A. $1\\in I$",
+      "B. $I$ 是素理想",
+      "C. $I$ 是根理想",
+      "D. $I=\\{0\\}$"
+    ],
+    "answer": "A",
+    "hint": "弱零点定理：真理想必有公共零点。",
+    "explanation": "弱零点定理：若 $V(I)=\\varnothing$，则 $I=k[x_1,\\dots,x_n]$，即 $1\\in I$；反之若 $1\\in I$，则 $V(I)=\\varnothing$。B、C、D 都不等价（例如 $I=(x-1,x)$ 有 $1\\in I$，是根理想但不是素理想；$I=\\{0\\}$ 有非空零点集）。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#4",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设 $V\\subset\\mathbb A^n$ 为仿射代数集，$I(V)=\\{f: f|_V=0\\}$。证明 $I(V)$ 是根理想，并说明 $k[V]=k[x]/I(V)$ 何时是整环、这与 $V$ 的不可约性有何关系。",
+    "options": [],
+    "answer": "若 $f^N\\in I(V)$，则 $f(x)^N=0$ 对所有 $x\\in V$，由 $k$ 是域得 $f(x)=0$，故 $f\\in I(V)$，所以 $I(V)$ 是根理想。$k[V]$ 是约化环；$V$ 不可约当且仅当 $I(V)$ 是素理想当且仅当 $k[V]$ 是整环。",
+    "hint": "根理想定义 + 不可约性的理想刻画。",
+    "explanation": "若 $f^m\\in I(V)$，则对一切 $x\\in V$ 有 $f(x)^m=0$，因 $k$ 无零因子得 $f(x)=0$，故 $f\\in I(V)$，$I(V)$ 是根理想。于是 $k[V]=k[x]/I(V)$ 是约化 $k$-代数。$V$ 不可约当且仅当 $I(V)$ 是素理想：若 $V=V_1\\cup V_2$ 真闭，则 $I(V)=I(V_1)\\cap I(V_2)$ 不是素理想；反之若 $I(V)$ 可分解为 $I(V)=J_1\\cap J_2$，取 $V_i=V(J_i)$ 得 $V=V_1\\cup V_2$。故 $V$ 不可约 $\\Leftrightarrow k[V]$ 为整环。仿射簇与有限生成约化 $k$-代数的反变等价由此得到。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#5",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $V(x^2-y^2)\\subset\\mathbb A^2$ 的不可约分解与 $I(V(x^2-y^2))$，并说明相应坐标环是否约化。",
+    "options": [],
+    "answer": "$V(x^2-y^2)=V(x-y)\\cup V(x+y)$，两条直线；$I(V)=(x^2-y^2)$，它是根理想；$k[V]=k[x,y]/(x^2-y^2)$ 是约化环但不是整环。",
+    "hint": "$x^2-y^2=(x-y)(x+y)$；两条不同直线的理想之交为乘积。",
+    "explanation": "$x^2-y^2=(x-y)(x+y)$，故 $V(x^2-y^2)=V(x-y)\\cup V(x+y)$，两条直线 $L_1,L_2$ 相交于原点。由 $I(L_1)=(x-y)$、$I(L_2)=(x+y)$，且 $L_1\\ne L_2$，两素理想互素（和含 $2x,2y$，单位，因 $k$ 中 $2\\ne0$ 或直接由不同直线上多项式可分离），故 $I(V)=I(L_1)\\cap I(L_2)=I(L_1)I(L_2)=(x^2-y^2)$。该多项式无重因子，理想是根理想；坐标环是约化但不整，对应 $V$ 可约。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#6",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用 Rabinowitsch 技巧由弱零点定理推出强零点定理：若 $f\\in I(V(I))$，则存在 $N$ 使 $f^N\\in I$。",
+    "options": [],
+    "answer": "在 $k[x_1,\\dots,x_n,t]$ 中考虑 $I' = I\\,k[x,t] + (tf-1)$。由 $f$ 在 $V(I)$ 上为零知 $V(I')=\\varnothing$，弱零点定理给出 $1\\in I'$；将 $t=1/f$ 代入并清分母，得 $f^N\\in I$。",
+    "hint": "标准 Rabinowitsch 技巧；$f$ 恒为零时结论显然。",
+    "explanation": "若 $f=0$ 则显然。否则在多项式环 $k[x_1,\\dots,x_n,t]$ 中令 $I'=I k[x,t]+(tf-1)$。若 $(x,t)\\in V(I')$，则 $x\\in V(I)$ 且 $t f(x)=1$，前者给出 $f(x)=0$，矛盾；故 $V(I')=\\varnothing$。由弱零点定理 $1\\in I'$，即 $1=\\sum a_i(x,t)g_i(x)+b(x,t)(tf(x)-1)$，其中 $g_i\\in I$。在分式域中以 $t=1/f$ 代入（$f\\not\\equiv0$），并将等式乘以 $f^N$（$N$ 足够大以清除所有 $t$ 的分母），得 $f^N=\\sum A_i(x)g_i(x)\\in I$。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#7",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么 Hilbert 零点定理要求 $k$ 代数闭？举例说明在 $\\mathbb R$ 上失效。",
+    "options": [],
+    "answer": "取 $I=(x^2+1)\\subset\\mathbb R[x]$。在 $\\mathbb R$ 上 $V(I)=\\varnothing$，但 $I$ 是真理想、$1\\notin I$，弱零点定理失效；同时 $I(V(I))=\\mathbb R[x]\\ne\\sqrt I=I$，强形式也失效。代数闭性保证每个非恒定多项式有零点，从而“真空零点集 $\\Leftrightarrow$ 单位理想”。",
+    "hint": "$x^2+1$ 在 $\\mathbb R$ 上无根，但在 $\\mathbb C$ 上有根 $\\pm i$。",
+    "explanation": "在 $\\mathbb R[x]$ 中 $I=(x^2+1)$ 是真理想（$x^2+1$ 非单位），但 $V(I)=\\{a\\in\\mathbb R: a^2+1=0\\}=\\varnothing$，故弱零点定理的“真理想必有零点”失败。同时 $V(I)=\\varnothing$ 给出 $I(V(I))=\\mathbb R[x]$，而 $\\sqrt I=I$（因为 $x^2+1$ 不可约故 $I$ 是素理想、根理想），强形式也不成立。在 $\\mathbb C$ 上，$x^2+1=(x-i)(x+i)$ 有公共零点，两形式均成立。故代数闭是定理的必要假设。"
+  },
+  {
+    "id": "math/algebraic-geometry/varieties#8",
+    "node": "math/algebraic-geometry/varieties",
+    "difficulty": 5,
+    "type": "short",
+    "question": "求 $V(xz,yz)\\subset\\mathbb A^3$ 的不可约分解与维数，并写出其理想的素理想分解。",
+    "options": [],
+    "answer": "$xz=0$、$yz=0$ 蕴含 $z=0$ 或 $x=y=0$，故 $V(xz,yz)=V(z)\\cup V(x,y)$：平面（维数 2）与直线（维数 1）之并，$\\dim V=2$；且 $(xz,yz)=(z)\\cap(x,y)$ 是两个素理想之交。",
+    "hint": "按 $z=0$ 与 $z\\ne0$ 分类，再求理想交。",
+    "explanation": "若 $z\\ne0$，由 $xz=yz=0$ 得 $x=y=0$，即该部分的闭包为 $x=y=0$；若 $z=0$，则 $x,y$ 任意，得到平面 $z=0$。故 $V=V(z)\\cup V(x,y)$，两者都是不可约的（分别为平面与直线）。因二者都是闭集，不可约分解成立，维数为 $\\max\\{2,1\\}=2$。理想方面，$(z)\\cap(x,y)$：$zf\\in(x,y)$ 且 $(x,y)$ 是素理想、$z\\notin(x,y)$，故 $f\\in(x,y)$，于是交集为 $(z)\\cdot(x,y)=(xz,yz)$。故素分解为 $(z)\\cap(x,y)$。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#1",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对交换环 $A$，仿射概形 $\\operatorname{Spec}A$ 的底空间是：",
+    "options": [
+      "A. $A$ 的所有素理想组成的集合",
+      "B. $A$ 的所有极大理想组成的集合",
+      "C. $A$ 的所有理想组成的集合",
+      "D. $A$ 到 $k$ 的所有同态的集合"
+    ],
+    "answer": "A",
+    "hint": "$\\operatorname{Spec}A$ 的点是素理想，包括非极大素理想（泛点）。",
+    "explanation": "$\\operatorname{Spec}A$ 作为集合就是 $A$ 的素理想全体，拓扑闭集为 $V(I)=\\{p\\supseteq I\\}$。故 A 正确；只取极大理想会丢掉泛点与一般点，例如 $\\operatorname{Spec}k[x]$ 中的 $(0)$。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#2",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 $\\operatorname{Spec}A$ 中，基本开集 $D(f)$（$f\\in A$）定义为：",
+    "options": [
+      "A. $\\{p\\in\\operatorname{Spec}A: f\\notin p\\}$",
+      "B. $\\{p: f\\in p\\}$",
+      "C. $\\{p: p\\subseteq(f)\\}$",
+      "D. $\\{p: p=(f)\\}$"
+    ],
+    "answer": "A",
+    "hint": "$D(f)$ 是 $V(f)$ 的补集。",
+    "explanation": "闭集 $V(f)=\\{p: f\\in p\\}$，其补集 $D(f)=\\{p: f\\notin p\\}$ 是基本开集；$D(f)$ 同构于 $\\operatorname{Spec}A_f$。故 A 正确。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#3",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "对 $p\\in\\operatorname{Spec}A$，结构层的茎与剩余域分别为：",
+    "options": [
+      "A. $\\mathcal O_{\\operatorname{Spec}A,p}=A_p$，$\\kappa(p)=A_p/pA_p$",
+      "B. $\\mathcal O_{\\operatorname{Spec}A,p}=A$，$\\kappa(p)=A/p$",
+      "C. $\\mathcal O_{\\operatorname{Spec}A,p}=A_f$，$\\kappa(p)=\\operatorname{Frac}(A)$",
+      "D. $\\mathcal O_{\\operatorname{Spec}A,p}=A_p$，$\\kappa(p)=A/p$"
+    ],
+    "answer": "A",
+    "hint": "茎是局部化 $A_p$，剩余域是 $A_p/pA_p$（同构于 $\\operatorname{Frac}(A/p)$）。",
+    "explanation": "在 $D(f)$（$p\\in D(f)$）上结构层为 $A_f$，取正向极限得茎 $A_p$；极大理想为 $pA_p$，故剩余域 $A_p/pA_p$。D 的 $A/p$ 不是域（除 $p$ 极大外）。故 A 正确。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#4",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 2,
+    "type": "short",
+    "question": "描述 $\\operatorname{Spec}k[x]$ 的点与 Zariski 拓扑，说明 $(0)$ 是泛点。",
+    "options": [],
+    "answer": "点为 $(0)$ 与 $(x-a)$（$a\\in k$）；闭集是有限点集，开集是余有限集且必含 $(0)$；$(0)$ 的闭包为全空间，是泛点；闭点（极大理想 $(x-a)$）对应 $k$-点 $a$。",
+    "hint": "$k[x]$ 是主理想整环；素理想为 $(0)$ 与不可约多项式生成的极大理想。",
+    "explanation": "$k[x]$ 的素理想是 $(0)$ 与 $(x-a)$（$a\\in k$）：前者零理想，后者极大。闭集为 $V(f)$，即 $f$ 的根对应的有限个点（$f\\ne0$）；因此真开集为去掉有限个点、且必包含 $(0)$（因为 $(0)$ 不含任何非零多项式，故 $(0)\\in D(f)$ 对所有 $f\\ne0$；在 $V(I)$ 的描述下 $(0)$ 总在任何非空基本开集中）。$(0)$ 的闭包为 $V((0))=\\operatorname{Spec}k[x]$，故它是泛点；每个 $(x-a)$ 是闭点，闭包只有自身。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#5",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "计算 $\\operatorname{Spec}k[x]/(x^2)$ 的底空间，并说明它和经典仿射直线（或 $\\operatorname{Spec}k[x]$）在原点的区别。",
+    "options": [],
+    "answer": "$k[x]/(x^2)$ 只有一个素理想 $(x)$，故底空间是单点；但环含幂零元 $\\varepsilon=x$（$\\varepsilon^2=0$），不是约化环；该“加厚点”在经典簇（只记录 $k$-点/闭点）看来只是一个点，概形则保留了幂零信息。",
+    "hint": "求素理想：$(x^2)$ 的素理想对应 $k[x]$ 中包含 $(x^2)$ 的素理想，即包含 $(x)$ 的素理想，只有 $(x)$。",
+    "explanation": "$A=k[x]/(x^2)$。若 $p$ 是 $A$ 的素理想，则 $(x^2)\\subset$ 其原像 $P\\subset k[x]$，而 $P$ 素蕴含 $x\\in P$，故 $P=(x)$，此时 $p=(x)/(x^2)$；所以底空间只有单点。环 $A$ 中 $x$ 满足 $x^2=0$ 但 $x\\ne0$，是幂零元，故 $A$ 非约化。经典仿射簇由约化坐标环定义，$k[x]/(x^2)$ 与 $k$（都对应单点空集以外的同一底空间）在约化意义下都对应“一个点”，但概形保留幂零元，使它成为“一阶加厚的点”；这正说明概形比经典簇记录更多结构。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#6",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：对任意交换环 $A$ 与 $f,g\\in A$，$D(f)\\cap D(g)=D(fg)$；并举例说明一般 $D(f)\\cup D(g)\\neq D(fg)$。",
+    "options": [],
+    "answer": "$p$ 为素理想时，$fg\\notin p\\Leftrightarrow f\\notin p$ 且 $g\\notin p$，故 $D(fg)=D(f)\\cap D(g)$。取 $A=k[x]$，$f=x$，$g=x-1$，则 $D(x)\\cup D(x-1)=\\operatorname{Spec}k[x]$，而 $D(x(x-1))=\\operatorname{Spec}k[x]\\setminus\\{(x),(x-1)\\}$，不相等。",
+    "hint": "素理想“对乘积封闭”的定义，即 $fg\\in p\\Leftrightarrow f\\in p$ 或 $g\\in p$，取补集。",
+    "explanation": "$p$ 素且 $fg\\in p$，则 $f\\in p$ 或 $g\\in p$；反之若 $f\\in p$ 或 $g\\in p$，则 $fg\\in p$（理想吸收）。取补集即 $D(fg)=D(f)\\cap D(g)$。但并集没有这种描述：在 $A=k[x]$ 中，$D(x)\\cup D(x-1)$ 包含 $(x)$（因 $x-1\\notin(x)$）与 $(x-1)$（因 $x\\notin(x-1)$），也包含 $(0)$，故为全空间；而 $D(x(x-1))$ 不含这两个闭点，是真开集。所以基本开集对有限交封闭，对并一般不封闭；任意并给出 Zariski 拓扑中所有开集。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#7",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "描述 $\\operatorname{Spec}\\mathbb Z$ 的点、闭集与泛点，说明 $(0)$ 与 $(p)$ 的差异。",
+    "options": [],
+    "answer": "$\\operatorname{Spec}\\mathbb Z$ 的点是 $(0)$ 与 $(p)$（$p$ 为素数）；非零闭集是有限个点的集合（$V(n)$ 对应 $n$ 的素因子），故开集为余有限集且含 $(0)$；$(0)$ 稠密，是泛点；$(p)$ 是闭点。茎分别为 $\\mathbb Q$ 处的 $\\mathbb Q$、$(p)$ 处的 $\\mathbb Z_{(p)}$，剩余域分别为 $\\mathbb Q$、$\\mathbb F_p$。",
+    "hint": "$\\mathbb Z$ 的素理想：$(0)$ 与 $(p)$；整环的 $(0)$ 为泛点。",
+    "explanation": "$\\mathbb Z$ 是主理想整环，素理想为 $(0)$（零理想）与 $(p)$（素数）。闭集 $V(n)=\\{(p): p\\mid n\\}$ 对 $n\\ne0$ 有限，故真开集余有限且包含 $(0)$。$(0)$ 包含于每个素理想，故其闭包 $V((0))=\\operatorname{Spec}\\mathbb Z$，是泛点；$(p)$ 是闭点，闭包为自身。环在 $(0)$ 的局部化是 $\\mathbb Q$，在 $(p)$ 的局部化是 $\\mathbb Z_{(p)}$；剩余域分别为 $\\mathbb Q$ 与 $\\mathbb F_p$。这体现“整环的零素理想是泛点”的一般现象。"
+  },
+  {
+    "id": "math/algebraic-geometry/affine-schemes#8",
+    "node": "math/algebraic-geometry/affine-schemes",
+    "difficulty": 5,
+    "type": "short",
+    "question": "描述 $\\operatorname{Spec}k[x,y]/(xy)$ 的不可约分支、泛点与原点处的局部环，说明它在几何上表示什么。",
+    "options": [],
+    "answer": "底空间是两条直线 $V(x)$ 与 $V(y)$ 的并，泛点为 $(x),(y)$，原点对应极大理想 $(x,y)$；在原点处的局部环为 $A_{(x,y)}$（$A=k[x,y]/(xy)$），其维数为 1、极大理想生成元个数为 2，不是正则局部环；概形记录了“两条直线交叉成结点”的结构。",
+    "hint": "$xy=0$ 分解为 $x=0$ 或 $y=0$；$A$ 的极小素理想为 $(x),(y)$。",
+    "explanation": "$A=k[x,y]/(xy)$ 是约化环，$xy=0$。极小素理想为 $(x)$ 与 $(y)$，对应两条直线（各为一条仿射直线），它们的泛点分别是这两个素理想；两者交于极大理想 $(x,y)$（原点）。局部环 $A_{(x,y)}$ 的维数为 1（因为极小素理想链 $(x)\\subset(x,y)$），但极大理想 $(x,y)$ 需要 2 个生成元，故 $m/m^2$ 维数 2，大于维数 1，所以不是正则局部环。几何上，它是“两条直线在原点相交”的概形，局部环的非正则性正是结点奇点的代数表现（注意此处环约化，没有幂零元；要记录重数需用如 $(xy,y^2)$ 等非约化理想）。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#1",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一个概形（scheme）是指：",
+    "options": [
+      "A. 一个局部同构于某个仿射概形 $\\operatorname{Spec}A$ 的局部环空间",
+      "B. 一个交换环",
+      "C. 一个仿射空间 $\\mathbb A^n$",
+      "D. 一个层"
+    ],
+    "answer": "A",
+    "hint": "概形 = 局部环空间 + 局部仿射。",
+    "explanation": "概形的定义是一对 $(X,\\mathcal O_X)$，$X$ 为拓扑空间、$\\mathcal O_X$ 为局部环空间，且每点有开邻域 $U$ 与某个 $\\operatorname{Spec}A$ 同构。它把仿射概形粘合起来；单独一个环或一个层都不是概形。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#2",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "射影空间 $\\mathbb P^n_k$ 的标准构造是：",
+    "options": [
+      "A. $\\operatorname{Proj}k[x_0,\\dots,x_n]$，标准仿射覆盖 $D_+(x_i)\\cong\\operatorname{Spec}k[x_0/x_i,\\dots,x_n/x_i]$",
+      "B. $\\operatorname{Spec}k[x_0,\\dots,x_n]$",
+      "C. 粘合 $n+1$ 个 $\\mathbb A^n$ 但只得到仿射空间",
+      "D. 单个 $\\operatorname{Spec}k$"
+    ],
+    "answer": "A",
+    "hint": "$\\mathbb P^n$ 是分次环的 $\\operatorname{Proj}$；$D_+(x_i)$ 给出标准仿射覆盖。",
+    "explanation": "$S=k[x_0,\\dots,x_n]$ 上以 $x_i$ 为齐次坐标；$\\operatorname{Proj}S$ 的点是不含无关理想 $S_+$ 的齐次素理想，$D_+(x_i)$ 与 $\\operatorname{Spec}S_{(x_i)}$（0 次部分，即 $k[x_j/x_i]$）同构。故 A 正确。B 是 $\\mathbb A^{n+1}$，非射影空间；C 的描述不准确。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#3",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $A,B$ 为 $k$-代数。纤维积 $\\operatorname{Spec}A\\times_{\\operatorname{Spec}k}\\operatorname{Spec}B$ 等于：",
+    "options": [
+      "A. $\\operatorname{Spec}(A\\otimes_k B)$",
+      "B. $\\operatorname{Spec}(A\\times B)$",
+      "C. $\\operatorname{Spec}(A\\otimes_{\\mathbb Z}B)$",
+      "D. $\\operatorname{Spec}A\\cup\\operatorname{Spec}B$"
+    ],
+    "answer": "A",
+    "hint": "仿射概形的纤维积对应张量积（基为 $k$）。",
+    "explanation": "$\\operatorname{Spec}A\\to\\operatorname{Spec}k$ 对应 $k\\to A$，$\\operatorname{Spec}B\\to\\operatorname{Spec}k$ 对应 $k\\to B$；纤维积的仿射环是 $A\\otimes_k B$。故 A 正确；$A\\times B$ 对应不交并，不是纤维积。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#4",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 2,
+    "type": "short",
+    "question": "什么是概形态射？在仿射情形它对应什么代数对象？",
+    "options": [],
+    "answer": "概形态射是局部环空间之间的态射 $(f,f^\\#):(X,\\mathcal O_X)\\to(Y,\\mathcal O_Y)$，且茎上的映射 $\\mathcal O_{Y,f(x)}\\to\\mathcal O_{X,x}$ 是局部环同态（把极大理想映入极大理想）。仿射情形：$\\operatorname{Spec}B\\to\\operatorname{Spec}A$ 与环同态 $A\\to B$ 一一对应（反变）。",
+    "hint": "局部环空间定义；仿射概形的反变等价。",
+    "explanation": "概形态射是成对的 $(f,f^\\#)$，$f:X\\to Y$ 连续，$f^\\#:\\mathcal O_Y\\to f_*\\mathcal O_X$ 层同态，并在每点诱导局部环同态 $\\mathcal O_{Y,f(x)}\\to\\mathcal O_{X,x}$（即 $m_{Y,f(x)}$ 的像落在 $m_{X,x}$ 中）。后者是“局部”条件，不能省略（否则会有与几何不符的态射，如 $\\operatorname{Spec}k\\to\\mathbb A^1$ 对应 $\\mathcal O\\to k$ 的常数项条件）。仿射情形，$\\operatorname{Spec}B\\to\\operatorname{Spec}A$ 对应 $A\\to B$；函子性反向，构成仿射概形与交换环的反变等价。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#5",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X=\\operatorname{Spec}A$、$S=\\operatorname{Spec}R$ 为仿射态射。写出 $X\\times_S X$ 与对角线 $\\Delta_{X/S}:X\\to X\\times_S X$ 的环论描述，并求 $\\Delta$ 的核理想。",
+    "options": [],
+    "answer": "$X\\times_S X=\\operatorname{Spec}(A\\otimes_R A)$；$\\Delta$ 对应乘法映射 $\\mu:A\\otimes_R A\\to A$，$a\\otimes b\\mapsto ab$。$\\mu$ 是满射，其核为理想 $I=\\ker\\mu$，由 $\\{a\\otimes1-1\\otimes a:a\\in A\\}$ 生成；于是 $\\Delta$ 是闭浸入，$X$ 在 $X\\times_S X$ 中的像为 $V(I)$。",
+    "hint": "仿射纤维积 = 张量积；闭浸入 = 满射。",
+    "explanation": "仿射概形的底层环 $A\\otimes_R A$ 对应 $X\\times_S X$。$\\Delta$ 的环映射是 $\\mu:A\\otimes_R A\\to A$。$\\mu$ 明显满射（$\\mu(a\\otimes1)=a$），故 $\\Delta$ 是闭浸入。其核包含 $a\\otimes1-1\\otimes a$ 对一切 $a$；反过来说，若 $\\sum a_i\\otimes b_i\\in\\ker\\mu$（即 $\\sum a_ib_i=0$），则 $\\sum a_i\\otimes b_i=\\sum (a_i\\otimes1)(1\\otimes b_i)-\\sum a_i\\otimes1(b_i? )$ 的差？用生成元改写：$a\\otimes b=(a\\otimes1)(1\\otimes b)$，又 $\\sum a_ib_i=0$，可得 $\\sum a_i\\otimes b_i=\\sum (a_i\\otimes1)(1\\otimes b_i)-...$ 更直接地在商环 $(A\\otimes_R A)/I$ 中，对任意 $a$ 有 $a\\otimes1=1\\otimes a$，于是任意 $a\\otimes b=(a\\otimes1)(1\\otimes b)=(1\\otimes a)(1\\otimes b)=1\\otimes ab$，故商同构于 $A$（$1\\otimes a\\mapsto a$），商映射即 $\\mu$。因此 $\\ker\\mu=I$ 由差元素生成。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#6",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "将两条仿射直线 $\\mathbb A^1$ 沿 $\\mathbb A^1\\setminus\\{0\\}$ 粘合，得到带两个原点的直线 $X$。证明 $X$ 不是分离概形。",
+    "options": [],
+    "answer": "分离等价于对角线 $\\Delta:X\\to X\\times X$ 是闭浸入。设两个原点为 $0_1,0_2$。对角线上有 $(x,x)$（$x\\neq0$）；在 $X\\times X$ 中，点 $(0_1,0_2)$ 属于对角线的闭包：任何邻域 $U_1\\times U_2$ 都含某个 $(x,x)$（$x\\neq0$）。但 $(0_1,0_2)\\notin\\Delta$，故 $\\Delta$ 不是闭集（或不是闭浸入），$X$ 不分离。",
+    "hint": "利用对角线的闭性判据与粘合拓扑。",
+    "explanation": "两条 $\\mathbb A^1$ 沿非零点粘合后，每个 $x\\neq0$ 只有一个点，而 $0$ 有两个原像 $0_1,0_2$。对角线含所有 $(x,x)$（$x\\ne0$）。考虑 $X\\times X$ 中的点 $(0_1,0_2)$。取其任意开邻域 $U_1\\times U_2$，其中 $U_i$ 是 $0_i$ 的开邻域，故 $U_1,U_2$ 都包含除去有限多个非零点的开集；于是存在 $x\\ne0$ 同时落在 $U_1$ 与 $U_2$（作为 $X$ 中的点）。在 $X$ 中 $x$ 只有一个点，故 $(x,x)\\in U_1\\times U_2\\cap\\Delta$。因此 $(0_1,0_2)\\in\\overline{\\Delta}$，但 $(0_1,0_2)\\notin\\Delta$（$0_1\\ne0_2$）。所以 $\\Delta$ 不闭，$X$ 不分离。直观上，分离性失败在于两个原点不能用不相交邻域分开，而乘积中出现了对角线的“额外极限点”。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#7",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么说“分离”是概形的几何条件？它如何排除带两个原点的直线？用仿射概形说明对角线判据。",
+    "options": [],
+    "answer": "分离性（separatedness）要求对角线 $\\Delta:X\\to X\\times_S X$ 是闭浸入；它保证不同点或极限点不会“粘出多余的点”，即几何对象的行为接近 Hausdorff。仿射概形 $\\operatorname{Spec}A$ 在基上分离，因为 $\\Delta$ 对应满射 $A\\otimes A\\to A$，是闭浸入。带两个原点的直线中，对角线闭包含 $(0_1,0_2)$ 而不含在 $\\Delta$ 中，故非闭，不分离。",
+    "hint": "对角线判据：分离 $\\Leftrightarrow$ 对角闭；仿射情形乘法映射满射。",
+    "explanation": "概形的一般框架中，分离性用对角线刻画：$X\\to S$ 分离指 $\\Delta_{X/S}:X\\to X\\times_S X$ 是闭浸入。其几何含义是“不同点可以由坐标/邻域在乘积中区分”，避免极限行为产生额外点。仿射情形，$\\Delta$ 对应乘法 $\\mu:A\\otimes_R A\\to A$，因满射故为闭浸入，所以仿射概形自动分离（对任意基）。而带两个原点的直线，其对角线闭包含 $(0_1,0_2)\\notin\\Delta$，故 $\\Delta$ 不闭，不分离；这正说明分离条件能排除把两个原点“粘在一起”的非 Hausdorff 式构造。"
+  },
+  {
+    "id": "math/algebraic-geometry/schemes#8",
+    "node": "math/algebraic-geometry/schemes",
+    "difficulty": 5,
+    "type": "short",
+    "question": "解释仿射概形的函子观点 $X(T)=\\operatorname{Hom}_S(T,X)$，并给出 $X=\\operatorname{Spec}A$、$T=\\operatorname{Spec}B$（$S=\\operatorname{Spec}R$）时的具体形式；以 $\\mathbb P^n$ 为例说明。",
+    "options": [],
+    "answer": "$X(T)=\\operatorname{Hom}_S(T,X)$ 是 $T$ 到 $X$ 的 $S$-态射集合，$T$ 变化时给出函子（Yoneda 引理：$X$ 由该函子决定）。仿射情形：$\\operatorname{Hom}_S(\\operatorname{Spec}B,\\operatorname{Spec}A)\\cong\\operatorname{Hom}_{R\\text{-alg}}(A,B)$。对 $\\mathbb P^n$，$\\mathbb P^n(T)$ 等价于 $T$ 上的可逆商层/线子丛 $\\mathcal O_T^{\\oplus(n+1)}\\twoheadrightarrow\\mathcal L$（或等价地 $\\mathcal O_T^{\\oplus(n+1)}$ 的秩 1 直和项），即“相对射影空间”的趣味刻画。",
+    "hint": "态射集合的函子性（Yoneda）；仿射反变等价；射影空间的 functor of points。",
+    "explanation": "对固定的基 $S$，函子 $X(\\cdot):\\mathrm{Sch}/S^{\\mathrm{op}}\\to\\mathrm{Set}$，$T\\mapsto\\operatorname{Hom}_S(T,X)$，称为 $X$ 的函子点。Yoneda 引理说 $X$ 由这函子唯一决定。若 $X=\\operatorname{Spec}A$，$T=\\operatorname{Spec}B$ 且 $S=\\operatorname{Spec}R$，则 $\\operatorname{Hom}_S(T,X)$ 对应 $R$-代数同态 $A\\to B$，即 $\\operatorname{Hom}_R(A,B)$。对 $\\mathbb P^n$，$T$-值点是 $\\mathcal O_T^{\\oplus(n+1)}$ 的秩 1 直和项（等价的满射到可逆层，模同构），当 $T$ 为一个点时恢复 $k$-有理点 $\\mathbb P^n(k)$。这正是把概形当作“可参数化的几何对象”的现代观点。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#1",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对适当的拓扑空间 $X$，层上同调 $H^i(X,\\mathcal F)$ 是下列哪个函子的导出函子？",
+    "options": [
+      "A. 全局截面函子 $\\Gamma(X,\\cdot)$ 的右导出函子",
+      "B. $\\Gamma(X,\\cdot)$ 的左导出函子",
+      "C. 只在常值层上定义的函子",
+      "D. 局部化函子"
+    ],
+    "answer": "A",
+    "hint": "$H^i=\\mathcal R^i\\Gamma(X,\\cdot)$。",
+    "explanation": "全局截面 $\\Gamma$ 左正合；层上同调定义为其右导出函子：$H^i(X,\\mathcal F)=\\mathcal R^i\\Gamma(X,\\mathcal F)$。故 A 正确；左导出给出的是同调型对象，B 错；D 与层上同调不同。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#2",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X$ 为仿射概形，$\\mathcal F$ 为拟凝聚层。则：",
+    "options": [
+      "A. $H^i(X,\\mathcal F)=0$ 对一切 $i>0$",
+      "B. $H^i(X,\\mathcal F)=0$ 对一切 $i\\ge0$",
+      "C. 只有 $H^0$ 可以非零但 $H^1$ 总非零",
+      "D. 上同调与 $\\mathcal F$ 无关"
+    ],
+    "answer": "A",
+    "hint": "Serre 仿射消没：仿射概形上拟凝聚层的高阶上同调为零。",
+    "explanation": "Quasi-coherent sheaves on affine schemes have no higher cohomology: $H^i(X,\\mathcal F)=0$ for $i>0$. $H^0$ 当然可以为非零（如 $\\mathcal F=\\mathcal O_X$），故 B 错；A 正确。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#3",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$\\dim H^1(\\mathbb P^1,\\mathcal O_{\\mathbb P^1}(-2))$ 等于：",
+    "options": [
+      "A. $0$",
+      "B. $1$",
+      "C. $2$",
+      "D. $3$"
+    ],
+    "answer": "B",
+    "hint": "用公式 $H^1(\\mathbb P^1,\\mathcal O(d))$ 的维数。",
+    "explanation": "在 $\\mathbb P^1$ 上，$H^1(\\mathcal O(d))=0$（$d\\ge-1$），而对 $d\\le-2$ 有 $\\dim H^1(\\mathcal O(d))=-d-1$。代入 $d=-2$ 得 $\\dim=1$，选 B。$H^1(\\mathcal O(-2))\\cong k$ 由 Čech 计算中的 $z^{-1}$ 类生成。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#4",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 3,
+    "type": "short",
+    "question": "说明层上同调中 $\\Gamma(X,\\cdot)$ 不是正合函子，并用 $\\mathbb P^1$ 上的短正合列举例。",
+    "options": [],
+    "answer": "$0\\to\\mathcal O_{\\mathbb P^1}(-2)\\to\\mathcal O_{\\mathbb P^1}(-1)\\to\\mathcal O_p\\to0$ 是层的短正合列；取全局截面得 $0\\to0\\to0\\to k$，最后的映射 $H^0(\\mathcal O(-1))\\to H^0(\\mathcal O_p)$ 是零而非满射，因此 $\\Gamma$ 不正合。",
+    "hint": "$\\Gamma$ 左正合；用 $H^0(\\mathcal O(-1))=0$ 与 $H^0(\\mathcal O_p)=k$，而映射为零。",
+    "explanation": "$\\Gamma$ 左正合：$0\\to\\mathcal F\\to\\mathcal G\\to\\mathcal H$ 时 $0\\to\\Gamma(\\mathcal F)\\to\\Gamma(\\mathcal G)\\to\\Gamma(\\mathcal H)$ 正合。但右端未必满：在 $\\mathbb P^1$ 上取一点 $p$，理想层序列 $0\\to\\mathcal O(-2)\\to\\mathcal O(-1)\\to\\mathcal O_p\\to0$（$\\mathcal O(-1)\\to\\mathcal O_p$ 为限制/求值，核为 $\\mathcal O(-2)$）。由于 $H^0(\\mathcal O(-1))=0$，而 $H^0(\\mathcal O_p)=k$，映射 $0\\to k$ 不可能满。因此 $\\Gamma$ 不是正合，这正是需要导出函子 $H^1$ 的原因：由长正合列有 $0\\to0\\to0\\to k\\xrightarrow{\\delta}H^1(\\mathcal O(-2))\\to\\cdots$。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#5",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用 $\\mathbb P^1$ 的标准覆盖 $U_0,U_1$ 计算 $H^1(\\mathbb P^1,\\mathcal O_{\\mathbb P^1}(-2))$。",
+    "options": [],
+    "answer": "令 $z=x_1/x_0$，$\\mathcal O(-2)$ 的 Čech 复形为 $C^0=k[z]\\oplus k[z^{-1}]\\to C^1=k[z,z^{-1}]$；$H^1=C^1/(C^0+C^0(-2))$ 由单元素 $z^{-1}$ 生成，故 $\\dim H^1=1$。",
+    "hint": "交叠部分为 $k[z,z^{-1}]$；$d$ 的像为 $k[z]+z^{-2}k[z^{-1}]$，遗漏一次项 $z^{-1}$。",
+    "explanation": "$U_0=\\{x_0\\ne0\\}=\\operatorname{Spec}k[z]$，$U_1=\\{x_1\\ne0\\}=\\operatorname{Spec}k[z^{-1}]$，交叠 $U_0\\cap U_1=\\operatorname{Spec}k[z,z^{-1}]$。对 $\\mathcal O(d)$，用转移函数 $g_{01}=z^d$（约定不同不影响维数）， Čech 复形为 $C^0=k[z]\\oplus k[z^{-1}]\\to C^1=k[z,z^{-1}]$，$C^1$ 中由 $z^d k[z^{-1}]$ 来自 $U_1$，而 $U_0$ 贡献 $k[z]$。等价地 $H^1\\cong k[z,z^{-1}]/(k[z]+z^{-d}k[z^{-1}])$（按相应转移约定）。取 $d=-2$，分母为 $k[z]+z^2 k[z^{-1}]$，它包含所有 $z^m$（$m\\ge0$）以及 $z^{2}z^{-j}=z^{2-j}$（$j\\ge1$，即所有 $m\\le1$）。唯一不在分母中的单项式是 $z^{-1}$（$m=-1$），故 $H^1$ 由 $z^{-1}$ 生成，$\\dim H^1=1$。这与一般公式 $\\dim H^1(\\mathcal O(d))=-d-1$（$d\\le-2$）一致。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#6",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用标准覆盖证明 $H^1(\\mathbb P^1,\\mathcal O_{\\mathbb P^1})=0$。",
+    "options": [],
+    "answer": "对 $\\mathcal O$（$d=0$），Čech 复形是 $C^0=k[z]\\oplus k[z^{-1}]\\to C^1=k[z,z^{-1}]$；$H^1=C^1/(C^0+C^0)$。任意 Laurent 多项式可按 $m\\ge0$ 与 $m<0$ 分解为 $k[z]$ 中元素与 $k[z^{-1}]$ 中元素之和，故商为零。",
+    "hint": "$\\mathcal O$ 在 $U_0,U_1$ 上均为 $k[z],k[z^{-1}]$；交叠为 $k[z,z^{-1}]$。",
+    "explanation": "标准覆盖的 Čech 复形：$C^0=k[z]\\oplus k[z^{-1}]$，$C^1=k[z,z^{-1}]$，差分 $d(f_0,f_1)=f_0-f_1$（$f_0\\in k[z]$，$f_1\\in k[z^{-1}]$）。任取 $h(z)\\in k[z,z^{-1}]$，写 $h=h_+ + h_-$，其中 $h_+$ 由 $m\\ge0$ 的项组成、属于 $k[z]$，$h_-$ 由 $m<0$ 的项组成、属于 $k[z^{-1}]$；则 $(h_+,h_-)\\in C^0$ 且 $d(h_+,h_-)=h$。故 $d$ 满射，$H^1=0$。又 $\\ker d=\\{(f,f):f\\in k\\}$，故 $H^0=k$，与 $\\mathbb P^1$ 上常值函数一致。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#7",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "说明相干层与拟凝聚层的区别。在仿射概形上它们分别对应什么模？试举一例。",
+    "options": [],
+    "answer": "拟凝聚层局部由模给出，在仿射概形上与全体 $A$-模对应；相干层还要求局部有限生成（且核、像、余核仍有限），在仿射 Noether 概形上对应有限生成 $A$-模。例：$A=k[x]$ 上 $\\mathcal O$ 由模 $A$ 给出，是相干层；$\\widetilde{k[x,x^{-1}]}$ 由非有限生成模？$k[x,x^{-1}]$ 作为 $k[x]$-模是有限生成吗？不是（不是有限生成的，需要无限分母？Actually k[x,x^{-1}] as k[x]-module is not finitely generated: denominators x^{-n} all needed; yes infinite generation). 故它是拟凝聚非相干。",
+    "hint": "拟凝聚 = 局部 $\\widetilde M$；相干 = 有限型 + 核有限型（Noether 时有限生成即相干）。",
+    "explanation": "拟凝聚层：存在开覆盖使每块同构于某个模的 $\\widetilde M$；在仿射 $X=\\operatorname{Spec}A$ 上，$M\\mapsto\\widetilde M$ 给出 $A$-模与拟凝聚层的等价（反变/协变？$\\Gamma(\\widetilde M)=M$，是协变）。相干层：拟凝聚且局部有限表示（有限生成，核也有限生成）；在局部 Noether 概形上等价于局部有限生成的拟凝聚层，而在仿射 Noether 环上即对应有限生成 $A$-模。例：$A=k[x]$ 是 Noether 环，$\\widetilde A=\\mathcal O$ 由有限生成模 $A$ 给出，是相干层；$M=k[x,x^{-1}]$（作为 $A$-模）不是有限生成，故其拟凝聚层不是相干层。"
+  },
+  {
+    "id": "math/algebraic-geometry/sheaf-cohomology#8",
+    "node": "math/algebraic-geometry/sheaf-cohomology",
+    "difficulty": 5,
+    "type": "short",
+    "question": "设 $X$ 是分离概形，$\\{U_i\\}$ 为 $X$ 的仿射开覆盖，$\\mathcal F$ 为拟凝聚层。说明为何 $H^i(X,\\mathcal F)$ 可由该覆盖的 Čech 复形计算，关键理由是什么？",
+    "options": [],
+    "answer": "分离性保证任意有限交 $U_{i_0\\dots i_p}$ 是仿射的；仿射概形上拟凝聚层的高阶上同调为零（Serre 消没）。因此该覆盖是 $\\mathcal F$-无环覆盖，由 Leray 定理（或 Čech-to-derived spectral sequence）得 $H^i(X,\\mathcal F)\\cong\\check H^i(\\{U_i\\},\\mathcal F)$。",
+    "hint": "分离 + 仿射开集之交仿射；Serre 消没；Leray 谱序列退化。",
+    "explanation": "在分离概形中，仿射开集的有限交仍是仿射的（这是分离性的重要推论；它等价于对角线的闭性所给出的交仿射性质）。对每个 $U=U_{i_0\\dots i_p}$ 为仿射，且 $\\mathcal F|_U$ 拟凝聚，Serre 消没给出 $H^q(U,\\mathcal F)=0$ 对 $q>0$。因此覆盖 $\\{U_i\\}$ 对 $\\mathcal F$ 是无环的；Leray 谱序列 $E_2^{p,q}=\\check H^p(\\{U_i\\},\\mathcal H^q(\\mathcal F))\\Rightarrow H^{p+q}(X,\\mathcal F)$ 在 $q>0$ 行退化，给出 $H^i(X,\\mathcal F)\\cong\\check H^i(\\{U_i\\},\\mathcal F)$。这解释了为何 $\\mathbb P^n$ 可用标准仿射覆盖算出上同调。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#1",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "光滑射影曲线上的 Weil 除子是指：",
+    "options": [
+      "A. 闭点的有限形式和 $\\sum_P n_P P$，$n_P\\in\\mathbb Z$",
+      "B. 曲线上的一个有理函数",
+      "C. 一个有效除子（系数全非负）",
+      "D. 一个整体微分形式"
+    ],
+    "answer": "A",
+    "hint": "除子是余维 1 闭子簇的整系数有限形式和；曲线上闭点即闭子簇。",
+    "explanation": "Weil 除子允许正负整数系数，取有限和；曲线上素除子为闭点。有效除子只是系数 $\\ge0$ 的特殊情形；有理函数给出主除子（一类特殊的除子）；微分形式属于对偶/典范层。故 A 正确。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#2",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "光滑射影曲线 $X$ 上，除子类群 $\\mathrm{Cl}(X)$ 与皮卡群 $\\mathrm{Pic}(X)$ 的关系是：",
+    "options": [
+      "A. 自然同构 $\\mathrm{Cl}(X)\\cong\\mathrm{Pic}(X)$",
+      "B. $\\mathrm{Cl}(X)\\to\\mathrm{Pic}(X)$ 只是单射",
+      "C. $\\mathrm{Pic}(X)\\to\\mathrm{Cl}(X)$ 是满射",
+      "D. 二者没有一般联系"
+    ],
+    "answer": "A",
+    "hint": "$D\\mapsto\\mathcal O(D)$ 给出同构，核为主除子。",
+    "explanation": "在光滑（更一般地局部阶乘）曲线上，Weil 除子与 Cartier 除子一致；$D\\mapsto\\mathcal O(D)$ 给出 $\\mathrm{Cl}(X)\\to\\mathrm{Pic}(X)$ 的同构：主除子对应平凡线丛，满射来自 Cartier 除子局部方程给出线丛。故 A 正确。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#3",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$\\mathrm{Pic}(\\mathbb P^n_k)$ 同构于：",
+    "options": [
+      "A. $0$",
+      "B. $\\mathbb Z$",
+      "C. $\\mathbb Z/n\\mathbb Z$",
+      "D. $\\mathrm{Pic}^0(\\mathbb P^n)$"
+    ],
+    "answer": "B",
+    "hint": "$\\mathbb P^n$ 的皮卡群由 $\\mathcal O(1)$ 生成，同构于 $\\mathbb Z$。",
+    "explanation": "$\\mathrm{Pic}(\\mathbb P^n)\\cong\\mathbb Z$，生成元为 $\\mathcal O(1)$，次数映射即同构；$\\mathcal O(d)$ 对应整数 $d$。故 B 正确，A、C、D 均不对（$\\mathbb P^n$ 的爱尔兰/皮卡簇平凡）。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#4",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 2,
+    "type": "short",
+    "question": "解释 Cartier 除子与线丛的对应：局部方程、转移函数，以及 $\\mathcal O(D)$ 的截面。",
+    "options": [],
+    "answer": "Cartier 除子由局部方程 $f_i$ 给出，转移函数 $f_i/f_j$ 定义线丛；$\\mathcal O(D)$ 的全纯截面是有理函数 $f$ 满足 $\\operatorname{div}(f)+D\\ge0$。精确列 $1\\to\\mathcal O_X^\\times\\to\\mathcal K_X^\\times\\to\\operatorname{Div}\\to0$ 的长正合给出 $\\mathrm{Div}/\\mathrm{Prin}\\cong H^1(\\mathcal O_X^\\times)=\\mathrm{Pic}(X)$。",
+    "hint": "局部方程比值无零点/极点 ⇒ 可逆正则函数，作为转移函数。",
+    "explanation": "Cartier 除子由开覆盖上的一组局部方程 $f_i\\in\\mathcal K(U_i)^\\times$ 给出（按模 $\\mathcal O^\\times$ 等价），在交叠上 $f_i/f_j\\in\\mathcal O^\\times$ 是转移函数，定义线丛 $L(D)$。其有理截面为 $f\\in\\mathcal K(X)^\\times$，条件 $\\operatorname{div}(f)+D\\ge0$ 等价于局部 $f f_i$ 全纯，即 $f\\in H^0(X,\\mathcal O(D))$。主除子 $\\operatorname{div}(f)$ 给出平凡线丛。于是 $\\mathrm{Cl}^{\\mathrm{Cartier}}=\\mathrm{Div}/\\mathrm{Prin}$ 与 $H^1(\\mathcal O^\\times)=\\mathrm{Pic}$ 同构（长正合：$\\mathcal K^\\times(X)\\to\\mathrm{Div}(X)\\to H^1(\\mathcal O^\\times)\\to H^1(\\mathcal K^\\times)$，而 $H^1(\\mathcal K^\\times)$ 在曲线情形可由 Tsen 或直接局部性处理；标准结论给出除子类群 ≅ Pic）。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#5",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathbb P^1$ 上取除子 $D=2\\cdot0-1\\cdot\\infty$。求 $\\deg D$、$\\mathcal O(D)$ 同构于哪个 $\\mathcal O(n)$，以及 $l(D)=h^0(\\mathcal O(D))$。",
+    "options": [],
+    "answer": "$\\deg D=2-1=1$，故 $\\mathcal O(D)\\cong\\mathcal O(1)$（$\\mathrm{Pic}(\\mathbb P^1)\\cong\\mathbb Z$ 按次数）。由 Riemann–Roch，$l(D)-l(K-D)=\\deg D+1-g=2$；$K-D$ 的次数为 $-2-1=-3<0$，故 $l(K-D)=0$，于是 $l(D)=2$。",
+    "hint": "次数 = 系数和；$\\deg K=-2$；RR 公式。",
+    "explanation": "$\\deg D=2\\cdot1-1\\cdot1=1$。在 $\\mathbb P^1$ 上 $\\mathcal O(D)$ 只由次数决定，故 $\\mathcal O(D)\\cong\\mathcal O(1)$。亏格 $g=0$，$K\\sim-2\\infty$，$K-D\\sim-2\\infty-(2\\cdot0-\\infty)=-2\\cdot0-\\infty$，次数 $-3<0$，故 $H^0(K-D)=0$（负次数线丛无整体截面）。代入 Riemann–Roch $l(D)-l(K-D)=1+1=2$ 得 $l(D)=2$。这与 $H^0(\\mathcal O(1))$ 由 $1,x$ 张成一致（$x$ 取在 $\\infty$ 有单极点、在 $0$ 有零点的坐标函数）。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#6",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 $\\mathbb P^1$ 上每个除子 $D$ 都与 $\\deg(D)\\cdot\\infty$ 线性等价，从而 $\\mathrm{Cl}(\\mathbb P^1)\\cong\\mathbb Z$。",
+    "options": [],
+    "answer": "写 $D=\\sum_{P\\neq\\infty}n_P P+n_\\infty\\infty$。取坐标 $t$ 使各有限点 $P$ 对应 $a_P$，令 $f=\\prod_{P\\neq\\infty}(t-a_P)^{n_P}$；则 $\\operatorname{div}(f)=D-\\deg(D)\\infty$。故 $[D]=\\deg(D)[\\infty]$。次数映射 $\\mathrm{Cl}\\to\\mathbb Z$ 有截面 $\\infty$，核为主除子，故为同构。",
+    "hint": "构造有理函数使零点/极点由 $D$ 与 $\\infty$ 决定；在 $\\infty$ 的阶为 $-\\sum n_P$。",
+    "explanation": "设 $D=\\sum_{P\\neq\\infty}n_P P+n_\\infty\\infty$，其中只对有限个点系数非零，$\\deg D=\\sum_{P\\neq\\infty}n_P+n_\\infty$。取 $\\mathbb P^1$ 的坐标 $t$（$\\infty$ 是唯一的极点），令 $f(t)=\\prod_{P\\neq\\infty}(t-a_P)^{n_P}$（$n_P$ 可为负，视为有理函数；若 $a_P$ 中有 $\\infty$ 已单独处理）。则对有限点 $P=a_P$，$\\operatorname{ord}_P f=n_P$；在 $\\infty$ 处，每个因子 $(t-a_P)$ 有单极点，故 $\\operatorname{ord}_\\infty f=-\\sum_{P\\neq\\infty}n_P$。于是 $\\operatorname{div}(f)=D-\\deg(D)\\infty$（因为 $\\infty$ 的系数为 $n_\\infty-\\deg D=-\\sum_{P\\neq\\infty}n_P$）。故 $D\\sim\\deg(D)\\infty$。次数映射 $\\deg:\\mathrm{Cl}(\\mathbb P^1)\\to\\mathbb Z$ 是满射（$\\deg(\\infty)=1$）；若 $\\deg D=0$，则 $D\\sim0$，故核平凡，得到 $\\mathrm{Cl}(\\mathbb P^1)\\cong\\mathbb Z$，生成元为 $[\\infty]$（或任意一点）。由 $\\mathrm{Cl}\\cong\\mathrm{Pic}$ 也得 $\\mathrm{Pic}(\\mathbb P^1)\\cong\\mathbb Z$。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#7",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么 $\\mathrm{Pic}(\\mathbb A^n)=0$？请从除子类群与 UFD 的角度说明。",
+    "options": [],
+    "answer": "$\\mathbb A^n$ 光滑、坐标环 $k[x_1,\\dots,x_n]$ 是唯一分解整环（UFD），故 $\\mathrm{Cl}(\\mathbb A^n)=0$；又光滑概形局部阶乘，$\\mathrm{Pic}\\cong\\mathrm{Cl}$，所以 $\\mathrm{Pic}(\\mathbb A^n)=0$，即每个线丛都平凡。",
+    "hint": "UFD 的 Weil 除子类群为零；光滑 ⇔ 局部阶乘使 Cl 与 Pic 一致。",
+    "explanation": "在光滑簇上，Weil 除子与 Cartier 除子一致（局部阶乘），从而 $\\mathrm{Pic}(X)\\cong\\mathrm{Cl}(X)$。仿射空间 $\\mathbb A^n=\\operatorname{Spec}k[x_1,\\dots,x_n]$ 的坐标环是 UFD：高度 1 素理想都由不可约多项式生成，而不可约多项式对应的因子分解唯一，故每个 Weil 除子都是主除子，$\\mathrm{Cl}(\\mathbb A^n)=0$。于是 $\\mathrm{Pic}(\\mathbb A^n)=0$。这与“仿射空间上没有非平凡线丛”一致；对比 $\\mathbb P^1$ 的 $\\mathrm{Pic}\\cong\\mathbb Z$ 由点的除子产生，说明非平凡线丛需要“非平凡除子类”。"
+  },
+  {
+    "id": "math/algebraic-geometry/divisors#8",
+    "node": "math/algebraic-geometry/divisors",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设 $X=\\mathrm{Bl}_p\\mathbb P^2$ 是 $\\mathbb P^2$ 在一点 $p$ 的爆破，例外曲线为 $E$。求 $E^2$、$K_X^2$ 与 $\\mathrm{Pic}(X)$ 的秩。",
+    "options": [],
+    "answer": "$E^2=-1$；$K_X=\\pi^*K_{\\mathbb P^2}+E=-3H+E$，故 $K_X^2=9-1=8$；$\\mathrm{Pic}(X)\\cong\\mathbb Z H\\oplus\\mathbb Z E$，秩为 2（$H=\\pi^*\\mathcal O(1)$）。",
+    "hint": "爆破公式 $K_X=\\pi^*K_Y+E$；例外曲线自交 $E^2=-1$；$\\mathrm{Pic}$ 增加一个 $E$ 方向。",
+    "explanation": "爆破 $\\pi:X\\to\\mathbb P^2$ 在 $p$ 处是双有理态射，例外曲线 $E\\cong\\mathbb P^1$ 满足 $E^2=-1$（由 $E$ 的运算定义；也可由 $E\\cdot E=\\deg\\mathcal O_E(E)=\\deg\\mathcal O_{\\mathbb P^1}(-1)=-1$）。典范除子变换为 $K_X=\\pi^*K_{\\mathbb P^2}+E$；$\\mathbb P^2$ 的 $K=-3H$（$H$ 为直线类），故 $K_X=-3H+E$。$K_X^2=9H^2+E^2=9-1=8$（$H\\cdot E=0$）。$\\mathrm{Pic}(X)$ 由 $H=\\pi^*\\mathcal O(1)$ 与 $E$ 生成，秩为 2（作为阿贝尔群 $\\cong\\mathbb Z^2$）。这与“每爆破一点，Pic 秩加一”一致。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#1",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X$ 是亏格为 $g$ 的光滑射影曲线，$K_X$ 为其典范除子。则 $\\deg K_X$ 等于：",
+    "options": [
+      "A. $2g-2$",
+      "B. $2g$",
+      "C. $g-1$",
+      "D. $g$"
+    ],
+    "answer": "A",
+    "hint": "$\\deg K=2g-2$；由 Serre 对偶或 RR 可得。",
+    "explanation": "由 Riemann–Roch 取 $D=K$：$l(K)-l(0)=\\deg K+1-g$，而 $l(K)=g$、$l(0)=1$，故 $\\deg K=2g-2$。也可由 $\\deg K=-\\chi(\\mathcal O_X)\\cdot2? $ 用 Serre 对偶 $h^1(\\mathcal O)=h^0(K)=g$ 与 $\\chi(\\mathcal O)=1-g$、$\\chi(K)=g-1=\\deg K+1-g$ 得 $\\deg K=2g-2$。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#2",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对光滑射影曲线 $X$（亏格 $g$）与除子 $D$，Riemann–Roch 定理是：",
+    "options": [
+      "A. $l(D)-l(K-D)=\\deg D+1-g$",
+      "B. $l(D)+l(K-D)=\\deg D+1-g$",
+      "C. $l(D)-l(K-D)=\\deg D-1+g$",
+      "D. $l(D)=\\deg D+1-g$"
+    ],
+    "answer": "A",
+    "hint": "标准 RR 公式；对偶项 $l(K-D)$ 不能丢。",
+    "explanation": "$l(D)-l(K-D)=\\deg D+1-g$。当 $\\deg D>2g-2$ 时 $l(K-D)=0$，得 $l(D)=\\deg D+1-g$；但一般情形必须保留对偶项。故 A 正确。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#3",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $f:C\\to C'$ 是光滑射影曲线间的有限可分态射，次数为 $d$。Hurwitz 公式是：",
+    "options": [
+      "A. $2g(C)-2=d(2g(C')-2)+\\sum_{P\\in C}(e_P-1)$",
+      "B. $2g(C)-2=d(2g(C')-2)-\\sum_{P}(e_P-1)$",
+      "C. $2g(C)-2=2g(C')-2+d$",
+      "D. $g(C)=d\\,g(C')$"
+    ],
+    "answer": "A",
+    "hint": "Hurwitz：$2g(C)-2=d(2g(C')-2)+$ 分歧除子次数。",
+    "explanation": "Riemann–Hurwitz 公式：$K_C\\sim f^*K_{C'}+R$，其中分歧除子 $R=\\sum_P(e_P-1)P$。取次数：$2g(C)-2=d(2g(C')-2)+\\deg R$。故 A 正确；B 的符号错，C 漏掉分歧项，D 一般不对。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#4",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 2,
+    "type": "short",
+    "question": "叙述曲线上的 Serre 对偶，并说明 Riemann–Roch 中对偶项 $l(K-D)$ 的来源。",
+    "options": [],
+    "answer": "对曲线 $C$ 上的线丛 $L$，Serre 对偶给出 $H^1(C,L)\\cong H^0(C,K_C\\otimes L^{-1})^\\vee$，故 $h^1(L)=h^0(K_C\\otimes L^{-1})=l(K-D)$（$L=\\mathcal O(D)$）。Riemann–Roch 由 $\\chi(L)=\\deg L+1-g$ 与 $\\chi=h^0-h^1$ 即得。",
+    "hint": "Serre 对偶把 $H^1$ 转成 $H^0$ 的对偶；$\\chi=\\deg+1-g$ 来自 Hirzebruch–Riemann–Roch/曲线情形。",
+    "explanation": "Serre 对偶：对光滑射影曲线 $C$ 与线丛 $L$，存在自然同构 $H^1(C,L)\\cong H^0(C,K_C\\otimes L^{-1})^\\vee$（更一般地 $H^1(C,L)\\cong\\operatorname{Ext}^0(L,K_C)^\\vee$ 的曲线版本）。取 $L=\\mathcal O(D)$，则 $h^1(\\mathcal O(D))=h^0(\\mathcal O(K-D))=l(K-D)$。由 $\\chi(L)=\\deg L+1-g$ 且 $\\chi=h^0-h^1$，得 $l(D)-h^1(\\mathcal O(D))=\\deg D+1-g$，即 $l(D)-l(K-D)=\\deg D+1-g$。所以对偶项不是“修正项”而是 $H^1$ 的几何含义，当 $\\deg D$ 很大时它对偶的 $l(K-D)$ 自动为零。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#5",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求光滑平面四次曲线 $C\\subset\\mathbb P^2$ 的亏格。",
+    "options": [],
+    "answer": "$g=\\frac{(d-1)(d-2)}{2}=\\frac{3\\cdot2}{2}=3$。",
+    "hint": "由伴随公式 $K_C=(d-3)H|_C$ 与 $\\deg K_C=2g-2$。",
+    "explanation": "设 $C$ 为光滑平面 $d$ 次曲线。由伴随公式（adjunction），$K_C\\cong\\mathcal O_{\\mathbb P^2}(d-3)|_C$，故 $\\deg K_C=d(d-3)$。又 $\\deg K_C=2g-2$，于是 $2g-2=d(d-3)$，$g=\\frac{d^2-3d+2}{2}=\\frac{(d-1)(d-2)}{2}$。取 $d=4$，$g=\\frac{3\\cdot2}{2}=3$。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#6",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f:X\\to\\mathbb P^1$ 是光滑射影曲线间的有限态射，次数 $2$，分歧点均为简单分歧（局部 $e=2$）。证明：若分歧点个数为 $b$，则 $g(X)=\\frac{b-2}{2}$；并说明超椭圆曲线情形。",
+    "options": [],
+    "answer": "Hurwitz：$2g(X)-2=2(2\\cdot0-2)+\\sum_{P}(e_P-1)=-4+b$（每个简单分歧点上方恰有一个 $e=2$ 的点，贡献 1）。故 $g(X)=(b-2)/2$。对次数 $2$ 到 $\\mathbb P^1$ 的超椭圆曲线，$b=2g+2$ 与之相符。",
+    "hint": "Hurwitz 公式；$\\mathbb P^1$ 的亏格 0；简单分歧每个贡献 $2-1=1$。",
+    "explanation": "由 Hurwitz 公式：$2g(X)-2=2(2g(\\mathbb P^1)-2)+\\sum_{P\\in X}(e_P-1)=-4+\\sum_P(e_P-1)$。对次数 2 的态射，非分歧点 $e=1$ 贡献 0，简单分歧点 $e=2$ 贡献 1。若分歧点（作为 $X$ 上的点）的个数为 $b$，则 $\\sum(e_P-1)=b$，故 $2g(X)-2=b-4$，即 $g(X)=\\frac{b-2}{2}$。超椭圆曲线是到 $\\mathbb P^1$ 的次数 2 映射，其分歧点共 $2g+2$ 个，代入得 $g=\\frac{(2g+2)-2}{2}=g$，一致。这也给出由分歧点个数构造任意亏格超椭圆曲线的方法。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#7",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "下列关于 K3 曲面与 Enriques 曲面的描述，哪一项正确？",
+    "options": [
+      "A. K3 曲面满足 $K_X\\sim0$、单连通、$h^1(\\mathcal O_X)=0$；Enriques 曲面满足 $2K_X\\sim0$、$K_X$ 为非平凡挠元、$h^1(\\mathcal O_X)=0$",
+      "B. K3 曲面满足 $2K_X\\sim0$、$K_X$ 非平凡；Enriques 曲面满足 $K_X\\sim0$",
+      "C. 二者都是一般型曲面（Kodaira 维数 2）",
+      "D. 二者都是有理曲面"
+    ],
+    "answer": "A",
+    "hint": "K3：$K\\equiv0$（平凡）、$q=0$、单连通；Enriques：$2K\\sim0$、$h^1(\\mathcal O)=0$、$\\pi_1=\\mathbb Z/2$。",
+    "explanation": "Kodaira 维数 0 的曲面分类中有 K3、Enriques、阿贝尔、双椭圆等；K3 的典范平凡，Enriques 的典范 2-挠。"
+  },
+  {
+    "id": "math/algebraic-geometry/curves-surfaces#8",
+    "node": "math/algebraic-geometry/curves-surfaces",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设 $X$ 为 $\\mathbb P^2$ 在两点 $p_1,p_2$ 的爆破。求 $K_X^2$、$\\mathrm{Pic}(X)$ 的秩，以及例外曲线 $E_1,E_2$ 的自交数。",
+    "options": [],
+    "answer": "$K_X^2=9-2=7$；$\\mathrm{Pic}(X)\\cong\\mathbb Z H\\oplus\\mathbb Z E_1\\oplus\\mathbb Z E_2$，秩 3；$E_i^2=-1$，且 $E_1\\cdot E_2=0$、$H\\cdot E_i=0$。",
+    "hint": "逐次用爆破公式 $K=\\pi^*K_Y+E$ 与 $E^2=-1$。",
+    "explanation": "爆破 $\\pi:X\\to\\mathbb P^2$ 于两点，$H=\\pi^*\\mathcal O(1)$，例外曲线 $E_1,E_2$。典范除子 $K_X=\\pi^*K_{\\mathbb P^2}+E_1+E_2=-3H+E_1+E_2$。$E_i^2=-1$，$E_1\\cdot E_2=0$，$H\\cdot E_i=0$，故 $K_X^2=9-1-1=7$。$\\mathrm{Pic}(X)$ 由 $H,E_1,E_2$ 生成，秩 $1+2=3$（作为阿贝尔群 $\\cong\\mathbb Z^3$）。例外的自交数均为 $-1$。这与“每爆破一点 Pic 秩加一、$K^2$ 减一”的一般规律一致（初始 $\\mathbb P^2$：$\\rho=1,K^2=9$）。"
+  }
+]

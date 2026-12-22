@@ -71,14 +71,20 @@ $$
 
 ### 3. 互补松弛
 
-若 $x,y$ 分别是原、对偶最优解，则
+对标准形原问题与其对偶 $\max b^{\mathsf T}y,\ A^{\mathsf T}y\le c$：若 $x,y$ 分别为原、对偶最优解，则
 
 $$
-y_i\,(b_i-A_ix)=0\ \text{（按一般配对形式书写）},\qquad
-x_j\,(c_j-A_j^{\mathsf T}y)=0\ \ \forall j.
+x_j\left(c_j-A_j^{\mathsf T}y\right)=0\quad\forall j.
 $$
 
-用标准形而言：对偶松弛量 $s=c-A^{\mathsf T}y\ge0$。于是 $x_j>0\Rightarrow s_j=0$，$s_j>0\Rightarrow x_j=0$。互补松弛给出了从一方解直接读另一方的方法，也常用来检验最优性。
+若原问题的约束是不等式（如 $Ax\le b$ 形式），则原约束的松弛量 $u=b-Ax\ge0$ 与对偶变量满足 $u_i y_i=0$。统一写法是：每一对"原变量—对偶约束"与"原约束松弛—对偶变量"都互补，即
+
+$$
+x_j\left(c_j-A_j^{\mathsf T}y\right)=0,\qquad
+y_i\left(b_i-A_ix\right)=0
+$$
+
+（按所选形式取相应符号并注意自由变量无互补条件）。于是 $x_j>0\Rightarrow$ 对偶约束取等，对偶约束松弛 $>0\Rightarrow x_j=0$。互补松弛给出了从一方解直接读另一方的方法，也常用来检验最优性。
 
 ### 4. 对偶单纯形法
 

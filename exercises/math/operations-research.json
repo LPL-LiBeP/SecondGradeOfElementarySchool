@@ -1,0 +1,630 @@
+[
+  {
+    "id": "math/operations-research/linear-programming#1",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "将线性约束 $2x_1+3x_2\\le 6$、$x_1,x_2\\ge0$ 化为标准形，应当：",
+    "options": [
+      "A. 引入松弛变量 $s\\ge0$，写成 $2x_1+3x_2+s=6$",
+      "B. 引入剩余变量 $s\\ge0$，写成 $2x_1+3x_2-s=6$",
+      "C. 直接写成 $2x_1+3x_2=6$，再去掉非负约束",
+      "D. 引入自由变量 $s$，写成 $2x_1+3x_2=s$"
+    ],
+    "answer": "A",
+    "hint": "标准形要求约束为等式、右端非负；$\\le$ 约束要补齐差额。",
+    "explanation": "对 $\\le$ 约束，左端小于右端时需补上差额，因此加非负松弛变量：$2x_1+3x_2+s=6$，$s\\ge0$。B 的减号对应 $\\ge$ 约束的剩余变量；C 直接把不等式改成等式会缩小可行域；D 使右端成为变量，不是标准形的常数右端。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#2",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于线性规划的可行域与最优解，下列说法正确的是：",
+    "options": [
+      "A. 可行域是凸多面体；若最优值有限，则最优解必可在某个极点取得",
+      "B. 线性规划的最优解一定唯一",
+      "C. 可行域无界则目标函数值必然无界",
+      "D. 某个非基变量检验数为 0 说明当前解不是最优解"
+    ],
+    "answer": "A",
+    "hint": "回顾线性规划基本定理与最优性判据 $\\bar c_j\\ge0$。",
+    "explanation": "可行域 $\\{x\\ge0:Ax=b\\}$ 是凸多面体，有限最优值必在极点（基可行解）取得，A 对。B 错：最优解集可以是整个最优面，例如目标与某约束平行时有无穷多最优解。C 错：可行域无界但目标有界（如 $\\min x_1$、$x_1\\ge1$）时最优值有限。D 错：检验数为 0 仍满足 $\\bar c_j\\ge0$，当前解仍可为最优，只是可能另有最优解。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#3",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设标准形线性规划的一个基可行解对应基 $B$，写出非基变量 $x_j$ 的检验数 $\\bar c_j$，并说明它为什么可用于判定最优与选择进基变量。",
+    "options": [],
+    "answer": "$\\bar c_j=c_j-c_B^{\\mathsf T}B^{-1}A_j$；若所有 $\\bar c_j\\ge0$ 则当前基可行解最优；进基应选 $\\bar c_j<0$ 的非基变量。",
+    "hint": "把目标函数用基变量与非基变量表示：$z=c_B^{\\mathsf T}B^{-1}b+\\sum_{j\\notin B}\\bar c_jx_j$。",
+    "explanation": "由 $Ax=b$ 得 $x_B=B^{-1}b-B^{-1}A_Nx_N$，代入目标得 $z=c_B^{\\mathsf T}B^{-1}b+\\sum_{j\\notin B}(c_j-c_B^{\\mathsf T}B^{-1}A_j)x_j$。由于 $x_j\\ge0$，若所有系数 $\\bar c_j\\ge0$，则 $z$ 不可能因增大非基变量而下降（对 min 问题），故最优。若某 $\\bar c_k<0$，把 $x_k$ 从 0 提高会使目标下降，故应选它进基（Dantzig 规则取最负者）。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#4",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用图解法或单纯形法求解：$$\\min\\ z=-2x_1-3x_2,\\quad x_1+x_2\\le4,\\ x_1+3x_2\\le6,\\ x_1,x_2\\ge0.$$",
+    "options": [],
+    "answer": "最优解 $x_1=3,\\ x_2=1$，最优值 $z=-9$。",
+    "hint": "先求可行域顶点：$(0,0),(4,0),(0,2)$ 及两约束的交点。",
+    "explanation": "可行域顶点为 $(0,0)$、$(4,0)$、$(0,2)$，以及 $x_1+x_2=4$ 与 $x_1+3x_2=6$ 的交点：相减得 $2x_2=2$，故 $x_2=1$，$x_1=3$。目标值分别为 $0,-8,-6,-9$。极小值在 $(3,1)$ 处取得，为 $-9$；最优性可由该点处两约束均起作用、检验数非负验证。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#5",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "单纯形法中出现退化（最小比值为 0）时，下列说法正确的是：",
+    "options": [
+      "A. 退化说明原问题没有可行解",
+      "B. 退化时目标值可能不下降，可能发生循环；Bland 规则可保证有限步终止",
+      "C. 退化时目标函数一定无界",
+      "D. 退化只可能出现在两阶段法的第一阶段"
+    ],
+    "answer": "B",
+    "hint": "思考最小比值相等的含义，以及基变量取 0 对后续迭代的影响。",
+    "explanation": "退化指新基可行解中有基变量取 0，此时旋转后目标值可能不下降；若不断在零步长上循环，算法可能不终止。Bland 规则（进基选下标最小的负检验数变量，离基在并列时选下标最小者）能排除循环。退化与可行性、无界性没有必然联系，也可出现在第二阶段，故 A、C、D 错。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#6",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\min\\ c^{\\mathsf T}x$ s.t. $Ax=b,\\ x\\ge0$ 的一个基可行解对应基 $B$，且其所有检验数 $\\bar c_j\\ge0$。证明该基可行解为最优解。",
+    "options": [],
+    "answer": "由 $c^{\\mathsf T}x=c_B^{\\mathsf T}B^{-1}b+\\sum_{j\\notin B}\\bar c_jx_j\\ge c_B^{\\mathsf T}B^{-1}b$ 即得。",
+    "hint": "利用 $x_B=B^{-1}b-B^{-1}A_Nx_N$ 把目标消去基变量。",
+    "explanation": "对任意可行解 $x$，由 $Ax=b$ 得 $x_B=B^{-1}b-B^{-1}A_Nx_N$。于是 $$c^{\\mathsf T}x=c_B^{\\mathsf T}(B^{-1}b-B^{-1}A_Nx_N)+c_N^{\\mathsf T}x_N=c_B^{\\mathsf T}B^{-1}b+\\sum_{j\\notin B}\\bar c_jx_j.$$ 因为 $\\bar c_j\\ge0$ 且 $x_j\\ge0$，右端不小于 $c_B^{\\mathsf T}B^{-1}b$，而后者的值正是当前基可行解（$x_N=0$）的目标值。故当前解最优。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#7",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "考虑 $\\max\\ x_1+x_2$，约束 $x_1-2x_2\\le2$，$x_1,x_2\\ge0$。该问题：",
+    "options": [
+      "A. 最优值为 2，在 $(2,0)$ 取得",
+      "B. 无界",
+      "C. 无可行解",
+      "D. 最优解唯一为 $(0,0)$"
+    ],
+    "answer": "B",
+    "hint": "令 $x_2$ 增大，同时令 $x_1=2x_2+2$，检查约束与目标变化。",
+    "explanation": "取 $x_2=t\\to\\infty$，$x_1=2t+2$，则 $x_1-2x_2=2\\le2$ 成立，且 $x_1,x_2\\ge0$，目标值 $x_1+x_2=3t+2\\to\\infty$，故问题无界。可行域非空（含原点），所以不是无可行解；$(2,0)$ 虽然可行，但目标值并非最大。"
+  },
+  {
+    "id": "math/operations-research/linear-programming#8",
+    "node": "math/operations-research/linear-programming",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $P=\\{x\\in\\mathbb{R}^n: Ax=b,\\ x\\ge0\\}$ 非空，其中 $\\operatorname{rank}A=m$。证明 $P$ 的任一极点都是基可行解。",
+    "options": [],
+    "answer": "极点处正分量对应的列线性无关，故可取为基，从而该点为基可行解。",
+    "hint": "若正分量对应列线性相关，则可沿零空间方向扰动得到线段上的两个可行点，与极点矛盾。",
+    "explanation": "设 $x$ 为极点，$J=\\{j:x_j>0\\}$，$|J|=k\\le n$。若 $Ax=b$ 中对应 $J$ 的列 $A_J$ 线性相关，则存在 $d\\ne0$ 使 $A_Jd=0$。取充分小的 $\\varepsilon>0$，由于正分量有正下界，$x\\pm\\varepsilon d$（在 $J$ 上变化、其余分量为 0）仍可行，且 $x=\\frac12(x+\\varepsilon d)+\\frac12(x-\\varepsilon d)$，说明 $x$ 不是极点，矛盾。故 $A_J$ 的列线性无关，$k\\le m$。把它扩充成基 $B$（$m$ 个线性无关列，需要时可加入零分量对应的列），则 $x$ 就是该基对应的基可行解。"
+  },
+  {
+    "id": "math/operations-research/duality#1",
+    "node": "math/operations-research/duality",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "标准形原问题 $\\min c^{\\mathsf T}x$ s.t. $Ax=b,\\ x\\ge0$（$y$ 自由）的对偶问题是：",
+    "options": [
+      "A. $\\max b^{\\mathsf T}y$ s.t. $A^{\\mathsf T}y\\le c$",
+      "B. $\\max b^{\\mathsf T}y$ s.t. $A^{\\mathsf T}y\\ge c$",
+      "C. $\\min b^{\\mathsf T}y$ s.t. $A^{\\mathsf T}y\\le c$",
+      "D. $\\max b^{\\mathsf T}y$ s.t. $A^{\\mathsf T}y=c$"
+    ],
+    "answer": "A",
+    "hint": "引入自由乘子 $y$，对 $L(x,y)=c^{\\mathsf T}x+y^{\\mathsf T}(b-Ax)$ 在 $x\\ge0$ 上取下确界。",
+    "explanation": "对 $x\\ge0$，$\\inf_x L(x,y)$ 有限当且仅当 $c-A^{\\mathsf T}y\\ge0$（即 $A^{\\mathsf T}y\\le c$），此时下确界为 $b^{\\mathsf T}y$。因此对偶为 $\\max b^{\\mathsf T}y$，$A^{\\mathsf T}y\\le c$，$y$ 自由。"
+  },
+  {
+    "id": "math/operations-research/duality#2",
+    "node": "math/operations-research/duality",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于弱对偶定理，下列说法正确的是：",
+    "options": [
+      "A. 原问题任一可行解的目标值都不小于对偶问题任一可行解的目标值（对 min 原问题）",
+      "B. 弱对偶要求原问题与对偶问题都必须有最优解",
+      "C. 弱对偶说明原问题最优值等于对偶最优值",
+      "D. 弱对偶只对对称形式成立，一般形式不成立"
+    ],
+    "answer": "A",
+    "hint": "用 $Ax=b$、$x\\ge0$ 与 $A^{\\mathsf T}y\\le c$ 直接代入比较。",
+    "explanation": "对任意原可行 $x$ 与对偶可行 $y$，$b^{\\mathsf T}y=y^{\\mathsf T}Ax\\le c^{\\mathsf T}x$（因 $x\\ge0$ 且 $A^{\\mathsf T}y\\le c$）。这就是弱对偶，它不需要最优解存在，也不断言等号；等号要由强对偶在最优条件下给出。一般线性规划都可化到该形式，弱对偶普遍成立。"
+  },
+  {
+    "id": "math/operations-research/duality#3",
+    "node": "math/operations-research/duality",
+    "difficulty": 2,
+    "type": "short",
+    "question": "线性规划中的影子价格（对偶变量）有什么经济含义？为什么它只在某个范围内有效？",
+    "options": [],
+    "answer": "影子价格是约束右端项增加一单位时最优目标值的边际变化，即 $\\partial z^*/\\partial b_i=y_i$（最优基不变时）；超出最优基允许的右端项区间后，需换基重新求解，影子价格会变化。",
+    "hint": "回忆 $z^*=c_B^{\\mathsf T}B^{-1}b$，对 $b$ 求偏导得到 $c_B^{\\mathsf T}B^{-1}$。",
+    "explanation": "在最优基 $B$ 不变时，$z^*=c_B^{\\mathsf T}B^{-1}b$ 是 $b$ 的线性函数，故 $\\partial z^*/\\partial b_i=(c_B^{\\mathsf T}B^{-1})_i=y_i^*$。它表示该资源（约束右端项）在本模型中的边际价值，而非市场的实际价格。当 $b$ 变化超出基可行区间（$B^{-1}b\\ge0$ 不再成立）或对偶可行条件被破坏时，最优基要更换，影子价格分段变化，因此该解释只在灵敏度区间内成立。"
+  },
+  {
+    "id": "math/operations-research/duality#4",
+    "node": "math/operations-research/duality",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "原问题 $\\max\\ 3x_1+2x_2$ s.t. $x_1+x_2\\le4,\\ x_1\\le2,\\ x_2\\le3,\\ x_1,x_2\\ge0$。写出对偶问题，利用互补松弛求对偶最优解，并验证强对偶。",
+    "options": [],
+    "answer": "对偶 $\\min 4y_1+2y_2+3y_3$ s.t. $y_1+y_2\\ge3,\\ y_1+y_3\\ge2,\\ y\\ge0$；对偶最优解 $y^*=(2,1,0)$，最优值 10，原问题最优值也为 10。",
+    "hint": "先求原问题最优解（比较顶点），再由互补松弛让起作用的约束对应正乘子。",
+    "explanation": "原问题可行顶点为 $(0,0),(2,0),(2,2),(1,3),(0,3)$（$(4,0)$ 因 $x_1+x_2\\le4$ 不可行），目标分别 $0,6,10,9,6$，最优 $(2,2)$ 值 10。互补松弛：$x_1>0,x_2>0$ 使两个对偶约束取等；$x_1+x_2=4$ 与 $x_1=2$ 起作用，而 $x_2=3$ 松弛故 $y_3=0$。于是 $y_1+y_2=3$，$y_1=2$，得 $y=(2,1,0)$，对偶目标 $4\\cdot2+2\\cdot1=10$，与原始 10 相等，强对偶成立。"
+  },
+  {
+    "id": "math/operations-research/duality#5",
+    "node": "math/operations-research/duality",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在最优解处，互补松弛定理告诉我们：",
+    "options": [
+      "A. 若某个 $\\le$ 约束有松弛（资源没用完），则它的对偶变量（影子价格）为 0",
+      "B. 若 $x_j>0$，则对应的对偶约束必须严格松弛",
+      "C. 所有影子价格都严格为正",
+      "D. 所有检验数都等于 0"
+    ],
+    "answer": "A",
+    "hint": "互补松弛：$y_i(b_i-A_ix)=0$ 与 $x_j(c_j-A_j^{\\mathsf T}y)=0$。",
+    "explanation": "若约束松弛（松弛量 $s_i=b_i-A_ix>0$），由 $y_is_i=0$ 得 $y_i=0$，A 对。若 $x_j>0$，由 $x_j(c_j-A_j^{\\mathsf T}y)=0$ 得对偶约束取等号而非严格松弛，B 错。影子价格可以为 0，C 错。检验数对基变量为 0、对非基变量不一定为 0，D 错。"
+  },
+  {
+    "id": "math/operations-research/duality#6",
+    "node": "math/operations-research/duality",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明弱对偶定理：设 $x$ 是 $\\min c^{\\mathsf T}x$ s.t. $Ax=b,\\ x\\ge0$ 的可行解，$y$ 是 $\\max b^{\\mathsf T}y$ s.t. $A^{\\mathsf T}y\\le c$ 的可行解，则 $b^{\\mathsf T}y\\le c^{\\mathsf T}x$。",
+    "options": [],
+    "answer": "$b^{\\mathsf T}y=y^{\\mathsf T}Ax=(A^{\\mathsf T}y)^{\\mathsf T}x\\le c^{\\mathsf T}x$。",
+    "hint": "利用 $Ax=b$ 把 $b$ 换成 $Ax$，再用 $x\\ge0$ 与 $A^{\\mathsf T}y\\le c$ 逐分量比较。",
+    "explanation": "因为 $Ax=b$，有 $b^{\\mathsf T}y=(Ax)^{\\mathsf T}y=x^{\\mathsf T}A^{\\mathsf T}y$。对偶约束 $A^{\\mathsf T}y\\le c$ 与 $x\\ge0$ 逐分量相乘求和得 $x^{\\mathsf T}A^{\\mathsf T}y\\le x^{\\mathsf T}c=c^{\\mathsf T}x$。故 $b^{\\mathsf T}y\\le c^{\\mathsf T}x$。"
+  },
+  {
+    "id": "math/operations-research/duality#7",
+    "node": "math/operations-research/duality",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于线性规划的灵敏度分析，下列说法错误的是：",
+    "options": [
+      "A. 当最优基不变时，最优值是右端项 $b$ 的分段线性函数（在该段内线性）",
+      "B. 影子价格在整个 $b\\ge0$ 范围内保持不变",
+      "C. 非基变量的目标系数变化只影响其自身的检验数",
+      "D. 改变右端项若使当前基不再可行，可用对偶单纯形法恢复最优"
+    ],
+    "answer": "B",
+    "hint": "影子价格由最优基决定；换基后对偶变量随之改变。",
+    "explanation": "最优值 $z^*(b)$ 是 $b$ 的分段线性凸函数，每一段对应一个最优基，段内斜率即为该段的影子价格；$b$ 越过允许区间后最优基改变，影子价格随之变化，因此 B 错误。C 对：$c_j$ 只通过 $\\bar c_j=c_j-c_B^{\\mathsf T}B^{-1}A_j$ 影响非基变量的检验数（基变量系数变化则整体平移）。D 对：$b$ 变化破坏原始可行性而对偶仍可行时，正适合用对偶单纯形法。"
+  },
+  {
+    "id": "math/operations-research/duality#8",
+    "node": "math/operations-research/duality",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "沿用第 4 题的原问题：$\\max 3x_1+2x_2$ s.t. $x_1+x_2\\le4,\\ x_1\\le2,\\ x_2\\le3,\\ x_1,x_2\\ge0$。若第一条约束的右端由 4 增加到 5，其他不变，求新的最优值，并说明影子价格。",
+    "options": [],
+    "answer": "新最优值 $12$，影子价格为 $2$。",
+    "hint": "旧对偶最优解为 $y=(2,1,0)$；检查 $b=(5,2,3)$ 时原最优基是否仍可行。",
+    "explanation": "取最优基对应的基变量为 $x_1,x_2$，约束 $x_1+x_2=b_1$、$x_1=2$，于是 $x_1=2$，$x_2=b_1-2$。当 $b_1=5$ 时 $x_2=3$，满足 $x_2\\le3$，基仍可行；目标 $3\\cdot2+2\\cdot3=12$。对偶解仍为 $y=(2,1,0)$，对偶目标 $5\\cdot2+2\\cdot1=12$，强对偶成立。右端增加 1 单位最优值增加 $12-10=2$，与影子价格 $y_1=2$ 一致。允许区间为 $2\\le b_1\\le5$（$x_2=b_1-2\\ge0$ 且 $x_2\\le3$）。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#1",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对 $\\max$ 型整数规划，记其 LP 松弛的最优值为 $z_{\\mathrm{LP}}$，整数最优值为 $z_{\\mathrm{IP}}$。一般有：",
+    "options": [
+      "A. $z_{\\mathrm{IP}}\\le z_{\\mathrm{LP}}$",
+      "B. $z_{\\mathrm{IP}}\\ge z_{\\mathrm{LP}}$",
+      "C. $z_{\\mathrm{IP}}=z_{\\mathrm{LP}}$ 恒成立",
+      "D. 二者大小关系不确定"
+    ],
+    "answer": "A",
+    "hint": "去掉整数约束后可行域变大还是变小？",
+    "explanation": "LP 松弛去掉整数约束，可行域包含所有整数可行点，是更大的集合，因此最大值不会变小，即 $z_{\\mathrm{IP}}\\le z_{\\mathrm{LP}}$。这个上界是分支定界与割平面的基础。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#2",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在分支定界法中，某节点的 LP 松弛最优解中整数变量 $x_k=3.4$，则应当如何分支？",
+    "options": [
+      "A. 分成 $x_k\\le3$ 与 $x_k\\ge4$ 两个子问题",
+      "B. 分成 $x_k\\le3.4$ 与 $x_k\\ge3.4$ 两个子问题",
+      "C. 分成 $x_k=3$ 与 $x_k=4$ 两个子问题",
+      "D. 该节点已不可行，直接剪枝"
+    ],
+    "answer": "A",
+    "hint": "整数解不可能取 3.4，必须落在其左侧整数或右侧整数一侧。",
+    "explanation": "任何整数可行解都不可能使 $x_k=3.4$，因此必满足 $x_k\\le\\lfloor3.4\\rfloor=3$ 或 $x_k\\ge\\lceil3.4\\rceil=4$。两个分支的并集覆盖所有整数可行解，且各增加一个约束使上界下降，便于后续剪枝。B 没有排除任何整数（两边几乎覆盖全部）；C 漏掉了 $x_k\\le2$ 或 $x_k\\ge5$ 等整数解。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#3",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么不能把整数规划的 LP 松弛最优解直接四舍五入取整来得到整数最优解？",
+    "options": [],
+    "answer": "舍入后的解可能不满足约束（不可行），即使可行也未必最优；整数间隙可以很大，必须用分支定界、割平面等方法保证最优。",
+    "hint": "举一个二维实例，找出一个分数顶点且舍入后越界，以及一个舍入解虽可行但远离最优。",
+    "explanation": "LP 松弛的最优解通常是可行域的分数顶点。把它分量四舍五入（或取整）可能违反原约束，例如把 $(1.5,1.5)$ 舍入为 $(2,2)$ 就可能违反 $x_1+x_2\\le3$，变成不可行。即便舍入后可行也未必最优：考虑 $\\max 3x_1+2x_2$ s.t. $2x_1+x_2\\le4,\\ x_1+2x_2\\le4,\\ x\\ge0$，LP 最优点为 $(\\tfrac43,\\tfrac43)$，值 $\\tfrac{20}3$；舍入为 $(1,1)$ 得值 5，而整数最优解 $(2,0)$ 的值为 6。整数间隙可以很大，故必须用分支定界、割平面等严格算法。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#4",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用分支定界法求解：$$\\max\\ 5x_1+4x_2,\\quad 6x_1+4x_2\\le24,\\ x_1+2x_2\\le6,\\ x_1,x_2\\in\\mathbb{Z}_{\\ge0}.$$",
+    "options": [],
+    "answer": "LP 松弛最优解 $(3,\\tfrac32)$，值 $21$；整数最优解 $(4,0)$，最优值 $20$。",
+    "hint": "先解 LP 松弛，再对 $x_2$ 分支为 $x_2\\le1$ 与 $x_2\\ge2$。",
+    "explanation": "LP 松弛：两约束交点为 $x_1=3,x_2=\\tfrac32$，值 $21$（另两顶点 $(4,0)$ 值 $20$、$(0,3)$ 值 $12$）。分支 $x_2\\ge2$：由 $x_1+2x_2\\le6$ 得 $x_1\\le2$，此时最优 $(2,2)$，值 $18$，剪枝。分支 $x_2\\le1$：LP 最优在 $x_2=1$、$6x_1+4\\le24$ 即 $x_1=10/3$，值 $62/3$。再对 $x_1$ 分支：$x_1\\le3$ 时 $(3,1)$ 值 $19$（LP 界 $19$）；$x_1\\ge4$ 时由容量得 $x_2=0$，$(4,0)$ 值 $20$。于是得到整数最优 $20$，解 $(4,0)$。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#5",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于割平面法中的 Gomory 割，下列说法正确的是：",
+    "options": [
+      "A. 它不切掉任何整数可行解，但会切掉当前的非整数 LP 最优解",
+      "B. 它会切掉部分整数可行解，以换取更快的收敛",
+      "C. 它保持当前 LP 最优解不变，只增加一个冗余约束",
+      "D. 它只适用于 0-1 规划，不能用于一般整数规划"
+    ],
+    "answer": "A",
+    "hint": "割平面必须对整数可行解有效，同时排除当前的分数松弛最优解。",
+    "explanation": "Gomory 割由最优单纯形表的一行推得，形如 $\\sum_j\\{\\bar a_{ij}\\}x_j\\ge f_i$。它对所有整数可行解成立（不会切掉整数解），但当前基可行解使左边为 0、右边 $f_i>0$，故被违反，从而排除当前分数点。它适用于一般整数规划。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#6",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 3,
+    "type": "short",
+    "question": "生产中生产量 $x\\ge0$ 时需支付固定启动成本 $F$，若开工则产量不超过容量 $M$，不开工则产量为 0。请用 0-1 变量写出建模约束与目标函数中的相关项。",
+    "options": [],
+    "answer": "引入 $y\\in\\{0,1\\}$，约束 $x\\le My$，目标中加入 $Fy$。",
+    "hint": "用 $y=1$ 表示开工，并让 $x\\le My$ 在 $y=0$ 时强制 $x=0$。",
+    "explanation": "令 $y=1$ 表示开工、$y=0$ 表示停工。约束 $x\\le My$ 当 $y=0$ 时给出 $x\\le0$，结合 $x\\ge0$ 得 $x=0$；当 $y=1$ 时允许 $0\\le x\\le M$。目标中加上固定费用 $Fy$（若为最大化收益则减去 $Fy$）。也可用 $x\\ge\\varepsilon y$ 强制开工时至少生产 $\\varepsilon$，防止 $y=1$ 而 $x=0$ 的虚假开工。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#7",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：分支定界法在有限步内不会丢掉最优整数解（即分支的完备性）。",
+    "options": [],
+    "answer": "对松弛解中分数变量 $x_k$ 分支为 $x_k\\le\\lfloor\\bar x_k\\rfloor$ 与 $x_k\\ge\\lceil\\bar x_k\\rceil$，任一整数可行解必满足其一，故并集包含全部整数可行解；子问题上界不增，剪枝只丢弃不可能更优的分支。",
+    "hint": "先说明两个分支覆盖全部整数可行解，再说明剪枝条件的依据。",
+    "explanation": "设节点 $P$ 的 LP 松弛最优解为 $\\bar x$，$x_k$ 为分数。因 $x_k$ 整数，任何整数可行解都有 $x_k\\le\\lfloor\\bar x_k\\rfloor$ 或 $x_k\\ge\\lceil\\bar x_k\\rceil$，故两个子问题的整数可行解之并恰为 $P$ 的全部整数可行解（分支完备）。每个子问题额外加了线性约束，可行域缩小，LP 最优值（上界）不增、整数最优值不增。若某子问题上界 $\\le$ 当前下界 $z_{\\mathrm{LB}}$，则其整数最优值亦 $\\le z_{\\mathrm{LB}}$，不可能改进下界，故剪枝安全。综上，算法不会丢失任何可改进的最优整数解，有限次分支后（整数可行解有限）终止并给出最优解。"
+  },
+  {
+    "id": "math/operations-research/integer-programming#8",
+    "node": "math/operations-research/integer-programming",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "“0-1 背包可用 $O(nW)$ 的动态规划求解，因此它是多项式时间可解问题。”判断该说法并说明理由。",
+    "options": [],
+    "answer": "该说法错误：$O(nW)$ 是伪多项式时间，$W$ 以数值编码，其数值可随输入长度指数增长；0-1 背包是 NP-hard。",
+    "hint": "区分“输入长度”与“权重数值”：$W$ 二进制编码长度为 $\\log_2W$。",
+    "explanation": "动态规划的时间复杂度 $O(nW)$ 取决于权重上界 $W$ 的数值，而非输入规模的比特长度。若 $W$ 用二进制给出，输入长度为 $O(n+\\log W)$，此时 $O(nW)$ 可能关于输入长度是指数级的，因此是伪多项式算法。0-1 背包判定问题是 NP-hard；只有对 $W$ 较小的实例或作权值缩放近似时，DP 才实用。"
+  },
+  {
+    "id": "math/operations-research/network-flows#1",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于网络中的可行流，下列说法正确的是：",
+    "options": [
+      "A. 每条弧上的流量可以取负值，只要守恒即可",
+      "B. 满足 $0\\le f_{ij}\\le u_{ij}$，且除源汇外各点流量守恒",
+      "C. 可行流的流值可以任意增大，不受割容量限制",
+      "D. 源点流出量与汇点流出量必须相等"
+    ],
+    "answer": "B",
+    "hint": "回顾可行流的容量约束与守恒条件。",
+    "explanation": "可行流须满足容量约束 $0\\le f_{ij}\\le u_{ij}$ 与节点守恒（除 $s,t$ 外净流出为零），源点净流出等于汇点净流入，即流值。流量不允许为负（反向通过残量弧实现）。流值受最小割容量限制，不能任意增大，故 C 错；D 把源汇说反了。"
+  },
+  {
+    "id": "math/operations-research/network-flows#2",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "最大流最小割定理的内容是：",
+    "options": [
+      "A. 最大流值等于最小 $s$-$t$ 割的容量",
+      "B. 最大流值等于网络中所有弧容量之和",
+      "C. 最小割容量等于所有源点出弧容量之和",
+      "D. 最大流值等于最多弧数的一条 $s$-$t$ 路径上的最小容量"
+    ],
+    "answer": "A",
+    "hint": "若残量网络中没有增广路，取从源点可达的点集即得最小割。",
+    "explanation": "最大流最小割定理断言 $\\max|f|=\\min_{\\text{割}}\\sum_{i\\in S,j\\in T}u_{ij}$。当残量网络无 $s$-$t$ 路径时，源点可达集 $S$ 给出一个割：$S\\to T$ 的弧满载、$T\\to S$ 的弧零流，于是流值等于割容量。流值显然不超过任一割容量，所以该割最小、流最大。"
+  },
+  {
+    "id": "math/operations-research/network-flows#3",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "网络中有弧：$s\\to a$ 容量 3，$s\\to b$ 容量 2，$a\\to b$ 容量 1，$a\\to t$ 容量 2，$b\\to t$ 容量 3。求最大流值。",
+    "options": [],
+    "answer": "最大流值为 5。",
+    "hint": "割 $\\{s\\}$ 的容量为 5；构造一个流量为 5 的可行流。",
+    "explanation": "割 $\\{s\\}$ 的容量为 $3+2=5$，故最大流不超过 5。构造：$f(s,a)=3$，$f(s,b)=2$，$f(a,b)=1$，$f(a,t)=2$，$f(b,t)=3$。检验容量均满足，$a$ 守恒 $3=1+2$，$b$ 守恒 $2+1=3$，流值为 $2+3=5$。所以最大流为 5。"
+  },
+  {
+    "id": "math/operations-research/network-flows#4",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设网络只有两条弧 $s\\to a$（容量 5）与 $a\\to t$（容量 3）。求最大流值、最小割，并写出最大流对应残量网络中从 $s$ 出发可用的弧及其容量。",
+    "options": [],
+    "answer": "最大流值 3；最小割 $S=\\{s,a\\}$、$T=\\{t\\}$，容量 3；残量网络中 $s\\to a$ 的正向残量为 2，反向弧 $a\\to s$ 容量 3；$a\\to t$ 正向残量 0，反向弧 $t\\to a$ 容量 3。",
+    "hint": "最大流为 3，$f(s,a)=f(a,t)=3$。",
+    "explanation": "流至多为 $a\\to t$ 的容量 3，取 $f(s,a)=f(a,t)=3$ 即可行，故最大流为 3。此时残量网络：$(s,a)$ 剩余容量 $5-3=2$，反向 $(a,s)$ 容量 3；$(a,t)$ 剩余 $3-3=0$，反向 $(t,a)$ 容量 3。最小割可取 $S=\\{s,a\\}$，跨割弧仅 $a\\to t$，容量 3，与最大流相等。"
+  },
+  {
+    "id": "math/operations-research/network-flows#5",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么在最大流算法的残量网络中必须加入反向弧？如果只保留正向剩余容量会出什么问题？",
+    "options": [],
+    "answer": "反向弧容量等于已通过的流量，用来表示“可以撤回的流量”；没有反向弧时，增广路径无法通过撤销先前流量来改道，贪心可能停在次优流。",
+    "hint": "构造一个网络：先选了“坏”路径导致后续无法再增广，但把先前流量改道后能得到更大的流。",
+    "explanation": "正向残量只说明还能多送多少，反向残量表示已送出的流量还能撤回多少。存在反向弧时，增广路径中可包含反向弧，从而减少先前某条弧的流量、把容量让给别的路径——这对应“推倒重来”的调整。若去掉反向弧，算法只能单调增加各弧流量，可能被一个局部选择卡死而达不到最大流。最大流最小割定理的证明正依赖于反向弧为零/饱和的互补关系。"
+  },
+  {
+    "id": "math/operations-research/network-flows#6",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明最大流最小割定理：任何网络中，最大 $s$-$t$ 流的值等于最小 $s$-$t$ 割的容量。",
+    "options": [],
+    "answer": "由弱对偶 $|f|\\le$ 任意割容量；取最大流 $f$，在残量网络中令 $S$ 为从 $s$ 可达点集，则 $t\\notin S$，且跨割正向弧满载、反向弧零流，于是 $|f|=$ 该割容量，故该割最小。",
+    "hint": "关键在证明 $S\\to T$ 的弧满载、$T\\to S$ 的弧零流，并利用流值等于净流出 $S$。",
+    "explanation": "先证任一流 $f$ 与任一割 $(S,T)$ 满足 $|f|=\\sum_{i\\in S,j\\in T}f_{ij}-\\sum_{i\\in S,j\\in T}f_{ji}\\le\\sum_{i\\in S,j\\in T}u_{ij}$，故最大流 $\\le$ 最小割。取最大流 $f$，其残量网络无 $s$-$t$ 路（否则可增广）。令 $S$ 为残量网络中从 $s$ 可达的点集，则 $t\\notin S$，故 $(S,T)$ 是割。若某条 $S\\to T$ 弧未满载，其正残量为正，终点 $T$ 可达，矛盾，故这些弧全部满载；若某条 $T\\to S$ 弧流量为正，则其反向残量弧使源侧可达 $T$，矛盾，故这些弧流量为零。于是 $|f|$ 等于该割容量。结合弱对偶，最大流 = 最小割。"
+  },
+  {
+    "id": "math/operations-research/network-flows#7",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于最短路算法的适用条件，下列说法正确的是：",
+    "options": [
+      "A. Dijkstra 可用于含负权边但无负圈的图",
+      "B. Dijkstra 要求边权非负；含负权时应考虑 Bellman–Ford 并检测负圈",
+      "C. Bellman–Ford 不能检测负圈",
+      "D. 存在负圈时最短路仍然存在且唯一"
+    ],
+    "answer": "B",
+    "hint": "Dijkstra 的贪心正确性依赖边权非负；Bellman–Ford 可做 $N-1$ 轮松弛并在第 $N$ 轮检测负圈。",
+    "explanation": "Dijkstra 每次确定的最小距离不再被后续更短路径改变，这依赖边权非负，A 错、B 对。Bellman–Ford 在第 $N$ 轮仍能松弛则存在负圈，能检测负圈，C 错。存在负圈时沿圈可无限降低路径长度，最短路不存在（无有限下界），D 错。"
+  },
+  {
+    "id": "math/operations-research/network-flows#8",
+    "node": "math/operations-research/network-flows",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "网络 $s\\to a$（容量 2，费用 1），$s\\to b$（容量 1，费用 3），$a\\to t$（容量 1，费用 2），$b\\to t$（容量 2，费用 2），$a\\to b$（容量 1，费用 0）。求最大流值及对应的最小费用。",
+    "options": [],
+    "answer": "最大流值 3，最小费用 11。",
+    "hint": "最大流为 3：$s\\to a$ 送 2、$s\\to b$ 送 1；$a$ 收到的 2 中 1 直接去 $t$、1 经 $a\\to b$ 去 $b$ 再到 $t$。",
+    "explanation": "汇点入弧 $a\\to t$ 与 $b\\to t$ 总容量 3，源点出弧总容量 3，且可实现：$s\\to a$ 送 2、$s\\to b$ 送 1，$a\\to t$ 送 1、$a\\to b$ 送 1、$b\\to t$ 送 2（来自 $s$ 的 1 与来自 $a$ 的 1）。费用为 $2\\cdot1+1\\cdot3+1\\cdot2+1\\cdot0+2\\cdot2=2+3+2+0+4=11$。按最小费用逐次最短路：先送 $s\\to a\\to t$ 费用 3，再送 $s\\to a\\to b\\to t$ 费用 3，最后只能 $s\\to b\\to t$ 费用 5，合计 11；这是最大流前提下的最小费用。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#1",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列函数在 $\\mathbb{R}$ 上为凸函数的是：",
+    "options": [
+      "A. $f(x)=x^2$",
+      "B. $f(x)=-x^2$",
+      "C. $f(x)=\\sin x$",
+      "D. $f(x)=x^3$"
+    ],
+    "answer": "A",
+    "hint": "二阶可微函数若 $f''(x)\\ge0$ 处处成立则为凸函数。",
+    "explanation": "$f(x)=x^2$ 有 $f''=2>0$，是（严格）凸函数。$-x^2$ 是凹函数；$\\sin x$ 有正有负的二阶导数，非凸非凹；$x^3$ 的二阶导数为 $6x$，在 $x<0$ 时为负，故不是凸函数。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#2",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于凸优化问题，下列说法正确的是：",
+    "options": [
+      "A. 局部极小解一定是全局极小解",
+      "B. 只要目标函数可微，驻点就是全局最优",
+      "C. 凸优化问题的最优解一定唯一",
+      "D. 可行域非凸时，局部最优一定唯一"
+    ],
+    "answer": "A",
+    "hint": "若存在两个不同的全局极小点，考虑它们连线的中点。",
+    "explanation": "凸优化问题中，若 $x^*$ 为局部极小，对任意可行 $y$ 与充分小 $\\theta$，由凸性可推出 $f(x^*)\\le f(y)$，故局部即全局，A 对。驻点需要目标凸才是全局最优，B 错。目标严格凸才保证唯一，一般凸问题最优解可以是凸集，C 错。D 无依据。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#3",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出不等式约束问题 $\\min f(x)$ s.t. $g_i(x)\\le0,\\ h_j(x)=0$ 的 KKT 条件。",
+    "options": [],
+    "answer": "$\\nabla f+\\sum\\mu_i\\nabla g_i+\\sum\\lambda_j\\nabla h_j=0$，$\\mu_i\\ge0$，$g_i\\le0$，$h_j=0$，$\\mu_ig_i=0$（满足约束规范时）。",
+    "hint": "从拉格朗日函数 $L=f+\\sum\\mu_ig_i+\\sum\\lambda_jh_j$ 的驻点条件出发，并加上互补松弛。",
+    "explanation": "KKT 条件包括：平稳性 $\\nabla f(x^*)+\\sum_i\\mu_i\\nabla g_i(x^*)+\\sum_j\\lambda_j\\nabla h_j(x^*)=0$；原始可行性 $g_i(x^*)\\le0$、$h_j(x^*)=0$；对偶可行性 $\\mu_i\\ge0$（$\\lambda_j$ 自由）；互补松弛 $\\mu_ig_i(x^*)=0$。它们是在 LICQ 等约束规范下局部最优的必要条件；对凸问题且满足 Slater 条件时也是充分条件。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#4",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解 $\\min x^2+y^2$ s.t. $x+y\\ge1$（$x,y\\in\\mathbb{R}$）。",
+    "options": [],
+    "answer": "最优解 $(\\tfrac12,\\tfrac12)$，最优值 $\\tfrac12$，乘子 $\\mu=1$（按 $\\min,\\ 1-x-y\\le0$ 写法）。",
+    "hint": "目标凸、约束线性，KKT 条件充分；先猜测约束起作用。",
+    "explanation": "令约束 $g=1-x-y\\le0$。KKT：$2x-\\mu=0$，$2y-\\mu=0$，$\\mu\\ge0$，$1-x-y\\le0$，$\\mu(1-x-y)=0$。若 $\\mu=0$ 则 $x=y=0$ 不满足约束；故 $x+y=1$ 且 $x=y=\\frac12$，$\\mu=2x=1>0$。最优值 $\\frac14+\\frac14=\\frac12$。由于是凸问题且满足 Slater，KKT 充分。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#5",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "KKT 条件作为局部最优的必要条件，通常需要额外的什么假设？",
+    "options": [
+      "A. 目标函数为凸函数",
+      "B. 约束规范，例如有效约束的梯度线性无关（LICQ）",
+      "C. 变量必须取整数",
+      "D. 海森矩阵在每一点正定"
+    ],
+    "answer": "B",
+    "hint": "若有效约束梯度线性相关，乘子可能不存在，即使点是最优点。",
+    "explanation": "KKT 必要性依赖约束规范（如 LICQ：所有起作用约束的梯度线性无关，等式约束还需其梯度线性无关）。没有约束规范时，可能出现最优点但不存在满足 KKT 的乘子。目标凸是用来保证充分性的，不是必要性的一部分；整数性、正定性与 KKT 必要性无关。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#6",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f:\\mathbb{R}^n\\to\\mathbb{R}$ 可微且凸，$x^*$ 满足 $\\nabla f(x^*)=0$。证明 $x^*$ 是全局极小点。",
+    "options": [],
+    "answer": "由凸性 $f(y)\\ge f(x^*)+\\nabla f(x^*)^{\\mathsf T}(y-x^*)=f(x^*)$。",
+    "hint": "使用可微凸函数的一阶支撑不等式。",
+    "explanation": "可微凸函数满足一阶条件：对任意 $y$，$$f(y)\\ge f(x^*)+\\nabla f(x^*)^{\\mathsf T}(y-x^*).$$ 代入 $\\nabla f(x^*)=0$，得 $f(y)\\ge f(x^*)$ 对所有 $y$ 成立，故 $x^*$ 是全局极小点。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#7",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用拉格朗日乘子法求解 $\\min x^2+2y^2$ s.t. $x+y=1$。",
+    "options": [],
+    "answer": "最优解 $(\\tfrac23,\\tfrac13)$，最优值 $\\tfrac23$，乘子 $\\lambda=-\\tfrac43$（按 $L=f+\\lambda(h)$、$h=x+y-1$ 的符号约定）。",
+    "hint": "令 $L=x^2+2y^2+\\lambda(x+y-1)$，解 $2x+\\lambda=0$、$4y+\\lambda=0$。",
+    "explanation": "由 $\\nabla f+\\lambda\\nabla h=0$ 得 $2x+\\lambda=0$，$4y+\\lambda=0$，故 $x=2y$。与 $x+y=1$ 联立得 $y=\\frac13$，$x=\\frac23$，$\\lambda=-\\frac43$。目标值 $\\frac49+2\\cdot\\frac19=\\frac23$。目标正定二次、约束线性，是凸问题，故该驻点即全局最优。"
+  },
+  {
+    "id": "math/operations-research/nonlinear-programming#8",
+    "node": "math/operations-research/nonlinear-programming",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "考虑 $\\min x$ s.t. $x^2-y\\le0,\\ y\\le0$。验证最优解为 $(0,0)$，并说明为什么在该点不存在满足 KKT 条件的乘子。",
+    "options": [],
+    "answer": "$y\\ge x^2$ 与 $y\\le0$ 推出 $x=0,y=0$，故 $(0,0)$ 唯一可行且最优；但两有效约束梯度 $(0,-1)$、$(0,1)$ 线性相关（LICQ 失效），KKT 第一式 $ (1,0)+\\mu_1(0,-1)+\\mu_2(0,1)=0$ 要求 $1=0$，无解。",
+    "hint": "先确定可行集，再写出 KKT 平稳性方程并观察 $x$ 分量。",
+    "explanation": "由 $y\\ge x^2$ 与 $y\\le0$ 得 $x^2\\le0$，故 $x=0$、$y=0$，可行集只有一点，它必是最优解。在该点 $g_1=x^2-y=0$、$g_2=y=0$ 都起作用，而 $\\nabla g_1=(0,-1)$、$\\nabla g_2=(0,1)$ 线性相关，LICQ 不成立。KKT 平稳性为 $(1,0)+\\mu_1(0,-1)+\\mu_2(0,1)=0$，其 $x$ 分量为 $1=0$，矛盾，故不存在乘子。这说明没有约束规范时 KKT 必要性会失效。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#1",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "动态规划的核心原理是：",
+    "options": [
+      "A. 最优性原理：最优策略的任意后续子策略在相应状态上也是最优的",
+      "B. 贪心选择当前收益最大的决策",
+      "C. 把问题松弛为线性规划",
+      "D. 每次只需考虑局部最优而无需状态"
+    ],
+    "answer": "A",
+    "hint": "Bellman 方程之所以能递推，是因为最优策略具有最优子结构。",
+    "explanation": "最优性原理（Bellman 原理）指出：若整体策略最优，则从任一阶段状态出发的后续子策略必为该子问题的最优策略。它支撑 Bellman 递推。贪心只在特殊问题（贪心选择性质）上成立；LP 松弛与不要状态都不是 DP 的定义。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#2",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "动态规划中的“无后效性”是指：",
+    "options": [
+      "A. 当前决策不影响后续状态",
+      "B. 从某阶段开始的过程只依赖当前状态，与到达该状态的历史无关",
+      "C. 所有阶段都取相同决策",
+      "D. 目标函数与决策无关"
+    ],
+    "answer": "B",
+    "hint": "状态要携带影响未来的全部信息，这样值函数才能只用状态来定义。",
+    "explanation": "无后效性（Markov 性）要求从当前阶段往后，过程的演化只由当前状态决定，历史信息不影响后续可行性与收益。这正是值函数 $V_k(s)$ 只依赖 $(k,s)$ 的前提。决策当然影响后续状态（A 错）；阶段决策可不同，目标依赖决策，C、D 错。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#3",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "0-1 背包：物品（重量，价值）为 $(2,3),(3,4),(4,5)$，背包容量 6。求最大总价值。",
+    "options": [],
+    "answer": "最大总价值为 8（取物品 1 与物品 3，重量 $2+4=6$，价值 $3+5=8$）。",
+    "hint": "列出可行组合：物品 1+2、1+3、2+3 均需检查重量。",
+    "explanation": "可行组合：物品 1（重 2）与物品 2（重 3）总重 5，价值 $3+4=7$；物品 1 与物品 3 总重 6，价值 $3+5=8$；物品 2 与物品 3 总重 7 超容量；单独取物品 3 价值 5。故最大价值为 8。用 DP 递推 $V_k(w)=\\max\\{V_{k-1}(w),\\ v_k+V_{k-1}(w-w_k)\\}$ 也可得到相同结果。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#4",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出有限阶段确定性多阶段决策问题的 Bellman 方程（$\\max$ 形式），并说明为什么仅知道最优值还不足以输出最优策略。",
+    "options": [],
+    "answer": "$V_k(s)=\\max_{a\\in A_k(s)}\\{r_k(s,a)+V_{k+1}(T_k(s,a))\\}$，$V_{N+1}\\equiv0$；最优值表不含具体行动，需记录最优行动 $a_k^*(s)$ 并从前向后回溯才能重建策略。",
+    "hint": "看值函数递推是否保存了使最大值达到的行动。",
+    "explanation": "值函数 $V_k(s)$ 是从阶段 $k$ 状态 $s$ 出发的最优剩余总收益，满足 $V_k(s)=\\max_{a}\\{r_k(s,a)+V_{k+1}(T_k(s,a))\\}$，终点 $V_{N+1}=0$，按阶段逆序计算。递推只给出数值；要恢复策略，需在填表时同时保存每个 $(k,s)$ 处取到最大值的 $a^*(k,s)$，再从初始状态 $s_1$ 依次计算 $s_{k+1}=T_k(s_k,a_k^*)$ 回溯出整条轨迹。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#5",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "有向无环图：$s\\to a$ 长 2，$s\\to b$ 长 5，$a\\to b$ 长 1，$a\\to t$ 长 6，$b\\to t$ 长 2。用动态规划求 $s$ 到 $t$ 的最短路长度。",
+    "options": [],
+    "answer": "最短路为 $s\\to a\\to b\\to t$，长度 $2+1+2=5$。",
+    "hint": "按拓扑序 $s,a,b,t$ 依次计算到各点的最短距离。",
+    "explanation": "按拓扑序：$d(s)=0$；$d(a)=2$；$d(b)=\\min\\{d(s)+5,\\ d(a)+1\\}=\\min\\{5,3\\}=3$；$d(t)=\\min\\{d(a)+6,\\ d(b)+2\\}=\\min\\{8,5\\}=5$。故最短路为 $s\\to a\\to b\\to t$，长度 5。这正体现了 DAG 上递推 $d(v)=\\min_{u\\to v}(d(u)+w(u,v))$ 的 DP 思想。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#6",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用交换论证证明最优性原理：若 $\\pi^*$ 是从初始状态出发的最优策略，则对任一阶段 $k$ 与它所到达的状态 $s_k$，$\\pi^*$ 从 $k$ 阶段起的后续子策略在 $s_k$ 上也是最优的。",
+    "options": [],
+    "answer": "若存在更优子策略 $\\pi'$ 从 $s_k$ 出发，则把 $\\pi^*$ 在 $k$ 之后替换为 $\\pi'$ 会得到总收益更高的策略，与 $\\pi^*$ 最优矛盾。",
+    "hint": "无后效性保证替换后的后续过程只依赖 $s_k$，前段仍然可行且收益不变。",
+    "explanation": "设 $\\pi^*$ 产生轨迹 $s_1,a_1,s_2,\\dots$。假设从 $s_k$ 出发存在策略 $\\pi'$，其后续总收益严格大于 $\\pi^*$ 的后续部分。由于从 $s_k$ 往后的过程只依赖 $s_k$（无后效性），把 $\\pi^*$ 在阶段 $k$ 之后的部分替换为 $\\pi'$，前面各阶段的选择不变，于是整条策略仍可行且总收益严格提高，与 $\\pi^*$ 最优矛盾。故后续子策略必最优。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#7",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于动态规划与贪心算法、线性规划的关系，下列说法正确的是：",
+    "options": [
+      "A. 任何多阶段问题都可以用贪心法得到最优解",
+      "B. 动态规划通过状态递推比较所有可行决策，不要求贪心选择性质；0-1 背包的 DP 是伪多项式时间",
+      "C. 动态规划只能处理离散状态问题，不能处理随机问题",
+      "D. 所有能用 DP 求解的问题都是多项式时间可解的"
+    ],
+    "answer": "B",
+    "hint": "贪心只在具有贪心选择性质的问题上成立；DP 复杂度依赖状态数。",
+    "explanation": "DP 对每个状态枚举所有决策并取最优，适用于更一般的问题；贪心必须额外满足贪心选择性质，且往往需要证明，A 错、B 对。随机 DP 用期望进入 Bellman 方程，C 错。DP 的复杂度取决于状态数，背包 DP 的 $O(nW)$ 是伪多项式，D 错。"
+  },
+  {
+    "id": "math/operations-research/dynamic-programming#8",
+    "node": "math/operations-research/dynamic-programming",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "报童问题：需求 $D$ 以概率 $\\tfrac12$ 取 1、以概率 $\\tfrac12$ 取 2。每单位进货成本 1，售价 3，未售出残值为 0，缺货每单位罚 2。用期望收益递推求最优订量 $q\\in\\{0,1,2\\}$ 与最大期望利润。",
+    "options": [],
+    "answer": "最优订量 $q=2$，最大期望利润 $2.5$。",
+    "hint": "对每个 $q$ 计算 $\\mathbb{E}[\\text{利润}]$：利润 $=3\\min(D,q)-q-2\\max(D-q,0)$。",
+    "explanation": "当 $q$ 确定后，利润为 $\\pi(D,q)=3\\min(D,q)-q-2\\max(D-q,0)$。取期望：$q=0$ 时 $\\mathbb{E}= -2\\cdot\\frac12-4\\cdot\\frac12=-3$；$q=1$ 时 $D=1$ 利润 $3-1=2$，$D=2$ 利润 $3-1-2=0$，期望 $=(2+0)/2=1$；$q=2$ 时 $D=1$ 利润 $3-2=1$，$D=2$ 利润 $6-2=4$，期望 $=(1+4)/2=2.5$。故最优订量 $q=2$，最大期望利润 $2.5$。这正是随机 DP 中 $V_1=\\max_q\\mathbb{E}_D[\\pi(D,q)]$ 的体现。"
+  }
+]
