@@ -1,0 +1,222 @@
+[
+  {
+    "id": "math/harmonic-analysis/fourier-transform#1",
+    "node": "math/harmonic-analysis/fourier-transform",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "采用约定 f̂(ξ)=∫_ℝ f(x)e^{−2πixξ}dx。令 f(x)=e^{−πx²}，则 f̂(ξ) 等于：",
+    "options": ["A. e^{−πξ²}", "B. (1/2)e^{−πξ²/4}", "C. 2e^{−4πξ²}", "D. e^{−ξ²}"],
+    "answer": "A",
+    "hint": "用微分方程：f'(x)=−2πx f(x)，傅里叶变换把 x 乘 f 变成 (1/(2πi))d/dξ，把 f' 变成 2πiξ f̂。",
+    "explanation": "f'=−2πx f。两边作傅里叶变换：2πiξ f̂(ξ)=−2π·(1/(2πi))(d/dξ)f̂(ξ)=−2π·(1/(2πi))f̂'，故 f̂'(ξ)=−2πξ f̂(ξ)。解得 f̂(ξ)=C e^{−πξ²}。由 f̂(0)=∫e^{−πx²}dx=1 得 C=1，所以 f̂(ξ)=e^{−πξ²}。一般地，对 a>0 有 e^{−πa x²} 的傅里叶变换为 a^{−1/2}e^{−πξ²/a}；B、C 对应错误的尺度因子，D 少了 π 因子。"
+  },
+  {
+    "id": "math/harmonic-analysis/fourier-transform#2",
+    "node": "math/harmonic-analysis/fourier-transform",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在 ℝ 上令 f=1_{[−1,1]}（区间 [−1,1] 的示性函数）。写出 f̂(ξ)，并用 Plancherel 定理计算 ∫_ℝ |f̂(ξ)|²dξ。",
+    "options": [],
+    "answer": "f̂(ξ)=sin(2πξ)/(πξ)（ξ≠0），f̂(0)=2；∫_ℝ|f̂(ξ)|²dξ=∫_ℝ|f(x)|²dx=2。",
+    "hint": "直接积分 ∫_{−1}^{1}e^{−2πixξ}dx；Plancherel 断言 ‖f̂‖₂=‖f‖₂。",
+    "explanation": "f̂(ξ)=∫_{−1}^{1}e^{−2πixξ}dx=(e^{−2πiξ}−e^{2πiξ})/(−2πiξ)=sin(2πξ)/(πξ)（ξ≠0），ξ=0 时积分为区间长度 2。因此 |f̂(ξ)|²=sin²(2πξ)/(π²ξ²)。由 Plancherel 定理 ‖f̂‖₂=‖f‖₂，有 ∫_ℝ|f̂(ξ)|²dξ=∫_{−1}^{1}1dx=2。也可直接验证 ∫_ℝ sin²(2πξ)/(π²ξ²)dξ=2，这与 Plancherel 一致。注意 f∈L¹∩L²，故 f̂ 连续且属于 L²。"
+  },
+  {
+    "id": "math/harmonic-analysis/fourier-transform#3",
+    "node": "math/harmonic-analysis/fourier-transform",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "仍采用 f̂(ξ)=∫_ℝ f(x)e^{−2πixξ}dx。则 f(x)=1/(1+x²) 的傅里叶变换为：",
+    "options": ["A. πe^{−2π|ξ|}", "B. πe^{−|ξ|}", "C. 2πe^{−2π|ξ|}", "D. e^{−2π|ξ|}"],
+    "answer": "A",
+    "hint": "用留数定理（ξ>0 时在下半平面闭合），或回忆 e^{−a|x|} 的变换再取 a=1 的对偶。",
+    "explanation": "对 ξ>0，考虑 ∫e^{−2πiξz}/(1+z²)dz 在下半平面闭合，唯一极点在 z=−i，留数为 e^{−2πiξ(−i)}/(−2i)=e^{−2πξ}/(−2i)。顺时针积分等于 −2πi 乘留数，得 πe^{−2πξ}。对 ξ<0 在上半平面闭合，结果 πe^{2πξ}。合并为 f̂(ξ)=πe^{−2π|ξ|}。也可由已知变换 e^{−a|x|}↔2a/(a²+4π²ξ²) 及对偶公式得到同一结果。系数 π 不能丢，指数中的 2π 也不能换成 1，因此 A 正确。"
+  },
+  {
+    "id": "math/harmonic-analysis/fourier-transform#4",
+    "node": "math/harmonic-analysis/fourier-transform",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 a>0，f(x)=e^{−a|x|}。采用 f̂(ξ)=∫_ℝ f(x)e^{−2πixξ}dx，求 f̂(ξ)。",
+    "options": [],
+    "answer": "f̂(ξ)=2a/(a²+4π²ξ²)。",
+    "hint": "f 是偶函数，可用余弦变换：f̂(ξ)=2∫₀∞e^{−ax}cos(2πξx)dx；两次分部积分或直接套用 ∫₀∞e^{−ax}cos(bx)dx=a/(a²+b²)。",
+    "explanation": "由偶性，f̂(ξ)=2∫₀∞e^{−ax}cos(2πξx)dx。记 b=2πξ，用公式 ∫₀∞e^{−ax}cos(bx)dx=a/(a²+b²)（对复指数 e^{−(a−ib)x} 积分取实部即得），所以 f̂(ξ)=2a/(a²+b²)=2a/(a²+4π²ξ²)。当 ξ=0 时 f̂(0)=2/a=∫e^{−a|x|}dx，一致。注意 a>0 保证积分收敛；a=0 时示性函数 1 不是 L¹ 函数，需在分布/缓增分布意义下处理。"
+  },
+  {
+    "id": "math/harmonic-analysis/fourier-transform#5",
+    "node": "math/harmonic-analysis/fourier-transform",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 f∈S(ℝ)，‖f‖₂=1，f̂(ξ)=∫f(x)e^{−2πixξ}dx。证明 Heisenberg 不确定性原理：(∫x²|f(x)|²dx)^{1/2}(∫ξ²|f̂(ξ)|²dξ)^{1/2}≥1/(4π)。并指出等号在什么函数处取得。",
+    "options": [],
+    "answer": "令 D=(1/(2πi))d/dx，则 D 自伴且 [D,x]=1/(2πi)。于是 1/(2π)=|⟨[D,x]f,f⟩|≤2‖Df‖₂‖xf‖₂，所以 ‖Df‖₂‖xf‖₂≥1/(4π)。又由 Plancherel，‖Df‖₂=‖ξf̂‖₂，故得结论。等号（相差平移与调制）在归一化高斯函数处取得，例如 f(x)=2^{1/4}e^{−πx²}。",
+    "hint": "计算交换子 [D,x]=1/(2πi)；用 Cauchy–Schwarz 分别估计 ⟨D(xf),f⟩ 与 ⟨xDf,f⟩；再对 Df 用 Plancherel。",
+    "explanation": "按 L² 内积约定 ⟨g,h⟩=∫g h̄dx，令 D=(1/(2πi))d/dx。对 f∈S，D 自伴：分部积分得 ⟨Dg,h⟩=⟨g,Dh⟩（边界项因速降为零）。直接计算 [D,x]f=D(xf)−xDf=(1/(2πi))f。因此由 ‖f‖₂=1，1/(2π)=|⟨[D,x]f,f⟩|=|⟨D(xf),f⟩−⟨xDf,f⟩|。由自伴性 ⟨D(xf),f⟩=⟨xf,Df⟩，其模 ≤‖xf‖₂‖Df‖₂；直接 Cauchy–Schwarz 得 |⟨xDf,f⟩|≤∫|x||Df||f|≤‖xf‖₂‖Df‖₂。故 1/(2π)≤2‖Df‖₂‖xf‖₂，即 ‖Df‖₂‖xf‖₂≥1/(4π)。又对 f∈S，Df 的傅里叶变换为 ξf̂（因为 f' 的变换是 2πiξf̂），由 Plancherel ‖Df‖₂=‖ξf̂‖₂。代入即得 (∫|Df|²)^{1/2}(∫|xf|²)^{1/2}=(∫ξ²|f̂|²)^{1/2}(∫x²|f|²)^{1/2}≥1/(4π)。等号条件来自上面 Cauchy–Schwarz 的取等条件：Df=cxf 且 c 为纯虚数，解得高斯；归一化后 f(x)=2^{1/4}e^{−πx²}（以及它的平移、调制与伸缩变形）达到等号。"
+  },
+  {
+    "id": "math/harmonic-analysis/lp-interpolation#1",
+    "node": "math/harmonic-analysis/lp-interpolation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Young 卷积不等式 ‖f*g‖_r≤‖f‖_p‖g‖_q 成立的条件是（1≤p,q,r≤∞）：",
+    "options": ["A. 1/p+1/q=1+1/r", "B. 1/p+1/q=1", "C. 1/p+1/q=1/r", "D. p=q=r"],
+    "answer": "A",
+    "hint": "检查几个特例：p=q=1 时应得到 r=1（L¹ 是卷积代数）；p=q=2 时应得到 r=∞。",
+    "explanation": "Young 不等式：若 1≤p,q,r≤∞ 且 1/p+1/q=1+1/r，则对 f∈L^p、g∈L^q 有 f*g 几乎处处有定义且 ‖f*g‖_r≤‖f‖_p‖g‖_q。当 p=q=1 时条件给 r=1，即 ‖f*g‖₁≤‖f‖₁‖g‖₁；当 p=q=2 时给 r=∞，即 ‖f*g‖∞≤‖f‖₂‖g‖₂（Cauchy–Schwarz）。B 是 Hölder 对偶的指数关系，不是 Young 卷积的条件。C 会导致 p=q=1 时 r=1/2，不可能；D 太强，仅在特殊情形成立。"
+  },
+  {
+    "id": "math/harmonic-analysis/lp-interpolation#2",
+    "node": "math/harmonic-analysis/lp-interpolation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在 ℝ 上令 f=g=1_{[0,1]}。求卷积 h=f*g，并计算 ‖h‖₂。",
+    "options": [],
+    "answer": "h(x)=max{0,1−|x|}（即 x∈[−1,1] 时 1−|x|，否则 0）；‖h‖₂=√(2/3)。",
+    "hint": "f*g(x)=∫f(y)g(x−y)dy 等于区间 [0,1] 与 [x−1,x] 的交集长度；再对 h² 分段积分。",
+    "explanation": "由 h(x)=∫₀¹1_{[0,1]}(x−y)dy，被积函数非零当且仅当 x−y∈[0,1]，即 y∈[x−1,1]∩[0,1]。其长度为：x<−1 或 x>2 时为 0；−1≤x≤0 时为 1+x；0≤x≤1 时为 1；1≤x≤2 时为 2−x。合并即 h(x)=(1−|x|)_+，也就是在 [−1,1] 上 1−|x|。计算 ‖h‖₂²=2∫₀¹(1−x)²dx=2/3，所以 ‖h‖₂=√(2/3)。Young 不等式取 p=q=1、r=1 给 ‖h‖₁≤1，直接积分又得 ‖h‖∞=1、‖h‖₂=√(2/3)；这些结论与上述计算一致。"
+  },
+  {
+    "id": "math/harmonic-analysis/lp-interpolation#3",
+    "node": "math/harmonic-analysis/lp-interpolation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Hardy–Littlewood 极大函数 M（取关于球平均），下列哪项正确？",
+    "options": ["A. M 是弱 (1,1)，对一切 1<p≤∞ 是强 (p,p)，但不在 L¹ 上强有界。", "B. M 在 L¹ 上强有界。", "C. M 只有弱 (1,1)，对一切 p>1 都没有强有界。", "D. M 同时强 (1,1) 与强 (∞,∞)。"],
+    "answer": "A",
+    "hint": "用 Vitali 覆盖引理证明弱 (1,1)；用 Marcinkiewicz 插值从弱 (1,1) 与强 (∞,∞) 得到 1<p<∞ 的强界；L¹ 有界性用 1_{[0,1]} 或对数型反例排除。",
+    "explanation": "对 f∈L¹，M 的弱 (1,1) 估计 |{Mf>λ}|≤C‖f‖₁/λ 由 Vitali 覆盖引理得出（取覆盖水平集的一族球，抽出不相交子族后再扩大 3 倍）。M 在 L∞ 上强有界（‖Mf‖∞≤‖f‖∞）。Marcinkiewicz 插值定理在 (1,1) 的弱型与 (∞,∞) 的强型之间插值，给出对一切 1<p<∞ 的强 (p,p) 界。M 不在 L¹ 上强有界：取 f=1_{[0,1]}，当 x 很大时 Mf(x) 至少是包含 x 的球上 |f| 的平均，约为 1/(2|x|)，而 ∫_{|x|>R}1/(2|x|)dx 发散。因此 A 正确，B、D 错，C 把端点行为与内插行为混淆了。"
+  },
+  {
+    "id": "math/harmonic-analysis/lp-interpolation#4",
+    "node": "math/harmonic-analysis/lp-interpolation",
+    "difficulty": 4,
+    "type": "short",
+    "question": "陈述 Riesz–Thorin 插值定理，并由此说明 Hausdorff–Young 不等式：1≤p≤2 时 ‖f̂‖_{p'}≤‖f‖_p，其中 1/p+1/p'=1（采用 f̂(ξ)=∫f(x)e^{−2πixξ}dx）。",
+    "options": [],
+    "answer": "Riesz–Thorin：若线性算子 T 在 L^{p₀}→L^{q₀}、L^{p₁}→L^{q₁} 分别有界（范数 M₀,M₁），则对 0≤θ≤1，T 在 L^{pθ}→L^{qθ} 有界，范数 ≤M₀^{1−θ}M₁^{θ}，其中 1/pθ=(1−θ)/p₀+θ/p₁，1/qθ=(1−θ)/q₀+θ/q₁（允许端点 ∞）。取 (p₀,q₀)=(1,∞)、(p₁,q₁)=(2,2)：Fourier 变换在 L¹→L∞ 的范数为 1（|f̂|≤‖f‖₁），在 L²→L² 上为酉算子（范数 1），插值即得 1≤p≤2 时 ‖f̂‖_{p'}≤‖f‖_p，1/p'=1−1/p。",
+    "hint": "用 (p₀,q₀)=(1,∞) 与 (p₁,q₁)=(2,2) 两个端点；1/p=(1−θ)/1+θ/2，1/p'=(1−θ)/∞+θ/2。",
+    "explanation": "Riesz–Thorin 的精确叙述如答案所示（需要 1≤p₀,p₁,q₀,q₁≤∞，且 T 在端点空间有界；在复可测空间上，对简单函数先验证，再延拓）。Fourier 变换 Tf=f̂ 的两个端点估计为：‖f̂‖∞≤‖f‖₁（由 |e^{−2πixξ}|=1 直接估计），以及 ‖f̂‖₂=‖f‖₂（Plancherel）。取 θ∈[0,1] 使 1/p=(1−θ)/1+θ/2=1−θ/2，则 1/p'=(1−θ)/∞+θ/2=θ/2；故 1/p+1/p'=1，且插值给 ‖f̂‖_{p'}≤1^{1−θ}1^{θ}‖f‖_p。这就是 Hausdorff–Young 不等式（常数 1）。p=1 时 p'=∞ 为端点；p=2 时 p'=2 为 Plancherel；p>2 时一般不成立（例如对示性函数测试 p=∞ 端）。"
+  },
+  {
+    "id": "math/harmonic-analysis/lp-interpolation#5",
+    "node": "math/harmonic-analysis/lp-interpolation",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设 (X,μ) 是测度空间，1<p<∞，f∈L¹(X)∩L∞(X)。证明 ‖f‖_p≤‖f‖₁^{1/p}‖f‖∞^{1−1/p}。",
+    "options": [],
+    "answer": "这是 Riesz–Thorin 对恒等算子插值的结果：恒等算子在 L¹→L¹ 与 L∞→L∞ 的范数都为 1，取 θ=1−1/p，则 1/p=(1−θ)/1+θ/∞，故 ‖f‖_p≤‖f‖₁^{1−θ}‖f‖∞^θ=‖f‖₁^{1/p}‖f‖∞^{1−1/p}。",
+    "hint": "直接估计也很快：|f|^p≤‖f‖∞^{p−1}|f|，积分；或用层析公式 ‖f‖_p^p=p∫₀∞t^{p−1}|{|f|>t}|dt。",
+    "explanation": "方法一（直接）：|f|^p≤‖f‖∞^{p−1}|f| 几乎处处，积分得 ‖f‖_p^p≤‖f‖∞^{p−1}‖f‖₁，两边开 p 次方即得。方法二（插值）：恒等算子 Id:L¹→L¹ 与 Id:L∞→L∞ 的范数均为 1。Riesz–Thorin 取 θ=1−1/p，则目标指数 1/p=(1−θ)/1+θ/∞，故 ‖f‖_p≤1^{1−θ}1^{θ}‖f‖₁^{1−θ}‖f‖∞^{θ}=‖f‖₁^{1/p}‖f‖∞^{1−1/p}。注意这里 1<p<∞，端点 p=1 或 p=∞ 是等号。"
+  },
+  {
+    "id": "math/harmonic-analysis/singular-integrals#1",
+    "node": "math/harmonic-analysis/singular-integrals",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "采用 f̂(ξ)=∫_ℝ f(x)e^{−2πixξ}dx，并定义 Hilbert 变换 Hf(x)=(1/π)p.v.∫_ℝ f(y)/(x−y)dy。H 的 Fourier 乘子 m(ξ)（即 Ĥf(ξ)=m(ξ)f̂(ξ)）等于：",
+    "options": ["A. −i sgn ξ", "B. i sgn ξ", "C. |ξ|^{−1}", "D. −1"],
+    "answer": "A",
+    "hint": "Hf=(1/π)(p.v.(1/x))*f；在该 Fourier 约定下 p.v.(1/x) 的变换为 −iπ sgn ξ。",
+    "explanation": "由 Hf=(1/π)p.v.(1/x)*f 及卷积定理，m(ξ)=(1/π)·F[p.v.(1/x)](ξ)。在 f̂(ξ)=∫f(x)e^{−2πixξ}dx 约定下，F[p.v.(1/x)](ξ)=−iπ sgn ξ（可对 e^{−ε|x|} 的变换取极限，或由 Cauchy 主值积分直接计算）。所以 m(ξ)=(1/π)(−iπ sgn ξ)=−i sgn ξ。由此立刻得到 H²=−I（乘子平方为 −1），H*=−H（乘子取共轭变号）。B 的符号相反；C 是分数次积分而不是 Hilbert 变换的乘子；D 是 −I 的乘子而不是 H。"
+  },
+  {
+    "id": "math/harmonic-analysis/singular-integrals#2",
+    "node": "math/harmonic-analysis/singular-integrals",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 f(x)=1/(1+x²) 的 Hilbert 变换 Hf(x)（定义同上：Hf(x)=(1/π)p.v.∫ f(y)/(x−y)dy）。",
+    "options": [],
+    "answer": "Hf(x)=x/(1+x²)。",
+    "hint": "对 1/((1+y²)(x−y)) 作部分分式分解，分别积分；p.v.∫1/(x−y)dy=0，奇函数的对称积分为 0。",
+    "explanation": "对固定实 x，做部分分式：1/((1+y²)(x−y))=A/(x−y)+(By+C)/(1+y²)。通分比较系数得 A=1/(1+x²)，B=A，C=Ax。于是 p.v.∫ 1/((1+y²)(x−y))dy=A p.v.∫1/(x−y)dy+B∫y/(1+y²)dy+C∫1/(1+y²)dy。第一项因被积函数关于 y=x 对称为 0（取对称截断），第二项被积函数为奇函数，积分为 0，第三项为 Cπ=Axπ。乘以 1/π 得 Hf(x)=Ax=x/(1+x²)。也可用 Fourier 乘子计算：f̂(ξ)=πe^{−2π|ξ|}，乘上 −i sgn ξ 再逆变换即得同一结果。"
+  },
+  {
+    "id": "math/harmonic-analysis/singular-integrals#3",
+    "node": "math/harmonic-analysis/singular-integrals",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于一维 Hilbert 变换 H，下列哪项正确？",
+    "options": ["A. H 在 L^p(ℝ) 上对 1<p<∞ 有界，在 L¹、L∞ 上无界，是弱 (1,1) 的，且 H²=−I。", "B. H 在 L¹ 与 L∞ 上都有界。", "C. H²=I。", "D. H 是自伴且正定的。"],
+    "answer": "A",
+    "hint": "用乘子 m(ξ)=−i sgn ξ：|m|=1 给 L² 等距；M. Riesz 定理给 L^p 有界；再检查端点与 H²。",
+    "explanation": "由 Plancherel，H 在 L² 上等距（|m|=1），并且 H² 的乘子为 (−i sgn ξ)²=−1，故 H²=−I；H* 的乘子为 m 的共轭 =i sgn ξ=−m，故 H*=−H，并非自伴（更非正定）。M. Riesz 定理断言 H 在 L^p 上对一切 1<p<∞ 有界；但 H 不是 L¹→L¹ 有界（例如 f=1_{[0,1]} 时，x∉[0,1] 处 Hf(x)=(1/π)log(|x|/|x−1|)，在无穷远处只按 1/x 衰减，故 Hf∉L¹）也不是 L∞→L∞ 有界（H 把 L∞ 映入 BMO）。H 是弱 (1,1) 的，这是 Calderón–Zygmund 理论的标准结论。因此 A 正确，B、C、D 错误。"
+  },
+  {
+    "id": "math/harmonic-analysis/singular-integrals#4",
+    "node": "math/harmonic-analysis/singular-integrals",
+    "difficulty": 4,
+    "type": "short",
+    "question": "陈述 Calderón–Zygmund 分解，并说明它如何用奇异积分算子的 L² 有界性推出弱 (1,1) 估计。",
+    "options": [],
+    "answer": "对 f∈L¹ 与水平 λ>0，取极大覆盖 cubes Q_k，令 Ω=∪Q_k，得 f=g+b，其中 g 是“好”函数（|g|≤Cλ、‖g‖₂²≤Cλ‖f‖₁），b=f−g 支于 Ω、在每个 Q_k 上积分为 0、‖b‖₁≤2‖f‖₁，且 |Ω|≤C‖f‖₁/λ。好部分由 L²→L² 估计控制；坏部分在 Q_k* 外用核的均值零消去与光滑性控制，在 Q_k* 内用测度估计，合起来得 |{|Tf|>λ}|≤C‖f‖₁/λ。",
+    "hint": "好部分： Chebyshev + L² 有界性；坏部分：每个 b_k 均值零，核在 Q_k* 外光滑，得到 |Tb_k(x)|≤Cλ|Q_k|/dist(x,Q_k)^{n+1}（或 |x−y|^{-n−1} 型）；再积分并扩大 cubes。",
+    "explanation": "对 f∈L¹ 与 λ>0，取极大 dyadic cubes Q_k，使每个 Q_k 的平均超过 λ、其父 cube 不超过 Cλ；令 Ω=∪Q_k，|Ω|≤C‖f‖₁/λ。定义 g=f 在 Ω^c 上，g 在每个 Q_k 上等于 f 在 Q_k 上的平均；b=f−g。则 b 支于 Ω，且 ∫_{Q_k}b=0、‖b‖₁≤2‖f‖₁；由平均的绝对值和 |g|≤Cλ 可得 g∈L² 且 ‖g‖₂²≤Cλ‖f‖₁。对好部分，若 T 是 L² 有界的 CZ 算子，则 |{|Tg|>λ/2}|≤(4/λ²)‖g‖₂²≤C‖f‖₁/λ。对坏部分，记 b_k=b1_{Q_k}，Q_k*=2Q_k（同中心扩大 2 倍，选择适当即可）。在 x∉Ω*=∪Q_k* 上，由 ∫b_k=0，Tb_k(x)=∫_{Q_k}(K(x,y)−K(x,y_k))b_k(y)dy，其中 y_k 是 Q_k 中心；由核估计 |K(x,y)−K(x,y_k)|≤C|y−y_k|/|x−y|^{n+1}，得 |Tb_k(x)|≤C|Q_k|^{1/n}‖b_k‖₁/dist(x,Q_k)^{n+1}；对 x 求和积分并用 Besicovitch/Vitali 控制，得到 |{x∉Ω*:|Tb(x)|>λ/2}|≤C‖b‖₁/λ≤C‖f‖₁/λ。最后加上 |Ω*|≤C|Ω|≤C‖f‖₁/λ，对 |Tf|>λ 的总测度得到弱 (1,1) 界。这就是奇异积分从 L² 理论到 L¹ 端点的标准“好/坏”分解方法。"
+  },
+  {
+    "id": "math/harmonic-analysis/singular-integrals#5",
+    "node": "math/harmonic-analysis/singular-integrals",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "定义 ℝⁿ 上的 Riesz 变换 R_j（j=1,…,n）的乘子为 m_j(ξ)=−i ξ_j/|ξ|（ξ≠0）。证明 ∑_{j=1}^n R_j²=−I 在 L²(ℝⁿ) 上成立。",
+    "options": [],
+    "answer": "对 f∈L¹∩L²，R_j 的乘子为 m_j，故 R_j² 的乘子为 m_j²=−ξ_j²/|ξ|²；求和得 −∑ξ_j²/|ξ|²=−1，即 R_j² 的和对应乘子 −1，故 ∑R_j² f=−f。由于 R_j 在 L² 有界且 L¹∩L² 稠密于 L²，等式延拓到全 L²。",
+    "hint": "乘子复合对应乘积：乘子 m 的算子复合的乘子是 m 的乘积；注意 ∑ξ_j²=|ξ|²；用 Plancherel 与稠密性。",
+    "explanation": "对 ξ≠0，定义 m_j(ξ)=−iξ_j/|ξ|，则 |m_j|≤1，所以由 Plancherel，R_j 是 L² 上的有界算子：‖R_j f‖₂=‖m_j f̂‖₂≤‖f‖₂。对 f∈S（或 L¹∩L²），R_j f 的 Fourier 变换是 m_j f̂，且再作用一次得 (R_j² f)ˆ=m_j² f̂=−(ξ_j²/|ξ|²)f̂（因为 m_j 只取有限值）。于是 (∑R_j² f)ˆ=−(∑ξ_j²/|ξ|²)f̂=−f̂（几乎处处，ξ≠0），由 Fourier 变换在 L² 上的单射性得 ∑R_j²f=−f。由于 S 在 L² 中稠密，且每个 R_j² 是 L² 有界算子，等式由连续延拓对所有 f∈L² 成立。这个恒等式与 Hilbert 变换的 H²=−I 同源：R_j 是乘子 −iξ_j/|ξ| 的奇异积分算子，它们构成 L²(ℝⁿ) 上“复结构”的一组生成元。"
+  },
+  {
+    "id": "math/harmonic-analysis/distributions#1",
+    "node": "math/harmonic-analysis/distributions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 H=1_{(0,∞)} 是 Heaviside 函数。作为分布（按 T_f(φ)=∫fφ 定义），H 的分布导数 H' 等于：",
+    "options": ["A. δ₀（Dirac 测度）", "B. 0", "C. H", "D. p.v.(1/x)"],
+    "answer": "A",
+    "hint": "按定义 ⟨H',φ⟩=−⟨H,φ'⟩=−∫₀∞φ'(x)dx；对 φ∈C_c∞ 计算端点。",
+    "explanation": "对 φ∈C_c∞(ℝ)，分布导数定义为 ⟨H',φ⟩=−⟨H,φ'⟩=−∫₀∞φ'(x)dx=−[φ]₀∞=φ(0)。而 ⟨δ₀,φ⟩=φ(0)，故 H'=δ₀。直观上，H 在 0 处跳跃 1，跳跃的“导数”是强度为跳跃量的点测度 δ₀。B 错：H 不是常数；C 错：H' 不是函数 H（H 的分布导数不在 L¹_loc）；D 错：p.v.1/x 是 log|x| 的导数，而不是 Heaviside 的导数。"
+  },
+  {
+    "id": "math/harmonic-analysis/distributions#2",
+    "node": "math/harmonic-analysis/distributions",
+    "difficulty": 2,
+    "type": "short",
+    "question": "在 ℝ 上求分布导数 (log|x|)'（作为分布），并说明它与函数 1/x 的关系。",
+    "options": [],
+    "answer": "(log|x|)'=p.v.(1/x)。",
+    "hint": "按定义对 φ∈C_c∞ 计算 −∫log|x|φ'(x)dx，在 (−∞,−ε)∪(ε,∞) 上分部积分，再用 log|x| 的差和 φ 的局部有界性取极限。",
+    "explanation": "按分布导数定义，⟨(log|x|)',φ⟩=−∫_ℝ log|x|φ'(x)dx。由于 log|x|∈L¹_loc，此积分绝对收敛（在 0 附近可积，在 ∞ 处 φ 紧支）。在 |x|>ε 上分部积分：−∫_{|x|>ε}log|x|φ'(x)dx=∫_{|x|>ε}φ(x)/x dx+logε·(φ(ε)−φ(−ε))。由于 φ 支紧，无穷远边界项为 0；在 ±ε 处的边界项合并后正是 logε·(φ(ε)−φ(−ε))。由 φ(ε)−φ(−ε)=O(ε) 与 logε·O(ε)→0，该边界项趋于 0。因此 ⟨(log|x|)',φ⟩=lim_{ε→0}∫_{|x|>ε}φ(x)/x dx=⟨p.v.1/x,φ⟩。故 (log|x|)'=p.v.(1/x)。这也说明 p.v.(1/x) 不是通常意义下的局部可积函数：它的奇性只能用主值定义，而 1/x 在普通勒贝格意义下在 0 附近不可积。"
+  },
+  {
+    "id": "math/harmonic-analysis/distributions#3",
+    "node": "math/harmonic-analysis/distributions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Sobolev 空间 H^s(ℝⁿ)，下列哪项正确？",
+    "options": ["A. 若 s>n/2，则 H^s(ℝⁿ) 连续嵌入 L∞(ℝⁿ)（并有 Hölder 连续的代表）。", "B. 对任意 s>0，H^s 都嵌入 L∞。", "C. 若 s>n/2，则 H^s 中的函数都是 C∞ 的。", "D. H^s→H^t（t<s）在 ℝⁿ 上是紧嵌入。"],
+    "answer": "A",
+    "hint": "用 Fourier 权：s>n/2 时 (1+|ξ|²)^{−s} 可积，从而由 Cauchy–Schwarz 得 f̂∈L¹；再对导数/差商作同样估计得到 Hölder 连续性。",
+    "explanation": "H^s(ℝⁿ)={f∈S':(1+|ξ|²)^{s/2}f̂∈L²}。若 s>n/2，则 ∫(1+|ξ|²)^{−s}dξ<∞；由 Cauchy–Schwarz，‖f̂‖₁≤‖(1+|ξ|²)^{s/2}f̂‖₂‖(1+|ξ|²)^{−s/2}‖₂<∞，故 f̂∈L¹，f 连续且在无穷远趋于 0。对低频/高频部分做更精细估计可得 f 实际上有连续代表且属于 C^{0,s−n/2}（精确的 Sobolev 嵌入：s>n/2 时 H^s↪C^{0,α} 对任意 α<s−n/2）。B 错：s≤n/2 时一般无 L∞ 嵌入（临界 s=n/2 需 BMO 等替代）；C 错：H^s 只给有限阶光滑性，s>n/2 并不蕴含 C∞；D 错：在 ℝⁿ 上伸缩/平移可制造不紧的有界序列，H^s→H^t 连续但不紧；紧嵌入需要局部化（有界区域、Rellich–Kondrachov）。"
+  },
+  {
+    "id": "math/harmonic-analysis/distributions#4",
+    "node": "math/harmonic-analysis/distributions",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "函数 H=1_{(0,∞)} 是否具有属于 L¹_loc(ℝ) 的弱导数？请说明它与分布导数 H'=δ₀ 的关系，并澄清“弱导数”和“分布导数”的区别。",
+    "options": [],
+    "answer": "没有属于 L¹_loc 的弱导数：若 g∈L¹_loc 是弱导数，则对一切 φ∈C_c∞ 有 −∫Hφ'=∫gφ，即 δ₀ 必须是某个局部可积函数给出的正则分布，这不可能。分布导数 H'=δ₀ 总是存在，但它不是局部可积函数。",
+    "hint": "弱导数的定义要求导函数 g∈L¹_loc；分布导数只是测试函数上的连续线性泛函。若 H 有弱导数 g，则 ∫gφ=φ(0) 对一切 φ 成立，与 δ₀ 非正则性矛盾。",
+    "explanation": "若 g∈L¹_loc 是 H 的弱导数，则对每个 φ∈C_c∞(ℝ)，由定义 ∫H·(−φ')=∫gφ；左边 =−∫₀∞φ'=φ(0)，故 ∫gφ=φ(0) 对一切 φ 成立，即正则分布 T_g 等于 δ₀。但 δ₀ 不是正则分布：若它来自 g∈L¹_loc，则对所有在 0 的某邻域内为零的 φ 有 ∫gφ=0，从而 g=0 几乎处处（局部变分基本引理，分块覆盖 ℝ\\{0}）；于是 ∫gφ=0 对所有 φ，与 φ(0)=1 矛盾。因此不存在这样的 g。分布导数则不需要导函数是函数：按定义 ⟨H',φ⟩=−⟨H,φ'⟩=φ(0)，所以 H'=δ₀ 在 D' 中存在，但它不是 L¹_loc 函数。弱导数要求“导函数是局部可积函数”，分布导数允许“广义函数”；可积函数有分布导数，但未必有弱导数。"
+  },
+  {
+    "id": "math/harmonic-analysis/distributions#5",
+    "node": "math/harmonic-analysis/distributions",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 Dirac 测度 δ₀ 不是正则分布：不存在 f∈L¹_loc(ℝ) 使 ∫_ℝ f(x)φ(x)dx=φ(0) 对一切 φ∈C_c∞(ℝ) 成立。",
+    "options": [],
+    "answer": "反设存在这样的 f。对支撑不含 0 的任意 φ，φ(0)=0，故 ∫fφ=0。利用单位分解/取越来越小的邻域，可推出 f=0 几乎处处在 ℝ\\{0}，而 {0} 是零测集，故 f=0 a.e.；于是 ∫fφ=0 对所有 φ，与 φ(0)≠0 的构造及 δ₀(φ)=φ(0) 矛盾。",
+    "hint": "先证明 f 在每个不含 0 的区间上几乎处处为 0（局部变分基本引理）；再取 φ 在 0 附近恒为 1，利用 f=0 a.e. 得矛盾。",
+    "explanation": "假设存在 f∈L¹_loc(ℝ) 使 ∫fφ=φ(0) 对一切 φ∈C_c∞(ℝ)。任取一个不含 0 的开区间 U。对任意 ψ∈C_c∞(U)，有 ψ(0)=0，所以 ∫fψ=0。于是 f|_U=0 几乎处处（微积分基本引理：若局部可积函数对所有紧支光滑测试函数的积分为零，则它几乎处处为零）。这样的 U 可取 (−∞,0) 与 (0,∞)，因此 f=0 几乎处处在 ℝ\\{0}；由于单点集 {0} 的勒贝格测度为零，f=0 几乎处处在整个 ℝ 上。取 φ∈C_c∞(ℝ) 满足 φ(0)=1（例如在 0 的邻域内恒为 1），则假设给出 ∫fφ=φ(0)=1；但 f=0 a.e. 又给出 ∫fφ=0，矛盾。故不存在这样的 f，δ₀ 不是正则分布。这个证明也解释了为何“点源”不能由局部可积函数（更不用说连续函数）表示。"
+  }
+]

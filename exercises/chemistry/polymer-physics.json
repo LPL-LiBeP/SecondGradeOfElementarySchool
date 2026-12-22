@@ -1,0 +1,317 @@
+[
+  {
+    "id": "chemistry/polymer-physics/chain-conformation#1",
+    "node": "chemistry/polymer-physics/chain-conformation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于高分子的构型与构象，下列哪项正确？",
+    "options": [
+      "A. 顺反异构、等规与间规属于构型，改变它们需断键或发生化学反应；旁式与反式之间的转换由单键内旋转实现，属于构象变化",
+      "B. 构型和构象都可以通过单键内旋转而相互转变",
+      "C. 构象的改变必须破坏共价键，因此构象是稳定的",
+      "D. 无规线团是一种构型，而不是构象统计的结果"
+    ],
+    "answer": "A",
+    "hint": "看这种变化是否只需绕单键旋转就能实现，还是必须改变键的连接方式或立体化学。",
+    "explanation": "构型由化学键的连接方式与立体化学决定，如双键的顺反、手性中心的等规/间规，互变必须断键或发生化学反应；构象来自单键内旋转，反式、旁式等不同构象之间能量差小，不断键即可互变，A 正确、B 和 C 错。高分子链在热运动下不断采取不同构象，无规线团是大量构象的统计描述，不是化学键固定下来的构型，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-physics/chain-conformation#2",
+    "node": "chemistry/polymer-physics/chain-conformation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某自由旋转链含 $n=1000$ 个键，键长 $l=0.154\\ \\mathrm{nm}$，键角为四面体角（补角 $\\alpha\\approx70.5^\\circ$，$\\cos\\alpha=1/3$）。求均方末端距 $\\langle h^2\\rangle$、均方根末端距，以及理想线性高斯链的均方回转半径 $R_g$。",
+    "options": [],
+    "answer": "$\\langle h^2\\rangle=2nl^2=47.4\\ \\mathrm{nm}^2$，$\\sqrt{\\langle h^2\\rangle}=6.89\\ \\mathrm{nm}$，$R_g=\\sqrt{\\langle h^2\\rangle/6}=2.81\\ \\mathrm{nm}$。",
+    "hint": "自由旋转链的因子是 $(1+\\cos\\alpha)/(1-\\cos\\alpha)=2$，不要误用成 $1/2$ 或直接用自由连接链的 $nl^2$。",
+    "explanation": "自由旋转链满足 $\\langle h^2\\rangle=nl^2\\dfrac{1+\\cos\\alpha}{1-\\cos\\alpha}$。四面体角补角 $\\alpha\\approx70.5^\\circ$，$\\cos\\alpha=1/3$，因子为 $(1+1/3)/(1-1/3)=2$。所以 $\\langle h^2\\rangle=2\\times1000\\times(0.154\\ \\mathrm{nm})^2=2000\\times0.023716\\ \\mathrm{nm}^2=47.43\\ \\mathrm{nm}^2$；均方根末端距 $\\sqrt{\\langle h^2\\rangle}=6.89\\ \\mathrm{nm}$。对于充分长的理想线性高斯链，$R_g^2=\\langle h^2\\rangle/6=7.905\\ \\mathrm{nm}^2$，$R_g=2.81\\ \\mathrm{nm}$。注意固定键角使链比自由连接链更伸展，所以自由旋转链的均方末端距是自由连接链的 2 倍，而不是更小。"
+  },
+  {
+    "id": "chemistry/polymer-physics/chain-conformation#3",
+    "node": "chemistry/polymer-physics/chain-conformation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "对均方末端距为 $\\langle h^2\\rangle$ 的三维高斯链，末端距大小（径向分布）的最可几值与均方根末端距的关系是？",
+    "options": [
+      "A. 最可几末端距 $=\\sqrt{\\langle h^2\\rangle}$，与均方根末端距相同",
+      "B. 最可几末端距 $=\\sqrt{2\\langle h^2\\rangle/3}\\approx0.816\\sqrt{\\langle h^2\\rangle}$；均方根末端距为 $\\sqrt{\\langle h^2\\rangle}$，两者不同",
+      "C. 最可几末端距 $=\\sqrt{3\\langle h^2\\rangle/2}$，比均方根末端距大",
+      "D. 最可几末端距等于轮廓长度 $nl$，因为链总是尽量伸展"
+    ],
+    "answer": "B",
+    "hint": "末端距矢量分布为 $P(\\mathbf h)\\propto\\exp[-3h^2/(2\\langle h^2\\rangle)]$；求大小分布时还要乘球壳体积因子 $4\\pi h^2$。",
+    "explanation": "高斯链末端距矢量的概率密度 $P(\\mathbf h)=\\left(\\dfrac{3}{2\\pi\\langle h^2\\rangle}\\right)^{3/2}\\exp\\left(-\\dfrac{3h^2}{2\\langle h^2\\rangle}\\right)$ 在 $h=0$ 最大；但末端距大小落在 $h$ 到 $h+\\mathrm dh$ 的概率还要乘 $4\\pi h^2\\mathrm dh$，即径向密度 $w(h)\\propto h^2\\exp[-3h^2/(2\\langle h^2\\rangle)]$。令导数为零得 $h_{\\mathrm{mp}}=\\sqrt{2\\langle h^2\\rangle/3}\\approx0.816\\sqrt{\\langle h^2\\rangle}$；均方根末端距为 $\\sqrt{\\langle h^2\\rangle}$。两者分别由径向分布众数和均方根定义，不能混为一谈；也不存在“链总是伸直”的结论，高斯链的典型末端距远小于轮廓长度。"
+  },
+  {
+    "id": "chemistry/polymer-physics/chain-conformation#4",
+    "node": "chemistry/polymer-physics/chain-conformation",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "良溶剂、$\\theta$ 溶剂与不良溶剂中，高分子线团的尺寸标度指数与排除体积分别如何？为什么 $\\theta$ 溶剂被称为“理想”溶剂却不能使链完全伸直？",
+    "options": [],
+    "answer": "良溶剂：$\\chi<1/2$、$A_2>0$，排除体积排斥占优，线团扩张，$R\\sim N^{3/5}$（更精确 $\\nu\\approx0.588$）；$\\theta$ 溶剂：$\\chi=1/2$、$A_2=0$，排除体积效应被抵消，$R\\sim N^{1/2}$，呈高斯线团；不良溶剂：$\\chi>1/2$、$A_2<0$，吸引占优，线团收缩甚至塌缩。$\\theta$ 条件只是排除体积效应消失、链回到理想统计状态，热运动仍使链呈无规线团，并不是伸直链。",
+    "hint": "关联 $\\chi$、$A_2$ 的符号与 $\\nu$；$\\theta$ 条件只是“理想链”条件，不是刚性棒条件。",
+    "explanation": "链段之间的排除体积使良溶剂中的线团扩张，用 Flory 自由能平衡弹性项与二体排斥项得 $R\\sim N^{3/5}v^{1/5}b^{2/5}$，更精确的重整化指数约 0.588。$\\theta$ 溶剂中链段间净排斥体积为零，$v=0$，两体项抵消，链恢复 $R\\sim N^{1/2}$ 的理想高斯统计。不良溶剂中段间吸引占优，$v<0$，线团收缩并可发生单链塌缩。需要强调，$\\theta$ 条件不是链被拉伸成棒：它仍然由大量构象组成，只是尺寸标度回到理想链的 $R\\sim N^{1/2}$；完全伸直需要刚性链、外力场或液晶取向等条件。"
+  },
+  {
+    "id": "chemistry/polymer-physics/chain-conformation#5",
+    "node": "chemistry/polymer-physics/chain-conformation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某真实高分子链含 $n=2000$ 个键，键长 $l=0.154\\ \\mathrm{nm}$，特征比 $C_\\infty=5.0$。求其等效 Kuhn 长度 $b$、Kuhn 链段数 $N_K$、均方末端距 $\\langle h^2\\rangle$ 与持续长度 $l_p$。",
+    "options": [],
+    "answer": "$b=C_\\infty l=0.77\\ \\mathrm{nm}$，$N_K=n/C_\\infty=400$，$\\langle h^2\\rangle=N_Kb^2=2.37\\times10^2\\ \\mathrm{nm}^2$，$l_p=b/2=0.385\\ \\mathrm{nm}$。",
+    "hint": "Kuhn 链把真实链等效成 $N_K$ 个独立链段；$b=C_\\infty l$、$N_K=n/C_\\infty$，$l_p=b/2$。",
+    "explanation": "Kuhn 链等效为 $N_K$ 个长度为 $b$ 的自由连接链段，满足 $\\langle h^2\\rangle=N_Kb^2$。由 $C_\\infty=\\langle h^2\\rangle/(nl^2)$ 且 $b=C_\\infty l$、$N_K=n/C_\\infty$，得到 $b=5.0\\times0.154=0.77\\ \\mathrm{nm}$，$N_K=2000/5=400$。$\\langle h^2\\rangle=400\\times(0.77\\ \\mathrm{nm})^2=400\\times0.5929=237.16\\ \\mathrm{nm}^2$，均方根末端距约 $15.4\\ \\mathrm{nm}$；连续链模型的持续长度 $l_p=b/2=0.385\\ \\mathrm{nm}$。$b$ 与 $l_p$ 都是把真实链映射为等效自由连接链的统计量，不是化学键的几何长度；$C_\\infty$ 越大、链越刚性，$b$ 与 $l_p$ 越大。"
+  },
+  {
+    "id": "chemistry/polymer-physics/solution#1",
+    "node": "chemistry/polymer-physics/solution",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "写出 Flory–Huggins 混合熵表达式，并解释为什么高分子溶液的混合熵远小于相同组成的小分子理想溶液。相互作用参数 $\\chi$ 是否只代表混合焓？",
+    "options": [],
+    "answer": "$\\Delta S_m=-R(n_1\\ln\\phi_1+n_2\\ln\\phi_2)$，其中 $n_1、n_2$ 分别为溶剂与整条高分子的物质的量，$\\phi_1、\\phi_2$ 为体积分数。高分子的 $n_2$ 是整条链的摩尔数，比链段数小 $x$ 倍，每条链只贡献一个平动熵，故混合熵小。$\\chi$ 以 $\\chi n_1\\phi_2$ 进入混合自由能，包含接触能（焓）与接触熵的综合贡献，是自由能参数，不是单纯的混合焓。",
+    "hint": "理想溶液的组合熵公式中，$n_2$ 若换成“链段”的摩尔数会得到什么？$\\chi$ 在 $\\Delta G_m$ 还是只在 $\\Delta H_m$ 中出现？",
+    "explanation": "Flory–Huggins 晶格模型把溶剂占 1 个格点、每条链占 $x$ 个格点，组合计数给出 $\\Delta S_m=-R(n_1\\ln\\phi_1+n_2\\ln\\phi_2)$。与小分子理想溶液 $\\Delta S=-R(n_1\\ln x_1+n_2\\ln x_2)$ 形式类似，但高分子的 $n_2$ 是整条链的摩尔数，比链段数小数倍，$\\ln\\phi_2$ 项的系数是 $n_2$ 而不是 $xn_2$；每条长链只有一个平动自由度，所以混合熵远小于小分子。混合自由能写成 $\\Delta G_m/(RT)=n_1\\ln\\phi_1+n_2\\ln\\phi_2+\\chi n_1\\phi_2$。$\\chi$ 虽以类似的能量项出现，但还包括非结合接触的熵贡献，并且实验值依赖浓度、温度和分子量，是有效参数；在部分文献中也把 $\\chi$ 的经验焓/熵分解写作 $\\chi=\\chi_H+\\chi_S$，但模型本身不把 $\\chi n_1\\phi_2$ 限定为纯焓。"
+  },
+  {
+    "id": "chemistry/polymer-physics/solution#2",
+    "node": "chemistry/polymer-physics/solution",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "298 K 下，某聚合物溶液的渗透压数据以 $\\Pi/c$ 对 $c$ 作图（$c$ 单位 $\\mathrm{kg\\,m^{-3}}$，$\\Pi/c$ 单位 $\\mathrm{J\\,kg^{-1}}$），得到截距 $10.0\\ \\mathrm{J\\,kg^{-1}}$、斜率 $+2.0\\ \\mathrm{J\\,m^3\\,kg^{-2}}$。已知 $\\Pi/c=RT(1/M_n+A_2c+\\cdots)$，$R=8.314\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$。求 $M_n$、判断溶剂良劣；若用 $c=5.0\\ \\mathrm{kg\\,m^{-3}}$ 的表观 $\\Pi/c$ 直接按理想公式求分子量，会得到什么结果？",
+    "options": [],
+    "answer": "$M_n=RT/(10.0)=247.8\\ \\mathrm{kg\\,mol^{-1}}\\approx2.48\\times10^5\\ \\mathrm{g\\,mol^{-1}}$；斜率 $RT A_2>0$，故 $A_2>0$，为良溶剂。$c=5.0$ 时 $\\Pi/c=10.0+2.0\\times5.0=20.0\\ \\mathrm{J\\,kg^{-1}}$，表观分子量 $M_{n,\\mathrm{app}}=RT/20.0=123.9\\ \\mathrm{kg\\,mol^{-1}}$，约为真值的一半，说明必须外推 $c\\to0$。",
+    "hint": "截距等于 $RT/M_n$；非理想项 $A_2c$ 对 $\\Pi/c$ 的贡献是斜率乘以浓度。",
+    "explanation": "$\\Pi/c=RT/M_n+RT A_2 c+\\cdots$ 是截距为 $RT/M_n$、斜率为 $RT A_2$ 的直线。$RT=8.314\\times298=2477.6\\ \\mathrm{J\\,mol^{-1}}$，故 $M_n=2477.6/10.0=247.76\\ \\mathrm{kg\\,mol^{-1}}=2.48\\times10^5\\ \\mathrm{g\\,mol^{-1}}$。斜率 $2.0\\ \\mathrm{J\\,m^3\\,kg^{-2}}>0$，所以 $A_2=2.0/2477.6\\approx8.1\\times10^{-4}\\ \\mathrm{mol\\,m^3\\,kg^{-2}}>0$，排斥体积占优，是良溶剂。$c=5.0\\ \\mathrm{kg\\,m^{-3}}$ 时 $\\Pi/c=10.0+2.0\\times5.0=20.0\\ \\mathrm{J\\,kg^{-1}}$；若忽略 $A_2c$ 项直接用 $RT/(\\Pi/c)$，得 $2477.6/20.0=123.9\\ \\mathrm{kg\\,mol^{-1}}$，只有真值的一半左右。因此渗透压/光散射测分子量必须作浓度外推，或在 $\\theta$ 溶剂（$A_2=0$）中测量以减少非理想项。"
+  },
+  {
+    "id": "chemistry/polymer-physics/solution#3",
+    "node": "chemistry/polymer-physics/solution",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Flory 相互作用参数 $\\chi$ 与第二维里系数 $A_2$，下列哪项正确？",
+    "options": [
+      "A. $\\chi<1/2$ 时 $A_2>0$，为良溶剂，排除体积使线团扩张；$\\chi=1/2$ 时 $A_2=0$，为 $\\theta$ 条件，线团呈理想高斯链",
+      "B. $\\chi>1/2$ 时 $A_2>0$，为不良溶剂，线团扩张",
+      "C. $\\theta$ 条件对应 $A_2>0$，因为此时链完全伸直",
+      "D. $A_2$ 只与温度有关，与溶剂种类和链长无关"
+    ],
+    "answer": "A",
+    "hint": "由 $\\Pi/c$ 展开式中 $\\phi_2^2$（或 $c^2$）项的系数正比于 $(1/2-\\chi)$，结合良/不良溶剂的扩张与收缩判断。",
+    "explanation": "在稀溶液展开中，$A_2$ 正比于 $(1/2-\\chi)$（比例系数含聚合物的偏摩尔体积/密度）。$\\chi<1/2$ 得 $A_2>0$，链段间净排斥占优，良溶剂中线团扩张，A 正确；$\\chi>1/2$ 得 $A_2<0$，净吸引占优，线团收缩并可能分相，B 错。$\\chi=1/2$ 时 $A_2=0$，排除体积效应抵消，链仍是理想高斯线团而非伸直链，C 错。$A_2$ 是表征溶剂–高分子及链段相互作用的排除体积参数，随溶剂性质、温度等变化，且可受链结构影响，不是只依赖温度，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-physics/solution#4",
+    "node": "chemistry/polymer-physics/solution",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对链长 $x$ 的单分散聚合物溶液，临界点满足 $\\chi_c=\\frac12\\left(1+\\frac1{\\sqrt x}\\right)^2$、$\\phi_{2,c}\\approx1/\\sqrt x$。分别求 $x=100$ 与 $x=10000$ 时的 $\\chi_c$ 和 $\\phi_{2,c}$，并说明链长如何影响溶解性。",
+    "options": [],
+    "answer": "$x=100$：$\\chi_c=0.605$，$\\phi_{2,c}\\approx0.10$；$x=10000$：$\\chi_c\\approx0.510$，$\\phi_{2,c}\\approx0.010$。链越长，混合熵越小，临界 $\\chi_c$ 越接近 $1/2$、临界浓度越低，因而越容易发生相分离、越难溶于不良溶剂。",
+    "hint": "直接代入两个公式，注意 $\\chi_c$ 与 $1/\\sqrt x$ 的关系；$x$ 越大，两参数如何趋向极限？",
+    "explanation": "$x=100$ 时 $\\sqrt x=10$，$\\chi_c=\\frac12(1+0.1)^2=0.605$，$\\phi_{2,c}\\approx1/10=0.10$。$x=10000$ 时 $\\sqrt x=100$，$\\chi_c=\\frac12(1+0.01)^2=\\frac12\\times1.0201=0.51005$，$\\phi_{2,c}\\approx0.010$。可见随着 $x$ 增大，临界点迅速移向 $\\chi_c\\to1/2$、$\\phi_{2,c}\\to0$：高分子的混合熵远小于小分子，链越长，每单位体积的混合熵增益越少，需要更有利的相互作用（更小的 $\\chi$）才能保持均相。实际多分散体系应使用分布；有限温度下链也可能在 $\\phi$ 很小时即分相。"
+  },
+  {
+    "id": "chemistry/polymer-physics/solution#5",
+    "node": "chemistry/polymer-physics/solution",
+    "difficulty": 2,
+    "type": "short",
+    "question": "双节线与旋节线分别是什么边界？两线之间和旋节线以内各发生哪种相分离机制？为什么升高温度不一定增大溶解度？",
+    "options": [],
+    "answer": "双节线是两相共存（平衡）的组成线，表示两相分相后的平衡组成；旋节线由 $\\partial^2\\Delta G_m/\\partial\\phi_2^2=0$ 给出，是均相稳定性的边界。两线之间是亚稳区，分相需成核–生长；旋节线以内是不稳定区，浓度涨落不经历成核势垒而自发放大，发生旋节分解，形成双连续结构。多数体系为 UCST（升温互溶），但存在 LCST 体系（升温分相），故升温不一定增大溶解度。",
+    "hint": "把 $\\Delta G_m$ 对 $\\phi_2$ 的二阶导数正负与扰动涨落稳定性联系起来，再区分“平衡共存线”与“稳定性边界”。",
+    "explanation": "双节线（binodal）由两相组成相同的化学势条件/公切线作图得到，是热力学平衡时两共存相的组成轨迹，线上的点表示分相后的平衡相组成。旋节线（spinodal）是溶液中 $\\partial^2\\Delta G_m/\\partial\\phi_2^2=0$ 的轨迹（更一般地用化学势对各组成的导数判断稳定性），表示均相局部稳定性的极限。双节线与旋节线之间的亚稳区，均相对无限小涨落稳定，分相必须越过成核势垒，故为成核–生长机制；旋节线以内 $\\partial^2 G/\\partial\\phi^2<0$，任何小涨落都会降低自由能而自发增长，发生旋节分解，形貌通常由相互贯通的双连续结构演化。升温对溶解度的影响取决于体系：多数聚合物–溶剂体系是 UCST，升温使互溶度增大；但如聚 N-异丙基丙烯酰胺水溶液存在 LCST，升温反而发生分相，因此不能一概而论。"
+  },
+  {
+    "id": "chemistry/polymer-physics/phase-transitions#1",
+    "node": "chemistry/polymer-physics/phase-transitions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于玻璃化转变，下列哪项正确？",
+    "options": [
+      "A. $T_g$ 是热力学一级相变，转变时存在潜热，且与升温速率无关",
+      "B. $T_g$ 时体积和热容发生不连续突变，但模量保持不变",
+      "C. $T_g$ 是链段运动被冻结/解冻的动力学松弛，没有潜热；升温或测量频率越快，测得的 $T_g$ 往往偏高",
+      "D. 半结晶聚合物的晶区发生玻璃化转变，非晶区给出熔融峰"
+    ],
+    "answer": "C",
+    "hint": "区分“热力学相变”与“松弛转变”：看有无潜热、是否依赖时间尺度。",
+    "explanation": "玻璃化转变不是热力学相变，而是链段运动时间尺度与观察时间尺度相比较的动力学松弛：低于 $T_g$ 时链段不能跟上温度变化，表现为玻璃态；高于 $T_g$ 时可以运动。因此没有潜热，体积、热容、模量等呈现连续但斜率变化，测得 $T_g$ 依赖升温速率和频率，升温越快，链段来不及松弛，需要在更高温度才观察到转变，C 正确。A、B 把 $T_g$ 当作有潜热/不连续突变的一级相变，错误。半结晶聚合物中非晶区发生 $T_g$，晶区在 $T_m$ 熔融并给出熔融峰，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-physics/phase-transitions#2",
+    "node": "chemistry/polymer-physics/phase-transitions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某相容性共混物由重量分数 $w_1=0.30$、$T_{g1}=380\\ \\mathrm K$ 的组分 1 与 $w_2=0.70$、$T_{g2}=250\\ \\mathrm K$ 的组分 2 组成。用 Fox 方程估算共混物的 $T_g$（以开尔文计，并换算为摄氏温度）。若两组分不相容，预计 DMA 曲线会有什么表现？",
+    "options": [],
+    "answer": "$1/T_g=w_1/T_{g1}+w_2/T_{g2}=0.30/380+0.70/250=3.589\\times10^{-3}\\ \\mathrm{K^{-1}}$，$T_g\\approx278.6\\ \\mathrm K\\approx5.4\\ ^{\\circ}\\mathrm C$。若不相容，会看到两个分别对应两相的 $T_g$（两个 $\\tan\\delta$ 峰/E' 台阶），而不是单一 $T_g$。",
+    "hint": "Fox 方程是 $1/T_g$ 按重量分数加权，不是 $T_g$ 的线性平均；温度必须用绝对温度。",
+    "explanation": "相容共混物的 Fox 方程为 $\\dfrac{1}{T_g}=\\dfrac{w_1}{T_{g1}}+\\dfrac{w_2}{T_{g2}}$。代入：$\\dfrac{0.30}{380}+\\dfrac{0.70}{250}=7.8947\\times10^{-4}+2.8000\\times10^{-3}=3.5895\\times10^{-3}\\ \\mathrm{K^{-1}}$，故 $T_g=1/3.5895\\times10^{-3}\\approx278.6\\ \\mathrm K=5.4\\ ^{\\circ}\\mathrm C$。该值落在两纯组分的 $T_g$ 之间（$250<T_g<380$），并更接近 $250\\ \\mathrm K$ 一侧：组分 2 的重量分数为 0.70，且 $1/T$ 加权使低温组分对结果的影响更强。若两组分热力学不相容，共混物分成两相，DMA 会出现两个玻璃化转变（两个 $\\tan\\delta$ 峰与两个模量下降台阶），其位置通常接近各自纯组分；DSC 也可能显示两个 $T_g$。"
+  },
+  {
+    "id": "chemistry/polymer-physics/phase-transitions#3",
+    "node": "chemistry/polymer-physics/phase-transitions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 WLF 方程与自由体积理论，下列哪项正确？",
+    "options": [
+      "A. WLF 方程可适用于从 $T_g$ 以下一直到分解温度的全部温区，且 $C_1、C_2$ 对任意参考温度都不变",
+      "B. $\\log a_T=-\\dfrac{C_1(T-T_g)}{C_2+(T-T_g)}$，以 $T_g$ 为参考时 $C_1\\approx17.44$、$C_2\\approx51.6\\ \\mathrm K$；$T>T_g$ 时 $a_T<1$，表示松弛时间缩短，WLF 约适用于 $T_g$ 到 $T_g+100\\ \\mathrm K$",
+      "C. $T$ 高于 $T_g$ 时自由体积分数减小，因此粘度随温度升高而增大",
+      "D. $T_g$ 以上自由体积与温度无关，所以 WLF 方程中 $a_T$ 恒等于 1"
+    ],
+    "answer": "B",
+    "hint": "WLF 的常数普适性只在以 $T_g$ 为参考、且 $T$ 在 $T_g$ 以上有限范围内近似成立；自由体积随温度升高而增大。",
+    "explanation": "WLF 方程 $\\log a_T=-C_1(T-T_g)/(C_2+T-T_g)$ 来自自由体积在 $T_g$ 以上随温度线性增大的近似，以 $T_g$ 为参考时 $C_1\\approx17.44$、$C_2\\approx51.6\\ \\mathrm K$ 对诸多非晶聚合物近似普适；通常适用于 $T_g$ 至约 $T_g+100\\ \\mathrm K$，更高温需改用 Arrhenius 形式，且常数随参考温度变化，A 错、B 正确。$T>T_g$ 时自由体积分数增大，链段更易运动，粘度与松弛时间降低，$a_T=\\tau(T)/\\tau(T_g)<1$，C、D 错。"
+  },
+  {
+    "id": "chemistry/polymer-physics/phase-transitions#4",
+    "node": "chemistry/polymer-physics/phase-transitions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某聚乙烯样品的平衡熔点 $T_m^0=420\\ \\mathrm K$，单位体积熔融焓 $\\Delta H_f=280\\ \\mathrm{MJ\\,m^{-3}}$，折叠表面能 $\\sigma_e=0.090\\ \\mathrm{J\\,m^{-2}}$。按 Gibbs–Thomson 关系 $T_m^0-T_m=2\\sigma_eT_m^0/(\\Delta H_f l)$，求片晶厚度 $l=10\\ \\mathrm{nm}$ 和 $l=20\\ \\mathrm{nm}$ 时的熔点。",
+    "options": [],
+    "answer": "$l=10\\ \\mathrm{nm}$：$T_m^0-T_m=27.0\\ \\mathrm K$，$T_m=393\\ \\mathrm K$；$l=20\\ \\mathrm{nm}$：$T_m^0-T_m=13.5\\ \\mathrm K$，$T_m=406.5\\ \\mathrm K$。片晶越薄，表面自由能贡献越大，熔点降低越显著。",
+    "hint": "注意 $280\\ \\mathrm{MJ\\,m^{-3}}=2.80\\times10^8\\ \\mathrm{J\\,m^{-3}}$，$10\\ \\mathrm{nm}=1.0\\times10^{-8}\\ \\mathrm m$。",
+    "explanation": "先算 $l=10\\ \\mathrm{nm}=1.0\\times10^{-8}\\ \\mathrm m$：$T_m^0-T_m=\\dfrac{2\\times0.090\\times420}{2.80\\times10^8\\times1.0\\times10^{-8}}=\\dfrac{75.6}{2.80}=27.0\\ \\mathrm K$，故 $T_m=420-27=393\\ \\mathrm K$（约 $120\\ ^{\\circ}\\mathrm C$）。$l=20\\ \\mathrm{nm}$ 时厚度加倍，熔点降低项减半为 $13.5\\ \\mathrm K$，$T_m=406.5\\ \\mathrm K$（约 $133.4\\ ^{\\circ}\\mathrm C$）。这是 Gibbs–Thomson 效应：有限厚度片晶的折叠表面需要额外自由能，厚度越小，表面项占比越大，平衡熔点越低。实际测得的 $T_m$ 还受晶片厚度分布、结晶历史和加热速率影响；可用 Hoffman–Weeks 外推求 $T_m^0$。"
+  },
+  {
+    "id": "chemistry/polymer-physics/phase-transitions#5",
+    "node": "chemistry/polymer-physics/phase-transitions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某聚合物等温结晶满足 Avrami 方程 $X_t=1-\\exp(-kt^n)$。测得 $t=100\\ \\mathrm s$ 时 $X_t=0.50$，$t=200\\ \\mathrm s$ 时 $X_t=0.9375$。求 Avrami 指数 $n$ 与速率常数 $k$，并说明 $n\\approx2$ 的常见含义。",
+    "options": [],
+    "answer": "$n=\\dfrac{\\ln[(-\\ln(1-X_2))/(-\\ln(1-X_1))]}{\\ln(t_2/t_1)}=\\dfrac{\\ln4}{\\ln2}=2$；由 $t=100\\ \\mathrm s$ 得 $k=-\\ln(0.5)/100^2=6.93\\times10^{-5}\\ \\mathrm s^{-2}$。$n\\approx2$ 常与二维生长（及相应成核方式）相符，但 $n$ 并非唯一确定形貌，实际常偏离整数。",
+    "hint": "取双对数 $\\ln[-\\ln(1-X_t)]=\\ln k+n\\ln t$，用两组数据相减消去 $k$；先算 $-\\ln0.5$ 与 $-\\ln0.0625$。",
+    "explanation": "由 Avrami 方程，$-\\ln(1-X_t)=kt^n$。$X_1=0.50$ 时 $-\\ln(0.50)=0.6931$；$X_2=0.9375$ 时 $1-X_2=0.0625$，$-\\ln0.0625=2.7726=4\\times0.6931$。两式相除：$(t_2/t_1)^n=4$，$t_2/t_1=2$，故 $n=\\log_2 4=2$。再代回第一组：$k=0.6931/(100\\ \\mathrm s)^2=6.93\\times10^{-5}\\ \\mathrm s^{-2}$（若用第二组 $2.7726/(200)^2$ 得同值）。Avrami 指数 $n$ 与成核方式和生长维数有关：均相成核三维生长约 4，异相成核三维生长约 3，二维生长约 2，一维约 1；因此 $n\\approx2$ 可解释为二维生长为主的结晶，但二次结晶、生长碰撞、取向等会使表观 $n$ 偏离整数，不能把数值当作形貌的唯一判据。"
+  },
+  {
+    "id": "chemistry/polymer-physics/mechanics#1",
+    "node": "chemistry/polymer-physics/mechanics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某交联橡胶在高斯链仿射网络模型下，单位体积网络链数 $\\nu=1.0\\times10^{25}\\ \\mathrm{m^{-3}}$，温度 $T=300\\ \\mathrm K$。求剪切模量 $G$ 和小应变杨氏模量 $E$（$k=1.38\\times10^{-23}\\ \\mathrm{J\\,K^{-1}}$）。若交联密度加倍，$G、E$ 如何变化？",
+    "options": [],
+    "answer": "$G=\\nu kT=1.0\\times10^{25}\\times1.38\\times10^{-23}\\times300\\approx41.4\\ \\mathrm{kPa}$，$E=3G\\approx124\\ \\mathrm{kPa}$（约 $0.124\\ \\mathrm{MPa}$）。交联密度加倍，$G$ 与 $E$ 近似加倍，橡胶变硬、最大伸长能力下降。",
+    "hint": "仿射高斯网络 $G=\\nu kT$，小应变单轴拉伸给出 $E=3G$；注意 $\\nu$ 是网络链数密度，不是交联点数密度。",
+    "explanation": "高斯链网络在单轴不可压缩拉伸下 $\\sigma=G(\\lambda-\\lambda^{-2})$，小应变 $\\lambda=1+\\varepsilon$ 展开得 $\\sigma\\approx3G\\varepsilon$，故 $E=3G$。$G=\\nu kT=1.0\\times10^{25}\\times1.38\\times10^{-23}\\times300=41.4\\ \\mathrm{kPa}$，$E=124\\ \\mathrm{kPa}$。橡胶模量在 $10^5\\text{–}10^6\\ \\mathrm{Pa}$ 量级，远低于玻璃态高分子的 GPa 量级。交联密度加倍（网络链数密度加倍、交联点间距缩短），$G$ 与 $E$ 近似加倍；但交联过密会使链段活动受限、材料变脆，伸长率下降并可能偏离高斯链假设。模量随绝对温度近似线性升高是熵弹性的特征。"
+  },
+  {
+    "id": "chemistry/polymer-physics/mechanics#2",
+    "node": "chemistry/polymer-physics/mechanics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Maxwell、Kelvin–Voigt 与标准线性固体模型，下列哪项正确？",
+    "options": [
+      "A. Maxwell 模型是弹簧与粘壶并联，恒应力下可描述蠕变，并具有平衡弹性",
+      "B. Kelvin–Voigt 模型是弹簧与粘壶串联，恒应变下可描述应力松弛，并具有瞬时弹性",
+      "C. Maxwell 模型（串联）恒应变下 $\\sigma=\\sigma_0e^{-t/\\tau}$、$\\tau=\\eta/E$，可描述应力松弛，但持续变形下会流动、无平衡弹性；Kelvin–Voigt 模型（并联）可描述蠕变，但无瞬时弹性",
+      "D. 这两个二元件模型都能同时描述瞬时弹性、蠕变、应力松弛和平衡模量"
+    ],
+    "answer": "C",
+    "hint": "串联时应力相同、应变相加（Maxwell）；并联时应变相同、应力相加（Kelvin–Voigt）。",
+    "explanation": "Maxwell 模型为弹簧与粘壶串联，$\\mathrm d\\varepsilon/\\mathrm dt=\\sigma/\\eta+(1/E)\\mathrm d\\sigma/\\mathrm dt$。恒应变下 $\\sigma(t)=\\sigma_0e^{-t/\\tau}$，$\\tau=\\eta/E$，可描述应力松弛；但恒应力下应变线性增长（不可回复的粘性流动），无平衡弹性，A 错、C 前段正确。Kelvin–Voigt 模型为并联，$\\sigma=E\\varepsilon+\\eta\\dot\\varepsilon$，恒应力下 $\\varepsilon(t)=\\varepsilon_\\infty(1-e^{-t/\\tau})$，可描述蠕变（延迟弹性），但施加应力瞬间应变为 0，没有瞬时弹性，也不能描述应力松弛，B 错。标准线性固体（弹簧与 Maxwell 元件组合）才同时具有瞬时弹性、蠕变、应力松弛和平衡模量，D 错。这些模型只适用于线性粘弹小应变范围。"
+  },
+  {
+    "id": "chemistry/polymer-physics/mechanics#3",
+    "node": "chemistry/polymer-physics/mechanics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某非晶聚合物的 $T_g=373\\ \\mathrm K$，WLF 参数 $C_1=17.44$、$C_2=51.6\\ \\mathrm K$，移动因子定义为 $a_T=\\tau(T)/\\tau(T_g)$。求 $T=423\\ \\mathrm K$ 时的 $\\log a_T$ 与 $a_T$，并说明升温对松弛时间的影响。",
+    "options": [],
+    "answer": "$\\log a_T=-\\dfrac{17.44\\times50}{51.6+50}=-8.58$，$a_T\\approx2.6\\times10^{-9}$。即 $423\\ \\mathrm K$ 时松弛时间约为 $T_g$ 时的 $2.6\\times10^{-9}$ 倍（缩短约 $3.8\\times10^8$ 倍），分子运动显著加快。",
+    "hint": "注意 $T-T_g=50\\ \\mathrm K$ 而不是 $423$；先算 $\\log a_T$，再取以 10 为底的指数。",
+    "explanation": "WLF 方程 $\\log a_T=-\\dfrac{C_1(T-T_g)}{C_2+T-T_g}$，以 $T_g$ 为参考时取 $C_1=17.44$、$C_2=51.6\\ \\mathrm K$。$T-T_g=423-373=50\\ \\mathrm K$，于是 $\\log a_T=-\\dfrac{17.44\\times50}{51.6+50}=-\\dfrac{872}{101.6}=-8.5827$，$a_T=10^{-8.5827}=2.6\\times10^{-9}$。因 $a_T=\\tau(T)/\\tau(T_g)<1$，升温使松弛时间缩短，曲线沿时间轴向短时间移动；在频率域中等效为向高频移动。这里 $T-T_g=50\\ \\mathrm K$，仍在 WLF 常用的约 $100\\ \\mathrm K$ 范围内。"
+  },
+  {
+    "id": "chemistry/polymer-physics/mechanics#4",
+    "node": "chemistry/polymer-physics/mechanics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一块含长度为 $2a=20\\ \\mathrm{\\mu m}$ 的穿透裂纹的玻璃态聚合物薄板，$E=3.0\\ \\mathrm{GPa}$，表面能 $\\gamma=1.0\\ \\mathrm{J\\,m^{-2}}$。按 Griffith 准则 $\\sigma_c=\\sqrt{2E\\gamma/(\\pi a)}$，求临界断裂应力；若裂纹长度加倍为 $40\\ \\mathrm{\\mu m}$，$\\sigma_c$ 变为多少？",
+    "options": [],
+    "answer": "$a=10\\ \\mathrm{\\mu m}$，$\\sigma_c=\\sqrt{2\\times3.0\\times10^9\\times1.0/(\\pi\\times10\\times10^{-6})}\\approx13.8\\ \\mathrm{MPa}$；裂纹长度加倍后 $\\sigma_c$ 除以 $\\sqrt2$，约为 $9.77\\ \\mathrm{MPa}$。",
+    "hint": "公式中的 $a$ 是半裂纹长度（$2a=20\\ \\mathrm{\\mu m}$），不是总长度；计算时把 GPa 换成 $10^9\\ \\mathrm{Pa}$。",
+    "explanation": "$2a=20\\ \\mathrm{\\mu m}$ 所以 $a=10\\ \\mathrm{\\mu m}=1.0\\times10^{-5}\\ \\mathrm m$。$\\sigma_c=\\sqrt{\\dfrac{2\\times3.0\\times10^9\\times1.0}{\\pi\\times1.0\\times10^{-5}}}=\\sqrt{\\dfrac{6.0\\times10^9}{3.1416\\times10^{-5}}}=\\sqrt{1.9099\\times10^{14}}\\ \\mathrm{Pa}=1.382\\times10^7\\ \\mathrm{Pa}\\approx13.8\\ \\mathrm{MPa}$。若 $2a$ 加倍为 $40\\ \\mathrm{\\mu m}$，$a$ 也加倍，$\\sigma_c\\propto a^{-1/2}$，故变为 $13.82/\\sqrt2=9.77\\ \\mathrm{MPa}$。缺陷越大，临界断裂应力越低。注意这是 Griffith 脆性破坏的能量平衡估计，只计入表面能；实际高分子还有粘弹耗散、银纹、链拔出等，表观断裂能可高得多，实测强度可能远高于该下限。"
+  },
+  {
+    "id": "chemistry/polymer-physics/mechanics#5",
+    "node": "chemistry/polymer-physics/mechanics",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么实际高分子材料的断裂能往往远大于 $2\\gamma$？银纹与剪切屈服在增韧中如何耗能？橡胶增韧和纤维增强各有什么性能代价？",
+    "options": [],
+    "answer": "裂纹尖端存在粘弹耗散、银纹微纤化与链拔出、空穴化、界面脱粘、裂纹偏转等过程，实际断裂能远大于纯表面能；橡胶粒子诱发银纹与剪切带吸收大量能量，但降低模量和强度；连续纤维提高模量与强度，但通常降低断裂伸长、韧性和加工性。",
+    "hint": "从裂纹尖端前方形成的能量耗散区（银纹、剪切带）入手，再比较填料对模量/韧性的相反影响。",
+    "explanation": "Griffith 准则的 $2\\gamma$ 只计算新增两表面的平衡表面能，实际断裂时裂纹尖端前方存在较大的耗散区：基体的粘弹松弛、银纹中微孔的萌生与微纤拉伸/断裂、分子链拔出与断裂、界面脱粘、空穴化和裂纹偏转等都会消耗大量能量。银纹是局部拉伸形成的微孔–取向微纤结构，既耗能又使材料发白；剪切屈服通过剪切带塑性变形耗能，吸收能量、抑制灾难性裂纹。橡胶增韧（如 HIPS、ABS 中的橡胶粒子）正是诱发银纹与剪切带、提高冲击韧性，但橡胶粒子的低模量会降低整体模量与强度。纤维增强由高强度、高模量纤维承担载荷，提高模量与强度，但通常降低断裂伸长与冲击韧性，且纤维/基体界面与分散至关重要。"
+  },
+  {
+    "id": "chemistry/polymer-physics/rheology#1",
+    "node": "chemistry/polymer-physics/rheology",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某高分子熔体符合幂律 $\\tau=K\\dot\\gamma^n$，其中 $n=0.4$、$K=1.0\\times10^4\\ \\mathrm{Pa\\,s^{0.4}}$。求剪切速率从 $1\\ \\mathrm{s^{-1}}$ 增至 $100\\ \\mathrm{s^{-1}}$ 时表观粘度 $\\eta$ 的比值；这是剪切变稀还是剪切增稠？",
+    "options": [],
+    "answer": "$\\eta=K\\dot\\gamma^{n-1}=K\\dot\\gamma^{-0.6}$，故 $\\eta(100)/\\eta(1)=100^{-0.6}\\approx6.3\\times10^{-2}$；$\\eta(1)=1.0\\times10^4\\ \\mathrm{Pa\\,s}$，$\\eta(100)\\approx631\\ \\mathrm{Pa\\,s}$。粘度随剪切速率升高而大幅下降，为剪切变稀（假塑性）。",
+    "hint": "表观粘度是 $\\tau/\\dot\\gamma$，不是 $\\tau$；幂律指数 $n<1$ 时 $\\eta\\propto\\dot\\gamma^{n-1}$，指数为负。",
+    "explanation": "幂律模型 $\\tau=K\\dot\\gamma^n$ 中，$K$ 为稠度系数，$n$ 为流动指数。表观粘度 $\\eta=\\tau/\\dot\\gamma=K\\dot\\gamma^{n-1}$。$n=0.4<1$，故 $\\eta\\propto\\dot\\gamma^{-0.6}$。剪切速率增为 100 倍时，$\\eta$ 变为 $100^{-0.6}=10^{-1.2}=0.0631$ 倍，即约一个数量级下降。具体地，$\\eta(1)=1.0\\times10^4\\ \\mathrm{Pa\\,s}$，$\\eta(100)=1.0\\times10^4\\times0.0631=631\\ \\mathrm{Pa\\,s}$。这是典型的剪切变稀，来自链沿流动方向取向、缠结网络被解开；幂律在低剪切速率下不能给出零剪切平台 $\\eta_0$，在高剪切下也不能给出 $\\eta_\\infty$，宽范围描述需 Cross/Carreau 模型。"
+  },
+  {
+    "id": "chemistry/polymer-physics/rheology#2",
+    "node": "chemistry/polymer-physics/rheology",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在缠结区（$M>M_c$），线性聚合物熔体的零剪切粘度满足 $\\eta_0\\propto M^{3.4}$。若某样品的分子量从 $100\\ \\mathrm{kg\\,mol^{-1}}$ 增至 $150\\ \\mathrm{kg\\,mol^{-1}}$，零剪切粘度约变为原来的多少倍？若分子量加倍，又变为多少倍？",
+    "options": [],
+    "answer": "$150/100=1.5$，$\\eta_0$ 比值 $=1.5^{3.4}\\approx3.97$；分子量加倍时为 $2^{3.4}\\approx10.6$ 倍。分子量稍微增大就会显著提高熔体粘度，是加工控制的关键。",
+    "hint": "直接用比值 $(M_2/M_1)^{3.4}$；$1.5^{3.4}=e^{3.4\\ln1.5}$，$2^{3.4}=e^{3.4\\ln2}$。",
+    "explanation": "缠结区的零剪切粘度 $\\eta_0\\propto M^{3.4}$，故 $\\eta_0(150)/\\eta_0(100)=(150/100)^{3.4}=1.5^{3.4}$。$\\ln1.5=0.4055$，$3.4\\times0.4055=1.3786$，$e^{1.3786}=3.97$。若分子量加倍，$2^{3.4}=e^{3.4\\times0.6931}=e^{2.3565}=10.55$ 倍。该指数大于 1 反映了缠结链的蠕动（reptation）松弛时间随链长急剧增加；低于缠结分子量 $M_c$ 时链太短，缠结少，$\\eta_0\\propto M$。因此少量高分子量级分或分子量分布变宽会显著提高低剪切粘度，加工中需兼顾流动性与熔体强度。"
+  },
+  {
+    "id": "chemistry/polymer-physics/rheology#3",
+    "node": "chemistry/polymer-physics/rheology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对单一松弛时间的 Maxwell 流体，动态剪切下 $G'=G_0\\dfrac{\\omega^2\\tau^2}{1+\\omega^2\\tau^2}$、$G''=G_0\\dfrac{\\omega\\tau}{1+\\omega^2\\tau^2}$。下列哪项正确？",
+    "options": [
+      "A. 低频（$\\omega\\tau\\ll1$）时 $G'\\propto\\omega$、$G''\\propto\\omega^2$，且 $G'>G''$",
+      "B. 低频时 $G'\\propto\\omega^2$、$G''\\propto\\omega$，$G''>G'$，粘性主导；高频时 $G'\\to G_0$、$G''\\to0$，弹性主导",
+      "C. 高频时 $G'\\propto\\omega^2$、$G''\\to G_0$",
+      "D. $G'$、$G''$ 都是储能模量，$\\tan\\delta$ 与损耗无关"
+    ],
+    "answer": "B",
+    "hint": "分别看 $\\omega\\tau\\to0$ 与 $\\omega\\tau\\to\\infty$ 两个极限；$\\tan\\delta=G''/G'$。",
+    "explanation": "当 $\\omega\\tau\\ll1$（低频）时，分母 $1+\\omega^2\\tau^2\\approx1$，$G'\\approx G_0\\omega^2\\tau^2\\propto\\omega^2$，$G''\\approx G_0\\omega\\tau\\propto\\omega$，所以 $G''>G'$，流体以粘性耗散为主（末端区）；当 $\\omega\\tau\\gg1$（高频）时，$G'\\approx G_0\\to G_0$，$G''\\approx G_0/(\\omega\\tau)\\to0$，以弹性储能为主。B 正确，A、C 错。$G'$ 是储能模量、$G''$ 是损耗模量，$\\tan\\delta=G''/G'$ 是阻尼因子，D 错。一般高分子有多松弛时间，需用松弛谱；$G'、G''$ 可由时温等效平移叠成主曲线。"
+  },
+  {
+    "id": "chemistry/polymer-physics/rheology#4",
+    "node": "chemistry/polymer-physics/rheology",
+    "difficulty": 2,
+    "type": "short",
+    "question": "挤出胀大、爬杆（Weissenberg 效应）和熔体破裂各反映什么流变行为？为什么只给出 $\\eta(\\dot\\gamma)$ 的广义牛顿流体模型无法完整描述这些现象？",
+    "options": [],
+    "answer": "挤出胀大是熔体出模口后在模内储存的弹性形变与法向应力回复；爬杆是法向应力差使粘弹液体沿转棒上爬；熔体破裂是高速挤出时模口附近应力集中、滑移/粘附失稳导致的流动不稳定性（表面粗糙、扭曲）。广义牛顿流体只有粘度 $\\eta(\\dot\\gamma)$，没有法向应力差和弹性储能，不能预测挤出胀大、爬杆等弹性现象，也不能描述拉伸应变硬化/熔体破裂等；需用 Maxwell、Oldroyd-B、Giesekus、PTT 等粘弹模型。",
+    "hint": "把宏观现象与“弹性储能/法向应力差”和“剪切变稀”区分；广义牛顿模型本构关系中是否含弹性项？",
+    "explanation": "挤出胀大（Barus 效应）来自模内剪切流中链的取向与弹性形变，出模口后约束解除，法向应力差驱动弹性回复，使截面膨胀；爬杆（Weissenberg 效应）是旋转剪切下产生的第一法向应力差 $N_1=\\tau_{11}-\\tau_{22}$ 将粘弹液体沿棒向上推；熔体破裂与鲨鱼皮则是高剪切速率下模口附近应力集中、壁面滑移/粘附交替等流动不稳定性，宏观出现表面粗糙、扭曲。广义牛顿模型仅规定 $\\tau=\\eta(\\dot\\gamma)\\dot\\gamma$，没有法向应力差与弹性储能，无法描述上述弹性效应，只能处理稳态粘性流动，也不能描述应力松弛、法向应力或拉伸应变硬化。需用具有弹性的本构模型（Maxwell、Oldroyd-B、Giesekus、PTT 等）并把加工流变数据（动态模量、挤出胀大、拉伸流变）与工艺结合。"
+  },
+  {
+    "id": "chemistry/polymer-physics/rheology#5",
+    "node": "chemistry/polymer-physics/rheology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于熔体指数（MFI/MFR），下列哪项正确？",
+    "options": [
+      "A. MFI 越大表示分子量越高、熔体强度越高",
+      "B. MFI 是规定温度与负荷下 10 min 内通过标准模口挤出的熔体质量（g/10 min）；MFI 越高通常流动性越好、分子量越低、熔体强度越低",
+      "C. MFI 是绝对零剪切粘度，与测试负荷和温度无关",
+      "D. 增塑剂通常会提高熔体粘度，因此降低 MFI"
+    ],
+    "answer": "B",
+    "hint": "MFI 是规定条件下的质量流率指标，不是绝对粘度；分子量越高，链缠结越强、越难流动。",
+    "explanation": "熔体指数（MFI/MFR）是在规定温度、负荷与标准模口下 10 min 挤出的熔体质量。MFI 越高，表明熔体流动性越好，通常对应较低分子量/较窄缠结、较低熔体强度，适合薄壁注塑等需要流动的场合；结构件/吹膜往往需要较低 MFI 的高分子量材料，故 A 错、B 正确。MFI 是特定条件下的相对质量流率，不等于绝对零剪切粘度，依赖测试温度与负荷，C 错。增塑剂或溶剂增加自由体积、削弱链间作用，使粘度下降、流动性提高，通常使 MFI 升高，D 错。"
+  }
+]

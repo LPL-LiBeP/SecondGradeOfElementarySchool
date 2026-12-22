@@ -1,0 +1,387 @@
+[
+  {
+    "id": "physics/particle-physics/particles-symmetries#1",
+    "node": "physics/particle-physics/particles-symmetries",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于粒子物理中的 C、P、T 对称性，下列说法最恰当的是？",
+    "options": [
+      "A. 电磁相互作用和强相互作用都分别破坏 C、P、T，而弱相互作用同时保持这三种对称性。",
+      "B. 电磁和强作用（忽略 QCD 的 θ 项）在通常过程中保持 C、P、T；弱作用的带电流把 C 和 P 破坏到最大程度，某些弱过程还破坏 CP；局域相对论量子场论满足 CPT 定理。",
+      "C. CPT 守恒意味着 C、P、T 必须各自单独守恒。",
+      "D. 只要观察到 CP 破坏，就说明 CPT 一定被破坏。"
+    ],
+    "answer": "B",
+    "hint": "C 是正反粒子交换，P 是空间反演，T 是时间反演；弱带电流只耦合左手征费米子，因此 P 和 C 都被最大破坏，而 CPT 是更基本的联合对称性。",
+    "explanation": "QED 和 QCD（无 θ 项）在 C、P、T 下分别不变；弱相互作用最大破坏 P 和 C，例如只有左手征中微子参与带电流、Co-60 β 衰变中的电子角分布不对称。CP 也在长寿命和短寿命中性 K 介子的混合与衰变中被观察到破坏。CPT 定理来自局域性、洛伦兹不变性、正能谱和幺正性，要求粒子的质量、寿命等与反粒子对应相等；它只要求联合变换不变，不能推出各自单独守恒。若 CPT 严格且 CP 破坏，则 T 也必然破坏（见本节习题 4），这与中性 K、B 系统及 μ 子电偶极矩等测量一致。D 把 CP 与 CPT 混为一谈。"
+  },
+  {
+    "id": "physics/particle-physics/particles-symmetries#2",
+    "node": "physics/particle-physics/particles-symmetries",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "吴健雄等在低温极化 $^{60}\\mathrm{Co}$ 的 β 衰变实验中，电子相对核自旋方向的角分布出现不对称，其对称性含义是？",
+    "options": [
+      "A. 证明电磁相互作用破坏 C；",
+      "B. 测量极化核自旋 $\\mathbf{S}$ 与电子动量 $\\mathbf{p}$ 的赝标量 $\\langle\\mathbf{S}\\cdot\\mathbf{p}\\rangle$，发现不为零，从而证明弱作用破坏宇称 P；",
+      "C. 证明弱作用破坏电荷共轭 C，但没有涉及 P；",
+      "D. 证明 CPT 被破坏。"
+    ],
+    "answer": "B",
+    "hint": "空间反演下自旋是轴矢量、动量是极矢量，故 $\\mathbf{S}\\cdot\\mathbf{p}$ 在 P 下变号；其非零期望值不能是 P 偶的标量。",
+    "explanation": "$^{60}\\mathrm{Co}$ 的核自旋被外磁场极化，实验测量电子相对自旋方向的发射率；若 P 守恒，赝标量 $\\langle\\mathbf{S}\\cdot\\mathbf{p}\\rangle$ 必须为零，即沿自旋和反自旋方向出射的电子数相等。1956–57 年吴健雄等发现电子更倾向于沿核自旋的反方向出射，直接显示赝标量非零，证明弱作用破坏 P。P 破坏不等于 C 破坏；弱作用的 V−A 结构还导致 C 最大破坏，但在该实验的 β 衰变观测量中，单举一极化的电子分布本身以 P 破坏的测量为核心。CPT 的检验需比较粒子与其反粒子的质量/寿命等，吴实验并非 CPT 测试。"
+  },
+  {
+    "id": "physics/particle-physics/particles-symmetries#3",
+    "node": "physics/particle-physics/particles-symmetries",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "CKM 矩阵第一行的实验值约为 $|V_{ud}|=0.974$、$|V_{us}|=0.224$、$|V_{ub}|=0.0035$。计算第一行幺正性关系 $\\sum_{j=d,s,b}|V_{uj}|^2=1$ 的两边偏差，并说明如何用实验检验幺正性。",
+    "options": [],
+    "answer": "平方和约 $0.99886$；若用 $|V_{us}|,|V_{ub}|$ 和幺正性反推 $|V_{ud}|$，得 $|V_{ud}|\\simeq\\sqrt{1-0.224^2-0.0035^2}\\simeq0.97458$，与题给 $0.974$ 在显示精度内一致。平方和的约 $1.1\\times10^{-3}$ 偏差主要来自三位有效数字的舍入；精确检验用高精度 $V_{ud},V_{us},V_{ub}$ 以及树级/圈级的普适性约束。",
+    "hint": "分别平方再相加；注意这是 CKM 的幺正性，不是概率幅相加。",
+    "explanation": "由 CKM 的幺正性，$V V^\\dagger=I$，第一行满足\n$$|V_{ud}|^2+|V_{us}|^2+|V_{ub}|^2=1.$$\n代入：\n$$0.974^2+0.224^2+0.0035^2\n\\simeq0.948676+0.050176+0.00001225\n\\simeq0.998864.$$\n所以按题给数据 $1-\\sum\\simeq1.1\\times10^{-3}$。等价地，用幺正性和另外两个矩阵元反推\n$$|V_{ud}|_{\\rm unitarity}=\\sqrt{1-0.224^2-0.0035^2}\n=\\sqrt{0.94981175}\\simeq0.97458,$$\n与题给的 $0.974$ 相比只差 $0.00058$；平方后 $0.974^2$ 与 $0.97458^2$ 的差约 $0.0011$，正好解释平方和的偏差。因此在三位有效数字的精度下，这个偏差是舍入效应，不能作为发现幺正性破坏的证据；要作 $10^{-4}$ 级检验必须用高精度值。真实分析使用高精度值（$|V_{ud}|\\simeq0.9737$、$|V_{us}|\\simeq0.2248$ 等）并考虑不同过程的辐射修正；第一行幺正性是检验轻夸克混合、CKM 是否只有一个 $3\\times3$ 幺正矩阵（是否存在第四代或新耦合）以及 $V_{us}$ 提取方法的重要一致性检验。"
+  },
+  {
+    "id": "physics/particle-physics/particles-symmetries#4",
+    "node": "physics/particle-physics/particles-symmetries",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 CPT 联合变换 $\\Theta=CPT$ 是严格对称的。利用 $\\Theta$ 与 CP、T 的关系，说明为什么 CP 破坏必然伴随 T 破坏（反之亦然）。",
+    "options": [],
+    "answer": "CPT 严格守恒时，CP 破坏必然伴随 T 破坏（反之亦然）；两者由 CPT 关联，但不意味着它们的强度或具体末态完全相同。",
+    "hint": "若 CPT 和 CP 都守恒，则 $T=(CP)^{-1}\\Theta$ 也守恒；取逆否命题。",
+    "explanation": "在局域相对论量子场论中，$CPT$ 是反幺正反演算符；时间反演 $T$ 也是反幺正的（反演时间平移生成元 $H\\to-H$），而 $CP$ 是幺正的。若把 $CP$ 和 $T$ 的定义写成对过程向“反粒子镜像、反向时间”的映射，则\n$$\\Theta=CPT.$$\n若 CPT 严格守恒，则 $CPT$ 不变；假设 CP 也严格守恒，那么\n$$T=(CP)^{-1}\\Theta$$\n作为两个对称变换的乘积也严格守恒——这里 $T$ 的反幺正性来自 $\\Theta$；$CP$ 幺正、$\\Theta$ 反幺正，乘积仍反幺正。更具体地看，若 CP 不变且 CPT 不变，则任何过程的 CP 镜像过程与时间反演过程速率相等，因为二者相差一个 CPT 变换。因 CPT 已被严格假定，取其逆否命题：若 CP 破坏，T 不可能守恒，必有 T 破坏。实验上中性 K 介子、B 介子中的 CP 破坏，以及 CPLEAR/BaBar 对直接 T 破坏的测量，与这一普遍结论一致；CPT 本身在极高精度下仍成立。注意这是运动学/对称性论证，不涉及具体模型，也不意味着 T 破坏的强度一定等于 CP 破坏的某个简单组合。"
+  },
+  {
+    "id": "physics/particle-physics/particles-symmetries#5",
+    "node": "physics/particle-physics/particles-symmetries",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "标准模型的微扰拉格朗日量中每一个相互作用顶点都减少重子数 $B$ 和轻子数 $L$ 的相应组合？为什么非微扰的 sphaleron 过程仍能在早期宇宙中改变 $B$ 和 $L$？它守恒哪个组合、在什么温度重要、对重子不对称的解释有什么后果？",
+    "options": [],
+    "answer": "微扰顶点分别守恒 $B$ 与 $L$；但弱 SU(2) 手征反常使非微扰 sphaleron 过程改变它们，$\\Delta B=\\Delta L=3$，而 $B-L$ 守恒。$T\\gtrsim100\\,\\mathrm{GeV}$ 时该速率不被压低，会洗掉 $B+L$ 不对称；轻子生成借 $B-L$ 幸存，并经 sphaleron 部分转化为 $B$。",
+    "hint": "弱规范场有 $B+L$ 的 SU(2) 手征反常；sphaleron 是越过势垒的有限能量场组态；$B-L$ 守恒；高温 $T\\gtrsim100\\,\\mathrm{GeV}$ 时速率不被玻尔兹曼因子压制。",
+    "explanation": "在微扰层面，标准模型的规范/Yukawa 顶点分别守恒 $B$ 与 $L$；但 SU(2)$_L$ 的带电弱流与手征费米子存在 $B+L$ 的手征反常（'t Hooft 反常）。sphaleron 不是微扰粒子，而是欧几里得有限作用量鞍点/热场跨越势垒的组态，其过程\n$$\\Delta B=\\Delta L=N_f=3$$\n（每个代的左手费米子各贡献一个单位），因此\n$$\\Delta(B+L)\\neq0,\\qquad \\Delta(B-L)=0.$$\n因此 $B-L$ 不被 sphaleron 改变。零温下该过程被 $\\exp(-S_{\\rm sph})$ 指数压低（极小）；在早期宇宙温度 $T\\gtrsim E_{\\rm sph}\\sim100\\,\\mathrm{GeV}$ 时，热 sphaleron 速率约为 $\\Gamma\\sim\\alpha_W^5 T^4$ 的未压制因子，$B+L$ 很快达到平衡；电弱相变之后 $T<T_c$ 被 Boltzmann 压低。意义：若早期存在 $B+L$ 不对称，它会被洗掉；而 $B-L$ 可以幸存。轻子生成机制通常先由重右手征中微子衰变产生 $L$（因而产生 $B-L$）不对称，之后 sphaleron 在 $T\\gtrsim100\\,\\mathrm{GeV}$ 把部分 $L$ 转换为 $B$（平衡关系 $B=\\frac{28}{79}(B-L)$，取标准模型一个 Higgs 双列且粒子均热）。若 $B-L$ 从零开始且没有新物理，sphaleron 本身不能产生净重子数。"
+  },
+  {
+    "id": "physics/particle-physics/standard-model#1",
+    "node": "physics/particle-physics/standard-model",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项最准确地概括了粒子物理标准模型的规范结构与费米子内容（不计右手征中微子）？",
+    "options": [
+      "A. 规范群为 $SU(3)_C\\times SU(2)_L\\times U(1)_Y$；每代有 15 个左手征 Weyl 场（$Q_L$、$u_R^c$、$d_R^c$、$L_L$、$e_R^c$ 的色与弱分量合计），外加一个 $SU(2)_L$ 双列 Higgs；有 3 代；超荷约定 $Q=T_3+Y$。",
+      "B. 规范群为 $SU(5)$，所有粒子都在一个 5 维表示中，没有 Higgs。",
+      "C. 规范群为 $SU(3)_C\\times SU(2)_L\\times U(1)_Y$，但只有左手征费米子，不存在右手征的带电费米子场。",
+      "D. 每代只有 12 个规范玻色子，没有夸克轻子之分。"
+    ],
+    "answer": "A",
+    "hint": "把右手征粒子的电荷共轭写成左手征 Weyl 场；$Q_L$ 有 3 色×2 弱分量=6 个，$u_R^c,d_R^c$ 各 3 个，$L_L$ 2 个，$e_R^c$ 1 个，合计 15。",
+    "explanation": "标准模型的有质量规范玻色子来自 $SU(2)_L$ 的三个 $W$ 与 $U(1)_Y$ 的 $B$ 混合，QCD 来自 $SU(3)_C$；没有右手征中微子（单态）时每代 15 个左手 Weyl 场。$Q_L=(u_L,d_L)$、$L_L=(\\nu_L,e_L)$ 是弱双列；$u_R^c,d_R^c,e_R^c$ 为左手征的单态反粒子场。超荷常用 $Y=Q-T_3$ 或 $Q=T_3+Y/2$ 约定，本题统一约定为 $Q=T_3+Y$ 并说明；$Q_L$ 的 $Y=1/6$，$L_L$ 为 $-1/2$，Higgs 为 $+1/2$。Higgs 使 $SU(2)_L\\times U(1)_Y\\to U(1)_{\\rm em}$，给 $W^\\pm,Z$ 与费米子质量；光子保留无质量。A 正确，C 错（SM 的右手征带电费米子以共轭左手场形式出现），B、D 是错误的理论/计数。"
+  },
+  {
+    "id": "physics/particle-physics/standard-model#2",
+    "node": "physics/particle-physics/standard-model",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用 μ 子衰变的低能有效耦合 $G_F=1.1663788\\times10^{-5}\\,\\mathrm{GeV}^{-2}$ 估算 Higgs 场的真空期望值 $v$（树级关系 $v=(\\sqrt{2}G_F)^{-1/2}$）。",
+    "options": [],
+    "answer": "$v\\simeq246.22\\,\\mathrm{GeV}$。",
+    "hint": "先算 $\\sqrt2\\,G_F\\simeq1.649\\times10^{-5}\\,\\mathrm{GeV}^{-2}$，再开方取倒数；也可记 $G_F/\\sqrt2=1/(2v^2)$。",
+    "explanation": "在标准模型中，$\\mu$ 子衰变由 $W$ 交换给出，低能 Fermi 耦合与规范耦合的关系为\n$$\\frac{G_F}{\\sqrt2}=\\frac{g^2}{8M_W^2}.$$\n带入 $M_W=gv/2$ 得\n$$\\frac{G_F}{\\sqrt2}=\\frac{1}{2v^2}\n\\quad\\Longrightarrow\\quad\nv=(\\sqrt2\\,G_F)^{-1/2}.$$\n数值：\n$$\\sqrt2\\,G_F=1.4142\\times1.1663788\\times10^{-5}\n\\simeq1.649\\times10^{-5}\\,\\mathrm{GeV}^{-2},$$\n$$v^2\\simeq\\frac{1}{1.649\\times10^{-5}}\\,\\mathrm{GeV}^2\n\\simeq6.064\\times10^4\\,\\mathrm{GeV}^2,$$\n$$v\\simeq246.2\\,\\mathrm{GeV}.$$\n这里 $v$ 与 Higgs 真空期望值的关系取决于参数化：若 Higgs 双列写成 $\\Phi=(0,(v+h)/\\sqrt2)$，则 $M_W=gv/2$；此时 $v\\simeq246\\,\\mathrm{GeV}$ 是弱电标度。$v$ 不是“Higgs 玻色子质量”；$m_H=\\sqrt{2\\lambda}\\,v$ 由自耦合 $\\lambda$ 决定。"
+  },
+  {
+    "id": "physics/particle-physics/standard-model#3",
+    "node": "physics/particle-physics/standard-model",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在最小标准模型中，粒子质量的起源（在树级）是？",
+    "options": [
+      "A. 所有质量都来自费米子与光子的直接规范相互作用；Higgs 只负责使 $W$ 变重。",
+      "B. $W^\\pm,Z$ 的质量来自 Higgs 的规范动能项 $|D_\\mu\\Phi|^2$ 在非零真空期望值处的展开；光子因残余 $U(1)_{\\rm em}$ 未破缺而保持零质量；带电费米子质量来自 Yukawa 耦合；无右手征中微子时没有可重整的 Dirac 中微子质量项。",
+      "C. Higgs 机制自动给所有费米子与规范玻色子相同的质量；费米子质量与 Yukawa 耦合无关。",
+      "D. 胶子通过 Higgs 获得质量，因此强作用在低能是短程的。"
+    ],
+    "answer": "B",
+    "hint": "记 $|D_\\mu\\Phi|^2$ 在 $\\Phi=(0,(v+h)/\\sqrt2)$ 的展开：$W$ 与一个 $Z$ 组合获得 $v$ 级质量，正交的光子组合质量为零；Yukawa 给出 $m_f=y_f v/\\sqrt2$。",
+    "explanation": "取 $\\Phi=(0,(v+h)/\\sqrt2)^T$。$|D_\\mu\\Phi|^2$ 中的 $g v$ 与 $(g,g')$ 组合使 $W^\\pm$ 与 $Z$ 获得质量\n$$M_W=\\frac{g v}{2},\\qquad\nM_Z=\\frac{v}{2}\\sqrt{g^2+g'^2},$$\n而电场方向 $Q=T_3+Y$ 对应的规范场组合不被破缺，光子质量为零。Yukawa 相互作用 $y_f\\bar\\psi_L\\Phi\\psi_R+\\text{h.c.}$ 在 $\\Phi\\to v/\\sqrt2$ 后产生 $m_f=y_f v/\\sqrt2$；上、下夸克与带电轻子各有独立的 Yukawa 参数，因此夸克/轻子质量不是 $v$ 的单值预言。Higgs 势的参数 $\\mu^2,\\lambda$ 决定 $v=\\sqrt{-\\mu^2/\\lambda}$ 与 $m_H=\\sqrt{2\\lambda}v$，$m_H$ 不是由对称性唯一固定。A 说所有质量来自规范作用错误；C 错在“相同”及“无关”；D 错在胶子的无质量来自 $SU(3)_C$ 未破缺而非 Higgs，强作用短程是因色禁闭（以及有质量的强子），不是胶子质量。"
+  },
+  {
+    "id": "physics/particle-physics/standard-model#4",
+    "node": "physics/particle-physics/standard-model",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "取顶夸克质量（作为树级近似）$m_t=172.76\\,\\mathrm{GeV}$、$v=246.22\\,\\mathrm{GeV}$，计算顶夸克的 Yukawa 耦合 $y_t=\\sqrt2\\,m_t/v$，并说明它为何在 Higgs 物理中特殊。",
+    "options": [],
+    "answer": "$y_t\\simeq0.992$，在基本费米子中最大（接近 1）；完整跑动质量给出略小的 MSbar 耦合 $y_t(m_t)\\sim0.94$，但“顶耦合最大”的结论不变。",
+    "hint": "$m_t=y_t v/\\sqrt2$ 在 $\\Phi$ 取真空期望后由 Yukawa 项得到；顶夸克 $O(1)$ 的 Yukawa 耦合使其对 Higgs 量子修正、真空稳定性和电弱相变特别重要。",
+    "explanation": "标准模型带电费米子的 Yukawa 项为\n$$-\\mathcal L\\supset y_f\\,\\bar\\psi_L\\Phi\\psi_R+\\text{h.c.}\n\\ \\longrightarrow\\ m_f=\\frac{y_f v}{\\sqrt2}.$$\n因此\n$$y_t=\\frac{\\sqrt2\\,m_t}{v}\n=\\frac{1.4142\\times172.76}{246.22}\n\\simeq0.992.$$\n这接近 1，远大于电子 $y_e\\approx3\\times10^{-6}$、上夸克 $y_u\\approx1\\times10^{-5}$。顶夸克的 $O(1)$ 耦合使其对 Higgs 质量的辐射修正、Higgs 衰变到 $t\\bar t$（在壳时 $m_H\\lesssim2m_t$ 被运动学禁止）、真空稳定性（Higgs 四次耦合 $\\lambda$ 的跑动与顶耦合的负贡献）以及电弱相变动力学都很重要。注意此处用极点质量作树级估算，实际 $y_t$ 依赖重整化方案和能标，$\\overline{\\rm MS}$ 中 $y_t(m_t)\\simeq0.94$；但“顶夸克的 Yukawa 耦合是标准模型费米子中最大且接近 1”不变。"
+  },
+  {
+    "id": "physics/particle-physics/standard-model#5",
+    "node": "physics/particle-physics/standard-model",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "在最小标准模型（不添加右手中微子）中，为什么中微子不能像电子那样仅靠 Higgs 的 Yukawa 耦合获得质量？中微子振荡对这一图像意味着什么？可能的质量生成方式有哪些？",
+    "options": [],
+    "answer": "没有右手中微子单态，无法写可重整的 Dirac 质量项；左手弱双列的大质量 Majorana 项也不规范不变（需更高维算符）；振荡要求质量非零，故超出最小 SM。",
+    "hint": "Dirac 质量连接 $L$ 与 $R$ 手征，需要相同规范量子数的两个场；Majorana 质量连接 $\\nu_L$ 与 $\\nu_L^c$，改变轻子数 2，标准模型中要由 $H H L L$ 的 $d=5$ 算符产生。",
+    "explanation": "电子的 Dirac 质量项是 $\\bar L_L\\Phi e_R$，需要 $e_R$ 单态的 Yukawa。对中微子，最小 SM 中 $L_L=(\\nu_L,e_L)$ 所在的 $SU(2)_L$ 双列没有右手中微子单态 $\\nu_R$，所以不能写 $\\bar L H \\nu_R$。中微子 Majorana 质量项 $\\nu_L^T C\\nu_L$ 破坏轻子数 $\\Delta L=2$，且带 $SU(2)_L\\times U(1)_Y$ 的电荷，在单 Higgs 双列下不能组成可重整（$d=4$）且规范不变的项；最低维算符是 Weinberg 的 $d=5$ 算符 $(LH)(LH)/\\Lambda$，其效应压低了中微子质量，但引入新物理（例如右手中微子、标量三重列或额外单态）。若存在 $\\nu_R$，可写 Dirac 质量，但 $y_\\nu$ 需极小才能给出 $\\lesssim\\mathrm{eV}$ 的质量。中微子振荡给出非零质量平方差（太阳/大气 $\\Delta m^2$），证明至少两种质量本征态有质量，故单纯“无质量最小 SM”必须扩展；振荡本身不能区分 Dirac 与 Majorana、绝对质量标度或质量顺序。最简单的解释之一是 type-I seesaw：$m_\\nu\\sim y_\\nu^2v^2/M_R$，取 $y_\\nu\\sim O(1)$ 需重质量 $M_R\\sim10^{14}\\,\\mathrm{GeV}$ 的量级才能得到 $0.1\\,\\mathrm{eV}$。"
+  },
+  {
+    "id": "physics/particle-physics/electroweak#1",
+    "node": "physics/particle-physics/electroweak",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在标准模型电弱对称性破缺中，$SU(2)_L\\times U(1)_Y\\to U(1)_{\\rm em}$ 的自由度计数正确的是？",
+    "options": [
+      "A. 四个规范玻色子都获得质量，Higgs 没有物理自由度剩留。",
+      "B. 四个 Goldstone 自由度中三个成为 $W^\\pm,Z$ 的纵向极化分量，一个成为物理 Higgs 标量；光子方向保持无质量。",
+      "C. 对称性破缺产生三个物理 Higgs 粒子和一个无质量标量。",
+      "D. 破缺后 $SU(2)_L$ 与 $U(1)_Y$ 仍都作为规范对称性保留。"
+    ],
+    "answer": "B",
+    "hint": "一个复 $SU(2)$ 双列有四个实自由度；三个 Goldstone 被 $W^\\pm,Z$ 吃掉。",
+    "explanation": "复 Higgs 双列 $\\Phi$ 含 4 个实自由度：对称性完全保持时它们构成两个复标量（4 个标量）。势能在非零真空 $\\langle\\Phi\\rangle=(0,v/\\sqrt2)$ 处破缺 $SU(2)_L\\times U(1)_Y$ 到 $U(1)_{\\rm em}$，破缺生成元数 $4-1=3$，产生 3 个 Goldstone 模；规范场的 Higgs 机制把它们转成 $W^\\pm,Z$ 的纵向极化（吃 Goldstone），因此粒子谱中只剩一个物理中性 Higgs 标量 $h$，质量 $m_H=\\sqrt{2\\lambda}v$，不是由对称性固定。第四维（正交于破缺生成元与真空的 $U(1)$ 方向）对应未破缺的光子，保持无质量。$W$ 的质量为 $gv/2$，$Z$ 为 $\\sqrt{g^2+g'^2}\\,v/2$。A、C 与 Goldstone 定理/Higgs 机制矛盾；D 错，残余是 $U(1)_{\\rm em}$，不是原来的两个群。"
+  },
+  {
+    "id": "physics/particle-physics/electroweak#2",
+    "node": "physics/particle-physics/electroweak",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "取 $\\sin^2\\theta_W=0.23122$（$\\overline{\\rm MS}$ 值，约在 $M_Z$ 标度）与 $e=0.3123$（树级），由 $e=g\\sin\\theta_W=g'\\cos\\theta_W$ 求 $g$ 与 $g'$。",
+    "options": [],
+    "answer": "$g\\simeq0.650$，$g'\\simeq0.356$。",
+    "hint": "$\\sin\\theta_W=\\sqrt{0.23122}\\simeq0.481$，$\\cos\\theta_W=\\sqrt{1-0.23122}\\simeq0.877$。",
+    "explanation": "树级关系为\n$$e=g\\sin\\theta_W=g'\\cos\\theta_W,\\qquad\ng=\\frac{e}{\\sin\\theta_W},\\quad\ng'=\\frac{e}{\\cos\\theta_W}.$$\n由 $\\sin^2\\theta_W=0.23122$ 得\n$$\\sin\\theta_W\\simeq0.48085,\\qquad\n\\cos\\theta_W\\simeq\\sqrt{0.76878}\\simeq0.87680.$$\n代入 $e=0.3123$：\n$$g\\simeq\\frac{0.3123}{0.48085}\\simeq0.6494,$$\n$$g'\\simeq\\frac{0.3123}{0.87680}\\simeq0.3562.$$\n作为校验，$M_W=gv/2\\simeq0.6494\\times246.22/2\\simeq79.9\\,\\mathrm{GeV}$；实验值 $80.38\\,\\mathrm{GeV}$，差异主要来自辐射修正以及上述 $\\sin^2\\theta_W$ 取自 $\\overline{\\rm MS}$ 而非 on-shell 定义。$e$ 本身也随能标跑动；在树级练习中这些数值匹配良好。$g'$ 不是电磁耦合，QED 的 $e$ 是 Higgs 机制后保留的 $U(1)_{\\rm em}$ 有效耦合。"
+  },
+  {
+    "id": "physics/particle-physics/electroweak#3",
+    "node": "physics/particle-physics/electroweak",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 $W^\\pm$ 与 $Z$ 玻色子对轻子（或夸克）的手征耦合，下列说法正确的是？",
+    "options": [
+      "A. $W^\\pm$ 带电流只耦合右手征费米子；$Z$ 只耦合左手征费米子。",
+      "B. $W^\\pm$ 的带电流是纯左手征（对通常的左手双列与右手单态，右手单态不参与 SU(2)$_L$）；$Z$ 的中性流两边都有，耦合 $g_L=T_3-Q\\sin^2\\theta_W$、$g_R=-Q\\sin^2\\theta_W$（以 $I_3$ 与 $Q$ 计），因 $T_3$ 与 $Q$ 不同而手征不对称。",
+      "C. $Z$ 只与右手征费米子耦合，且各代耦合完全相等；$W$ 与光子一样不改变味。",
+      "D. 中性流可改变夸克味（$s\\to d Z$ 树级存在），因此 $Z$ 的味改变中性与带电弱流同阶。"
+    ],
+    "answer": "B",
+    "hint": "$W$ 是 $SU(2)_L$ 的升降算符，只作用在左手双列内部；$Z$ 是 $T_3$ 与 $Y$ 的混合，左、右手的 $T_3$ 不同。",
+    "explanation": "弱带电流 $J^\\pm$ 由 $SU(2)_L$ 生成，只连接同一双列中的上下分量，例如 $W^\\pm$ 与左手 $(u_L,d_L)$、$(\\nu_L,e_L)$；右手单态不携带 $SU(2)_L$ 电荷，故不参与（中微子若只有左手则其右手中微子不存在）。中性流由 $Z=\\cos\\theta_W W^3-\\sin\\theta_W B$ 给出，其费米子耦合\n$$\\mathcal L\\supset\\frac{g}{\\cos\\theta_W}Z_\\mu\\left[\\bar f\\gamma^\\mu(g_V^f-g_A^f\\gamma^5)f\\right],$$\n其中 $g_L=T_3-Q\\sin^2\\theta_W$、$g_R=-Q\\sin^2\\theta_W$ 为习惯的 $Z$ 顶点因子（去掉整体 $g/\\cos\\theta_W$），$g_{V,A}$ 与 $g_{L,R}$ 可换算。由于 $T_3$ 只在左手非零，中性流是手征不对称的，但不像 $W$ 那样纯 V−A。$Z$ 与光子一样在树级味守恒；味改变中性流由圈级 GIM 机制压低（例如 $K$ 物理）；标准模型中 $Z$ 不改变寻常轻子的味。A、C 错在手征分配；D 给 $s\\to dZ$ 树级，但标准模型树级不存在（且 GIM 压制），表述也过强。"
+  },
+  {
+    "id": "physics/particle-physics/electroweak#4",
+    "node": "physics/particle-physics/electroweak",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 on-shell 定义 $\\sin^2\\theta_W\\equiv1-M_W^2/M_Z^2$ 与实验值 $M_W=80.377\\,\\mathrm{GeV}$、$M_Z=91.1876\\,\\mathrm{GeV}$ 计算 $\\sin^2\\theta_W$，并给出 $\\cos\\theta_W$。",
+    "options": [],
+    "answer": "$\\sin^2\\theta_W\\simeq0.2231$，$\\cos\\theta_W\\simeq0.8814$。",
+    "hint": "先算 $M_W^2$ 与 $M_Z^2$（分别约 $6460.5$ 与 $8315.2\\,\\mathrm{GeV}^2$）。",
+    "explanation": "按定义\n$$\\sin^2\\theta_W=1-\\frac{M_W^2}{M_Z^2}.$$\n数值：\n$$M_W^2=80.377^2\\simeq6460.46\\,\\mathrm{GeV}^2,$$\n$$M_Z^2=91.1876^2\\simeq8315.18\\,\\mathrm{GeV}^2,$$\n$$\\frac{M_W^2}{M_Z^2}\\simeq0.77695,$$\n所以\n$$\\sin^2\\theta_W\\simeq1-0.77695=0.22305,$$\n$$\\cos\\theta_W=\\sqrt{1-\\sin^2\\theta_W}\\simeq\\sqrt{0.77695}\\simeq0.88145.$$\n这一定义与 $\\overline{\\rm MS}$ 定义的 $\\sin^2\\hat\\theta_W(M_Z)\\simeq0.23122$ 不同，差异来自辐射修正以及不同重整化方案；因此比较不同“$\\sin^2\\theta_W$”时必须注意方案和能标。经典关系 $M_W=M_Z\\cos\\theta_W$ 在树级成立，含辐射修正时改为 $\\cos\\theta_W$ 定义出的关系并包含 $\\Delta r$ 等修正。由 on-shell 值也可得 $g=e/\\sin\\theta_W$ 等，但需选用一致的方案。"
+  },
+  {
+    "id": "physics/particle-physics/electroweak#5",
+    "node": "physics/particle-physics/electroweak",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "Higgs 场给 $W^\\pm$ 与 $Z$ 质量后，为什么光子仍然无质量？电弱对称性破缺到底是怎样“选择”了电磁 $U(1)$？",
+    "options": [],
+    "answer": "真空保留 $Q=T_3+Y$ 的 $U(1)$ 子群：$Q\\Phi_0=0$；相应的规范玻色子组合 $A\\propto g'W^3+gB$ 无质量，其余三个生成元破缺并给出 $W^\\pm$、$Z$ 质量。",
+    "hint": "看未破缺的线性组合 $Q=T_3+Y$ 是否湮灭真空：$\\Phi_0$ 是 $T_3=-1/2$、$Y=1/2$（或约定 $Y=+1/2$）的态，故 $Q\\Phi_0=0$；规范场组合 $A\\propto g'W^3+gB$ 保持质量为零。",
+    "explanation": "Higgs 双列真空取在 $\\Phi=(0,v/\\sqrt2)$，它是 $T_3=-1/2$、$Y=+1/2$（若约定 $Q=T_3+Y$）的本征态。四个生成元对真空的作用中，带 $Q$ 的 $U(1)_{\\rm em}$ 方向使 $Q\\Phi_0=0$，即真空在该方向仍不变；另外三个方向 $T_1,T_2$ 与 $T_3-Y$ 把真空移到不同态，是破缺生成元，产生三个 Goldstone/纵向 $W^\\pm,Z$。规范场的质量矩阵来自\n$$|D_\\mu\\Phi|^2,\\qquad\nD_\\mu=\\partial_\\mu-ig W_\\mu^aT^a-ig'B_\\mu Y.$$\n在真空展开后，$W^3$ 与 $B$ 有非对角质量矩阵，其一个本征值正比于 $g^2+g'^2$（$Z$），另一个本征值为零；零质量本征向量为 $A\\propto g'W^3+gB$，其对应耦合常数 $e=gg'/\\sqrt{g^2+g'^2}$，且 $e=g\\sin\\theta_W=g'\\cos\\theta_W$。因为该零模就是 $U(1)_{\\rm em}$ 的规范场，它保持无质量；若取不同真空，通常只是整体 $SU(2)$ 转动，物理上等价于选择哪个方向为守恒的 $U(1)$。关键不是“对称性破缺自动给所有规范场质量”，而是残余的精确 $U(1)$ 保证光子零质量并使其长程电磁作用。电弱对称破缺把 $W,Z$ 变为短程，保留了 QED 的规范不变性。"
+  },
+  {
+    "id": "physics/particle-physics/qcd#1",
+    "node": "physics/particle-physics/qcd",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 QCD 的渐近自由与色禁闭，下列说法正确的是？",
+    "options": [
+      "A. 色荷在短距离增强，因此高能硬散射中的耦合变大；强子因此在低能分解为自由夸克。",
+      "B. 在 SU(3) 杨–米尔斯理论中，有效耦合随能标升高而减小（$\\beta(g)<0$，$N_f\\le16$）；这来自非阿贝尔自相互作用；低能大耦合导致色禁闭。",
+      "C. 渐近自由意味着在任意低能标下都可以用微扰 QCD 计算夸克散射。",
+      "D. 胶子不带色荷，因此 QCD 的 $\\beta$ 函数与 QED 相同，耦合随能标升高而增大。"
+    ],
+    "answer": "B",
+    "hint": "$\\beta_0=11-\\frac23N_f>0$（$N_f=6$ 时 $\\beta_0=7$），故 $\\beta(g)=-\\beta_0 g^3/(16\\pi^2)+\\cdots$，$g$ 随能标增大而减小。",
+    "explanation": "QCD 的 $\\beta$ 函数在单圈为\n$$\\beta(g)=\\mu\\frac{dg}{d\\mu}\n=-\\frac{g^3}{(4\\pi)^2}\\left(11-\\frac{2N_f}{3}\\right)+\\cdots.$$\n胶子自相互作用给出负贡献，夸克味循环给出正贡献；对 $N_f=6$ 括号为 $7>0$，故 $\\beta(g)<0$（这里 $\\beta<0$ 表示随 $\\mu$ 增大耦合减小）。因 $g$ 小，高能短距离可作微扰展开，1990 年代深度非弹性散射的标度破缺、$e^+e^-$ 喷注与 $Z$ 衰变宽度的测量都支持渐近自由。低能 $\\alpha_s\\sim0.3$ 乃至更大，单圈微扰失效，非微扰效应导致色单态强子而非自由夸克；格点 QCD 和有效场论描述这一区域。$\\beta_0>0$ 还带来量纲嬗变 $\\Lambda_{\\rm QCD}\\sim\\mu e^{-1/(2b_0\\alpha_s(\\mu))}$，即使经典 QCD 无质量参数也能产生强子质量标度。A、C、D 与定义相反；$N_f=6$ 时 $11-2N_f/3=7>0$；胶子当然带色荷（在伴随表示）。"
+  },
+  {
+    "id": "physics/particle-physics/qcd#2",
+    "node": "physics/particle-physics/qcd",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在单圈近似，设 $\\alpha_s(M_Z)=0.1180$、$n_f=5$、$M_Z=91.1876\\,\\mathrm{GeV}$，用\n$$\\alpha_s(Q^2)=\\frac{\\alpha_s(M_Z^2)}{1-\\dfrac{\\alpha_s(M_Z^2)\\beta_0}{4\\pi}\\ln\\dfrac{M_Z^2}{Q^2}},\\qquad \\beta_0=11-\\frac{2n_f}{3}$$\n求 $\\alpha_s(10\\,\\mathrm{GeV})$。",
+    "options": [],
+    "answer": "$\\alpha_s(10\\,\\mathrm{GeV})\\simeq0.173$。",
+    "hint": "$n_f=5$ 时 $\\beta_0=23/3$；$\\ln(M_Z^2/Q^2)=2\\ln(9.11876)\\simeq4.420$，在 $Q=10\\,\\mathrm{GeV}$ 处对数是正的（低于 $M_Z$ 时 $\\alpha_s$ 变大）。",
+    "explanation": "$\\beta_0=11-\\frac{2\\times5}{3}=\\frac{23}{3}\\simeq7.6667$。由 $M_Z/Q=9.11876$，\n$$\\ln\\frac{M_Z^2}{Q^2}=2\\ln 9.11876\\simeq2\\times2.2102=4.4204.$$\n计算\n$$\\frac{\\alpha_s(M_Z)\\beta_0}{4\\pi}\n=\\frac{0.1180\\times7.6667}{12.5664}\n\\simeq0.07199,$$\n$$\\frac{\\alpha_s(M_Z)\\beta_0}{4\\pi}\\ln\\frac{M_Z^2}{Q^2}\n\\simeq0.07199\\times4.4204\\simeq0.3182.$$\n注意 $Q<M_Z$，公式分母为 $1-0.3182=0.6818$：\n$$\\alpha_s(10\\,\\mathrm{GeV})\n\\simeq\\frac{0.1180}{0.6818}\\simeq0.1731.$$\n所以下跑到 $10\\,\\mathrm{GeV}$ 时耦合增大。这里取 $n_f=5$ 是近似（$b$ 夸克阈值约 $4.2\\,\\mathrm{GeV}$，$t$ 约 $173\\,\\mathrm{GeV}$，在 $10\\,\\mathrm{GeV}$ 与 $M_Z$ 之间 $n_f=5$ 合适）；更高圈、阈值匹配与 $\\alpha_s(M_Z)$ 的中心值会改变末位。"
+  },
+  {
+    "id": "physics/particle-physics/qcd#3",
+    "node": "physics/particle-physics/qcd",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "为什么质子的质量约 $938\\,\\mathrm{MeV}$，而其中两个上夸克和一个下夸克的 Higgs 质量来源只占约 $1\\%$？",
+    "options": [
+      "A. 质子质量主要来自三个价夸克的裸质量；胶子无质量故不贡献。",
+      "B. 手征对称性自发破缺与 QCD 标度 $\\Lambda_{\\rm QCD}$ 产生约 $O(100\\,\\mathrm{MeV})$ 的动力学质量，质子质量的大部分来自胶子动能、胶子凝聚与手征凝聚的 trace anomaly 贡献；轻夸克的 Higgs 质量只有几 MeV。",
+      "C. 质子质量全部来自 $W/Z$ 玻色子的圈图。",
+      "D. 因为质子是基本粒子，没有内部结构，不能谈价夸克贡献。"
+    ],
+    "answer": "B",
+    "hint": "在 $m_u=m_d=0$ 的手征极限，QCD 仍有 $\\Lambda_{\\rm QCD}$ 标度，质子和 $\\rho$ 介子仍可有约几百 MeV 质量；轻夸克流质量 $m_u\\simeq2.2\\,\\mathrm{MeV}$、$m_d\\simeq4.7\\,\\mathrm{MeV}$，只占小部分。",
+    "explanation": "QCD 的手征对称性自发破缺使夸克获得动力学（组分）质量，并产生赝 Goldstone $\\pi$ 介子；禁闭把无色荷的夸克、胶子束缚成强子。质子质量可写为 $m_p=\\sum_q m_q\\langle p|\\bar q q|p\\rangle+\\langle p|-\\frac{9}{8\\pi}\\alpha_s\\mathbf{E}^a\\cdot\\mathbf{E}^a|p\\rangle+\\cdots$，其中迹反常/胶子凝聚项贡献占主导。即使在 $m_u=m_d=m_s=0$ 的手征极限，$m_p$ 仍约为 $0.9\\,\\mathrm{GeV}$（格点 QCD 支持），所以大部分质量是动力学的、由 $\\Lambda_{\\rm QCD}$ 设定，而非 Higgs 直接给“重量”。轻夸克的 Higgs 质量 $m_u\\simeq2.2\\,\\mathrm{MeV}$、$m_d\\simeq4.7\\,\\mathrm{MeV}$，合计约 $9\\,\\mathrm{MeV}$，不到质子质量 1%；重夸克/重子中流质量占比可较大。A 把价夸克“裸质量”与组分质量混淆，且胶子的动能/相互作用贡献不可忽略；C、D 显然错误。"
+  },
+  {
+    "id": "physics/particle-physics/qcd#4",
+    "node": "physics/particle-physics/qcd",
+    "difficulty": 4,
+    "type": "short",
+    "question": "在手征极限 $m_q\\to0$ 下，QCD 的手征对称性是什么？它的自发破缺给出哪些 Goldstone 粒子、凝聚哪一算符？写出 Gell-Mann–Oakes–Renner（GMOR）关系并解释夸克质量对 $\\pi$ 质量的贡献。",
+    "options": [],
+    "answer": "经典手征 $SU(N_f)_L\\times SU(N_f)_R$（$U(1)_A$ 被反常破坏）自发破缺为 $SU(N_f)_V$，凝聚 $\\langle\\bar q q\\rangle\\neq0$，产生 $N_f^2-1$ 个 Goldstone 玻色子（$N_f=2$ 时为三个 $\\pi$）；GMOR：$m_\\pi^2f_\\pi^2=-(m_u+m_d)\\langle\\bar q q\\rangle$，故 $\\pi$ 是 $m_\\pi\\propto\\sqrt{m_q}$ 的赝 Goldstone。",
+    "hint": "经典手征 $U(N_f)_L\\times U(N_f)_R$（其中 $U(1)_A$ 被反常破坏）；$\\langle\\bar q q\\rangle\\neq0$ 破缺到 $SU(N_f)_V$；对 $N_f=2$ 产生三个 $\\pi$，对 $N_f=3$ 产生八重态；$m_\\pi^2 f_\\pi^2\\simeq-(m_u+m_d)\\langle\\bar q q\\rangle$（每味凝聚为负，取绝对值）；$\\pi$ 因夸克质量而成为赝 Goldstone。",
+    "explanation": "QCD 的手征对称性可先看 $N_f=2$ 的 $u,d$：在 $m_u=m_d=0$ 时，左手 $q_L$ 和右手 $q_R$ 可独立进行 $SU(2)$ 旋转，经典拉氏量\n$$\\mathcal L_{\\rm QCD}^{(m=0)}\\supset\\bar q_L i\\slashed D q_L+\\bar q_R i\\slashed D q_R$$\n具有 $SU(2)_L\\times SU(2)_R$；完整 $U(2)_L\\times U(2)_R$ 中的 $U(1)_A$ 被轴矢反常破坏（$\\eta'$ 不成为 Goldstone）。一般 $N_f$ 时为 $SU(N_f)_L\\times SU(N_f)_R$。强相互作用真空具有手征凝聚\n$$\\langle\\bar q_L q_R\\rangle=\\langle\\bar q q\\rangle\\neq0$$\n（$\\langle\\bar q q\\rangle<0$，大小约 $-(250\\,\\mathrm{MeV})^3$ 量级，具体方案依赖），它把对称性破缺到矢量 $SU(N_f)_V$，真空只在对角（同味）变换下不变。Goldstone 定理给出 $N_f^2-1$ 个无质量玻色子：$N_f=2$ 对应 $\\pi^\\pm,\\pi^0$，$N_f=3$ 的八重态还包括 $K,\\eta$（$\\eta'$ 因反常而重）。在 QCD 尺度动力学费米子获得组分质量，但这是对称破缺的体现，不是流质量。实际 $u,d$ 质量虽小却非零，显式破坏手征对称性，Goldstone 获得小质量；手征微扰论领先阶 GMOR 关系为\n$$m_\\pi^2 f_\\pi^2=-(m_u+m_d)\\langle\\bar q q\\rangle$$\n（每味 $\\langle\\bar q q\\rangle$ 为负，$f_\\pi\\simeq92\\,\\mathrm{MeV}$ 在常见约定下；有的约定把 $f_\\pi$ 取 $130\\,\\mathrm{MeV}$，差 $\\sqrt2$）。这解释了为何 $m_\\pi\\simeq135\\,\\mathrm{MeV}$ 远小于 $m_\\rho\\simeq775\\,\\mathrm{MeV}$ 且 $\\propto\\sqrt{m_q}$：$\\pi$ 是赝 Goldstone，不是普通夸克反夸克束缚态的简单质量相加。精确手征极限下 $m_\\pi\\to0$，而 $\\rho,N$ 仍保持强子尺度。"
+  },
+  {
+    "id": "physics/particle-physics/qcd#5",
+    "node": "physics/particle-physics/qcd",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "QCD 拉氏量一般允许 $\\theta$ 项 $\\theta\\frac{g_s^2}{32\\pi^2}G^a_{\\mu\\nu}\\tilde G^{a\\mu\\nu}$，它破坏 P 与 T（CP）。为什么这被称为“强 CP 问题”？有哪些可能的解决方向，轴子解的核心思想是什么？",
+    "options": [],
+    "answer": "$G\\tilde G$ 是全导数，但瞬子/$\\theta$ 真空使其物理化，诱导中子电偶极矩；实验要求 $|\\bar\\theta|\\lesssim10^{-10}$，而理论自然预期 $O(1)$，此即强 CP 问题。Peccei–Quinn 动力学把 $\\theta$ 变成轴子场的真空期望，势能在 $\\bar\\theta_{\\rm eff}=0$ 取最小；轴子为赝 Goldstone，可作暗物质候选。",
+    "hint": "该全导数不影响微扰但改变非微扰真空/瞬子，贡献中子等粒子的电偶极矩；实验限制 $|\\theta|\\lesssim10^{-10}$，远小于自然预期的 $O(1)$；Peccei–Quinn 动力学松弛给出轴子。",
+    "explanation": "$\\tilde G^{\\mu\\nu}=\\frac12\\epsilon^{\\mu\\nu\\rho\\sigma}G_{\\rho\\sigma}$，$G\\tilde G$ 是赝标量。它对作用量的积分是拓扑荷的全导数，在固定拓扑扇区像 $\\theta$ 角；但不同瞬子扇区之间由 $\\theta$ 物理地加权，等价于强相互作用中一个 CP 破坏的相位。有效 $\\theta$ 还包含弱 CP 相位的贡献：$\\bar\\theta=\\theta+\\arg\\det M_q$。核子内的由此产生的 CP 破坏算符（如色电偶极矩）会诱导中子电偶极矩\n$$d_n\\sim \\frac{m_q}{\\Lambda_{\\rm QCD}^2}\\,\\bar\\theta\n\\sim(10^{-16}\\,\\bar\\theta)\\,e\\cdot\\mathrm{cm}$$\n量级（具体系数依赖强子矩阵元；可给 $d_n\\lesssim10^{-26}\\,e\\cdot\\mathrm{cm}$ 的测量限）。当前实验 $|d_n|<1.8\\times10^{-26}\\,e\\cdot\\mathrm{cm}$（90% C.L.，不同实验/统计给不同），给出 $|\\bar\\theta|\\lesssim10^{-10}$。为何这么小？标准模型不解释，即强 CP 问题。可能的方向：某个夸克质量为零（已被格点排除）；在高能标 CP 破坏使 $\\theta=0$，通过机制保持；或动力学松弛。Peccei–Quinn 机制：引入整体 $U(1)_{\\rm PQ}$，它与 QCD 轴矢流有反常，使 $\\theta$ 变成一个动力学场 $a/f_a$（轴子），势能 $V(\\theta+a/f_a)$ 的最小在 $\\bar\\theta_{\\rm eff}=0$，从而动力学上消除 CP 破坏；轴子成为赝 Goldstone，质量 $m_a\\sim f_\\pi m_\\pi/f_a$（对类 QCD 轴子，量级 $\\sim10^{-5}\\,\\mathrm{eV}\\cdot(10^{11}\\,\\mathrm{GeV}/f_a)$），与光子有 $g_{a\\gamma\\gamma}\\propto1/f_a$ 的耦合，是暗物质候选。轴子尚未被发现，其他可能包括 $\\theta=0$ 作为 UV 理论的选择（自然性较差）或不同镜世界等。"
+  },
+  {
+    "id": "physics/particle-physics/beyond-standard-model#1",
+    "node": "physics/particle-physics/beyond-standard-model",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "中微子振荡实验（太阳、大气、反应堆、加速器）对粒子物理最重要的意义是？",
+    "options": [
+      "A. 证明中微子无质量但具有味混合，混合来自真空折射。",
+      "B. 振荡要求至少两种质量本征态有不同的质量平方，因此中微子有质量，最小标准模型必须扩展；振荡本身不能判断质量是 Dirac 还是 Majorana，也不能给出绝对质量标度。",
+      "C. 证明三种中微子质量完全相等，因此不需要新物理。",
+      "D. 证明轻子数严格守恒、中微子只能是 Majorana 粒子。"
+    ],
+    "answer": "B",
+    "hint": "两味情形 $P_{\\nu_e\\to\\nu_\\mu}=\\sin^22\\theta\\sin^2(\\Delta m^2L/(4E))$；非零振荡要求 $\\Delta m^2\\neq0$；振幅只给混合角。",
+    "explanation": "在真空中，味道本征态是质量本征态的叠加：\n$$|\\nu_\\alpha\\rangle=\\sum_i U_{\\alpha i}^*|\\nu_i\\rangle,$$\n传播后\n$$P_{\\nu_\\alpha\\to\\nu_\\beta}\n=\\left|\\sum_i U_{\\alpha i}U_{\\beta i}^* e^{-im_i^2L/(2E)}\\right|^2.$$\n若所有 $m_i$ 相等，各相位相同、$U$ 的幺正性使振幅为 $\\delta_{\\alpha\\beta}$，不可能出现味道转换。故振荡要求质量平方差非零；太阳 $\\Delta m^2_{21}\\simeq7.5\\times10^{-5}\\,\\mathrm{eV}^2$、大气 $\\simeq2.5\\times10^{-3}\\,\\mathrm{eV}^2$ 量级，振荡只测 $\\Delta m^2$、混合角，不测量绝对质量（KATRIN 直接端点给出 $\\sum m_i\\lesssim\\mathrm{eV}$ 以下；宇宙学给出更强的总和限制，但依赖模型）。最小标准模型无 $\\nu_R$ 时没有可重整 Dirac 中微子质量项，因此至少需新物理（右手中微子、Weinberg 算符等）；质量可为 Dirac 或 Majorana。C、D 与振荡及轻子数现状矛盾。"
+  },
+  {
+    "id": "physics/particle-physics/beyond-standard-model#2",
+    "node": "physics/particle-physics/beyond-standard-model",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 type-I seesaw 中，轻中微子质量 $m_\\nu\\simeq m_D^2/M_R$（单代、$M_R\\gg m_D$）。若 $m_D=100\\,\\mathrm{GeV}$、$M_R=1\\times10^{14}\\,\\mathrm{GeV}$，求 $m_\\nu$（以 eV 表示）并计算对应的无量纲 Yukawa 耦合 $y_\\nu=\\sqrt2\\,m_D/v$（取 $v=246.22\\,\\mathrm{GeV}$）。",
+    "options": [],
+    "answer": "$m_\\nu\\simeq0.10\\,\\mathrm{eV}$，$y_\\nu\\simeq0.57$（用 $m_D=100\\,\\mathrm{GeV}$ 作树级）；重中微子 $M_R=10^{14}\\,\\mathrm{GeV}$ 与 $m_D$ 的层级自然给出很小的轻中微子质量。",
+    "hint": "$m_D=100\\,\\mathrm{GeV}=10^2\\,\\mathrm{GeV}$，$m_D^2/M_R=10^4/10^{14}=10^{-10}\\,\\mathrm{GeV}$，再乘 $10^9\\,\\mathrm{eV/GeV}$。",
+    "explanation": "type-I seesaw 在单代、$M_R\\gg m_D$ 时，质量矩阵\n$$\\mathcal M_\\nu=\\begin{pmatrix}0&m_D\\\\m_D&M_R\\end{pmatrix}$$\n有本征值 $M_R$（重 Majorana）与 $-m_D^2/M_R$（轻本征态，可吸收符号）。代入\n$$m_\\nu\\simeq\\frac{(100\\,\\mathrm{GeV})^2}{10^{14}\\,\\mathrm{GeV}}\n=10^{-10}\\,\\mathrm{GeV}\n=0.10\\,\\mathrm{eV}.$$\n无量纲 Yukawa：\n$$y_\\nu=\\frac{\\sqrt2\\,m_D}{v}\n\\simeq\\frac{1.4142\\times100}{246.22}\n\\simeq0.574.$$\n所以 $O(0.1)$ 的 Yukawa 与 $10^{14}\\,\\mathrm{GeV}$ 的重质量标度可以自然解释 $0.1\\,\\mathrm{eV}$ 的轻中微子：因为 $m_\\nu\\simeq y_\\nu^2v^2/M_R$，大的 $M_R$ 被 $y_\\nu$ 的平方补充；$M_R$ 比 $m_D$ 大 12 个数量级，体现 seesaw 的层级。$M_R$ 也可更低（$10^9$–$10^{15}\\,\\mathrm{GeV}$ 的轻子生成窗口）；$y_\\nu$ 依赖参数化，单代模型不能拟合全部振荡数据。此数值只作量级说明。"
+  },
+  {
+    "id": "physics/particle-physics/beyond-standard-model#3",
+    "node": "physics/particle-physics/beyond-standard-model",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项不是暗物质存在的主要观测证据？",
+    "options": [
+      "A. 星系旋转曲线在可见物质外区近似平坦；",
+      "B. 星系团中的引力透镜质量图与弱透镜、X 射线气体质量比较；",
+      "C. 宇宙微波背景角功率谱的声学峰高度、重子声学振荡与结构增长；",
+      "D. 太阳中微子从电子中微子转变为其他味道的中微子。"
+    ],
+    "answer": "D",
+    "hint": "中微子振荡是粒子物理的质量/混合现象，与宇宙学暗物质丰度无直接关系。",
+    "explanation": "暗物质的主要证据来自其引力效应：星系旋转曲线、星系团维里质量/透镜/X 射线气体、CMB 声学峰（重子与暗物质的比例）、大尺度结构、重子声学振荡、引力透镜等。CMB 的第三峰高度（以及相对奇偶峰）确定重子密度不能解释全部物质密度；结构增长要求非重子冷暗物质（热暗物质如轻中微子会自由流动、抹平小尺度结构，不能作为主要成分）。中微子振荡 （D） 证明中微子有质量、味混合，但无法提供暗物质的主导份额；中微子只占暗物质中很小一部分（宇宙学给 $\\sum m_\\nu\\lesssim0.1\\,\\mathrm{eV}$ 量级约束，具体依数据）。暗物质可能是 WIMP、轴子、FIMP、原初黑洞等，引力证据本身不直接指定其微观性质；但 D 不是暗物质观测证据。"
+  },
+  {
+    "id": "physics/particle-physics/beyond-standard-model#4",
+    "node": "physics/particle-physics/beyond-standard-model",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对热退耦的 WIMP 暗物质，常用近似关系\n$$Ω_χh^2\\simeq0.12\\times\\frac{3\\times10^{-26}\\,\\mathrm{cm^3\\,s^{-1}}}{\\langle\\sigma v\\rangle}.$$\n若某个 WIMP 模型的低能湮灭截面比典型值 $3\\times10^{-26}\\,\\mathrm{cm^3\\,s^{-1}}$ 小 10 倍，且仍采用标准热宇宙学，估算 $Ω_χh^2$ 并说明后果。",
+    "options": [],
+    "answer": "$Ω_χh^2\\simeq1.2$，约为观测暗物质密度 $Ω_{\\rm DM}h^2\\simeq0.12$ 的 10 倍，会过闭宇宙；要保留该模型需非标准宇宙学（如晚期熵产、非热产生、色禁闭效应等）或额外粒子/相互作用改变退耦。",
+    "hint": "截面越小，湮灭越早退出平衡、冻出时遗迹丰度越高，$Ω\\propto1/\\langle\\sigma v\\rangle$。",
+    "explanation": "热退耦暗物质丰度近似反比于湮灭截面：\n$$Ω_χh^2\\simeq0.12\\left(\\frac{3\\times10^{-26}\\,\\mathrm{cm^3\\,s^{-1}}}{\\langle\\sigma v\\rangle}\\right).$$\n若 $\\langle\\sigma v\\rangle=3\\times10^{-27}\\,\\mathrm{cm^3\\,s^{-1}}$（小 10 倍）：\n$$Ω_χh^2\\simeq0.12\\times10=1.2.$$\n这比观测的非相对论性暗物质密度 $Ω_{\\rm DM}h^2\\simeq0.12$ 大一个数量级；若没有其他过程，早期宇宙会过闭并早已坍缩。标准热退耦模型因此把弱相互作用量级截面（“WIMP 奇迹”：$\\langle\\sigma v\\rangle\\sim10^{-26}\\,\\mathrm{cm^3\\,s^{-1}}$）作为自然目标——该值大致由电弱相互作用给出。注意上述公式是简化标度，真实丰度还依赖质量、自旋、共振/共湮灭、Sommerfeld 增强、有效自由度 $g_*$ 和截面速度依赖；$s$ 波近似给出 $\\Omega\\propto1/\\langle\\sigma v\\rangle$，但 $p$ 波、末态粒子的参数依赖会改变。模型给出 $Ωh^2=1.2$ 作为热遗迹不一致，但可通过非标准宇宙学（低再加热温度、晚期熵注入、早期物质主导等）稀释，或换成非热产生机制。"
+  },
+  {
+    "id": "physics/particle-physics/beyond-standard-model#5",
+    "node": "physics/particle-physics/beyond-standard-model",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "什么是标准模型的“规范层级问题”（自然性问题）？请用 Higgs 质量平方的量子修正说明它为何是问题，并概述至少两种应对思路。",
+    "options": [],
+    "answer": "$m_H^2=m_{H,0}^2+\\delta m_H^2$，$\\delta m_H^2\\sim\\frac{1}{16\\pi^2}(y_t^2,\\lambda,g^2)\\Lambda^2$，二次发散；若 $\\Lambda\\gg1\\,\\mathrm{TeV}$，要得到 $125\\,\\mathrm{GeV}$ 需极大微调；超对称、复合 Higgs、额外维等可改变该结构。",
+    "hint": "把 Higgs 看成基本标量，圈图对质量平方有二次敏感；但 $m_H^2$ 在标准模型中不是受对称性保护的（规范对称性不保护它；手征对称性保护费米子质量，从而无二次修正），因此高能新物理会“拉高”$m_H$。",
+    "explanation": "Higgs 势写为 $V(\\Phi)=-\\mu^2|\\Phi|^2+\\lambda|\\Phi|^4$，$m_H^2=2\\mu^2=2\\lambda v^2$。计算 Higgs 自能的单圈修正，贡献来自顶夸克（Yukawa $y_t$）、Higgs 自耦合 $\\lambda$ 以及 $W/Z$ 与超荷规范耦合；其结构是\n$$\\delta m_H^2\\sim\\frac{\\Lambda_{UV}^2}{16\\pi^2}\\left(c_t y_t^2+c_\\lambda\\lambda+c_g g^2+c_{g'}g'^2\\right),$$\n其中各 $c$ 为 $O(1)$ 的系数（顶夸克项为负，规范/标量项为正，具体依规范群、场内容与重整化约定）。关键在于 $\\Lambda_{UV}^2$ 的二次项一般不会自动抵消，标准模型的对称性不保护 $m_H^2$。费米子质量有手征对称性保护（$\\delta m_f\\propto m_f\\ln\\Lambda$），规范玻色子质量有规范对称性保护；Higgs 质量平方没有对应的保护（$m_H^2=0$ 的标度对称性也同时被 $\\lambda$ 的跑动破坏）。若 $\\Lambda\\sim M_{\\rm GUT}\\sim10^{15}$–$10^{16}\\,\\mathrm{GeV}$，按 $\\delta m_H^2\\sim\\Lambda^2/(16\\pi^2)$，要得到 $(125\\,\\mathrm{GeV})^2$ 需要树级参数精确到约 $10^{-28}$ 量级——所谓“微调”。若新物理在 TeV 出现，修正 $\\sim(1\\,\\mathrm{TeV})^2$ 仍需 $\\sim1\\%$ 微调，所以自然性通常预期新物理在 TeV 附近，但 LHC 尚未发现。应对：(1) 超对称：玻色子/费米子伙伴圈图以相反符号抵消二次发散，在 SUSY 破缺标度处留下对数； (2) 复合 Higgs：Higgs 是强动力学产生的赝 Goldstone，二次发散的能标由复合尺度设定，不出现远超 $m_H$ 的 $\\Lambda^2$； (3) 额外维度将 Higgs 局域在膜上、降低有效截断； (4) 放松自然性假设（标准模型 + 大额外维、 landscape/多重宇宙），或接受微调。自然性不是实验上已被证伪的数学矛盾，而是把电弱标度与高能标联系起来的元理论期望；没有新物理，它仍是一个未解问题。"
+  },
+  {
+    "id": "physics/particle-physics/experimental-particles#1",
+    "node": "physics/particle-physics/experimental-particles",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于典型对撞机探测器（径迹室、电磁量能器 ECAL、强子量能器 HCAL、μ 子室）的粒子识别，下列说法正确的是？",
+    "options": [
+      "A. 电子与光子在 ECAL 中都产生电磁簇射，主要靠径迹室中有无带电径迹区分：电子有径迹，光子没有；μ 子能穿透到 μ 子室，中微子几乎不与探测器相互作用。",
+      "B. 光子在径迹室中留下明显电离径迹，μ 子通常在 ECAL 中完全簇射并被吸收。",
+      "C. 中微子在 HCAL 中产生强子簇射，因此可直接测量其四动量。",
+      "D. 一个喷注就是一个稳定的强子，在探测器中表现为一条径迹。"
+    ],
+    "answer": "A",
+    "hint": "带电粒子在磁场中偏转留下径迹；电子/光子在 ECAL 中电磁级联；强子在 HCAL；μ 子穿透力强，中微子只留下缺失横动量/能量。",
+    "explanation": "在典型高能对撞机探测器中：电子和正电子在磁场中留下径迹并在 ECAL 产生电磁簇射；光子是电中性的，不留下径迹，但也在 ECAL 中产生电磁簇射，因此用“ECAL 簇射 + 是否有匹配径迹”区分 $e/\\gamma$。强子（$\\pi^\\pm,K,p$ 等）在 ECAL 少量电离后在 HCAL 产生强子簇射；$\\mu$ 子是轻子，电离损失小、辐射损失相对低，能穿透径迹室、量能器到达外层 μ 子室，留下穿透径迹，被识别为 μ。中微子不参与电磁/强作用，几乎不与探测器作用，只贡献丢失横动量/能量（$p_T^{\\rm miss}$、$E_T^{\\rm miss}$），无法直接重建单个中微子的四动量。喷注是夸克/胶子强子化后产生的一束准直强子、光子和轻子，体现为多条径迹与量能器能量沉积，不是单个稳定强子。A 对；B、C、D 均与探测机制相反。"
+  },
+  {
+    "id": "physics/particle-physics/experimental-particles#2",
+    "node": "physics/particle-physics/experimental-particles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个带电粒子在均匀磁场 $B=3.8\\,\\mathrm T$ 中运动，横向动量 $p_T=20\\,\\mathrm{GeV}$。求其轨迹曲率半径 $R$（用 SI 制换算，取 $0.2998$ 系数）。若在径迹室中测得一段长约 $L=1.0\\,\\mathrm m$ 的圆弧弦，估算其矢高（sagitta）。",
+    "options": [],
+    "answer": "$R\\simeq17.6\\,\\mathrm m$；$s\\simeq L^2/(8R)\\simeq7.1\\times10^{-3}\\,\\mathrm m=7.1\\,\\mathrm{mm}$。",
+    "hint": "$R[\\mathrm m]=p_T[\\mathrm{GeV}]/(0.2998\\,B[\\mathrm T])$；大 $R$ 时圆弧矢高 $s\\simeq L^2/(8R)$，其中 $L$ 是弦长。",
+    "explanation": "洛伦兹力提供向心力：$p_T[\\mathrm{GeV}/c]=0.2998\\,B[\\mathrm T]R[\\mathrm m]$，故\n$$R=\\frac{p_T}{0.2998\\,B}\n=\\frac{20}{0.2998\\times3.8}\n\\simeq\\frac{20}{1.1392}\n\\simeq17.56\\,\\mathrm m.$$\n对半径远大于弦长的圆弧，弦长 $L$ 对应的矢高（弧中点与弦的垂直距离）为\n$$s=R-\\sqrt{R^2-\\left(\\frac L2\\right)^2}\n\\simeq\\frac{L^2}{8R}\n=\\frac{(1.0)^2}{8\\times17.56}\\,\\mathrm m\n\\simeq7.12\\times10^{-3}\\,\\mathrm m\n\\simeq7.1\\,\\mathrm{mm}.$$\n这正是径迹探测器用像素/硅微条实现 $O(10\\text{–}100\\,\\mu\\mathrm m)$ 空间分辨率的原因：高 $p_T$ 径迹几乎直线，偏移仅毫米级。若 $B$ 沿探测器轴，$p_T$ 在横向平面内；若径迹有纵向分量 $p_z$，螺旋线投影到横向平面仍由 $p_T$ 决定回旋半径。$0.2998$ 的来历是 $p[\\mathrm{GeV}/c]=0.2998\\,q\\,B[\\mathrm T]R[\\mathrm m]$。"
+  },
+  {
+    "id": "physics/particle-physics/experimental-particles#3",
+    "node": "physics/particle-physics/experimental-particles",
+    "difficulty": 1,
+    "type": "calc",
+    "question": "某对撞机的积分亮度为 $\\mathcal L_{\\rm int}=100\\,\\mathrm{fb^{-1}}$，某反应的截面为 $\\sigma=100\\,\\mathrm{fb}$。若探测效率与接受度均按 $100\\%$ 计，预期产生多少个事例？",
+    "options": [],
+    "answer": "$N=\\mathcal L_{\\rm int}\\sigma=100\\,\\mathrm{fb^{-1}}\\times100\\,\\mathrm{fb}=1.0\\times10^4$ 个事例。",
+    "hint": "$\\mathrm{fb^{-1}}\\times\\mathrm{fb}=1$，是无量纲的；若有效效率为 $0.5$，则乘以 $0.5$。",
+    "explanation": "事例数\n$$N=\\mathcal L_{\\rm int}\\,\\sigma.$$\n单位换算：$1\\,\\mathrm{fb^{-1}}\\times1\\,\\mathrm{fb}=1$。因此\n$$N=100\\,\\mathrm{fb^{-1}}\\times100\\,\\mathrm{fb}\n=100\\times100=1.0\\times10^4.$$\n所以该过程预期约一万个事例。若探测效率 $\\epsilon$、接受度 $A$ 给定，则 $N_{\\rm obs}=\\epsilon A N$；若只探测到约 8 个符合条件的候选事例，在 $10^4$ 预期下其泊松概率微乎其微，需检查截面估计、本底、信号选择或探测器模拟是否出错。横截面单位关系 $1\\,\\mathrm{b}=10^{-28}\\,\\mathrm{m}^2=10^{-24}\\,\\mathrm{cm}^2$，$1\\,\\mathrm{fb}=10^{-15}\\,\\mathrm b$；对撞机亮度是单位时间内单位面积的事例通量积分，$\\mathcal L_{\\rm int}$ 常用 $\\mathrm{fb^{-1}}$，乘以 $\\sigma$ 得无量纲事例数。"
+  },
+  {
+    "id": "physics/particle-physics/experimental-particles#4",
+    "node": "physics/particle-physics/experimental-particles",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明两个无质量粒子体系的不变质量可写为\n$$M^2=2p_{T1}p_{T2}\\left(\\cosh(\\eta_1-\\eta_2)-\\cos(\\phi_1-\\phi_2)\\right),$$\n其中 $p_T$ 为横向动量，$\\eta$ 为赝快度，$\\phi$ 为方位角。",
+    "options": [],
+    "answer": "把无质量四动量写成 $p^\\mu=(p_T\\cos\\phi,p_T\\sin\\phi,p_T\\sinh\\eta,p_T\\cosh\\eta)$，则 $2p_1\\cdot p_2=2p_{T1}p_{T2}[\\cosh(\\eta_1-\\eta_2)-\\cos(\\phi_1-\\phi_2)]=M^2$。",
+    "hint": "四动量 $p^\\mu=(p_T\\cos\\phi,p_T\\sin\\phi,p_T\\sinh\\eta,p_T\\cosh\\eta)$（度规 $+---$）；用 $M^2=(p_1+p_2)^2=2p_1\\cdot p_2$（无质量）。",
+    "explanation": "无质量粒子 $E=p=|\\mathbf p|$，$p_T=p\\sin\\theta$，$\\eta=\\frac12\\ln\\frac{E+p_z}{E-p_z}$；也可用快度 $y$（无质量时 $y=\\eta$）。四动量\n$$p^\\mu=(p_T\\cos\\phi,\\ p_T\\sin\\phi,\\ p_T\\sinh\\eta,\\ p_T\\cosh\\eta),$$\n因为 $p_T\\sinh\\eta=p_z$、$p_T\\cosh\\eta=E$。采用度规 $(+,-,-,-)$，$p_1\\cdot p_2=E_1E_2-p_{z1}p_{z2}-\\mathbf p_{T1}\\cdot\\mathbf p_{T2}$：\n$$p_1\\cdot p_2=p_{T1}p_{T2}\\left[\\cosh\\eta_1\\cosh\\eta_2-\\sinh\\eta_1\\sinh\\eta_2-\\cos(\\phi_1-\\phi_2)\\right].$$\n利用 $\\cosh\\eta_1\\cosh\\eta_2-\\sinh\\eta_1\\sinh\\eta_2=\\cosh(\\eta_1-\\eta_2)$，得\n$$p_1\\cdot p_2=p_{T1}p_{T2}\\left[\\cosh(\\eta_1-\\eta_2)-\\cos(\\phi_1-\\phi_2)\\right].$$\n无质量粒子 $p_1^2=p_2^2=0$，故\n$$(p_1+p_2)^2=2p_1\\cdot p_2\n=2p_{T1}p_{T2}\\left[\\cosh\\Delta\\eta-\\cos\\Delta\\phi\\right].$$\n这就是强子对撞机上用 $p_T$、$\\eta$、$\\phi$ 重建共振态（$W\\to jj$、$Z\\to ll$、$H\\to\\gamma\\gamma$ 等）运动学的基础。若粒子有质量，额外项为 $m_1^2+m_2^2$ 及纵向动量的修正，不能直接用（除非仍用 $E,p_z$ 写快度 $y$ 与 $m_T$）。$p_T$ 与 $\\eta$ 在实验室里用探测器径迹和量能器粗测即可，因而是对撞机最常用的运动学变量。"
+  },
+  {
+    "id": "physics/particle-physics/experimental-particles#5",
+    "node": "physics/particle-physics/experimental-particles",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "某新物理搜索在未知信号质量处扫描了约 $10^4$ 个近似独立的质量窗口，在最感兴趣处得到局部 $p=3\\times10^{-5}$。若把局部 $p$ 当作全局 $p$ 直接宣布 $4\\sigma$ 发现，会有什么问题？请给出“look-elsewhere”效应的近似计算，并说明何时不应额外施加这一惩罚。",
+    "options": [],
+    "answer": "局部 $p\\approx3\\times10^{-5}$ 对应单侧约 $4\\sigma$；在 $10^4$ 个试验下，$Np\\simeq0.3$，全局 $p\\simeq1-(1-p)^N\\simeq0.26$，远不显著。若搜索区间/质量点由理论预先固定、只看一个窗口，则无 trial factor；若共振质量自由、扫描了许多独立窗口，必须报告全局 $p$（或计入 trial factor）。",
+    "hint": "把 $p_{\\rm local}$ 想成在单个预定窗口偶然出现至少这么极端的概率；有 $N$ 个独立窗口时，至少一个偶然出现的概率为 $1-(1-p_{\\rm local})^N$。",
+    "explanation": "在质量自由、信号质量未知的搜索中，分析会在很宽的质量范围找“最突出的本地涨落”。设共有 $N_{\\rm eff}\\simeq10^4$ 个近似独立窗口，每个窗口偶然得到至少如此极端结果的概率为局部 $p_{\\rm local}$；若各窗口独立，则至少一个窗口出现这样结果的全局概率为\n$$p_{\\rm global}=1-(1-p_{\\rm local})^{N_{\\rm eff}}\n\\simeq1-e^{-N_{\\rm eff}p_{\\rm local}}.$$\n代入 $p_{\\rm local}=3\\times10^{-5}$、$N_{\\rm eff}=10^4$，得 $N_{\\rm eff}p_{\\rm local}=0.3$，\n$$p_{\\rm global}\\simeq1-e^{-0.3}\\simeq0.26.$$\n（若简单取 $p_{\\rm global}\\simeq N_{\\rm eff}p_{\\rm local}=0.3$ 也说明问题；两种写法的差别在于是否把高阶重叠加回。）这不是显著信号，与“$4\\sigma$ 发现”相去甚远。把局部 $p$ 直接报到全局会严重夸大显著性；类似效应见于宇宙学非高斯性、引力波搜索、暗物质直接探测、多重比较等。注意：(1) $N_{\\rm eff}$ 不等于扫描点数，邻近窗口因分辨率和相关性不独立；也可用重采样/伪实验（background-only toys）直接校准全局 $p$；(2) 若被测质量（例如已知粒子质量）由理论事先指定，且搜索只做一次预设检验，不需要 trial factor；若为了“最大化 $p$”而扫描多个窗口、选最好者，就必须计入。报告时应同时给出局部 $p$、全局 $p$、搜索定义和 trial factor 的估计。"
+  }
+]

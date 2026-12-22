@@ -1,0 +1,362 @@
+[
+  {
+    "id": "physics/atomic-physics/early-quantum#1",
+    "node": "physics/atomic-physics/early-quantum",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "用单色光照射金属表面发生光电效应。若保持频率不变而增大光强，下列哪一项正确？",
+    "options": [
+      "A. 遏止电压 $U_s$ 增大，最大初动能增大",
+      "B. 遏止电压 $U_s$ 不变，饱和光电流增大",
+      "C. 遏止电压 $U_s$ 减小，光电子数不变",
+      "D. 只要光强足够大，低于截止频率时也能产生光电子"
+    ],
+    "answer": "B",
+    "hint": "回顾 $eU_s=E_{k,\\max}=h\\nu-W$ 以及光强的物理含义。",
+    "explanation": "由 Einstein 方程 $eU_s=E_{k,\\max}=h\\nu-W$，最大初动能和遏止电压只由入射光频率与金属逸出功决定，与光强无关；光强增大表示单位时间入射的光子数增多，光电子数及饱和光电流随之增大，故 B 正确、A 和 C 错误。当 $\\nu<\\nu_c$ 时单个光子能量小于逸出功，无论光强多大都不能产生光电子，D 错误。"
+  },
+  {
+    "id": "physics/atomic-physics/early-quantum#2",
+    "node": "physics/atomic-physics/early-quantum",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用波长 $\\lambda=500$ nm 的单色光照射逸出功 $W=2.0$ eV 的金属。取 $hc=1240\\ \\mathrm{eV\\cdot nm}$，求遏止电压 $U_s$。",
+    "options": [],
+    "answer": "$U_s\\approx0.48\\ \\mathrm{V}$",
+    "hint": "先算光子能量，再减去逸出功得到最大初动能，最后除以电子电荷。",
+    "explanation": "光子能量 $E=h\\nu=hc/\\lambda=1240/500=2.48$ eV。由光电效应方程 $E=W+E_{k,\\max}$ 得 $E_{k,\\max}=2.48-2.0=0.48$ eV。由 $eU_s=E_{k,\\max}$，遏止电压 $U_s=0.48$ V；数值上它正好等于以 eV 为单位所表示的最大初动能。"
+  },
+  {
+    "id": "physics/atomic-physics/early-quantum#3",
+    "node": "physics/atomic-physics/early-quantum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "波长 $\\lambda=0.100$ nm 的 X 射线与静止自由电子发生 Compton 散射。取 $\\lambda_C=h/(m_ec)=2.426\\times10^{-12}$ m，求散射角 $\\theta=90^\\circ$ 时散射线的波长 $\\lambda'$ 与波长移动 $\\Delta\\lambda$。",
+    "options": [],
+    "answer": "$\\Delta\\lambda\\approx2.43\\times10^{-12}\\ \\mathrm{m}$，$\\lambda'\\approx0.10243\\ \\mathrm{nm}$",
+    "hint": "Compton 公式为 $\\Delta\\lambda=\\lambda_C(1-\\cos\\theta)$。",
+    "explanation": "由 $\\Delta\\lambda=\\lambda_C(1-\\cos\\theta)$，$\\theta=90^\\circ$ 时 $\\cos\\theta=0$，故 $\\Delta\\lambda=\\lambda_C=2.426\\times10^{-12}$ m $=0.002426$ nm。于是 $\\lambda'=\\lambda+\\Delta\\lambda=0.100+0.002426=0.102426$ nm。移动量只与散射角和电子质量有关，与入射波长无关；推导中须按相对论处理反冲电子以同时满足能量和动量守恒。"
+  },
+  {
+    "id": "physics/atomic-physics/early-quantum#4",
+    "node": "physics/atomic-physics/early-quantum",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么 Rayleigh–Jeans 公式会导出\"紫外灾难\"？Planck 的哪个假设消除了它？请从高频模式的平均能量角度说明。",
+    "options": [],
+    "answer": "经典统计给每个模式平均能量 $k_BT$，高频模式数 $\\propto\\nu^2$ 使总能量发散；Planck 假设谐振子能量以 $h\\nu$ 为单位量子化，平均能量 $\\langle E\\rangle=h\\nu/(e^{h\\nu/k_BT}-1)$ 在高频被指数压低。",
+    "hint": "比较经典平均能量 $k_BT$ 与 Planck 给出的 $h\\nu/(e^{h\\nu/k_BT}-1)$。",
+    "explanation": "Rayleigh–Jeans 公式 $u_\\nu=(8\\pi\\nu^2/c^3)k_BT$ 中，模密度随 $\\nu^2$ 无界增长，而能量均分定理给每个模式平均能量恒为 $k_BT$，对频率积分 $\\int_0^\\infty u_\\nu\\,d\\nu$ 发散，这就是紫外灾难。Planck 假设频率为 $\\nu$ 的谐振子能量只能取 $nh\\nu$（$n=0,1,2,\\dots$），由 Boltzmann 分布得平均能量\n$$\\langle E\\rangle=\\frac{h\\nu}{e^{h\\nu/k_BT}-1}.$$\n当 $h\\nu\\ll k_BT$ 时它退化为 $k_BT$（回到 Rayleigh–Jeans）；当 $h\\nu\\gg k_BT$ 时按 $e^{-h\\nu/k_BT}$ 指数衰减，压低了高频端的能量，使总能量密度有限并得到 $u=aT^4$。因此灾难的根源是\"能量连续交换\"和能量均分，量子化假设正是解决办法。"
+  },
+  {
+    "id": "physics/atomic-physics/early-quantum#5",
+    "node": "physics/atomic-physics/early-quantum",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从 Planck 黑体谱 $u_\\lambda(\\lambda,T)=\\dfrac{C\\lambda^{-5}}{e^{hc/(\\lambda k_BT)}-1}$（$C$ 为常数）出发，证明 Wien 位移定律 $\\lambda_{\\max}T=\\text{常数}$，并用 $x=hc/(\\lambda k_BT)$ 说明该常数约为 $2.90\\times10^{-3}$ m·K。",
+    "options": [],
+    "answer": "令 $\\partial u_\\lambda/\\partial\\lambda=0$，得超越方程 $5(e^x-1)=xe^x$，其根 $x\\approx4.965$，于是 $\\lambda_{\\max}T=hc/(xk_B)\\approx2.90\\times10^{-3}$ m·K。",
+    "hint": "把 $u_\\lambda$ 写成 $x$ 的函数，注意 $\\lambda$ 与 $x$ 成反比；求极值时 $x$ 满足超越方程。",
+    "explanation": "记 $x=\\dfrac{hc}{\\lambda k_BT}$，则 $\\lambda=\\dfrac{hc}{xk_BT}$，$u_\\lambda=\\dfrac{C}{\\lambda^5}\\dfrac{1}{e^x-1}$。除去与 $\\lambda$ 无关的常数，谱形正比于\n$$f(x)=\\frac{x^5}{e^x-1},\\qquad \\frac{du_\\lambda}{d\\lambda}\\propto\\frac{df}{dx}\\frac{dx}{d\\lambda}.$$\n$\\dfrac{dx}{d\\lambda}=-\\dfrac{x}{\\lambda}\\neq0$，故极值条件为 $\\dfrac{df}{dx}=0$。求导得 $5x^4(e^x-1)-x^5e^x=0$，即\n$$5(e^x-1)=xe^x.$$\n数值解（例如牛顿法）得 $x\\approx4.965$。代入 $x$ 的定义：\n$$\\lambda_{\\max}T=\\frac{hc}{xk_B}=\\frac{6.626\\times10^{-34}\\times2.998\\times10^8}{4.965\\times1.381\\times10^{-23}}\\ \\mathrm{m\\cdot K}\\approx2.90\\times10^{-3}\\ \\mathrm{m\\cdot K}.$$\n可见 Wien 位移定律不是额外假设，而是 Planck 分布的极值条件；常数由 $x$ 的超越方程根与基本常数决定。"
+  },
+  {
+    "id": "physics/atomic-physics/bohr-model#1",
+    "node": "physics/atomic-physics/bohr-model",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于氢原子的玻尔模型，下列说法正确的是：",
+    "options": [
+      "A. 基态能量为 $-13.6$ eV，把基态电子电离需要吸收 13.6 eV 的能量",
+      "B. 基态的总能量就等于电子的动能",
+      "C. 角动量量子化条件是 $L=n\\hbar/2$",
+      "D. 轨道半径随 $n$ 增大而按 $1/n^2$ 减小"
+    ],
+    "answer": "A",
+    "hint": "回忆 $E_n=-13.6/n^2$ eV、$L=n\\hbar$、$r_n=n^2a_0$，以及位力定理给出的动能、势能与总能量关系。",
+    "explanation": "基态 $E_1=-13.6$ eV，把电子移到无穷远（$E_\\infty=0$）需吸收 13.6 eV，A 正确。基态动能 $T=+13.6$ eV，势能 $V=-27.2$ eV，总能量 $E=T+V=-13.6$ eV，B 错误。玻尔角动量条件为 $L=m_evr=n\\hbar$，C 错误。$r_n=n^2a_0$ 随 $n$ 增大而增大，D 错误。"
+  },
+  {
+    "id": "physics/atomic-physics/bohr-model#2",
+    "node": "physics/atomic-physics/bohr-model",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "类氢离子 $\\mathrm{He}^+$ 的 $n=2$ 能级能量和轨道半径各是多少？取 $a_0=0.0529$ nm，$E_1(\\mathrm{H})=-13.6$ eV。",
+    "options": [],
+    "answer": "$E_2=-13.6\\ \\mathrm{eV}$，$r_2\\approx0.1058\\ \\mathrm{nm}$",
+    "hint": "类氢离子的 $E_n=-13.6Z^2/n^2$ eV，$r_n=n^2a_0/Z$；$\\mathrm{He}^+$ 的 $Z=2$。",
+    "explanation": "对 $Z=2$：$E_2=-13.6\\times 2^2/2^2=-13.6$ eV，$r_2=2^2\\times0.0529/2=0.1058$ nm。注意 $\\mathrm{He}^+$ 的 $n=2$ 能级恰好与氢的 $n=1$ 能量相同，但两者 $n$ 不同；比较类氢离子的束缚应看同一 $n$：$\\mathrm{He}^+$ 基态 $E_1=-54.4$ eV，远深于氢。"
+  },
+  {
+    "id": "physics/atomic-physics/bohr-model#3",
+    "node": "physics/atomic-physics/bohr-model",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "氢原子中电子从 $n=3$ 跃迁到 $n=2$，取 $R_\\infty=1.097373\\times10^7\\ \\mathrm{m^{-1}}$，求发射光子的波长。",
+    "options": [],
+    "answer": "$\\lambda\\approx6.56\\times10^{-7}\\ \\mathrm{m}=656\\ \\mathrm{nm}$",
+    "hint": "应用 Rydberg 公式 $1/\\lambda=R_\\infty(1/n_f^2-1/n_i^2)$。",
+    "explanation": "$1/\\lambda=R_\\infty(1/2^2-1/3^2)=R_\\infty(1/4-1/9)=R_\\infty\\cdot5/36=1.097373\\times10^7\\times0.13889\\approx1.524\\times10^6\\ \\mathrm{m^{-1}}$。故 $\\lambda\\approx6.56\\times10^{-7}$ m $=656$ nm，这就是 Balmer 系的 $H_\\alpha$ 线；其真空波长约 656.5 nm，空气中约 656.3 nm。"
+  },
+  {
+    "id": "physics/atomic-physics/bohr-model#4",
+    "node": "physics/atomic-physics/bohr-model",
+    "difficulty": 4,
+    "type": "short",
+    "question": "玻尔模型成功解释了氢原子光谱，但它有哪些根本局限？请至少指出三点，并说明这些局限分别需要什么理论来解决。",
+    "options": [],
+    "answer": "只能处理单电子类氢体系；不能解释多电子原子与周期律、谱线强度与跃迁概率、精细结构与 Zeeman 效应、电子自旋；确定轨道图像违反不确定度关系。",
+    "hint": "从多电子、谱线强度、精细结构、轨道概念几方面回答。",
+    "explanation": "① 只考虑一个电子：多电子原子的电子间相互作用、屏蔽与 Pauli 原理超出模型，需要多体量子力学及自旋统计；② 只给出能级、不给跃迁概率与谱线强度，需要含时微扰论或量子电动力学；③ 无法解释谱线的多重结构（精细结构）与磁场分裂（Zeeman 效应），需要相对论量子力学（Dirac 方程）、电子自旋与 QED；④ \"确定轨道\"与确定动量并存的图像违反不确定性关系，应由波函数与概率云取代；⑤ 对中性氦等简单多电子体系也定量失败。玻尔模型因此是半经典的过渡理论，正确的原子理论是量子力学。"
+  },
+  {
+    "id": "physics/atomic-physics/bohr-model#5",
+    "node": "physics/atomic-physics/bohr-model",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从库仑力提供向心力和角动量量子化条件 $L=m_evr=n\\hbar$ 出发，推导氢原子（核电荷 $+e$）的轨道半径 $r_n$ 和总能量 $E_n$，并说明位力定理在其中的作用。",
+    "options": [],
+    "answer": "$r_n=\\dfrac{4\\pi\\varepsilon_0\\hbar^2}{m_ee^2}n^2=n^2a_0$，$E_n=-\\dfrac{m_ee^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2n^2}=-\\dfrac{13.6}{n^2}\\ \\mathrm{eV}$。",
+    "hint": "由向心力方程与 $m_evr=n\\hbar$ 消去 $v$；再代入 $T=\\frac12m_ev^2$、$V=-e^2/(4\\pi\\varepsilon_0r)$。",
+    "explanation": "向心力方程与量子化条件：\n$$\\frac{e^2}{4\\pi\\varepsilon_0r^2}=\\frac{m_ev^2}{r},\\qquad m_evr=n\\hbar.$$\n由第二式 $v=n\\hbar/(m_er)$，代入第一式得\n$$r_n=\\frac{4\\pi\\varepsilon_0n^2\\hbar^2}{m_ee^2}=n^2a_0,\\qquad a_0=\\frac{4\\pi\\varepsilon_0\\hbar^2}{m_ee^2}.$$\n动能 $T=\\frac12m_ev^2=\\frac{e^2}{8\\pi\\varepsilon_0r}$，势能 $V=-\\frac{e^2}{4\\pi\\varepsilon_0r}$，故\n$$E_n=T+V=-\\frac{e^2}{8\\pi\\varepsilon_0r_n}=-\\frac{m_ee^4}{2(4\\pi\\varepsilon_0)^2\\hbar^2n^2}.$$\n代入常数得 $E_1=-13.6$ eV。位力定理对 $V\\propto-1/r$ 的库仑势给出 $\\langle T\\rangle=-\\frac12\\langle V\\rangle$，于是 $E=\\frac12\\langle V\\rangle=-\\langle T\\rangle$：总能量为负且等于动能的相反数，这正是束缚态的特征，也简化了从 $r_n$ 直接写 $E_n$ 的过程。"
+  },
+  {
+    "id": "physics/atomic-physics/fine-structure#1",
+    "node": "physics/atomic-physics/fine-structure",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项不属于氢原子能级的\"精细结构\"修正？",
+    "options": [
+      "A. 相对论动能修正",
+      "B. 自旋–轨道耦合",
+      "C. Darwin 项",
+      "D. 核自旋与电子总角动量的超精细耦合"
+    ],
+    "answer": "D",
+    "hint": "区分精细结构（$\\alpha^2E_n$ 量级，依赖 $n,j$）与超精细结构（核自旋耦合，含 $m_e/m_p$ 因子）。",
+    "explanation": "精细结构由相对论动能修正、自旋–轨道耦合和 Darwin 项共同构成，量级为 $\\alpha^2E_n$，氢的 Dirac 结果只依赖 $n$ 和 $j$。核自旋与电子总角动量的磁偶极耦合给出超精细结构，其量级比精细结构小约 $m_e/m_p\\sim10^{-3}$ 倍，不属于精细结构。故选 D。"
+  },
+  {
+    "id": "physics/atomic-physics/fine-structure#2",
+    "node": "physics/atomic-physics/fine-structure",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "利用 Landé 因子公式计算 Na 的 $3p\\,{}^{2}P_{3/2}$ 态的 $g_J$，并给出同一项中 ${}^{2}P_{1/2}$ 的 $g_J$。",
+    "options": [],
+    "answer": "$g_J({}^{2}P_{3/2})=4/3$，$g_J({}^{2}P_{1/2})=2/3$",
+    "hint": "对 ${}^{2}P$：$L=1,S=1/2$；$J=3/2$ 或 $1/2$，代入 $g_J=1+\\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}$。",
+    "explanation": "$L=1,S=1/2$，故 $L(L+1)=2$，$S(S+1)=3/4$。\n对 $J=3/2$：$J(J+1)=15/4$，分子 $15/4+3/4-2=5/2$，分母 $2J(J+1)=15/2$，$g_J=1+\\dfrac{5/2}{15/2}=1+\\dfrac13=\\dfrac43$。\n对 $J=1/2$：$J(J+1)=3/4$，分子 $3/4+3/4-2=-1/2$，分母 $3/2$，$g_J=1-\\dfrac13=\\dfrac23$。\n两态 $g_J$ 不同，使它们在弱磁场中分裂比例不同，这是 Na 反常 Zeeman 图样的来源。"
+  },
+  {
+    "id": "physics/atomic-physics/fine-structure#3",
+    "node": "physics/atomic-physics/fine-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用氢原子精细结构公式 $\\Delta E_{nj}=\\dfrac{E_n^{(0)}\\alpha^2}{n^2}\\left(\\dfrac{n}{j+1/2}-\\dfrac34\\right)$，取 $\\alpha\\approx1/137$、$E_2^{(0)}=-3.4$ eV，计算 $2p_{3/2}$ 与 $2p_{1/2}$ 的能量差，并化为频率。",
+    "options": [],
+    "answer": "$\\Delta E\\approx4.5\\times10^{-5}$ eV，对应频率约 $1.1\\times10^{10}$ Hz（约 10.9 GHz）",
+    "hint": "两态 $n=2$ 相同，$j=1/2$ 与 $3/2$；注意 $E_n^{(0)}$ 为负，较正的数值对应更高的能量。",
+    "explanation": "$n=2$ 时方括号内为 $2/(j+1/2)-3/4$：$j=1/2$ 得 $2-3/4=5/4$；$j=3/2$ 得 $1-3/4=1/4$。公共因子为\n$$\\frac{\\alpha^2E_2^{(0)}}{n^2}\\approx\\frac{(1/137)^2\\times(-3.4)}{4}\\ \\mathrm{eV}\\approx-4.53\\times10^{-5}\\ \\mathrm{eV}.$$\n因此\n$$E_{3/2}-E_{1/2}\\approx(-4.53\\times10^{-5})\\times\\left(\\frac14-\\frac54\\right)\\ \\mathrm{eV}=4.53\\times10^{-5}\\ \\mathrm{eV}.$$\n对应频率 $\\nu=\\Delta E/h\\approx(4.53\\times10^{-5}\\times1.602\\times10^{-19})/(6.626\\times10^{-34})\\approx1.09\\times10^{10}$ Hz，即约 10.9 GHz。"
+  },
+  {
+    "id": "physics/atomic-physics/fine-structure#4",
+    "node": "physics/atomic-physics/fine-structure",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "Dirac 理论预言氢原子 $2s_{1/2}$ 与 $2p_{1/2}$ 能级简并，但实验发现它们有约 1057 MHz 的分裂。这一分裂叫什么？由什么机制产生？哪一能级更高？",
+    "options": [],
+    "answer": "Lamb 位移；由量子电动力学的电子自能、真空极化等辐射修正产生；$2s_{1/2}$ 比 $2p_{1/2}$ 高约 1057 MHz（约 $4.4\\times10^{-6}$ eV）。",
+    "hint": "考虑电子与量子化辐射场的相互作用以及真空涨落，而不是核自旋。",
+    "explanation": "这一分裂称为 Lamb 位移，是量子电动力学（QED）对 Dirac 能级的修正，主要来自电子自能（电子与辐射场相互作用）和真空极化。它使 $2s_{1/2}$ 能级相对 $2p_{1/2}$ 升高约 1057 MHz（$h\\nu\\approx4.4\\times10^{-6}$ eV），从而打破了 Dirac 理论中同 $n,j$ 不同 $l$ 的简并。Lamb–Retherford 实验用微波共振测出了这一位移，是 QED 的重要验证。它与核自旋引起的超精细分裂（量级更小、约 1420 MHz 的 21 cm 线属于基态超精细）机制不同。"
+  },
+  {
+    "id": "physics/atomic-physics/fine-structure#5",
+    "node": "physics/atomic-physics/fine-structure",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "用矢量投影方法推导弱磁场中原子有效磁矩的 Landé 因子 $g_J=1+\\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}$，并说明为什么弱场中只有 $\\mathbf J$ 的投影有效。",
+    "options": [],
+    "answer": "由 $\\boldsymbol\\mu=-\\frac{\\mu_B}{\\hbar}(\\mathbf L+2\\mathbf S)$ 取 $\\mathbf J$ 方向分量，利用 $\\mathbf L\\cdot\\mathbf J=[J(J+1)+L(L+1)-S(S+1)]\\hbar^2/2$ 与 $\\mathbf S\\cdot\\mathbf J=[J(J+1)+S(S+1)-L(L+1)]\\hbar^2/2$ 即可得到 $g_J$。",
+    "hint": "弱场中自旋–轨道耦合使 $\\mathbf L,\\mathbf S$ 绕 $\\mathbf J$ 快速进动，垂直分量时间平均为零；$\\boldsymbol\\mu$ 在 $\\mathbf J$ 上的投影为有效磁矩。",
+    "explanation": "取 $g_s=2$，电子总磁矩\n$$\\boldsymbol\\mu=-\\frac{\\mu_B}{\\hbar}(\\mathbf L+2\\mathbf S).$$\n弱场中 $H_{so}$ 主导，$\\mathbf L$ 与 $\\mathbf S$ 先耦合成 $\\mathbf J$ 并绕它快速进动；进动平均后垂直于 $\\mathbf J$ 的分量消失，有效磁矩为 $\\boldsymbol\\mu$ 在 $\\mathbf J$ 方向的投影：\n$$\\mu_J=\\frac{\\boldsymbol\\mu\\cdot\\mathbf J}{|\\mathbf J|}=-\\frac{\\mu_B}{\\hbar|\\mathbf J|}(\\mathbf L\\cdot\\mathbf J+2\\mathbf S\\cdot\\mathbf J).$$\n由 $\\mathbf J=\\mathbf L+\\mathbf S$ 两边平方得 $\\mathbf L\\cdot\\mathbf J=[J(J+1)+L(L+1)-S(S+1)]\\hbar^2/2$，同理 $\\mathbf S\\cdot\\mathbf J=[J(J+1)+S(S+1)-L(L+1)]\\hbar^2/2$。代入并用 $|\\mathbf J|=\\hbar\\sqrt{J(J+1)}$ 整理得 $|\\mu_J|=g_J\\mu_B\\sqrt{J(J+1)}$，其中\n$$g_J=1+\\frac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}.$$\n其 $z$ 分量为 $-g_J\\mu_Bm_J$，故弱场 Zeeman 位移 $\\Delta E=-\\mu_zB=g_J\\mu_Bm_JB$。这里\"投影有效\"是因为垂直分量在快速进动中平均为零，只有沿 $\\mathbf J$ 的分量是可观的守恒量。"
+  },
+  {
+    "id": "physics/atomic-physics/zeeman#1",
+    "node": "physics/atomic-physics/zeeman",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "弱磁场中，原子处于总角动量量子数 $J=3/2$ 的能级，该能级分裂成几个磁子能级？相邻子能级间隔是多少？",
+    "options": [
+      "A. 3 个，间隔 $g_J\\mu_BB$",
+      "B. 4 个，间隔 $g_J\\mu_BB$",
+      "C. 4 个，间隔 $2g_J\\mu_BB$",
+      "D. 2 个，间隔 $\\frac12g_J\\mu_BB$"
+    ],
+    "answer": "B",
+    "hint": "$m_J=-J,-J+1,\\dots,J$，共 $2J+1$ 个；$\\Delta E=g_J\\mu_Bm_JB$。",
+    "explanation": "弱场中 $m_J$ 是好量子数，取 $2J+1$ 个值。对 $J=3/2$，$m_J=-3/2,-1/2,1/2,3/2$，共 4 个子能级；能量位移 $\\Delta E=g_J\\mu_Bm_JB$，相邻 $m_J$ 相差 1，故间隔为 $g_J\\mu_BB$，是等间距的。故选 B。"
+  },
+  {
+    "id": "physics/atomic-physics/zeeman#2",
+    "node": "physics/atomic-physics/zeeman",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "镉的红线波长 643.8 nm，在 $B=1.0$ T 的磁场中发生正常 Zeeman 效应（$g=1$）。求 $\\sigma$ 成分相对原谱线的波长移动 $\\Delta\\lambda$。取 $\\mu_B/h=13.996$ GHz/T，$c=3.00\\times10^8$ m/s。",
+    "options": [],
+    "answer": "$|\\Delta\\lambda|\\approx0.0194$ nm",
+    "hint": "正常 Zeeman 的 $\\sigma$ 线频移 $\\Delta\\nu=\\mu_BB/h$；由 $|\\Delta\\lambda|=\\lambda^2\\Delta\\nu/c$ 换算（$\\Delta\\lambda\\ll\\lambda$）。",
+    "explanation": "正常 Zeeman 中 $\\sigma$ 成分的频率位移 $\\Delta\\nu=\\mu_BB/h$。$\\mu_B/h=13.996\\times10^9$ Hz/T，$B=1.0$ T 时 $\\Delta\\nu=1.3996\\times10^{10}$ Hz。由 $\\nu=c/\\lambda$ 微分得\n$$|\\Delta\\lambda|=\\frac{\\lambda^2\\Delta\\nu}{c}=\\frac{(643.8\\times10^{-9})^2\\times1.3996\\times10^{10}}{3.00\\times10^8}\\ \\mathrm{m}\\approx1.94\\times10^{-11}\\ \\mathrm{m}=0.0194\\ \\mathrm{nm}.$$\n$\\sigma$ 线中一条红移、一条蓝移，$\\pi$ 线频率不变；由于 $\\Delta\\lambda\\ll\\lambda$，上述线性近似完全足够。"
+  },
+  {
+    "id": "physics/atomic-physics/zeeman#3",
+    "node": "physics/atomic-physics/zeeman",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Na 的 $3p\\,{}^{2}P_{3/2}$ 能级在 $B=1.0$ T 弱磁场中分裂。已知 $g_J=4/3$，$\\mu_B/h=13.996$ GHz/T，求相邻磁子能级间的频率间隔和能量间隔。",
+    "options": [],
+    "answer": "$\\Delta\\nu\\approx18.7$ GHz，$\\Delta E\\approx7.72\\times10^{-5}$ eV",
+    "hint": "相邻 $m_J$ 的能量间隔 $\\Delta E=g_J\\mu_BB$，频率间隔 $\\Delta\\nu=g_J(\\mu_B/h)B$。",
+    "explanation": "$\\Delta\\nu=g_J\\dfrac{\\mu_B}{h}B=\\dfrac43\\times13.996\\times10^9\\times1.0\\ \\mathrm{Hz}\\approx1.87\\times10^{10}$ Hz（约 18.7 GHz）。对应能量\n$$\\Delta E=h\\Delta\\nu=g_J\\mu_BB=\\frac43\\times5.788\\times10^{-5}\\times1.0\\ \\mathrm{eV}\\approx7.72\\times10^{-5}\\ \\mathrm{eV}.$$\n弱场极限下四个子能级等间距，绝对位置为 $g_J\\mu_BBm_J$。若与精细结构分裂相比：Na 的 $3p$ 精细分裂约 2.1 meV，远大于这里的 $0.077$ meV，故 $B=1$ T 仍在弱场范围。"
+  },
+  {
+    "id": "physics/atomic-physics/zeeman#4",
+    "node": "physics/atomic-physics/zeeman",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么有些原子的 Zeeman 图样表现为\"反常\"的多重线，而 $S=0$ 的原子却是正常三条线？请用 $g_J$ 与电子自旋说明。",
+    "options": [],
+    "answer": "因为电子自旋的 $g_s\\approx2$ 与轨道 $g_L=1$ 不同，$\\boldsymbol\\mu$ 一般不与 $\\mathbf J$ 平行；不同 $LSJ$ 项的 $g_J$ 不同，跃迁频率偏移 $g_fm_f-g_im_i$ 不再只有 $0,\\pm\\mu_BB/h$ 三种，从而出现多重线。$S=0$ 时 $g_J=1$，初末能级按同一比例分裂，只给出正常三条。",
+    "hint": "从 $\\boldsymbol\\mu=\\boldsymbol\\mu_L+\\boldsymbol\\mu_S$、$g_L\\ne g_s$ 出发，写出跃迁频率位移。",
+    "explanation": "电子轨道磁矩与自旋磁矩的旋磁比不同（$g_L=1$，$g_s\\approx2$），总磁矩不与总角动量平行；弱场中有效磁矩由 $g_J$ 决定，而不同 $L,S,J$ 项的 $g_J$ 不同。跃迁频率为\n$$h\\nu=h\\nu_0+(g_fm_f-g_im_i)\\mu_BB.$$\n当 $g_i\\ne g_f$ 或初末 $J$ 较大时，因子 $g_fm_f-g_im_i$ 可取多种数值，于是出现多条不等间距的谱线，这就是历史上所称的\"反常\"Zeeman 效应。$S=0$ 时 $L=J$，$g_J=1$，初末能级的分裂相同，选择定则 $\\Delta m=0,\\pm1$ 只允许 $g_fm_f-g_im_i=0,\\pm1$，给出正常三条（中心 $\\pi$ 线、两侧 $\\sigma$ 线）。所以\"反常\"并非经典理论之外的神秘现象，而是电子自旋与 $g_s\\approx2$ 的直接体现。"
+  },
+  {
+    "id": "physics/atomic-physics/zeeman#5",
+    "node": "physics/atomic-physics/zeeman",
+    "difficulty": 5,
+    "type": "short",
+    "question": "说明从弱磁场到强磁场（Paschen–Back 效应）时，原子态的好量子数与能级移动公式如何改变，为什么谱线图样趋于正常三条。",
+    "options": [],
+    "answer": "弱场好量子数为 $J,m_J$，$\\Delta E=g_J\\mu_Bm_JB$；强场（塞曼分裂远大于精细结构）时 $\\mathbf L,\\mathbf S$ 不再耦合成 $\\mathbf J$，好量子数为 $m_L,m_S$，$\\Delta E=\\mu_BB(m_L+2m_S)$。电偶极跃迁不改变 $m_S$，$\\Delta m_L=0,\\pm1$，故频率位移只有 $0,\\pm\\mu_BB/h$ 三种，趋于正常三条。",
+    "hint": "比较磁相互作用与自旋–轨道耦合的相对大小；写出强场下的移动公式并用选择定则分析。",
+    "explanation": "弱场中自旋–轨道耦合支配，$\\mathbf L,\\mathbf S$ 耦合成 $\\mathbf J$，$\\mathbf J$ 绕 $\\mathbf B$ 进动；好量子数为 $J,m_J$，能级移动 $\\Delta E=g_J\\mu_Bm_JB$。\n当外场增大到 $\\mu_BB\\gg\\Delta E_{FS}$ 时，磁相互作用压过自旋–轨道耦合，$\\mathbf L$ 与 $\\mathbf S$ 分别绕 $\\mathbf B$ 进动，不再耦合成 $\\mathbf J$：$J$ 不再是好量子数，好量子数为 $m_L,m_S$，能级移动\n$$\\Delta E=\\mu_BB(m_L+2m_S).$$\n电偶极算符只作用于空间坐标，不改变自旋，$\\Delta m_S=0$；同时 $\\Delta m_L=0,\\pm1$。于是光子频率位移 $\\Delta\\nu=(\\mu_BB/h)(\\Delta m_L+2\\Delta m_S)$ 只有 $\\pm\\mu_BB/h$ 与 0 三种，图样趋于正常三条。精细结构只使每种成分再略微分裂（因为 $m_L,m_S$ 组合对应的自旋–轨道能量不同），这构成 Paschen–Back 图样。中间场强须对角化 $H_{so}+H_Z$，没有简单的解析公式，图样由弱场的多重线连续过渡到强场的三条。"
+  },
+  {
+    "id": "physics/atomic-physics/many-electron#1",
+    "node": "physics/atomic-physics/many-electron",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "主量子数为 $n=3$ 的壳层最多可容纳多少个电子？",
+    "options": [
+      "A. 6",
+      "B. 8",
+      "C. 18",
+      "D. 32"
+    ],
+    "answer": "C",
+    "hint": "壳层容量 $2n^2$；也可按 $l=0,1,2$ 的支壳层容量 $2(2l+1)$ 求和。",
+    "explanation": "$n=3$ 时 $l=0,1,2$，各支壳层分别最多容纳 $2(2l+1)=2,6,10$ 个电子，合计 $2+6+10=18=2n^2$。故选 C。"
+  },
+  {
+    "id": "physics/atomic-physics/many-electron#2",
+    "node": "physics/atomic-physics/many-electron",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列两组单电子量子数 $(n,l,m_l,m_s)$ 中，哪一组若同时属于同一原子就会违反 Pauli 不相容原理？",
+    "options": [
+      "A. $(2,1,0,+\\frac12)$ 与 $(2,1,0,-\\frac12)$",
+      "B. $(3,0,0,+\\frac12)$ 与 $(3,1,0,-\\frac12)$",
+      "C. $(2,1,0,+\\frac12)$ 与 $(2,1,0,+\\frac12)$",
+      "D. $(1,0,0,+\\frac12)$ 与 $(1,0,0,-\\frac12)$"
+    ],
+    "answer": "C",
+    "hint": "Pauli 原理要求同一原子中不能有两个电子处于四个量子数完全相同的单粒子态。",
+    "explanation": "Pauli 不相容原理禁止两个电子占据完全相同的单粒子态（$n,l,m_l,m_s$ 全同）。C 中两组量子数完全一致，违反原理。A、D 中仅自旋量子数相反，属同一空间轨道的两个电子，允许；B 中 $l,m_l$ 不同，也允许。一个空间轨道最多容纳自旋相反的两个电子；一个支壳层最多 $2(2l+1)$ 个，整个壳层最多 $2n^2$ 个。"
+  },
+  {
+    "id": "physics/atomic-physics/many-electron#3",
+    "node": "physics/atomic-physics/many-electron",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Slater 规则估算 Na 原子 $3s$ 价电子的屏蔽常数 $\\sigma$ 与有效核电荷 $Z_{\\mathrm{eff}}$。",
+    "options": [],
+    "answer": "$\\sigma=8.8$，$Z_{\\mathrm{eff}}=2.2$",
+    "hint": "1s 层两个电子各屏蔽 1.00；$n=2$ 层共 8 个电子各屏蔽 0.85；同层其他电子（若有）每个屏蔽 0.35。",
+    "explanation": "Na 电子组态 $1s^22s^22p^63s^1$。对 $3s$ 电子：内层 $1s^2$ 贡献 $2\\times1.00=2.00$；$n=2$ 壳层 $2s^22p^6$ 共 8 个电子，每个屏蔽 0.85，贡献 $8\\times0.85=6.80$；同层没有其他电子。故\n$$\\sigma=2.00+6.80=8.80,\\qquad Z_{\\mathrm{eff}}=Z-\\sigma=11-8.80=2.20.$$\n这表示价电子近似处在有效电荷 $+2.2e$ 的中心场中；用它估算 $3s$ 能量只给量级，精确值需自洽场计算。"
+  },
+  {
+    "id": "physics/atomic-physics/many-electron#4",
+    "node": "physics/atomic-physics/many-electron",
+    "difficulty": 4,
+    "type": "short",
+    "question": "用洪特规则确定碳原子基态电子组态 $2p^2$ 的基态项符号，并说明每一步的理由。",
+    "options": [],
+    "answer": "基态为 $^{3}P_{0}$。",
+    "hint": "依次使 $S$ 最大、$L$ 最大，最后由小于或大于半满选 $J$。",
+    "explanation": "$2p^2$ 为两个等价 $p$ 电子（$l=1$）。为使总自旋最大，两电子自旋平行并分占不同 $m_l$（否则违反 Pauli 原理），$S=1$，多重度 $2S+1=3$。在此条件下 $m_l$ 可取 $1$ 与 $0$（或 $0$ 与 $-1$），最大总轨道角动量 $L=1$，为 $P$ 项，故得到 $^{3}P$。$2p^2$ 未达半满（半满为 $2p^3$），洪特第三规则取最小 $J$；$L=1,S=1$ 给出 $J=0,1,2$，故基态为 $^{3}P_{0}$。这就是碳原子的基态项。"
+  },
+  {
+    "id": "physics/atomic-physics/many-electron#5",
+    "node": "physics/atomic-physics/many-electron",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "从屏蔽、钻穿与交换能的角度解释：为什么中性原子中 $4s$ 能级先于 $3d$ 填充？为什么在离子中这一顺序可能反转？",
+    "options": [],
+    "answer": "$4s$ 钻穿强、被内层屏蔽少、有效核电荷较大；$3d$ 受离心势垒影响、在核附近概率小、屏蔽更完全，故中性原子中 $4s$ 先填。电离使电子数减少、屏蔽减弱，$3d$ 收缩且能量下降更显著，交换能也随之改变，故离子中 $3d$ 可能低于 $4s$，顺序反转。",
+    "hint": "比较 $4s$ 与 $3d$ 的径向分布和有效核电荷；再考虑电离后电子数减少对屏蔽、交换能和轨道能量的影响。",
+    "explanation": "对中性 K、Ca，$4s$ 电子在核附近有较大概率（钻穿），被 $1s^22s^22p^6$ 屏蔽得较少，感受到较大的 $Z_{\\mathrm{eff}}$；$3d$ 电子受离心势垒 $\\hbar^2l(l+1)/(2m_er^2)$ 的作用主要在核外，被内层电子屏蔽得更完全，有效核电荷较小，故 $E_{4s}<E_{3d}$，先填 $4s$。此外，洪特规则对应的交换能使等价轨道的电子尽量平行自旋、分占不同 $m_l$，降低排斥，也参与总能量竞争。\n电离后电子数减少，内层屏蔽减弱，$3d$ 半径收缩、$Z_{\\mathrm{eff}}$ 增大，其能量下降得比 $4s$ 更明显；同时电子数减少使交换能改变。于是 $E_{3d}$ 可能降到 $E_{4s}$ 以下，顺序反转。这说明\"$4s$ 先于 $3d$\"只是中性原子基态的经验顺序，本质是各种能量贡献竞争的结果，而不是绝对规则；离子与激发态的组态必须由总能量（或光谱）确定。"
+  },
+  {
+    "id": "physics/atomic-physics/xray-molecular#1",
+    "node": "physics/atomic-physics/xray-molecular",
+    "difficulty": 1,
+    "type": "calc",
+    "question": "一台 X 射线管的工作电压为 $U=40$ kV，求其连续谱的最短波长 $\\lambda_{\\min}$。取 $hc=1240\\ \\mathrm{eV\\cdot nm}$。",
+    "options": [],
+    "answer": "$\\lambda_{\\min}\\approx3.1\\times10^{-11}\\ \\mathrm{m}=0.031\\ \\mathrm{nm}$",
+    "hint": "一个电子把全部动能 $eU$ 交给一个光子时波长最短：$\\lambda_{\\min}=hc/(eU)$。",
+    "explanation": "$\\lambda_{\\min}=\\dfrac{hc}{eU}=\\dfrac{1240\\ \\mathrm{eV\\cdot nm}}{40000\\ \\mathrm{eV}}\\approx0.031$ nm $=3.1\\times10^{-11}$ m。这一短波限只由管电压决定，与靶材无关；提高管电流只增大强度，不改变限波长。"
+  },
+  {
+    "id": "physics/atomic-physics/xray-molecular#2",
+    "node": "physics/atomic-physics/xray-molecular",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "HCl 分子的转动常数 $B=10.59\\ \\mathrm{cm^{-1}}$。在刚性转子近似下，求 $J=0\\to1$ 的吸收谱线波数和波长。",
+    "options": [],
+    "answer": "$\\tilde\\nu\\approx21.18\\ \\mathrm{cm^{-1}}$，$\\lambda\\approx4.72\\times10^{-4}\\ \\mathrm{m}=472\\ \\mu\\mathrm{m}$",
+    "hint": "纯转动跃迁 $\\Delta J=+1$ 的波数为 $2B(J+1)$，$J=0\\to1$ 时取 $2B$。",
+    "explanation": "刚性转子能级 $E_J=hcBJ(J+1)$，相邻能级差 $E_{J+1}-E_J=2hcB(J+1)$，故吸收谱线波数 $\\tilde\\nu=2B(J+1)$。$J=0\\to1$ 时 $\\tilde\\nu=2B=21.18\\ \\mathrm{cm^{-1}}$（纯转动谱线等间距）。波长 $\\lambda=1/\\tilde\\nu=1/(21.18\\ \\mathrm{cm^{-1}})\\approx0.0472$ cm $=472\\ \\mu$m，位于远红外/亚毫米波段。"
+  },
+  {
+    "id": "physics/atomic-physics/xray-molecular#3",
+    "node": "physics/atomic-physics/xray-molecular",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Moseley 定律 $\\nu_{K_\\alpha}=\\frac34R_\\infty c(Z-1)^2$ 估算 Cu（$Z=29$）的 $K_\\alpha$ 波长。取 $R_\\infty c=3.28984\\times10^{15}$ Hz。",
+    "options": [],
+    "answer": "$\\lambda\\approx0.155\\ \\mathrm{nm}$",
+    "hint": "先算 $\\nu_{K_\\alpha}$，再由 $\\lambda=c/\\nu$ 求波长。",
+    "explanation": "$$\\nu_{K_\\alpha}=\\frac34\\times3.28984\\times10^{15}\\times(29-1)^2\\ \\mathrm{Hz}\n=2.4674\\times10^{15}\\times784\\ \\mathrm{Hz}\\approx1.934\\times10^{18}\\ \\mathrm{Hz}.$$\n于是 $\\lambda=\\dfrac{c}{\\nu}=\\dfrac{2.998\\times10^8}{1.934\\times10^{18}}\\ \\mathrm{m}\\approx1.55\\times10^{-10}$ m $=0.155$ nm。实验 Cu $K_\\alpha$ 约 0.154 nm（8.04 keV），吻合很好；$(Z-1)$ 中的 1 来自其余电子对核电荷的屏蔽。"
+  },
+  {
+    "id": "physics/atomic-physics/xray-molecular#4",
+    "node": "physics/atomic-physics/xray-molecular",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么 $\\mathrm{N_2}$、$\\mathrm{O_2}$ 等同核双原子分子没有电偶极纯转动光谱，而 HCl 有？分子产生纯转动吸收谱需要满足什么条件？",
+    "options": [],
+    "answer": "纯转动电偶极跃迁要求分子有永久电偶极矩且转动时偶极矩随时间变化；HCl 是极性分子，有永久电偶极矩，故有纯转动光谱；$\\mathrm{N_2}$、$\\mathrm{O_2}$ 同核对称，永久电偶极矩为零，电偶极纯转动跃迁禁戒，须用 Raman 光谱等研究。",
+    "hint": "从永久电偶极矩与同核双原子分子的对称性出发；选择定则为 $\\Delta J=\\pm1$。",
+    "explanation": "异核双原子分子如 HCl 正负电荷中心不重合，有永久电偶极矩；分子转动时偶极矩随之转动，可与微波电磁场耦合，吸收或发射光子，选择定则 $\\Delta J=\\pm1$，给出等间距的纯转动谱线。同核双原子分子 $\\mathrm{N_2}$、$\\mathrm{O_2}$ 由两个相同的原子组成，电荷分布中心对称，永久电偶极矩为零；转动不产生振荡电偶极矩，电偶极纯转动跃迁禁戒，故无电偶极转动谱。它们的转动能级仍然存在，可用 Raman 散射（依赖极化率各向异性）观测，或因电子态的磁偶极矩产生极弱的磁偶极转动跃迁（如 $\\mathrm{O_2}$）。所以\"有转动能级\"不等于\"有电偶极纯转动光谱\"，还需要分子具有永久电偶极矩。"
+  },
+  {
+    "id": "physics/atomic-physics/xray-molecular#5",
+    "node": "physics/atomic-physics/xray-molecular",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从几何光程差出发推导 Bragg 公式 $2d\\sin\\theta=n\\lambda$，说明各符号的意义以及为什么反射线只在特定方向出现。",
+    "options": [],
+    "answer": "相邻晶面反射线的光程差为 $2d\\sin\\theta$；当它等于 $n\\lambda$ 时相长干涉，得到 Bragg 公式。",
+    "hint": "画两条平行射线分别在相邻晶面反射，作垂线构造直角三角形；光程差是入射段与出射段各多走的 $d\\sin\\theta$。",
+    "explanation": "设 X 射线以掠射角 $\\theta$（与晶面的夹角）射向间距为 $d$ 的相邻晶面：上层晶面反射一部分，下层晶面反射另一部分。上层反射线比下层反射线少走的路程可分为入射端与出射端两段；作垂线可得每段多出的路程为 $d\\sin\\theta$，故总光程差\n$$\\Delta=2d\\sin\\theta.$$\n两列相干波相长干涉的条件是光程差等于波长的整数倍：\n$$2d\\sin\\theta=n\\lambda,\\qquad n=1,2,3,\\dots$$\n其中 $n$ 为衍射级次。给定 $d$ 和 $\\lambda$ 时，只有满足该方程的 $\\theta$ 方向上各晶面反射线同相叠加，出现强反射（Bragg 峰）；其他方向上相消或很弱，所以反射线只在特定方向出现。$n>1$ 的高级衍射需要更大的掠射角，实际强度受晶面结构因子与 Debye–Waller 因子影响。注意 $\\theta$ 是掠射角而不是入射光线与晶面法线的夹角；若用与法线的夹角 $\\phi$，则应写成 $2d\\cos\\phi=n\\lambda$。"
+  }
+]

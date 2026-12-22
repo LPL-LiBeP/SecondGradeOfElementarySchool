@@ -1,0 +1,422 @@
+[
+  {
+    "id": "math/numerical-analysis/errors#1",
+    "node": "math/numerical-analysis/errors",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $x^*=2.7183$ 是 $e=2.7182818\\cdots$ 的近似值。按有效数字的定义，$x^*$ 有几位有效数字？",
+    "options": [
+      "A. 3 位",
+      "B. 4 位",
+      "C. 5 位",
+      "D. 6 位"
+    ],
+    "answer": "C",
+    "hint": "把 $x^*$ 写成 $0.27183\\times10^1$，再检验绝对误差是否不超过 $0.5\\times10^{m-n}$。",
+    "explanation": "$x^*=0.27183\\times10^1$，故 $m=1$。绝对误差 $|e-x^*|\\approx1.817\\times10^{-5}$。取 $n=5$ 时，$0.5\\times10^{1-5}=5\\times10^{-5}$，误差不超过它；取 $n=6$ 时界为 $5\\times10^{-6}$，不成立。因此有 5 位有效数字。有效数字从小数点后第一个非零数字数起，不能把小数位数直接当有效数字位数。"
+  },
+  {
+    "id": "math/numerical-analysis/errors#2",
+    "node": "math/numerical-analysis/errors",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "测得 $x^*=1.234$，其绝对误差限为 $0.0005$。用一阶误差传播公式估计 $y=f(x)=x^2$ 的绝对误差限和相对误差限。",
+    "options": [],
+    "answer": "$|\\Delta y|\\approx0.001234$，相对误差限约为 $8.10\\times10^{-4}$（约 $0.081\\%$）",
+    "hint": "先算 $f'(x^*)$，再用 $\\Delta y\\approx f'(x^*)\\Delta x$；相对误差限可写成 $|xf'(x)/f(x)|\\cdot|\\Delta x/x|$。",
+    "explanation": "$f'(x)=2x$，所以 $f'(1.234)=2.468$，$|\\Delta y|\\approx2.468\\times0.0005=0.001234$。相对误差限为 $|\\Delta y|/y^*\\approx0.001234/1.234^2\\approx8.10\\times10^{-4}$。等价地，条件数 $|xf'(x)/f(x)|=2$，故相对误差约为输入相对误差的 2 倍：$2\\times0.0005/1.234\\approx8.10\\times10^{-4}$。这里是一次线性化估计，不是严格的区间上界。"
+  },
+  {
+    "id": "math/numerical-analysis/errors#3",
+    "node": "math/numerical-analysis/errors",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么说“条件数属于问题、稳定性属于算法”？请用 $f(x)=1-\\cos x$ 在 $x$ 接近 0 时的计算说明，并给出一个稳定的计算方式。",
+    "options": [],
+    "answer": "该问题在 $x\\to0$ 时条件数趋于 2，是良态的；但直接算 $\\cos x$ 再作差会灾难性抵消，算法不稳定。稳定方式：$1-\\cos x=2\\sin^2(x/2)$。",
+    "hint": "计算 $C=|xf'(x)/f(x)|$；再估计作差时绝对舍入误差与 $1-\\cos x$ 的相对大小。",
+    "explanation": "$f'(x)=\\sin x$，故 $C(x)=|x\\sin x/(1-\\cos x)|\\to2$（$x\\to0$），输入的小相对扰动不会被问题本身严重放大，所以问题本身良态。但直接计算时 $\\cos x\\approx1-x^2/2$，两个相近数相减；绝对舍入误差约为 $u$，而结果本身约为 $x^2/2$，相对误差可放大到约 $2u/x^2$，当 $x$ 很小时会损失大量有效数字。这来自所选算法的抵消，而非问题病态。用半角恒等式 $1-\\cos x=2\\sin^2(x/2)$ 可避免相近数相减。"
+  },
+  {
+    "id": "math/numerical-analysis/errors#4",
+    "node": "math/numerical-analysis/errors",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：在标准浮点模型中，对两个相近的近似数 $x,y$ 作减法，结果的绝对误差仍为 $O(u(|x|+|y|))$，因此其相对误差不可能很大。",
+    "options": [],
+    "answer": "错误；绝对误差确可受 $O(u(|x|+|y|))$ 控制，但分母 $|x-y|$ 可以很小，相对误差可能任意大。",
+    "hint": "写出 $\\operatorname{fl}(x)-\\operatorname{fl}(y)$ 的绝对误差，再除以真差 $x-y$。",
+    "explanation": "设 $\\operatorname{fl}(x)=x(1+\\delta_1)$、$\\operatorname{fl}(y)=y(1+\\delta_2)$，$|\\delta_i|\\le u$，则误差约为 $x\\delta_1-y\\delta_2$，绝对值不超过 $u(|x|+|y|)$。但相对误差是这一量除以 $|x-y|$；当 $x\\approx y$ 时，$|x-y|\\ll|x|+|y|$，相对误差可达到 $u(|x|+|y|)/|x-y|$，随间距缩小而增大。若两个浮点数本身可精确相减（Sterbenz 引理），新运算不增加误差，但输入中已存在的绝对误差仍会在小差值下表现为大相对误差。因此“绝对误差有界”不能推出“相对误差不大”。"
+  },
+  {
+    "id": "math/numerical-analysis/errors#5",
+    "node": "math/numerical-analysis/errors",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f\\in C^2$，且 $|f(x)|\\le M$、$|f''(x)|\\le M_2$。用向前差商 $D_h=\\frac{f(x+h)-f(x)}h$ 近似 $f'(x)$。假设函数值及算术运算的相对误差均不超过 $u$，且 $h$ 足够小。证明总误差可写成 $E(h)\\le Ah+Bu/h$ 的形式（忽略高阶小量），并由此求最优步长 $h_{\\mathrm{opt}}$ 与最小误差的量级。",
+    "options": [],
+    "answer": "$h_{\\mathrm{opt}}\\asymp\\sqrt{u}$，最小总误差为 $O(\\sqrt u)$",
+    "hint": "Taylor 展开展示截断误差 $O(h)$；两个函数值各带约 $uM$ 的绝对误差，作差再除以 $h$，估计出 $O(u/h)$ 的舍入误差；最后用均值不等式。",
+    "explanation": "由 Taylor 公式，$\\frac{f(x+h)-f(x)}h=f'(x)+\\frac h2f''(\\xi)$，故截断误差 $|E_{\\mathrm{trunc}}|\\le (M_2/2)h=Ah$，其中 $A=M_2/2$。设 $\\tilde f(x+h)=f(x+h)(1+\\delta_1)$、$\\tilde f(x)=f(x)(1+\\delta_0)$，$|\\delta_i|\\le u$。分子的函数值误差至多约为 $u(|f(x+h)|+|f(x)|)\\le2uM$，除以 $h$ 后为 $O(u/h)$；减法、除法的舍入贡献也与 $uM/h$ 同阶或更高阶，可并入一个与 $M$ 同阶的常数 $B$，于是 $E(h)\\le Ah+Bu/h$。令 $Ah=Bu/h$（或对 $h$ 求导）得 $h_{\\mathrm{opt}}=\\sqrt{Bu/A}$，最小值为 $2\\sqrt{ABu}=O(\\sqrt u)$。这说明步长过小反而被舍入误差主导，不能靠无限缩小 $h$ 提高精度。"
+  },
+  {
+    "id": "math/numerical-analysis/interpolation#1",
+    "node": "math/numerical-analysis/interpolation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于过 $n+1$ 个互异节点 $x_0,\\dots,x_n$ 的次数不超过 $n$ 的插值多项式，下列说法正确的是：",
+    "options": [
+      "A. 总存在且唯一，Vandermonde 行列式 $\\det V=\\prod_{0\\le i<j\\le n}(x_j-x_i)\\ne0$",
+      "B. 只有等距节点时才存在且唯一",
+      "C. 总存在但一般不必唯一，除非再给定一个边界条件",
+      "D. 存在唯一性取决于函数值 $y_i$ 是否互不相同"
+    ],
+    "answer": "A",
+    "hint": "看系数矩阵 Vandermonde 的行列式；它只与节点互异性有关。",
+    "explanation": "$p(x)=\\sum_{j=0}^n c_jx^j$ 的系数方程组的系数矩阵为 $V_{ij}=x_i^j$，其行列式为 $\\prod_{0\\le i<j\\le n}(x_j-x_i)$。节点互异使该乘积非零，所以解存在且唯一，与节点是否等距及函数值是否相同无关。B、C、D 都误把唯一性归因于额外条件。"
+  },
+  {
+    "id": "math/numerical-analysis/interpolation#2",
+    "node": "math/numerical-analysis/interpolation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知 $f(0)=1,\\ f(1)=2,\\ f(2)=5$。用 Newton 差商公式求过这三点的二次插值多项式 $p_2(x)$，并计算 $p_2(3)$。",
+    "options": [],
+    "answer": "$p_2(x)=x^2+1$，$p_2(3)=10$",
+    "hint": "先列差商：$f[0]=1$，$f[0,1]=1$，$f[0,1,2]=1$，再按 Newton 形式组装。",
+    "explanation": "$f[0,1]=\\frac{2-1}{1-0}=1$，$f[1,2]=\\frac{5-2}{2-1}=3$，$f[0,1,2]=\\frac{3-1}{2-0}=1$。故 $p_2(x)=1+1\\cdot x+1\\cdot x(x-1)=x^2+1$。它通过 $(0,1),(1,2),(2,5)$，因此即为所求；$p_2(3)=9+1=10$。"
+  },
+  {
+    "id": "math/numerical-analysis/interpolation#3",
+    "node": "math/numerical-analysis/interpolation",
+    "difficulty": 3,
+    "type": "short",
+    "question": "对 $f(x)=x^4$ 与节点 $x_0=0,x_1=1,x_2=2$，求二阶差商 $f[0,1,2]$，并用差商与导数的关系写出对应的 $\\eta$。说明它是否等于三个节点处二阶导数的一半的算术平均。",
+    "options": [],
+    "answer": "$f[0,1,2]=7$，$\\eta=\\sqrt{7/6}$；它等于 $f''(\\eta)/2$，但不等于三个节点处 $f''/2$ 的算术平均 $10$。",
+    "hint": "先算一阶差商；再用 $f[x_0,x_1,x_2]=f''(\\eta)/2$；对 $x^4$ 有 $f''(x)=12x^2$。",
+    "explanation": "$f[0,1]=1$，$f[1,2]=15$，故 $f[0,1,2]=(15-1)/(2-0)=7$。当 $f\\in C^2$ 时存在 $\\eta\\in(x_0,x_2)$ 使 $f[x_0,x_1,x_2]=f''(\\eta)/2$。这里 $f''(x)=12x^2$，故 $6\\eta^2=7$，$\\eta=\\sqrt{7/6}\\in(1,2)$。而三个节点处 $f''/2$ 分别为 $0,6,24$，算术平均为 $10\\ne7$。因此差商等于某中间点的二阶导数除以 2，一般不是节点处导数的简单平均。"
+  },
+  {
+    "id": "math/numerical-analysis/interpolation#4",
+    "node": "math/numerical-analysis/interpolation",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：插值节点取得越多，等距节点上的插值多项式就一定越接近被插函数。以 Runge 现象为例，指出原因和至少两种补救办法。",
+    "options": [],
+    "answer": "错误。对 $f(x)=1/(1+x^2)$ 在 $[-5,5]$ 上作等距高次插值，误差在端点附近会随次数增大而迅速增大；应改用分段低次插值、样条、Chebyshev 节点或最佳一致逼近。",
+    "hint": "回忆 $f(x)=1/(1+x^2)$ 在 $[-5,5]$ 上的等距高次插值；区分函数光滑性与节点分布、余项增长。",
+    "explanation": "Runge 函数在实轴上光滑，但等距高次插值的节点多项式 $\\omega_{n+1}(x)=\\prod_{i=0}^n(x-x_i)$ 在端点附近的模增长很快，不能被更高阶导数和 $(n+1)!$ 控制，因而高次插值多项式在端点附近出现剧烈振荡，误差随次数增大而增大。这说明“次数越高、节点越多越好”不成立，并不是因为实轴上无法用多项式逼近光滑函数。补救办法包括采用分段低次插值或三次样条、改用 Chebyshev 节点、改用最佳一致逼近。"
+  },
+  {
+    "id": "math/numerical-analysis/interpolation#5",
+    "node": "math/numerical-analysis/interpolation",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f\\in C^{n+1}[a,b]$，$x_0,\\dots,x_n$ 为互异节点，$p_n$ 为相应插值多项式。证明对任意 $x\\in[a,b]$，存在（依赖于 $x$ 的）$\\xi\\in(a,b)$ 使 $f(x)-p_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}\\omega_{n+1}(x)$，其中 $\\omega_{n+1}(t)=\\prod_{i=0}^n(t-x_i)$。",
+    "options": [],
+    "answer": "$f(x)-p_n(x)=\\frac{f^{(n+1)}(\\xi_x)}{(n+1)!}\\prod_{i=0}^n(x-x_i)$，其中 $\\xi_x\\in(a,b)$ 一般依赖于 $x$",
+    "hint": "若 $x$ 是节点则两端为零；否则构造 $g(t)=f(t)-p_n(t)-K\\omega_{n+1}(t)$，选 $K$ 使 $g(x)=0$，再反复用 Rolle 定理。",
+    "explanation": "记 $R(x)=f(x)-p_n(x)$。若 $x$ 是某个节点，则 $R(x)=0$，而 $\\omega_{n+1}(x)=0$，结论自然成立。现设 $x$ 不是节点，令 $K=\\frac{R(x)}{\\omega_{n+1}(x)}$，并定义 $g(t)=f(t)-p_n(t)-K\\omega_{n+1}(t)$。则 $g$ 在 $x_0,\\dots,x_n$ 及 $x$ 共 $n+2$ 个互异点处为零。反复使用 Rolle 定理 $n+1$ 次，存在 $\\xi$ 位于这些点所张区间内，使 $g^{(n+1)}(\\xi)=0$。由于 $p_n$ 次数不超过 $n$，$p_n^{(n+1)}\\equiv0$；又 $\\omega_{n+1}$ 是首一 $n+1$ 次多项式，故 $\\omega_{n+1}^{(n+1)}\\equiv(n+1)!$。于是 $0=f^{(n+1)}(\\xi)-K(n+1)!$，即 $K=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}$，回代即得余项公式。$\\xi$ 通常随 $x$ 改变，不能把余项中的导数当作固定常数。"
+  },
+  {
+    "id": "math/numerical-analysis/numerical-integration#1",
+    "node": "math/numerical-analysis/numerical-integration",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Simpson 公式 $\\int_{-h}^{h}f(x)\\,dx\\approx\\frac h3[f(-h)+4f(0)+f(h)]$（$h>0$）的代数精度是：",
+    "options": [
+      "A. 1",
+      "B. 2",
+      "C. 3",
+      "D. 4"
+    ],
+    "answer": "C",
+    "hint": "分别代入 $1,x,x^2,x^3,x^4$ 检验；注意 $x^4$ 的精确积分与公式值是否相等。",
+    "explanation": "该 Simpson 公式对次数不超过 3 的多项式都精确成立。对 $f(x)=x^4$，精确积分是 $\\int_{-h}^h x^4\\,dx=\\frac{2h^5}{5}$，而公式给出 $\\frac h3[(-h)^4+0+h^4]=\\frac{2h^5}{3}$，二者不相等。因此代数精度恰为 3。"
+  },
+  {
+    "id": "math/numerical-analysis/numerical-integration#2",
+    "node": "math/numerical-analysis/numerical-integration",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用 $n=4$ 的复化梯形公式计算 $I=\\int_0^1 x^2\\,dx$，写出 $T_4$ 及误差 $I-T_4$。",
+    "options": [],
+    "answer": "$T_4=\\frac{11}{32}$，$I-T_4=-\\frac1{96}$",
+    "hint": "步长 $h=1/4$，节点为 $0,1/4,1/2,3/4,1$；用 $T_4=\\frac h2[f_0+2\\sum_{i=1}^{3}f_i+f_4]$。",
+    "explanation": "节点函数值为 $0,1/16,1/4,9/16,1$，所以 $T_4=\\frac{1}{8}[0+2(1/16+1/4+9/16)+1]=\\frac18(1+7/4)=\\frac{11}{32}$。又 $I=1/3=32/96$，$T_4=33/96$，故 $I-T_4=-1/96$。这与误差公式 $I-T_n=-\\frac{b-a}{12}h^2f''(\\eta)=-\\frac{1}{12}\\cdot\\frac1{16}\\cdot2=-\\frac1{96}$ 一致；负号表示复化梯形值偏大。"
+  },
+  {
+    "id": "math/numerical-analysis/numerical-integration#3",
+    "node": "math/numerical-analysis/numerical-integration",
+    "difficulty": 3,
+    "type": "short",
+    "question": "设 $T(h)$ 是步长为 $h$ 的复化梯形值，且 $I-T(h)=c_2h^2+c_4h^4+O(h^6)$。推导消去 $h^2$ 项的 Richardson 外推组合，指出它对应的公式和误差阶；并说明使用高阶外推所需的条件。",
+    "options": [],
+    "answer": "$R=\\frac{4T(h/2)-T(h)}3$；在光滑情形下它是步长 $h/2$ 的复化 Simpson 值，误差为 $O(h^4)$。需要函数足够光滑、误差具有整数幂渐近展开，且步长不能太小以免舍入误差占优。",
+    "hint": "把 $T(h)$ 与 $T(h/2)$ 的展开代入 $\\alpha T(h/2)+(1-\\alpha)T(h)$，令 $h^2$ 项系数为零。",
+    "explanation": "设 $R=\\alpha T(h/2)+(1-\\alpha)T(h)$。由 $I-T(h)=c_2h^2+c_4h^4+O(h^6)$ 和 $I-T(h/2)=\\frac14c_2h^2+\\frac1{16}c_4h^4+O(h^6)$，得 $h^2$ 项系数为 $1-\\frac34\\alpha$。令其为零，得 $\\alpha=\\frac43$，于是 $R=\\frac{4T(h/2)-T(h)}3$，其余项为 $-\\frac14c_4h^4+O(h^6)=O(h^4)$。逐小区间合并可见，这个组合恰是把相邻两个细区间上的梯形值按 Simpson 规则加权，因而等于以 $h/2$ 为子区间步长的复化 Simpson 值。Euler–Maclaurin 展开要求 $f$ 足够光滑；若函数有奇性、低正则性或 $h$ 小到舍入误差主导，外推规律可能失效。"
+  },
+  {
+    "id": "math/numerical-analysis/numerical-integration#4",
+    "node": "math/numerical-analysis/numerical-integration",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：用中心差商 $D_h=\\frac{f(x+h)-f(x-h)}{2h}$ 近似 $f'(x)$ 时，$h$ 取得越小，近似值一定越精确。",
+    "options": [],
+    "answer": "错误；截断误差约为 $O(h^2)$，随 $h$ 减小而减小，但舍入误差约为 $O(uM/h)$，随 $h$ 减小而增大；总误差在某个最优步长处最小。",
+    "hint": "写出 $E(h)\\approx C h^2+uM/h$，分析两项随 $h$ 的变化及极小点。",
+    "explanation": "由 Taylor 展开，$D_h=f'(x)+\\frac{h^2}{6}f'''(\\xi)$，故截断误差约为 $C h^2$（$C\\approx M_3/6$）。另一方面，两个函数值各有约 $uM$ 的绝对舍入误差，作差再除以 $2h$ 后，舍入误差约为 $uM/h$。所以总误差 $E(h)\\approx C h^2+uM/h$：第一项随 $h$ 减小而下降，第二项随 $h$ 减小而上升。令导数为零得最优步长 $h_{\\mathrm{opt}}\\asymp (uM/C)^{1/3}$，最小误差为 $O(u^{2/3})$。步长过小会使舍入误差主导，结果反而变差。"
+  },
+  {
+    "id": "math/numerical-analysis/numerical-integration#5",
+    "node": "math/numerical-analysis/numerical-integration",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $n\\ge0$，在 $[-1,1]$ 上取 $n+1$ 个互异节点 $x_0,\\dots,x_n$ 的插值型求积公式 $Q(f)=\\sum_{i=0}^nA_i f(x_i)$。证明：该公式的代数精度最高为 $2n+1$；且达到 $2n+1$ 时，节点必为 $n+1$ 次 Legendre 多项式 $P_{n+1}$ 的零点，反之亦然。",
+    "options": [],
+    "answer": "最高代数精度为 $2n+1$；达到此精度当且仅当节点是 $P_{n+1}$ 的零点。",
+    "hint": "构造 $\\omega(x)=\\prod_{i=0}^n(x-x_i)$；用 $p\\omega$ 证明正交性，用 $\\omega^2$ 证明不能达到 $2n+2$，再用多项式除法证明充分性。",
+    "explanation": "记 $\\omega(x)=\\prod_{i=0}^n(x-x_i)$。先证必要性：若公式的代数精度至少为 $2n+1$，则对任意 $p\\in\\mathcal P_n$，$p\\omega$ 的次数不超过 $2n+1$，公式对它精确。由于 $\\omega(x_i)=0$，有 $Q(p\\omega)=0$，故 $\\int_{-1}^1p(x)\\omega(x)\\,dx=0$ 对所有 $p\\in\\mathcal P_n$ 成立，即 $\\omega$ 与所有次数不超过 $n$ 的多项式正交。首一 $n+1$ 次正交多项式唯一（相差常数倍即为 Legendre 多项式 $P_{n+1}$），所以 $\\omega$ 是 $P_{n+1}$ 的常数倍，节点就是 $P_{n+1}$ 的零点。\n\n再证充分性：若节点为 $P_{n+1}$ 的零点，则 $\\omega$ 与 $\\mathcal P_n$ 正交。对任意 $f\\in\\mathcal P_{2n+1}$，作带余除法 $f=q\\omega+r$，其中 $\\deg q\\le n$、$\\deg r\\le n$。于是 $\\int_{-1}^1f=\\int_{-1}^1q\\omega+\\int_{-1}^1r=\\int_{-1}^1r$，而插值型公式满足 $Q(f)=Q(q\\omega)+Q(r)=0+Q(r)=\\int_{-1}^1r$，故公式对 $f$ 精确。\n\n最后，若达到 $2n+2$，取 $f=\\omega^2$（次数 $2n+2$），则 $\\int_{-1}^1\\omega^2>0$，但公式给出 $\\sum_iA_i\\omega(x_i)^2=0$，矛盾。因此最高代数精度为 $2n+1$。"
+  },
+  {
+    "id": "math/numerical-analysis/linear-systems#1",
+    "node": "math/numerical-analysis/linear-systems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于线性方程组 $Ax=b$（$A$ 非奇异）的范数、条件数与残量，下列说法正确的是：",
+    "options": [
+      "A. 若 $\\|b-A\\hat x\\|$ 很小，则 $\\|x-\\hat x\\|$ 一定很小，与 $\\kappa(A)$ 无关",
+      "B. 对非奇异 $A$，$\\kappa_2(A)\\ge1$，且正交矩阵的 $\\kappa_2(A)=1$",
+      "C. $\\det A$ 很小当且仅当 $A$ 病态",
+      "D. 解的条件数只由右端项 $b$ 决定，与 $A$ 无关"
+    ],
+    "answer": "B",
+    "hint": "回忆 $\\kappa(A)=\\|A\\|\\|A^{-1}\\|$ 及残量误差界中的因子。",
+    "explanation": "算子范数下 $\\kappa(A)=\\|A\\|\\|A^{-1}\\|\\ge\\|AA^{-1}\\|=1$。$\\kappa_2(A)=\\sigma_{\\max}/\\sigma_{\\min}$；正交矩阵所有奇异值为 1，故条件数为 1，B 对。A 错：$\\|x-\\hat x\\|/\\|x\\|\\le\\kappa(A)\\|r\\|/\\|b\\|$，病态时残量会被条件数放大。C 错：条件数与尺度无关，$cI$ 的行列式可为任意小或大而 $\\kappa_2(cI)=1$。D 错：条件数由系数矩阵（及所选范数）决定，与 $b$ 无关。"
+  },
+  {
+    "id": "math/numerical-analysis/linear-systems#2",
+    "node": "math/numerical-analysis/linear-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $A=\\begin{pmatrix}4&2\\\\2&5\\end{pmatrix}$，$b=\\begin{pmatrix}6\\\\7\\end{pmatrix}$。求 $A$ 的 Cholesky 分解 $A=LL^{\\mathsf T}$，并用它解 $Ax=b$。",
+    "options": [],
+    "answer": "$L=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}$，$x=\\begin{pmatrix}1\\\\1\\end{pmatrix}$",
+    "hint": "按顺序算 $l_{11}=\\sqrt{a_{11}}$、$l_{21}=a_{21}/l_{11}$、$l_{22}=\\sqrt{a_{22}-l_{21}^2}$。",
+    "explanation": "$l_{11}=\\sqrt4=2$，$l_{21}=2/2=1$，$l_{22}=\\sqrt{5-1^2}=2$，$l_{12}=0$，故 $L=\\begin{pmatrix}2&0\\\\1&2\\end{pmatrix}$。解 $Ly=b$：$y_1=3$，$y_2=(7-1\\cdot3)/2=2$。解 $L^{\\mathsf T}x=y$：由 $2x_2=2$ 得 $x_2=1$；由 $2x_1+x_2=3$ 得 $x_1=1$。所以 $x=(1,1)^{\\mathsf T}$，代回可验证 $Ax=(6,7)^{\\mathsf T}$。"
+  },
+  {
+    "id": "math/numerical-analysis/linear-systems#3",
+    "node": "math/numerical-analysis/linear-systems",
+    "difficulty": 3,
+    "type": "short",
+    "question": "对对称正定矩阵 $A$，共轭梯度法（CG）为何在精确算术下至多 $n$ 步得到精确解？每步的计算代价如何？当 $\\kappa_2(A)$ 很大时收敛为什么慢？写出相应的误差估计。",
+    "options": [],
+    "answer": "CG 的 Krylov 子空间维数不超过 $n$，最迟第 $n$ 步已包含精确解；每步只需一次矩阵-向量乘法及常数次向量运算；误差以因子 $\\frac{\\sqrt{\\kappa_2(A)}-1}{\\sqrt{\\kappa_2(A)}+1}$ 收缩。",
+    "hint": "写出 $x_k\\in x_0+\\mathcal K_k(A,r_0)$，并回忆 $A$-共轭搜索方向与误差界。",
+    "explanation": "CG 产生的搜索方向 $p_0,\\dots,p_{k-1}$ 关于 $A$ 共轭；第 $k$ 步在仿射 Krylov 子空间 $x_0+\\operatorname{span}\\{r_0,Ar_0,\\dots,A^{k-1}r_0\\}$ 中极小化 $A$-范数误差。对 $n$ 阶矩阵该子空间的维数不超过 $n$，$A$-范数极小性保证最迟在第 $n$ 步，Krylov 子空间已包含精确解（若最小多项式次数更小，会提前终止）。每步只需一次矩阵-向量乘法 $Ap_k$ 和常数次向量内积、更新，不需要存储 $A$ 的分解；对稀疏矩阵每步代价为 $O(\\mathrm{nnz})$。误差满足 $\\|x_k-x^*\\|_A\\le2\\left(\\frac{\\sqrt{\\kappa_2(A)}-1}{\\sqrt{\\kappa_2(A)}+1}\\right)^k\\|x_0-x^*\\|_A$。当 $\\kappa_2(A)$ 很大时收缩因子接近 1，最坏情形收敛很慢；预条件可用于降低有效条件数。"
+  },
+  {
+    "id": "math/numerical-analysis/linear-systems#4",
+    "node": "math/numerical-analysis/linear-systems",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：‘若 $A$ 对称正定，则 Jacobi 迭代与 Gauss–Seidel 迭代都收敛。’",
+    "options": [],
+    "answer": "错误；对称正定只保证 Gauss–Seidel 收敛，Jacobi 迭代不一定收敛。",
+    "hint": "考察 $A=\\begin{pmatrix}1&0.9&0.9\\\\0.9&1&0.9\\\\0.9&0.9&1\\end{pmatrix}$，计算 Jacobi 迭代矩阵的谱半径。",
+    "explanation": "取 $A=\\begin{pmatrix}1&0.9&0.9\\\\0.9&1&0.9\\\\0.9&0.9&1\\end{pmatrix}=0.1I+0.9\\mathbf 1\\mathbf 1^{\\mathsf T}$，其特征值为 $2.8,0.1,0.1$，全正，故 $A$ 对称正定。Jacobi 迭代矩阵 $B_J$ 的对角元为 0、非对角元为 $-0.9$，其特征值为 $-1.8,0.9,0.9$，谱半径为 $1.8>1$，故 Jacobi 迭代发散。另一方面，对称正定矩阵的 Gauss–Seidel 迭代必收敛，这是独立定理。因此不能由对称正定推出 Jacobi 收敛；严格对角占优等附加条件才可保证 Jacobi 收敛。"
+  },
+  {
+    "id": "math/numerical-analysis/linear-systems#5",
+    "node": "math/numerical-analysis/linear-systems",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $A$ 非奇异，$Ax=b$（$b\\ne0$），$\\hat x$ 为近似解，残量 $r=b-A\\hat x$。证明对任意由相容向量范数诱导的矩阵范数，有 $\\frac{\\|x-\\hat x\\|}{\\|x\\|}\\le\\kappa(A)\\frac{\\|r\\|}{\\|b\\|}$。",
+    "options": [],
+    "answer": "$\\frac{\\|x-\\hat x\\|}{\\|x\\|}\\le\\kappa(A)\\frac{\\|r\\|}{\\|b\\|}$，其中 $\\kappa(A)=\\|A\\|\\|A^{-1}\\|$",
+    "hint": "先由 $A(x-\\hat x)=r$ 得误差，再用 $\\|b\\|\\le\\|A\\|\\|x\\|$ 把 $1/\\|x\\|$ 换成 $\\|A\\|/\\|b\\|$。",
+    "explanation": "由 $A(x-\\hat x)=Ax-A\\hat x=b-(b-r)=r$，得 $x-\\hat x=A^{-1}r$，于是 $\\|x-\\hat x\\|\\le\\|A^{-1}\\|\\|r\\|$。又 $b=Ax$，故 $\\|b\\|=\\|Ax\\|\\le\\|A\\|\\|x\\|$，即 $1/\\|x\\|\\le\\|A\\|/\\|b\\|$（因 $A$ 非奇异且 $b\\ne0$，有 $x\\ne0$）。两式相乘得 $\\frac{\\|x-\\hat x\\|}{\\|x\\|}\\le\\|A^{-1}\\|\\|A\\|\\frac{\\|r\\|}{\\|b\\|}=\\kappa(A)\\frac{\\|r\\|}{\\|b\\|}$。该界说明残量小时误差仍可能被条件数放大。"
+  },
+  {
+    "id": "math/numerical-analysis/nonlinear-equations#1",
+    "node": "math/numerical-analysis/nonlinear-equations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $f$ 在 $[1,2]$ 上连续且 $f(1)f(2)<0$。用二分法每次保留函数值异号的半个区间，记第 $n$ 次二分后的中点为 $\\hat x_n$。若根唯一，则 $|\\hat x_n-x^*|$ 的一个保证上界是：",
+    "options": [
+      "A. $2^{-n}$",
+      "B. $2^{-(n+1)}$",
+      "C. $2^{-2n}$",
+      "D. $2/n$"
+    ],
+    "answer": "B",
+    "hint": "初始区间长 $b-a=1$；$n$ 次二分后保留区间长为 $(b-a)/2^n$，根和中点都在该区间内。",
+    "explanation": "$n$ 次二分后保留区间长度为 $(2-1)/2^n=2^{-n}$。根与中点均在该区间内，故中点误差不超过区间长度的一半，即 $2^{-(n+1)}$。A 忽略取中点再减半，C、D 没有依据。该估计只用到连续性与端点变号；唯一性保证讨论的是同一个根。"
+  },
+  {
+    "id": "math/numerical-analysis/nonlinear-equations#2",
+    "node": "math/numerical-analysis/nonlinear-equations",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用 Newton 法求 $f(x)=x^2-2=0$ 的正根，取 $x_0=1$。求 $x_1,x_2$。",
+    "options": [],
+    "answer": "$x_1=\\frac32$，$x_2=\\frac{17}{12}$",
+    "hint": "迭代式 $x_{k+1}=x_k-\\frac{x_k^2-2}{2x_k}$，逐次代入。",
+    "explanation": "$x_1=1-\\frac{1-2}{2}=1+\\frac12=\\frac32$。再代入得 $x_2=\\frac32-\\frac{(3/2)^2-2}{3}=\\frac32-\\frac{1/4}{3}=\\frac32-\\frac1{12}=\\frac{17}{12}\\approx1.41667$，已接近 $\\sqrt2\\approx1.41421$。"
+  },
+  {
+    "id": "math/numerical-analysis/nonlinear-equations#3",
+    "node": "math/numerical-analysis/nonlinear-equations",
+    "difficulty": 3,
+    "type": "short",
+    "question": "比较二分法、Newton 法与割线法：各需要什么函数信息？是否保括？局部收敛阶是多少？割线法每步需要几次新的函数求值？",
+    "options": [],
+    "answer": "二分法只需 $f$ 连续，保括，线性收敛；Newton 法需 $f'$，不保证保括，单根附近局部二阶；割线法不用导数，也不保证保括，局部阶为 $\\frac{1+\\sqrt5}{2}$，每步只需一次新的函数求值。",
+    "hint": "从是否依赖导数、是否保持异号区间、误差幂次和是否复用旧点四方面回答。",
+    "explanation": "二分法只利用连续性和端点异号，始终保持含根区间，区间长度每步减半，误差至多按 $2^{-n}$ 缩小，是线性收敛；但它不能识别不变号的偶重根。Newton 法用切线需要 $f'$，在单根且初值充分接近时二阶收敛，离开局部条件可能发散、循环或不保括。割线法用两旧点的割线代替切线，不需要导数，收敛阶 $p=(1+\\sqrt5)/2\\approx1.618$，也不保证括号；它复用上一步的一个函数值，每步只新增一次 $f$ 求值。"
+  },
+  {
+    "id": "math/numerical-analysis/nonlinear-equations#4",
+    "node": "math/numerical-analysis/nonlinear-equations",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：‘当迭代满足 $|f(x_k)|<10^{-8}$ 时，就可断定 $|x_k-x^*|<10^{-8}$。’",
+    "options": [],
+    "answer": "错误；需要 $f'(x^*)$ 有远离零的下界。重根或导数很小的平坦区可使函数值很小而误差仍大。",
+    "hint": "考虑 $f(x)=(x-1)^2$，根为 $x^*=1$，取 $x_k=1+10^{-5}$。",
+    "explanation": "取 $f(x)=(x-1)^2$，则 $x^*=1$ 是二重根。取 $x_k=1+10^{-5}$，有 $|f(x_k)|=10^{-10}<10^{-8}$，但 $|x_k-x^*|=10^{-5}>10^{-8}$，所以结论错误。一般地 $|f(x_k)|=|f'(\\xi)||x_k-x^*|$；若 $f'$ 在根附近很小或为零，函数值小不能反推出误差小。应结合步长、导数的下界、区间长度或重根信息来判断。"
+  },
+  {
+    "id": "math/numerical-analysis/nonlinear-equations#5",
+    "node": "math/numerical-analysis/nonlinear-equations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f\\in C^2$，$f(x^*)=0$，$f'(x^*)\\ne0$。证明 Newton 迭代在 $x^*$ 附近局部二阶收敛，并写出误差 $e_k=x_k-x^*$ 的渐近关系。",
+    "options": [],
+    "answer": "$e_{k+1}=\\frac{f''(x^*)}{2f'(x^*)}e_k^2+o(e_k^2)$，故为局部二阶收敛。",
+    "hint": "把 Newton 法写成不动点迭代 $x_{k+1}=g(x_k)$，$g(x)=x-\\frac{f(x)}{f'(x)}$；计算 $g'(x^*)$ 和 $g''(x^*)$，再用 Taylor 展开。",
+    "explanation": "令 $g(x)=x-\\frac{f(x)}{f'(x)}$。在 $f'(x)\\ne0$ 处，$g'(x)=\\frac{f(x)f''(x)}{f'(x)^2}$。因为 $f(x^*)=0$、$f'(x^*)\\ne0$，故 $g'(x^*)=0$，且 $g(x^*)=x^*$，由 $|g'(x^*)|<1$ 知迭代局部收敛。再求导可得 $g''(x^*)=\\frac{f''(x^*)}{f'(x^*)}$。将 $g$ 在 $x^*$ 处 Taylor 展开，令 $e_k=x_k-x^*$，则 $e_{k+1}=g(x^*+e_k)-x^*=\\frac12g''(x^*)e_k^2+o(e_k^2)=\\frac{f''(x^*)}{2f'(x^*)}e_k^2+o(e_k^2)$。若该系数非零，收敛阶恰为 2；若为零，阶数可能更高。"
+  },
+  {
+    "id": "math/numerical-analysis/ode-numerical#1",
+    "node": "math/numerical-analysis/ode-numerical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "显式 Euler 法 $y_{n+1}=y_n+hf(t_n,y_n)$ 的局部截断误差为 $O(h^2)$。关于它的全局误差与收敛阶，正确的是：",
+    "options": [
+      "A. 全局 $O(h^2)$，二阶收敛",
+      "B. 全局 $O(h)$，一阶收敛",
+      "C. 全局 $O(h^3)$，三阶收敛",
+      "D. 全局 $O(h^2)$，一阶收敛"
+    ],
+    "answer": "B",
+    "hint": "每步局部误差 $O(h^2)$，共约 $O(1/h)$ 步；在 Lipschitz 稳定条件下累积使全局误差比局部低一阶。",
+    "explanation": "局部截断误差是单步上的 $O(h^2)$。从 $t_0$ 推进到固定时刻需要约 $O(1/h)$ 步，在 $f$ 满足 Lipschitz 条件、误差不失控的稳定性假设下，各步局部误差累积后全局误差 $e_n=O(h)$，故方法一阶收敛。A、C 把局部阶直接当成全局阶，D 的误差阶与收敛阶搭配错误。"
+  },
+  {
+    "id": "math/numerical-analysis/ode-numerical#2",
+    "node": "math/numerical-analysis/ode-numerical",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "取步长 $h=0.1$，用显式 Euler 法解初值问题 $y'=-2y,\\ y(0)=1$。求 $y_1,y_2$，并与精确解比较，求 $t=0.2$ 处的绝对误差。",
+    "options": [],
+    "answer": "$y_1=0.8,\\ y_2=0.64$；精确值 $e^{-0.4}\\approx0.670320$，绝对误差约 $0.030320$。",
+    "hint": "$y_{n+1}=(1-2h)y_n=0.8y_n$；精确解 $y(t)=e^{-2t}$。",
+    "explanation": "$y_1=1+0.1(-2\\cdot1)=0.8$，$y_2=0.8+0.1(-2\\cdot0.8)=0.64$。精确解 $y(t)=e^{-2t}$，在 $t=0.2$ 处 $y(0.2)=e^{-0.4}\\approx0.670320046$，故绝对误差 $|e^{-0.4}-0.64|\\approx0.030320046$，数值解偏小。"
+  },
+  {
+    "id": "math/numerical-analysis/ode-numerical#3",
+    "node": "math/numerical-analysis/ode-numerical",
+    "difficulty": 3,
+    "type": "short",
+    "question": "对线性试验方程 $y'=\\lambda y$（$\\operatorname{Re}\\lambda<0$），分别写出显式 Euler、隐式 Euler、梯形法和经典 RK4 的稳定函数 $R(z)$（$z=h\\lambda$）。指出哪些是 A-稳定的，哪些是 L-稳定的。",
+    "options": [],
+    "answer": "$R_{\\mathrm{EE}}=1+z$，$R_{\\mathrm{IE}}=1/(1-z)$，$R_{\\mathrm{Tr}}=(1+z/2)/(1-z/2)$，$R_{\\mathrm{RK4}}=1+z+z^2/2+z^3/6+z^4/24$；隐式 Euler 与梯形法 A-稳定，其中仅隐式 Euler 为 L-稳定。",
+    "hint": "每步把数值格式写成 $y_{n+1}=R(z)y_n$；A-稳定看左半平面 $\\operatorname{Re}z\\le0$ 是否全含于 $|R(z)|\\le1$，L-稳定再要求 $R(\\infty)=0$。",
+    "explanation": "显式 Euler 给出 $y_{n+1}=(1+h\\lambda)y_n$，故 $R=1+z$，稳定域为 $|1+z|\\le1$，不是 A-稳定。隐式 Euler 由 $y_{n+1}=y_n+h\\lambda y_{n+1}$ 得 $R=1/(1-z)$；当 $\\operatorname{Re}z\\le0$ 时 $|1-z|\\ge1$，所以 A-稳定，且 $R(\\infty)=0$，是 L-稳定。梯形法由 $y_{n+1}=y_n+\\frac h2\\lambda(y_n+y_{n+1})$ 得 $R=(1+z/2)/(1-z/2)$；左半平面内 $|1+z/2|\\le|1-z/2|$，故 A-稳定，但 $R(\\infty)=-1\\ne0$，不是 L-稳定，强刚性分量会留下交替振荡。RK4 的稳定函数是 $e^z$ 的四阶 Taylor 多项式 $1+z+z^2/2+z^3/6+z^4/24$；沿负实轴趋于无穷时其模发散，所以不是 A-稳定。"
+  },
+  {
+    "id": "math/numerical-analysis/ode-numerical#4",
+    "node": "math/numerical-analysis/ode-numerical",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明理由：‘经典 RK4 的阶数比显式 Euler 高，因此在刚性问题 $y'=-10^6y$ 上可以选取比显式 Euler 大得多的稳定步长。’",
+    "options": [],
+    "answer": "错误；RK4 与显式 Euler 都不是 A-稳定，稳定性都要求 $h|\\lambda|$ 有界；高阶不解除刚性带来的步长限制。",
+    "hint": "看试验方程对应的稳定函数；对负实数 $z$，比较 RK4 稳定区间与显式 Euler 的 $|1+z|\\le1$。",
+    "explanation": "取 $\\lambda=-10^6$，精确解快速衰减。显式 Euler 的实稳定条件为 $|1-10^6h|<1$，即 $0<h<2\\times10^{-6}$。RK4 在负实轴上的稳定区间约为 $(-2.78,0)$，故需 $0<h<2.78\\times10^{-6}$，与显式 Euler 同量级，并没有因四阶而允许大得多的步长。二者都不是 A-稳定；刚性方程的大步长稳定需用 A-稳定或 L-稳定的隐式方法，如隐式 Euler、梯形法或低阶 BDF。"
+  },
+  {
+    "id": "math/numerical-analysis/ode-numerical#5",
+    "node": "math/numerical-analysis/ode-numerical",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f(t,y)$ 在区域上对 $y$ 满足 Lipschitz 条件，Lipschitz 常数为 $L$，且初值问题的精确解 $y(t)$ 在 $[t_0,T]$ 上二阶连续可微，$|y''|\\le M_2$。证明显式 Euler 法的全局误差满足 $|y(t_n)-y_n|\\le C h$（步长 $h$ 足够小，$t_n\\in[t_0,T]$），即方法全局一阶收敛。",
+    "options": [],
+    "answer": "全局误差为 $O(h)$，显式 Euler 法为一阶收敛。",
+    "hint": "先由 Taylor 公式把精确解代入 Euler 格式，得单步余项 $|R_n|\\le\\frac{M_2}{2}h^2$；对误差递推 $|e_{n+1}|\\le(1+hL)|e_n|+R$ 用几何级数和 $1+hL\\le e^{hL}$。",
+    "explanation": "把精确解代入显式 Euler 格式：$y(t_{n+1})=y(t_n)+hf(t_n,y(t_n))+R_n$，其中 $|R_n|\\le\\frac{M_2}{2}h^2=:R$。记 $e_n=y(t_n)-y_n$，$e_0=0$，两式相减得 $e_{n+1}=e_n+h[f(t_n,y(t_n))-f(t_n,y_n)]+R_n$。由 Lipschitz 条件，$|e_{n+1}|\\le(1+hL)|e_n|+R$。令 $a=1+hL$，递推得 $|e_n|\\le R(1+a+\\cdots+a^{n-1})=R\\frac{a^n-1}{a-1}$。若 $L>0$，则 $\\frac{a^n-1}{hL}\\le\\frac{e^{nhL}-1}{L}\\le\\frac{e^{L(T-t_0)}-1}{L}$，所以 $|e_n|\\le\\frac{M_2}{2L}h(e^{L(T-t_0)}-1)=O(h)$。若 $L=0$，则 $|e_n|\\le nR\\le\\frac{M_2}{2}(T-t_0)h=O(h)$。因此全局误差为一阶。"
+  },
+  {
+    "id": "math/numerical-analysis/eigenvalues#1",
+    "node": "math/numerical-analysis/eigenvalues",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于幂法求矩阵的模最大特征值，下列说法正确的是：",
+    "options": [
+      "A. 只要模最大特征值唯一，任意非零初值都收敛到对应特征向量",
+      "B. 当 $A$ 可对角化、$|\\lambda_1|>|\\lambda_2|\\ge\\cdots$ 且初值在 $\\lambda_1$ 特征向量方向的分量非零时，归一化幂迭代收敛，误差约按 $|\\lambda_2/\\lambda_1|^k$ 衰减",
+      "C. 收敛快慢由 $|\\lambda_1/\\lambda_2|$ 决定，比值越小收敛越快",
+      "D. 若主特征值为负数，则幂法必不收敛"
+    ],
+    "answer": "B",
+    "hint": "回忆 $A^k v_0=\\sum_i c_i\\lambda_i^k x_i$，并检查主特征向量系数是否为零、其余项的相对衰减率。",
+    "explanation": "设 $v_0=\\sum_i c_i x_i$，则 $A^k v_0=\\lambda_1^k\\left(c_1x_1+\\sum_{i\\ge2}c_i(\\lambda_i/\\lambda_1)^k x_i\\right)$。当 $c_1\\ne0$、$|\\lambda_1|>|\\lambda_i|$（$i\\ge2$）时，大括号内其余项按 $|\\lambda_2/\\lambda_1|^k$ 衰减，归一化后趋于 $x_1$，故 B 对。A 忽略了 $c_1$ 可能为零；若 $c_1=0$，迭代会退向次大模特征方向。C 把比值写反了：$|\\lambda_2/\\lambda_1|$ 越接近 1 越慢。D 错：主特征值为负并不妨碍模的主导性，归一化时可吸收符号，仍可收敛（至多符号交替）。"
+  },
+  {
+    "id": "math/numerical-analysis/eigenvalues#2",
+    "node": "math/numerical-analysis/eigenvalues",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设 $A=\\begin{pmatrix}4&1\\\\1&3\\end{pmatrix}$，$v=\\begin{pmatrix}2\\\\1\\end{pmatrix}$。求 $v$ 的 Rayleigh 商 $\\mu(v)=\\frac{v^{\\mathsf T}Av}{v^{\\mathsf T}v}$。",
+    "options": [],
+    "answer": "$\\mu(v)=\\frac{23}{5}$",
+    "hint": "先算 $Av$，再作内积；也可以直接算 $v^{\\mathsf T}Av=4v_1^2+2v_1v_2+3v_2^2$。",
+    "explanation": "$Av=\\begin{pmatrix}4\\cdot2+1\\cdot1\\\\1\\cdot2+3\\cdot1\\end{pmatrix}=\\begin{pmatrix}9\\\\5\\end{pmatrix}$，所以 $v^{\\mathsf T}Av=2\\cdot9+1\\cdot5=23$，而 $v^{\\mathsf T}v=2^2+1^2=5$，故 $\\mu(v)=23/5=4.6$。由于 $A$ 对称，它的特征值为 $(7\\pm\\sqrt5)/2$，而 $\\mu(v)$ 是介于最小与最大特征值之间的加权平均。"
+  },
+  {
+    "id": "math/numerical-analysis/eigenvalues#3",
+    "node": "math/numerical-analysis/eigenvalues",
+    "difficulty": 3,
+    "type": "short",
+    "question": "反幂法与移位反幂法为何能求模最小或最靠近给定 $\\sigma$ 的特征值？设移位矩阵 $(A-\\sigma I)^{-1}$ 的模最大特征值对应 $\\lambda_j$，其与其余特征值分离，写出归一化幂迭代的渐近收敛因子，并说明每步的主要计算。",
+    "options": [],
+    "answer": "对 $A-\\sigma I$ 求逆后，最大模特征值为 $1/(\\lambda_j-\\sigma)$，其倒数即最靠近 $\\sigma$ 的特征值；渐近因子为 $|\\lambda_j-\\sigma|/\\min_{i\\ne j}|\\lambda_i-\\sigma|$；每步解一个带该移位的线性方程组，可预先作 LU 分解。",
+    "hint": "对 $A^{-1}$ 或 $(A-\\sigma I)^{-1}$ 做幂法；比较 $1/|\\lambda_i-\\sigma|$ 的大小，并回忆幂法收敛因子是次主与主特征值模之比。",
+    "explanation": "反幂法等价于对 $A^{-1}$ 做幂法，其最大模特征值为 $1/\\min_i|\\lambda_i|$，对应 $A$ 的模最小特征值。引入移位 $\\sigma$ 后，$B_\\sigma=(A-\\sigma I)^{-1}$ 的特征值为 $1/(\\lambda_i-\\sigma)$，其模最大者对应 $|\\lambda_i-\\sigma|$ 最小者 $\\lambda_j$，故迭代收敛到最靠近 $\\sigma$ 的特征向量，再取倒数得 $\\lambda_j$。若其余特征值中离 $\\sigma$ 最近者为 $\\lambda_m$，则主、次主特征值模之比为 $|\\lambda_j-\\sigma|/|\\lambda_m-\\sigma|$，这就是渐近收敛因子。每步需解 $(A-\\sigma I)v_{k+1}=v_k$，可先作 LU 分解并复用；$\\sigma$ 应近似 $\\lambda_j$，但不宜恰好等于它以免矩阵奇异。"
+  },
+  {
+    "id": "math/numerical-analysis/eigenvalues#4",
+    "node": "math/numerical-analysis/eigenvalues",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明理由：‘对任意实矩阵 $A$，若存在单位向量 $v$ 与实数 $\\mu$ 使 $\\|Av-\\mu v\\|_2=\\varepsilon$，则 $\\mu$ 到 $A$ 的某个特征值的距离不超过 $\\varepsilon$。’",
+    "options": [],
+    "answer": "错误；仅对正规矩阵有这种残量结论。非正规矩阵的残量可能远小于到谱的距离。",
+    "hint": "取 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，计算单位向量 $v=\\frac1{\\sqrt{1+\\varepsilon^2}}(1,\\varepsilon)^{\\mathsf T}$ 与 $\\mu=\\varepsilon$ 的残量。",
+    "explanation": "取 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，它是非正规的幂零矩阵，谱只有 $\\{0\\}$。令 $0<\\varepsilon<1$，$v=\\frac1{\\sqrt{1+\\varepsilon^2}}(1,\\varepsilon)^{\\mathsf T}$，$\\mu=\\varepsilon$。则 $Av-\\mu v=\\frac1{\\sqrt{1+\\varepsilon^2}}\\left(\\binom{\\varepsilon}{0}-\\binom{\\varepsilon}{\\varepsilon^2}\\right)=\\frac1{\\sqrt{1+\\varepsilon^2}}\\binom{0}{-\\varepsilon^2}$，残量为 $\\frac{\\varepsilon^2}{\\sqrt{1+\\varepsilon^2}}$，而 $\\mu$ 到谱的距离为 $\\varepsilon$；当 $\\varepsilon$ 很小时，残量是距离的高阶小量。故一般矩阵不能由残量直接控制特征值误差；对正规矩阵（特别地对称矩阵），有残量定理 $\\min_\\lambda|\\mu-\\lambda|\\le\\|Av-\\mu v\\|_2$。"
+  },
+  {
+    "id": "math/numerical-analysis/eigenvalues#5",
+    "node": "math/numerical-analysis/eigenvalues",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $A=(a_{ij})\\in\\mathbb C^{n\\times n}$，记 $R_i=\\sum_{j\\ne i}|a_{ij}|$。证明：$A$ 的每个特征值 $\\lambda$ 至少属于某个闭圆盘 $D_i=\\{z\\in\\mathbb C: |z-a_{ii}|\\le R_i\\}$。",
+    "options": [],
+    "answer": "每个特征值 $\\lambda$ 至少属于一个 Gershgorin 圆盘 $D_i$。",
+    "hint": "取 $Ax=\\lambda x$ 的非零特征向量，选 $|x_i|$ 最大的分量；由第 $i$ 行等式得 $(\\lambda-a_{ii})x_i=\\sum_{j\\ne i}a_{ij}x_j$，再取模估计。",
+    "explanation": "设 $x\\ne0$ 满足 $Ax=\\lambda x$。选取下标 $k$ 使 $|x_k|=\\max_i|x_i|>0$。由第 $k$ 个分量等式 $(\\lambda-a_{kk})x_k=\\sum_{j\\ne k}a_{kj}x_j$，取模并用三角不等式得 $|\\lambda-a_{kk}||x_k|\\le\\sum_{j\\ne k}|a_{kj}||x_j|\\le|x_k|\\sum_{j\\ne k}|a_{kj}|=|x_k|R_k$。两边除以正数 $|x_k|$，得 $|\\lambda-a_{kk}|\\le R_k$，即 $\\lambda\\in D_k$。证明只用到特征值定义与最大模分量，不需要 $A$ 可对角化或特征值互异。"
+  }
+]

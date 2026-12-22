@@ -1,0 +1,267 @@
+[
+  {
+    "id": "math/algebraic-topology/fundamental-group#1",
+    "node": "math/algebraic-topology/fundamental-group",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项同构于圆周的基本群 $\\pi_1(S^1,1)$（基点取 $1=e^{2\\pi i\\cdot 0}$）？",
+    "options": [
+      "A. $\\{0\\}$",
+      "B. $\\mathbb{Z}$",
+      "C. $\\mathbb{Z}/2\\mathbb{Z}$",
+      "D. $\\mathbb{Z}\\times\\mathbb{Z}$"
+    ],
+    "answer": "B",
+    "hint": "用覆盖 $p(t)=e^{2\\pi it}$ 与绕数：$\\deg(\\alpha)=\\tilde\\alpha(1)$。",
+    "explanation": "取覆盖 $p:\\mathbb R\\to S^1$，$p(t)=e^{2\\pi it}$。以 $1$ 为基点的闭路 $\\alpha$ 有唯一提升 $\\tilde\\alpha$ 使 $\\tilde\\alpha(0)=0$；同伦提升定理保证 $\\deg([\\alpha])=\\tilde\\alpha(1)\\in\\mathbb Z$ 只依赖同伦类，并且 $\\deg([\\alpha][\\beta])=\\deg[\\alpha]+\\deg[\\beta]$。对任意 $n\\in\\mathbb Z$，闭路 $\\alpha_n(t)=e^{2\\pi int}$ 的绕数为 $n$，故绕数满射；若 $\\deg[\\alpha]=0$，则 $H(s,t)=p((1-t)\\tilde\\alpha(s))$ 给出从 $\\alpha$ 到常值闭路的端点固定同伦，故绕数的核为零。因此 $\\pi_1(S^1,1)\\cong\\mathbb Z$，选 B。"
+  },
+  {
+    "id": "math/algebraic-topology/fundamental-group#2",
+    "node": "math/algebraic-topology/fundamental-group",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于基本群与单连通性，下列哪个命题正确？",
+    "options": [
+      "A. 若空间 $X$ 在某个基点处的基本群平凡，则 $X$ 必单连通。",
+      "B. 若道路连通空间 $X$ 满足 $\\pi_1(X,x_0)$ 平凡，则 $X$ 单连通。",
+      "C. $S^2$ 单连通，因为 $S^2$ 可缩。",
+      "D. 对道路连通空间 $X$ 中的两点 $x_0,x_1$，存在不依赖于连接路径的典范同构 $\\pi_1(X,x_0)\\cong\\pi_1(X,x_1)$。"
+    ],
+    "answer": "B",
+    "hint": "单连通要求同时满足道路连通与基本群平凡；两条不同连接路径给出的基点同构相差共轭。",
+    "explanation": "单连通的正式定义是：$X$ 道路连通且 $\\pi_1(X,x_0)$ 平凡，因此 B 正确。A 少了道路连通性：两个不相交的闭圆盘之并（或含至少两点的离散空间）在每个基点的 $\\pi_1$ 都平凡，但不是道路连通，因而并非单连通。C 错在理由：$S^2$ 并不可缩（例如 $H_2(S^2;\\mathbb Z)\\cong\\mathbb Z\\ne0$，而可缩空间的约化同调全为零）；$\\pi_1(S^2)=0$ 是另一个结论。D 错：沿路径 $\\gamma$ 得基点改变同构，但换一条连接路径，所得同构相差一个内自同构（共轭），一般而言没有不依赖路径的典范等同。"
+  },
+  {
+    "id": "math/algebraic-topology/fundamental-group#3",
+    "node": "math/algebraic-topology/fundamental-group",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\Gamma$ 是一个连通有限图，顶点数 $V=7$，边数 $E=11$。求 $\\pi_1(\\Gamma)$ 的同构类型，并求其阿贝尔化。",
+    "options": [],
+    "answer": "$\\pi_1(\\Gamma)\\cong F_5$，其阿贝尔化为 $\\mathbb Z^5$。",
+    "hint": "取极大树把树边收缩；只有非树边贡献自由生成元。",
+    "explanation": "连通有限图有极大树 $T$，它包含全部 $V=7$ 个顶点，共 $V-1=6$ 条边。把 $T$ 形变收缩为一点后，$\\Gamma$ 同伦等价于由其余 $E-(V-1)=11-6=5$ 条边组成的圆束 $\\bigvee_{5}S^1$。由 van Kampen（或对圆束逐个添加圆）得 $\\pi_1(\\Gamma)\\cong F_5$，秩为 $E-V+1=5$。自由群 $F_5=\\langle x_1,\\dots,x_5\\rangle$ 的阿贝尔化是 $\\mathbb Z^5$：把每个生成元的反向与可交换性加上去即可。不能用 $\\mathbb Z^{E}$：树上的边在收缩后不再贡献生成元。"
+  },
+  {
+    "id": "math/algebraic-topology/fundamental-group#4",
+    "node": "math/algebraic-topology/fundamental-group",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用 van Kampen 定理证明 $\\pi_1(T^2)\\cong\\mathbb Z^2$，其中 $T^2=S^1\\times S^1$。",
+    "options": [],
+    "answer": "$\\pi_1(T^2)\\cong\\langle a,b\\mid aba^{-1}b^{-1}=1\\rangle\\cong\\mathbb Z^2$。",
+    "hint": "把 $T^2$ 分解为“穿孔环面”与一个略大的圆盘；穿孔环面形变收缩到 $S^1\\vee S^1$，交集是圆环带，形变收缩到边界圆。",
+    "explanation": "取 $T^2$ 中一个嵌入的小闭圆盘 $D$。令 $U=T^2\\setminus D$，$V$ 为略大的开圆盘（包含 $D$），则 $U,V$ 是开集，$U\\cup V=T^2$，且 $U\\cap V$ 是开圆环带，形变收缩到边界圆 $S^1$。$U,V,U\\cap V$ 都道路连通。$V$ 可缩，故 $\\pi_1(V)=0$；$U$ 形变收缩到 $S^1\\vee S^1$，设两个圆生成元为 $a,b$，则 $\\pi_1(U)\\cong F_2=\\langle a,b\\rangle$。适当选取 $a,b$ 与基点后，沿边界圆走一圈，在 $U$ 的圆束模型里依次经过 $a,b,a^{-1},b^{-1}$，故边界圆的类在 $\\pi_1(U)$ 中等于交换子 $[a,b]=aba^{-1}b^{-1}$；在 $V$ 中它可缩，故在 $\\pi_1(V)$ 中的像为 $1$。van Kampen 定理的条件满足，于是 $\\pi_1(T^2)\\cong\\pi_1(U)*_{\\pi_1(U\\cap V)}\\pi_1(V)\\cong\\langle a,b\\mid aba^{-1}b^{-1}=1\\rangle$。关系 $aba^{-1}b^{-1}=1$ 等价于 $ab=ba$；把任何字交换整理成 $a^m b^n$ 后可见该展示群同构于 $\\mathbb Z^2$：映射 $a\\mapsto(1,0)$，$b\\mapsto(0,1)$ 给出从展示群到 $\\mathbb Z^2$ 的满同态，而 $a^m b^n$ 落核当且仅当 $m=n=0$。"
+  },
+  {
+    "id": "math/algebraic-topology/fundamental-group#5",
+    "node": "math/algebraic-topology/fundamental-group",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $f:(S^1,1)\\to(S^1,1)$ 是保持基点的连续映射。取覆盖 $p:\\mathbb R\\to S^1$，$p(t)=e^{2\\pi it}$，设 $\\tilde f:\\mathbb R\\to\\mathbb R$ 是 $f\\circ p$ 的提升并满足 $\\tilde f(0)=0$，故 $\\tilde f(t+1)=\\tilde f(t)+n$，其中整数 $n$ 称为 $f$ 的度。证明：(1) $f_*:\\pi_1(S^1,1)\\to\\pi_1(S^1,1)$ 在 $\\pi_1(S^1,1)\\cong\\mathbb Z$ 下是乘以 $n$ 的同态；(2) $f$ 可连续延拓为 $F:D^2\\to S^1$ 当且仅当 $n=0$。",
+    "options": [],
+    "answer": "(1) $f_*([\\alpha])=n[\\alpha]$（即 $f_*$ 是乘以 $n$）；(2) 可延拓当且仅当 $n=0$（即 $f$ 零伦）。",
+    "hint": "(1) 把闭路的提升代入 $\\tilde f$ 计算绕数；(2) 延拓时用 $S^1\\hookrightarrow D^2$ 的 $\\pi_1$；反向用 $\\tilde f$ 写出零伦与延拓。",
+    "explanation": "(1) 用绕数把 $\\pi_1(S^1,1)$ 等同于 $\\mathbb Z$：闭路 $\\alpha$ 的提升 $\\tilde\\alpha$（$\\tilde\\alpha(0)=0$）满足 $\\deg([\\alpha])=\\tilde\\alpha(1)$。记 $k=\\tilde\\alpha(1)$。因为 $\\tilde f(t+1)=\\tilde f(t)+n$，归纳得 $\\tilde f(t+k)=\\tilde f(t)+nk$（对负整数同样成立）。令 $\\gamma(t)=\\tilde f(\\tilde\\alpha(t))$，则 $\\gamma(0)=\\tilde f(0)=0$，且 $p(\\gamma(t))=p(\\tilde f(\\tilde\\alpha(t)))=f(p(\\tilde\\alpha(t)))=f(\\alpha(t))$，故 $\\gamma$ 是 $f\\circ\\alpha$ 从 $0$ 出发的提升。其终点 $\\gamma(1)=\\tilde f(k)=nk$，所以 $f_*([\\alpha])$ 的绕数为 $nk=n\\cdot\\deg([\\alpha])$。即 $f_*$ 是乘以 $n$，证毕。\n\n(2) 若存在延拓 $F:D^2\\to S^1$，记 $i:S^1\\hookrightarrow D^2$，则 $f=F\\circ i$，故 $f_*=F_*\\circ i_*$。由于 $D^2$ 可缩，$\\pi_1(D^2,1)=0$，于是 $f_*=0$。由 (1)，乘以 $n$ 是零同态，得 $n=0$。\n\n反之若 $n=0$，则 $\\tilde f(t+1)=\\tilde f(t)$，即 $\\tilde f$ 以 $1$ 为周期。定义 $F(\\rho e^{2\\pi it})=e^{2\\pi i\\rho \\tilde f(t)}$（$0\\le\\rho\\le1$）。由于 $\\tilde f$ 的周期性，$\\rho=0$ 时 $F=1$ 与 $t$ 无关，且表达式不随 $t\\mapsto t+1$ 改变，故 $F$ 在 $D^2$ 上良定义并连续；在边界 $\\rho=1$ 上 $F(e^{2\\pi it})=e^{2\\pi i\\tilde f(t)}=f(e^{2\\pi it})$。故 $f$ 可延拓。"
+  },
+  {
+    "id": "math/algebraic-topology/covering-spaces#1",
+    "node": "math/algebraic-topology/covering-spaces",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列映射中，哪一个不是覆盖映射？",
+    "options": [
+      "A. $p:\\mathbb R\\to S^1,\\ p(t)=e^{2\\pi i t}$",
+      "B. $p:S^1\\to S^1,\\ p(z)=z^n$（$n\\ge2$）",
+      "C. $p:S^n\\to\\mathbb R P^n$，对径点商映射（$n\\ge1$）",
+      "D. $p:[0,2\\pi)\\to S^1,\\ p(t)=e^{it}$"
+    ],
+    "answer": "D",
+    "hint": "覆盖要求每点有均匀覆盖邻域；检查 $D$ 在 $t=0$ 附近的局部同胚性。",
+    "explanation": "A 是万有覆盖：每点有开弧 $U$，其原像分成可数个互不相交的开区间，各自同胚映入 $U$。B 是 $n$ 叶覆盖：$z^n=w$ 有 $n$ 个不同解，且在 $z\\ne0$ 处局部为同胚，取足够小的弧即得均匀覆盖邻域。C 是二叶覆盖：$S^n$ 上的对径点 $\\{z,-z\\}$ 被粘为一点，取小开集后其原像分成两个不交的片。D 不是覆盖：在 $t=0$ 处，任何半开邻域 $[0,\\epsilon)$ 的像为圆周上从 $1$ 向逆时针方向的一侧小弧，不是 $1$ 在 $S^1$ 中的开邻域；因此 $1$ 没有均匀覆盖邻域（$p$ 在 $0$ 处甚至不是局部同胚）。"
+  },
+  {
+    "id": "math/algebraic-topology/covering-spaces#2",
+    "node": "math/algebraic-topology/covering-spaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X$ 道路连通、局部道路连通且半局部单连通，$G=\\pi_1(X,x_0)$，$p:(E,e_0)\\to(X,x_0)$ 是连通覆盖，$H=p_*\\pi_1(E,e_0)\\le G$。纤维 $p^{-1}(x_0)$ 的基数等于：",
+    "options": [
+      "A. $|G|$",
+      "B. $|H|$",
+      "C. $[G:H]$",
+      "D. $|N_G(H)/H|$"
+    ],
+    "answer": "C",
+    "hint": "单值作用使纤维与左陪集 $G/H$ 双射：起点 $e_0$ 的稳定子恰为 $H$。",
+    "explanation": "$G$ 通过单值作用（沿闭路提升）传递地作用在 $p^{-1}(x_0)$ 上（因 $E$ 连通）。点 $e_0$ 的稳定子是使闭路提升后回到 $e_0$ 的类，恰为 $p_*\\pi_1(E,e_0)=H$。轨道—稳定子定理给出 $p^{-1}(x_0)\\cong H\\backslash G$（右陪集），故纤维基数为 $[G:H]$，即覆盖次数。$|G|$、$|H|$ 一般不是有限数，与叶数无关；$|N_G(H)/H|$ 是覆叠变换群的阶，仅在 $H$ 正规（正则覆盖）时才等于 $[G:H]$。"
+  },
+  {
+    "id": "math/algebraic-topology/covering-spaces#3",
+    "node": "math/algebraic-topology/covering-spaces",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $n\\ge1$，$p_n:S^1\\to S^1$，$p_n(z)=z^n$。(1) 说明 $p_n$ 是 $n$ 叶覆盖；(2) 在 $\\pi_1(S^1,1)\\cong\\mathbb Z$ 下求 $p_{n*}\\pi_1(S^1,1)$；(3) 求 $\\operatorname{Deck}(S^1\\xrightarrow{p_n}S^1)$。",
+    "options": [],
+    "answer": "$p_n$ 是 $n$ 叶覆盖；$p_{n*}\\pi_1(S^1,1)=n\\mathbb Z$；$\\operatorname{Deck}\\cong\\mu_n\\cong\\mathbb Z/n\\mathbb Z$。",
+    "hint": "$z^n=w$ 有 $n$ 个解；闭路的绕数乘以 $n$；覆叠变换是旋转 $z\\mapsto\\zeta z$，$\\zeta^n=1$。",
+    "explanation": "(1) 对 $w\\in S^1$，$z^n=w$ 有 $n$ 个互异解，故每根纤维有 $n$ 点。$z\\mapsto z^n$ 在每点局部为开映射且局部同胚（可于局部取对数分支），并且每点有足够小的开弧 $U$ 使 $p_n^{-1}(U)$ 分成 $n$ 个开弧，$p_n$ 在每个开弧上同胚到 $U$。故 $p_n$ 是 $n$ 叶覆盖。\n\n(2) 取生成元 $\\alpha(t)=e^{2\\pi it}$。则 $p_n\\circ\\alpha(t)=e^{2\\pi i nt}$，绕数为 $n$。在 $\\pi_1(S^1,1)\\cong\\mathbb Z$（绕数）下，$p_{n*}$ 是乘以 $n$ 的映射，故像为 $n\\mathbb Z$。也可由分类定理：$p_{n*}\\pi_1$ 的指数等于叶数 $n$，而 $\\mathbb Z$ 的指数 $n$ 子群只有 $n\\mathbb Z$。\n\n(3) 若 $g$ 是覆叠变换，则 $g(z)^n=z^n$，故 $g(z)=\\zeta(z)z$，其中 $\\zeta(z)\\in\\mu_n$。由于 $S^1$ 连通而 $g$ 连续，$\\zeta$ 连续取值于离散群 $\\mu_n$，必为常数 $\\zeta\\in\\mu_n$。反之每个 $g_\\zeta(z)=\\zeta z$（$\\zeta^n=1$）都满足 $p_n\\circ g_\\zeta=p_n$，是覆叠变换。故 $\\operatorname{Deck}\\cong\\mu_n\\cong\\mathbb Z/n\\mathbb Z$。也可由分类定理：$H=n\\mathbb Z$ 在 $G=\\mathbb Z$ 中正规，$\\operatorname{Deck}\\cong G/H=\\mathbb Z/n\\mathbb Z$。"
+  },
+  {
+    "id": "math/algebraic-topology/covering-spaces#4",
+    "node": "math/algebraic-topology/covering-spaces",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $X$ 道路连通、局部道路连通且半局部单连通，$G=\\pi_1(X,x_0)$，$p:(E,e_0)\\to(X,x_0)$ 是连通覆盖，$H=p_*\\pi_1(E,e_0)$。证明 $\\operatorname{Deck}(E/X)\\cong N_G(H)/H$，其中 $N_G(H)$ 是 $H$ 在 $G$ 中的正规化子。",
+    "options": [],
+    "answer": "覆叠变换由 $g(e_0)$ 唯一决定；$g(e_0)=\\gamma\\cdot e_0$ 可实现的充要条件是 $\\gamma\\in N_G(H)$，且对应商去 $H$ 后给出群同构。",
+    "hint": "纤维 $p^{-1}(x_0)\\cong G/H$；若 $g(e_0)=\\gamma\\cdot e_0$，比较 $p_*\\pi_1(E,g(e_0))$ 的两种算法；充分性用提升判别法。",
+    "explanation": "用单值作用把纤维辨认为右陪集：$H\\gamma\\leftrightarrow\\gamma\\cdot e_0$（$\\gamma\\cdot e_0$ 表示从 $e_0$ 出发沿 $\\gamma$ 的提升的终点）。这是双射，且 $H$ 是 $e_0$ 的稳定子：$h\\in H$ 当且仅当 $h\\cdot e_0=e_0$。\n\n第一步：覆叠变换 $g$（即同胚 $g:E\\to E$ 满足 $p\\circ g=p$）由 $g(e_0)$ 唯一决定。事实上，若 $g,g'$ 都是 $p$ 的提升且 $g(e_0)=g'(e_0)$，由提升唯一性（$E$ 连通）得 $g=g'$。故 $g\\mapsto H\\gamma$（其中 $g(e_0)=\\gamma\\cdot e_0$）是单射。\n\n第二步：若 $g$ 是覆叠变换且 $g(e_0)=\\gamma\\cdot e_0$，则 $g_*$ 是同构，且 $p\\circ g=p$ 给出\n$p_*\\pi_1(E,g(e_0))=p_*g_*\\pi_1(E,e_0)=p_*\\pi_1(E,e_0)=H$。\n另一方面，把基点从 $e_0$ 沿闭路 $\\gamma$ 的提升移到 $\\gamma\\cdot e_0$，覆盖的基点改变公式给出 $p_*\\pi_1(E,\\gamma\\cdot e_0)=\\gamma^{-1}H\\gamma$。于是 $\\gamma^{-1}H\\gamma=H$，即 $\\gamma\\in N_G(H)$。\n\n第三步：反之设 $\\gamma\\in N_G(H)$。此时 $p_*\\pi_1(E,\\gamma\\cdot e_0)=\\gamma^{-1}H\\gamma=H=p_*\\pi_1(E,e_0)$。由提升判别法，存在提升 $g:E\\to E$，满足 $p\\circ g=p$ 且 $g(e_0)=\\gamma\\cdot e_0$。对 $\\gamma^{-1}$ 同样得提升 $h$，$h(e_0)=\\gamma^{-1}\\cdot e_0$。由单值作用，$g(\\gamma^{-1}\\cdot e_0)=e_0$、$h(\\gamma\\cdot e_0)=e_0$：例如 $g$ 把从 $e_0$ 到 $\\gamma^{-1}\\cdot e_0$ 的提升路径映为从 $\\gamma\\cdot e_0$ 出发、投影为 $\\gamma^{-1}$ 的提升路径，其终点是沿 $\\gamma$ 再沿 $\\gamma^{-1}$ 的闭路从 $e_0$ 出发的提升的终点，即 $e_0$。故 $g\\circ h$ 与 $h\\circ g$ 都是 $p$ 的提升且在 $e_0$ 处等于 $e_0$，由提升唯一性二者都是恒等映射。所以 $g$ 是同胚，因而是覆叠变换。又 $g$ 由 $g(e_0)=\\gamma\\cdot e_0$ 确定，故 $g\\mapsto H\\gamma$ 是满射，从而是双射。\n\n第四步：群运算。记 $g_\\gamma(e_0)=\\gamma\\cdot e_0$（$\\gamma\\in N_G(H)$）。若 $\\delta\\cdot e_0$ 是纤维中一点，$g_\\gamma$ 把它连同从 $e_0$ 出发的提升路径一起映为从 $\\gamma\\cdot e_0$ 出发、投影为 $\\delta$ 的提升路径，其终点是沿 $\\gamma$ 再沿 $\\delta$ 的路径从 $e_0$ 出发的提升的终点，即 $g_\\gamma(\\delta\\cdot e_0)=(\\gamma\\delta)\\cdot e_0$。于是 $(g_\\gamma\\circ g_\\delta)(e_0)=g_\\gamma(\\delta\\cdot e_0)=(\\gamma\\delta)\\cdot e_0=g_{\\gamma\\delta}(e_0)$，由提升唯一性得 $g_\\gamma\\circ g_\\delta=g_{\\gamma\\delta}$。因此映射 $\\gamma H\\mapsto g_\\gamma$ 是良定义的单射：若 $g_\\gamma=g_\\delta$，则 $\\gamma\\cdot e_0=\\delta\\cdot e_0$，两边右作用 $\\delta^{-1}$ 得 $\\gamma\\delta^{-1}\\cdot e_0=e_0$，即 $\\gamma\\delta^{-1}\\in H$，故 $H\\gamma=H\\delta$；若 $\\gamma'=\\gamma h$（$h\\in H$），则 $g_{\\gamma'}=g_\\gamma\\circ g_h=g_\\gamma$。前面已证它是满射，并且 $(\\gamma H)(\\delta H)=\\gamma\\delta H$ 与 $g_\\gamma\\circ g_\\delta=g_{\\gamma\\delta}$ 相容，所以 $\\gamma H\\mapsto g_\\gamma$ 给出群同构 $N_G(H)/H\\xrightarrow{\\ \\sim\\ }\\operatorname{Deck}(E/X)$。\n\n特别地，$H\\trianglelefteq G$ 时 $N_G(H)=G$，$\\operatorname{Deck}\\cong G/H$ 且阶为 $[G:H]$（正则覆盖）；$H=\\{1\\}$ 时得到 $\\operatorname{Deck}\\cong G$（万有覆盖）。"
+  },
+  {
+    "id": "math/algebraic-topology/covering-spaces#5",
+    "node": "math/algebraic-topology/covering-spaces",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设 $F_2=\\langle a,b\\rangle$，$\\varphi:F_2\\to S_3$ 为由 $a\\mapsto(123)$、$b\\mapsto(12)$ 给出的满同态，$K=\\mathrm{Stab}_{S_3}(1)$，$H=\\varphi^{-1}(K)$。由覆盖空间分类定理，$H$ 对应 $X=S^1\\vee S^1$ 的一个连通覆盖 $E\\to X$。求覆盖次数，判断该覆盖是否正则，并求 $\\operatorname{Deck}(E/X)$。",
+    "options": [],
+    "answer": "3 叶；非正则；$\\operatorname{Deck}(E/X)$ 是平凡群。",
+    "hint": "次数 $=[F_2:H]=[S_3:K]$；正则性看 $H$ 是否正规；覆叠变换群用 $N_{F_2}(H)/H$。",
+    "explanation": "因为 $(123)$ 与 $(12)$ 生成 $S_3$，$\\varphi$ 满射。$K=\\mathrm{Stab}_{S_3}(1)=\\{e,(23)\\}$ 的指数为 $[S_3:K]=6/2=3$，故 $[F_2:H]=3$，覆盖次数为 3。\n\n$K$ 在 $S_3$ 中不正规：例如 $(12)(23)(12)^{-1}=(13)\\notin K$。由于 $H=\\varphi^{-1}(K)$ 且 $\\varphi$ 满射，$H$ 在 $F_2$ 中正规当且仅当 $K$ 在 $S_3$ 中正规，因此 $H$ 不正规，覆盖不是正则覆盖。\n\n求覆叠变换群：同样由满射性，$xHx^{-1}=H\\iff\\varphi(x)K\\varphi(x)^{-1}=K$，所以 $N_{F_2}(H)=\\varphi^{-1}(N_{S_3}(K))$。$K$ 的阶为 2；若$N_{S_3}(K)$ 严格大于 $K$，则其阶是 6 的因数且被 2 整除，只能等于 6，这会使 $K$ 成为正规子群，与上面矛盾。因此 $N_{S_3}(K)=K$，从而 $N_{F_2}(H)=\\varphi^{-1}(K)=H$。由公式 $\\operatorname{Deck}(E/X)\\cong N_{F_2}(H)/H$ 得 $\\operatorname{Deck}(E/X)\\cong H/H=\\{1\\}$，即覆叠变换群平凡。\n\n这说明连通 3 叶覆盖可以只有恒等覆叠变换：因为 $H$ 不正规，$F_2/H$ 甚至不是群（只是一个 3 元集合），覆叠变换群只对应其中被正规化子保住的点。"
+  },
+  {
+    "id": "math/algebraic-topology/homology#1",
+    "node": "math/algebraic-topology/homology",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $(C_\\bullet,\\partial)$ 为链复形（$\\partial^2=0$）。$n$ 维同调群 $H_n(C)$ 的定义是：",
+    "options": [
+      "A. $\\ker\\partial_n/\\operatorname{im}\\partial_{n+1}$",
+      "B. $\\operatorname{im}\\partial_{n+1}/\\ker\\partial_n$",
+      "C. $\\ker\\partial_n/\\operatorname{im}\\partial_n$",
+      "D. $C_n/\\ker\\partial_n$"
+    ],
+    "answer": "A",
+    "hint": "闭链模边界；$\\partial^2=0$ 保证 $\\operatorname{im}\\partial_{n+1}\\subseteq\\ker\\partial_n$。",
+    "explanation": "闭链群 $Z_n=\\ker(\\partial_n:C_n\\to C_{n-1})$，边界群 $B_n=\\operatorname{im}(\\partial_{n+1}:C_{n+1}\\to C_n)$。$\\partial^2=0$ 给出 $B_n\\subseteq Z_n$，故可作商 $H_n=Z_n/B_n=\\ker\\partial_n/\\operatorname{im}\\partial_{n+1}$，即 A。B 中分子一般不是分母的子群，无意义；C 的分母 $\\operatorname{im}\\partial_n$ 位于 $C_{n-1}$ 而不是 $C_n$，不能这样作商；D 是 $C_n/\\ker\\partial_n\\cong\\operatorname{im}\\partial_n$，不是同调群。"
+  },
+  {
+    "id": "math/algebraic-topology/homology#2",
+    "node": "math/algebraic-topology/homology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设空间 $X$ 恰有 $3$ 个道路连通分支，$H_n$ 均取整系数。则 $H_0(X;\\mathbb Z)$ 与约化同调 $\\tilde H_0(X;\\mathbb Z)$ 分别是：",
+    "options": [
+      "A. $H_0\\cong\\mathbb Z^3$，$\\tilde H_0\\cong\\mathbb Z^3$",
+      "B. $H_0\\cong\\mathbb Z^3$，$\\tilde H_0\\cong\\mathbb Z^2$",
+      "C. $H_0\\cong\\mathbb Z^2$，$\\tilde H_0\\cong\\mathbb Z^3$",
+      "D. $H_0\\cong\\mathbb Z$，$\\tilde H_0\\cong\\mathbb Z^2$"
+    ],
+    "answer": "B",
+    "hint": "每个道路连通分支对 $H_0$ 贡献一个 $\\mathbb Z$；约化同调再商掉一个由基点生成的 $\\mathbb Z$。",
+    "explanation": "对不交并 $X=\\bigsqcup_{i=1}^3 X_i$，有 $H_0(X)\\cong\\bigoplus_i H_0(X_i)\\cong\\mathbb Z^3$：每个道路连通分支 $X_i$ 的 $H_0(X_i)\\cong\\mathbb Z$，由其中任一点生成。$H_0$ 由 $0$-单形生成，而约化同调 $\\tilde H_0=\\ker(\\varepsilon:H_0\\to\\mathbb Z)$（增广映射把每一点送到 $1$）比 $H_0$ 少一个自由生成元，故 $\\tilde H_0(X)\\cong\\mathbb Z^2$。所以选 B；注意 $H_0$ 直接反映道路连通分支的个数，而约化同调把它减去 $1$。"
+  },
+  {
+    "id": "math/algebraic-topology/homology#3",
+    "node": "math/algebraic-topology/homology",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X=S^1\\vee S^1\\vee S^2$。求 $H_0(X;\\mathbb Z),H_1(X;\\mathbb Z),H_2(X;\\mathbb Z)$，并给出 $\\pi_1(X)$ 及其阿贝尔化。",
+    "options": [],
+    "answer": "$H_0\\cong\\mathbb Z,\\ H_1\\cong\\mathbb Z^2,\\ H_2\\cong\\mathbb Z$，其余同调为 $0$；$\\pi_1(X)\\cong F_2$，$F_2^{\\mathrm{ab}}\\cong\\mathbb Z^2\\cong H_1(X)$。",
+    "hint": "楔和的约化同调是各部分的直和；基本群在楔和下是自由积。",
+    "explanation": "楔和 $S^1\\vee S^1\\vee S^2$ 的约化同调同构于各部分的约化同调直和（这是一个 CW 复形，可由胞腔链复形直接看出，或用 Mayer–Vietoris 归纳）：$\\tilde H_1(S^1)\\cong\\mathbb Z$，$\\tilde H_2(S^2)\\cong\\mathbb Z$，其余约化同调为零。故 $\\tilde H_1(X)\\cong\\mathbb Z^2$，$\\tilde H_2(X)\\cong\\mathbb Z$，其他约化同调为零；再加回 $H_0\\cong\\mathbb Z$（$X$ 道路连通）。由 van Kampen（或楔和的基本群公式）$\\pi_1(X)\\cong\\pi_1(S^1)*\\pi_1(S^1)*\\pi_1(S^2)\\cong\\mathbb Z*\\mathbb Z*\\{1\\}=F_2$。自由群 $F_2$ 的阿贝尔化为 $\\mathbb Z^2$，与 $H_1(X;\\mathbb Z)\\cong\\pi_1(X)^{\\mathrm{ab}}$ 一致；这里 $F_2$ 非交换而 $H_1$ 只看到交换化，因此 $H_1$ 并不等于 $\\pi_1$。"
+  },
+  {
+    "id": "math/algebraic-topology/homology#4",
+    "node": "math/algebraic-topology/homology",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用 Mayer–Vietoris 序列证明：对 $n\\ge1$，$H_k(S^n;\\mathbb Z)\\cong\\mathbb Z$ 当 $k=0$ 或 $k=n$，其余 $k$ 为 $0$。",
+    "options": [],
+    "answer": "对 $n$ 归纳：写 $S^n$ 为两个可缩子空间的并，交集形变收缩到 $S^{n-1}$，得 $\\tilde H_k(S^n)\\cong\\tilde H_{k-1}(S^{n-1})$；从 $S^1$ 的基例出发即得。",
+    "hint": "两个略加厚的开半球可缩，交集形变收缩到赤道 $S^{n-1}$；用约化同调版 Mayer–Vietoris，并先算 $n=1$ 的基例。",
+    "explanation": "把 $S^n$ 写成两个略加厚的开半球 $U,V$ 的并：$n\\ge1$ 时 $U,V$ 都可缩，$U\\cap V$ 形变收缩到赤道 $S^{n-1}$（$n=1$ 时赤道为两个点 $S^0$），从而 $\\tilde H_*(U)=\\tilde H_*(V)=0$。对内部覆盖 $S^n=U\\cup V$ 用约化同调版 Mayer–Vietoris 序列：\n$\\cdots\\to\\tilde H_k(U\\cap V)\\to\\tilde H_k(U)\\oplus\\tilde H_k(V)\\to\\tilde H_k(S^n)\\to\\tilde H_{k-1}(U\\cap V)\\to\\cdots$\n中间的项为零，故得同构 $\\tilde H_k(S^n)\\cong\\tilde H_{k-1}(U\\cap V)\\cong\\tilde H_{k-1}(S^{n-1})$（对一切 $k$）。\n\n对 $n$ 归纳。$n=1$ 时取 $k=1$ 得 $\\tilde H_1(S^1)\\cong\\tilde H_0(S^0)\\cong\\mathbb Z$，而 $\\tilde H_0(S^1)=0$（$S^1$ 道路连通）。设结论对 $n-1$ 成立。由上述同构：对 $1\\le k<n$，反复使用 $k$ 次得到 $\\tilde H_k(S^n)\\cong\\tilde H_0(S^{n-k})=0$（$S^{n-k}$ 道路连通）；对 $k=n$，使用 $n$ 次得到 $\\tilde H_n(S^n)\\cong\\tilde H_0(S^0)\\cong\\mathbb Z$；对 $k>n$，使用 $n$ 次得到 $\\tilde H_{k-n}(S^0)=0$（$k-n\\ge1$，而 $S^0$ 的约化同调仅在 $0$ 维非零）。故 $\\tilde H_k(S^n)$ 仅在 $k=n$ 为 $\\mathbb Z$，其余为零。最后，$S^n$ 道路连通给出 $H_0(S^n)\\cong\\mathbb Z$，而 $k\\ge1$ 时 $H_k=\\tilde H_k$，结论得证。"
+  },
+  {
+    "id": "math/algebraic-topology/homology#5",
+    "node": "math/algebraic-topology/homology",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $X$ 为有限 CW 复形，$c_i$ 为 $i$-维胞腔个数，$b_i=\\operatorname{rank}H_i(X;\\mathbb Z)$。证明 $\\sum_i(-1)^i c_i=\\sum_i(-1)^i b_i$；并举例说明这个数不能决定同调群本身。",
+    "options": [],
+    "answer": "对胞腔链复形用秩的零化度公式，交错和逐项相消得 $\\chi(X)=\\sum_i(-1)^i b_i$。例子：$T^2$ 与 Klein 瓶都有 $\\chi=0$，但同调群不同。",
+    "hint": "记 $Z_i=\\ker d_i$，$B_i=\\operatorname{im} d_{i+1}$，用短正合列 $0\\to Z_i\\to C_i\\to B_{i-1}\\to0$ 与 $0\\to B_i\\to Z_i\\to H_i\\to0$ 比较秩。",
+    "explanation": "把 $X$ 的胞腔链复形记为 $(C_*,d)$，其中 $C_i$ 是秩为 $c_i$ 的自由阿贝尔群，$d_i:C_i\\to C_{i-1}$。记 $Z_i=\\ker d_i$，$B_i=\\operatorname{im} d_{i+1}$，$z_i=\\operatorname{rank}Z_i$，$r_i=\\operatorname{rank}B_i$，$h_i=\\operatorname{rank}H_i(X;\\mathbb Z)=b_i$。由 $d^2=0$ 有 $B_i\\subseteq Z_i$ 且 $H_i=Z_i/B_i$。短正合列 $0\\to Z_i\\to C_i\\xrightarrow{d_i}B_{i-1}\\to0$ 给出 $c_i=z_i+r_{i-1}$；短正合列 $0\\to B_i\\to Z_i\\to H_i\\to0$ 给出 $z_i=r_i+h_i$。代入交错和：\n$\\sum_i(-1)^i c_i=\\sum_i(-1)^i(z_i+r_{i-1})=\\sum_i(-1)^i z_i-\\sum_i(-1)^i r_i=\\sum_i(-1)^i(z_i-r_i)=\\sum_i(-1)^i h_i$。\n由于 $C_i$ 的秩就是 $i$-胞腔数 $c_i$，左边即 $\\sum_i(-1)^i(\\text{$i$-胞腔个数})=\\chi(X)$。该计算只用链复形的秩，未涉及具体胞腔结构，故同一个空间的任意有限 CW 分解给出同一结果。\n\n这个数（Euler 示性数）不能决定同调群：环面 $T^2$ 有 $H_0\\cong\\mathbb Z$、$H_1\\cong\\mathbb Z^2$、$H_2\\cong\\mathbb Z$，故 $b_0=1,b_1=2,b_2=1$，$\\chi=1-2+1=0$；Klein 瓶有 $H_0\\cong\\mathbb Z$、$H_1\\cong\\mathbb Z\\oplus\\mathbb Z/2$、$H_2=0$，故 $b_0=1,b_1=1,b_2=0$，同样 $\\chi=1-1+0=0$。但 $H_1(T^2)\\cong\\mathbb Z^2\\not\\cong\\mathbb Z\\oplus\\mathbb Z/2\\cong H_1(K)$，所以 $\\chi$ 相同既不推出同调群相同，也看不出挠元。"
+  },
+  {
+    "id": "math/algebraic-topology/cohomology#1",
+    "node": "math/algebraic-topology/cohomology",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 $n\\ge1$。下列哪一项正确描述了 $S^n$ 的整系数上同调 $H^k(S^n;\\mathbb Z)$？",
+    "options": [
+      "A. $k=0$ 时为 $\\mathbb Z$，$k=n$ 时为 $\\mathbb Z$，其余为 $0$",
+      "B. $k=0$ 时为 $\\mathbb Z$，$k=1$ 时为 $\\mathbb Z$，其余为 $0$",
+      "C. $k=0$ 时为 $\\mathbb Z$，$k=n$ 时为 $\\mathbb Z/2$，其余为 $0$",
+      "D. 对所有 $k$ 均为 $\\mathbb Z$"
+    ],
+    "answer": "A",
+    "hint": "$S^n$ 只有 $0$ 维与 $n$ 维整同调为 $\\mathbb Z$，且这些同调群自由，泛系数定理中没有 $\\operatorname{Ext}$ 项。",
+    "explanation": "由同调计算 $H_0(S^n)\\cong\\mathbb Z$，$H_n(S^n)\\cong\\mathbb Z$，其余为 $0$。上同调的泛系数定理给出分裂短正合列 $0\\to\\operatorname{Ext}(H_{k-1},\\mathbb Z)\\to H^k\\to\\operatorname{Hom}(H_k,\\mathbb Z)\\to0$。这里各 $H_k$ 都自由，故 $\\operatorname{Ext}$ 项为零，$H^k\\cong\\operatorname{Hom}(H_k,\\mathbb Z)$：在 $k=0,n$ 时为 $\\mathbb Z$，其余为 $0$，即 A。注意这并不能一般地推出 $H^k\\cong H_k$：例如 $\\mathbb R P^2$ 的 $H_1\\cong\\mathbb Z/2$ 有挠元，其上同调会出现 $\\operatorname{Ext}$ 修正。"
+  },
+  {
+    "id": "math/algebraic-topology/cohomology#2",
+    "node": "math/algebraic-topology/cohomology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "由整系数上同调的泛系数定理，$H^2(\\mathbb R P^2;\\mathbb Z)$ 同构于：",
+    "options": [
+      "A. $0$",
+      "B. $\\mathbb Z$",
+      "C. $\\mathbb Z/2\\mathbb Z$",
+      "D. $\\mathbb Z\\oplus\\mathbb Z/2\\mathbb Z$"
+    ],
+    "answer": "C",
+    "hint": "写出这一阶的短正合列 $0\\to\\operatorname{Ext}(H_1,\\mathbb Z)\\to H^2\\to\\operatorname{Hom}(H_2,\\mathbb Z)\\to0$，并用 $H_1(\\mathbb R P^2)\\cong\\mathbb Z/2$、$H_2=0$。",
+    "explanation": "泛系数定理给出 $0\\to\\operatorname{Ext}(H_1(\\mathbb R P^2),\\mathbb Z)\\to H^2(\\mathbb R P^2;\\mathbb Z)\\to\\operatorname{Hom}(H_2(\\mathbb R P^2),\\mathbb Z)\\to0$。已知 $H_1\\cong\\mathbb Z/2$，$H_2=0$，故右端为 $\\operatorname{Hom}(0,\\mathbb Z)=0$，左端为 $\\operatorname{Ext}(\\mathbb Z/2,\\mathbb Z)\\cong\\mathbb Z/2$（用自由分解 $0\\to\\mathbb Z\\xrightarrow{\\times2}\\mathbb Z\\to\\mathbb Z/2\\to0$ 对 $\\operatorname{Hom}(-,\\mathbb Z)$ 计算）。于是 $H^2\\cong\\mathbb Z/2$，它完全来自 $\\operatorname{Ext}$ 项。这里 $H_2(\\mathbb R P^2;\\mathbb Z)=0$ 而 $H^2=\\mathbb Z/2$，说明上同调并非简单地等于 $\\operatorname{Hom}(H_n,\\mathbb Z)$。"
+  },
+  {
+    "id": "math/algebraic-topology/cohomology#3",
+    "node": "math/algebraic-topology/cohomology",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $T^2=S^1\\times S^1$，$a,b\\in H^1(T^2;\\mathbb Z)$ 为两个坐标圆的对偶类。下列哪一项正确？",
+    "options": [
+      "A. $a\\cup a\\ne0$，因为 $H^1$ 中的类可以相乘。",
+      "B. $a\\cup b$ 生成 $H^2(T^2;\\mathbb Z)$，且 $b\\cup a=-a\\cup b$。",
+      "C. $a\\cup b=0$，因为两个坐标圆的交集为空。",
+      "D. $a\\cup b$ 是 $H^2(T^2;\\mathbb Z)$ 中的 $2$-挠元。"
+    ],
+    "answer": "B",
+    "hint": "分次交换性：奇次类 $\\alpha$ 满足 $\\alpha\\cup\\alpha=-\\alpha\\cup\\alpha$；回忆 $H^*(T^2;\\mathbb Z)\\cong\\Lambda_{\\mathbb Z}(a,b)$。",
+    "explanation": "$H^*(T^2;\\mathbb Z)\\cong\\Lambda_{\\mathbb Z}(a,b)$，其中 $|a|=|b|=1$，$a^2=b^2=0$，$a\\cup b$ 是 $H^2(T^2;\\mathbb Z)\\cong\\mathbb Z$ 的生成元，$b\\cup a=-a\\cup b$。故 B 正确。A 错：由分次交换性，$a\\cup a=-a\\cup a$，在无挠的 $\\mathbb Z$ 系数下得 $a\\cup a=0$；一般地奇次类的平方是 $2$-挠。C 错：两个坐标圆 $S^1\\times\\{1\\}$ 与 $\\{1\\}\\times S^1$ 相交于一点，对偶地 $\\langle a\\cup b,[T^2]\\rangle=1\\ne0$，所以 $a\\cup b\\ne0$。D 错：$H^2(T^2;\\mathbb Z)\\cong\\mathbb Z$ 无挠元，$a\\cup b$ 是无限阶生成元。"
+  },
+  {
+    "id": "math/algebraic-topology/cohomology#4",
+    "node": "math/algebraic-topology/cohomology",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "设 $\\alpha\\in H^1(\\mathbb R P^2;\\mathbb F_2)$ 是非零类。确定分次环 $H^*(\\mathbb R P^2;\\mathbb F_2)$ 的生成元与乘法关系，说明 $\\alpha^2\\ne0$；并解释整系数 $H^*(\\mathbb R P^2;\\mathbb Z)$ 为何不能有类似的非零一次类平方。",
+    "options": [],
+    "answer": "$H^*(\\mathbb R P^2;\\mathbb F_2)\\cong\\mathbb F_2[\\alpha]/(\\alpha^3)$，$|\\alpha|=1$，$\\alpha^2\\ne0$ 生成 $H^2$。整系数时 $H^1(\\mathbb R P^2;\\mathbb Z)=0$；且对整系数奇次齐次类 $\\beta$，分次交换性给出 $2\\beta^2=0$，平方是 $2$-挠。",
+    "hint": "$\\mathbb F_2$ 上 $0\\le k\\le2$ 各有一维；$\\alpha^2\\ne0$ 可由 $\\mathbb F_2$ Poincaré 对偶的配对非退化（或横截相交一个点）得到。",
+    "explanation": "$\\mathbb F_2$ 系数时，由胞腔上链或由同调加泛系数定理，$H^0,H^1,H^2$ 均为 $\\mathbb F_2$（各一维），其余次数为零。$\\alpha$ 生成 $H^1$。因为 $H^3=0$，关系 $\\alpha^3=0$ 自动成立。又 $\\alpha^2\\ne0$：$\\mathbb R P^2$ 是闭连通 $2$ 维流形，$\\mathbb F_2$ 系数下 Poincaré 对偶给出非退化配对 $H^1\\times H^1\\to H^2$，$(u,v)\\mapsto\\langle u\\cup v,[\\mathbb R P^2]\\rangle$（几何上，两条处于一般位置的 $\\mathbb R P^1$ 横截交于一点，模 $2$ 计数为 $1$）。$H^1$ 是一维的，若 $\\alpha^2=0$ 配对就为零，矛盾，故 $\\alpha^2\\ne0$ 并生成 $H^2\\cong\\mathbb F_2$。没有其他生成元，于是 $H^*(\\mathbb R P^2;\\mathbb F_2)\\cong\\mathbb F_2[\\alpha]/(\\alpha^3)$（在特征 $2$ 下分次交换即交换）。\n\n整系数时，泛系数定理给出 $H^1(\\mathbb R P^2;\\mathbb Z)\\cong\\operatorname{Hom}(\\mathbb Z/2,\\mathbb Z)\\oplus\\operatorname{Ext}(\\mathbb Z,\\mathbb Z)=0$，根本不存在非零一次类；而 $H^2(\\mathbb R P^2;\\mathbb Z)\\cong\\mathbb Z/2$。更一般地，对分次交换环中的奇次齐次类 $\\beta$，分次交换性给 $\\beta\\cup\\beta=(-1)^{|\\beta|^2}\\beta\\cup\\beta=-\\beta\\cup\\beta$，故 $2\\beta^2=0$：在整系数下平方只能是 $2$-挠或零，不能像 $\\mathbb F_2$ 系数中那样自由地非零。这体现了杯积环结构依赖于系数环。"
+  },
+  {
+    "id": "math/algebraic-topology/cohomology#5",
+    "node": "math/algebraic-topology/cohomology",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设 $T^2=S^1\\times S^1$ 为二维环面，$[T^2]\\in H_2(T^2;\\mathbb Z)$ 为基本类，$a,b\\in H^1(T^2;\\mathbb Z)$ 分别为对偶于两个坐标圆 $S^1\\times\\{1\\}$ 和 $\\{1\\}\\times S^1$ 的类。求配对矩阵 $\\big(\\langle u_i\\cup u_j,[T^2]\\rangle\\big)_{i,j}$，其中 $(u_1,u_2)=(a,b)$；并说明 $\\mathbb R P^2$ 上为什么整系数配对 $H^2\\times H^0\\to\\mathbb Z$ 失败，而改用 $\\mathbb F_2$ 系数后 Poincaré 对偶成立。",
+    "options": [],
+    "answer": "配对矩阵为 $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$。$\\mathbb R P^2$ 不可定向：$H^2(\\mathbb R P^2;\\mathbb Z)\\cong\\mathbb Z/2$ 而 $H^0\\cong\\mathbb Z$，任何 $\\mathbb Z/2\\to\\mathbb Z$ 的配对为零，故整系数配对退化；$\\mathbb F_2$ 下 $H^0=H^1=H^2=\\mathbb F_2$，用模 $2$ 基本类 $[\\mathbb R P^2]\\in H_2(\\mathbb R P^2;\\mathbb F_2)$ 的帽积给出同构 $H^k\\cong H_{2-k}$，配对非退化。",
+    "hint": "两个坐标圆可微扰到横截交于一点；$a\\cup b$ 在基本类上的取值即代数相交数。$\\mathbb R P^2$ 不可定向，整系数最高维同调为 $0$。",
+    "explanation": "由 $H^*(T^2;\\mathbb Z)\\cong\\Lambda_{\\mathbb Z}(a,b)$（$a^2=b^2=0$，$a\\cup b$ 为 $H^2(T^2;\\mathbb Z)\\cong\\mathbb Z$ 的生成元，$b\\cup a=-a\\cup b$），以及 $\\langle a\\cup b,[T^2]\\rangle=1$（两个对偶坐标圆横截交于一点，取定向后交数为 $1$），得矩阵 $\\begin{pmatrix}\\langle a\\cup a,[T^2]\\rangle&\\langle a\\cup b,[T^2]\\rangle\\\\ \\langle b\\cup a,[T^2]\\rangle&\\langle b\\cup b,[T^2]\\rangle\\end{pmatrix}=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$。其行列式为 $1$，故配对 $H^1(T^2)\\times H^1(T^2)\\to\\mathbb Z$ 非退化，这正是二维可定向流形的 Poincaré 对偶（改取 $\\mathbb F_2$ 系数时矩阵为 $\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，同样非退化）。\n\n$\\mathbb R P^2$ 不可定向，$H_2(\\mathbb R P^2;\\mathbb Z)=0$，不存在整系数基本类；$H^2(\\mathbb R P^2;\\mathbb Z)\\cong\\mathbb Z/2$ 而 $H^0\\cong\\mathbb Z$，任何双线性配对 $H^2\\times H^0\\to\\mathbb Z$ 必为零：若 $\\alpha$ 生成 $H^2$，则 $2\\alpha=0$，从而 $2\\varphi(\\alpha,1)=\\varphi(2\\alpha,1)=0$，而 $\\mathbb Z$ 无 $2$-挠，故 $\\varphi(\\alpha,1)=0$。所以整系数配对退化，Poincaré 对偶失效。\n\n改用 $\\mathbb F_2$ 系数后，$H^0=H^1=H^2=\\mathbb F_2$ 且 $H_2(\\mathbb R P^2;\\mathbb F_2)\\cong\\mathbb F_2$，模 $2$ 基本类 $[\\mathbb R P^2]$ 存在，帽积 $\\cdot\\cap[\\mathbb R P^2]:H^k\\to H_{2-k}$ 为同构，等价的配对 $H^k\\times H^{2-k}\\to\\mathbb F_2$ 非退化；例如 $H^1$ 的生成元 $\\alpha$ 满足 $\\alpha^2\\ne0$。故不可定向流形需用 $\\mathbb Z/2$ 系数（或定向局部系）才有 Poincaré 对偶。"
+  }
+]

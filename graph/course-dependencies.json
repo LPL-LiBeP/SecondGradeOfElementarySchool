@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:19:26.663Z",
+  "generatedAt": "2026-12-22T17:34:58.038Z",
   "note": "课程级先修关系：source 必须先于 target 修读。课程内部节点级依赖见 graph/graph.json。",
   "courses": [
     {

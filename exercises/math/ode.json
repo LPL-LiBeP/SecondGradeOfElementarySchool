@@ -1,0 +1,382 @@
+[
+  {
+    "id": "math/ode/basic-concepts#1",
+    "node": "math/ode/basic-concepts",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "微分方程 $x^2y''+xy'-y=0$ 的阶数与类型是：",
+    "options": [
+      "A. 一阶线性齐次方程",
+      "B. 二阶线性齐次方程",
+      "C. 二阶非线性方程",
+      "D. 三阶线性方程"
+    ],
+    "answer": "B",
+    "hint": "看方程中出现的最高阶导数，并检查 $y,y',y''$ 是否都是一次且不互相相乘。",
+    "explanation": "方程中最高阶导数为 $y''$，故是二阶方程；$y'',y',y$ 都以一次方出现，系数 $x^2,x,-1$ 只依赖 $x$，右端为 $0$，所以是二阶线性齐次方程。选 B。"
+  },
+  {
+    "id": "math/ode/basic-concepts#2",
+    "node": "math/ode/basic-concepts",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "求解初值问题 $y'=xy$，$y(0)=1$。",
+    "options": [],
+    "answer": "$y=e^{x^2/2}$",
+    "hint": "分离变量得 $\\dfrac{\\mathrm dy}{y}=x\\,\\mathrm dx$，积分后再用初值定常数；同时留意 $y\\equiv0$ 这个常数解。",
+    "explanation": "当 $y\\ne0$ 时分离变量：$\\dfrac{\\mathrm dy}{y}=x\\,\\mathrm dx$，积分得 $\\ln|y|=\\dfrac{x^2}{2}+C_1$，即 $y=Ce^{x^2/2}$。由 $y(0)=1$ 得 $C=1$，故 $y=e^{x^2/2}$。$y\\equiv0$ 也是原方程的解，但不满足初值 $y(0)=1$，故舍去。该解在全实轴 $(-\\infty,+\\infty)$ 上存在。"
+  },
+  {
+    "id": "math/ode/basic-concepts#3",
+    "node": "math/ode/basic-concepts",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "初值问题 $y'=3y^{2/3}$，$y(0)=0$ 的解的情况是：",
+    "options": [
+      "A. 由 Picard–Lindelöf 定理，存在唯一解 $y\\equiv0$",
+      "B. 只有两个解：$y\\equiv0$ 与 $y=x^3$",
+      "C. 解不唯一：$y\\equiv0$ 与 $y=x^3$ 都是解，而且还可把 $y=0$ 与 $y=(x-c)^3$ 拼接成更多解",
+      "D. 无解，因为 $f(x,y)=3y^{2/3}$ 在 $y=0$ 处不可导"
+    ],
+    "answer": "C",
+    "hint": "检查 $f_y$ 在 $y=0$ 附近是否有界，并直接验证 $y=x^3$ 是否满足方程。",
+    "explanation": "$f(x,y)=3y^{2/3}$ 处处连续，由 Peano 定理解存在；但在 $y=0$ 附近 $|f(x,y)-f(x,0)|/|y|=3|y|^{-1/3}\\to\\infty$，不满足 Lipschitz 条件，唯一性不能保证。$y\\equiv0$ 是解；$y=x^3$ 满足 $y'=3x^2=3(x^3)^{2/3}$，也是解。更一般地，对任意 $c\\ge0$，在 $x\\le c$ 取 $y=0$、在 $x>c$ 取 $y=(x-c)^3$ 得到的函数也满足方程与初值，故解不唯一。右端不可导并不妨碍解的存在，D 错。选 C。"
+  },
+  {
+    "id": "math/ode/basic-concepts#4",
+    "node": "math/ode/basic-concepts",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解初值问题 $y'=\\dfrac{x^2+y^2}{xy}$，$y(1)=1$（$x>0$），并指出解的最大存在区间。",
+    "options": [],
+    "answer": "$y=x\\sqrt{1+2\\ln x}$，最大存在区间为 $(e^{-1/2},+\\infty)$",
+    "hint": "右端是 $y/x$ 的函数，令 $u=y/x$，则 $y'=u+xu'$。",
+    "explanation": "令 $u=y/x$，则 $y'=u+xu'$，方程化为 $u+xu'=\\dfrac{1+u^2}{u}=u+\\dfrac1u$，故 $xu'=\\dfrac1u$，即 $u\\,\\mathrm du=\\dfrac{\\mathrm dx}{x}$。积分得 $\\dfrac{u^2}{2}=\\ln x+C$，代回 $u=y/x$ 得 $y^2=x^2(2\\ln x+2C)$。初值 $y(1)=1$ 给出 $1=2C$，即 $C=\\tfrac12$，于是 $y^2=x^2(1+2\\ln x)$。由 $y(1)=1>0$ 取正支得 $y=x\\sqrt{1+2\\ln x}$。该式要求 $1+2\\ln x\\ge0$，即 $x\\ge e^{-1/2}$；在 $x=e^{-1/2}$ 处 $y=0$，右端分母 $xy=0$，方程无定义，所以最大存在区间是 $(e^{-1/2},+\\infty)$。"
+  },
+  {
+    "id": "math/ode/basic-concepts#5",
+    "node": "math/ode/basic-concepts",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求初值问题 $y'=y^2$，$y(0)=1$ 的解与最大存在区间，并描述解在区间右端点的行为。",
+    "options": [],
+    "answer": "$y=\\dfrac{1}{1-x}$，最大存在区间 $(-\\infty,1)$；当 $x\\to1^-$ 时 $y\\to+\\infty$（解爆破）",
+    "hint": "分离变量得 $\\dfrac{\\mathrm dy}{y^2}=\\mathrm dx$，注意积分后解出 $y$ 并检查分母何时为零。",
+    "explanation": "分离变量：$\\dfrac{\\mathrm dy}{y^2}=\\mathrm dx$，积分得 $-\\dfrac1y=x+C$，即 $y=-\\dfrac{1}{x+C}$。由 $y(0)=1$ 得 $C=-1$，故 $y=\\dfrac{1}{1-x}$，其定义区间为 $(-\\infty,1)$（取含初值点 $x=0$ 的那支）。当 $x\\to1^-$ 时 $y\\to+\\infty$，解在有限点处无界，不能延拓过 $x=1$。这表明 Picard–Lindelöf 定理只保证局部解，最大存在区间可能有限。"
+  },
+  {
+    "id": "math/ode/first-order#1",
+    "node": "math/ode/first-order",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "方程 $y'+y=e^{-x}$ 的通解是：",
+    "options": [
+      "A. $y=Ce^{-x}+e^{-x}$",
+      "B. $y=(x+C)e^{-x}$",
+      "C. $y=Ce^{x}+e^{-x}$",
+      "D. $y=(C-x)e^{-x}$"
+    ],
+    "answer": "B",
+    "hint": "取积分因子 $\\mu(x)=e^{\\int 1\\,\\mathrm dx}=e^x$，把左端凑成 $(\\mu y)'$。",
+    "explanation": "积分因子 $\\mu=e^{\\int P\\,\\mathrm dx}=e^{\\int1\\,\\mathrm dx}=e^x$。方程两边乘 $e^x$ 得 $(e^xy)'=e^xe^{-x}=1$，积分得 $e^xy=x+C$，故 $y=(x+C)e^{-x}$，选 B。A 代入左端为 $0$，C 代入得 $2Ce^x$，D 代入得 $-e^{-x}$，都不等于 $e^{-x}$。这里右端 $e^{-x}$ 与齐次解 $e^{-x}$ 同型，特解需多乘一个 $x$，通解中表现为 $xe^{-x}$ 项。"
+  },
+  {
+    "id": "math/ode/first-order#2",
+    "node": "math/ode/first-order",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "求方程 $(2xy+3x^2)\\,\\mathrm dx+(x^2+2y)\\,\\mathrm dy=0$ 的通解。",
+    "options": [],
+    "answer": "$x^2y+x^3+y^2=C$",
+    "hint": "先验证恰当性 $\\partial M/\\partial y=\\partial N/\\partial x$，再由 $u_x=M$ 积分并设待定函数 $\\psi(y)$。",
+    "explanation": "$M=2xy+3x^2$，$N=x^2+2y$。$M_y=2x=N_x$，且 $M,N$ 在全平面上 $C^1$，故方程为恰当方程。由 $u_x=M$ 得 $u=x^2y+x^3+\\psi(y)$；再由 $u_y=x^2+\\psi'(y)=N=x^2+2y$ 得 $\\psi'(y)=2y$，$\\psi=y^2$。故 $u=x^2y+x^3+y^2$，通解为 $x^2y+x^3+y^2=C$。"
+  },
+  {
+    "id": "math/ode/first-order#3",
+    "node": "math/ode/first-order",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解初值问题 $y'+y=y^2$，$y(0)=\\dfrac12$。",
+    "options": [],
+    "answer": "$y=\\dfrac{1}{1+e^x}$，$x\\in\\mathbb R$",
+    "hint": "这是 $n=2$ 的 Bernoulli 方程，令 $z=y^{-1}$ 化为关于 $z$ 的一阶线性方程；不要忘记 $y\\equiv0$。",
+    "explanation": "当 $y\\ne0$ 时，两边除以 $y^2$ 并令 $z=y^{-1}$，则 $z'=-y^{-2}y'$，方程化为 $z'-z=-1$。积分因子 $e^{-x}$，得 $(ze^{-x})'=-e^{-x}$，故 $ze^{-x}=e^{-x}+C$，$z=1+Ce^x$，即 $y=\\dfrac{1}{1+Ce^x}$。由 $y(0)=\\dfrac12$ 得 $\\dfrac{1}{1+C}=\\dfrac12$，故 $C=1$，$y=\\dfrac{1}{1+e^x}$。又 $y\\equiv0$ 是原方程的常数解，但不满足初值 $y(0)=\\dfrac12$，故取上面的解。对一切实数 $x$，$1+e^x>0$，解在全实轴存在。"
+  },
+  {
+    "id": "math/ode/first-order#4",
+    "node": "math/ode/first-order",
+    "difficulty": 3,
+    "type": "short",
+    "question": "求方程 $y\\,\\mathrm dx+2x\\,\\mathrm dy=0$ 的一个只依赖于 $y$ 的积分因子，并求通解。",
+    "options": [],
+    "answer": "$\\mu(y)=y$，通解 $xy^2=C$",
+    "hint": "记 $M=y$，$N=2x$，验证 $(N_x-M_y)/M$ 是否只含 $y$。",
+    "explanation": "$M=y$，$N=2x$，$M_y=1$，$N_x=2$。$\\dfrac{N_x-M_y}{M}=\\dfrac{1}{y}$ 只含 $y$，故取 $\\mu(y)=\\exp\\left(\\int\\dfrac1y\\,\\mathrm dy\\right)=y$。乘以 $y$ 后方程成为 $y^2\\,\\mathrm dx+2xy\\,\\mathrm dy=0$，此时 $\\partial(y^2)/\\partial y=2y=\\partial(2xy)/\\partial x$，已恰当。由 $u_x=y^2$ 得 $u=xy^2+\\psi(y)$，再由 $u_y=2xy+\\psi'(y)=2xy$ 得 $\\psi'=0$，故 $u=xy^2$，通解 $xy^2=C$。此外 $y\\equiv0$ 本身也是原方程的解，对应 $C=0$ 的情形。"
+  },
+  {
+    "id": "math/ode/first-order#5",
+    "node": "math/ode/first-order",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "在区域 $D=\\mathbb R^2\\setminus\\{(0,0)\\}$ 上，微分形式 $\\omega=\\dfrac{-y\\,\\mathrm dx+x\\,\\mathrm dy}{x^2+y^2}$ 满足 $\\dfrac{\\partial M}{\\partial y}=\\dfrac{\\partial N}{\\partial x}$。判断 $\\omega$ 是否为恰当微分，并说明理由。",
+    "options": [],
+    "answer": "不是恰当微分；$D$ 不是单连通区域，且沿单位圆周一周的积分为 $2\\pi\\ne0$",
+    "hint": "恰当微分沿任何闭曲线的积分必须为零。取单位圆 $x=\\cos\\theta$，$y=\\sin\\theta$ 计算一周的积分；并注意 $D$ 有洞。",
+    "explanation": "这里 $M=\\dfrac{-y}{x^2+y^2}$，$N=\\dfrac{x}{x^2+y^2}$，直接计算可得 $M_y=\\dfrac{y^2-x^2}{(x^2+y^2)^2}=N_x$，所以 $\\omega$ 是闭形式。但 $D$ 不是单连通区域，闭形式未必恰当。沿单位圆 $x=\\cos\\theta$，$y=\\sin\\theta$（$0\\le\\theta\\le2\\pi$）积分：$\\mathrm dx=-\\sin\\theta\\,\\mathrm d\\theta$，$\\mathrm dy=\\cos\\theta\\,\\mathrm d\\theta$，$x^2+y^2=1$，故 $\\omega=(-\\sin\\theta)(-\\sin\\theta\\,\\mathrm d\\theta)+(\\cos\\theta)(\\cos\\theta\\,\\mathrm d\\theta)=\\mathrm d\\theta$，一周积分为 $\\int_0^{2\\pi}\\mathrm d\\theta=2\\pi\\ne0$。若 $\\omega=\\mathrm du$ 恰当，则闭曲线积分必为零，矛盾。因此 $\\omega$ 不是恰当微分；其局部原函数为 $\\theta=\\arctan(y/x)$，但多值、不能在整个 $D$ 上单值延拓，这正是区域有洞时“闭而不恰当”的典型例子。"
+  },
+  {
+    "id": "math/ode/linear-higher#1",
+    "node": "math/ode/linear-higher",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $y_1,y_2$ 都是非齐次方程 $y''+p(x)y'+q(x)y=g(x)$ 的解，其中 $p,q,g$ 在区间 $I$ 上连续。下列函数中一定是该非齐次方程在 $I$ 上的解的是：",
+    "options": [
+      "A. $y_1+y_2$",
+      "B. $y_1-y_2$",
+      "C. $2y_1$",
+      "D. $\\dfrac{y_1+y_2}{2}$"
+    ],
+    "answer": "D",
+    "hint": "利用线性算子 $L[y]=y''+py'+qy$ 的线性性：$L[y_1]=L[y_2]=g$。",
+    "explanation": "记 $L[y]=y''+p(x)y'+q(x)y$，由线性性 $L[y_1+y_2]=g+g=2g$，$L[y_1-y_2]=g-g=0$，$L[2y_1]=2g$，只有 $L\\left[\\dfrac{y_1+y_2}{2}\\right]=\\dfrac{g+g}{2}=g$。所以选 D。顺便可见 B 是齐次方程的解，说明两个非齐次解之差为齐次解。"
+  },
+  {
+    "id": "math/ode/linear-higher#2",
+    "node": "math/ode/linear-higher",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $y_1,y_2$ 是方程 $y''+p(x)y'+q(x)y=0$ 在区间 $I$ 上的两个解，$p,q$ 在 $I$ 上连续。记 $W(x)=y_1y_2'-y_1'y_2$。证明 Abel 恒等式 $W(x)=W(x_0)\\exp\\left(-\\int_{x_0}^x p(t)\\,\\mathrm dt\\right)$（$x_0\\in I$），并说明 $W$ 要么恒为零、要么在 $I$ 上处处不为零。",
+    "options": [],
+    "answer": "$W(x)=W(x_0)e^{-\\int_{x_0}^x p(t)\\,\\mathrm dt}$；故 $W\\equiv0$ 或 $W$ 恒不为零",
+    "hint": "先对 $W$ 求导，把 $y_1'',y_2''$ 用方程换成 $-py'-qy$，化简得 $W'=-pW$，再解这个一阶线性方程。",
+    "explanation": "由 $y_i''=-p y_i'-q y_i$（$i=1,2$）及乘积求导，$W'=y_1y_2''-y_1''y_2=y_1(-py_2'-qy_2)-(-py_1'-qy_1)y_2=-p(y_1y_2'-y_1'y_2)=-pW$。这是关于 $W$ 的一阶线性齐次方程，解为 $W(x)=W(x_0)\\exp\\left(-\\int_{x_0}^x p(t)\\,\\mathrm dt\\right)$。由于指数因子对所有 $x$ 都不为零，若 $W(x_0)\\ne0$ 则 $W$ 处处不为零；若 $W(x_0)=0$ 则 $W\\equiv0$。这也给出了“两个解线性相关当且仅当 $W\\equiv0$”的判定基础。"
+  },
+  {
+    "id": "math/ode/linear-higher#3",
+    "node": "math/ode/linear-higher",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "已知 $y_1=x^2$ 是方程 $x^2y''-2y=0$（$x>0$）的一个解。用降阶法求该方程在 $x>0$ 上的通解。",
+    "options": [],
+    "answer": "$y=C_1x^2+C_2x^{-1}$",
+    "hint": "令 $y=ux^2$，代入后令 $v=u'$，会得到一个关于 $v$ 的一阶线性方程。",
+    "explanation": "令 $y=ux^2$，则 $y'=u'x^2+2ux$，$y''=u''x^2+4u'x+2u$。代入 $x^2y''-2y=0$ 得 $x^4u''+4x^3u'=0$，即 $xu''+4u'=0$。令 $v=u'$，得 $xv'+4v=0$，解得 $v=Cx^{-4}$，故 $u=-\\dfrac{C}{3}x^{-3}+C_2$（把 $-\\dfrac{C}{3}$ 重新记为 $C_1$）。于是 $y=x^2u=C_1x^2+C_2x^{-1}$。因为 $x^{-1}$ 与 $x^2$ 在 $x>0$ 上线性无关，故这就是通解。也可直接用降阶公式 $y_2=y_1\\int\\dfrac{1}{y_1^2}e^{-\\int a_1\\,\\mathrm dx}\\,\\mathrm dx=x^2\\int x^{-4}\\,\\mathrm dx=-\\dfrac{1}{3x}$，取 $y_2=x^{-1}$。"
+  },
+  {
+    "id": "math/ode/linear-higher#4",
+    "node": "math/ode/linear-higher",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用常数变易法求方程 $y''+y=\\sec x$ 在区间 $(-\\pi/2,\\pi/2)$ 上的通解。",
+    "options": [],
+    "answer": "$y=C_1\\cos x+C_2\\sin x+\\cos x\\ln(\\cos x)+x\\sin x$",
+    "hint": "取 $y_1=\\cos x$，$y_2=\\sin x$，计算 $W=y_1y_2'-y_1'y_2$，再用 $c_1'=-y_2g/W$，$c_2'=y_1g/W$。",
+    "explanation": "对应齐次方程的通解为 $C_1\\cos x+C_2\\sin x$。取 $y_1=\\cos x$，$y_2=\\sin x$，则 $W=\\cos^2x+\\sin^2x=1$，$g=\\sec x$。由常数变易公式 $c_1'=-y_2g/W=-\\sin x\\cdot\\sec x=-\\tan x$，$c_2'=y_1g/W=\\cos x\\cdot\\sec x=1$，积分得 $c_1=\\ln(\\cos x)$（在 $(-\\pi/2,\\pi/2)$ 上 $\\cos x>0$），$c_2=x$。于是 $y_p=\\cos x\\ln(\\cos x)+x\\sin x$，通解为 $y=C_1\\cos x+C_2\\sin x+\\cos x\\ln(\\cos x)+x\\sin x$。直接验证得 $y_p''+y_p=\\sec x$。"
+  },
+  {
+    "id": "math/ode/linear-higher#5",
+    "node": "math/ode/linear-higher",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "在 $(-1,1)$ 上取 $y_1=x^2$，$y_2=x|x|$。下列判断正确的是：",
+    "options": [
+      "A. $y_1,y_2$ 线性相关，因为 $W\\equiv0$",
+      "B. $y_1,y_2$ 线性无关，但 $W\\equiv0$",
+      "C. $y_1,y_2$ 线性无关，且当 $x\\ne0$ 时 $W\\ne0$",
+      "D. $y_1,y_2$ 线性相关，因为 $x>0$ 时 $y_1=y_2$"
+    ],
+    "answer": "B",
+    "hint": "分别在 $x>0$ 与 $x<0$ 上写出 $y_2$，计算 $W$；再按定义判断是否存在不全为零的常数使组合恒为零。",
+    "explanation": "当 $x>0$ 时 $y_2=x^2=y_1$，当 $x<0$ 时 $y_2=-x^2=-y_1$，故 $W=y_1y_2'-y_1'y_2$ 在 $x>0$ 与 $x<0$ 上都为 $0$，在 $x=0$ 处也为 $0$，即 $W\\equiv0$。但若 $c_1x^2+c_2x|x|\\equiv0$，在 $x>0$ 上得 $c_1+c_2=0$，在 $x<0$ 上得 $c_1-c_2=0$，故 $c_1=c_2=0$，两函数线性无关。所以选 B。这说明对一般的 $C^1$ 函数，$W\\equiv0$ 不能推出线性相关；这里的 $y_2$ 在 $x=0$ 处二阶导数不存在，它们不是同一个二阶齐次线性方程的解，因此不违背“解函数情形下 $W\\equiv0$ 当且仅当线性相关”的结论。"
+  },
+  {
+    "id": "math/ode/constant-coefficient#1",
+    "node": "math/ode/constant-coefficient",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "方程 $y''-2y'+y=0$ 的通解是：",
+    "options": [
+      "A. $y=C_1e^x+C_2e^{-x}$",
+      "B. $y=(C_1+C_2x)e^x$",
+      "C. $y=C_1e^x+C_2xe^{-x}$",
+      "D. $y=(C_1+C_2x)e^{-x}$"
+    ],
+    "answer": "B",
+    "hint": "写出特征方程 $(r-1)^2=0$，注意 $r=1$ 是二重根。",
+    "explanation": "特征方程为 $r^2-2r+1=(r-1)^2=0$，$r=1$ 是二重根。二重实根 $r$ 对应两个线性无关解 $e^{rx}$ 与 $xe^{rx}$，故通解 $y=(C_1+C_2x)e^x$，选 B。若只写 $C_1e^x+C_2e^x$，只含一个独立常数，不足以构成通解。"
+  },
+  {
+    "id": "math/ode/constant-coefficient#2",
+    "node": "math/ode/constant-coefficient",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解初值问题 $y''+4y'+4y=0$，$y(0)=1$，$y'(0)=0$。",
+    "options": [],
+    "answer": "$y=(1+2x)e^{-2x}$",
+    "hint": "特征方程 $(r+2)^2=0$，通解为 $(C_1+C_2x)e^{-2x}$，再由两个初值定 $C_1,C_2$。",
+    "explanation": "特征方程 $r^2+4r+4=(r+2)^2=0$，$r=-2$ 为二重根，故 $y=(C_1+C_2x)e^{-2x}$。由 $y(0)=C_1=1$；$y'=C_2e^{-2x}-2(C_1+C_2x)e^{-2x}$，故 $y'(0)=C_2-2C_1=0$，得 $C_2=2$。因此 $y=(1+2x)e^{-2x}$。这是临界阻尼情形，对 $x\\ge0$ 有 $y'(x)=-4xe^{-2x}\\le0$，解单调衰减到 $0$。"
+  },
+  {
+    "id": "math/ode/constant-coefficient#3",
+    "node": "math/ode/constant-coefficient",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求方程 $y''+y=\\cos x$ 的通解。",
+    "options": [],
+    "answer": "$y=C_1\\cos x+C_2\\sin x+\\dfrac12x\\sin x$",
+    "hint": "齐次特征根为 $\\pm i$，而右端 $\\cos x$ 对应 $\\alpha\\pm i\\beta=\\pm i$ 是特征根，所以试解要乘 $x$，设为 $Ax\\cos x+Bx\\sin x$。",
+    "explanation": "特征方程 $r^2+1=0$，$r=\\pm i$，齐次通解 $C_1\\cos x+C_2\\sin x$。右端 $\\cos x$ 对应 $\\alpha=0$，$\\beta=1$，$\\alpha\\pm i\\beta=\\pm i$ 恰是特征根（重数 $k=1$），故设 $y_p=Ax\\cos x+Bx\\sin x$。代入得 $y_p''+y_p=-2A\\sin x+2B\\cos x=\\cos x$，故 $A=0$，$B=\\dfrac12$，$y_p=\\dfrac12x\\sin x$。通解为 $y=C_1\\cos x+C_2\\sin x+\\dfrac12x\\sin x$。若误设 $y_p=A\\cos x+B\\sin x$，则左端恒为 $0$，无法匹配。"
+  },
+  {
+    "id": "math/ode/constant-coefficient#4",
+    "node": "math/ode/constant-coefficient",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 Euler 方程 $x^2y''-3xy'+4y=0$ 在 $x>0$ 上的通解。",
+    "options": [],
+    "answer": "$y=x^2(C_1+C_2\\ln x)$",
+    "hint": "令 $x=e^t$，$D=\\dfrac{\\mathrm d}{\\mathrm dt}$，则 $x^2y''=D(D-1)y$，$xy'=Dy$。",
+    "explanation": "令 $x=e^t$（即 $t=\\ln x$），则 $xy'=Dy$，$x^2y''=D(D-1)y$。原方程化为 $[D(D-1)-3D+4]y=0$，即 $(D^2-4D+4)y=(D-2)^2y=0$。于是 $y=(C_1+C_2t)e^{2t}=x^2(C_1+C_2\\ln x)$。也可直接把 $y=x^r$ 代入得特征方程 $r(r-1)-3r+4=(r-2)^2=0$，二重根 $r=2$ 给出 $x^2$ 与 $x^2\\ln x$。"
+  },
+  {
+    "id": "math/ode/constant-coefficient#5",
+    "node": "math/ode/constant-coefficient",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "对常系数方程 $y''+ay'+by=0$（$a,b$ 为实常数），其所有解当 $x\\to+\\infty$ 时都趋于 $0$ 的充要条件是：",
+    "options": [
+      "A. $a>0,\\ b>0$",
+      "B. $a\\ge0,\\ b>0$",
+      "C. $a>0,\\ b\\ge0$",
+      "D. $a<0,\\ b>0$"
+    ],
+    "answer": "A",
+    "hint": "设特征根为 $r_1,r_2$，所有解趋于零当且仅当 $\\operatorname{Re}r_{1,2}<0$；用 $r_1+r_2=-a$、$r_1r_2=b$ 判断。",
+    "explanation": "所有解 $x\\to+\\infty$ 时趋于 $0$ 当且仅当两个特征根的实部都严格小于 $0$。由 $r_1+r_2=-a$、$r_1r_2=b$：若两根实部都为负，则和 $=-a<0$ 得 $a>0$，积 $b>0$；反之若 $a>0,b>0$，判别式 $a^2-4b<0$ 时两根为共轭复根且实部 $-a/2<0$，判别式 $\\ge0$ 时两根为负实数（和负、积正），故 $a>0,b>0$ 充分。若 $b=0$ 有零根；若 $a=0$ 有纯虚根或在 $b<0$ 时有正根，均不满足。选 A。"
+  },
+  {
+    "id": "math/ode/systems-series#1",
+    "node": "math/ode/systems-series",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 $n$ 阶实方阵 $A,B$ 的矩阵指数 $e^{At}=\\sum_{k=0}^{\\infty}\\dfrac{t^kA^k}{k!}$，下列说法正确的是：",
+    "options": [
+      "A. 对任意 $A,B$ 都有 $e^{A+B}=e^{A}e^{B}$",
+      "B. 若 $AB=BA$，则 $e^{A+B}=e^{A}e^{B}$",
+      "C. $e^{A}$ 的 $(i,j)$ 元就是 $e^{a_{ij}}$",
+      "D. $e^{A}$ 可逆当且仅当 $A$ 可逆"
+    ],
+    "answer": "B",
+    "hint": "把两个指数级数相乘，需要重排项；重排成立的关键是对易性。再回忆 $(e^{A})^{-1}$。",
+    "explanation": "若 $AB=BA$，二项式定理 $(A+B)^k=\\sum_{j=0}^k\\binom{k}{j}A^jB^{k-j}$ 成立，展开 $e^{A}e^{B}$ 逐项合并即得 $e^{A+B}$，B 正确。一般 $AB\\ne BA$ 时 $e^{A+B}\\ne e^{A}e^{B}$，例如 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$B=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$，$A^2=B^2=0$，故 $e^{A}=I+A$，$e^{B}=I+B$，$e^{A}e^{B}=\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}$；而 $(A+B)^2=I$，$e^{A+B}=\\cosh1\\,I+\\sinh1\\,(A+B)=\\begin{pmatrix}\\cosh1&\\sinh1\\\\\\sinh1&\\cosh1\\end{pmatrix}$，两者不同，A 错。矩阵指数是矩阵级数而非逐元素取指数，C 错。$e^{A}$ 总是可逆，$(e^{A})^{-1}=e^{-A}$，与 $A$ 是否可逆无关，D 错。"
+  },
+  {
+    "id": "math/ode/systems-series#2",
+    "node": "math/ode/systems-series",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解初值问题 $X'=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}X$，$X(0)=\\begin{pmatrix}1\\\\0\\end{pmatrix}$。",
+    "options": [],
+    "answer": "$X(t)=\\dfrac12\\begin{pmatrix}e^{3t}+e^{t}\\\\e^{3t}-e^{t}\\end{pmatrix}$",
+    "hint": "矩阵的全部特征值为 $3,1$，对应特征向量可取 $(1,1)^{\\mathsf T}$ 与 $(1,-1)^{\\mathsf T}$。",
+    "explanation": "系数矩阵 $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$ 的特征多项式 $(2-\\lambda)^2-1=0$，特征值 $\\lambda_1=3$（特征向量 $(1,1)^{\\mathsf T}$）与 $\\lambda_2=1$（特征向量 $(1,-1)^{\\mathsf T}$）。故 $X(t)=c_1e^{3t}\\begin{pmatrix}1\\\\1\\end{pmatrix}+c_2e^{t}\\begin{pmatrix}1\\\\-1\\end{pmatrix}$。由 $X(0)=\\begin{pmatrix}1\\\\0\\end{pmatrix}$ 得 $c_1+c_2=1$，$c_1-c_2=0$，即 $c_1=c_2=\\dfrac12$。所以 $X(t)=\\dfrac12\\begin{pmatrix}e^{3t}+e^{t}\\\\e^{3t}-e^{t}\\end{pmatrix}$。"
+  },
+  {
+    "id": "math/ode/systems-series#3",
+    "node": "math/ode/systems-series",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\Phi(t)$ 是 $X'=A(t)X$ 的基解矩阵，$A(t)$ 在区间 $I$ 上连续。证明 Liouville 公式：$W(t)=\\det\\Phi(t)$ 满足 $W(t)=W(t_0)\\exp\\left(\\int_{t_0}^t\\operatorname{tr}A(s)\\,\\mathrm ds\\right)$。",
+    "options": [],
+    "answer": "Liouville 公式成立：$W'=(\\operatorname{tr}A)W$，积分即得 $W(t)=W(t_0)\\exp\\left(\\int_{t_0}^t\\operatorname{tr}A(s)\\,\\mathrm ds\\right)$",
+    "hint": "写出 $W$ 按列的行列式，利用 $\\Phi'=A\\Phi$ 与行列式的多线性求 $W'$，只有对角元对应的项留下。",
+    "explanation": "记 $\\Phi=(\\varphi_1,\\dots,\\varphi_n)$，$W=\\det(\\varphi_1,\\dots,\\varphi_n)$。由 $\\Phi'=A\\Phi$ 得 $\\varphi_i'=A\\varphi_i$，于是 $W'=\\sum_i\\det(\\varphi_1,\\dots,A\\varphi_i,\\dots,\\varphi_n)$。由于 $\\varphi_1,\\dots,\\varphi_n$ 线性无关，可写 $A\\varphi_i=\\sum_j c_{ji}\\varphi_j$，其中 $C=(c_{ji})=\\Phi^{-1}A\\Phi$。由行列式的多线性，展开 $A\\varphi_i$ 后只有 $j=i$ 的项可能非零（$j\\ne i$ 时行列式有两列相同，为零），故 $W'=\\sum_i c_{ii}W=(\\operatorname{tr}C)W=(\\operatorname{tr}A)W$（用了 $\\operatorname{tr}(\\Phi^{-1}A\\Phi)=\\operatorname{tr}A$）。这是关于 $W$ 的一阶线性齐次方程，解为 $W(t)=W(t_0)\\exp\\left(\\int_{t_0}^t\\operatorname{tr}A(s)\\,\\mathrm ds\\right)$。由于指数因子恒不为零，基解矩阵的行列式在 $I$ 上处处非零，$\\Phi(t)$ 始终可逆。"
+  },
+  {
+    "id": "math/ode/systems-series#4",
+    "node": "math/ode/systems-series",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Bessel 方程 $x^2y''+xy'+(x^2-\\nu^2)y=0$ 以 $x=0$ 为正则奇点。求 $x=0$ 处的指标方程与指标根，并说明当 $2\\nu\\notin\\mathbb Z$ 时解的构造。",
+    "options": [],
+    "answer": "$r^2-\\nu^2=0$，$r=\\pm\\nu$；当 $2\\nu\\notin\\mathbb Z$ 时 $x^{\\pm\\nu}\\sum_{k\\ge0}a_kx^k$ 给出两个线性无关的 Frobenius 解",
+    "hint": "写成标准形后求 $p_0=\\lim_{x\\to0}xp(x)$、$q_0=\\lim_{x\\to0}x^2q(x)$，再写指标方程 $r(r-1)+p_0r+q_0=0$。",
+    "explanation": "标准形中 $p(x)=\\dfrac1x$，$q(x)=1-\\dfrac{\\nu^2}{x^2}$，故 $p_0=\\lim_{x\\to0}xp(x)=1$，$q_0=\\lim_{x\\to0}x^2q(x)=-\\nu^2$。指标方程为 $r(r-1)+p_0r+q_0=r^2-\\nu^2=0$，根为 $r=\\pm\\nu$。当 $r_1-r_2=2\\nu$ 不是整数时，对每个指标根都可作出 Frobenius 级数解 $y=x^r\\sum_{k=0}^{\\infty}a_kx^k$（$a_0\\ne0$），二者线性无关；取 $r=\\nu$ 得到的级数就是第一类 Bessel 函数 $J_\\nu(x)$。当 $2\\nu$ 为整数时，两个指标根之差为整数，第二个解可能需要含对数项，需另行处理。"
+  },
+  {
+    "id": "math/ode/systems-series#5",
+    "node": "math/ode/systems-series",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用幂级数法求方程 $y''-xy=0$ 满足 $y(0)=1$，$y'(0)=0$ 的幂级数解，写出其前三个非零项。",
+    "options": [],
+    "answer": "$y=1+\\dfrac{x^3}{6}+\\dfrac{x^6}{180}+\\cdots$",
+    "hint": "设 $y=\\sum_{n=0}^{\\infty}a_nx^n$，代入得 $a_{n+2}=\\dfrac{a_{n-1}}{(n+2)(n+1)}$（$n\\ge1$）以及 $2a_2=0$，由 $a_0=1,a_1=0$ 逐项计算。",
+    "explanation": "设 $y=\\sum_{n\\ge0}a_nx^n$，则 $y''-xy=\\sum_{n\\ge1}[(n+2)(n+1)a_{n+2}-a_{n-1}]x^n+2a_2=0$。故 $2a_2=0$，且对 $n\\ge1$ 有 $(n+2)(n+1)a_{n+2}=a_{n-1}$。由初值 $a_0=1$，$a_1=0$：$a_2=0$，$a_3=\\dfrac{a_0}{3\\cdot2}=\\dfrac16$，$a_4=\\dfrac{a_1}{4\\cdot3}=0$，$a_5=\\dfrac{a_2}{5\\cdot4}=0$，$a_6=\\dfrac{a_3}{6\\cdot5}=\\dfrac{1}{180}$，……。所以 $y=1+\\dfrac{x^3}{6}+\\dfrac{x^6}{180}+\\cdots$。系数按模 3 分组，$a_{3k}$ 非零；方程系数为多项式，解在整个实轴收敛。"
+  },
+  {
+    "id": "math/ode/boundary-value#1",
+    "node": "math/ode/boundary-value",
+    "difficulty": 2,
+    "type": "short",
+    "question": "求特征值问题 $-y''=\\lambda y$，$y(0)=y(\\pi)=0$ 的全部特征值与特征函数。",
+    "options": [],
+    "answer": "$\\lambda_n=n^2$，$\\varphi_n(x)=\\sin nx$（$n=1,2,3,\\dots$）",
+    "hint": "先讨论 $\\lambda>0,=0,<0$ 三种情况；$\\lambda>0$ 时通解为 $C_1\\sin(\\sqrt\\lambda x)+C_2\\cos(\\sqrt\\lambda x)$。",
+    "explanation": "当 $\\lambda>0$ 时通解 $y=C_1\\sin(\\sqrt\\lambda x)+C_2\\cos(\\sqrt\\lambda x)$。由 $y(0)=0$ 得 $C_2=0$；由 $y(\\pi)=C_1\\sin(\\sqrt\\lambda\\pi)=0$ 且要求非零解 $C_1\\ne0$，得 $\\sqrt\\lambda=n$，$n=1,2,\\dots$，故 $\\lambda_n=n^2$，$\\varphi_n(x)=\\sin nx$。当 $\\lambda=0$ 时 $y=C_1x+C_2$ 满足边界条件只给出零解；当 $\\lambda<0$ 时通解为 $C_1e^{\\sqrt{-\\lambda}x}+C_2e^{-\\sqrt{-\\lambda}x}$，由 $y(0)=y(\\pi)=0$ 也只得零解。因此全部特征值为 $\\lambda_n=n^2$（$n\\ge1$），特征函数为 $\\sin nx$。它们关于权 1 正交：$\\int_0^{\\pi}\\sin nx\\sin mx\\,\\mathrm dx=\\dfrac{\\pi}{2}\\delta_{nm}$。"
+  },
+  {
+    "id": "math/ode/boundary-value#2",
+    "node": "math/ode/boundary-value",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解边值问题 $y''+4y=1$，$y(0)=y(\\pi)=0$。",
+    "options": [],
+    "answer": "$y=\\dfrac14(1-\\cos2x)+C\\sin2x$（$C$ 为任意常数），有无穷多解",
+    "hint": "$\\lambda=4$ 是该区间上第二个特征值，右端常数与 $\\sin2x$ 正交，相容条件成立；先求一个特解 $y_p=\\tfrac14$。",
+    "explanation": "对应齐次问题在 $[0,\\pi]$ 上的特征值为 $n^2$，$\\lambda=4$ 是 $n=2$ 的特征值，特征函数为 $\\sin2x$。易见 $y_p=\\dfrac14$ 满足 $y_p''+4y_p=1$，故一般解 $y=\\dfrac14+C_1\\cos2x+C_2\\sin2x$。由 $y(0)=0$ 得 $C_1=-\\dfrac14$；$y(\\pi)=\\dfrac14(1-\\cos2\\pi)+C_2\\sin2\\pi=0$ 自动成立，$C_2$ 任意。因此 $y=\\dfrac14(1-\\cos2x)+C\\sin2x$（$C\\in\\mathbb R$），有无穷多解。相容条件 $\\int_0^\\pi1\\cdot\\sin2x\\,\\mathrm dx=0$ 也直接验证这一点。"
+  },
+  {
+    "id": "math/ode/boundary-value#3",
+    "node": "math/ode/boundary-value",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "边值问题 $y''+y=x$，$y(0)=y(\\pi)=0$ 的解的情况是：",
+    "options": [
+      "A. 有唯一解",
+      "B. 有无穷多解",
+      "C. 无解",
+      "D. 只有零解"
+    ],
+    "answer": "C",
+    "hint": "先判断 $\\lambda=1$ 是否为 $[0,\\pi]$ 上 Dirichlet 问题的特征值，再检查相容条件 $\\int_0^\\pi x\\sin x\\,\\mathrm dx=0$ 是否成立。",
+    "explanation": "$\\lambda=1$ 是区间 $[0,\\pi]$ 上 $-y''=\\lambda y$（Dirichlet）的第一个特征值，对应特征函数 $\\varphi_1=\\sin x$。相容条件为 $\\int_0^\\pi f(x)\\sin x\\,\\mathrm dx=\\int_0^\\pi x\\sin x\\,\\mathrm dx=\\pi\\ne0$，故方程无解。也可直接求解：$y=x$ 是 $y''+y=x$ 的一个特解，通解 $y=x+C_1\\cos x+C_2\\sin x$；$y(0)=0$ 给 $C_1=0$，$y(\\pi)=\\pi+C_2\\sin\\pi=\\pi\\ne0$，矛盾。因此选 C。"
+  },
+  {
+    "id": "math/ode/boundary-value#4",
+    "node": "math/ode/boundary-value",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $p\\in C^1[a,b]$ 且 $p>0$，$w>0$ 连续，$q$ 连续。若 $u,v$ 分别是 Sturm–Liouville 方程 $(pu')'+qu+\\lambda wu=0$ 对应于不同特征值 $\\lambda\\ne\\mu$ 的特征函数，并满足使边界项 $[p(u'v-uv')]_a^b=0$ 的分离边界条件，证明它们关于权 $w$ 正交，即 $\\int_a^b w(x)u(x)v(x)\\,\\mathrm dx=0$。",
+    "options": [],
+    "answer": "$\\int_a^b w(x)u(x)v(x)\\,\\mathrm dx=0$（关于权 $w$ 正交）",
+    "hint": "用 $v$ 乘 $u$ 的方程、$u$ 乘 $v$ 的方程后相减，把二阶导数项写成 $\\dfrac{\\mathrm d}{\\mathrm dx}[p(u'v-uv')]$，再积分并用边界条件。",
+    "explanation": "$u,v$ 分别满足 $(pu')'+qu+\\lambda wu=0$ 与 $(pv')'+qv+\\mu wv=0$。用 $v$ 乘第一式、$u$ 乘第二式并相减，得 $[v(pu')'-u(pv')']+(\\lambda-\\mu)wuv=0$。注意 $v(pu')'-u(pv')'=\\dfrac{\\mathrm d}{\\mathrm dx}\\big[p(u'v-uv')\\big]$。在 $[a,b]$ 上积分：$\\big[p(u'v-uv')\\big]_a^b+(\\lambda-\\mu)\\int_a^b wuv\\,\\mathrm dx=0$。由边界条件第一项为零；又 $\\lambda\\ne\\mu$，故 $\\int_a^bwuv\\,\\mathrm dx=0$。这正是自伴算子的不同特征值对应的特征函数关于权 $w$ 正交，是 Lagrange 恒等式的直接推论。"
+  },
+  {
+    "id": "math/ode/boundary-value#5",
+    "node": "math/ode/boundary-value",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "非线性系统 $x'=-y-x(x^2+y^2)$，$y'=x-y(x^2+y^2)$ 的原点 $(0,0)$ 的类型是：",
+    "options": [
+      "A. 中心（李雅普诺夫稳定但非渐近稳定）",
+      "B. 渐近稳定焦点",
+      "C. 不稳定焦点",
+      "D. 鞍点"
+    ],
+    "answer": "B",
+    "hint": "线性化矩阵的特征值为 $\\pm i$，此时线性化不能判定；改用极坐标 $r^2=x^2+y^2$ 计算 $r'$。",
+    "explanation": "在原点线性化矩阵 $J=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$，特征值为 $\\pm i$，线性化系统的原点是中心；但这是临界情形，需看非线性项。令 $r^2=x^2+y^2$，则 $2rr'=2xx'+2yy'=2x[-y-xr^2]+2y[x-yr^2]=-2r^4$，故 $r'=-r^3$（且 $\\theta'=1$）。解得 $r(t)=\\dfrac{r_0}{\\sqrt{1+2r_0^2t}}\\to0$（$t\\to+\\infty$），轨道螺旋趋于原点，所以原点是渐近稳定焦点。选 B。这也说明线性化出现纯虚特征值时不能仅凭线性部分判定稳定性。"
+  }
+]

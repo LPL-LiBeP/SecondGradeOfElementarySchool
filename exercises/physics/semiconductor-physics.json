@@ -1,0 +1,262 @@
+[
+  {
+    "id": "physics/semiconductor-physics/band-structure#1",
+    "node": "physics/semiconductor-physics/band-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列体材料半导体中，室温下属于直接带隙半导体的是",
+    "options": [
+      "A. Si",
+      "B. Ge",
+      "C. GaAs",
+      "D. 以上都不是"
+    ],
+    "answer": "C",
+    "hint": "直接带隙要求导带底与价带顶在 $k$ 空间同一位置；检查 Si、Ge、GaAs 的能带极值。",
+    "explanation": "GaAs 的导带底与价带顶都在 $\\Gamma$ 点，选 C。Si 的价带顶在 $\\Gamma$、导带底在 $\\Delta$ 方向；Ge 的价带顶在 $\\Gamma$、最低导带底在 $L$ 附近，二者都是间接带隙。直接带隙使带边辐射复合只需满足能量守恒（光子波矢相对布里渊区可忽略），而间接带隙还需声子补偿晶格动量，因此 Si、Ge 的带边发光通常很弱。但直接带隙只是高效发光的必要条件，不是充分条件：缺陷/非辐射复合、载流子限制和光提取仍决定器件效率。"
+  },
+  {
+    "id": "physics/semiconductor-physics/band-structure#2",
+    "node": "physics/semiconductor-physics/band-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一维单带紧束缚模型 $E(k)=\\varepsilon_0-2t\\cos(ka)$，取 $t=1.0\\,\\mathrm{eV}$、$a=0.5\\,\\mathrm{nm}$。在 $k=0$ 附近把色散展开为 $E\\simeq E_c+\\hbar^2k^2/(2m^*)$，求 $m^*/m_0$。已知 $\\hbar^2/(2m_0)=3.81\\,\\mathrm{eV\\cdot\\AA^2}$。",
+    "options": [],
+    "answer": "$0.152$（即 $m^*\\approx0.152m_0$，取三位有效数字）。",
+    "hint": "$\\cos(ka)\\simeq1-k^2a^2/2$，比较 $k^2$ 系数得 $m^*=\\hbar^2/(2ta^2)$；注意 $a=5\\,\\mathrm{\\AA}$。",
+    "explanation": "$E(k)$ 在 $k=0$ 附近为 $\\varepsilon_0-2t+t a^2k^2$，与 $E_c+\\hbar^2k^2/(2m^*)$ 比较得 $\\hbar^2/(2m^*)=ta^2$，即 $m^*=\\hbar^2/(2ta^2)$。于是\n$m^*/m_0=\\frac{\\hbar^2/(2m_0)}{ta^2}=\\frac{3.81}{1.0\\times5^2}=0.1524$。\n所以 $m^*\\approx0.152m_0$。注意这里 $t$ 越大、跃迁越强，有效质量越小（能带越宽）；公式中的 $a$ 必须与 $\\mathrm{\\AA}$ 单位一致。有效质量是带边曲率的体现，不是电子“真实变轻”，且只在这个 $k$ 附近有效。"
+  },
+  {
+    "id": "physics/semiconductor-physics/band-structure#3",
+    "node": "physics/semiconductor-physics/band-structure",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "三维体材料的抛物线导带（$E=\\hbar^2k^2/(2m^*)+E_c$，单一谷、计入自旋）在带边以上的态密度 $D_c(E)$ 随 $E-E_c$ 的基本行为是",
+    "options": [
+      "A. 常数",
+      "B. $proptosqrt{E-E_c}$",
+      "C. $propto E-E_c$",
+      "D. $propto e^{-(E-E_c)/k_BT}$"
+    ],
+    "answer": "B",
+    "hint": "三维 $k$ 空间态数 $\\propto k^2dk$，而 $E-E_c\\propto k^2$，故 $k\\,dk\\propto dE$，相消后 $\\propto k\\propto\\sqrt{E-E_c}$。",
+    "explanation": "$D(E)\\propto k^2(dk/dE)\\propto k\\propto\\sqrt{E-E_c}$，选 B。常数对应理想二维量子阱（每子带阶跃）；线性对应一维？一维量子线是 $1/\\sqrt{E-E_n}$，零维量子点是 $\\delta$ 函数；指数形式属于费米/玻尔兹曼占据因子而不是态密度。因此不能把三维态密度的 $\\sqrt{\\cdot}$ 形式套到低维结构，也不能把载流子浓度 $n$ 的玻尔兹曼指数误当作态密度。"
+  },
+  {
+    "id": "physics/semiconductor-physics/band-structure#4",
+    "node": "physics/semiconductor-physics/band-structure",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "为什么完全填满的能带对净电流没有贡献，而部分填充的能带可以导电？请从 Bloch 态速度的对称性和半经典加速两方面说明。",
+    "options": [],
+    "answer": "满带中每个 Bloch 态 $k$ 的群速度 $v=\\hbar^{-1}\\partial E/\\partial k$ 与 $k+\\mathbf G$ 的等价态或时间反演/反演配对态相反，求和为零；外场只能把电子从占据态移到未占据态，满带没有空态可容纳净漂移，故电流不变。部分填充带在 Fermi 面附近有空态，外场可重新分布占据数，产生净电流；空穴是近满带中缺失的电子，等效为正电荷载流子。",
+    "hint": "$v_n(\\mathbf k)=\\hbar^{-1}\\nabla_{\\mathbf k}E_n(\\mathbf k)$；平衡时 $E_n(\\mathbf k)=E_n(-\\mathbf k)$（时间反演），且 $\\mathbf k$ 与 $\\mathbf k+\\mathbf G$ 等价，因此对各占据态求和的电流为零。",
+    "explanation": "电流密度贡献正比于 $\\sum_{n}\\int_{\\rm occ} d^3k\\,v_n(\\mathbf k)$（带电荷因子）。平衡时 $E_n(\\mathbf k)=E_n(-\\mathbf k)$，故 $v_n(-\\mathbf k)=-v_n(\\mathbf k)$；对第一布里渊区完整积分时，每个态都有反方向配对，矢量和为零。完全填充意味着所有允许态都占据，外电场只改变准动量分布，没有空的末态让电子净加速（对满带，所有状态已填，电子的布拉格散射/带间跃迁不产生净输运），因此满带电流保持为零。部分填充时，Fermi 能附近存在空态，外场使占据数向 $k$ 方向偏移，正负动量不再完全抵消，产生净电流；近满带中这些空态可重新表述为带正电、有效质量为空的空穴。这也是为何绝缘体/本征半导体满带价带不导电，而掺杂或热激发产生可用载流子后电导率上升。"
+  },
+  {
+    "id": "physics/semiconductor-physics/band-structure#5",
+    "node": "physics/semiconductor-physics/band-structure",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "理想二维量子阱的某一子带，电子有效质量 $m^*=0.067m_0$，计入自旋 2 但不计谷简并，态密度 $D_{2D}=g_sm^*/(2\\pi\\hbar^2)\\Theta(E-E_1)$。利用 $\\hbar^2/m_0=7.62\\,\\mathrm{eV\\cdot\\AA^2}$，求 $D_{2D}$（单位 $\\mathrm{cm^{-2}eV^{-1}}$）。",
+    "options": [],
+    "answer": "$D_{2D}=\\dfrac{m^*}{\\pi\\hbar^2}\\approx2.80\\times10^{13}\\,\\mathrm{cm^{-2}eV^{-1}}$。",
+    "hint": "$\\hbar^2/m_0=7.62\\,\\mathrm{eV\\cdot\\AA^2}$ 即 $m_0/\\hbar^2=1/7.62\\,\\mathrm{\\AA^{-2}eV^{-1}}$；乘以 $0.067/\\pi$，再用 $1\\,\\mathrm{\\AA^{-2}}=10^{16}\\,\\mathrm{cm^{-2}}$。",
+    "explanation": "计入自旋 $g_s=2$ 后 $D_{2D}=2m^*/(2\\pi\\hbar^2)=m^*/(\\pi\\hbar^2)$。于是\n$D_{2D}=0.067\\,\\dfrac{m_0}{\\pi\\hbar^2}=\\dfrac{0.067}{\\pi}\\dfrac{1}{7.62}\\,\\mathrm{\\AA^{-2}eV^{-1}}\\approx0.00280\\,\\mathrm{\\AA^{-2}eV^{-1}}$。\n因为 $1\\,\\mathrm{\\AA}=10^{-8}\\,\\mathrm{cm}$，$1\\,\\mathrm{\\AA^{-2}}=10^{16}\\,\\mathrm{cm^{-2}}$，故 $D_{2D}\\approx2.80\\times10^{13}\\,\\mathrm{cm^{-2}eV^{-1}}$（也常记作 $2.8\\times10^{13}$）。它低于三维体材料能量依赖的态密度，但每个子带是常数阶跃；多个子带依次开启时总态密度是阶梯函数。注意 $g_s=2$ 已计入，不要额外再乘 2；不同文献有时用 $m_d$（含谷简并）会得到不同数值。"
+  },
+  {
+    "id": "physics/semiconductor-physics/carriers#1",
+    "node": "physics/semiconductor-physics/carriers",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在热平衡的非简并半导体中，关于费米能级 $E_F$ 的物理意义，下列哪项最准确？",
+    "options": [
+      "A. 它是电子可能具有的最大能量，所有低于它的态都被完全占据，所有高于它的态都完全空着",
+      "B. 它是化学势；在 $T>0$ 时，对单一非简并能态有占据概率 $f(E_F)=1/2$，$T\\to0$ 时成为占据与空的阶跃参考能",
+      "C. 它必须在禁带正中央，并且与掺杂浓度无关",
+      "D. 它是价带顶的能量，所有空穴都集中在此"
+    ],
+    "answer": "B",
+    "hint": "$f(E)=1/[1+e^{(E-E_F)/(k_BT)}]$；看 $E=E_F$ 和 $T\\to0$ 时的极限。",
+    "explanation": "$f(E_F)=1/2$；$T\\to0$ 时 $E<E_F$ 的态基本填满、$E>E_F$ 基本空着，$E_F$ 是化学势的零温极限。选 B。A 错在把 $E_F$ 当成单电子最高占据能；有限温度下分布有热展宽。C 错：掺杂可把 $E_F$ 推向导带或价带，只有本征且 $N_c=N_v$ 时才近似在禁带中央。D 错：$E_F$ 是统计参考能，不是价带顶；空穴是价带空态的准粒子描述。注意简并半导体中 $E_F$ 可进入导带/价带，占据概率仍由 Fermi 统计而非简单“低于 $E_F$ 全满”。"
+  },
+  {
+    "id": "physics/semiconductor-physics/carriers#2",
+    "node": "physics/semiconductor-physics/carriers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某非简并半导体在 $T=300\\,\\mathrm{K}$ 时 $k_BT/q=0.0259\\,\\mathrm{V}$，$N_c=N_v=1.0\\times10^{19}\\,\\mathrm{cm^{-3}}$，$E_g=1.12\\,\\mathrm{eV}$。利用 $n_i=\\sqrt{N_cN_v}\\,e^{-E_g/(2k_BT)}$，求本征载流子浓度 $n_i$。",
+    "options": [],
+    "answer": "$n_i\\approx4.1\\times10^{9}\\,\\mathrm{cm^{-3}}$。",
+    "hint": "$\\sqrt{N_cN_v}=\\sqrt{10^{19}\\times10^{19}}=10^{19}\\,\\mathrm{cm^{-3}}$；$E_g/(2k_BT)=1.12/(2\\times0.0259)\\approx21.62$；求 $e^{-21.62}$。",
+    "explanation": "$\\sqrt{N_cN_v}=10^{19}\\,\\mathrm{cm^{-3}}$，且 $E_g/(2k_BT)=1.12/(2\\times0.0259)\\approx21.62$，所以 $e^{-21.62}\\approx4.07\\times10^{-10}$。于是 $n_i\\approx1.0\\times10^{19}\\times4.07\\times10^{-10}\\approx4.1\\times10^{9}\\,\\mathrm{cm^{-3}}$。本征时 $n=p=n_i$，且 $np=n_i^2\\approx1.7\\times10^{19}\\,\\mathrm{cm^{-6}}$。注意 $n_i$ 对 $E_g$ 和 $T$ 指数敏感：若取实际 Si 的 $N_c\\approx2.8\\times10^{19}$、$N_v\\approx1.0\\times10^{19}$，300 K 会得到约 $10^{10}\\,\\mathrm{cm^{-3}}$；本题给的是对称有效态密度的设定值，应使用题设参数而不是背“约 $10^{10}$”强行修正。"
+  },
+  {
+    "id": "physics/semiconductor-physics/carriers#3",
+    "node": "physics/semiconductor-physics/carriers",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "不考虑 Hall 因子与几何修正，对单一载流子的抛物线带，下列哪项正确？",
+    "options": [
+      "A. 电子导电时 $R_H=-1/(nq)$；空穴导电时 $R_H=+1/(pq)$；实测 Hall 迁移率与漂移迁移率可相差散射因子",
+      "B. 不论载流子类型，$R_H$ 恒为正",
+      "C. $R_H$ 的符号只由多数载流子类型决定，混合导电时也绝不会反转",
+      "D. Hall 迁移率与漂移迁移率在任意材料、任意温度下严格相等"
+    ],
+    "answer": "A",
+    "hint": "电子电荷为 $-q$；Hall 系数定义与载流子电荷、浓度有关。混合导电时 $R_H\\propto(p\\mu_p^2-n\\mu_n^2)$（形式依约定）。",
+    "explanation": "单一载流子时 $R_H=-1/(nq)$（电子）或 $+1/(pq)$（空穴），所以 A 正确，B、C 错。C 尤其错误：混合导电中迁移率高的少数载流子可能主导 Hall 信号，使符号偏离多数载流子类型；具体还受 Hall 因子、能带各向异性、接触与几何影响。D 错：Hall 迁移率通常与漂移迁移率相差一个与散射机制有关的平均因子（如声学声子散射时 $3\\pi/8$ 量级），不能把两者无条件等同。Hall 测量给出的是与磁场响应相关的权重平均，不是“直接数电子浓度”的万用表。"
+  },
+  {
+    "id": "physics/semiconductor-physics/carriers#4",
+    "node": "physics/semiconductor-physics/carriers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "$300\\,\\mathrm{K}$ 的 n 型半导体中，电子浓度 $n=1.0\\times10^{16}\\,\\mathrm{cm^{-3}}$，电子迁移率 $\\mu_n=1000\\,\\mathrm{cm^2/(V\\cdot s)}$；空穴贡献可忽略。求电导率 $\\sigma$ 与电阻率 $\\rho$。",
+    "options": [],
+    "answer": "$\\sigma\\approx1.60\\,\\mathrm{S/cm}$，$\\rho\\approx0.624\\,\\Omega\\cdot\\mathrm{cm}$。",
+    "hint": "$\\sigma=nq\\mu_n$，$\\rho=1/\\sigma$；$q=1.602\\times10^{-19}\\,\\mathrm{C}=1.602\\times10^{-19}\\,\\mathrm{A\\cdot s}$。",
+    "explanation": "$\\sigma=nq\\mu_n=(1.0\\times10^{16})(1.602\\times10^{-19})(1000)\\,\\mathrm{S/cm}\\approx1.602\\,\\mathrm{S/cm}$（单位：$\\mathrm{cm^{-3}\\cdot C\\cdot cm^2/(V\\cdot s)=C/(V\\cdot s\\cdot cm)=S/cm}$）。故 $\\rho=1/\\sigma\\approx0.624\\,\\Omega\\cdot\\mathrm{cm}$。若还要写电阻 $R=\\rho L/A$，需另给几何尺寸；这里给的是材料电阻率。注意 $\\mu$ 的单位是 $\\mathrm{cm^2/(V\\cdot s)}$ 不是 $\\mathrm{m^2}$；如果换成 SI 单位，浓度要乘 $10^6$、迁移率乘 $10^{-4}$，结果相同（$160\\,\\mathrm{S/m}$）。"
+  },
+  {
+    "id": "physics/semiconductor-physics/carriers#5",
+    "node": "physics/semiconductor-physics/carriers",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "说明非简并半导体中 Einstein 关系 $D/\\mu=k_BT/q$ 的物理来源。为什么扩散与漂移由同一个迁移率相联系？它在什么情况下需要修正？",
+    "options": [],
+    "answer": "在平衡、非简并、无净电流时，$J=qn\\mu E+qD\\nabla n=0$，而玻尔兹曼分布给出 $\\nabla n/n\\approx(qE/k_BT)$，故 $D/\\mu=k_BT/q$。扩散的随机热运动与漂移在外场下的定向运动受同一散射机制支配；简并、强场/热载流子、量子限域、强磁场或非抛物带要用费米积分/广义 Einstein 关系修正。",
+    "hint": "写出一维平衡电子电流 $J_n=qn\\mu_n E+qD_n\\frac{dn}{dx}=0$；再由 $n=N_c e^{-(E_c-E_F)/k_BT}$ 在电场中 $E_c$ 弯曲，得 $\\frac{1}{n}\\frac{dn}{dx}=\\frac{qE}{k_BT}$。",
+    "explanation": "取一维、$T$ 均匀、非简并。漂移–扩散电流 $J_n=qn\\mu_n E+qD_n\\,dn/dx$。热平衡且净电流为零时，$D_n/\\mu_n=-(k_BT/q)(1/n)(dn/dx)/E$。但同一 $E_F$ 下 $n=N_c\\exp[-(E_c-E_F)/k_BT]$；静电势 $\\phi$ 使 $E_c$ 随位置变化 $dE_c/dx=-qE$，$T$、$E_F$ 均匀时 $d\\ln n/dx=(qE/k_BT)$，于是 $D_n/\\mu_n=k_BT/q$。物理解释：扩散是热运动引起净粒子流，漂移是外场使热运动分布偏置；两者都受同样的散射/平均自由时间控制，所以在经典非简并漂移–扩散框架中通过 $k_BT/q$ 相连。适用范围：非简并（Fermi 统计可玻尔兹曼化）、近平衡/低场（迁移率与场强无关）、抛物线能带、温度均匀、无强磁场/量子限域/热载流子。重掺杂/简并时 $D/\\mu$ 由费米积分导数给出，强场饱和时迁移率本身概念也需推广为速度–字段关系；太阳能电池大注入/热载流子器件要特别小心。"
+  },
+  {
+    "id": "physics/semiconductor-physics/junctions#1",
+    "node": "physics/semiconductor-physics/junctions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对突变 PN 结采用耗尽近似（耗尽区内自由载流子可忽略），下列哪项正确？",
+    "options": [
+      "A. 耗尽区内 $n,p$ 远大于 $N_A,N_D$",
+      "B. 耗尽区两侧的空间电荷同号",
+      "C. n 侧正空间电荷由电离施主提供，p 侧负空间电荷由电离受主提供，电荷中性近似给出 $x_nN_D\\approx x_pN_A$",
+      "D. 热平衡时耗尽区内费米能级随位置显著倾斜，产生持续电流"
+    ],
+    "answer": "C",
+    "hint": "电离施主带正电、电离受主带负电；总空间电荷积分必须为零。平衡时 $E_F$ 处处相同。",
+    "explanation": "n 侧耗尽后留下带正电的电离施主，p 侧留下带负电的电离受主；电中性要求 $N_D x_n=N_A x_p$，选 C。A 错：耗尽近似恰恰是多数载流子几乎被耗尽；B 错：两侧电荷符号相反才能形成从 n 指向 p 的内建电场；D 错：热平衡时统一 $E_F$ 不随位置变化，能带弯曲使 $E_c$、$E_v$ 随静电势整体移动，漂移与扩散相互抵消，没有持续净电流。"
+  },
+  {
+    "id": "physics/semiconductor-physics/junctions#2",
+    "node": "physics/semiconductor-physics/junctions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Si 突变 PN 结在 $T=300\\,\\mathrm{K}$ 时 $N_A=1.0\\times10^{17}\\,\\mathrm{cm^{-3}}$、$N_D=1.0\\times10^{15}\\,\\mathrm{cm^{-3}}$、$n_i=1.0\\times10^{10}\\,\\mathrm{cm^{-3}}$。取 $k_BT/q=0.0259\\,\\mathrm{V}$、$\\epsilon_r=11.7$、$\\epsilon_0=8.854\\times10^{-14}\\,\\mathrm{F/cm}$。求内建电势 $V_{\\rm bi}$ 与零偏耗尽宽度 $W$，并判断耗尽区主要向哪一侧扩展。",
+    "options": [],
+    "answer": "$V_{\\rm bi}\\approx0.716\\,\\mathrm{V}$，$W\\approx0.97\\,\\mu\\mathrm{m}$，主要向轻掺杂的 n 侧扩展（$x_n/x_p=N_A/N_D=100$）。",
+    "hint": "$V_{\\rm bi}=(k_BT/q)\\ln(N_AN_D/n_i^2)$；$W=\\sqrt{\\frac{2\\epsilon V_{\\rm bi}}q(\\frac1{N_A}+\\frac1{N_D})}$。注意 $\\epsilon=\\epsilon_r\\epsilon_0$ 用 $\\mathrm{F/cm}$。",
+    "explanation": "$V_{\\rm bi}=0.0259\\ln\\left(\\frac{10^{17}\\times10^{15}}{10^{20}}\\right)=0.0259\\ln(10^{12})=0.0259\\times27.631\\approx0.716\\,\\mathrm{V}$。$\\epsilon=11.7\\times8.854\\times10^{-14}\\approx1.036\\times10^{-12}\\,\\mathrm{F/cm}$。代入\n$W^2=\\frac{2(1.036\\times10^{-12})(0.716)}{1.602\\times10^{-19}}\\left(10^{-17}+10^{-15}\\right)\\approx9.35\\times10^{-9}\\,\\mathrm{cm^2}$，\n故 $W\\approx9.67\\times10^{-5}\\,\\mathrm{cm}\\approx0.968\\,\\mu\\mathrm{m}$。因 $x_nN_D=x_pN_A$，$x_n/x_p=100$，耗尽区约 $99\\%$ 在 n 侧。注意不能用 $N_A+N_D$ 代替 $\\frac1{N_A}+\\frac1{N_D}$ 而丢掉单位；$V_{\\rm bi}$ 是平衡能带弯曲量，不是外电路可自由取用的电压。"
+  },
+  {
+    "id": "physics/semiconductor-physics/junctions#3",
+    "node": "physics/semiconductor-physics/junctions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在理想二极管方程 $J=J_s(e^{qV/(k_BT)}-1)$ 中，$J_s$ 的主要物理来源是",
+    "options": [
+      "A. 耗尽区中多数载流子漂过势垒",
+      "B. 中性区少数载流子扩散到耗尽区边缘并越过势垒（$J_s=q(D_pp_{n0}/L_p+D_nn_{p0}/L_n)$）",
+      "C. 仅是表面漏电",
+      "D. 大注入时双极扩散电容的充放电电流"
+    ],
+    "answer": "B",
+    "hint": "从耗尽区边界少子浓度 $p_n=e^{qV/k_BT}p_{n0}$ 出发对扩散方程积分；$V<0$ 极限得到 $-J_s$。",
+    "explanation": "理想 Shockley 模型中，$J_s$ 来自中性区平衡少子向耗尽边界的扩散供给，表达式为 $J_s=q(D_p p_{n0}/L_p+D_n n_{p0}/L_n)$，选 B。A 错：正偏时才有多数载流子扩散越过势垒；反向时多数载流子被内建场挡住，构成反向电流的是少子扩散。C 错：表面漏电是实际器件的额外通道，不是理想 $J_s$ 的定义。D 错：扩散电容是储存电荷随电压变化的小信号效应，不是反向饱和电流机制。实际 Si 二极管低偏正向常受耗尽区 SRH 复合影响（理想因子 $\\approx2$）；反向漏电也常有耗尽区产生电流，它随 $W$ 和 $n_i$ 变化，不等于 $J_s$，所以不能把实测反向电流直接当 $J_s$。"
+  },
+  {
+    "id": "physics/semiconductor-physics/junctions#4",
+    "node": "physics/semiconductor-physics/junctions",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "PN 结平衡时存在内建电势 $V_{\\rm bi}$。为什么不能用普通电压表直接量出 $V_{\\rm bi}$，也不能把它当作可持续供电的电池？请从费米能级、接触电势和电流平衡角度解释。",
+    "options": [],
+    "answer": "热平衡时整个结（包括外部导线与接触）费米能级统一；$V_{\\rm bi}$ 是能带弯曲（静电势）参数，不是可自由取用的电动势。电压表闭合回路会引入金属–半导体接触与新的平衡，读数为各接触电势差和端电压的组合，通常不是 $V_{\\rm bi}$；即使读数接近，也没有持续能量输出。耗尽区漂移与扩散逐种载流子精确抵消，净电流为零。",
+    "hint": "电压表测的是电化学势差/端电压，不是电场势差；金属探针与 p/n 区形成自己的接触电势。平衡时外接导线无持续电流。",
+    "explanation": "$V_{\\rm bi}$ 由内建电荷分布和能带弯曲决定：$qV_{\\rm bi}=E_{Fn}-E_{Fp}$（以本征势参考/接触前费米能之差表示），它只是使系统达到统一费米能级的势垒高度。热平衡时 $E_F$ 在整个“p 区–耗尽区–n 区–导线–电压表–导线”中必须统一；若用电压表跨接，金属探针会与 p、n 区形成额外金属–半导体接触，各处接触电势和探针电阻会参与回路，电压表读数由电化学势差与接触决定，不能直接等于 $V_{\\rm bi}$。从能量看，内建电场对电子/空穴的漂移与浓度梯度的扩散精确抵消，净电流为零；没有外部负载时没有持续电流，不能输出功率。若光照或外部偏压打破平衡，才有净电流（太阳能电池/二极管），此前必须施加非平衡条件。物理上可以借助光电子能谱、接触电势差/Kelvin 探针或 $C$–$V$ 拟合间接确定 $V_{\\rm bi}$，但不能用“电压表直接量结两端”这样简单的实验。"
+  },
+  {
+    "id": "physics/semiconductor-physics/junctions#5",
+    "node": "physics/semiconductor-physics/junctions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某单边突变结的零偏内建电势 $V_{\\rm bi}=0.70\\,\\mathrm{V}$。忽略正向扩散电容并在反向偏置下随耗尽宽度变化服从 $C_j\\propto(V_{\\rm bi}+V_R)^{-1/2}$。当反向偏压 $V_R=6.3\\,\\mathrm{V}$ 时，耗尽电容和耗尽宽度相对零偏各变为多少倍？",
+    "options": [],
+    "answer": "$C_j/C_{j0}=\\sqrt{0.70/(0.70+6.3)}=\\sqrt{0.1}\\approx0.316$；$W/W_0=\\sqrt{(0.70+6.3)/0.70}=\\sqrt{10}\\approx3.16$。",
+    "hint": "$V_{\\rm bi}+V_R$ 从 $0.70$ 增至 $7.0\\,\\mathrm{V}$；$C_j=\\epsilon A/W\\propto W^{-1}$，而 $W\\propto\\sqrt{V_{\\rm bi}+V_R}$。",
+    "explanation": "零偏时总势垒 $V_{\\rm bi}=0.70\\,\\mathrm{V}$，反偏时 $V_{\\rm bi}+V_R=0.70+6.3=7.0\\,\\mathrm{V}$，为原来的 $10$ 倍。由 $W\\propto\\sqrt{V_{\\rm bi}+V_R}$ 得 $W/W_0=\\sqrt{10}\\approx3.16$；由 $C_j=\\epsilon A/W$ 得 $C_j/C_{j0}=1/\\sqrt{10}\\approx0.316$。所以反偏使耗尽层展宽、结电容下降，这是变容二极管调谐和 $C$–$V$ 掺杂 profiling 的基础。注意若定义零偏 $V_R=0$ 时 $C_0$ 的势垒也是 $V_{\\rm bi}$，公式中的 0.70 V 已包含内建电势，不能再把 $V_R=6.3$ 直接与 0.7 相加错写成 6.3 或 7.0 以外。实际强反偏下还可能发生雪崩/隧穿击穿，且扩散电容、串联电阻和界面态会修正 $C$–$V$。"
+  },
+  {
+    "id": "physics/semiconductor-physics/devices#1",
+    "node": "physics/semiconductor-physics/devices",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对 p 型衬底上的 n 沟道增强型 MOSFET，采用耗尽近似并忽略界面态与功函数差时，表面开始形成强反型的条件是表面势（相对体内）满足",
+    "options": [
+      "A. $\\psi_s=\\phi_F$",
+      "B. $\\psi_s\\approx2\\phi_F$，其中 $\\phi_F=(k_BT/q)\\ln(N_A/n_i)$",
+      "C. $\\psi_s=0$",
+      "D. $\\psi_s=E_g/q$，且与掺杂无关"
+    ],
+    "answer": "B",
+    "hint": "阈值反型条件为表面电子浓度约等于体内空穴浓度 $N_A$；由 $n_s=n_i e^{(\\psi_s-\\phi_F)/k_BT/q}$ 得 $\\psi_s\\approx2\\phi_F$。",
+    "explanation": "在 p 型衬底中 $\\phi_F=(k_BT/q)\\ln(N_A/n_i)>0$，强反型判据是表面少数载流子（电子）浓度升到与体内多数载流子 $N_A$ 同量级，即 $n_s\\simeq N_A$；代入 $n_s=n_i\\exp[(\\psi_s-\\phi_F)/V_T]$ 得 $\\psi_s\\simeq2\\phi_F$，选 B。$V_T=V_{T0}+2\\phi_F+\\sqrt{2q\\epsilon_sN_A(2\\phi_F)}/C_{\\rm ox}$ 正是需在阈值处支撑这个表面势和最大耗尽电荷。A 只到弱反型；C 是平带；D 把强反型当成本征化（$\\psi_s=\\phi_F$）或按带隙错判。注意阈值电压还含平带电压 $V_{FB}$ 及氧化层/界面电荷，实际阈值并非简单“2 倍费米势”。"
+  },
+  {
+    "id": "physics/semiconductor-physics/devices#2",
+    "node": "physics/semiconductor-physics/devices",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某 NPN 双极晶体管工作在正向有源区，低注入、忽略 Early 效应与基区复合，直流电流增益 $\\beta=100$。若 $I_C=1.00\\,\\mathrm{mA}$，求 $I_B$、$I_E$ 与共基电流增益 $\\alpha$。",
+    "options": [],
+    "answer": "$I_B=10.0\\,\\mu\\mathrm{A}$，$I_E\\approx1.01\\,\\mathrm{mA}$，$\\alpha=I_C/I_E=0.9901$。",
+    "hint": "$I_E=I_C+I_B$；$\\beta=I_C/I_B$；$\\alpha=I_C/I_E=\\beta/(\\beta+1)$。",
+    "explanation": "$I_B=I_C/\\beta=1.00\\,\\mathrm{mA}/100=10.0\\,\\mu\\mathrm{A}$；$I_E=I_B+I_C=1.00\\,\\mathrm{mA}+10.0\\,\\mu\\mathrm{A}=1.01\\,\\mathrm{mA}$；$\\alpha=I_C/I_E=1/1.01\\approx0.9901$（也可由 $\\beta/(1+\\beta)=100/101$ 得到）。$\\beta\\approx100$ 时 $\\alpha$ 已非常接近 1，但 $1-\\alpha\\approx0.0099$ 决定基极电流份额，正是这个“小差异”给出有限 $\\beta$。注意直流增益不是小信号交流 $\\beta$ 的绝对值；实际器件要计入基区复合、Early 效应与大注入导致 $\\beta$ 下降。"
+  },
+  {
+    "id": "physics/semiconductor-physics/devices#3",
+    "node": "physics/semiconductor-physics/devices",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "n 沟道增强型 MOSFET 的 $\\mu_nC_{\\rm ox}=200\\,\\mu\\mathrm{A/V^2}$，$W/L=10$，阈值电压 $V_T=0.5\\,\\mathrm{V}$。取强反型平方律模型并忽略沟道长度调制（$\\lambda=0$），当 $V_{GS}=2.0\\,\\mathrm{V}$、$V_{DS}=3.0\\,\\mathrm{V}$ 时，求漏极电流 $I_D$ 与跨导 $g_m=\\partial I_D/\\partial V_{GS}$。",
+    "options": [],
+    "answer": "$I_D\\approx2.25\\,\\mathrm{mA}$，$g_m\\approx3.0\\,\\mathrm{mA/V}$。",
+    "hint": "先判区：$V_{GS}-V_T=1.5\\,\\mathrm{V}<V_{DS}=3.0\\,\\mathrm{V}$，故饱和；$I_D=\\frac12\\mu_nC_{\\rm ox}\\frac WL(V_{GS}-V_T)^2$，$g_m=\\mu_nC_{\\rm ox}\\frac WL(V_{GS}-V_T)$。",
+    "explanation": "过驱动电压 $V_{\\rm ov}=V_{GS}-V_T=2.0-0.5=1.5\\,\\mathrm{V}$。因 $V_{DS}=3.0\\,\\mathrm{V}>V_{\\rm ov}$，沟道在漏端夹断，工作在饱和区：$I_D=\\frac12(200\\,\\mu\\mathrm{A/V^2})(10)(1.5\\,\\mathrm{V})^2=2.25\\,\\mathrm{mA}$。由 $I_D$ 对 $V_{GS}$ 求导得 $g_m=\\mu_nC_{\\rm ox}(W/L)V_{\\rm ov}=(200\\,\\mu\\mathrm{A/V^2})(10)(1.5\\,\\mathrm{V})=3.0\\,\\mathrm{mA/V}$。若误用线性区公式会得到 $I_D=\\mu C_{\\rm ox}(W/L)[V_{\\rm ov}V_{DS}-\\frac12V_{DS}^2]$，数值甚至为负，说明必须先用条件判区。短沟道高强度场下平方律会失效（速度饱和使 $I_D$ 对 $V_{\\rm ov}$ 近似线性、$g_m$ 减小），这里的数值只在长沟道模型下成立。"
+  },
+  {
+    "id": "physics/semiconductor-physics/devices#4",
+    "node": "physics/semiconductor-physics/devices",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 LED 的外量子效率 $\\mathrm{EQE}$ 与内量子效率 $\\mathrm{IQE}$，下列哪项正确？",
+    "options": [
+      "A. $\\mathrm{EQE}=\\mathrm{IQE}$，只要材料是直接带隙就接近 1",
+      "B. $\\mathrm{EQE}=\\mathrm{IQE}\\times\\eta_{\\rm inj}\\times\\eta_{\\rm ext}$；即使 $\\mathrm{IQE}$ 高，高折射率导致的低光提取效率仍可能使 $\\mathrm{EQE}$ 很小",
+      "C. $\\mathrm{EQE}$ 只由芯片的电输入功率决定，与光子数和提取效率无关",
+      "D. 只要增大注入电流，辐射复合永远占优，因此 $\\mathrm{EQE}$ 随电流单调上升且不出现 droop"
+    ],
+    "answer": "B",
+    "hint": "$\\mathrm{IQE}=R_{\\rm rad}/(R_{\\rm rad}+R_{\\rm nrad})$ 是复合分支比；$EQE$ 还要乘注入效率与光提取效率。全反射会限制提取。",
+    "explanation": "EQE（光子数/注入电子数）需要同时考虑辐射复合比例、载流子是否有效注入到有源区、光子能否射出，故选 B。A 错：直接带隙有利于辐射复合，但 SRH、表面/位错复合及全反射提取损失仍可使 EQE 远低于 1；例如 GaAs 折射率约 3.5，平面表面临界角很小。C 错：EQE 是量子效率（光子数/电子数），不是功率效率；功率效率还涉及 $h\\nu$ 与电学输入（WPE）。D 错：大电流下 Auger 复合、载流子泄漏、热效应可导致效率 droop。补充：LED 的 IQE 与注入电流、温度、材料质量、量子阱设计有关；用表面粗化、光子晶体、透明衬底或倒装等可提高 $\\eta_{\\rm ext}$，但也会影响电学与封装。"
+  },
+  {
+    "id": "physics/semiconductor-physics/devices#5",
+    "node": "physics/semiconductor-physics/devices",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "半导体边发射激光器为法布里–珀罗腔，腔长 $L=500\\,\\mu\\mathrm{m}$，两端解理面反射率 $R_1=R_2=0.30$，内部损耗 $\\alpha_i=10\\,\\mathrm{cm^{-1}}$。求阈值模增益 $g_{\\rm th}$（假设增益与吸收均匀、横模分布重叠因子为 1）。",
+    "options": [],
+    "answer": "$g_{\\rm th}=\\alpha_i+\\frac1{2L}\\ln\\frac1{R_1R_2}\\approx34.1\\,\\mathrm{cm^{-1}}$。",
+    "hint": "$L=500\\,\\mu\\mathrm{m}=0.05\\,\\mathrm{cm}$，所以 $2L=0.10\\,\\mathrm{cm}$；$R_1R_2=0.09$；$\\ln(1/0.09)\\approx2.408$。",
+    "explanation": "$L=500\\,\\mu\\mathrm{m}=0.05\\,\\mathrm{cm}$。法布里–珀罗往返条件（振幅/强度）给出阈值条件 $R_1R_2 e^{2(g_{\\rm th}-\\alpha_i)L}=1$，取对数得\n$g_{\\rm th}=\\alpha_i+\\frac1{2L}\\ln\\frac1{R_1R_2}=10+\\frac1{0.10}\\ln\\frac1{0.09}=10+10\\times2.408\\approx34.1\\,\\mathrm{cm^{-1}}$。\n如果误把 $L$ 用米、$\\alpha_i$ 用 cm$^{-1}$，或忘掉 $1/2L$ 中的因子 2，会得到错值。实际阈值还要由材料增益在透明载流子浓度以上的增长来达到所需 $g_{\\rm th}$，并计入模式限制因子 $\\Gamma$（镜面损耗项要除以 $\\Gamma$）、温度、腔面镀膜和内部散射；达到阈值后增益通常被钳制在阈值附近，继续增加注入电流主要增加光子输出而非增益。"
+  }
+]

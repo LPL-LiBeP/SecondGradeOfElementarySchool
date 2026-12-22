@@ -1,0 +1,357 @@
+[
+  {
+    "id": "physics/advanced-statistical-mechanics/ensembles#1",
+    "node": "physics/advanced-statistical-mechanics/ensembles",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于正则系综的 Boltzmann 因子，下列说法正确的是：",
+    "options": [
+      "A. $e^{-\\beta E}$ 是能量为 $E$ 的所有微观状态的总概率，因此不需要考虑简并。",
+      "B. 它来自系统与恒温大热库的弱耦合；同一能量本征子空间内各微观状态等权，配分函数 $Z=\\sum_i e^{-\\beta E_i}$ 对简并态逐项计数。",
+      "C. 它只适用于孤立系统，所以与微正则系综是同一个分布。",
+      "D. 温度越低，高能微观状态的权重越大。"
+    ],
+    "answer": "B",
+    "hint": "从热库总熵的展开或最大熵原理回忆 $\\beta=1/(k_BT)$ 的来源。",
+    "explanation": "正则系综描述与大热库弱耦合、可交换能量但粒子数固定的系统。把热库熵在系统能量附近展开，$\\ln\\Omega_R(E_R-E_i)\\simeq \\ln\\Omega_R(E_R)-\\beta E_i$，于是系统处于微观状态 $i$ 的概率正比于 $e^{-\\beta E_i}$。这里的概率是对单个微观状态定义的；同一能量的 $g(E)$ 个简并态各有权重，故 B 对、A 错。C 把正则与微正则混淆；D 的方向相反，因为 $\\beta>0$ 时高能态权重更小。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/ensembles#2",
+    "node": "physics/advanced-statistical-mechanics/ensembles",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对一个经典系统，正则配分函数 $Z(\\beta)$ 与内能、热容的关系，正确的是：",
+    "options": [
+      "A. $F=-k_BT\\ln Z$，$\\langle E\\rangle=-\\partial_\\beta\\ln Z$，$\\operatorname{Var}(E)=\\partial_\\beta^2\\ln Z=k_BT^2C_V$。",
+      "B. $F=k_BT\\ln Z$，$\\langle E\\rangle=\\partial_\\beta\\ln Z$，$\\operatorname{Var}(E)=-\\partial_\\beta^2\\ln Z$。",
+      "C. $F=-k_BT\\ln Z$，$\\langle E\\rangle=\\partial_\\beta\\ln Z$，$C_V=\\operatorname{Var}(E)$。",
+      "D. $F=-k_BT\\ln Z$，但 $\\operatorname{Var}(E)$ 与 $C_V$ 没有关系。"
+    ],
+    "answer": "A",
+    "hint": "先写 $Z=\\sum_i e^{-\\beta E_i}$，分别求 $\\ln Z$ 对 $\\beta$ 的一、二阶导数。",
+    "explanation": "由 $Z=\\sum_i e^{-\\beta E_i}$ 得 $\\partial_\\beta\\ln Z=-\\langle E\\rangle$，所以 $\\langle E\\rangle=-\\partial_\\beta\\ln Z$；再求一次即得 $\\partial_\\beta^2\\ln Z=-\\partial_\\beta\\langle E\\rangle=\\operatorname{Var}(E)$。由 $\\partial_\\beta=-k_BT^2\\partial_T$ 可知 $\\operatorname{Var}(E)=k_BT^2C_V$。B、C 的符号或量纲不对，D 忽略了涨落–响应关系。热容为正时能量方差严格为正，这也是正则系综热稳定性的统计表述。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/ensembles#3",
+    "node": "physics/advanced-statistical-mechanics/ensembles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某单粒子系统有三个能级：基态能量 $0$（非简并），激发态能量 $\\varepsilon>0$（二重简并）。现有 $N$ 个彼此独立、可分辨的这样的单元，与温度 $T$ 的热库平衡。求总配分函数、总平均能量和热容的表达式，并给出 $T\\to0$ 与 $T\\to\\infty$ 的极限。",
+    "options": [],
+    "answer": "令 $x=\\beta\\varepsilon$。$Z_N=(1+2e^{-x})^N$，$\\langle E\\rangle=N\\varepsilon\\frac{2e^{-x}}{1+2e^{-x}}$，$C_V=Nk_Bx^2\\frac{2e^{-x}}{(1+2e^{-x})^2}$。$T\\to0$：$\\langle E\\rangle\\to0$，$C_V\\to0$（指数小）；$T\\to\\infty$：$\\langle E\\rangle\\to\\frac{2}{3}N\\varepsilon$，$C_V\\sim\\frac{2}{9}Nk_Bx^2\\to0$。",
+    "hint": "单粒子配分函数是 $1+2e^{-x}$，不要漏掉二重简并的因子 2；热容用 $\\operatorname{Var}(E)/(k_BT^2)$ 最方便。",
+    "explanation": "单粒子 $Z_1=1+2e^{-x}$，$N$ 个独立单元给出 $Z_N=Z_1^N$。令 $p=2e^{-x}/(1+2e^{-x})$，则 $\\langle E\\rangle=N\\varepsilon p$，$\\operatorname{Var}(E)=N\\varepsilon^2p(1-p)=N\\varepsilon^2\\frac{2e^{-x}}{(1+2e^{-x})^2}$。除以 $k_BT^2$ 得 $C_V=Nk_Bx^2\\frac{2e^{-x}}{(1+2e^{-x})^2}$。低温 $x\\gg1$ 时 $p\\simeq2e^{-x}$，热容被能隙指数压低；高温 $x\\ll1$ 时三个状态等价占据，平均能趋于 $2N\\varepsilon/3$，能量方差趋于 $2N\\varepsilon^2/9$，故 $C_V\\simeq\\frac{2}{9}Nk_Bx^2$ 并随 $T\\to\\infty$ 趋于零。热容在两个极限都消失、在中间出现峰值，是能隙有限系统的典型行为。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/ensembles#4",
+    "node": "physics/advanced-statistical-mechanics/ensembles",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从正则配分函数出发，证明 $\\operatorname{Var}(E)=k_BT^2C_V$，并说明该关系如何体现热稳定性与热涨落的联系。",
+    "options": [],
+    "answer": "$\\langle E\\rangle=-\\partial_\\beta\\ln Z$，故 $\\operatorname{Var}(E)=\\partial_\\beta^2\\ln Z=-\\partial_\\beta\\langle E\\rangle$。由 $\\beta=1/(k_BT)$ 及 $\\partial T/\\partial\\beta=-k_BT^2$，得 $\\operatorname{Var}(E)=k_BT^2C_V$。正的热容等价于正能量方差，说明热平衡要求 $C_V>0$。",
+    "hint": "注意 $\\beta(T)$ 的导数是 $\\partial_\\beta T=-k_BT^2$；联立 $C_V=\\partial_T\\langle E\\rangle$。",
+    "explanation": "证明：$Z=\\sum_i e^{-\\beta E_i}$，$\\langle E\\rangle=-\\partial_\\beta\\ln Z$。再对 $\\beta$ 求导，$\\partial_\\beta(-\\langle E\\rangle)=\\partial_\\beta^2\\ln Z=\\langle E^2\\rangle-\\langle E\\rangle^2=\\operatorname{Var}(E)$。另一方面 $C_V=\\partial\\langle E\\rangle/\\partial T$，而 $\\partial_\\beta\\langle E\\rangle=(\\mathrm{d}T/\\mathrm{d}\\beta)C_V=-k_BT^2C_V$，所以 $\\operatorname{Var}(E)=k_BT^2C_V$。热容为正保证方差非负，并对应能量交换的稳定性：两个可交换热量的子系统若热容为负，则均匀平衡不是熵极大。$\\sqrt{\\operatorname{Var}(E)}\\propto\\sqrt{C_V}$ 也说明宏观热容来自大量微观能量涨落。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/ensembles#5",
+    "node": "physics/advanced-statistical-mechanics/ensembles",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "系综等价性在什么条件下成立？举出一个可能破坏它的例子，并区分有限系统的系综差异与热力学极限下真正的不等价。",
+    "options": [],
+    "answer": "对短程、可加、稳定的相互作用系统，在热力学极限下，微正则、正则、巨正则的热力学极限相同；有限系统、一级相变附近、长程相互作用或非广延系统可能不等价，其中自引力等长程体系可在热力学极限仍有负热容或系综依赖的相图。",
+    "hint": "从能量/粒子数相对涨落随 $N$ 的衰减、相互作用是否可加、以及一级相变附近的相共存来考虑。",
+    "explanation": "不同系综对总能量、粒子数施加的约束不同，但在大体系中，短程可加系统的广延量涨落满足 $\\sigma_E/\\langle E\\rangle\\sim N^{-1/2}$，粒子数相对涨落同样变小；边界和约束造成的差异趋于零，于是微正则、正则、巨正则给出相同的热力学极限（熵为凹函数、自由能为凸函数）。有限 $N$ 时，尤其在一级相变附近，相共存比例的约束会带来不同的有限尺寸行为，这是系综依赖但会随 $N\\to\\infty$ 消失。真正的反例包括自引力、平均场全连接等长程或非可加系统，以及不满足稳定性的系统：其微正则热容可以为负、不同系综的相图或临界行为可能不同。因此“系综等价”不是任意系统的定理，而是需要热力学极限、短程/可加性和稳定性的物理条件。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/fluctuation-theorems#1",
+    "node": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 Jarzynski 等式的标准表述与适用条件，正确的是：",
+    "options": [
+      "A. $\\langle W\\rangle=\\Delta F$ 对任意有限时间驱动协议都成立。",
+      "B. $\\langle e^{-\\beta W}\\rangle=e^{-\\beta\\Delta F}$；初态为温度 $\\beta$ 的 Gibbs 态，系统按含时 Hamiltonian 驱动，$\\Delta F$ 是初末平衡自由能之差，不要求过程准静态。",
+      "C. 它只对循环过程成立，并且要求初末 Hamiltonian 相同。",
+      "D. 只要功的定义正确，它对任意初态都成立。"
+    ],
+    "answer": "B",
+    "hint": "回忆等式左边的指数平均，以及 $\\Delta F$ 是哪一个自由能差；再用 Jensen 不等式想想它与第二定律的关系。",
+    "explanation": "标准 Jarzynski 等式是 $\\langle e^{-\\beta W}\\rangle=e^{-\\beta\\Delta F}$。它要求初态是温度为 $T=1/(k_B\\beta)$ 的 Gibbs 态、系统按给定时间依赖的 Hamiltonian 孤立驱动，$\\Delta F=F_\\tau-F_0$ 由初末平衡配分函数之比给出；过程不必准静态。有限时间驱动时 $\\langle W\\rangle>\\Delta F$，但指数平均仍精确等于 $e^{-\\beta\\Delta F}$，由 Jensen 不等式即得 $\\langle W\\rangle\\ge\\Delta F$，准静态极限取等号。循环协议只是 $\\Delta F=0$ 的特例；任意初态需额外修正。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/fluctuation-theorems#2",
+    "node": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "先给出经典 Jarzynski 等式的 Liouville 证明，再说明量子情形如何用“两次投影测量”（TPM）定义功并证明同一等式。",
+    "options": [],
+    "answer": "经典：初态密度 $\\rho_0=e^{-\\beta H_0}/Z_0$，沿 Hamiltonian 轨道 $W=H_\\tau(x_\\tau)-H_0(x_0)$，Liouville 演化保持相空间体积，故 $\\langle e^{-\\beta W}\\rangle=\\frac1{Z_0}\\int dx_0\\,e^{-\\beta H_0(x_0)}e^{-\\beta W}=\\frac1{Z_0}\\int dx_\\tau\\,e^{-\\beta H_\\tau(x_\\tau)}=\\frac{Z_\\tau}{Z_0}=e^{-\\beta\\Delta F}$。量子：先测 $H_0$ 得 $n$，按协议幺正演化 $U_\\tau$，再测 $H_\\tau$ 得 $m$，取 $W=E_m^\\tau-E_n^0$；于是 $\\langle e^{-\\beta W}\\rangle=\\sum_{n,m}\\frac{e^{-\\beta E_n^0}}{Z_0}|\\langle m|U_\\tau|n\\rangle|^2e^{-\\beta(E_m^\\tau-E_n^0)}=\\frac1{Z_0}\\sum_m e^{-\\beta E_m^\\tau}=\\frac{Z_\\tau}{Z_0}$。",
+    "hint": "经典证明的关键是 $W$ 恰好等于沿轨道的能量差、且相空间体积元在哈密顿流下不变；量子证明中应把初态布居和双投影概率写清楚，并利用幺正矩阵的完备性。",
+    "explanation": "经典情形：$W=\\int_0^\\tau\\dot\\lambda\\,\\partial_\\lambda H\\,dt$，沿 Hamiltonian 运动有 $dH/dt=\\partial_tH$，故 $W=H_\\tau(x_\\tau)-H_0(x_0)$。初始 canonical 密度归一化 $\\rho_0=e^{-\\beta H_0}/Z_0$；Liouville 定理说明 $dx_0=dx_\\tau$ 且演化是一一映射。于是 $\\langle e^{-\\beta W}\\rangle=\\frac1{Z_0}\\int dx_0\\,e^{-\\beta H_0(x_0)}e^{-\\beta[H_\\tau(x_\\tau)-H_0(x_0)]}=\\frac1{Z_0}\\int dx_\\tau\\,e^{-\\beta H_\\tau(x_\\tau)}=\\frac{Z_\\tau}{Z_0}=e^{-\\beta\\Delta F}$。量子情形：TPM 先测初态 $H_0$ 的投影，得到本征态 $n$ 的概率 $p_n=e^{-\\beta E_n^0}/Z_0$；在固定协议下幺正演化 $U_\\tau$；末态测 $H_\\tau$，得到 $m$ 的条件概率为 $|\\langle m|U_\\tau|n\\rangle|^2$。功定义为两次测量结果之差 $W=E_m^\\tau-E_n^0$。求和时 $e^{-\\beta E_n^0}e^{-\\beta(E_m^\\tau-E_n^0)}=e^{-\\beta E_m^\\tau}$，再对完备的中间态 $n$ 用 $\\sum_n|\\langle m|U_\\tau|n\\rangle|^2=1$，得到 $\\langle e^{-\\beta W}\\rangle=\\frac1{Z_0}\\sum_m e^{-\\beta E_m^\\tau}=\\frac{Z_\\tau}{Z_0}=e^{-\\beta\\Delta F}$。TPM 只是量子功的一种操作定义；初态在能量基下的相干性、测量仪器与热浴都会影响其他定义，但 TPM 下的推导清楚展示了等式所需条件。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/fluctuation-theorems#3",
+    "node": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在某有限时间协议下，功 $W$ 服从均值为 $\\mu$、方差为 $\\sigma^2$ 的高斯分布，初态为温度 $\\beta$ 的热态。利用 Jarzynski 等式求 $\\Delta F$，说明 $\\mu-\\Delta F$ 与 $\\sigma^2$ 的关系。若已知 $\\mu-\\Delta F=1.5k_BT$，求 $\\sigma/(k_BT)$。",
+    "options": [],
+    "answer": "$\\Delta F=\\mu-\\frac12\\beta\\sigma^2$；$\\mu-\\Delta F=\\frac12\\beta\\sigma^2\\ge0$；当 $\\mu-\\Delta F=1.5k_BT$ 时，$\\sigma=\\sqrt{3}\\,k_BT$。",
+    "hint": "用高斯矩母函数 $\\langle e^{-\\beta W}\\rangle=e^{-\\beta\\mu+\\beta^2\\sigma^2/2}$，再与 $e^{-\\beta\\Delta F}$ 比较指数。",
+    "explanation": "对 $W\\sim\\mathcal N(\\mu,\\sigma^2)$，$\\langle e^{-\\beta W}\\rangle=\\exp(-\\beta\\mu+\\frac12\\beta^2\\sigma^2)$。Jarzynski 等式要求它等于 $e^{-\\beta\\Delta F}$，故 $\\Delta F=\\mu-\\frac12\\beta\\sigma^2$。因此平均耗散功 $\\mu-\\Delta F=\\frac12\\beta\\sigma^2\\ge0$，这是 Jensen 不等式的具体形式，且在半正比于方差。代入 $\\mu-\\Delta F=\\frac32k_BT$：$\\frac12\\beta\\sigma^2=\\frac32k_BT\\Rightarrow\\sigma^2=3(k_BT)^2$，取正方差得 $\\sigma=\\sqrt{3}\\,k_BT$。该高斯关系是弱耗散/近平衡或小方差时的近似，不能把它当作对任意远离平衡分布的普遍等式。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/fluctuation-theorems#4",
+    "node": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "写出 Crooks 关系，并证明它蕴含 Jarzynski 等式；反过来，为什么单凭 Jarzynski 等式不能推出 Crooks 关系？",
+    "options": [],
+    "answer": "Crooks 关系是 $\\frac{P_F(W)}{P_R(-W)}=e^{\\beta(W-\\Delta F)}$，其中 $P_F$ 为正向协议、$P_R$ 为时间反演协议。于是 $\\langle e^{-\\beta W}\\rangle_F=\\int dW\\,e^{-\\beta W}P_F(W)=e^{-\\beta\\Delta F}\\int dW\\,P_R(-W)=e^{-\\beta\\Delta F}$。反之，Jarzynski 只约束指数平均（一个矩母函数值），不能确定正、反两个功分布之间的逐点关系，因此不能唯一推出 Crooks。",
+    "hint": "从 Crooks 关系解出 $P_F(W)$，乘以 $e^{-\\beta W}$ 后对 $W$ 积分；反向说明时强调“期望值是一个标量约束”。",
+    "explanation": "Crooks 涨落关系为 $P_F(W)/P_R(-W)=e^{\\beta(W-\\Delta F)}$，即 $P_F(W)=e^{\\beta(W-\\Delta F)}P_R(-W)$。两边乘 $e^{-\\beta W}$ 并积分：$\\langle e^{-\\beta W}\\rangle_F=\\int dW\\,e^{-\\beta W}P_F(W)=\\int dW\\,e^{-\\beta\\Delta F}P_R(-W)=e^{-\\beta\\Delta F}$，故 Jarzynski 成立。条件同样需要初态为平衡 Gibbs 态、正向和反向协议满足时间反演以及正确的功定义。反过来，Jarzynski 等式只说明 $\\langle e^{-\\beta W}\\rangle_F$ 这一个数与 $\\Delta F$ 的关系；给定 $\\Delta F$ 可以构造许多正向功分布满足这一积分约束，但它们未必与反向分布满足 Crooks 的逐点比值。Crooks 是完整涨落分布层面的陈述，因而更强；在实验或数值中可从正反功分布检验 Crooks，再得到 Jarzynski。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/fluctuation-theorems#5",
+    "node": "physics/advanced-statistical-mechanics/fluctuation-theorems",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "考虑驱动非平衡稳态，在长时间 $t$ 下记平均熵产生率为 $s$（以 $k_B$ 为单位），其大偏差函数 $I(s)$ 由 $P_t(s)\\sim e^{-tI(s)}$ 定义，并假设涨落定理 $P_t(s)/P_t(-s)\\sim e^{ts}$。推导 $I(-s)-I(s)=s$；若 $I(s)=\\frac{(s-a)^2}{2D}$ 为高斯，求平均熵产生率 $a$ 与 $D$ 的关系，以及总熵产生 $\\Sigma=ts$ 的方差与均值关系。",
+    "options": [],
+    "answer": "由 $e^{-tI(s)}/e^{-tI(-s)}\\sim e^{ts}$ 得 $I(-s)-I(s)=s$。代入高斯形式得 $2as/D=s$，故 $D=2a$，即总熵产生的 $\\operatorname{Var}(\\Sigma)=tD=2ta=2\\langle\\Sigma\\rangle$。",
+    "hint": "把两个指数函数相除，比较 $t$ 的系数；高斯积分里二次项应为 $(s-a)^2/(2D)$，$I(-s)-I(s)$ 的交叉项给出 $2as/D$。",
+    "explanation": "由 $P_t(s)\\sim e^{-tI(s)}$ 和 $P_t(-s)\\sim e^{-tI(-s)}$，二者之比为 $\\exp\\{-tI(s)+tI(-s)\\}$，按题设又等于 $e^{ts}$，所以 $I(-s)-I(s)=s$。这是涨落定理在速率函数层面的直接推论。对高斯 $I(s)$，$I(-s)-I(s)=\\frac{(-s-a)^2-(s-a)^2}{2D}=\\frac{2as}{D}$；与 $s$ 比较得 $D=2a$。若 $a=\\langle s\\rangle_t=\\langle\\Sigma\\rangle/t$，且 $D=\\operatorname{Var}(\\Sigma)/t$（长时间累积），则 $\\operatorname{Var}(\\Sigma)=2\\langle\\Sigma\\rangle$。这有时称为熵产生的涨落–耗散关系；它来自涨落定理，不是熵产生满足的普适高斯定律，高斯近似只在长时间极限的中心区或弱耗散极限成立，远离均值的大偏差尾部仍可非高斯。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/mean-field#1",
+    "node": "physics/advanced-statistical-mechanics/mean-field",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Ising 模型的 Gibbs–Bogoliubov 平均场方法，下列说法正确的是：",
+    "options": [
+      "A. 对任意维度、任意温度，平均场自由能都等于真实自由能。",
+      "B. 取试算 Hamiltonian $H_0=-(Jzm+h)\\sum_iS_i$，自由能满足变分上界 $F\\le F_0+\\langle H-H_0\\rangle_0$；极小化给出 $m=\\tanh[\\beta(Jzm+h)]$，一阶相变处需比较多个极小值或作凸包。",
+      "C. Gibbs–Bogoliubov 给出自由能的下界，自洽方程是极小值的必要条件。",
+      "D. 平均场把相互作用近似成外场，因此它忽略的是相互作用本身。"
+    ],
+    "answer": "B",
+    "hint": "自由能变分原理来自 $F\\le F_0+\\langle H-H_0\\rangle_0$；试算密度是独立自旋的 Gibbs 态，参数 $m$ 通过有效场自洽。",
+    "explanation": "Gibbs–Bogoliubov 不等式：任意试算密度 $\\rho_0$ 都给出 $F\\le F_0+\\operatorname{Tr}\\rho_0(H-H_0)$。取 $H_0=-(Jzm+h)\\sum_iS_i$，则每个自旋的有效场为 $Jzm+h$，$m=\\langle S_i\\rangle_0=\\tanh[\\beta(Jzm+h)]$。每自旋变分自由能为 $f(m)=-k_BT\\ln[2\\cosh\\beta(Jzm+h)]+\\frac12Jzm^2$，对 $m$ 极值条件给出同一自洽方程。平均场保留了相互作用产生的自洽序场，忽略的是关联。变分不等式只给出上界且一般不自洽为精确；一阶相变时 $f(m)$ 可有多个局部极小，必须作全局比较/凸包，而不是只解 $\\partial f/\\partial m=0$。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/mean-field#2",
+    "node": "physics/advanced-statistical-mechanics/mean-field",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "为什么 Curie–Weiss 模型在热力学极限下平均场是严格的，而三维短程 Ising 模型近临界时平均场却会失效？",
+    "options": [],
+    "answer": "Curie–Weiss 模型每个自旋与其余 $N-1$ 个自旋耦合，强度按 $J=J_0/N$ 缩放，总能量仍为广延量；其自由能可由 Hubbard–Stratonovich 鞍点（或按大数定律）精确求得，在 $N\\to\\infty$ 下序参量自平均、热涨落被压制，因而平均场临界指数正确。三维短程 Ising 只有有限个近邻，局域关联和临界涨落并不能被无限程的全局平均场消除；其 $d=3<d_c=4$，临界指数由 Wilson–Fisher 固定点决定，并非平均场。",
+    "hint": "比较耦合的“程长”和耦合常数随 $N$ 的缩放；判断平均场是否严格，要看热力学极限下序参量的涨落是否真的消失。",
+    "explanation": "Curie–Weiss 的 $H=-J_0 N m^2/2-hNm$（等价于自旋间 $J_0/N$ 的无穷程耦合）不会因为 $N$ 增大而让能量发散；用 Hubbard–Stratonovich 辅助场改写 $Z$，其指数在热力学极限下由鞍点主导，所以平均场自由能与平均场指数精确。短程模型配位数 $z$ 固定，耦合强度不随 $N$ 缩放；虽然总自由能仍由热力学极限控制，但临界点附近关联长度 $\\xi$ 发散、关联体积内涨落不可忽略。Ginzburg 判据在 $d<4$ 给出临界区，$d=3$ 位于上临界维度以下，真实临界指数偏离平均场，且连续对称性在低维还受 Mermin–Wagner 定理限制。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/mean-field#3",
+    "node": "physics/advanced-statistical-mechanics/mean-field",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "从零外场 Ising 平均场方程 $m=\\tanh(\\beta Jzm)$ 出发，推导临界指数 $\\beta,\\gamma,\\delta$，并说明 $\\nu=1/2,\\eta=0$ 的来源。",
+    "options": [],
+    "answer": "令 $T_c=Jz/k_B$、$t=(T-T_c)/T_c$。小 $t>0$ 线性化得 $\\chi\\propto t^{-1}$，$\\gamma=1$；$t<0$ 时 $m^2\\simeq3|t|$，$\\beta=1/2$；$t=0$ 时展开得 $m^3\\simeq3\\beta_ch$，$\\delta=3$。梯度 Landau 理论给 $\\xi\\sim|t|^{-1/2}$，故 $\\nu=1/2$；平均场高斯关联 $G(r)\\sim r^{-(d-2)}$，故 $\\eta=0$。",
+    "hint": "把 $\\beta Jz=T_c/T=(1+t)^{-1}$ 代进 $\\tanh x\\simeq x-x^3/3$；临界等温线保留磁场项。",
+    "explanation": "无外场时 $m=\\tanh[(1+t)^{-1}m]$。小 $m$ 展开：$0=-tm-\\frac13m^3+\\cdots$。$t>0$ 只有 $m=0$，加小场后线性响应 $m\\simeq(1+t)^{-1}(m+\\beta h)$，所以 $\\chi\\simeq\\beta/t\\propto t^{-1}$，$\\gamma=1$。$t<0$ 时非零自洽解 $m^2\\simeq-3t$，故 $m\\propto|t|^{1/2}$，$\\beta=1/2$。$t=0$ 时 $m=\\tanh(m+\\beta_ch)\\simeq m+\\beta_ch-\\frac13m^3$，故 $m^3\\simeq3\\beta_ch$，$m\\propto h^{1/3}$，$\\delta=3$。Landau–Ginzburg 梯度项 $c(\\nabla m)^2$ 与 $at\\,m^2$ 比较给出 $q\\sim\\sqrt{at/c}$、$\\xi\\sim|t|^{-1/2}$，故 $\\nu=1/2$；高斯固定点没有反常维度，$\\eta=0$，在 $d$ 维临界温度处 $G(r)\\sim r^{-(d-2)}$。这些是上临界维度以上或无限程模型的名义平均场指数。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/mean-field#4",
+    "node": "physics/advanced-statistical-mechanics/mean-field",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出 Ginzburg 判据的方差比较论证，说明为什么上临界维度是 $d_c=4$，以及 Ginzburg 数 $\\mathrm{Gi}$ 的物理作用。",
+    "options": [],
+    "answer": "在关联体积 $V_\\xi\\sim\\xi^d$ 内，序参量的粗粒化方差约为 $\\langle(\\delta m)^2\\rangle_\\xi\\sim k_BT\\chi/\\xi^d$。用平均场 $\\chi\\sim t^{-1},\\xi\\sim t^{-1/2},m_0^2\\sim t$，得 $R=\\langle(\\delta m)^2\\rangle_\\xi/m_0^2\\sim\\mathrm{Gi}\\,t^{(d-4)/2}$。平均场自洽要求 $R\\ll1$。$d>4$ 时 $R\\to0$（平均场自洽），$d<4$ 时 $R$ 在 $T_c$ 附近发散、平均场失效；临界维数是 $d_c=4$（$d=4$ 为边缘，有对数修正）。$\\mathrm{Gi}$ 是无量纲微观参数，其大小决定临界区的宽度/交叉温标：Gi 越小，平均场适用的约化温度范围越宽。",
+    "hint": "用热力学关系 $\\chi=\\partial m/\\partial h$ 与关联体积内的热涨落 $k_BT\\chi/V_\\xi$ 比较；记住平均场给出 $\\xi\\sim t^{-1/2}$、$m_0^2\\sim t$。",
+    "explanation": "Ginzburg 的判断不是“忽略涨落”，而是要求粗粒化序参量的 RMS 涨落远小于平均场序参量。取 $\\xi\\sim t^{-1/2}$、$\\chi\\sim t^{-1}$、$m_0^2\\sim t$（$t<0$ 一侧），在 $V_\\xi\\simeq\\xi^d$ 中平均后 $R\\sim (k_BT\\chi/\\xi^d)/t\\sim t^{(d-4)/2}$，其系数就是 Gi。于是：$d>4$ 时 $R\\propto t^{(d-4)/2}\\to0$，平均场指数正确；$d<4$ 时 $R$ 随 $t\\to0$ 增大，低于 Ginzburg 温标后必须由临界涨落主导，平均场失效；$d=4$ 时 $R$ 为边缘（对数修正）。Gi 依赖 $a,b,c,k_BT_c$ 等微观尺度，不受“$d_c$ 普适”影响；Gi 小只表示平均场交叉区宽，不表示在 $T\\to T_c$ 的渐近临界区不存在涨落。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/mean-field#5",
+    "node": "physics/advanced-statistical-mechanics/mean-field",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "平均场指数满足哪些标度关系？为什么它在 $d>4$ 时仍给出正确临界指数，却不再满足超标度关系 $2-\\alpha=d\\nu$？",
+    "options": [],
+    "answer": "平均场指数为 $\\alpha=0,\\beta=1/2,\\gamma=1,\\delta=3,\\nu=1/2,\\eta=0$。它满足 Rushbrooke $\\alpha+2\\beta+\\gamma=2$、Widom $\\gamma=\\beta(\\delta-1)$、Fisher $\\gamma=\\nu(2-\\eta)$，但不满足 Josephson 超标度：$2-\\alpha=2$ 而 $d\\nu=d/2$ 只在 $d=4$ 相等。$d>4$ 时 $\\phi^4$ 耦合 $u$ 的 RG 特征值 $y_u=4-d<0$，是无关变量，故紫外高斯固定点控制临界指数，平均场正确；但 $u$ 是“危险无关变量”，相变方程需要 $u$ 固定来标定序参量尺寸，导致 $\\xi$ 与自由能的关系偏离单尺度 $f_s\\sim\\xi^{-d}$（实际标度由 $\\xi^{-4}$ 控制）。$d<4$ 时 $u$ 变为相关，流向 Wilson–Fisher 固定点，超标度恢复但指数不再平均场。",
+    "hint": "分别验证前三个关系与 $2-\\alpha=d\\nu$；再讨论 $y_u=4-d$ 的符号，以及为什么紫外高斯固定点可以是 $d>4$ 的临界固定点。",
+    "explanation": "平均场数值代入：Rushbrooke $0+1+1=2$；Widom $1=\\frac12(3-1)$；Fisher $1=\\frac12(2-0)$，三式成立。Josephson 超标度假设奇异自由能密度只由唯一宏观尺度 $\\xi$ 决定，$f_s\\sim\\xi^{-d}$，从而 $2-\\alpha=d\\nu$；平均场 $2=d/2$ 只在 $d=4$ 成立。RG 的线性化给出 $y_u=4-d$：$d>4$ 时 $u$ 无关，临界理论是 Gaussian（平均场指数正确）；但 Gaussian 固定点处的 $u$ 不能为零，否则四次项无法稳定序参量、临界等温线标度也失去定义，故 $u$ 是危险无关变量。它使自由能中的四次项按 $\\xi^{-4}$ 而非 $\\xi^{-d}$ 缩放，破坏超标度，却不改变由 Gaussian 固定点决定的热力学临界指数。低于四维，$u$ 在 RG 下增长并流向非平凡 Wilson–Fisher 固定点，此时涨落改变指数，超标度在通常短程体系重新成立。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/nonequilibrium#1",
+    "node": "physics/advanced-statistical-mechanics/nonequilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "从 Liouville 方程推导 Boltzmann 方程时，下列哪一项最准确？",
+    "options": [
+      "A. BBGKY 层级在 $f^{(1)}$ 处自动闭合，因此无需额外假设。",
+      "B. Boltzmann 方程保留了碰撞前后的全部多体关联，所以对任意稠密气体都精确。",
+      "C. 先对 Liouville 方程积分掉部分粒子得 BBGKY 层级；在稀薄、短程、二体碰撞主导且碰撞时间远短于平均自由时间的极限下，用分子混沌 $f^{(2)}\\simeq f^{(1)}f^{(1)}$（碰撞前）闭合，并丢弃碰撞后的多体关联。",
+      "D. Boltzmann 方程是 Liouville 方程的时间平均，因此不需要粗粒化即可得到不可逆性。"
+    ],
+    "answer": "C",
+    "hint": "BBGKY 的第一个方程含 $f^{(2)}$，第二个含 $f^{(3)}$；要得到封闭的单粒子方程，需要一种统计假设把二体分布因子化。",
+    "explanation": "从 $N$ 粒子 Liouville 方程出发，对 $N-s$ 个粒子积分可得 BBGKY 层级：$\\partial_t f^{(1)}$ 依赖 $f^{(2)}$，$\\partial_t f^{(2)}$ 依赖 $f^{(3)}$，本身并不闭合。Boltzmann 极限对稀薄短程气体只保留二体、瞬时、局域碰撞；碰撞前 $f^{(2)}\\simeq f^{(1)}f^{(1)}$（分子混沌），碰撞产生的关联被丢弃回背景。故答案为 C。A 错在层级不闭合；B 错在 Boltzmann 方程是近似，稠密体系需关联修正；D 错在不可逆性来自粗粒化与分子混沌，Liouville 方程的细粒度熵守恒。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/nonequilibrium#2",
+    "node": "physics/advanced-statistical-mechanics/nonequilibrium",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "写出经典 Boltzmann 碰撞项，定义 $H=\\int f\\ln f\\,d^3p\\,d^3r$（忽略整体常数），证明 $dH/dt\\le0$，并说明等号成立的条件及 H 定理与 Loschmidt 佯谬的关系。",
+    "options": [],
+    "answer": "均匀气体中 $dH/dt=\\int d^3p\\,(1+\\ln f)C[f]$。利用粒子数守恒去掉“1”项，交换 $p\\leftrightarrow p_1$ 并利用逆碰撞对称性，可化为 $\\frac{dH}{dt}=\\frac14\\int d^3p\\,d^3p_1\\,d\\Omega\\,B\\,(A'-A)\\ln(A/A')\\le0$，其中 $A=ff_1$、$A'=f'f_1'$，$B=|v-v_1|d\\sigma/d\\Omega\\ge0$。因为对正数 $A,A'$，$(A'-A)\\ln(A/A')\\le0$。等号当且仅当几乎所有允许碰撞都满足 $A'=A$（细致平衡），从而 $\\ln f$ 是碰撞不变量的线性组合，$f_{\\rm eq}\\propto e^{(\\mu-\\varepsilon)/k_BT}$（局域 Maxwell–Boltzmann）。Loschmidt 反演轨道存在，但需要宏观上极特殊的反演速度分布；H 定理是粗粒化、概率性的，不违背微观可逆性。",
+    "hint": "碰撞项满足 $f'f_1'$ 为增益、$ff_1$ 为损失，且碰撞不改变粒子数、能量和动量。证明的关键是将积分对称化，并利用 $(x-y)(\\ln x-\\ln y)\\ge0$。",
+    "explanation": "碰撞项为 $C[f]=\\int d^3p_1\\,d\\Omega\\,|\\mathbf v-\\mathbf v_1|\\frac{d\\sigma}{d\\Omega}[f'f_1'-ff_1]$。求导得 $\\frac{dH}{dt}=\\int d^3p\\,(1+\\ln f)C[f]$，空间流项是散度，整体孤立系统积分后消失。$\\int C[f]d^3p=0$（粒子数守恒），故 $\\int\\ln f\\,C[f]\\,d^3p$ 留下。设 $A=ff_1$、$A'=f'f_1'$，利用 $p\\leftrightarrow p_1$ 对称性和逆碰撞（将 $(p',p_1')$ 换回 $(p,p_1)$，同时使用能量动量守恒及散射截面互易）可得\n$\\frac{dH}{dt}=\\frac14\\int d^3p\\,d^3p_1\\,d\\Omega\\,|\\mathbf v-\\mathbf v_1|\\frac{d\\sigma}{d\\Omega}(A'-A)\\ln\\frac{A}{A'}$。\n对任意正数 $A,A'$，若 $A'>A$ 则 $\\ln(A/A')<0$，若 $A'<A$ 则 $\\ln(A/A')>0$，所以每一对都非正，故 $dH/dt\\le0$。等号要求对所有允许碰撞 $A'=A$（除去零测集）；取对数得 $\\ln f+\\ln f_1=\\ln f'+\\ln f_1'$，即 $\\ln f$ 是与碰撞守恒量 $1,\\mathbf p,p^2$ 相容的加性量，$f\\propto e^{-\\beta(p^2/2m)+a}$，在平衡时还要求均匀、平均流为零及化学势一致。H 是粗粒化熵（$S=-k_BH$）；Liouville 细粒度 Gibbs 熵守恒，Loschmidt 的时间反演态存在但宏观概率极低，Poincaré 回归时间极长，因此 H 定理不构成对可逆动力学的逻辑矛盾。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/nonequilibrium#3",
+    "node": "physics/advanced-statistical-mechanics/nonequilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "无相互作用粒子气的速度自关联各向同性，且 $\\langle \\mathbf v(t)\\cdot\\mathbf v(0)\\rangle=3(k_BT/m)e^{-t/\\tau}$。用 Green–Kubo 关系求扩散系数 $D$ 和迁移率 $\\mu_{\\rm mob}$，验证 Einstein 关系；对带电荷 $-e$ 的粒子气，进一步求电导率 $\\sigma$。",
+    "options": [],
+    "answer": "$D=\\frac13\\int_0^\\infty dt\\,\\langle\\mathbf v(t)\\cdot\\mathbf v(0)\\rangle=\\frac{k_BT}{m}\\tau$；$\\mu_{\\rm mob}=D/(k_BT)=\\tau/m$，故 $D=\\mu_{\\rm mob}k_BT$。电导率 $\\sigma=(V/(k_BT))\\int_0^\\infty dt\\,\\langle j_x(t)j_x(0)\\rangle_0=\\frac{ne^2}{m}\\tau$。",
+    "hint": "对速度关联积分时用 $\\int_0^\\infty e^{-t/\\tau}dt=\\tau$；粒子流 $j_x=-ne\\,v_x$，利用各向同性 $\\langle v_x^2\\rangle=\\langle\\mathbf v^2\\rangle/3$。",
+    "explanation": "Green–Kubo 扩散系数：$D=\\frac13\\int_0^\\infty dt\\,3\\frac{k_BT}{m}e^{-t/\\tau}=\\frac{k_BT}{m}\\tau$。Einstein 关系 $\\mu_{\\rm mob}=D/(k_BT)$ 给出 $\\tau/m$，这正是 Drude 迁移率。对电荷 $-e$ 的 $n$ 个粒子，$j_x=-ne v_x$（或取 $+e$ 只影响符号，关联中 $e^2$），$\\langle j_x(t)j_x(0)\\rangle=n^2e^2\\langle v_x(t)v_x(0)\\rangle=n^2e^2(k_BT/m)e^{-t/\\tau}$。注意体积内的电流关联有 $1/V$ 的归一化约定；取 $V$ 个体积元、数密度 $n$ 时 $j_x=-(e/V)\\sum_i v_{ix}$，则 $\\langle j_x(t)j_x(0)\\rangle=(e^2/V)n\\langle v_x(t)v_x(0)\\rangle$。故 $\\sigma=\\frac{V}{k_BT}\\int_0^\\infty dt\\,\\frac{e^2n}{V}\\frac{k_BT}{m}e^{-t/\\tau}=\\frac{ne^2\\tau}{m}$。这里把速度关联取为指数型是 Drude/松弛时间近似；真实相互作用电子气的 $D$、$\\sigma$ 需从完整平衡关联函数积分，区分单粒子与集体输运。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/nonequilibrium#4",
+    "node": "physics/advanced-statistical-mechanics/nonequilibrium",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "陈述 Onsager–Casimir 倒易关系，解释各符号的物理意义及其成立条件；为什么无外场时热导与电导的交叉系数满足对称性，而磁场会使其修正？",
+    "options": [],
+    "answer": "在局域近平衡线性响应中 $J_i=\\sum_jL_{ij}X_j$，$X_j$ 为热力学力，熵产生 $\\dot S_{\\rm prod}/V=\\sum_iJ_iX_i\\ge0$，所以 $L$ 的对称部分半正定。若 $J_i,X_i$ 在时间反演T下的宇称分别为 $\\epsilon_i,\\epsilon_j$（通常写成 $L_{ij}=\\epsilon_i\\epsilon_jL_{ji}$；磁场下 $L_{ij}(\\mathbf B)=\\epsilon_i\\epsilon_jL_{ji}(-\\mathbf B)$），且微观动力学满足时间反演/可逆性、系统处于平衡或近平衡线性区、变量选取与熵产生一致，则倒易关系成立。交叉系数（如热电）在 $\\mathbf B=0$ 时由 $\\epsilon_i\\epsilon_j$ 的乘积联系；磁场是时间反演奇的外场，T反演同时要把 $\\mathbf B\\to-\\mathbf B$，故得到带 $-\\mathbf B$ 的 Casimir 形式。",
+    "hint": "从微观可逆性对平衡关联函数 $\\langle A_i(t)A_j(0)\\rangle$ 施加 $t\\to-t$ 与变量宇称；再把线性响应系数写成关联函数积分。",
+    "explanation": "选热力学变量 $A_i$ 及其共轭力 $X_i$，近平衡时平均流 $J_i=\\langle\\dot A_i\\rangle=\\sum_jL_{ij}X_j$，且由熵产生 $T\\dot S=\\sum_iJ_iX_i$ 的物理要求 $L_{\\rm sym}$ 半正定。微观可逆性加上时间反演宇称 $\\epsilon_i=\\pm1$ 给出关联函数关系 $C_{ij}(t;\\mathbf B)=\\epsilon_i\\epsilon_jC_{ji}(-t;-\\mathbf B)$；线性响应系数是 $C$ 的时间积分，从而得到 $L_{ij}(\\mathbf B)=\\epsilon_i\\epsilon_jL_{ji}(-\\mathbf B)$。无磁场时 $L_{ij}=\\epsilon_i\\epsilon_jL_{ji}$，热电交叉系数（在适当 Onsager 流–力归一化下）由此满足对称性（Kelvin 关系）；有磁场时因为 $\\mathbf B$ 在时间反演下变号，必须比较 $\\mathbf B$ 与 $-\\mathbf B$，出现反对称的 Hall 类贡献。成立条件是线性响应、近平衡（或局域热平衡）、正确计及环境/熵产生、并做适当的能量/粒子流定义；远离平衡、强驱动或非马尔可夫记忆效应时，静态 $L_{ij}$ 形式需要推广为频率/记忆矩阵。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/nonequilibrium#5",
+    "node": "physics/advanced-statistical-mechanics/nonequilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "过阻尼 Brown 粒子在势 $U(x)$ 中满足 $\\gamma\\dot x=-U'(x)+\\xi(t)$，$\\langle\\xi(t)\\rangle=0$，$\\langle\\xi(t)\\xi(t')\\rangle=2\\gamma k_BT\\delta(t-t')$。写出对应的 Fokker–Planck 方程，求稳态分布，并求谐振势 $U(x)=\\frac12\\kappa x^2$ 中的稳态方差。",
+    "options": [],
+    "answer": "Fokker–Planck 方程为 $\\partial_tP=\\frac1\\gamma\\partial_x[U'(x)P+k_BT\\,\\partial_xP]$。稳态概率流 $J=-\\frac1\\gamma[U'P+k_BT P']=0$ 给出 $P_{\\rm st}(x)\\propto e^{-U(x)/(k_BT)}$。谐振势下 $P_{\\rm st}$ 是均值为 0、方差 $k_BT/\\kappa$ 的高斯分布，故 $\\langle x^2\\rangle=k_BT/\\kappa$。",
+    "hint": "从 SDE 的漂移 $a(x)=-U'/\\gamma$ 与噪声强度 $2\\gamma k_BT/\\gamma^2$ 写出 FPE；稳态时先令概率流 $J=0$（一维且无周期流）。",
+    "explanation": "Itô 形式 $\\dot x=-U'/\\gamma+\\xi/\\gamma$，噪声方差强度为 $2\\gamma k_BT/\\gamma^2=2k_BT/\\gamma$。FPE 为 $\\partial_tP=-\\partial_x(aP)+D\\partial_x^2P=\\frac1\\gamma\\partial_x[U'P+k_BT\\partial_xP]$。一维连续性方程 $\\partial_tP=-\\partial_xJ$，概率流 $J=-(1/\\gamma)(U'P+k_BT P')$。稳态取 $J=0$（无外加环流边界条件），则 $P'/P=-U'/(k_BT)$，积分得 $P_{\\rm st}=Z^{-1}e^{-U/k_BT}$，与正则 Gibbs 分布相同——这要求噪声强度精确满足涨落耗散定理；若噪声幅度任意改，稳态不再是 Boltzmann 分布。谐振势 $U=\\frac12\\kappa x^2$ 时 $e^{-\\kappa x^2/(2k_BT)}$ 的方差为 $k_BT/\\kappa$。也可由均分定理 $\\frac12\\kappa\\langle x^2\\rangle=\\frac12k_BT$ 得到。这里过阻尼忽略惯性，时间尺度 $m/\\gamma$ 之后适用。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/quantum-ensembles#1",
+    "node": "physics/advanced-statistical-mechanics/quantum-ensembles",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "写出密度算符 $\\rho$ 的定义及其三条基本性质，给出纯态的判据；并解释“密度算符描述的混合”与“系统实际处于某个未知纯态”的区别。",
+    "options": [],
+    "answer": "若系统以概率 $p_i$ 处于归一化纯态 $|\\psi_i\\rangle$，则 $\\rho=\\sum_ip_i|\\psi_i\\rangle\\langle\\psi_i|$，$p_i\\ge0,\\sum_ip_i=1$。它满足 $\\rho^\\dagger=\\rho$、$\\rho\\ge0$（半正定）、$\\operatorname{Tr}\\rho=1$；任意可观测量平均值为 $\\langle A\\rangle=\\operatorname{Tr}(\\rho A)$。物理态为纯态当且仅当 $\\rho^2=\\rho$（等价于 $\\operatorname{Tr}\\rho^2=1$）；否则为混合态。区别：$\\rho$ 给出的是该子系统全部测量统计，即使复合系统整体是纯态，取偏迹后的 $\\rho_A$ 也可能是混合态（纠缠）；因此不能总把它归因于“我们不知道实际是哪一个纯态”的无知。另一方面，同一个 $\\rho$ 可由不同非正交系综分解得到，说明真正的物理内容由 $\\rho$ 而非某个具体分解决定。",
+    "hint": "三条性质来自概率归一化、正概率和 $\\langle\\psi|\\rho|\\psi\\rangle=\\sum_ip_i|\\langle\\psi|\\psi_i\\rangle|^2\\ge0$；纯态没有统计不确定性，等价于 $\\operatorname{Tr}\\rho^2=1$。",
+    "explanation": "密度算符的谱分解为 $\\rho=\\sum_\\alpha\\lambda_\\alpha|\\alpha\\rangle\\langle\\alpha|$，$\\lambda_\\alpha\\ge0$、$\\sum_\\alpha\\lambda_\\alpha=1$。若某个 $\\lambda_\\alpha=1$ 其余为零，则 $\\rho=|\\alpha\\rangle\\langle\\alpha|$、$\\rho^2=\\rho$，为纯态；反之 $\\rho^2=\\rho$ 意味着所有非零本征值都是 1，故纯。混合态有多个非零 $\\lambda_\\alpha$，$\\operatorname{Tr}\\rho^2=\\sum_\\alpha\\lambda_\\alpha^2<1$；例如维度 $d$ 的最大混合态 $\\rho=I/d$，$S=k_B\\ln d$。区别不只是术语：若制备系综是 $\\{p_i,|\\psi_i\\rangle\\}$，则全测量统计由 $\\rho$ 决定；但一个纯的纠缠态 $|\\Psi\\rangle_{AB}$ 的约化密度矩阵 $\\rho_A=\\operatorname{Tr}_B|\\Psi\\rangle\\langle\\Psi|$ 可以有 $S>0$，此时没有“$A$ 实际处于某一个未知纯态”的分解能同时描述所有关联测量。文本中 nonorthogonal 分解的例子可进一步说明：不同 $\\{p_i,|\\psi_i\\rangle\\}$ 给出相同 $\\rho$，所以 $\\rho$ 才是等价类的物理描述。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/quantum-ensembles#2",
+    "node": "physics/advanced-statistical-mechanics/quantum-ensembles",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从最大熵原理出发，在只固定平均能量 $\\langle H\\rangle=E$ 和归一化 $\\operatorname{Tr}\\rho=1$ 的约束下，证明量子正则系综的密度算符为 $\\rho=e^{-\\beta H}/Z$，并说明 $\\beta$ 与热库温度的关系。",
+    "options": [],
+    "answer": "对 $S_{\\rm vN}=-k_B\\operatorname{Tr}(\\rho\\ln\\rho)$ 作约束变分：令泛函 $\\mathcal F[\\rho]=-k_B\\operatorname{Tr}(\\rho\\ln\\rho)-\\alpha(\\operatorname{Tr}\\rho-1)-\\beta(\\operatorname{Tr}\\rho H-E)$，对 $\\rho$ 的独立变分（保持 Hermite 正定）给出 $\\ln\\rho+1+\\alpha+\\beta H=0$，故 $\\rho=Z^{-1}e^{-\\beta H}$，$Z=\\operatorname{Tr}e^{-\\beta H}$。$\\beta$ 由 $\\langle H\\rangle=-\\partial_\\beta\\ln Z=E$ 确定；与一个温度 $T$ 的弱耦合热库平衡时，微正则/正则典型性论证或 $\\beta=1/(k_BT)$ 使自由能极小化，故 $\\beta=1/(k_BT)$。",
+    "hint": "用拉格朗日乘子变分 $\\delta S-\\alpha\\delta\\operatorname{Tr}\\rho-\\beta\\delta\\operatorname{Tr}(\\rho H)=0$；注意 $\\delta\\operatorname{Tr}(\\rho\\ln\\rho)=\\operatorname{Tr}[(\\ln\\rho+1)\\delta\\rho]$。",
+    "explanation": "把 $\\rho$ 的矩阵元视为独立变量（同时满足 Hermite），约束变分一阶条件为 $-k_B[\\operatorname{Tr}(\\ln\\rho+1)\\delta\\rho]-\\alpha\\operatorname{Tr}\\delta\\rho-\\beta\\operatorname{Tr}(H\\delta\\rho)=0$ 对任意 $\\delta\\rho$ 成立，因此 $\\ln\\rho=-\\frac{\\alpha}{k_B}-1-\\frac{\\beta}{k_B}H$，指数化为 $\\rho=e^{-\\beta H}/Z$（$\\beta$ 吸收比例因子，$Z$ 保证迹为 1）。这只是“给定平均能量时熵最大”的解，不依赖具体相互作用；$\\beta$ 由能量方程确定。热库论证：系统与温度 $T$ 的大热库弱耦合、总态在能量壳层等概率，对热库自由度取偏迹，在热力学极限下（忽略系统–热库关联和 $H_{\\rm int}$）得到 $\\rho_S\\propto e^{-H_S/(k_BT)}$；最大熵得到同一形式，匹配得 $\\beta=1/(k_BT)$。若再固定平均粒子数，则同样得到 $e^{-\\beta(H-\\mu N)}/\\Xi$。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/quantum-ensembles#3",
+    "node": "physics/advanced-statistical-mechanics/quantum-ensembles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对单粒子能级为 $\\varepsilon_k$ 的理想玻色气体，从 Fock 空间巨配分函数出发，写出 $\\ln\\Xi_{\\rm BE}$，推导 $\\langle n_k\\rangle$，并解释为什么玻色化学势必须满足 $\\mu\\le\\varepsilon_0$（有限体积时严格为 $\\mu<\\varepsilon_0$，热力学极限下可取 $\\mu\\to\\varepsilon_0^-$）。",
+    "options": [],
+    "answer": "对每个能级 $n_k=0,1,2,\\ldots$ 求和得 $\\Xi_{\\rm BE}=\\prod_k[1-e^{-\\beta(\\varepsilon_k-\\mu)}]^{-1}$，即 $\\ln\\Xi_{\\rm BE}=-\\sum_k\\ln[1-e^{-\\beta(\\varepsilon_k-\\mu)}]$。求导 $\\langle n_k\\rangle=-\\partial\\ln\\Xi/\\partial(\\beta\\varepsilon_k)=[e^{\\beta(\\varepsilon_k-\\mu)}-1]^{-1}$。几何级数要求 $e^{-\\beta(\\varepsilon_k-\\mu)}<1$ 对所有 $k$，最严格的是基态 $\\varepsilon_0$：$\\mu<\\varepsilon_0$；若 $\\mu>\\varepsilon_0$ 则基态几何级数发散、占据数公式为负，无定义。热力学极限下凝聚相取 $\\mu\\to\\varepsilon_0^-$，偏差随体积趋于零。",
+    "hint": "占据数可以是任意非负整数（无 Pauli 限制），因此对每个模式求几何级数；$-\\partial_{\\beta\\varepsilon_k}\\ln\\Xi$ 给平均值，利用 $\\partial_x\\ln(1-e^{-x})=1/(e^x-1)$。",
+    "explanation": "巨正则配分函数 $\\Xi_{\\rm BE}=\\operatorname{Tr}e^{-\\beta(H-\\mu N)}$。对独立能级，$H-\\mu N=\\sum_k(\\varepsilon_k-\\mu)n_k$，故 $\\Xi=\\prod_k\\sum_{n=0}^\\infty e^{-\\beta(\\varepsilon_k-\\mu)n}=[1-e^{-\\beta(\\varepsilon_k-\\mu)}]^{-1}$ 的乘积，取对数得 $\\ln\\Xi=-\\sum_k\\ln(1-e^{-\\beta(\\varepsilon_k-\\mu)})$。利用 $\\partial_{\\beta\\varepsilon_k}\\ln(1-e^{-x})=1/(e^x-1)$（其中 $x=\\beta(\\varepsilon_k-\\mu)$），得 $\\langle n_k\\rangle=\\frac1{e^{\\beta(\\varepsilon_k-\\mu)}-1}$。对基态 $n_0$ 的求和需要 $e^{-\\beta(\\varepsilon_0-\\mu)}<1$，即 $\\mu<\\varepsilon_0$（有限体积）；否则分部求和/配分函数不收敛。当 $\\mu>\\varepsilon_0$ 时激发态占据数也非物理；所以允许范围由谱底决定。三维热力学极限下 $n=\\lambda_T^{-3}g_{3/2}(z)+n_0$，凝聚相对应 $z\\to1$、$\\mu\\to\\varepsilon_0^-$，但任意有限体积严格仍有 $\\mu<\\varepsilon_0$。相互作用会修正单粒子谱，但“$\\mu$ 不超过平衡态化学势/激发谱底”的思想仍受能谱与稳定性约束。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/quantum-ensembles#4",
+    "node": "physics/advanced-statistical-mechanics/quantum-ensembles",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "用 $n\\lambda_T^3$ 说明经典极限何时成立；并解释为什么均匀理想玻色气体在二维有限温度下没有严格 BEC，而三维可有。",
+    "options": [],
+    "answer": "$\\lambda_T=h/\\sqrt{2\\pi mk_BT}$ 是热德布罗意波长，$n\\lambda_T^3$ 是体积 $\\lambda_T^3$ 内的平均粒子数（相空间简并度）；$n\\lambda_T^3\\ll1$ 时热波包几乎不重叠，交换效应可忽略，二体统计退化为 Boltzmann 分布（$n\\lambda_T^3\\gtrsim1$ 时量子简并重要）。三维无自旋理想玻色气体：$n=\\lambda_T^{-3}g_{3/2}(z)+n_0$，$g_{3/2}(1)=\\zeta(3/2)\\approx2.612$ 有限，所以 $T$ 降低到 $n\\lambda_T^3=\\zeta(3/2)$ 时激发态达到容量上限，多余粒子进入 $\\mathbf k=0$ 基态，出现有限温 BEC。二维：单位面积态密度 $g(\\varepsilon)=m/(2\\pi\\hbar^2)$ 为常数（自旋计入），零化学势时激发态数密度 $\\int_0^\\infty g(\\varepsilon)/(e^{\\beta\\varepsilon}-1)d\\varepsilon$ 在 $\\varepsilon\\to0$ 处对数发散，任意有限温度可容纳无限多的激发态粒子，没有有限临界密度，故均匀二维理想玻色气体在有限 $T$ 无严格 BEC。",
+    "hint": "把 $n\\lambda_T^3$ 想成单个热波包体积内的粒子数。三维关键是 $g_{3/2}(1)$ 有限；二维则看态密度与低能积分的红外行为。",
+    "explanation": "由 $\\lambda_T=h/\\sqrt{2\\pi mk_BT}$ 可得热波包尺度；$n\\lambda_T^3\\ll1$ 对应每个热体积内至多很少粒子，不同粒子波函数重叠小，交换对称化的效应被压制，配分函数可由 $Z_N\\simeq Z_1^N/N!$ 描述，理想气体的平均占据数趋于 $e^{-\\beta(\\varepsilon_k-\\mu)}$。三维理想玻色气体（自旋 0）有 $n=\\lambda_T^{-3}g_{3/2}(z)+n_0$；$g_{3/2}(z)=\\sum_l z^l/l^{3/2}$ 在 $z=1$ 时收敛到 $\\zeta(3/2)\\simeq2.612$，所以激发态最大线密度为 $\\zeta(3/2)/\\lambda_T^3$；低于 $T_c$（$n\\lambda_{T_c}^3=\\zeta(3/2)$）时 $n_0>0$，宏观占据基态。二维：态密度（每面积、每自旋）$g(\\varepsilon)=m/(2\\pi\\hbar^2)$，$n_{\\rm ex}=\\int_0^\\infty g(\\varepsilon)/(e^{\\beta\\varepsilon}-1)d\\varepsilon$；在 $\\mu=0$ 时低能端 $g(\\varepsilon)/[\\beta\\varepsilon]$ 的积分 $\\int_0 d\\varepsilon/\\varepsilon$ 对数发散，故任何 $T>0$ 的激发态都能容纳任意大的粒子数，不存在有限的饱和密度；均匀二维理想气体只在 $T=0$ 完全凝聚。冷原子二维体系、相互作用或有限尺寸/囚禁会出现 BKT 超流、准凝聚等，但不是这里所说的单粒子宏观占据的严格 BEC。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/quantum-ensembles#5",
+    "node": "physics/advanced-statistical-mechanics/quantum-ensembles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在量子巨正则系综中，$\\Xi=\\operatorname{Tr}e^{-\\beta(H-\\mu N)}$。证明 $\\operatorname{Var}(N)=k_BT(\\partial\\langle N\\rangle/\\partial\\mu)_{T,V}$，并说明它与哪个热力学响应有关、与经典理想气体结果在形式上是否相同。",
+    "options": [],
+    "answer": "$\\langle N\\rangle=k_BT\\,\\partial_\\mu\\ln\\Xi$，因此 $\\operatorname{Var}(N)=k_BT(\\partial\\langle N\\rangle/\\partial\\mu)_{T,V}$。它等价于 $\\operatorname{Var}(N)=k_BT\\,\\partial_\\mu^2\\ln\\Xi$（或 $\\partial_{\\beta\\mu}^2\\ln\\Xi$），联系等温压缩率/化学势响应：$\\operatorname{Var}(N)/V=k_BTn^2\\kappa_T$（适当定义下）。与经典理想气体结果形式相同（都是 $\\operatorname{Var}(N)=k_BT(\\partial N/\\partial\\mu)$），但量子情形 $\\langle N\\rangle(\\mu,T)$ 包含交换与关联修正，数值不同；经典理想气体 $\\operatorname{Var}(N)=\\langle N\\rangle$。",
+    "hint": "对 $\\partial_\\mu\\ln\\Xi$ 再关于 $\\mu$ 求导；或对 $\\beta\\mu$ 求二阶导。注意 $\\partial_\\beta\\ln\\Xi=-\\langle H\\rangle+\\mu\\langle N\\rangle$，可用来练习热力学导数。",
+    "explanation": "由 $\\langle N\\rangle=\\operatorname{Tr}(\\rho N)$ 并利用 $\\partial_\\mu\\Xi=\\beta\\operatorname{Tr}(N e^{-\\beta(H-\\mu N)})=\\beta\\Xi\\langle N\\rangle$，得 $\\langle N\\rangle=\\beta^{-1}\\partial_\\mu\\ln\\Xi=k_BT\\partial_\\mu\\ln\\Xi$。再求导：$\\operatorname{Var}(N)=\\langle(N-\\langle N\\rangle)^2\\rangle=\\partial_\\mu\\langle N\\rangle/\\beta=k_BT(\\partial_\\mu\\langle N\\rangle)_{T,V}$。用 $\\partial_\\mu^2\\ln\\Xi=\\beta^2\\operatorname{Var}(N)$ 也可验证。若用压强 $p$ 与体积 $V$，$\\operatorname{Var}(N)/V=k_BT(\\partial n/\\partial\\mu)_T$；对经典流体 $(\\partial\\mu/\\partial n)_T=(1/n)(\\partial p/\\partial n)_T$，可写成 $\\operatorname{Var}(N)=k_BT n^2\\kappa_T V$，即粒子数涨落测量等温压缩率。形式上与经典巨正则关系的公式一致，但 $\\langle N\\rangle(\\mu,T,V)$ 在量子统计中包含 Bose/Fermi 分布（或相互作用关联）；经典理想气体 $\\langle N\\rangle=zZ_1$、$\\operatorname{Var}(N)=\\langle N\\rangle$。理想费米气体在 $T\\to0$ 固定 $N$ 时为纯基态，若取巨正则则 $\\operatorname{Var}(N)\\simeq k_BT D(E_F)\\to0$；玻色气体近 BEC 时涨落可增强。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/renormalization-group#1",
+    "node": "physics/advanced-statistical-mechanics/renormalization-group",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对一维 Ising 模型 $H=-J\\sum_is_is_{i+1}$（$s_i=\\pm1$，$K=\\beta J$）做偶数自旋抽取，推导相邻有效耦合 $K'$，并据此说明为什么它没有有限温相变。",
+    "options": [],
+    "answer": "对中间的偶数自旋 $s_2$ 求和：$\\sum_{s_2=\\pm1}e^{K(s_1s_2+s_2s_3)}=2\\cosh[K(s_1+s_3)]$。当 $s_1=s_3$ 时为 $2\\cosh2K$，当 $s_1=-s_3$ 时为 $2$，故可写为 $A e^{K's_1s_3}$，其中 $A=2\\sqrt{\\cosh2K}$，$K'=\\frac12\\ln\\cosh2K$（且 $\\tanh K'=\\tanh^2K$）。对任意 $0<K<\\infty$，$K'<K$，迭代后 $K$ 流向 $0$（高温固定点）；只有 $K=0$ 与 $K=\\infty$ 是极限固定点，没有有限温非平凡固定点。因此关联长度在任何 $T>0$ 都有限，一维短程 Ising 无有限温相变、无自发磁化。",
+    "hint": "把 $e^{K(s_1s_2+s_2s_3)}$ 看成 $s_2$ 的权重求和。结果只依赖 $s_1s_3=\\pm1$，于是可匹配成 $\\operatorname{const}\\cdot e^{K's_1s_3}$；再比较 $K$ 与 $K'$ 的大小。",
+    "explanation": "记 $S=s_1+s_3$，则 $\\sum_{s_2}e^{Ks_2S}=e^{KS}+e^{-KS}=2\\cosh(KS)$。若 $s_1=s_3$ 则 $S=\\pm2$，权重为 $2\\cosh2K$；若相反则 $S=0$，权重为 $2$。写成 $Ae^{K's_1s_3}$：$s_1s_3=1$ 给 $Ae^{K'}=2\\cosh2K$，$s_1s_3=-1$ 给 $Ae^{-K'}=2$，相乘 $A^2=4\\cosh2K$，取 $A=2\\sqrt{\\cosh2K}$，相除 $e^{2K'}=\\cosh2K$，即 $K'=\\frac12\\ln\\cosh2K$，且 $\\tanh K'=(e^{2K'}-1)/(e^{2K'}+1)=((\\cosh2K-1)/(\\cosh2K+1))^{1/2}=\\tanh K$? 实际 $\\tanh K'=\\tanh^2K$（可直接验证：$\\cosh2K=(1+\\tanh^2K)/(1-\\tanh^2K)$）。对 $K>0$，$\\cosh2K<e^{2K}$，故 $K'<K$。迭代时 $K$ 单调减小；$K=0$ 为高温固定点，小 $K$ 时 $K'\\simeq K^2$ 更快趋于零；$K\\to\\infty$ 只是 $T\\to0$ 的边界固定点。有限 $K$ 没有其他不动点，所以无法形成临界点：有限温时每个自旋的关联只延伸到有限距离（低温下 $\\xi$ 可指数大，但依然有限），不存在有限温相变。这里的“$K$ 流向 $0$”对应粗粒化后有效温度升高，短程有序被热涨落破坏。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/renormalization-group#2",
+    "node": "physics/advanced-statistical-mechanics/renormalization-group",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设临界固定点附近 $t'=b^{y_t}t$、$h'=b^{y_h}h$，奇异自由能密度满足 $f_s(t,h)=b^{-d}f_s(t',h')$，关联长度按长度量纲变换。推导 $\\nu=1/y_t$、$2-\\alpha=d\\nu$，以及 $\\beta,\\gamma,\\delta$ 用 $y_t,y_h$ 表示的表达式；说明这些关系何时需要修正。",
+    "options": [],
+    "answer": "长度变换给 $\\xi(t)=b\\,\\xi(t')$，若 $\\xi(t')\\sim|t'|^{-\\nu}$ 则 $\\xi(t)\\sim b^{1-\\nu y_t}|t|^{-\\nu}$，故 $\\nu=1/y_t$。取 $b=|t|^{-1/y_t}$ 使 $|t'|=1$：$f_s=b^{-d}f_s(1,0)\\sim|t|^{d/y_t}=|t|^{d\\nu}$，故 $2-\\alpha=d\\nu$。磁化 $m=-\\partial f_s/\\partial h$ 与 $\\chi=\\partial m/\\partial h$ 给出 $\\beta=(d-y_h)/y_t$、$\\gamma=(2y_h-d)/y_t$。$t=0$ 时取 $b=h^{-1/y_h}$，$m\\sim h^{d/y_h-1}$，故 $\\delta=y_h/(d-y_h)$。以上标度形式假设了 $f_s\\sim b^{-d}$ 的通常超标度；在 $d>d_c=4$ 时危险无关变量改变自由能标度，这些由 $d,y_h$ 直接写出的 hyperscaling 关系不能照搬（平均场 $\\beta=1/2,\\gamma=1,\\delta=3$ 仍正确）。",
+    "hint": "先用关联长度消去 $b$；再用 $f_s$ 的标度形式取 $t$ 的绝对值使第一宗量为 1，对 $h$ 求导两次得 $\\beta,\\gamma$；临界等温线取 $b$ 使 $h'$ 固定。",
+    "explanation": "取 $b>1$ 为粗粒化/重标度因子，$t'=b^{y_t}t$、$h'=b^{y_h}h$。关联长度是长度：$\\xi(t)=b\\,\\xi(t')$（重标度后量回原单位），由 $\\xi(t')\\sim|t'|^{-\\nu}$ 得 $\\xi(t)\\sim b\\,|b^{y_t}t|^{-\\nu}=b^{1-\\nu y_t}|t|^{-\\nu}$；要求结果与人为选择的 $b$ 无关，给出 $\\nu=1/y_t$。奇异自由能：$f_s(t,h)=b^{-d}f_s(b^{y_t}t,b^{y_h}h)$；取 $b=|t|^{-1/y_t}$，则 $f_s(t,0)\\sim|t|^{d/y_t}F_0$，与 $f_s\\sim|t|^{2-\\alpha}$ 比较得 $2-\\alpha=d/y_t=d\\nu$。磁化 $m=-\\partial f_s/\\partial h=b^{y_h-d}(-\\partial f_s/\\partial h')(t',h')$；在 $h=0$ 处代入 $b=|t|^{-1/y_t}$ 得 $m\\sim|t|^{(d-y_h)/y_t}$，所以 $\\beta=(d-y_h)/y_t$。磁化率 $\\chi=\\partial m/\\partial h=b^{2y_h-d}(\\partial^2 f_s/\\partial h'^2)$，给出 $\\chi\\sim|t|^{(d-2y_h)/y_t}$，故 $\\gamma=(2y_h-d)/y_t$。在临界等温线 $t=0$，取 $b=h^{-1/y_h}$，$f_s\\sim h^{d/y_h}$，故 $m\\sim h^{d/y_h-1}$，$\\delta=y_h/(d-y_h)$（也等于 $1+\\gamma/\\beta$）。这些式子还隐含 Widom、Fisher 等标度关系；对 $d\\le d_c$ 的非平凡固定点（如 Wilson–Fisher）成立。$d>4$ 时高斯固定点稳定但 $\\lambda$ 为危险无关变量，自由能不按 $\\xi^{-d}$ 标度，超标度失效；平均场指数应由零模/鞍点或修正后的标度论证得到。$d=4$ 时 $\\lambda$ 边缘，出现对数修正，需分别处理。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/renormalization-group#3",
+    "node": "physics/advanced-statistical-mechanics/renormalization-group",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "为什么 $\\phi^4$ 理论的上临界维度是 $d_c=4$？比较 $d>4$ 与 $d<4$ 时四次耦合在 RG 下的流向及相应的临界固定点。",
+    "options": [],
+    "answer": "Landau–Ginzburg–Wilson 作用量 $S=\\int d^dx[\\frac12(\\nabla\\phi)^2+\\frac r2\\phi^2+\\frac{\\lambda}{4!}\\phi^4]$。由 $[x]=-1$、$[\\phi]=(d-2)/2$ 得 $[\\lambda]=4-d$，故在 Gaussian 标度下 $\\lambda$ 的无量纲 RG 本征值 $y_\\lambda=4-d$。$d>4$：$y_\\lambda<0$，$\\lambda$ 无关，RG 流向稳定的 Gaussian 固定点，临界指数为平均场值。$d<4$：$y_\\lambda>0$，$\\lambda$ 在 Gaussian 固定点处相关，流偏离 Gaussian 并趋向非平凡的 Wilson–Fisher 固定点（$d=4-\\varepsilon$ 时 $\\lambda^*\\simeq48\\pi^2\\varepsilon/(N+8)$），临界指数偏离平均场。$d=4$：$y_\\lambda=0$，边缘耦合，出现对数修正；故 $d_c=4$ 是上临界维数：$d>4$ 平均场，$d<4$ 非平凡固定点，$d=4$ 有对数修正。",
+    "hint": "数一数作用量中 $\\int d^dx\\,\\lambda\\phi^4$ 的经典标度维数；在 $d=4-\\varepsilon$ 时看单圈 beta 函数的零点是否离开原点。",
+    "explanation": "在 Fourier 空间，动能项 $\\frac12 q^2\\phi(q)\\phi(-q)$ 的标度要求：若 $x\\to x/b$（$b=e^l>1$），则 $q\\to bq$、$\\phi\\to b^{-(d-2)/2}\\phi$ 以保持 $\\int(\\nabla\\phi)^2$ 不变。于是 $\\int d^dx\\,\\lambda\\phi^4$ 的系数按 $b^{\\,d-4}\\lambda$ 变换：$y_\\lambda=4-d$。$d>4$ 时耦合随尺度增大而流向零（无关），Gaussian 固定点吸引临界流形；RG 线性化给出 $y_t=2$、$y_h=1+d/2$，平均场指数正确（但危险无关变量会破坏超标度）。$d<4$ 时 $\\lambda$ 增长，Gaussian 固定点不稳定；单圈 beta 函数 $\\beta(\\lambda)=-\\varepsilon\\lambda+(N+8)\\lambda^2/(48\\pi^2)+\\cdots$ 有非零零点 $\\lambda^*=48\\pi^2\\varepsilon/(N+8)$，即 Wilson–Fisher 固定点；在 $N=1$ 时 $y_t=2-\\varepsilon/3$、$\\eta=\\varepsilon^2/54$，$d=3$ 时给出偏离平均场的指数趋势。$d=4$ 时 $\\lambda$ 边缘，$\\beta\\sim a\\lambda^2$，产生 $\\ln b$ 修正而非幂律新指数。上临界维度 $4$ 也可由 Ginzburg 方差比较看出：$R\\sim Gi\\,t^{(d-4)/2}$ 在 $d=4$ 为边缘。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/renormalization-group#4",
+    "node": "physics/advanced-statistical-mechanics/renormalization-group",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么在 $d>4$ 时平均场临界指数仍然正确，但超标度关系 $2-\\alpha=d\\nu$ 失效？请结合 $\\phi^4$ 耦合是“危险无关变量”解释。",
+    "options": [],
+    "answer": "$d>4$ 时 $\\lambda$ 的本征值 $y_\\lambda=4-d<0$，在 Gaussian 固定点处是无关耦合，因此临界指数由 Gaussian 固定点决定，即平均场值 $\\alpha=0,\\beta=1/2,\\gamma=1,\\delta=3,\\nu=1/2,\\eta=0$。但 $\\lambda$ 虽然无关，临界理论要稳定且要产生正确的非解析磁化方程，必须取 $\\lambda\\ne0$；它进入自由能的非解析部分，是危险无关变量。通常的超标度来自“奇异自由能只由 $\\xi$ 决定”：$f_s\\sim\\xi^{-d}$，从而 $2-\\alpha=d\\nu$。在 $d>4$，高斯固定点处四次相互作用给出自由能标度 $\\xi^{-4}$（而非 $\\xi^{-d}$），即 $f_s$ 与 $\\xi$ 的关系由四次耦合/上限维度控制。因此 $2-\\alpha=4\\nu=2$，只是 $d=4$ 时的 $d\\nu$；对 $d>4$，$2-\\alpha=2\\ne d\\nu$，超标度失效，但热力学指数 $\\alpha=0$ 等并不因此改变。",
+    "hint": "“无关”指本征值符号；“危险”指去掉它会改变自由能的非解析标度。想一想 $\\phi^4$ 作用量中 $\\lambda$ 的经典维数，以及自由能密度通常按 $\\xi^{-d}$ 标度的前提。",
+    "explanation": "$\\phi^4$ 耦合的 RG 本征值 $y_\\lambda=4-d<0$（$d>4$），因此流向临界点 $\\lambda=0$；控制有序相/临界等温线的固定点是 Gaussian 固定点，给出平均场指数。但 Gaussian 固定点 $\\lambda=0$ 下的自由能不是有稳定四次项的临界理论；$\\lambda$ 作为无关耦合仍控制着自由能的非解析部分（必要但本征值为负，故称危险无关变量）。Gaussian 积分的四次项/单圈效应表明奇异自由能密度按 $f_s\\sim \\xi^{-4}$ 标度，而非单尺度假设的 $\\xi^{-d}$（量纲上 $\\lambda$ 的经典维数是 $4-d$，在 $d>4$ 时是负的，因此 $\\lambda\\xi^{4-d}$ 提供新的无量纲组合）。若硬套 $f_s\\sim\\xi^{-d}$，则 $f_s\\sim|t|^{d\\nu}$ 会给出 $2-\\alpha=d/2$，与平均场 $\\alpha=0$ 矛盾；正确做法是使用 $\\lambda$ 的标度/上限维度：$2-\\alpha=4\\nu=2$，故 $\\alpha=0$。这并不改变 $\\beta=1/2,\\gamma=1,\\delta=3,\\nu=1/2$ 等由 Gaussian 固定点热扰动/场扰动和零模鞍点得到的平均场指数。$d<4$ 时 $\\lambda$ 相关，流向 Wilson–Fisher 固定点，自由能恢复 $f_s\\sim\\xi^{-d}$ 的单尺度超标度；$d=4$ 有对数修正。物理上，超标度不是热力学的必然恒等式，它依赖“只有 $\\xi$ 控制奇异自由能”的假设。"
+  },
+  {
+    "id": "physics/advanced-statistical-mechanics/renormalization-group#5",
+    "node": "physics/advanced-statistical-mechanics/renormalization-group",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "用普适类和 RG 流解释：为什么液–气临界点与三维单轴 Ising 磁体具有相同的临界指数？哪些量并不普适？",
+    "options": [],
+    "answer": "液–气临界点附近的序参量可取密度差 $\\Delta\\rho=\\rho-\\rho_c$（与磁体的磁化 $M$ 对应，共轭场为化学势差/压力偏移与磁场对应），是标量序参量；微观上流体虽无自旋反转对称性，但在 Wilson–Fisher 标度极限中密度反对称分量与能量类变量混合只改变标度场/混合系数，不改变标度形式。两者都在 $d=3$，只有一种慢模，短程相互作用，属于同一个 $\\mathbb Z_2$（一维序参量）普适类，因此 RG 流在临界点附近流向同一个三维 Ising 固定点，给出相同临界指数（如 $\\nu\\approx0.630$、$\\eta\\approx0.036$）。普适的是临界指数、标度函数与普适振幅比；不普适的是临界温度/压力、关联长度的非普适振幅、微观尺度决定的度量因子和修正项系数。",
+    "hint": "列出判定普适类的数据：空间维数、序参量分量数与对称性、相互作用程长；比较液–气的序参量和 Ising 的自发磁化，并注意外场混合是否改变普适类。",
+    "explanation": "平均场 Landau–Ginzburg 形式中，二者都可用 $\\mathcal L=\\frac12(\\nabla\\phi)^2+\\frac r2\\phi^2+\\lambda\\phi^4$ 描述（$d=3$，$N=1$）。Ising 磁体有 $\\phi\\to-\\phi$（可选零外场使得 $\\mathbb Z_2$）；真实液–气系统在共存线上本质上是非对称的，临界点附近序参量由密度刻画，但反对称的 $\\phi^3$ 项或密度–能量交叉混入属于“场混合”（field mixing），可通过定义标度变量吸收，不改变 $N=1$ 固定点的临界指数。RG 的普适性论证：不同的微观耦合（晶格细节、分子势、非普适修正）都落在同一临界面内；在 RG 流下，除相关标度变量外，其余耦合都被推向零，流向由空间维数和对称性决定的同一红外固定点。普适类只固定指数和标度函数；$T_c$、临界密度/压力、关联长度和自由能振幅、修正项系数、以及对给定系统的非普适背景贡献依赖于微观参数（例如 Ising 的 $J$）。若序参量变为多分量（如 $XY$ 超流/超导，$N=2$）或具备不同对称性，固定点及其指数就会不同（例如三维 $XY$ 的 $\\nu\\approx0.672$，而二维 $XY$ 的 BKT 不属于通常幂律临界）。"
+  }
+]

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "physics/general-relativity/equivalence-principle#1",
+    "node": "physics/general-relativity/equivalence-principle",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于爱因斯坦等效原理（局域形式），下列哪种表述最准确？",
+    "options": [
+      "A. 在任意大尺度时空中，引力都可以通过一次坐标变换完全消除。",
+      "B. 在足够小的自由下落局域参考系中，引力效应可以消去，狭义相对论规律以领先阶成立；局域非引力实验无法区分均匀加速系与均匀引力场。",
+      "C. 等效原理只断言惯性质量与引力质量相等，不涉及光的传播与钟的快慢。",
+      "D. 在强引力场中，静止观测者与自由下落观测者的所有局域物理实验完全不可区分。"
+    ],
+    "answer": "B",
+    "hint": "抓住“足够小、自由下落、局域”这三个限定；强引力场中潮汐力不可忽略。",
+    "explanation": "等效原理是局域表述：真实引力场总有不均匀部分（潮汐），只能在一点邻域内消去。在局域自由下落系中 $g_{\\mu\\nu}\\approx\\eta_{\\mu\\nu}$，一阶引力效应消失，因此非引力实验看不出差别；均匀加速系由等效原理等价于均匀引力场。A 忽略了潮汐与曲率；C 中光的引力红移与钟速正是等效原理的重要推论；D 混淆了局域自由下落与任意静止系。"
+  },
+  {
+    "id": "physics/general-relativity/equivalence-principle#2",
+    "node": "physics/general-relativity/equivalence-principle",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在地球表面一座高塔的塔底和塔顶各放一只相同的钟，忽略地球自转与空气阻力。长时间比较时，下列哪一项正确？",
+    "options": [
+      "A. 塔顶的钟走得较快；从塔底射向塔顶的光发生引力红移。",
+      "B. 塔顶的钟走得较慢；从塔底射向塔顶的光发生蓝移。",
+      "C. 两只钟走得一样快；光从塔底到塔顶频率不变。",
+      "D. 塔顶的钟走得较快；但光从塔顶射向塔底时频率降低，发生红移。"
+    ],
+    "answer": "A",
+    "hint": "塔底更深地处在引力势阱中；光“爬出”势阱要损失能量。",
+    "explanation": "在弱场中 $d\\tau\\simeq(1+\\Phi/c^2)\\,dt$，$\\Phi$ 为牛顿势（可取负值）。塔底势较低，钟较慢；塔顶势较高，钟较快，故长期比较塔顶钟领先。光子从塔底到塔顶克服引力势，能量降低，频率变小，即引力红移；反向传播则蓝移。D 说从塔顶到塔底会红移，方向反了；从塔顶向塔底传播应蓝移。"
+  },
+  {
+    "id": "physics/general-relativity/equivalence-principle#3",
+    "node": "physics/general-relativity/equivalence-principle",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一塔高 $h=100\\,\\mathrm{m}$。忽略地球自转与空气，取 $g=9.8\\,\\mathrm{m/s^2}$，一年约为 $31557600\\,\\mathrm{s}$。用弱场近似估算塔顶与塔底钟累积的时间差，并说明哪只钟快。",
+    "options": [],
+    "answer": "约 $3.4\\times10^{-6}\\,\\mathrm{s}$（约 $3.4\\,\\mu\\mathrm{s}$ 或 $3440\\,\\mathrm{ns}$）；塔顶的钟较快。",
+    "hint": "弱场下 $\\Delta\\nu/\\nu\\simeq gh/c^2$，再乘以一年秒数。",
+    "explanation": "均匀引力场中，塔顶与塔底的固有时频率比为 $1+\\Delta\\Phi/c^2=1+gh/c^2$，故\n$$\\frac{\\Delta\\nu}{\\nu}\\simeq\\frac{gh}{c^2}\n=\\frac{9.8\\times100}{(2.99792458\\times10^8)^2}\n\\simeq1.09\\times10^{-13}.$$\n一年累积：$\\Delta t\\simeq nt$，其中 $t=31557600\\,\\mathrm{s}$，得\n$$\\Delta t\\simeq1.09\\times10^{-13}\\times3.15576\\times10^7\\,\\mathrm{s}\n\\simeq3.44\\times10^{-6}\\,\\mathrm{s}.$$\n塔顶的引力势较高，单位坐标时间对应的固有时较长，因此塔顶的钟较快（约领先 $3.4\\,\\mu\\mathrm{s}$）。注意这是“两只钟在同一坐标时间下的读数差”，不是任何一只钟自己停走；在 $100\\,\\mathrm{m}$ 尺度上潮汐力与加速度不均匀性可忽略。"
+  },
+  {
+    "id": "physics/general-relativity/equivalence-principle#4",
+    "node": "physics/general-relativity/equivalence-principle",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从测地偏离方程出发，说明为什么自由下落坐标系只能在一个点附近把引力“消去”，而不能在大范围消去真实引力场的潮汐效应。",
+    "options": [],
+    "answer": "等效原理只保证在一点邻域可取 $g_{\\mu\\nu}=\\eta_{\\mu\\nu}$、$\\Gamma^\\lambda_{\\mu\\nu}=0$；但相邻测地线的相对加速（潮汐）由 $R^\\mu_{\\ \\nu\\rho\\sigma}\\neq0$ 控制，是坐标不变的内禀曲率，不能靠选系消除。",
+    "hint": "在一点取局域惯性系可使 $g_{\\mu\\nu}=\\eta_{\\mu\\nu}$、$\\Gamma^\\lambda_{\\mu\\nu}=0$；但测地偏离由黎曼张量控制。",
+    "explanation": "两条相邻自由下落粒子世界线满足\n$$\\frac{D^2\\xi^\\mu}{d\\tau^2}=-R^\\mu_{\\ \\nu\\rho\\sigma}u^\\nu\\xi^\\rho u^\\sigma.$$\n在所选自由下落系的给定点，连接系数为零，协变导数化为普通导数，但曲率项仍然存在。对静止观测者用正交标架分解，得到潮汐加速度\n$$a^i\\simeq-R^i_{\\ 0j0}\\xi^j.$$\n均匀加速系或均匀引力场中 $R^\\mu_{\\ \\nu\\rho\\sigma}=0$，潮汐为零；真实引力场中一般 $R^\\mu_{\\ \\nu\\rho\\sigma}\\neq0$（真空中也只是里奇张量为零，外尔曲率可以不为零），且它是坐标变换下的张量；其非零标量不变量 $R_{\\mu\\nu\\rho\\sigma}R^{\\mu\\nu\\rho\\sigma}$ 不可能通过选坐标变为零。故等效原理只是局域陈述：任何有限大小的实验室都会测到相邻自由粒子的相对加速或潮汐拉伸，无法把真实曲率“变换掉”。"
+  },
+  {
+    "id": "physics/general-relativity/equivalence-principle#5",
+    "node": "physics/general-relativity/equivalence-principle",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "“广义协变”（general covariance）本身是否足以推出爱因斯坦场方程？请说明等效原理、广义协变与具体场方程各自在建立广义相对论中起的作用。",
+    "options": [],
+    "answer": "不足以唯一推出；场方程还需要局域平坦性、二阶性、守恒、弱场极限等条件。",
+    "hint": "广义协变是一种关于微分同胚不变性的表述要求，并不挑选唯一的二阶引力作用量。",
+    "explanation": "广义协变说的是物理规律在任意光滑坐标变换下可写成同样形式、方程应张量化；但它并不指定引力用哪个曲率张量、取什么组合、与物质怎样耦合——例如 $R_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$、$f(R)$ 引力和 Brans–Dicke 等都可以写成协变形式。等效原理进一步要求：在自由下落系中局域引力可消去，非引力物理退化为狭义相对论，这引导把度规 $g_{\\mu\\nu}$ 当作引力势、把自由落体运动写成测地线，并支持最小耦合。要得到具体的 $G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$，还需要：(i) 左边是二阶对称守恒张量，故由 $R_{\\mu\\nu}$、$R g_{\\mu\\nu}$、$g_{\\mu\\nu}$ 组合；(ii) 弱场静态极限应与牛顿泊松方程 $\\nabla^2\\Phi=4\\pi G\\rho$ 一致，以确定 $\\kappa=8\\pi G/c^4$；(iii) 适当边界条件等。因此广义协变是约束而非充分条件，这回答了“为什么是爱因斯坦方程而不是随便一个协变方程”。"
+  },
+  {
+    "id": "physics/general-relativity/tensor-calculus#1",
+    "node": "physics/general-relativity/tensor-calculus",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在一般坐标变换下，下列哪一个对象不是张量？",
+    "options": [
+      "A. 度规 $g_{\\mu\\nu}$",
+      "B. 黎曼张量 $R^\\rho_{\\ \\sigma\\mu\\nu}$",
+      "C. 克里斯托费尔符号 $\\Gamma^\\lambda_{\\mu\\nu}$",
+      "D. 能动张量 $T^{\\mu\\nu}$"
+    ],
+    "answer": "C",
+    "hint": "检查坐标变换式中是否出现二阶导数、非齐次项。",
+    "explanation": "克里斯托费尔符号的变换律含有二阶坐标变换的非齐次项：\n$$\\Gamma'^\\lambda_{\\mu\\nu}=\\frac{\\partial x'^\\lambda}{\\partial x^\\alpha}\\frac{\\partial x^\\beta}{\\partial x'^\\mu}\\frac{\\partial x^\\gamma}{\\partial x'^\\nu}\\Gamma^\\alpha_{\\beta\\gamma}+\\frac{\\partial x'^\\lambda}{\\partial x^\\alpha}\\frac{\\partial^2 x^\\alpha}{\\partial x'^\\mu\\partial x'^\\nu}.$$\n第二项源于坐标变换的二阶导数，使其不是张量；可以在一点选局域惯性系令其为零，但张量若在一点为零则须在整个坐标系恒为零，故不可能。度规、黎曼张量和能动张量都有齐次的张量变换律。"
+  },
+  {
+    "id": "physics/general-relativity/tensor-calculus#2",
+    "node": "physics/general-relativity/tensor-calculus",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "二维平直空间的极坐标线元为 $ds^2=dr^2+r^2\\,d\\theta^2$。求非零的 $\\Gamma^\\theta_{r\\theta}$ 与 $\\Gamma^r_{\\theta\\theta}$（并说明其余分量）。",
+    "options": [],
+    "answer": "$\\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=1/r$，$\\Gamma^r_{\\theta\\theta}=-r$，其余为零。",
+    "hint": "用 $\\Gamma^\\lambda_{\\mu\\nu}=\\frac12 g^{\\lambda\\rho}(\\partial_\\mu g_{\\nu\\rho}+\\partial_\\nu g_{\\mu\\rho}-\\partial_\\rho g_{\\mu\\nu})$，注意 $g_{\\theta\\theta}=r^2$。",
+    "explanation": "这里 $g_{rr}=1$、$g_{\\theta\\theta}=r^2$、$g^{rr}=1$、$g^{\\theta\\theta}=r^{-2}$。对 $\\Gamma^\\theta_{r\\theta}$：\n$$\\Gamma^\\theta_{r\\theta}=\\frac12 g^{\\theta\\theta}\\partial_r g_{\\theta\\theta}\n=\\frac12 r^{-2}(2r)=\\frac1r,$$\n且 $\\Gamma^\\theta_{\\theta r}=\\Gamma^\\theta_{r\\theta}=1/r$（无挠）。对 $\\Gamma^r_{\\theta\\theta}$：\n$$\\Gamma^r_{\\theta\\theta}=-\\frac12 g^{rr}\\partial_r g_{\\theta\\theta}\n=-\\frac12(2r)=-r.$$\n其余分量为零。尽管平面是平坦的（可取直角坐标使所有 $\\Gamma$ 为零），弯曲坐标中的 $\\Gamma$ 仍非零；这正说明 $\\Gamma$ 的“非零”不等于内禀曲率。自由粒子在极坐标中的径向方程 $\\ddot r-r\\dot\\theta^2=0$ 也可用来校验 $\\Gamma^r_{\\theta\\theta}=-r$。"
+  },
+  {
+    "id": "physics/general-relativity/tensor-calculus#3",
+    "node": "physics/general-relativity/tensor-calculus",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "四维黎曼张量 $R^\\rho_{\\ \\sigma\\mu\\nu}$ 在只使用其代数对称性（指标反对称、成对交换对称、第一 Bianchi 恒等式）时，独立分量数为多少？",
+    "options": [
+      "A. 4",
+      "B. 6",
+      "C. 16",
+      "D. 20"
+    ],
+    "answer": "D",
+    "hint": "公式 $n^2(n^2-1)/12$。",
+    "explanation": "黎曼张量的反对称指标对可看作一个“$n\\times n$ 反对称矩阵”，其空间维数为 $n(n-1)/2$；再计入第一 Bianchi 恒等式以及成对交换对称性后，独立分量数为 $\\frac{n^2(n^2-1)}{12}$。代入 $n=4$：$16\\times15/12=20$。在四维，Riemann 独立分量可分为 Ricci（10 个，对称 $R_{\\mu\\nu}$）与 Weyl（10 个）；真空爱因斯坦方程约束里奇部分，而 Weyl 仍可非零，负责潮汐与引力波。A、C 混淆了反对称矩阵维数与黎曼分量；B 是 4 维反对称矩阵的维数。"
+  },
+  {
+    "id": "physics/general-relativity/tensor-calculus#4",
+    "node": "physics/general-relativity/tensor-calculus",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从度规相容性 $\\nabla_\\rho g_{\\mu\\nu}=0$ 与无挠条件 $\\Gamma^\\lambda_{\\mu\\nu}=\\Gamma^\\lambda_{\\nu\\mu}$ 出发，推导克里斯托费尔符号的公式。",
+    "options": [],
+    "answer": "$\\Gamma^\\lambda_{\\mu\\nu}=\\frac12 g^{\\lambda\\rho}\\left(\\partial_\\mu g_{\\nu\\rho}+\\partial_\\nu g_{\\mu\\rho}-\\partial_\\rho g_{\\mu\\nu}\\right)$，由无挠、度规相容的三个轮换方程线性组合得到。",
+    "hint": "把度规相容性写成三个轮换方程，做线性组合。",
+    "explanation": "度规相容性给出\n$$\\partial_\\rho g_{\\mu\\nu}\n=\\Gamma^\\lambda_{\\mu\\rho}g_{\\lambda\\nu}+\\Gamma^\\lambda_{\\nu\\rho}g_{\\mu\\lambda}.$$\n轮换指标，写出\n$$\\partial_\\mu g_{\\nu\\rho}\n=\\Gamma^\\lambda_{\\nu\\mu}g_{\\lambda\\rho}+\\Gamma^\\lambda_{\\rho\\mu}g_{\\nu\\lambda},\\qquad\n\\partial_\\nu g_{\\rho\\mu}\n=\\Gamma^\\lambda_{\\rho\\nu}g_{\\lambda\\mu}+\\Gamma^\\lambda_{\\mu\\nu}g_{\\rho\\lambda}.$$\n利用无挠 $\\Gamma^\\lambda_{\\mu\\nu}=\\Gamma^\\lambda_{\\nu\\mu}$，将第二式加第三式减去第一式，右端仅剩 $2\\Gamma^\\lambda_{\\mu\\nu}g_{\\lambda\\rho}$：\n$$2\\Gamma^\\lambda_{\\mu\\nu}g_{\\lambda\\rho}\n=\\partial_\\mu g_{\\nu\\rho}+\\partial_\\nu g_{\\mu\\rho}-\\partial_\\rho g_{\\mu\\nu}.$$\n用 $g^{\\lambda\\rho}$ 缩并，利用 $g^{\\lambda\\rho}g_{\\lambda\\sigma}=\\delta^\\lambda_\\sigma$，即得\n$$\\Gamma^\\lambda_{\\mu\\nu}\n=\\frac12 g^{\\lambda\\rho}\\left(\\partial_\\mu g_{\\nu\\rho}+\\partial_\\nu g_{\\mu\\rho}-\\partial_\\rho g_{\\mu\\nu}\\right).$$\n这是无挠、度规相容联络的唯一解；若没有度规相容性，$\\Gamma$ 不是由度规唯一决定。由公式还可看出 $\\Gamma$ 不是张量。"
+  },
+  {
+    "id": "physics/general-relativity/tensor-calculus#5",
+    "node": "physics/general-relativity/tensor-calculus",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "在任意时空的一点，总能选择局域惯性系使 $g_{\\mu\\nu}=\\eta_{\\mu\\nu}$、$\\Gamma^\\lambda_{\\mu\\nu}=0$（并且 $g$ 的一阶导数为零）。这是否说明黎曼曲率张量在该点也为零、时空内禀平直？",
+    "options": [],
+    "answer": "不能。一点处可令 $\\Gamma=0$，但 $R$ 含 $\\Gamma$ 的导数，一般不为零；局域平坦不等于内禀平坦。",
+    "hint": "不能；$\\Gamma$ 取决于度规的一阶导数，而 $R$ 取决于二阶导数。",
+    "explanation": "局域惯性系（Riemann normal coordinates）下的条件 $g_{\\mu\\nu}=\\eta_{\\mu\\nu}$、$\\partial_\\rho g_{\\mu\\nu}=0$ 使 $\\Gamma$ 在该点为零，但\n$$R^\\rho_{\\ \\sigma\\mu\\nu}=\\partial_\\mu\\Gamma^\\rho_{\\nu\\sigma}-\\partial_\\nu\\Gamma^\\rho_{\\mu\\sigma}\n+\\Gamma\\Gamma-\\Gamma\\Gamma$$\n还包含 $\\Gamma$ 的导数。在该点 $\\Gamma=0$ 后 $R$ 可约化为 $\\partial_\\mu\\Gamma$ 的反对称组合，一般不为零。若 $R^\\rho_{\\ \\sigma\\mu\\nu}=0$ 在某开集上成立，才是真正平坦（可积地构造全局惯性系）；只在一点令 $\\Gamma=0$ 是等效原理的数学表达，不意味着曲率为零，也不保证邻域内的平行移动可交换。潮汐力正来自非零的 $R^i_{\\ 0j0}$，它在自由下落电梯里仍然存在。因此“局域平坦”与“内禀平坦”是不同概念：前者是逐点的、坐标系选择；后者是曲率张量恒为零的几何性质。"
+  },
+  {
+    "id": "physics/general-relativity/einstein-equations#1",
+    "node": "physics/general-relativity/einstein-equations",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "真空区的爱因斯坦方程为 $R_{\\mu\\nu}=0$。下列说法正确的是？",
+    "options": [
+      "A. 真空区时空必定平坦，因为没有物质。",
+      "B. 真空区里奇曲率为零，但黎曼（外尔）曲率可以非零，例如存在引力波。",
+      "C. 真空区 $T_{\\mu\\nu}=0$，所以度规必为闵可夫斯基度规。",
+      "D. $R_{\\mu\\nu}=0$ 等价于所有曲率分量都为零。"
+    ],
+    "answer": "B",
+    "hint": "区分里奇张量、里奇标量与黎曼张量；真空不代表没有曲率。",
+    "explanation": "真空方程 $R_{\\mu\\nu}=0$（以及 $R=0$）只是对应 $T_{\\mu\\nu}=0$ 的分量方程，并不推出黎曼张量消失。$R^\\rho_{\\ \\sigma\\mu\\nu}=0$ 才是平坦的充分必要条件。例如 Schwarzschild 外部时空、引力波都是真空解且 $R_{\\mu\\nu}=0$，但潮汐与波所对应的外尔张量非零；宇宙学常数存在时真空方程应写成 $R_{\\mu\\nu}=\\Lambda g_{\\mu\\nu}$。A、C 把“无物质”误当“无引力”；D 把里奇曲率与全部曲率混为一谈。太阳外部近似为真空却不平坦，正说明这一点。"
+  },
+  {
+    "id": "physics/general-relativity/einstein-equations#2",
+    "node": "physics/general-relativity/einstein-equations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在弱场、静态、非相对论极限下，取 $g_{00}=-(1+2\\Phi/c^2)$，并已知 $R_{00}\\simeq\\nabla^2\\Phi/c^2$、$G_{00}\\simeq2\\nabla^2\\Phi/c^2$、$T_{00}\\simeq\\rho c^2$ 与牛顿极限 $\\nabla^2\\Phi=4\\pi G\\rho$。由 $G_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$ 求常数 $\\kappa$。",
+    "options": [],
+    "answer": "$\\kappa=8\\pi G/c^4$；在几何单位制 $c=1$ 下写成 $8\\pi G$。",
+    "hint": "比较 $G_{00}$ 与 $T_{00}$，再代入泊松方程。",
+    "explanation": "取 $00$ 分量：\n$$G_{00}=\\kappa T_{00}\n\\quad\\Longrightarrow\\quad\n2\\frac{\\nabla^2\\Phi}{c^2}=\\kappa\\rho c^2.$$\n用 $\\nabla^2\\Phi=4\\pi G\\rho$ 消去 $\\nabla^2\\Phi$：\n$$2\\frac{4\\pi G\\rho}{c^2}=\\kappa\\rho c^2\n\\quad\\Longrightarrow\\quad\n\\kappa=\\frac{8\\pi G}{c^4}.$$\n所以场方程常写为\n$$G_{\\mu\\nu}=\\frac{8\\pi G}{c^4}T_{\\mu\\nu}.$$\n量纲与约定检查：若用几何单位制 $c=1$，则 $G_{\\mu\\nu}=8\\pi G T_{\\mu\\nu}$，$G$ 的量纲为长度平方，方程两边量纲一致。恢复 $c$ 时，$T_{00}$ 常取能量密度；能量–动量张量的分量按 $G_{\\mu\\nu}$ 的 $c$ 约定需要相应换算，最稳妥的是记住 $c=1$ 形式再按量纲恢复。关键结果 $\\kappa=8\\pi G/c^4$ 与牛顿极限 $g_{00}\\simeq-(1+2\\Phi/c^2)$ 相对应。"
+  },
+  {
+    "id": "physics/general-relativity/einstein-equations#3",
+    "node": "physics/general-relativity/einstein-equations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在爱因斯坦场方程左边允许加入一个常数项，写作 $G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$。下列哪项是对 $\\Lambda$ 最恰当的理解？",
+    "options": [
+      "A. $\\Lambda g_{\\mu\\nu}$ 是无散的（$\\nabla^\\mu g_{\\mu\\nu}=0$），可以加入左边；它等效于真空能项，正的 $\\Lambda$ 在宇宙学尺度产生排斥/加速效应。",
+      "B. $\\Lambda$ 项必须破坏 $T_{\\mu\\nu}$ 的协变守恒，才能改变膨胀。",
+      "C. $\\Lambda$ 是一个由物质分布决定的可变场，随位置变化。",
+      "D. $\\Lambda$ 只能出现在球对称解中，不能用于宇宙学。"
+    ],
+    "answer": "A",
+    "hint": "$\\nabla^\\mu g_{\\mu\\nu}=0$，故 $\\Lambda g_{\\mu\\nu}$ 仍守恒；Friedmann 方程中的 $\\Lambda$ 项与真空能同效。",
+    "explanation": "因为 $\\nabla^\\mu g_{\\mu\\nu}=0$，$\\nabla^\\mu G_{\\mu\\nu}=0$，所以 $G_{\\mu\\nu}+\\Lambda g_{\\mu\\nu}$ 仍满足比安基恒等式，$\\nabla^\\mu T_{\\mu\\nu}=0$ 不被破坏。把 $\\Lambda$ 移到右边可看成 $T_{\\mu\\nu}^{(\\Lambda)}=-\\Lambda g_{\\mu\\nu}/(8\\pi G)$（采用 $c=1$ 单位），对应 $p=-\\rho$ 的真空能；在弱场极限给出排斥力，在宇宙学中给出加速项（正 $\\Lambda$ 使 Friedmann 方程多出 $\\Lambda c^2/3$）。B 错：无需破坏守恒。C 错：这里的 $\\Lambda$ 是常数；动力学暗能量（quintessence）才有随时间的场论推广。D 错：Friedmann 方程就含 $\\Lambda$。"
+  },
+  {
+    "id": "physics/general-relativity/einstein-equations#4",
+    "node": "physics/general-relativity/einstein-equations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "利用收缩的比安基恒等式证明：由爱因斯坦方程 $G_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$ 可推出 $T_{\\mu\\nu}$ 的协变守恒 $\\nabla^\\mu T_{\\mu\\nu}=0$（$\\kappa$ 为常数）。",
+    "options": [],
+    "answer": "由收缩的 Bianchi 恒等式 $\\nabla^\\mu G_{\\mu\\nu}=0$ 及 $G_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$，得 $\\nabla^\\mu T_{\\mu\\nu}=0$；这是场方程与几何恒等式的相容性条件，不是额外假设。",
+    "hint": "$\\nabla^\\mu G_{\\mu\\nu}=0$ 是几何恒等式；$\\kappa$ 为常数可提出。",
+    "explanation": "收缩的比安基恒等式（contracted Bianchi identity）为\n$$\\nabla^\\mu G_{\\mu\\nu}=0,\\qquad\nG_{\\mu\\nu}=R_{\\mu\\nu}-\\frac12 g_{\\mu\\nu}R.$$\n将爱因斯坦方程 $G_{\\mu\\nu}=\\kappa T_{\\mu\\nu}$ 代入即得\n$$\\nabla^\\mu T_{\\mu\\nu}=\\frac{1}{\\kappa}\\nabla^\\mu G_{\\mu\\nu}=0.$$\n这里 $T_{\\mu\\nu}$ 对称是前提；其守恒是场方程与几何恒等式的相容性条件，不是额外假设。注意 $\\nabla^\\mu T_{\\mu\\nu}=0$ 是协变方程，在弯曲时空中它包含连接系数，对应局域能量–动量交换、连续性方程与欧拉方程，而不表示“引力场能量密度”是一张张量。$\\Lambda g_{\\mu\\nu}$ 项因 $\\nabla^\\mu g_{\\mu\\nu}=0$ 也保持能动张量守恒；若在右边随意加一个不守恒的项，就会与左边恒等式矛盾。"
+  },
+  {
+    "id": "physics/general-relativity/einstein-equations#5",
+    "node": "physics/general-relativity/einstein-equations",
+    "difficulty": 5,
+    "type": "short",
+    "question": "为什么在广义相对论中不能像电磁学那样写出一个局域、协变的引力场能量密度张量？ADM 质量、Bondi 质量或引力波能流如何绕开这一困难？",
+    "options": [],
+    "answer": "引力场能没有局域、协变、正定的张量密度（等效原理/坐标依赖）。可用 ADM 空间无穷远总质量、Bondi 零无穷质量/通量，或对短波扰动取平均得到引力波有效能流。",
+    "hint": "引力场能量不是局域张量；无穷远处定义的总质量/通量是定义良好的，引力波能流可用短波平均。",
+    "explanation": "若存在一个协变的局域引力能张量 $t_{\\mu\\nu}$，它在自由下落系（该点 $g=\\eta$、$\\Gamma=0$）就必须等于零——但引力波的能量在自由下落系中并非不存在，这与能量正定性矛盾。更具体地，把 $G_{\\mu\\nu}$ 移到右边所出现的引力“赝张量”依赖坐标系选择，只在与物质能动张量一起才能形成坐标无关的组合；弯曲时空没有全局的平移对称性，Noether 能量不写成局域守恒流。可行替代是：(i) 对渐近平坦时空，用 ADM 在空间无穷远定义总能量–动量（从度规的 $1/r$ 项提取），Bondi–Sachs 在零无穷定义质量与辐射通量；(ii) 对引力波，使用短波近似，把度规分解为背景加高频扰动，对几个波长取平均后得到有效应力–能量——并非逐点的正定局域密度。这样既保留了能量概念在适当极限下的可用性，又避免了与等效原理冲突。"
+  },
+  {
+    "id": "physics/general-relativity/schwarzschild#1",
+    "node": "physics/general-relativity/schwarzschild",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 Schwarzschild 解的事件视界 $r=r_s=2GM/c^2$，下列哪项正确？",
+    "options": [
+      "A. 它是曲率奇点，物质到达视界就会被无限潮汐力撕裂。",
+      "B. 它是坐标奇点，只是 $t$ 坐标失效；视界处局域曲率有限，自由下落观测者可在有限原时内穿过，进入后不能返回外部。",
+      "C. 只有光不能穿过视界，仍可从视界内向外发射物体。",
+      "D. 视界在物理上不可观测，因此可以忽略；$r=0$ 没有奇点。"
+    ],
+    "answer": "B",
+    "hint": "视界是零曲面/因果边界；曲率奇点在 $r=0$，$r=2GM/c^2$ 处度规分量在 Schwarzschild 坐标发散但可用 Kruskal 坐标光滑延拓。",
+    "explanation": "Schwarzschild 度规在 $r=r_s$ 的 $g_{tt}\\to0$、$g_{rr}\\to\\infty$ 是坐标奇点；Kruskal–Szekeres 坐标显示该处是光滑的零超曲面。局域潮汐曲率尺度为 $M/r_s^3\\sim c^6/(G^2M^2)$，大黑洞可很小；自由下落者原时有限，潮汐在 $r=0$ 才发散。视界内 $t$ 与 $r$ 角色互换，所有未来因果曲线只能向 $r$ 减小，不能向外发射物体或光。D 把两个奇点混淆：$r=0$ 是真奇点，视界是因果边界。"
+  },
+  {
+    "id": "physics/general-relativity/schwarzschild#2",
+    "node": "physics/general-relativity/schwarzschild",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用 $r_s=2GM/c^2$ 计算太阳和地球的 Schwarzschild 半径。取 $G=6.6743\\times10^{-11}\\,\\mathrm{m^3\\,kg^{-1}\\,s^{-2}}$，$c=2.99792458\\times10^8\\,\\mathrm{m/s}$，$M_\\odot=1.98847\\times10^{30}\\,\\mathrm{kg}$，$M_\\oplus=5.9722\\times10^{24}\\,\\mathrm{kg}$。",
+    "options": [],
+    "answer": "太阳约 $2.95\\,\\mathrm{km}$，地球约 $8.9\\,\\mathrm{mm}$。",
+    "hint": "代入 $2GM/c^2$，注意 $c^2\\simeq8.98755\\times10^{16}\\,\\mathrm{m^2/s^2}$。",
+    "explanation": "太阳：\n$$r_s^{(\\odot)}\n=\\frac{2(6.6743\\times10^{-11})(1.98847\\times10^{30})}{8.98755\\times10^{16}}\n\\simeq2.953\\times10^3\\,\\mathrm m\n\\simeq2.95\\,\\mathrm{km}.$$\n地球：\n$$r_s^{(\\oplus)}\n=\\frac{2(6.6743\\times10^{-11})(5.9722\\times10^{24})}{8.98755\\times10^{16}}\n\\simeq8.87\\times10^{-3}\\,\\mathrm m\n\\simeq8.87\\,\\mathrm{mm}.$$\n太阳本体半径约 $6.96\\times10^8\\,\\mathrm m$，远大于其 $r_s$；地球更远离视界条件。$r_s$ 对普通恒星极小而地面引力红移极小，但对强引力致密天体可达到事件视界；同一公式还说明相同质量的不同结构（如中子星是否塌缩）决定是否形成视界。"
+  },
+  {
+    "id": "physics/general-relativity/schwarzschild#3",
+    "node": "physics/general-relativity/schwarzschild",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "忽略地球自转，估算从地球表面向无穷远发出的光的引力红移 $z$。取 $M_\\oplus=5.9722\\times10^{24}\\,\\mathrm{kg}$，$R_\\oplus=6.371\\times10^6\\,\\mathrm{m}$，$G=6.6743\\times10^{-11}\\,\\mathrm{m^3\\,kg^{-1}\\,s^{-2}}$，$c=2.99792458\\times10^8\\,\\mathrm{m/s}$。可用弱场近似 $z\\simeq GM/(Rc^2)$。",
+    "options": [],
+    "answer": "$z\\simeq6.96\\times10^{-10}$（无量纲），极其微小但可用高精度原子钟检验。",
+    "hint": "先算 $r_s/R$，再用 $z\\simeq r_s/(2R)$；等价地 $GM/(Rc^2)$。",
+    "explanation": "弱场中静止观测者测得的光频率比满足 $1+z=\\nu_{\\rm emit}/\\nu_\\infty\\simeq(1-r_s/R)^{-1/2}$，展开得 $z\\simeq r_s/(2R)=GM/(Rc^2)$。数值：\n$$GM_\\oplus=(6.6743\\times10^{-11})(5.9722\\times10^{24})\n\\simeq3.9860\\times10^{14}\\,\\mathrm{m^3/s^2},$$\n$$R_\\oplus c^2=(6.371\\times10^6)(8.98755\\times10^{16})\n\\simeq5.726\\times10^{23}\\,\\mathrm{m^3/s^2},$$\n所以\n$$z\\simeq\\frac{3.9860\\times10^{14}}{5.726\\times10^{23}}\n\\simeq6.96\\times10^{-10}.$$\n对应相对频移约 $7\\times10^{-10}$。实验室光钟已在厘米乃至毫米量级的高度差上演示了引力红移测量；地球尺度上这是极小效应。$z$ 很小，弱场近似足够；精确 Schwarzschild 式在 $r_s/R\\simeq1.39\\times10^{-9}$ 下更高阶修正可忽略。"
+  },
+  {
+    "id": "physics/general-relativity/schwarzschild#4",
+    "node": "physics/general-relativity/schwarzschild",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从静态、球对称的度规 ansatz 出发，简要推导真空中的 Schwarzschild 解：设 $ds^2=-e^{2\\nu(r)}c^2dt^2+e^{2\\lambda(r)}dr^2+r^2(d\\theta^2+\\sin^2\\theta\\,d\\phi^2)$，写出你用到的主要真空方程与结果。",
+    "options": [],
+    "answer": "先由 $R_{tt}=R_{rr}=0$ 得 $\\nu+\\lambda=\\text{常数}$，再由 $R_{\\theta\\theta}=0$ 得 $g_{rr}^{-1}=1-r_s/r$，最后 $g_{tt}=-(1-r_s/r)$。",
+    "hint": "静态球对称真空外解可写成\n$$ds^2=-\\left(1-\\frac{r_s}{r}\\right)c^2dt^2\n+\\left(1-\\frac{r_s}{r}\\right)^{-1}dr^2\n+r^2(d\\theta^2+\\sin^2\\theta\\,d\\phi^2),$$\n其中 $r_s=2GM/c^2$。",
+    "explanation": "选用 ansatz 后，非零 Christoffel 符号由 $r$ 的导数及 $e^{2\\nu}$、$e^{2\\lambda}$ 给出。无物质的 Einstein 方程 $R_{\\mu\\nu}=0$ 中，$tt$ 与 $rr$ 分量的组合给出\n$$R_{tt}=0,\\quad R_{rr}=0\n\\ \\Longrightarrow\\ \\nu'+\\lambda'=0\n\\ \\Longrightarrow\\ \\nu+\\lambda=\\text{常数}.$$\n可通过重新标度 $t$ 令该常数为零（无穷远取平直）。再利用\n$$R_{\\theta\\theta}=1-e^{-2\\lambda}+r e^{-2\\lambda}(\\nu'-\\lambda')=0,$$\n代入 $\\nu'=-\\lambda'$：\n$$1-e^{-2\\lambda}-2r\\lambda'e^{-2\\lambda}=0.$$\n令 $f(r)=r(1-e^{-2\\lambda})$，则方程化为 $f'=0$，故 $1-e^{-2\\lambda}=C/r$。渐近平坦要求 $\\lambda\\to0$（$r\\to\\infty$），于是\n$$e^{2\\lambda}=\\frac{1}{1-C/r}.$$\n在弱场 $g_{rr}\\simeq1+C/r$ 与牛顿时空形式比较得 $C=r_s=2GM/c^2$；由 $\\nu=-\\lambda$ 及无穷远条件，\n$$e^{2\\nu}=1-\\frac{r_s}{r},\\qquad\ng_{tt}=-\\left(1-\\frac{r_s}{r}\\right).$$\n球对称真空外解由 Birkhoff 定理保证唯一（给定质量）。奇点结构：$r=r_s$ 是坐标奇点（视界），$r=0$ 是曲率奇点。"
+  },
+  {
+    "id": "physics/general-relativity/schwarzschild#5",
+    "node": "physics/general-relativity/schwarzschild",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "远处静止观测者看到物体接近视界时越来越慢、红移无穷大、“永远到不了视界”；但自由下落者却觉得自己在有限原时穿过视界。两者矛盾吗？请结合坐标、原时与视界的因果性质解释。",
+    "options": [],
+    "answer": "不矛盾；这是不同观测者与不同时间切片的效果，视界是零曲面而非空间中的固定膜。",
+    "hint": "远处的“时间”是坐标时间 $t$，其钟与下落者固有时通过随位置发散的 $dt/d\\tau$ 联系；Kruskal 坐标显示穿越光滑。",
+    "explanation": "Schwarzschild 度规中 $g_{tt}\\to0$、$g_{rr}\\to\\infty$，$r_s$ 在 $(t,r)$ 坐标里是坐标奇点。远处静止观测者用 $t$ 作时间，从物体发出的光需克服越来越大的红移；按坐标时看，物体趋近 $r_s$ 的轨迹渐近冻结。但坐标时不是下落者的固有时：自由下落者的 $d\\tau$ 与 $dt$ 之间有关系 $d\\tau\\simeq\\sqrt{1-r_s/r}\\,dt$（更准确用 Painlevé–Gullstrand 或 Kruskal 坐标），在 $r\\to r_s$ 时 $dt/d\\tau$ 发散，而 $\\tau$ 到 $r_s$ 的有限积分收敛。换成 Kruskal–Szekeres 坐标，视界只是 $U=0$ 或 $V=0$ 的光滑零超曲面，下落者以有限 $\\tau$ 穿越，且穿过之后所有未来光锥指向 $r$ 更小，因而不能返回。远处观测者收到的最后一批信号在 $t\\to\\infty$ 极限越来越红、越来越暗，但物体本身早已在有限原时进入；两者描述的是同一时空的不同时间切片与观测信号，不矛盾。视界不是“空间中的一堵火墙”或“物质被撕裂处”；潮汐在视界处对超大质量黑洞可以很小。"
+  },
+  {
+    "id": "physics/general-relativity/waves-cosmology#1",
+    "node": "physics/general-relativity/waves-cosmology",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在广义相对论的真空线性化理论中，引力波的本质与传播速度是？",
+    "options": [
+      "A. 空气中的声学纵波，由物质压缩产生，速度为声速。",
+      "B. 度规的横波扰动，有两个独立偏振，真空中以光速 $c$ 传播，由加速质量的多极矩（最低阶为四极矩）变化产生。",
+      "C. 瞬时传播的纵向力，速度无限大。",
+      "D. 需要以太等介质，速度为光速但能量正比于介质的形变。"
+    ],
+    "answer": "B",
+    "hint": "TT 规范下 $h_{ij}$ 横向无迹；四极辐射公式；线性化 $(\\partial_t^2-c^2\\nabla^2)h=0$。",
+    "explanation": "在 TT 规范下，真空线性化 Einstein 方程化为波动方程\n$$\\left(\\partial_t^2-c^2\\nabla^2\\right)\\bar h_{\\mu\\nu}=0.$$\n$h_{\\mu\\nu}$ 只有两个横向无迹的物理偏振 $h_+$、$h_\\times$，以光速传播。其源是物质能动张量的四极矩变化（最低阶为四极，单极与偶极没有独立引力辐射）；能量由 $p_{\\rm GW}=\\frac{G}{5c^5}\\langle\\dddot Q_{ij}\\dddot Q_{ij}\\rangle$ 型公式给出（常数因子依 $Q_{ij}$ 的定义）。引力波不是物质介质中的声波，时空本身是动力学场；它携带动量、能量（平均意义下有效），产生应变 $h\\sim10^{-21}$。A、C、D 均与相对论及 LIGO 观测矛盾。"
+  },
+  {
+    "id": "physics/general-relativity/waves-cosmology#2",
+    "node": "physics/general-relativity/waves-cosmology",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一列正入射（最优偏振）的引力波，应变振幅 $h=10^{-21}$。LIGO 一臂长 $L=4.0\\,\\mathrm{km}$。在 TT 规范下估算：(a) 单臂长度的最大变化量级；(b) 两臂长度之差的变化量级。",
+    "options": [],
+    "answer": "单臂约 $2\\times10^{-18}\\,\\mathrm{m}$，两臂差约 $4\\times10^{-18}\\,\\mathrm{m}$（实际 LIGO 使用法布里–珀罗腔增强光程，但物理臂应变仍按此量级起算）。",
+    "hint": "TT 度规 $ds^2=-c^2dt^2+(1+h_+)dx^2+(1-h_+)dy^2+\\cdots$；一条轴伸长为 $hL/2$，垂直轴缩短为 $hL/2$，故差分是 $hL$，不是 $2hL$。",
+    "explanation": "在 TT 规范中，沿 $x$ 轴放置的干涉仪臂的固有长度\n$$L_x=\\int_0^L\\sqrt{1+h_+(t)}\\,dx\n\\simeq L\\left(1+\\frac{h_+}{2}\\right),$$\n于是 $\\Delta L_x\\simeq hL/2$；沿 $y$ 轴则 $\\Delta L_y\\simeq-hL/2$（对 $+$ 偏振）。代入 $h=10^{-21}$、$L=4.0\\times10^3\\,\\mathrm m$：\n$$\\Delta L_x\\simeq\\frac{10^{-21}\\times4.0\\times10^3}{2}\n=2.0\\times10^{-18}\\,\\mathrm m,$$\n$$\\Delta(L_x-L_y)\\simeq hL=4.0\\times10^{-18}\\,\\mathrm m.$$\n这就是为什么需要极长基线、法布里–珀罗腔（让光多次往返）和量子压缩光；单个 $4\\,\\mathrm{km}$ 的物理长度变化小于质子尺度。注意这里的 $h$ 是无量纲应变，差分干涉测量对 $+$ 与 $\\times$ 偏振有不同天线响应，方位平均灵敏度还涉及探测器取向。"
+  },
+  {
+    "id": "physics/general-relativity/waves-cosmology#3",
+    "node": "physics/general-relativity/waves-cosmology",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在空间平坦、物质主导（$\\Omega_m=1$，$P=0$）的弗里德曼宇宙中，取 $H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$，求宇宙年龄 $t_0$。",
+    "options": [],
+    "answer": "$t_0=2/(3H_0)\\simeq9.3\\,\\mathrm{Gyr}$。",
+    "hint": "物质主导时 $a(t)\\propto t^{2/3}$，$H=\\dot a/a=2/(3t)$；换算 $1\\,\\mathrm{Mpc}=3.0857\\times10^{19}\\,\\mathrm{km}$。",
+    "explanation": "物质主导、平坦的 Friedmann 方程给出 $H(a)=H_0 a^{-3/2}$，积分\n$$t_0=\\int_0^1\\frac{da}{aH(a)}\n=\\frac{1}{H_0}\\int_0^1 a^{1/2}\\,da\n=\\frac{2}{3H_0}.$$\n换算 $H_0$：\n$$H_0=\\frac{70}{3.0857\\times10^{19}}\\,\\mathrm{s^{-1}}\n\\simeq2.268\\times10^{-18}\\,\\mathrm{s^{-1}},$$\n$$\\frac{1}{H_0}\\simeq4.408\\times10^{17}\\,\\mathrm s\n\\simeq13.98\\,\\mathrm{Gyr},$$\n$$t_0\\simeq\\frac23(13.98\\,\\mathrm{Gyr})\\simeq9.32\\,\\mathrm{Gyr}.$$\n这是只含物质的理想模型；真实宇宙早期有辐射、后期有 $\\Lambda$，且 $\\Lambda$ 使年龄不同于纯物质结果。取 $H_0=70$ 时，含 $\\Omega_m\\simeq0.3$、$\\Omega_\\Lambda\\simeq0.7$ 的 $\\Lambda$CDM 给出 $t_0\\simeq13.5\\,\\mathrm{Gyr}$，与观测的约 $13.8\\,\\mathrm{Gyr}$ 量级一致（后者采用更低的 $H_0$ 中心值）。本题只要求练习标度解。"
+  },
+  {
+    "id": "physics/general-relativity/waves-cosmology#4",
+    "node": "physics/general-relativity/waves-cosmology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一束宇宙学红移为 $z$ 的光从星系发出，今天（$a_0=1$）被接收。发出时的尺度因子 $a_e$ 与今天尺度因子之比是多少？",
+    "options": [
+      "A. $a_e/a_0=1+z$",
+      "B. $a_e/a_0=(1+z)^{-1}$",
+      "C. $a_e/a_0=(1+z)^{2}$",
+      "D. $a_e/a_0=z$"
+    ],
+    "answer": "B",
+    "hint": "宇宙学红移 $1+z=a_0/a_e=\\lambda_{\\rm obs}/\\lambda_{\\rm emit}$；取 $a_0=1$。",
+    "explanation": "光沿零测地线传播，共动波长随 $a$ 成比例拉伸：\n$$\\frac{\\lambda_{\\rm obs}}{\\lambda_{\\rm emit}}\n=\\frac{a_0}{a_e}\\equiv1+z.$$\n故 $a_e/a_0=(1+z)^{-1}$。例如 $z=1$ 对应 $a_e=1/2$，当时的固有距离尺度比今天小一半；$z\\gg1$ 对应极早期宇宙。红移不是多普勒视速度，也不能把高 $z$ 直接解释为超光速运动；它由 FRW 背景膨胀引起。A、C、D 均反了比例。温度也随 $1/a$ 缩放（$T\\propto1/a$），所以高红移天体更热，CMB 在早期也更热。"
+  },
+  {
+    "id": "physics/general-relativity/waves-cosmology#5",
+    "node": "physics/general-relativity/waves-cosmology",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "FRW 宇宙的加速方程可写为\n$$\\frac{\\ddot a}{a}=-\\frac{4\\pi G}{3}\\left(\\rho+\\frac{3p}{c^2}\\right)+\\frac{\\Lambda c^2}{3}.$$\n请说明：为什么普通物质和辐射都使膨胀减速，而正的宇宙学常数可产生加速？宇宙加速膨胀是否意味着银河系或太阳系内部被拉开？",
+    "options": [],
+    "answer": "加速由 $\\rho+3p/c^2$ 的符号与 $\\Lambda$ 项决定；引力束缚系统不受背景扩张影响。",
+    "hint": "$p=0$ 物质和 $p=\\rho c^2/3$ 辐射分别给出 $-\\frac{4\\pi G}{3}\\rho$ 与 $-\\frac{8\\pi G}{3}\\rho$；$\\Lambda$ 项对应 $p=-\\rho$ 的真空能，$\\rho+3p/c^2=-2\\rho$。",
+    "explanation": "令 $\\rho+3p/c^2$ 为有效性引力源：物质 $p\\simeq0$ 时 $\\ddot a/a=-4\\pi G\\rho/3<0$；辐射 $p=\\rho c^2/3$ 时 $\\ddot a/a=-8\\pi G\\rho/3<0$。这是因为在广义相对论中压强也参与引力（由 $T^i_i$ 与 $T^0_0$ 的组合），各向同性压强增强吸引，故两者都使减速。宇宙学常数项可视为 $p_\\Lambda=-\\rho_\\Lambda c^2<0$ 的真空能；加速方程中 $\\rho_\\Lambda+3p_\\Lambda/c^2=\\rho_\\Lambda-3\\rho_\\Lambda=-2\\rho_\\Lambda<0$，因此 $-\\frac{4\\pi G}{3}(-2\\rho_\\Lambda)=+\\frac{8\\pi G}{3}\\rho_\\Lambda$，产生排斥/加速。观测上 $\\Omega_\\Lambda\\simeq0.69$、$\\Omega_m\\simeq0.31$（忽略辐射）时，对当前宇宙有 $\\ddot a>0$；这不是“物质的引力突然变弱”，而是负压强的真空能项占主导。\n宇宙加速只描述均匀背景尺度因子 $a(t)$：银河系、太阳系由物质引力束缚，内部由当地引力势支配，不随 $a$ 伸展。共动坐标中星系团之间的坐标距离固定，物理距离 $d=a(t)\\chi$ 增大；束缚系统的物理尺度近似不变，不能把 Hubble 定律用于强束缚系统内部。"
+  }
+]

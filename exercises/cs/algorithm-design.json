@@ -1,0 +1,327 @@
+[
+  {
+    "id": "cs/algorithm-design/basics#1",
+    "node": "cs/algorithm-design/basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 f(n)、g(n) 为正值函数。下列关于渐近记号的说法，哪一项正确？",
+    "options": [
+      "A. f(n)=O(g(n)) 意味着 f(n) 的增长速度至少与 g(n) 一样快",
+      "B. f(n)=Θ(g(n)) 当且仅当 f(n)=O(g(n)) 且 g(n)=O(f(n))",
+      "C. O 记号只描述算法的最坏情况，不能用于平均情况",
+      "D. f(n)=O(g(n)) 意味着存在 n0，使对所有 n≥n0 恒有 f(n)≥c g(n)"
+    ],
+    "answer": "B",
+    "hint": "回到 O、Ω、Θ 的极限比值定义。",
+    "explanation": "B 正确。按渐近记号定义，Θ 表示同时有上界和下界，即 f=O(g) 且 g=O(f)。A 把 O 说成“至少一样快”，方向反了；f=O(g) 通常表示增长不快于 g（除去常数因子）。C 错在 O 只是函数的上界，可用于最坏情况、平均情况、期望时间以及任意数学函数；它不限于某种分析类型。D 描述的是下界 Ω（f 至少以 g 的常数倍增长），不是 O。"
+  },
+  {
+    "id": "cs/algorithm-design/basics#2",
+    "node": "cs/algorithm-design/basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "归并排序满足递归式 T(n)=2T(n/2)+Θ(n)，且 T(1)=Θ(1)。它的紧确渐近时间复杂度是？",
+    "options": [
+      "A. Θ(n)",
+      "B. Θ(n log n)",
+      "C. Θ(n^2)",
+      "D. Θ(log n)"
+    ],
+    "answer": "B",
+    "hint": "比较 f(n)=Θ(n) 与 n^(log_2 2)=n。",
+    "explanation": "B 正确。这里 a=2、b=2，所以 n^(log_b a)=n^(log_2 2)=n；合并代价 f(n)=Θ(n) 与之同阶，属于主定理情形 2，得到 Θ(n log n)。从递归树看，每层所有子问题的规模总和为 n，每层代价都是 Θ(n)，共有 log_2 n 层，所以总代价 Θ(n log n)。A 忽略了逐层的工作，C 高估了排序代价，D 是二分查找的阶。"
+  },
+  {
+    "id": "cs/algorithm-design/basics#3",
+    "node": "cs/algorithm-design/basics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求递归式 T(n)=8T(n/2)+Θ(n^2) 的紧确渐近阶，并说明使用了哪一条主定理情形。",
+    "options": [],
+    "answer": "T(n)=Θ(n^3)；主定理情形 1",
+    "hint": "先算 n^(log_b a)=n^(log_2 8)。",
+    "explanation": "a=8、b=2，因此 n^(log_b a)=n^(log_2 8)=n^3。合并代价 f(n)=Θ(n^2)，存在 ε=1 使 f(n)=O(n^(3-1))，满足主定理情形 1，所以 T(n)=Θ(n^3)。递归树上第 i 层总代价为 8^i·(n/2^i)^2 = n^2·2^i，根层最小、叶子层以几何级数占主导，总和 Θ(n^3)。"
+  },
+  {
+    "id": "cs/algorithm-design/basics#4",
+    "node": "cs/algorithm-design/basics",
+    "difficulty": 4,
+    "type": "short",
+    "question": "对 n 为 2 的幂，考虑 T(n)=2T(n/2)+Θ(n log n)。为什么笔记中的主定理三种情形不能直接套用？用递归树求它的紧确界。",
+    "options": [],
+    "answer": "三种基本情形都不满足；T(n)=Θ(n (log n)^2)",
+    "hint": "此时 f(n) 与 n^(log_2 2)=n 相比只多了一个 log n 因子，既不与 n 同阶，也没有 n^ε 的间隙。",
+    "explanation": "这里 a=b=2，n^(log_b a)=n，而 f(n)=Θ(n log n)。它不是 O(n^(1-ε))，不是 Θ(n)，也不是 Ω(n^(1+ε))，所以三个基本情形都不能直接用。递归树第 i 层（i=0…log_2 n-1）有 2^i 个规模 n/2^i 的子问题，每个代价 Θ((n/2^i) log(n/2^i))，该层总代价 Θ(n(log n-i))。等比求和（实际上是对 i 求和）得到 T(n)=Θ(n[(log n)+(log n-1)+…+1])=Θ(n (log n)^2)，而不是 Θ(n log n)。"
+  },
+  {
+    "id": "cs/algorithm-design/basics#5",
+    "node": "cs/algorithm-design/basics",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：对 n=2^k（k 为非负整数），递归式 T(1)=1、T(n)=2T(n/2)+n 的解为 T(n)=n(log_2 n+1)。",
+    "options": [],
+    "answer": "对 k 归纳：T(2^k)=2T(2^(k-1))+2^k，展开或代入归纳假设得 k 2^k+2^k=(k+1)2^k。",
+    "hint": "把 T(n)=2T(n/2)+n 在 n=2^k 时写成 T(2^k)=2T(2^(k-1))+2^k 后归纳。",
+    "explanation": "基例 k=0：T(1)=1=1·(0+1)。假设 T(2^(k-1))=(k-1)2^(k-1)+(2^(k-1))? 更清楚地写，归纳假设为 T(2^(k-1))=(k-1+1)2^(k-1)=k·2^(k-1)。则 T(2^k)=2·k·2^(k-1)+2^k=k·2^k+2^k=(k+1)2^k。这也正是 n(log_2 n+1)。递归树解释：第 i 层有 2^i 个结点，每个代价 n/2^i，该层总代价 n；共 k+1 层（包括叶子层），总计 n(k+1)。不能只写递推而忽略基例与 n 为 2 的幂的前提。"
+  },
+  {
+    "id": "cs/algorithm-design/divide-conquer#1",
+    "node": "cs/algorithm-design/divide-conquer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Karatsuba 整数乘法把两个 n 位整数各分成两半，用三次递归乘法代替四次。它的时间递推与紧确阶分别是？",
+    "options": [
+      "A. T(n)=2T(n/2)+Θ(n)，Θ(n log n)",
+      "B. T(n)=3T(n/2)+Θ(n)，Θ(n^(log_2 3))",
+      "C. T(n)=4T(n/2)+Θ(n)，Θ(n^2)",
+      "D. T(n)=3T(n/3)+Θ(n)，Θ(n log n)"
+    ],
+    "answer": "B",
+    "hint": "每次递归分成两个规模减半的子问题，但递归调用次数是 3。",
+    "explanation": "B 正确。Karatsuba 每个规模 n 的问题产生 3 个规模 n/2 的子问题，加减与合并只需线性时间，因此 T(n)=3T(n/2)+Θ(n)；n^(log_2 3)≈n^1.585 大于 Θ(n)，属主定理情形 1，得 Θ(n^(log_2 3))。A 对应归并排序型；C 是朴素分块乘法；D 的分裂比例和指数都不对。"
+  },
+  {
+    "id": "cs/algorithm-design/divide-conquer#2",
+    "node": "cs/algorithm-design/divide-conquer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对未排序数组做快速排序，每一步从当前子数组中随机均匀选枢轴。下列说法哪一项正确？",
+    "options": [
+      "A. 对每个固定输入，运行时间都保证是 Θ(n log n)",
+      "B. 最坏情况仍为 Θ(n^2)，但对每个固定输入，期望运行时间为 Θ(n log n)",
+      "C. 随机化消除了最坏情况，使运行时间恒为 Θ(n log n)",
+      "D. 最坏情况变为 Θ(n log n)，期望时间为 Θ(n^2)"
+    ],
+    "answer": "B",
+    "hint": "随机化不改变“枢轴总选到最小元素”这一坏事件存在的可能性，只改变它发生的概率。",
+    "explanation": "B 正确。若每次选到的枢轴都把数组分成 0 和 n-1 两部分，仍会退化为 Θ(n^2)，所以随机化不能消除最坏情况。但对任意固定输入，随机枢轴等价于对递归优先级随机，期望比较次数为 O(n log n)。A、C 错误地宣称有最坏情况保证；D 把最坏与期望的阶对调了。"
+  },
+  {
+    "id": "cs/algorithm-design/divide-conquer#3",
+    "node": "cs/algorithm-design/divide-conquer",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "线性时间选择算法把元素分成每 5 个一组，递归调用 T(n/5) 求各组中位数的中位数作枢轴，划分后至多递归处理 7n/10 个元素。设分组和划分共需 O(n)，写出递归式并求其渐近阶。",
+    "options": [],
+    "answer": "T(n)≤T(n/5)+T(7n/10)+O(n)=O(n)",
+    "hint": "1/5+7/10 小于 1；递归树每层规模之和按几何级数衰减。",
+    "explanation": "递归式可写为 T(n)≤T(n/5)+T(7n/10)+O(n)。系数之和 1/5+7/10=9/10<1，所以递归树每一层所有子问题的规模总和至多为上一层的 9/10，几何级数为 O(n)；深度为 O(log n) 也不影响，因为整层代价按几何级数下降。因此总时间 O(n)。这是分治中“代价按固定比例缩减”而非二分（一半）情形的典型。"
+  },
+  {
+    "id": "cs/algorithm-design/divide-conquer#4",
+    "node": "cs/algorithm-design/divide-conquer",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "说明快速傅里叶变换（FFT）如何用分治计算 n 点离散傅里叶变换（n=2^k），并推导其时间复杂度。",
+    "options": [],
+    "answer": "按奇偶下标拆成两个 n/2 点 DFT，再用蝶形运算合并；T(n)=2T(n/2)+Θ(n)，故 Θ(n log n)。",
+    "hint": "写出 X_k = Σ_j x_j ω^(jk)，把 j 按偶、奇分开，利用 ω^2 是 n/2 次单位根。",
+    "explanation": "令 ω 为 n 次本原单位根，X_k=Σ_{j=0}^{n-1} x_j ω^(jk)。把 j 按偶、奇拆开：X_k=Σ_{r=0}^{n/2-1} x_{2r}(ω^2)^(rk)+ω^k Σ_{r=0}^{n/2-1} x_{2r+1}(ω^2)^(rk)=E_k+ω^k O_k，其中 E、O 分别是偶、奇子序列的 n/2 点 DFT，ω^2 是 n/2 次单位根。利用周期性 X_{k+n/2}=E_k-ω^k O_k。因此只需递归做两个 n/2 点 DFT，再对 k=0…n/2-1 做 O(n) 次加减与乘 ω^k 的蝶形合并。递推 T(n)=2T(n/2)+Θ(n)，由主定理情形 2 得 T(n)=Θ(n log n)。naive DFT 为 Θ(n^2)，分治把“每个输出单独求和”变成“复用两个半规模 DFT 的全部输出”。"
+  },
+  {
+    "id": "cs/algorithm-design/divide-conquer#5",
+    "node": "cs/algorithm-design/divide-conquer",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "Strassen 矩阵乘法把两个 n×n 矩阵相乘所需的 n/2 规模子矩阵乘法从 8 次减少到 7 次，递归式 T(n)=7T(n/2)+Θ(n^2)。为什么它的渐近阶优于普通分块乘法？既然更优，为什么实际中并不总是使用它？",
+    "options": [],
+    "answer": "T(n)=Θ(n^(log_2 7))，约 n^2.807，优于 n^3；但常数、加减法开销、内存与数值稳定性使其只在大规模时占优。",
+    "hint": "比较 n^(log_2 7) 与 n^3；再考虑递归基、额外加法与坏条件数传播。",
+    "explanation": "主定理中 n^(log_2 7)≈n^2.807，而 f(n)=Θ(n^2) 比 n^2.807 低一个 n^0.807 的间隙，属情形 1，因此 T(n)=Θ(n^(log_2 7))，指数 2.807<3。普通分块乘法递推 T(n)=8T(n/2)+Θ(n^2) 得 Θ(n^3)。Strassen 虽然渐近更好，但需要用 18 次加减法组合出 7 个乘积、辅助矩阵占用额外内存、递归到很小的矩阵后反而变慢；数值上还可能因多次加减导致主元/条件数问题。因此实用库通常只在矩阵较大时切换到 Strassen 或采用更低常数的分块算法。渐近优势不等于每个 n 都更快。"
+  },
+  {
+    "id": "cs/algorithm-design/dynamic-programming#1",
+    "node": "cs/algorithm-design/dynamic-programming",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一个问题适合用动态规划求解，通常同时具备下列哪组性质？",
+    "options": [
+      "A. 最优子结构与重叠子问题",
+      "B. 贪心选择性质与无后效性",
+      "C. 输入规模很小与递归深度很小",
+      "D. 图中无环与边权为正"
+    ],
+    "answer": "A",
+    "hint": "动态规划既要用子问题的最优解拼出原问题，又要把重复子问题存起来只算一次。",
+    "explanation": "A 正确。最优子结构保证全局最优可以由子问题最优构造；重叠子问题保证同一个子问题会被多次用到，备忘录或自底向上填表才不会重复计算。B 是贪心算法能成功的一类充分条件，不是 DP 的要求；C 与问题的结构无关；D 是无环图/最短路等个别问题的条件，不能概括 DP。"
+  },
+  {
+    "id": "cs/algorithm-design/dynamic-programming#2",
+    "node": "cs/algorithm-design/dynamic-programming",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "0-1 背包用一维数组 dp[0..W] 实现：外层依次枚举物品 i，内层更新 dp[j]=max(dp[j], dp[j-w_i]+v_i)。为了保证每个物品最多使用一次，内层容量 j 应如何遍历？",
+    "options": [
+      "A. 从 w_i 到 W 递增",
+      "B. 从 W 到 w_i 递减",
+      "C. 可以按任意顺序遍历",
+      "D. 只遍历 j 为偶数的位置"
+    ],
+    "answer": "B",
+    "hint": "计算 dp[j] 时，dp[j-w_i] 必须是还没有考虑第 i 件物品时的旧值。",
+    "explanation": "B 正确。j 从 W 降到 w_i 时，j-w_i 小于 j，在这一轮内尚未被更新，所以 dp[j-w_i] 仍属于前 i-1 件物品的状态，保证第 i 件只被加入一次。若递增，dp[j-w_i] 可能已经包含第 i 件，从而让同一件物品被重复使用，变成完全背包。C 在 0-1 背包中会导致错误；D 没有理由限制偶数。"
+  },
+  {
+    "id": "cs/algorithm-design/dynamic-programming#3",
+    "node": "cs/algorithm-design/dynamic-programming",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "给定按结束时间升序排列的 4 个区间（半开区间）：1:[1,3) 权重 5，2:[2,5) 权重 6，3:[4,6) 权重 5，4:[6,8) 权重 4。令 p(j) 为结束不晚于区间 j 起点且下标最大的区间（不存在取 0），用 dp[j]=max(dp[j-1], w_j+dp[p(j)])。求最优总权重及所选集。",
+    "options": [],
+    "answer": "14；选择区间 1、3、4",
+    "hint": "p(1)=0，p(2)=0，p(3)=1，p(4)=3。逐个计算 dp。",
+    "explanation": "由定义 p(1)=0，p(2)=0，p(3)=1（区间 1 在 3 结束，不晚于区间 3 的起点 4），p(4)=3（区间 3 在 6 结束，不晚于区间 4 的起点 6）。dp[0]=0；dp[1]=max(0,5+0)=5；dp[2]=max(5,6+0)=6；dp[3]=max(6,5+dp[1])=max(6,10)=10；dp[4]=max(10,4+dp[3])=14。故选区间 1、3、4，总权重 5+5+4=14。注意 p(4)=3 是因为半开区间在端点 6 可以相接。"
+  },
+  {
+    "id": "cs/algorithm-design/dynamic-programming#4",
+    "node": "cs/algorithm-design/dynamic-programming",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 X='AGGTAB'，Y='GXTXAYB'。用最长公共子序列（LCS）动态规划求 LCS 的长度，并写出一个最长公共子序列。",
+    "options": [],
+    "answer": "长度为 4，例如 'GTAB'",
+    "hint": "令 dp[i][j] 为 X 前 i 个字符与 Y 前 j 个字符的 LCS 长度：字符相等时取左上角加 1，否则取上方与左方的最大值。",
+    "explanation": "按递推 dp[i][j]=dp[i-1][j-1]+1（x_i=y_j），否则 max(dp[i-1][j],dp[i][j-1])，填 6×7 表可得 dp[6][7]=4。一个实现是 G→T→A→B：G 取 X 的第 2 个字符和 Y 的第 1 个，T 取 X 的第 4 个和 Y 的第 3 个，A 取 X 的第 5 个和 Y 的第 5 个，B 取最后一个字符。长度 4 是紧的：可核对 DP 表中不存在长度为 5 的公共子序列。"
+  },
+  {
+    "id": "cs/algorithm-design/dynamic-programming#5",
+    "node": "cs/algorithm-design/dynamic-programming",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对矩阵链乘法，记 m[i][j] 为计算 A_i A_{i+1}…A_j 所需的最少标量乘法次数，维度为 p_{i-1}×p_i。证明递推式 m[i][j]=min_{i≤k<j}(m[i][k]+m[k+1][j]+p_{i-1}p_k p_j)，并说明为什么按区间长度递增填表。",
+    "options": [],
+    "answer": "任一最优加括号的最后一次乘法必在某个 k 处分成 [i,k] 与 [k+1,j]；两子链独立且必须最优，否则可替换得更优；枚举所有 k 取最小。按长度递增保证子区间已算。",
+    "hint": "看最优括号方案的最后一次乘法，它把整条链分成左右两段。",
+    "explanation": "任何对 A_i…A_j 的加括号方案，最后一次乘法都把链分成 A_i…A_k 与 A_{k+1}…A_j 的乘积，其中 i≤k<j。最终结果的维度为 p_{i-1}×p_j，合并两子结果的标量乘法数为 p_{i-1}p_k p_j。若左右子链不是各自的最优解，可用更少次数的方案替换再合并，得到更小的总次数，与最优性矛盾；故最优方案的代价为 m[i][k]+m[k+1][j]+p_{i-1}p_k p_j 对某个 k 成立。枚举所有 k 并取最小值即得递推；基例 m[i][i]=0。因为计算长度 L 的区间要用到长度小于 L 的子区间，按 L=2,3,…,n 递增填表可保证所需子问题已经算出；若按 i 或 j 的简单顺序填，可能用到尚未计算的子区间。"
+  },
+  {
+    "id": "cs/algorithm-design/greedy#1",
+    "node": "cs/algorithm-design/greedy",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪个问题可以用“按单位重量价值从高到低选取”的贪心算法得到最优解？",
+    "options": [
+      "A. 0-1 背包问题",
+      "B. 分数背包（每件物品可取一部分）问题",
+      "C. 加权区间调度问题",
+      "D. 一般旅行商问题"
+    ],
+    "answer": "B",
+    "hint": "物品可以被分割时，每一单位重量都应先装满密度最高的物品。",
+    "explanation": "B 正确。分数背包中物品可分割，按价值密度降序贪心，每个单位重量都获得当前可能的最高回报，交换论证可证最优。A 中物品不可分割，密度贪心可能因留下放不进任何物品的空隙而失败；C 的贪心是按结束时间最早，不是按价值密度；D 是 NP 难问题，没有已知多项式时间最优贪心。"
+  },
+  {
+    "id": "cs/algorithm-design/greedy#2",
+    "node": "cs/algorithm-design/greedy",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "活动选择问题中，贪心算法每次选择“与已选活动兼容且结束时间最早”的活动。下列说法哪一项正确？",
+    "options": [
+      "A. 最早结束的活动为后续活动留出最多时间；通过交换论证可把任一最优解的第一个活动换成它而不减少可选数量",
+      "B. 每次选择持续时间最短的活动一定最优",
+      "C. 因为所有活动权重相等，任意兼容的选择顺序都最优",
+      "D. 该贪心算法是动态规划按区间长度填表的一种写法"
+    ],
+    "answer": "A",
+    "hint": "把最早结束活动替换进一个最优解：去掉原第一个活动会空出更多时间，不会损失后续兼容性。",
+    "explanation": "A 正确。设 a 是全局结束最早的活动，OPT 是任一最优解，其第一个活动为 b。由于 a 结束不晚于 b，把 b 换成 a 后仍与 OPT 其余活动兼容，数量不变，所以存在含 a 的最优解；之后对剩余子问题重复即得全局最优。B 错误，例如一个持续 1 但占据整个时间窗的活动不如两个更短的活动；C 错在“兼容”约束下并非任意选择都最优；D 的算法不需要按区间长度建表。"
+  },
+  {
+    "id": "cs/algorithm-design/greedy#3",
+    "node": "cs/algorithm-design/greedy",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "有 6 个字符，频率分别为 5、9、12、13、16、45。用 Huffman 算法构造最优前缀码，求最小带权路径长度（WPL），并列出每次合并的两个权值。",
+    "options": [],
+    "answer": "WPL=224；合并依次为 5+9=14，12+13=25，14+16=30，25+30=55，45+55=100。",
+    "hint": "每次合并森林中频率最小的两棵树；WPL 等于所有合并产生的新频率之和。",
+    "explanation": "初始森林 5,9,12,13,16,45。第一次合并 5、9 得 14；森林 12,13,14,16,45，合并 12、13 得 25；森林 14,16,25,45，合并 14、16 得 30；森林 25,30,45，合并 25、30 得 55；森林 45,55，合并 45、55 得 100。非叶子权值之和为 14+25+30+55+100=224，恰等于每个叶子的频率乘以其码长的带权外部路径长度。编码可从该树根到叶读取，例如频率 45 的码长为 1，5 与 9 的码长为 4，最小 WPL 为 224。"
+  },
+  {
+    "id": "cs/algorithm-design/greedy#4",
+    "node": "cs/algorithm-design/greedy",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设 G 是连通带权无向图，割 (S,V-S) 的一条最轻边记为 e。证明存在一棵包含 e 的最小生成树。",
+    "options": [],
+    "answer": "取一棵不含 e 的 MST T；把 e 加入 T 得到环，环上跨割的另一条边 f 满足 w(e)≤w(f)；用 e 换掉 f 仍得生成树且权不增，于是存在含 e 的 MST。",
+    "hint": "用交换论证；注意环必须从 S 侧跨到 V-S 侧再跨回来。",
+    "explanation": "若 e 已在某棵 MST 中，结论成立。否则取一棵不含 e 的 MST T。加入 e=(u,v)（u∈S，v∉S）后，T+e 形成唯一环；该环从 S 侧经 e 到 V-S 侧，要回到 S 侧，环上必有另一条边 f 跨越该割。由 e 是该割最轻边，w(e)≤w(f)。删除 f、保留 e 得到 T'=T+e-f，仍是生成树，且 w(T')=w(T)+w(e)-w(f)≤w(T)。因 T 最小，T' 也是最小生成树且包含 e。取等号时仅说明可交换为另一棵 MST，不要求 e 是唯一最轻边。此即 Kruskal/Prim 正确性的关键性质。"
+  },
+  {
+    "id": "cs/algorithm-design/greedy#5",
+    "node": "cs/algorithm-design/greedy",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "容量 W=10 的 0-1 背包有三个物品：A（w=6, v=13），B（w=5, v=10），C（w=5, v=10）。若按价值密度从高到低贪心，会得到什么解？最优解是什么？这个例子说明贪心选择性质出了什么问题？",
+    "options": [],
+    "answer": "贪心先选 A，剩余容量 4，得到价值 13；最优选 B、C，价值 20。0-1 背包的可选子集不满足拟阵交换性，密度贪心不保证最优。",
+    "hint": "计算密度：A 是 13/6≈2.17，B、C 都是 2。选了 A 后剩余容量装不下 B 或 C。",
+    "explanation": "价值密度 A=13/6≈2.17，B=C=2，所以贪心先取 A，剩余容量 4，B、C 都放不下，得到 13。最优解为 B+C，重量 10，价值 20。失败原因是 0-1 背包的可行集不构成拟阵（交换性不成立），贪心选择性质也无法用交换论证保证；分数背包可以任意切割，密度贪心才最优。这个例子并不否定动态规划：0-1 背包用 dp[j]=max(dp[j], dp[j-w_i]+v_i) 可以正确求解。"
+  },
+  {
+    "id": "cs/algorithm-design/np-completeness#1",
+    "node": "cs/algorithm-design/np-completeness",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于判定问题类 NP，下列哪一项表述正确？",
+    "options": [
+      "A. NP 是所有能在多项式时间内求出最优解的问题类",
+      "B. NP 是判定问题类：每个 YES 实例都有一个长度关于输入多项式、且可在多项式时间内验证的证书",
+      "C. NP 中的问题都已被证明存在多项式时间算法",
+      "D. NP 与 P 的交集为空"
+    ],
+    "answer": "B",
+    "hint": "NP 的名字来自“可用非确定图灵机在多项式时间接受”，等价的证书定义是多项式时间可验证。",
+    "explanation": "B 正确。NP 的证书定义：存在多项式时间验证器 V，使 x 是 YES 实例当且仅当存在多项式长度的证书 y 使 V(x,y) 接受。A 混淆了最优化问题与判定问题，且求最优解往往比判定更难；C 是 P=NP 的未知结论，不能当作已知事实；D 错误，P⊆NP（多项式时间可解的问题可用空证书或直接计算验证），但 P 是否等于 NP 至今未知。"
+  },
+  {
+    "id": "cs/algorithm-design/np-completeness#2",
+    "node": "cs/algorithm-design/np-completeness",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "已知 SAT 是 NP 完全的，SAT ≤_p CLIQUE（多项式时间归约），且 CLIQUE ∈ NP。由此可以直接推出？",
+    "options": [
+      "A. CLIQUE 是 NP 完全的",
+      "B. P=NP",
+      "C. SAT 已有确定性多项式时间算法",
+      "D. CLIQUE 是不可判定的"
+    ],
+    "answer": "A",
+    "hint": "NP 完全 = 属于 NP + 对所有 NP 问题都有多项式归约到它。",
+    "explanation": "A 正确。SAT 是 NP 难的，且 SAT ≤_p CLIQUE：任意 NP 问题 A 有 A ≤_p SAT ≤_p CLIQUE（多项式归约可复合），故 CLIQUE 是 NP 难的；又已知 CLIQUE∈NP，所以它是 NP 完全的。B、C 需要额外证明 P=NP 或给出 SAT 的多项式算法，单凭归约推不出；D 不对，CLIQUE 可用穷举判定。注意归约方向不能反：SAT ≤_p CLIQUE 表示“用 CLIQUE 解决 SAT”，而不是把 CLIQUE 归约到 SAT。"
+  },
+  {
+    "id": "cs/algorithm-design/np-completeness#3",
+    "node": "cs/algorithm-design/np-completeness",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 3-CNF 公式 φ 有 m 个子句。描述 SAT 到 CLIQUE 的标准归约：如何从 φ 构造图 G 与参数 k？并证明 φ 可满足当且仅当 G 有一个 k-团。",
+    "options": [],
+    "answer": "每个子句建立一组 3 个文字顶点，组内不连边；不同组的两个文字相容（不互补）时连边；令 k=m。可满足赋值每子句选一个真文字构成 m-团，反之团给出相容选择并导出满足赋值。",
+    "hint": "团只能从每个子句组各取一个顶点（组内无边），跨组边表示两个文字可以同时为真。",
+    "explanation": "构造：对 φ 的每个子句 C_r 建立 3 个顶点，分别标记该子句的文字；同一子句的三个顶点之间不连边。对不同子句的两顶点，若它们标记的文字不是一对互补文字（x 与 ¬x），就连接一条边。令 k=m。正向：若 φ 有满足赋值，每个子句至少有一个真文字，从每组选一个真文字对应的顶点。不同组选出的真文字不可能互补（互补的两个文字不可能同时为真），所以任意两个选中顶点相邻，构成大小 m 的团。反向：若 G 有 m-团，因为组内没有边，m 个顶点必须恰从 m 组各取一个。团中不存在互补文字对，因此把所选文字设为真（若有同一变量被多次选同一种文字无冲突；未被选的变量任意赋值）可同时满足所有所选文字，每个子句的所选文字为真。故 φ 可满足。"
+  },
+  {
+    "id": "cs/algorithm-design/np-completeness#4",
+    "node": "cs/algorithm-design/np-completeness",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "图 G 由 5 条互不相交的边组成。用“反复任取一条尚未被已选端点覆盖的边，并同时选取其两个端点”的贪心算法求顶点覆盖。若每条边恰好被取到一次，则算法输出多少个顶点？最优顶点覆盖多少个？近似比是多少？",
+    "options": [],
+    "answer": "输出 10 个顶点，OPT=5，比值 2。",
+    "hint": "每条边两个端点都被选；最优时每条边只需选一个端点。",
+    "explanation": "5 条互不相交的边各自独立。算法对每条边同时取两个端点，共输出 2×5=10 个顶点；这些边没有公共端点，所以得到的 5 条边构成匹配 M，|M|=5。任何顶点覆盖至少要为每条边选一个端点，由于边不相交至少需要 5 个顶点；取每条边的一个端点即可，故 OPT=5。近似比=10/5=2，达到 2-近似的上界。注意用到的匹配是极大匹配即可，不必是最大匹配。"
+  },
+  {
+    "id": "cs/algorithm-design/np-completeness#5",
+    "node": "cs/algorithm-design/np-completeness",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：若 P≠NP，则一般（不要求三角不等式）的旅行商问题不存在任意常数因子 ρ>1 的多项式时间近似算法。",
+    "options": [],
+    "answer": "从哈密顿回路归约：构造完全图，原图边权为 1，非边权为 M>ρn；有哈密顿回路时 OPT=n，无则任一回路的代价至少 M+n-1>ρn。ρ-近似算法可区分两种情形，从而在多项式时间判定哈密顿回路，矛盾。",
+    "hint": "在完全图上做文章：非边给一个很大但有限的权 M，让任何“抄近路”都付出超过 ρn 的代价。",
+    "explanation": "反证。设存在多项式时间 ρ-近似算法 A（ρ>1 为常数）。给定 n 个顶点的一般无向图 H，判定 H 是否有哈密顿回路；问题 NP 完全。构造完全图 K_n：H 中的边权为 1，H 中不存在的边权为 M=⌊ρn⌋+1。若 H 有哈密顿回路，则 K_n 中最优巡回全用权 1 的边，OPT=n；A 输出巡回的代价至多 ρOPT=ρn。若 H 无哈密顿回路，则任何上市巡回至少使用一条 H 中的非边，其权至少 M，其余 n-1 条边权至少 1，因此总权至少 M+n-1>ρn。于是 A 输出的代价是否不超过 ρn，恰好区分 H 有无哈密顿回路；这给出了多项式时间判定哈密顿回路的方法，导致 P=NP，矛盾。故不存在这样的常数因子近似算法。该论证不适用于满足三角不等式的度量 TSP，因为权 M 可能破坏三角不等式。"
+  }
+]

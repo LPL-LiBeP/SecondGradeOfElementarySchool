@@ -1,0 +1,362 @@
+[
+  {
+    "id": "physics/solid-state-physics/crystal-structure#1",
+    "node": "physics/solid-state-physics/crystal-structure",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于面心立方（FCC）金属，下列说法正确的是",
+    "options": [
+      "A. 每个惯用晶胞含 2 个原子，配位数为 8",
+      "B. 每个惯用晶胞含 4 个原子，配位数为 12，倒格子是体心立方（BCC）",
+      "C. 每个惯用晶胞含 4 个原子，配位数为 8，倒格子是简单立方",
+      "D. 原胞体积等于 $a^3$，倒格子仍是 FCC"
+    ],
+    "answer": "B",
+    "hint": "数一数 FCC 顶点/面心原子的贡献；FCC 最近邻在面心位置；倒格子类型与实空间 BCC/FCC 对偶关系。",
+    "explanation": "FCC 惯用胞有 8 个顶点原子（每个贡献 $1/8$）与 6 个面心原子（每个贡献 $1/2$），共 $8\\times1/8+6\\times1/2=4$ 个原子。每个原子有 12 个最近邻（同层 4、上层 4、下层 4），配位数 12；其倒格子基矢可取 $\\frac{2\\pi}{a}(-1,1,1)$ 等，为 BCC。FCC 原胞体积为 $a^3/4$，不是 $a^3$。"
+  },
+  {
+    "id": "physics/solid-state-physics/crystal-structure#2",
+    "node": "physics/solid-state-physics/crystal-structure",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "FCC 的惯用胞基矢可取 $\\mathbf a_1=a(1,0,0)$、$\\mathbf a_2=a(0,1,0)$、$\\mathbf a_3=a(0,0,1)$。（1）写出一组 FCC 原胞基矢，求原胞体积，并核对每个惯用胞的原子数。（2）Cu 为 FCC，晶格常数 $a=3.615\\,\\mathrm{\\AA}$，摩尔质量 $M=63.55\\,\\mathrm{g/mol}$，$N_A=6.022\\times10^{23}\\,\\mathrm{mol^{-1}}$，求密度和最近邻原子间距。",
+    "options": [],
+    "answer": "(1) 可取 $\\mathbf a'_1=\\frac a2(0,1,1)$、$\\mathbf a'_2=\\frac a2(1,0,1)$、$\\mathbf a'_3=\\frac a2(1,1,0)$，原胞体积 $a^3/4$；惯用胞含 4 个原子，原胞含 1 个原子。(2) $\\rho=\\frac{4M}{N_Aa^3}\\approx8.94\\,\\mathrm{g/cm^3}$，最近邻间距 $a/\\sqrt2\\approx2.56\\,\\mathrm{\\AA}$。",
+    "hint": "FCC 原胞可由原点到三个相邻面心构成；体积用行列式；密度按惯用胞 4 个原子质量除以 $a^3$。",
+    "explanation": "(1) 从顶点原点指向三个相邻面心：$\\mathbf a'_1=\\frac a2(0,1,1)$、$\\mathbf a'_2=\\frac a2(1,0,1)$、$\\mathbf a'_3=\\frac a2(1,1,0)$。行列式取值 $|\\det|=\\frac{a^3}{8}\\times2=a^3/4$，故原胞体积 $a^3/4$，每个原胞含 1 个原子，与惯用胞（体积 $a^3$、4 个原子）一致。(2) $a^3=(3.615\\times10^{-8})^3=4.725\\times10^{-23}\\,\\mathrm{cm^3}$；$\\rho=\\frac{4\\times63.55}{6.022\\times10^{23}\\times4.725\\times10^{-23}}\\approx8.94\\,\\mathrm{g/cm^3}$。FCC 最近邻为面心到相邻顶点，距离 $a/\\sqrt2=3.615/1.414\\approx2.56\\,\\mathrm{\\AA}$（也等于 $\\sqrt2 a/2$）。"
+  },
+  {
+    "id": "physics/solid-state-physics/crystal-structure#3",
+    "node": "physics/solid-state-physics/crystal-structure",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "FCC 惯用胞基矢为 $\\mathbf a_1=a(1,0,0)$、$\\mathbf a_2=a(0,1,0)$、$\\mathbf a_3=a(0,0,1)$，基元含 4 个相同原子，位置为 $(0,0,0)$、$(1/2,1/2,0)$、$(1/2,0,1/2)$、$(0,1/2,1/2)$。写出几何结构因子 $S_{\\mathbf G}$ 的表达式，并证明：当密勒指数 $h,k,l$ 全奇或全偶时允许衍射，否则消光；并说明为何 $(100)$ 反射不存在。",
+    "options": [],
+    "answer": "$S_{hkl}=\\sum_j f_j e^{-2\\pi i(hx_j+ky_j+lz_j)}=f[1+e^{-\\pi i(h+k)}+e^{-\\pi i(h+l)}+e^{-\\pi i(k+l)}]$。若 $h,k,l$ 奇偶混杂，三个因子中有的为 $+1$、有的为 $-1$，四项之和为零；若全奇或全偶，则三个 $e^{-\\pi i(\\cdot)}$ 均为 $+1$，$S=4f$。故允许条件为 $h,k,l$ 全奇或全偶；$(100)$ 奇偶混杂，$S=0$，故消光。",
+    "hint": "把四个原子坐标代入定义，提出公因子 $f$；用 $e^{-\\pi i m}=(-1)^m$ 分析 $h+k$、$h+l$、$k+l$ 的奇偶性。",
+    "explanation": "几何结构因子定义为 $S_{\\mathbf G}=\\sum_j f_j e^{-i\\mathbf G\\cdot\\mathbf r_j}$。对 FCC 惯用胞，$\\mathbf G=\\frac{2\\pi}{a}(h,k,l)$，四个原子坐标（以 $a$ 为单位）为 $(0,0,0)$、$(1/2,1/2,0)$、$(1/2,0,1/2)$、$(0,1/2,1/2)$，故 $S_{hkl}=f[1+e^{-\\pi i(h+k)}+e^{-\\pi i(h+l)}+e^{-\\pi i(k+l)}]$。当 $h,k,l$ 全偶时，$h+k,h+l,k+l$ 均为偶数，各项为 1，$S=4f$；全奇时，任意两数之和为偶数，同样 $S=4f$。若奇偶混杂，例如 $h,k$ 偶而 $l$ 奇，则 $h+k$ 偶、$h+l$ 奇、$k+l$ 奇，括号内 $1+1-1-1=0$，其他混杂情形同样为零。$(100)$ 中 $h$ 奇、$k,l$ 偶，故 $S=0$，无此衍射。这里说的是惯用胞标定的消光，不等于原胞没有相应傅里叶分量。"
+  },
+  {
+    "id": "physics/solid-state-physics/crystal-structure#4",
+    "node": "physics/solid-state-physics/crystal-structure",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "已知 FCC 的实空间惯用胞基矢 $\\mathbf a_1=a(1,0,0)$、$\\mathbf a_2=a(0,1,0)$、$\\mathbf a_3=a(0,0,1)$，原胞基矢 $\\mathbf a'_1=\\frac a2(0,1,1)$、$\\mathbf a'_2=\\frac a2(1,0,1)$、$\\mathbf a'_3=\\frac a2(1,1,0)$。用定义 $\\mathbf b_i\\cdot\\mathbf a'_j=2\\pi\\delta_{ij}$ 求倒格子基矢，并判断倒格子的布拉菲类型与原胞体积；指出 FCC 第一布里渊区的形状。",
+    "options": [],
+    "answer": "$\\mathbf b_1=\\frac{2\\pi}{a}(-1,1,1)$、$\\mathbf b_2=\\frac{2\\pi}{a}(1,-1,1)$、$\\mathbf b_3=\\frac{2\\pi}{a}(1,1,-1)$；它们生成 BCC 倒格子，原胞体积 $\\Omega^*=|\\mathbf b_1\\cdot(\\mathbf b_2\\times\\mathbf b_3)|=4(2\\pi/a)^3=32\\pi^3/a^3=(2\\pi)^3/(a^3/4)$；FCC 的第一布里渊区为截角八面体。",
+    "hint": "设 $\\mathbf b_1=\\frac{2\\pi}{a}(x,y,z)$，由与三个 $\\mathbf a'_j$ 的点积列方程，解出 $x,y,z$；倒格子原胞体积应为 $(2\\pi)^3/V_{\\text{原胞}}$。",
+    "explanation": "令 $\\mathbf b_1=\\frac{2\\pi}{a}(x,y,z)$。$\\mathbf b_1\\cdot\\mathbf a'_1=\\frac{\\pi a}{a}(y+z)=2\\pi\\Rightarrow y+z=2$；$\\mathbf b_1\\cdot\\mathbf a'_2=\\pi(x+z)=0\\Rightarrow x+z=0$；$\\mathbf b_1\\cdot\\mathbf a'_3=\\pi(x+y)=0\\Rightarrow x+y=0$。解得 $(x,y,z)=(-1,1,1)$，即 $\\mathbf b_1=\\frac{2\\pi}{a}(-1,1,1)$；同理轮换得 $\\mathbf b_2=\\frac{2\\pi}{a}(1,-1,1)$、$\\mathbf b_3=\\frac{2\\pi}{a}(1,1,-1)$。它们与体心立方（BCC）的一组原胞基矢形式一致，故倒格子为 BCC。体积 $\\Omega^*=|\\mathbf b_1\\cdot(\\mathbf b_2\\times\\mathbf b_3)|=4(2\\pi/a)^3=32\\pi^3/a^3$，与 $(2\\pi)^3/(a^3/4)$ 一致（FCC 原胞有一个原子，体积 $a^3/4$）。倒格子 BCC 的 Wigner–Seitz 原胞是截角八面体，这正是 FCC 的第一布里渊区形状。"
+  },
+  {
+    "id": "physics/solid-state-physics/crystal-structure#5",
+    "node": "physics/solid-state-physics/crystal-structure",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某立方晶体的 XRD 峰位于 $2\\theta=38.5^\\circ$，使用 $\\lambda=1.5406\\,\\mathrm{\\AA}$ 的辐射并指标化为 $(111)$ 面。(1) 求晶格常数 $a$；(2) 若误把该峰当作 $(100)$ 面，求出的 $a$ 是偏大还是偏小？为什么 FCC 的 $(100)$ 反射实际不应出现？",
+    "options": [],
+    "answer": "(1) $a=\\frac{\\sqrt3\\,\\lambda}{2\\sin\\theta}\\approx4.05\\,\\mathrm{\\AA}$（$\\theta=19.25^\\circ$）。(2) 误标为 $(100)$ 时用 $a=\\lambda/(2\\sin\\theta)\\approx2.34\\,\\mathrm{\\AA}$，偏小；FCC 的 $(100)$ 的 $h,k,l$ 奇偶混杂，结构因子为零，因而消光（不存在该反射）。",
+    "hint": "Bragg 定律 $2d\\sin\\theta=\\lambda$；立方晶系 $d_{hkl}=a/\\sqrt{h^2+k^2+l^2}$。先由 θ 求 d，再由 (111) 的 $d=a/\\sqrt3$ 反解 a。",
+    "explanation": "$\\theta=2\\theta/2=19.25^\\circ$，$\\sin\\theta\\approx0.3297$。由 $2d_{111}\\sin\\theta=\\lambda$ 得 $d_{111}=\\lambda/(2\\sin\\theta)=1.5406/(2\\times0.3297)\\approx2.336\\,\\mathrm{\\AA}$。$d_{111}=a/\\sqrt3$，故 $a=\\sqrt3d_{111}\\approx1.732\\times2.336\\approx4.05\\,\\mathrm{\\AA}$。若误把 (111) 当 (100)，会用 $d_{100}=a$，于是 $a=\\lambda/(2\\sin\\theta)\\approx2.34\\,\\mathrm{\\AA}$，明显偏小。此外 FCC 的 (100) 本身是消光反射：四个原子结构因子为 $f[1+(-1)^{h+k}+(-1)^{h+l}+(-1)^{k+l}]$，$h=1,k=l=0$ 时为 $f(1-1-1+1)=0$。"
+  },
+  {
+    "id": "physics/solid-state-physics/lattice-vibrations#1",
+    "node": "physics/solid-state-physics/lattice-vibrations",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一维双原子链（原胞含质量 $M$、$m$ 两种原子，最近邻力常数均为 $K$）。在 $q=0$ 时，关于声学支和光学支的运动图像，正确的是",
+    "options": [
+      "A. 声学支：两种原子同向、等幅运动（质心平移），$\\omega=0$；光学支：两种原子反向运动、质心近似不动，频率有限",
+      "B. 声学支：两种原子反向运动，$\\omega=0$；光学支：两种原子同向运动，频率有限",
+      "C. 声学支和光学支的 $\\omega$ 在 $q=0$ 都为零",
+      "D. 声学支只在 $M=m$ 时存在，光学支只在 $M\\ne m$ 时存在"
+    ],
+    "answer": "A",
+    "hint": "看原胞内相对位移：$q=0$ 时相邻原胞同相位；同向运动对应弹簧无伸长（声学），反向运动压缩原胞内键（光学）。",
+    "explanation": "一维双原子链在 $q=0$ 时给出 $\\omega^2=0$ 和 $\\omega^2=2K(1/M+1/m)$ 两支。$\\omega=0$ 支中每个原胞内两原子位移相同（同向、等幅），各原胞同相位，整个晶格只作刚性平移，最近邻键长不改变，故恢复力为零；这就是声学支。有限频光学支在 $q=0$ 时 $M u_M+m u_m=0$，两原子反向运动，原胞质心不动，原胞内键长发生伸缩，频率有限。若 $M=m$，两支在 $q=0$ 的频率分别为 $0$ 和 $2\\sqrt{K/M}$，光学支仍存在，只是两支在布里渊区边界简并。"
+  },
+  {
+    "id": "physics/solid-state-physics/lattice-vibrations#2",
+    "node": "physics/solid-state-physics/lattice-vibrations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一维单原子链，原子质量 $M=1.0\\times10^{-26}\\,\\mathrm{kg}$，最近邻力常数 $K=20\\,\\mathrm{N/m}$，晶格常数 $a=3.0\\,\\mathrm{\\AA}$。色散关系 $\\omega(q)=2\\sqrt{K/M}\\,|\\sin(qa/2)|$。(1) 求最大频率 $\\omega_{\\max}$、最大群速和长波声速 $v_s$；(2) 求 $\\hbar\\omega_{\\max}$（$\\hbar=1.055\\times10^{-34}\\,\\mathrm{J\\cdot s}$）并估计其与 $k_BT$（$T=300\\,\\mathrm{K}$）的比值。",
+    "options": [],
+    "answer": "$\\omega_{\\max}=2\\sqrt{K/M}\\approx8.94\\times10^{13}\\,\\mathrm{rad/s}$，最大群速与长波声速均为 $a\\sqrt{K/M}\\approx1.34\\times10^4\\,\\mathrm{m/s}$（$qa=\\pi$ 时群速为零）；$\\hbar\\omega_{\\max}\\approx5.89\\times10^{-2}\\,\\mathrm{eV}$，$k_BT\\approx2.59\\times10^{-2}\\,\\mathrm{eV}$，比值约 $2.3$。",
+    "hint": "$q$ 最大取到布里渊区边界 $\\pi/a$；群速 $v_g=d\\omega/dq$；长波极限 $\\omega\\approx q a\\sqrt{K/M}$。",
+    "explanation": "$\\sqrt{K/M}=\\sqrt{20/(1.0\\times10^{-26})}=4.47\\times10^{13}\\,\\mathrm{s^{-1}}$，$\\omega_{\\max}=2\\sqrt{K/M}=8.94\\times10^{13}\\,\\mathrm{rad/s}$（$q=\\pi/a$）。$v_g=d\\omega/dq=a\\sqrt{K/M}\\cos(qa/2)$，在 $q=0$ 取最大值 $a\\sqrt{K/M}=3.0\\times10^{-10}\\times4.47\\times10^{13}\\approx1.34\\times10^4\\,\\mathrm{m/s}$；长波极限 $\\omega\\approx q a\\sqrt{K/M}$，故 $v_s$ 同值。$q=\\pi/a$ 时 $\\cos(\\pi/2)=0$，群速为零，色散曲线在布里渊区边界水平，这是驻波条件。$\\hbar\\omega_{\\max}=1.055\\times10^{-34}\\times8.94\\times10^{13}=9.43\\times10^{-21}\\,\\mathrm{J}$，除以 $1.602\\times10^{-19}\\,\\mathrm{J/eV}$ 得 $0.0589\\,\\mathrm{eV}$。室温 $k_BT\\approx(8.617\\times10^{-5}\\,\\mathrm{eV/K})(300\\,\\mathrm{K})=2.59\\times10^{-2}\\,\\mathrm{eV}$，因此 $\\hbar\\omega_{\\max}/(k_BT)\\approx2.3$。"
+  },
+  {
+    "id": "physics/solid-state-physics/lattice-vibrations#3",
+    "node": "physics/solid-state-physics/lattice-vibrations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "三维晶体有 $N$ 个单原子，Debye 温度 $\\Theta_D=300\\,\\mathrm{K}$，温度 $T=10\\,\\mathrm{K}$（$T\\ll\\Theta_D$）。Debye 热容公式 $C_V\\approx\\frac{12\\pi^4}{5}Nk_B(T/\\Theta_D)^3$。求每个原子的热容 $C_V/N$ 及摩尔热容，并与 $T=300\\,\\mathrm{K}$ 时经典值 $3R$ 比较。取 $R=8.314\\,\\mathrm{J\\,mol^{-1}K^{-1}}$。",
+    "options": [],
+    "answer": "$C_V/N\\approx\\frac{12\\pi^4}{5}k_B(10/300)^3\\approx1.20\\times10^{-25}\\,\\mathrm{J/K}$（每原子）；摩尔热容 $C_{V,m}\\approx\\frac{12\\pi^4}{5}R(10/300)^3\\approx7.2\\times10^{-2}\\,\\mathrm{J\\,mol^{-1}K^{-1}}$，仅为经典值 $3R\\approx24.9\\,\\mathrm{J\\,mol^{-1}K^{-1}}$ 的约 $0.29\\%$。",
+    "hint": "代入低温 Debye 公式时注意 $T/\\Theta_D=1/30$ 要立方；摩尔热容用 $Nk_B=R$。",
+    "explanation": "$(T/\\Theta_D)^3=(10/300)^3=3.704\\times10^{-5}$。$C_V/N\\approx233.78\\,k_B\\times3.704\\times10^{-5}=233.78\\times1.3806\\times10^{-23}\\times3.704\\times10^{-5}\\approx1.20\\times10^{-25}\\,\\mathrm{J/K}$。$C_{V,m}\\approx233.78\\times8.314\\times3.704\\times10^{-5}\\approx7.20\\times10^{-2}\\,\\mathrm{J\\,mol^{-1}K^{-1}}$。$3R=24.94\\,\\mathrm{J\\,mol^{-1}K^{-1}}$，比值约 $2.9\\times10^{-3}$。低温下只有长波声学声子被激发，Debye 模型给出 $T^3$ 律；到 $T\\sim\\Theta_D$ 后热容趋于经典 $3R$。金属中还应加上电子线性项 $γT$（极低温下可能相对重要），绝缘体则只有声子项。"
+  },
+  {
+    "id": "physics/solid-state-physics/lattice-vibrations#4",
+    "node": "physics/solid-state-physics/lattice-vibrations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "一维单原子链，每原子质量 $M$、最近邻力常数 $K$、平衡间距 $a$。设第 $n$ 个原子位移 $u_n=A e^{i(qna-\\omega t)}$。(1) 由牛顿方程导出 $\\omega(q)=2\\sqrt{K/M}|\\sin(qa/2)|$；(2) 说明 $q$ 只需取在第一布里渊区 $[-\\pi/a,\\pi/a]$，并解释 $q$ 与 $q+2\\pi/a$ 描述同一原子位移的原因；(3) 指出 $q=0$ 与 $q=\\pi/a$ 时相邻原子的振动相位关系及群速。",
+    "options": [],
+    "answer": "(1) $M\\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n)$；代入得 $M\\omega^2=2K[1-\\cos(qa)]=4K\\sin^2(qa/2)$，故 $\\omega=2\\sqrt{K/M}|\\sin(qa/2)|$。(2) $q$ 与 $q+2\\pi/a$ 的差异在 $e^{iqna}$ 中给出因子 $e^{i2\\pi n}=1$，同一格点位移相同，故只需取一个布里渊区。(3) $q=0$：全体同相、同幅平移，$\\omega=0$，群速取最大值 $v_g=a\\sqrt{K/M}$；$q=\\pi/a$：相邻原子反相（相位差 $\\pi$），$\\omega$ 最大，$v_g=0$（驻波）。",
+    "hint": "第 $n$ 个原子受左右邻居的弹簧力；$e^{iqa}+e^{-iqa}=2\\cos(qa)$；色散关系以 $2\\pi/a$ 为周期。",
+    "explanation": "第 $n$ 个原子受力 $F_n=K(u_{n+1}-u_n)-K(u_n-u_{n-1})=K(u_{n+1}+u_{n-1}-2u_n)$，故 $M\\ddot u_n=K(u_{n+1}+u_{n-1}-2u_n)$。代入 $u_n=Ae^{i(qna-\\omega t)}$ 得 $-\\omega^2M=K(e^{iqa}+e^{-iqa}-2)=2K(\\cos qa-1)=-4K\\sin^2(qa/2)$，即 $\\omega=2\\sqrt{K/M}|\\sin(qa/2)|$。$q$ 与 $q+2\\pi/a$ 给出 $e^{i(q+2\\pi/a)na}=e^{iqna}e^{i2\\pi n}=e^{iqna}$，格点位移完全相同，故色散以 $2\\pi/a$ 为周期，取 $[-\\pi/a,\\pi/a]$ 即可。$q=0$ 时所有原子同相运动，原胞无相对形变，$\\omega=0$，但长波极限群速 $v_g=a\\sqrt{K/M}\\cos0$ 有限（声速）；$q=\\pi/a$ 时相邻原子相位差 $\\pi$，$\\omega_{\\max}=2\\sqrt{K/M}$，$v_g=a\\sqrt{K/M}\\cos(\\pi/2)=0$，为驻波。"
+  },
+  {
+    "id": "physics/solid-state-physics/lattice-vibrations#5",
+    "node": "physics/solid-state-physics/lattice-vibrations",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "在三维晶体中，声子色散具有倒格子周期性 $\\omega(\\mathbf q)=\\omega(\\mathbf q+\\mathbf G)$。请解释：(1) 正常过程（N）与倒逆过程（Umklapp，U）在准动量守恒上的区别；(2) 为什么 N 过程不直接产生热阻，而 U 过程能？(3) $\\mathbf q$ 与 $\\mathbf q+\\mathbf G$ 的等价性在其中起什么作用？",
+    "options": [],
+    "answer": "(1) N 过程：$\\sum\\mathbf q_i=\\sum\\mathbf q_f$（可取模 $\\mathbf G$ 的等价形式）；U 过程：$\\sum\\mathbf q_i=\\sum\\mathbf q_f+\\mathbf G$，$\\mathbf G\\ne0$。(2) N 过程总准动量不变，只重新分配声子，热流不被直接衰减；U 过程把一部分准动量 $\\hbar\\mathbf G$ 交给晶格，声子系统总准动量改变，使漂移分布/热流衰减，直接产生热阻。(3) 由于 $e^{i\\mathbf G\\cdot\\mathbf R}=1$，$\\mathbf q$ 与 $\\mathbf q+\\mathbf G$ 描述同一格点振动，所以“晶体准动量”只在模 $\\mathbf G$ 意义下守恒，U 过程正是在这个等价下仍满足晶格周期性。",
+    "hint": "区分普通动量守恒与晶体准动量守恒（模 $G$）；判断碰撞前后总热流是否改变。",
+    "explanation": "把声子准动量定义为 $\\hbar\\mathbf q$。N 过程中 $\\mathbf q_1+\\mathbf q_2=\\mathbf q_3$（一般多声子形式 $\\sum\\mathbf q_i=\\sum\\mathbf q_f$，等价到模 $\\mathbf G$）；碰撞虽然交换能量和准动量，但总准动量守恒，声子系统宏观漂移（热流）不被直接弛豫，因此 N 过程本身不产生热阻，需要边界、缺陷或 U 过程才能建立有限热导。U 过程中 $\\sum\\mathbf q_i=\\sum\\mathbf q_f+\\mathbf G$（$\\mathbf G\\ne0$），$\\hbar\\mathbf G$ 被晶格吸收，声子总准动量改变，热流衰减。$\\mathbf q$ 与 $\\mathbf q+\\mathbf G$ 等价是因为原子只能位于离散格点 $\\mathbf R$，$e^{i\\mathbf G\\cdot\\mathbf R}=1$，所以声子波矢定义到模 $\\mathbf G$；普通平移动量不具有这种等价关系。真正动量守恒时声子气体可无阻流动；声子热阻来自晶格周期性和非简谐性（U 过程），以及边界/缺陷等。"
+  },
+  {
+    "id": "physics/solid-state-physics/free-electrons#1",
+    "node": "physics/solid-state-physics/free-electrons",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对三维自由电子气（$T=0$、近自由电子近似成立），下列说法正确的是",
+    "options": [
+      "A. 所有电子能量都等于费米能 $E_F$",
+      "B. 每个电子的平均能量为 $\\frac35E_F$，费米面上电子的速率 $v_F=\\hbar k_F/m$",
+      "C. 电子气比热容与经典气体一样等于 $\\frac{3}{2}Nk_B$",
+      "D. 费米能只由温度决定，与电子密度无关"
+    ],
+    "answer": "B",
+    "hint": "$T=0$ 时占据 $k$ 空间半径 $k_F$ 的球；积分 $E\\propto k^2$ 得平均能量；比热只来自费米面附近。",
+    "explanation": "$T=0$ 时电子按泡利原理填满 $k$ 空间费米球，半径 $k_F=(3\\pi^2n)^{1/3}$，费米能 $E_F=\\hbar^2k_F^2/(2m)$，只由数密度决定。动能按态密度 $D(E)\\propto E^{1/2}$ 积分：$\\langle E\\rangle=\\frac{\\int_0^{E_F}E\\cdot E^{1/2}dE}{\\int_0^{E_F}E^{1/2}dE}=\\frac35E_F$。费米速度 $v_F=\\hbar k_F/m$（自由电子抛物线色散）。电子热容在低温为 $C_e=\\frac{\\pi^2}{3}D(E_F)k_B^2T$，室温下通常远小于经典理想气体值 $\\frac32Nk_B$；只有 $E_F$ 附近约 $k_BT$ 的电子能被热激发。二维时 $\\langle E\\rangle=E_F/2$，与三维的 $3/5$ 不同，可借维数检验积分。"
+  },
+  {
+    "id": "physics/solid-state-physics/free-electrons#2",
+    "node": "physics/solid-state-physics/free-electrons",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "金属钠的自由电子数密度 $n=2.65\\times10^{28}\\,\\mathrm{m^{-3}}$。取 $m_e=9.11\\times10^{-31}\\,\\mathrm{kg}$、$\\hbar=1.055\\times10^{-34}\\,\\mathrm{J\\,s}$、$k_B=1.38\\times10^{-23}\\,\\mathrm{J/K}$、$1\\,\\mathrm{eV}=1.602\\times10^{-19}\\,\\mathrm{J}$。由 $k_F=(3\\pi^2n)^{1/3}$ 求 $k_F$、$E_F$、$v_F$ 和 $T_F=E_F/k_B$。",
+    "options": [],
+    "answer": "$k_F\\approx9.22\\times10^9\\,\\mathrm{m^{-1}}$，$E_F\\approx3.24\\,\\mathrm{eV}$，$v_F\\approx1.07\\times10^6\\,\\mathrm{m/s}$，$T_F\\approx3.76\\times10^4\\,\\mathrm{K}$。",
+    "hint": "先算 $3\\pi^2n$ 再开立方；费米能全部转成焦耳后再讨论取值。",
+    "explanation": "$3\\pi^2n=3\\times9.87\\times2.65\\times10^{28}\\approx7.85\\times10^{29}\\,\\mathrm{m^{-3}}$，$k_F\\approx9.22\\times10^9\\,\\mathrm{m^{-1}}$。$E_F=\\frac{\\hbar^2k_F^2}{2m_e}=\\frac{(1.055\\times10^{-34})^2(9.22\\times10^9)^2}{2\\times9.11\\times10^{-31}}\\approx5.19\\times10^{-19}\\,\\mathrm{J}\\approx3.24\\,\\mathrm{eV}$。$v_F=\\hbar k_F/m_e\\approx1.07\\times10^6\\,\\mathrm{m/s}$；$T_F=E_F/k_B\\approx5.19\\times10^{-19}/1.38\\times10^{-23}\\approx3.76\\times10^4\\,\\mathrm{K}$。钠的费米温度远高于室温，说明室温下电子气高度简并，只有费米面附近薄层电子能被热激发，这是电子热容小的根本原因。"
+  },
+  {
+    "id": "physics/solid-state-physics/free-electrons#3",
+    "node": "physics/solid-state-physics/free-electrons",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "金属钠的自由电子数密度 $n=2.65\\times10^{28}\\,\\mathrm{m^{-3}}$，$E_F=3.24\\,\\mathrm{eV}$，温度 $T=300\\,\\mathrm{K}$。取 $k_B=1.38\\times10^{-23}\\,\\mathrm{J/K}$、$1\\,\\mathrm{eV}=1.60\\times10^{-19}\\,\\mathrm{J}$。电子热容 $C_e=\\frac{\\pi^2}{3}D(E_F)k_B^2T$，三维自由电子气 $D(E_F)=\\frac{3n}{2E_F}$（$E_F$ 用焦耳）。(1) 求 $C_e$；(2) 求 $C_e/(nk_B)$，并与声子高温极限约 $3nk_B$ 比较；解释为什么电子热容比经典值小很多。",
+    "options": [],
+    "answer": "$D(E_F)\\approx7.67\\times10^{46}\\,\\mathrm{J^{-1}m^{-3}}$，$C_e\\approx1.44\\times10^4\\,\\mathrm{J\\,m^{-3}K^{-1}}$；$C_e/(nk_B)\\approx0.039$，仅为 $3nk_B$ 的约 $1.3\\%$。原因是 $T/T_F\\approx8.0\\times10^{-3}$，只有费米面附近约 $k_BT$ 的电子能被激发。",
+    "hint": "$D(E_F)=3n/(2E_F)$ 中 $E_F$ 必须换算成焦耳；$T_F=E_F/k_B$，比较 $T/T_F$ 与 $C_e/(3nk_B)$。",
+    "explanation": "$E_F=3.24\\,\\mathrm{eV}=5.184\\times10^{-19}\\,\\mathrm{J}$，$D(E_F)=\\frac{3\\times2.65\\times10^{28}}{2\\times5.184\\times10^{-19}}\\approx7.67\\times10^{46}\\,\\mathrm{J^{-1}m^{-3}}$。$C_e=\\frac{\\pi^2}{3}D(E_F)k_B^2T\\approx\\frac{9.87}{3}\\times7.67\\times10^{46}\\times(1.38\\times10^{-23})^2\\times300\\approx1.44\\times10^4\\,\\mathrm{J\\,m^{-3}K^{-1}}$。$nk_B=2.65\\times10^{28}\\times1.38\\times10^{-23}=3.66\\times10^5\\,\\mathrm{J\\,m^{-3}K^{-1}}$，故 $C_e/(nk_B)\\approx0.039$，相对 $3nk_B$ 约 $1.3\\%$。$T_F=E_F/k_B\\approx3.76\\times10^4\\,\\mathrm{K}$，$T/T_F\\approx8.0\\times10^{-3}$。只有费米面上下约 $k_BT$ 范围内的电子能热激发（泡利阻塞），激发电子数约 $n\\,k_BT/E_F$，所以电子热容被压低约 $T/T_F$ 倍；正常金属低温总热容为 $C=\\gamma T+\\beta T^3$，电子项线性、声子项三次方。"
+  },
+  {
+    "id": "physics/solid-state-physics/free-electrons#4",
+    "node": "physics/solid-state-physics/free-electrons",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "考虑体积 $V$ 的三维自由电子气，$T=0$，电子数密度 $n=N/V$。取周期边界条件，态按波矢 $\\mathbf k$ 标记，每个允许 $\\mathbf k$ 可容纳自旋相反的两个电子。请：(1) 说明 $\\mathbf k$ 空间中的态密度（单位体积、单位 $\\mathbf k$ 体积）为何是 $2/(2\\pi)^3$；(2) 证明 $k_F=(3\\pi^2n)^{1/3}$，并写出 $E_F$ 与 $n$ 的关系。",
+    "options": [],
+    "answer": "(1) 周期边界条件要求 $k_iL=2\\pi n_i$，每个 $\\mathbf k$ 态在 $k$ 空间占据体积 $(2\\pi)^3/V$，计入两个自旋态后态密度为 $2/(2\\pi)^3$（单位体积）。(2) $N=2\\frac{V}{(2\\pi)^3}\\cdot\\frac{4\\pi}{3}k_F^3=\\frac{V}{3\\pi^2}k_F^3$，故 $k_F=(3\\pi^2n)^{1/3}$；$E_F=\\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}$。",
+    "hint": "$k$ 空间每个允许点的体积为 $(2\\pi/L)^3$；$T=0$ 时占据球体积 $4\\pi k_F^3/3$，电子数等于球内允许态数乘 2。",
+    "explanation": "周期边界条件 $\\psi(\\mathbf r+L\\hat x)=\\psi(\\mathbf r)$ 给出 $e^{ik_xL}=1$，$k_x=2\\pi n_x/L$（$n_x\\in\\mathbb Z$），同理 $k_y,k_z$。每个 $\\mathbf k$ 点占据 $k$ 空间体积 $(2\\pi/L)^3=(2\\pi)^3/V$，故单位体积内有 $V/(2\\pi)^3$ 个允许 $\\mathbf k$ 点；每个空间轨道可放两个自旋相反的电子，电子态数为 $2V/(2\\pi)^3$ 每单位 $k$ 空间体积。$T=0$ 时费米球体积 $4\\pi k_F^3/3$，所以 $N=2\\frac{V}{(2\\pi)^3}\\frac{4\\pi k_F^3}{3}=\\frac{V}{3\\pi^2}k_F^3$，除以 $V$ 得 $n=k_F^3/(3\\pi^2)$。于是 $k_F=(3\\pi^2n)^{1/3}$，$E_F=\\hbar^2k_F^2/(2m)=\\frac{\\hbar^2}{2m}(3\\pi^2n)^{2/3}$。"
+  },
+  {
+    "id": "physics/solid-state-physics/free-electrons#5",
+    "node": "physics/solid-state-physics/free-electrons",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "自由电子气模型（Sommerfeld 模型）成功解释了金属的哪些性质？它在解释绝缘体、某些金属的正霍尔系数及铁磁有序时遇到什么困难？分别需要引入什么物理机制？",
+    "options": [],
+    "answer": "成功：金属的电子输运与热导（Wiedemann–Franz 定律的量级）、电子热容线性 $T$ 项、Pauli 顺磁、碱金属霍尔系数约 $-1/(ne)$、电子气的抗磁性等。困难：不能解释绝缘体/半导体（需能带论与带隙、满带/空带）；不能解释 Be、Cd、Zn 等二价金属的正霍尔系数（需能带结构、费米面几何、多带/空穴输运）；不能解释铁磁有序（需交换相互作用，如 Hubbard 模型/巡游电子磁性）；也不能解释有效质量增强等强关联效应。",
+    "hint": "从金属输运、热容、磁化率、霍尔效应四类实验出发；绝缘和磁性都要引入相互作用/能带结构，而不只是“电子气”。",
+    "explanation": "Sommerfeld 自由电子气把电子看作无相互作用的费米气体，能解释：电导和热导的电子输运（Wiedemann–Franz 定律中 Lorenz 数在适用金属中近似成立）、电子热容的线性 $T$ 项、Pauli 顺磁（居里项被 $T_F$ 大幅压低）、碱金属的负霍尔系数和电子气抗磁性等。它不能解释：绝缘体和半导体没有自由导电电子（需周期势、能带和带隙、满带/空带）；部分二价金属（如 Be、Cd、Zn）具有正霍尔系数（自由电子气总给负号，需能带结构、费米面几何与多带/空穴型输运；Mg 的正霍尔系数通常也与能带重叠/费米面有关）；铁磁有序（自由电子气无自旋交换作用，需交换相互作用，例如 Hubbard 模型或巡游电子磁性理论）；某些金属的有效质量增强和重费米子行为（需强关联/准粒子概念）。"
+  },
+  {
+    "id": "physics/solid-state-physics/band-theory#1",
+    "node": "physics/solid-state-physics/band-theory",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "布洛赫定理指出，在周期势 $V(\\mathbf r+\\mathbf R)=V(\\mathbf r)$ 中，单电子哈密顿量的本征态可取为布洛赫波。关于布洛赫波，下列说法正确的是",
+    "options": [
+      "A. $|\\psi_{\\mathbf k}(\\mathbf r)|^2$ 在空间周期性变化，所以在每个原胞内费米电子出现的概率不同，且随 $\\mathbf k$ 改变",
+      "B. $\\psi_{\\mathbf k}(\\mathbf r)=e^{i\\mathbf k\\cdot\\mathbf r}u_{\\mathbf k}(\\mathbf r)$，其中 $u_{\\mathbf k}$ 与晶格同周期；$|\\psi_{\\mathbf k}(\\mathbf r)|^2=|u_{\\mathbf k}(\\mathbf r)|^2$ 具有晶格周期性",
+      "C. 周期势中的电子本征态一定是平面波 $e^{i\\mathbf k\\cdot\\mathbf r}$",
+      "D. 布里渊区边界处能量一定连续，能隙只会因杂质产生"
+    ],
+    "answer": "B",
+    "hint": "布洛赫波是平面波与周期调制的乘积；概率密度周期性与能隙来源要分清。",
+    "explanation": "布洛赫定理：$\\psi_{\\mathbf k}(\\mathbf r+\\mathbf R)=e^{i\\mathbf k\\cdot\\mathbf R}\\psi_{\\mathbf k}(\\mathbf r)$。可写成平面波乘周期函数 $u_{\\mathbf k}(\\mathbf r)$，$u_{\\mathbf k}(\\mathbf r+\\mathbf R)=u_{\\mathbf k}(\\mathbf r)$。因此 $|\\psi_{\\mathbf k}|^2=|u_{\\mathbf k}|^2$ 与晶格同周期，每个原胞中概率分布相同，但 $u$ 的具体形式依赖 $\\mathbf k$，不同 $\\mathbf k$ 态不同。自由电子只是 $V=0$ 的特例，此时 $u$ 为常数；周期势在布里渊区边界会使自由电子能级简并解除并打开能隙，能隙由周期势 Fourier 分量决定，不是只能由杂质产生。"
+  },
+  {
+    "id": "physics/solid-state-physics/band-theory#2",
+    "node": "physics/solid-state-physics/band-theory",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一维近自由电子模型，$V(x)=2V_G\\cos(Gx)$，$G=2\\pi/a$，$a=3.0\\,\\mathrm{\\AA}$，$V_G=1.0\\,\\mathrm{eV}$。忽略其他 Fourier 分量，在布里渊区边界 $k=G/2$ 处简并的自由电子态能量为 $E^{(0)}=\\hbar^2(G/2)^2/(2m)$。取 $\\hbar^2/(2m_e)\\approx3.81\\,\\mathrm{eV\\cdot\\AA^2}$。(1) 求 $E^{(0)}$ 与边界能隙 $\\Delta$；(2) 写出边界上下两支能量；(3) 为什么 $V_G$ 会在边界打开能隙？",
+    "options": [],
+    "answer": "$E^{(0)}=\\frac{\\hbar^2}{2m_e}(\\pi/a)^2\\approx4.18\\,\\mathrm{eV}$，$\\Delta=2|V_G|=2.0\\,\\mathrm{eV}$；上下两支能量 $E_\\pm\\approx E^{(0)}\\pm|V_G|$，即约 $3.18\\,\\mathrm{eV}$ 与 $5.18\\,\\mathrm{eV}$。能隙来自周期势把 $k=\\pi/a$ 与 $k-G=-\\pi/a$ 的简并自由电子平面波耦合起来。",
+    "hint": "在 $k=\\pi/a$ 时自由电子 $k$ 与 $k-G$ 能量相同；周期势的 Fourier 分量耦合二者，形成 $2\\times2$ 矩阵，本征值 $E^{(0)}\\pm|V_G|$。",
+    "explanation": "$k=G/2=\\pi/a$，$E^{(0)}=\\frac{\\hbar^2}{2m}\\frac{\\pi^2}{a^2}\\approx\\frac{3.81}{9}\\pi^2\\approx4.18\\,\\mathrm{eV}$。自由电子在边界有 $k=\\pi/a$ 和 $k-G=-\\pi/a$ 两个简并态，周期势矩阵元 $\\langle k|V|k-G\\rangle=V_G$（相位约定不同可能差一个相位），简并微扰矩阵 $\\begin{pmatrix}E^{(0)}&V_G\\\\V_G^*&E^{(0)}\\end{pmatrix}$ 的本征值为 $E_\\pm=E^{(0)}\\pm|V_G|$，故能隙 $\\Delta=2|V_G|=2.0\\,\\mathrm{eV}$，上下支分别约 $5.18\\,\\mathrm{eV}$、$3.18\\,\\mathrm{eV}$。能隙来自周期势对 $k$ 与 $k-G$ 简并态的耦合（Bragg 反射）：边界处形成驻波，电子概率密度分别集中在势能低处和高处，两种驻波能量分裂，形成能隙。在倒空间看，$\\mathbf k$ 与 $\\mathbf k-\\mathbf G$ 简并，相互作用打开反交叉；能隙大小由该 Fourier 分量决定。"
+  },
+  {
+    "id": "physics/solid-state-physics/band-theory#3",
+    "node": "physics/solid-state-physics/band-theory",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "紧束缚近似下一维单原子链的能带为 $E(k)=-2t\\cos(ka)$（$t>0$，取原子在位能零点），$a=3.0\\,\\mathrm{\\AA}$，$t=1.0\\,\\mathrm{eV}$。求：(1) 能带宽度 $W$ 与带顶、带底能量；(2) 带底附近的电子有效质量 $m^*$；(3) 比较 $m^*$ 与自由电子质量 $m_e$，并说明紧束缚近似的适用条件。",
+    "options": [],
+    "answer": "$E_{\\min}=-2t=-2.0\\,\\mathrm{eV}$（$k=0$），$E_{\\max}=2t=2.0\\,\\mathrm{eV}$（$k=\\pm\\pi/a$），$W=4t=4.0\\,\\mathrm{eV}$；带底 $E\\approx-2t+ta^2k^2$，$m^*=\\hbar^2/(2ta^2)\\approx0.423m_e$；紧束缚近似适用于原子波函数交叠小、势垒高、能带较窄的情形。",
+    "hint": "带底用 $\\cos(ka)\\approx1-(ka)^2/2$ 展开；有效质量 $m^*=\\hbar^2/(d^2E/dk^2)$，注意 $\\hbar^2/(2m_e)=3.81\\,\\mathrm{eV\\cdot\\AA^2}$ 的因子 2。",
+    "explanation": "$E(k)=-2t\\cos ka$，在 $k=0$ 最小，$E_{\\min}=-2t=-2.0\\,\\mathrm{eV}$；在 $k=\\pm\\pi/a$ 最大，$E_{\\max}=2t=2.0\\,\\mathrm{eV}$，带宽 $W=E_{\\max}-E_{\\min}=4t=4.0\\,\\mathrm{eV}$。带底展开 $\\cos ka\\approx1-k^2a^2/2$，$E\\approx-2t+ta^2k^2$，$d^2E/dk^2|_{0}=2ta^2$，故 $m^*=\\hbar^2/(2ta^2)$。以 $\\hbar^2/(2m_e)=3.81\\,\\mathrm{eV\\cdot\\AA^2}$ 代入：$m^*/m_e=[\\hbar^2/(2m_e)]/(ta^2)=3.81/(1.0\\times9.0)\\approx0.423$。注意不是 $3.81/(2ta^2)$，因为 $3.81\\,\\mathrm{eV\\cdot\\AA^2}$ 已经等于 $\\hbar^2/(2m_e)$ 而非 $\\hbar^2$。紧束缚近似在原子间波函数交叠小、势垒高、带宽较窄时成立；$t$ 越大带宽越宽、$m^*$ 越小，电子越离域。"
+  },
+  {
+    "id": "physics/solid-state-physics/band-theory#4",
+    "node": "physics/solid-state-physics/band-theory",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设一维晶体势 $V(x)=V(x+a)$，单电子哈密顿量 $\\hat H=-\\frac{\\hbar^2}{2m}\\frac{d^2}{dx^2}+V(x)$。定义平移算符 $\\hat T_a\\psi(x)=\\psi(x+a)$。(1) 证明 $[\\hat H,\\hat T_a]=0$，故 $\\hat H$ 与 $\\hat T_a$ 有共同本征态。(2) 由此证明共同本征函数满足布洛赫条件 $\\psi(x+a)=e^{ika}\\psi(x)$。(3) 说明 $k$ 的取值为何可以限制在第一布里渊区。",
+    "options": [],
+    "answer": "(1) 平移势能不变，动能对平移不变，故 $\\hat T_a\\hat H\\psi(x)=\\hat H\\psi(x+a)=\\hat H\\hat T_a\\psi(x)$，对任意波函数成立，$[\\hat H,\\hat T_a]=0$。(2) 设共同本征态：$\\hat H\\psi=E\\psi$，$\\hat T_a\\psi=\\lambda\\psi$；平移保概率范数，故 $|\\lambda|=1$，可写 $\\lambda=e^{ika}$，即 $\\psi(x+a)=e^{ika}\\psi(x)$。(3) $k$ 与 $k+2\\pi/a$ 给出同一个 $\\lambda$，且波函数只差相位，故 $k$ 只需取在第一布里渊区（如 $[-\\pi/a,\\pi/a]$）。",
+    "hint": "$\\hat T_a$ 与 $\\hat H$ 对易是因为周期势；$\\hat T_a$ 是幺正（保内积）算符，本征值模为 1；$k$ 与 $k+2\\pi/a$ 对应同一本征值。",
+    "explanation": "(1) 对任意 $\\psi$，$\\hat T_a\\hat H\\psi(x)=(\\hat H\\psi)(x+a)=-\\frac{\\hbar^2}{2m}\\psi''(x+a)+V(x+a)\\psi(x+a)=-\\frac{\\hbar^2}{2m}\\psi''(x+a)+V(x)\\psi(x+a)$，而 $\\hat H\\hat T_a\\psi(x)=-\\frac{\\hbar^2}{2m}\\psi''(x+a)+V(x)\\psi(x+a)$，两者相等，故 $[\\hat H,\\hat T_a]=0$。(2) 对易的可观测量可在本征子空间中同时对角化，取共同本征态 $\\hat T_a\\psi=\\lambda\\psi$。平移是幺正变换，保内积，而 $\\hat T_a$ 的本征值模为 1（概率密度平移后不变），可设 $\\lambda=e^{ika}$，$k$ 实数，即 $\\psi(x+a)=e^{ika}\\psi(x)$。(3) $\\lambda(k+2\\pi/a)=e^{i(k+2\\pi/a)a}=e^{ika}e^{i2\\pi}=\\lambda(k)$，所有有物理意义的量只依赖模 $G=2\\pi/a$ 的 $k$；不同的代表可以通过重新定义 $u_k$ 或规范得到，故取 $[-\\pi/a,\\pi/a]$ 第一布里渊区。这里的 $k$ 是晶格周期性的准动量，不是普通自由粒子动量；在边界处还需结合时间反演等对称性理解。"
+  },
+  {
+    "id": "physics/solid-state-physics/band-theory#5",
+    "node": "physics/solid-state-physics/band-theory",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "用能带论解释下列现象：(1) 为什么碱金属（如 Na，每个原子 1 个价电子）是良导体，而每个原胞含 2 个电子的碱土金属 Mg 仍导电，但金刚石（每个原胞 8 个价电子）是绝缘体？(2) NiO 在能带论下按电子计数应是什么？实际却绝缘且反铁磁，为什么？",
+    "options": [],
+    "answer": "(1) Na 的 3s 带半满（1 个电子/原子），Fermi 能处有大量空态，电场可加速电子，故良导体。Mg 每个原胞 2 个价电子，但 3s 与 3p 带在能量上重叠；电子部分填充重叠后的能带，仍有 Fermi 面，故导电（能带论下二价金属导电是能带重叠，而非“每原胞偶数电子一定绝缘”）。金刚石的价带被 8 个价电子填满，导带空，带隙较大，故绝缘。(2) 能带论按电子计数会把 NiO 归为 3d 能带部分填充的金属（例如 Ni2+ 的 3d8），但实际 NiO 是反铁磁绝缘体，需考虑强电子关联：3d 电子局域、库仑排斥大（Hubbard U 大于带宽），形成 Mott–Hubbard 绝缘体；反铁磁来自超交换。",
+    "hint": "先看能带填充和是否有带隙；Mg 要注意 3s/3p 带重叠；NiO 要注意能带论假设独立电子，3d 强关联导致 Mott 绝缘。",
+    "explanation": "(1) 每个原胞电子数不能直接决定金属/绝缘体，还要看能带是否重叠、是否部分填充。Na 的 3s 带只有 1 个电子，半满，Fermi 面存在，所以良导体；Mg 每原胞 2 个价电子，若只有 3s 带应满带，但 3s 与 3p 带重叠，2 个电子只填满较低的重叠能带部分，仍留有空态，故 Mg 是导体；金刚石每个原胞 8 个价电子正好填满价带，导带底部能量更高，有较大带隙，故为绝缘体（本征半导体）。(2) 独立电子能带论把 NiO 的 Ni2+ 3d8 看作部分填充的 3d 带，会预测金属性；实际 NiO 是反铁磁绝缘体。原因是 3d 电子局域、在位库仑排斥 U 很大（$U\\gg W$），电子不能当作独立粒子；强关联使 3d 带分裂为下、上 Hubbard 带，之间打开 Mott 隙，基态为反铁磁 Mott 绝缘体（电荷转移效应也可能参与）。这超出简单能带论，需要 Hubbard 模型等强关联处理。"
+  },
+  {
+    "id": "physics/solid-state-physics/semiconductors#1",
+    "node": "physics/solid-state-physics/semiconductors",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于本征/非简并 n 型半导体中载流子统计，下列说法正确的是",
+    "options": [
+      "A. 本征半导体 $n_0=p_0=n_i$，$np=n_i^2$ 仅在本征情形成立",
+      "B. 非简并 n 型半导体中，施主提供电子使 $n_0>p_0$；$n_0p_0=n_i^2$ 在热平衡下仍成立，饱和电离时电中性条件为 $n_0=p_0+N_D^+$",
+      "C. n 型半导体的费米能一定高于导带底",
+      "D. 温度升高时，掺杂半导体的载流子浓度一定线性增大"
+    ],
+    "answer": "B",
+    "hint": "质量作用律来自 $n_i^2$，在非简并热平衡下对掺杂半导体也成立；再看电中性与费米能位置。",
+    "explanation": "本征半导体 $n_0=p_0=n_i$，$n_0p_0=n_i^2$；对非简并 n 型，热平衡时同样有 $n_0p_0=n_i^2$，只是 $n_0\\approx N_D^+$（饱和电离时）远大于 $p_0$。电中性条件为 $n_0=p_0+N_D^+$（若还有受主则加 $N_A^-$ 项），电离施主带正电、导带电子带负电，需平衡。非简并 n 型中 $E_F$ 通常向导带移动但仍在带隙内，不一定超过 $E_c$；若 $E_F$ 进入导带（简并），玻尔兹曼近似失效，要用费米–狄拉克分布。$n_i(T)\\propto T^{3/2}e^{-E_g/(2k_BT)}$，随温度强烈变化，并非线性。"
+  },
+  {
+    "id": "physics/solid-state-physics/semiconductors#2",
+    "node": "physics/solid-state-physics/semiconductors",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "Si 在 $T=300\\,\\mathrm{K}$ 时 $n_i=1.0\\times10^{10}\\,\\mathrm{cm^{-3}}$，施主浓度 $N_D=1.0\\times10^{15}\\,\\mathrm{cm^{-3}}$，完全电离且非简并。忽略本征激发对多子的影响，求 $n_0$、$p_0$、$E_F-E_i$。取 $k_BT=0.0259\\,\\mathrm{eV}$。",
+    "options": [],
+    "answer": "$n_0\\approx1.0\\times10^{15}\\,\\mathrm{cm^{-3}}$，$p_0=n_i^2/n_0=1.0\\times10^5\\,\\mathrm{cm^{-3}}$，$E_F-E_i=k_BT\\ln(n_0/n_i)\\approx0.298\\,\\mathrm{eV}$（$E_F$ 在 $E_i$ 上方约 $0.30\\,\\mathrm{eV}$）。",
+    "hint": "完全电离 n 型多子 $n_0\\approx N_D$；用质量作用律求少子；非简并时 $n_0=n_ie^{(E_F-E_i)/k_BT}$。",
+    "explanation": "施主全部电离而 $N_D\\gg n_i$，故 $n_0\\approx N_D=1.0\\times10^{15}\\,\\mathrm{cm^{-3}}$，$p_0=n_i^2/n_0=(1.0\\times10^{10})^2/(1.0\\times10^{15})=1.0\\times10^5\\,\\mathrm{cm^{-3}}$。由 $n_0=n_i e^{(E_F-E_i)/k_BT}$，$E_F-E_i=0.0259\\ln(10^{15}/10^{10})=0.0259\\times5\\ln10\\approx0.0259\\times11.513\\approx0.298\\,\\mathrm{eV}$。这里 $E_i$ 为本征费米能；$E_F$ 在 $E_i$ 上方约 $0.30\\,\\mathrm{eV}$，若 Si 的 $E_g\\approx1.12\\,\\mathrm{eV}$ 则 $E_F$ 仍在带隙内，非简并假设成立。$p_0$ 比 $n_0$ 小 10 个数量级。"
+  },
+  {
+    "id": "physics/solid-state-physics/semiconductors#3",
+    "node": "physics/solid-state-physics/semiconductors",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Si 突变 pn 结，$T=300\\,\\mathrm{K}$，$N_A=1.0\\times10^{16}\\,\\mathrm{cm^{-3}}$，$N_D=1.0\\times10^{15}\\,\\mathrm{cm^{-3}}$，$n_i=1.0\\times10^{10}\\,\\mathrm{cm^{-3}}$，$\\varepsilon_r=11.7$，$k_BT=0.0259\\,\\mathrm{eV}$，$\\varepsilon_0=8.85\\times10^{-12}\\,\\mathrm{F/m}$。忽略耗尽区载流子，认为杂质完全电离。(1) 求内建电势 $V_{bi}$；(2) 求耗尽区宽度 $W$ 及 n 区、p 区一侧宽度 $x_n$、$x_p$；(3) 求最大电场强度。",
+    "options": [],
+    "answer": "$V_{bi}=k_BT\\ln\\frac{N_AN_D}{n_i^2}\\approx0.656\\,\\mathrm{V}$；$W=\\sqrt{\\frac{2\\varepsilon V_{bi}}{e}(\\frac1{N_A}+\\frac1{N_D})}\\approx0.966\\,\\mu\\mathrm{m}$，$x_n=\\frac{N_A}{N_A+N_D}W\\approx0.879\\,\\mu\\mathrm{m}$，$x_p\\approx0.0879\\,\\mu\\mathrm{m}$；$E_{\\max}=\\frac{2V_{bi}}{W}\\approx1.36\\times10^6\\,\\mathrm{V/m}$。",
+    "hint": "先算出 $V_{bi}$；耗尽区宽度 $W=\\sqrt{\\frac{2\\varepsilon V_{bi}}{e}(\\frac1{N_A}+\\frac1{N_D})}$，注意 $N_A,N_D$ 换成 $\\mathrm{m^{-3}}$；耗尽区主要在轻掺杂 n 侧。",
+    "explanation": "$V_{bi}=0.0259\\ln(10^{16}\\cdot10^{15}/10^{20})=0.0259\\ln10^{11}\\approx0.656\\,\\mathrm{V}$。$\\varepsilon=11.7\\times8.85\\times10^{-12}=1.035\\times10^{-10}\\,\\mathrm{F/m}$，$N_A=1.0\\times10^{22}\\,\\mathrm{m^{-3}}$，$N_D=1.0\\times10^{21}\\,\\mathrm{m^{-3}}$。$W=\\sqrt{\\frac{2\\varepsilon V_{bi}}{e}(\\frac1{N_A}+\\frac1{N_D})}=\\sqrt{\\frac{2\\times1.035\\times10^{-10}\\times0.656}{1.602\\times10^{-19}}(1.0\\times10^{-22}+1.0\\times10^{-21})}\\approx9.66\\times10^{-7}\\,\\mathrm{m}=0.966\\,\\mu\\mathrm{m}$。电中性要求耗尽电荷相等：$N_Ax_p=N_Dx_n$，且 $x_n+x_p=W$，故 $x_n=\\frac{N_A}{N_A+N_D}W\\approx0.879\\,\\mu\\mathrm{m}$（轻掺杂 n 侧更宽），$x_p\\approx8.79\\times10^{-2}\\,\\mu\\mathrm{m}$。耗尽区电场为三角形，$E_{\\max}=2V_{bi}/W\\approx1.36\\times10^6\\,\\mathrm{V/m}$。"
+  },
+  {
+    "id": "physics/solid-state-physics/semiconductors#4",
+    "node": "physics/solid-state-physics/semiconductors",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对非简并半导体，证明热平衡下的质量作用律 $n_0p_0=n_i^2$，并说明：掺入施主后 $n_0$ 增大，为什么 $p_0$ 反而减小？写出电中性条件，并解释补偿半导体的情形。",
+    "options": [],
+    "answer": "由 $n_0=N_c e^{-(E_c-E_F)/k_BT}$、$p_0=N_v e^{-(E_F-E_v)/k_BT}$，相乘得 $n_0p_0=N_cN_v e^{-E_g/k_BT}$，与 $E_F$ 无关；本征时 $n_0=p_0=n_i$，故 $n_0p_0=n_i^2$。n 型中 $n_0$ 增大使 $p_0=n_i^2/n_0$ 减小；这是热平衡下费米能上移、产生-复合平衡的结果，不是电子“消灭”了空穴。电中性：$n_0+N_A^-=p_0+N_D^+$（完全电离且无其他带电中心时）。补偿时净载流子浓度由 $|N_D-N_A|$ 决定；当 $N_D\\approx N_A$ 时材料接近本征，$n_0,p_0\\approx n_i$，但补偿会降低迁移率。",
+    "hint": "把 $n_0$、$p_0$ 的玻尔兹曼表达式相乘，指数中的 $E_F$ 抵消；再用电中性方程求 $E_F$ 如何移动。",
+    "explanation": "非简并时导带电子浓度 $n_0=N_c e^{-(E_c-E_F)/(k_BT)}$、价带空穴浓度 $p_0=N_v e^{-(E_F-E_v)/(k_BT)}$，其中 $N_{c,v}\\propto T^{3/2}$。两式相乘：$n_0p_0=N_cN_v e^{-(E_c-E_v)/(k_BT)}=N_cN_v e^{-E_g/(k_BT)}$，只由温度、带隙和有效态密度决定，与 $E_F$ 无关。本征时 $n_0=p_0=n_i$，故同温下 $n_0p_0=n_i^2$，这是热平衡关系；有额外产生-复合机制时 $np\\ne n_i^2$，不属热平衡。掺施主后 $E_F$ 向导带移动，$n_0$ 指数增大，$p_0$ 指数减小，二者乘积保持不变。电中性条件为 $n_0+N_A^-=p_0+N_D^+$（全部电离时）；补偿半导体中 $N_D$ 提供的部分电子落入 $N_A$ 受主空位，净有效掺杂为 $|N_D-N_A|$，完全补偿 $N_D=N_A$ 时载流子回到本征水平（忽略迁移率差异）。"
+  },
+  {
+    "id": "physics/solid-state-physics/semiconductors#5",
+    "node": "physics/solid-state-physics/semiconductors",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "GaAs 是直接带隙半导体，Si 是间接带隙。请解释：(1) 直接/间接带隙在 $E$–$k$ 图上的区别，以及对发光器件的影响；(2) 为什么硅是微电子与太阳电池的主力材料，而 GaAs 常用于发光二极管和激光器？(3) 直接带隙半导体中，带边电子与空穴复合时为什么发光波长由带隙决定，实际谱线却有一定宽度？(4) 光电探测器的截止波长由什么决定？",
+    "options": [],
+    "answer": "(1) 直接带隙：导带底 CBM 与价带顶 VBM 在同一 $\\mathbf k$ 点（通常 $\\Gamma$），电子可与空穴直接复合、通过发射光子守恒动量，辐射效率高；间接带隙：CBM 与 VBM 不在同一 $\\mathbf k$，复合需声子协助满足动量守恒，属二阶过程、概率低，发光效率低。(2) Si 资源丰富、成本低，工艺成熟、SiO2/Si 界面优良、热导与机械性能好，适用于大规模逻辑、存储和太阳电池；但间接带隙使其难以做高效发光器件。GaAs 直接带隙、发光效率高，且电子迁移率高、可与其他 III–V 材料形成异质结/量子阱，故适合 LED、激光器和高速射频器件（成本高、工艺复杂）。(3) 带边复合释放能量近似 $E_g$，故 $\\lambda\\approx hc/E_g$；但载流子有动能分布、带尾态、杂质/激子等使跃迁能量展宽，加上仪器分辨率与声子展宽，发光峰有一定谱宽。(4) 光电探测器的本征吸收截止波长由 $\\lambda_c\\approx hc/E_g$（或光电发射阈值）决定，入射光子能量小于 $E_g$ 时不能带间吸收；间接带隙材料在带边吸收较弱，需较厚吸收层，但阈值仍由带隙决定。",
+    "hint": "从 $E$–$k$ 图中导带底和价带顶的动量是否相同出发；发光既要能量守恒也要准动量守恒；LED 与微电子的取舍还涉及材料成本、工艺和间接带隙；探测器截止看带隙阈值。",
+    "explanation": "(1) 直接带隙材料（如 GaAs）的导带最低点与价带最高点位于同一 $\\mathbf k$，电子可直接跃迁到空穴态，矩阵元大；放出的能量约 $E_g$，所以发光强，适合 LED/激光器。间接带隙材料（如 Si、Ge）的 CBM 和 VBM 不在同一 $\\mathbf k$，纯光子过程难以守恒晶格准动量，需要声子参与，跃迁概率小，发光很弱。(2) 硅的优势在资源、成本、成熟 CMOS 工艺、优良的氧化层界面、热稳定性和大面积制造能力，太阳电池和集成电路大规模使用硅；但间接带隙限制了其在发光器件的效率。GaAs 直接带隙、电子迁移率高，且可外延生长 AlGaAs/GaAs 异质结构实现光限制和载流子限制，因此用于 LED、半导体激光器、高频光电子器件；其缺点是衬底成本、工艺、毒性等问题。(3) 带边复合的能量约等于 $E_g$，$\\lambda=hc/E_g$；但载流子有热能分布，导带/价带不是单能级，复合还可经带尾、杂质、激子态等，发射光子能量有分布；声子散射、温度展宽与仪器响应函数进一步展宽谱线（因此给的是发光峰波长或中心波长）。(4) 本征光电探测器的长波截止条件为光子能量 $h\\nu\\ge E_g$，即 $\\lambda\\le\\lambda_c=hc/E_g$（按带隙阈值；实际还要考虑吸收系数、厚度和器件结构）。间接带隙材料的带边吸收系数较小，达到足够量子效率需要更厚吸收层，但截止波长仍由 $E_g$ 量级决定。"
+  },
+  {
+    "id": "physics/solid-state-physics/magnetism-superconductivity#1",
+    "node": "physics/solid-state-physics/magnetism-superconductivity",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于超导体的迈斯纳效应与理想导体模型，下列说法正确的是",
+    "options": [
+      "A. 对理想导体和超导体，先加磁场再降温到低温，内部磁感应强度都会变为零",
+      "B. 对处于迈斯纳态的超导体，$T<T_c$ 时内部 $B=0$，零场冷却和场冷均如此（场冷时表面有屏蔽电流）；理想导体只保证内部磁通不随时间改变，场冷时内部磁通会被冻结",
+      "C. 迈斯纳效应只是零电阻的必然结果，与 $B=0$ 没有独立联系",
+      "D. 超导体内部 $B=0$，因此不能有电流；零电阻只是一种理想化说法"
+    ],
+    "answer": "B",
+    "hint": "区分 $\\mathbf B=0$ 与 $\\dot{\\mathbf B}=0$：理想导体由 $\\rho=0$、$\\partial B/\\partial t=0$ 描述，超导体还要求迈斯纳态。",
+    "explanation": "理想导体（只设电阻为零）由 Maxwell 方程 $\\partial\\mathbf B/\\partial t=0$ 得内部磁通冻结：先加场再降温时，内部原有的 $\\mathbf B$ 不会自动排出；撤去外场后也可保留磁通（取决于冷却历史）。超导体除零电阻外还满足迈斯纳效应：在弱场/第一类超导体的迈斯纳态中，无论零场冷却还是场冷，$T<T_c$ 时内部 $\\mathbf B=0$（外场低于临界场；第二类进入混合态时磁通以涡旋形式穿透）。场冷时样品外层建立屏蔽电流以抵消内部磁通，且这一状态不是仅由感应历史决定。超导体表面薄层（伦敦穿透深度）内可以有电流和磁场；输运电流沿表面层流动，所以“内部 $B=0$”不等于不能导电。"
+  },
+  {
+    "id": "physics/solid-state-physics/magnetism-superconductivity#2",
+    "node": "physics/solid-state-physics/magnetism-superconductivity",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某局域磁矩固体每单位体积含 $n=1.0\\times10^{28}$ 个局域磁矩，每个磁矩自旋 $S=1/2$、$g=2$，温度 $T=300\\,\\mathrm{K}$，处于弱场高温极限（$g\\mu_BB\\ll k_BT$）。居里定律给出磁化率 $\\chi=\\frac{\\mu_0 n g^2\\mu_B^2 S(S+1)}{3k_BT}$。取 $\\mu_0=4\\pi\\times10^{-7}\\,\\mathrm{N/A^2}$、$\\mu_B=9.27\\times10^{-24}\\,\\mathrm{J/T}$、$k_B=1.38\\times10^{-23}\\,\\mathrm{J/K}$，求 $\\chi$，并与典型金属的 Pauli 顺磁磁化率（约 $10^{-5}$ 量级）比较。",
+    "options": [],
+    "answer": "$\\chi\\approx2.61\\times10^{-4}$（SI 无量纲），比典型 Pauli 顺磁约 $10^{-5}$ 大一个数量级；居里磁化率 $\\chi\\propto1/T$，居里常数 $C=\\mu_0 n g^2\\mu_B^2 S(S+1)/(3k_B)$。",
+    "hint": "直接代入公式，注意 SI 中的 $\\mu_0$；$\\chi$ 无量纲；比较时看 $T$ 依赖和数量级。",
+    "explanation": "$g^2S(S+1)=4\\times\\frac12\\times\\frac32=3$。$\\chi=\\frac{(4\\pi\\times10^{-7})(1.0\\times10^{28})\\times3\\times(9.27\\times10^{-24})^2}{3\\times1.38\\times10^{-23}\\times300}\\approx2.61\\times10^{-4}$。分子约为 $3.24\\times10^{-24}$，分母约为 $1.24\\times10^{-20}$。这是局域磁矩的居里型顺磁，高温下 $\\chi\\propto1/T$；典型金属的 Pauli 顺磁来自传导电子，约为 $10^{-5}$ 量级且随温度变化很弱。因此局域磁矩固体在室温附近的磁化率可比 Pauli 项大得多，不能忽略局域磁矩的贡献。若考虑磁矩间相互作用，居里定律推广为居里–外斯定律 $\\chi=C/(T-\\theta)$（$\\theta$ 可正可负；铁磁体在高温顺磁区 $\\theta>0$）。"
+  },
+  {
+    "id": "physics/solid-state-physics/magnetism-superconductivity#3",
+    "node": "physics/solid-state-physics/magnetism-superconductivity",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用 London 方程 $\\nabla^2\\mathbf B=\\mathbf B/\\lambda_L^2$ 处理超导体与真空的半无限平面界面（$x>0$ 为超导体），边界上 $B_z(0)=B_0$，且 $B_z(\\infty)=0$。求 $\\lambda_L$ 的定义及 $B_z(x)$；若超导电子数密度 $n_s=1.0\\times10^{28}\\,\\mathrm{m^{-3}}$、$m=m_e$、$q=e$，求 $\\lambda_L$（取 $m_e=9.11\\times10^{-31}\\,\\mathrm{kg}$、$e=1.60\\times10^{-19}\\,\\mathrm{C}$、$\\mu_0=4\\pi\\times10^{-7}\\,\\mathrm{N/A^2}$），并说明磁场穿透深度与超导薄膜厚度的关系。",
+    "options": [],
+    "answer": "$\\lambda_L=\\sqrt{m/(\\mu_0 n_s q^2)}$；$B_z(x)=B_0e^{-x/\\lambda_L}$。代入得 $\\lambda_L\\approx5.33\\times10^{-8}\\,\\mathrm{m}=53\\,\\mathrm{nm}$；超导薄膜若厚度 $d\\ll\\lambda_L$，磁场可几乎穿透整个膜，屏蔽很弱，需用较厚膜才能有效屏蔽（或利用多层/高 $n_s$ 材料减小 $\\lambda_L$）。",
+    "hint": "一维化 $\\nabla^2 B=B/\\lambda^2$ 解为指数；$\\lambda$ 由 $n_s$、$m$、$q$ 决定，注意 $\\mu_0$、$e^2$。",
+    "explanation": "对 $B_z(x)$，London 方程化为 $d^2B_z/dx^2=B_z/\\lambda_L^2$，特征根 $\\pm1/\\lambda_L$，由 $x\\to\\infty$ 有界去掉增长解，$B_z=B_0e^{-x/\\lambda_L}$，$\\lambda_L$ 即场衰减到 $1/e$ 的深度。由 London 方程与 $\\nabla\\times\\mathbf B=\\mu_0\\mathbf j$、$\\mathbf j=-n_sq^2\\mathbf A/m$（伦敦规范）得 $\\lambda_L^2=m/(\\mu_0n_sq^2)$。代入：$\\mu_0n_sq^2=4\\pi\\times10^{-7}\\times1.0\\times10^{28}\\times(1.60\\times10^{-19})^2\\approx3.22\\times10^{-16}$，$\\lambda_L=\\sqrt{9.11\\times10^{-31}/3.22\\times10^{-16}}\\approx5.33\\times10^{-8}\\,\\mathrm{m}=53\\,\\mathrm{nm}$。$d\\ll\\lambda_L$ 时指数衰减很慢，整个膜内 $B$ 变化小，屏蔽电流分布在厚度范围，薄于 $\\lambda_L$ 的超导膜不能仅靠单层实现强磁屏蔽；实际需要厚度 $\\gg\\lambda_L$ 或更高 $n_s$/合适材料使 $\\lambda_L$ 更小。"
+  },
+  {
+    "id": "physics/solid-state-physics/magnetism-superconductivity#4",
+    "node": "physics/solid-state-physics/magnetism-superconductivity",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "超导环（或第二类超导体中的涡旋）内磁通是量子化的。由 Ginzburg–Landau 序参量 $\\psi=|\\psi|e^{i\\theta}$、超流速度 $\\mathbf v_s=\\frac{\\hbar}{m^*}(\\nabla\\theta-\\frac{q}{\\hbar}\\mathbf A)$（$q=2e$）以及单值性 $\\oint\\nabla\\theta\\cdot d\\mathbf l=2\\pi n$，证明超导环中磁通量子为 $\\Delta\\Phi=h/(2e)$。",
+    "options": [],
+    "answer": "在超导环深处取闭合路径，令 $\\mathbf v_s$ 的线积分近似为零；$\\oint\\nabla\\theta\\cdot d\\mathbf l-\\frac q\\hbar\\oint\\mathbf A\\cdot d\\mathbf l=0$，即 $2\\pi n-\\frac q\\hbar\\Phi=0$，$\\Phi=n h/q=n h/(2e)$。故磁通量子 $\\Phi_0=h/(2e)\\approx2.07\\times10^{-15}\\,\\mathrm{Wb}$。",
+    "hint": "令超导体内某一深环路径上 $v_s$ 的线积分为零，把相位梯度的线积分与磁通通过 Stokes 定理联系起来；Cooper 对电荷 $q=2e$。",
+    "explanation": "在超导体深处（$j_s\\approx0$ 的闭合路径），London 关系给出 $\\mathbf v_s$ 的线积分近似为零：$\\oint\\mathbf v_s\\cdot d\\mathbf l=\\frac{\\hbar}{m^*}[2\\pi n-\\frac q\\hbar\\oint\\mathbf A\\cdot d\\mathbf l]=0$，其中 $\\oint\\nabla\\theta\\cdot d\\mathbf l=2\\pi n$ 来自序参量单值性。用 Stokes 定理 $\\oint\\mathbf A\\cdot d\\mathbf l=\\int\\mathbf B\\cdot d\\mathbf S=\\Phi$，得 $\\Phi=nh/q$；对 Cooper 对 $q=2e$，$\\Phi_0=h/(2e)\\approx2.07\\times10^{-15}\\,\\mathrm{Wb}$。这个 $2e$ 是磁通量子化的关键实验证据之一；若假设载流子是单电子（$q=e$），会得到两倍的量子。若考虑有限穿透深度/厚环，准确条件是包含动能项的磁通；上述忽略动能项的近似对厚环或大尺度环成立。"
+  },
+  {
+    "id": "physics/solid-state-physics/magnetism-superconductivity#5",
+    "node": "physics/solid-state-physics/magnetism-superconductivity",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "(1) 高温铜氧化物超导体的配对对称性与常规 BCS 超导有何不同？同位素效应、赝能隙和母体反铁磁性为何提示它不能简单归结为声子 BCS？(2) 半填充 Hubbard 模型在 $U=0$、$U\\gg t$ 时分别是什么态？它与能带绝缘体有何区别？超交换 $J\\approx4t^2/U$ 的物理图像是什么？",
+    "options": [],
+    "answer": "(1) 常规 BCS 超导（如 s 波）的配对势在费米面上各向同性、由声子机制介导；铜氧化物（YBCO 等）的配对对称性以 $d_{x^2-y^2}$ 波为主（相位在 $k_x$ 与 $k_y$ 方向相反，有节点），其机制仍有争议，但通常认为与自旋涨落等非声子机制有关。铜氧化物的同位素效应很小（远弱于 BCS 预言的 $T_c\\propto M^{-1/2}$ 量级）、正常态存在赝能隙、母体是反铁磁 Mott 绝缘体而不是简单金属，这些表明其配对和超导不能简单用声子 BCS 解释，需强关联/自旋涨落等机制。(2) 半填充 Hubbard 模型 $U=0$ 时无相互作用，半满能带为金属；$U\\gg t$ 时每个格点一个电子、双占据需付出约 $U$ 的能量，电荷被局域化，形成 Mott–Hubbard 绝缘体。能带绝缘体的带隙来自周期势下的满带/空带；Mott 绝缘体则是同一能带在强关联下分裂成下、上 Hubbard 带。超交换 $J\\approx4t^2/U$ 来自相邻格点上相反自旋电子的虚跃迁：一个电子虚跳到相邻已占据格点，再返回，二阶能量降低约 $4t^2/U$，使自旋倾向反铁磁排列。",
+    "hint": "配对对称性看超导能隙在 $k$ 空间是否变号、有无节点；高温超导看强关联（母体反铁磁 Mott 绝缘）、赝能隙和弱同位素效应。Hubbard 模型比较 $U$ 与带宽（$\\sim t$）：$U=0$ 是金属，$U\\gg t$ 时电荷冻结、形成 Mott 绝缘体，自旋由超交换耦合。",
+    "explanation": "(1) 常规 BCS 超导的能隙对各向同性 s 波，配对由声子引起的电子间有效吸引产生；铜氧化物超导的能隙在 $d_{x^2-y^2}$ 通道变号，在节点线处为零，配对机制很可能涉及自旋涨落等非声子机制（尚无唯一定论）。高温超导的同位素效应指数很小，而 BCS 的 $T_c\\propto M^{-1/2}$ 会给出大得多的同位素位移；正常态在 $T_c$ 以上有赝能隙（费米面部分被压制/重构），母体（如 La2CuO4）是反铁磁 Mott 绝缘体，而不是简单金属。这些现象说明不能把铜氧化物当作普通声子 BCS 超导体，强电子关联（Hubbard 模型）至关重要。(2) Hubbard 模型 $H=-t\\sum_{\\langle ij\\rangle,\\sigma}c_{i\\sigma}^\\dagger c_{j\\sigma}+U\\sum_i n_{i\\uparrow}n_{i\\downarrow}$。半填充（平均每格点一个电子）时，$U=0$ 给出半满能带、金属；$U\\gg t$ 时双占据代价大，电子基本局域，电荷激发需要约 $U$ 的能量，形成 Mott–Hubbard 绝缘体，自旋自由度通过超交换 $J=4t^2/U$ 反铁磁耦合。能带绝缘体由独立电子在周期势中的能带填充决定（满带和空带间有带隙）；Mott 绝缘体的带隙来自电子-电子关联，单粒子能带可能仍按计数为半满，但关联把能带分裂为下、上 Hubbard 带。"
+  }
+]

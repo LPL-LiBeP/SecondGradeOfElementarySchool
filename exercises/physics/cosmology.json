@@ -1,0 +1,392 @@
+[
+  {
+    "id": "physics/cosmology/cosmological-perturbations#1",
+    "node": "physics/cosmology/cosmological-perturbations",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "标准宇宙学中，星系、星系团等大尺度结构的种子主要来自：",
+    "options": [
+      "A. 暴胀时期被拉伸到宇宙尺度的原初量子涨落，随后在引力作用下增长",
+      "B. 大爆炸核合成产生的轻元素丰度差异",
+      "C. 恒星演化晚期的超新星爆发，因为它们把重元素抛入星际介质",
+      "D. 宇宙学常数 $\\Lambda$ 的量子真空涨落直接提供密度种子"
+    ],
+    "answer": "A",
+    "hint": "CMB 中已经存在 $10^{-5}$ 量级的温度各向异性，远早于任何恒星；原初功率谱近似尺度不变、绝热且近高斯。",
+    "explanation": "暴胀把微观真空量子涨落拉伸成超视界尺度的原初曲率扰动，其统计性质近似高斯、绝热、近尺度不变。复合时的 CMB 温度各向异性（约 $10^{-5}$）就是这些原初扰动在视界上的表现；随后在暗物质主导下由引力不稳定性增长成星系和星系团。BBN 处理的是几乎均匀的热等离子体中的核反应，不是大尺度密度种子的来源。恒星超新星属于晚期重子过程，只影响重子循环与反馈，不能产生初始暗物质密度扰动。$\\Lambda$ 在标准模型中均匀且不扰动，其真空涨落也不是种子。"
+  },
+  {
+    "id": "physics/cosmology/cosmological-perturbations#2",
+    "node": "physics/cosmology/cosmological-perturbations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在线性宇宙学扰动中，对单场暴胀产生的绝热模，哪个量在超视界尺度 $k\\ll aH$ 上近似守恒，并可作为连接早期与晚期扰动的“原初曲率扰动”？",
+    "options": [
+      "A. 密度对比 $\\delta_k$",
+      "B. 等密度切片上的曲率扰动 $\\zeta$（绝热模超视界近似守恒）",
+      "C. 速度散度 $\\theta_k$",
+      "D. 各向异性应力 $\\Pi_k$"
+    ],
+    "answer": "B",
+    "hint": "选取均匀密度切片；超视界时局域演化像各自独立的均匀宇宙，绝热模的曲率扰动不随 $t$ 变化（至慢滚修正）。",
+    "explanation": "对单场慢滚暴胀的绝热模，在 $k\\ll aH$ 的超视界极限，等密度（uniform-density）切片上的曲率扰动 $\\zeta$ 近似时间无关；它把早期暴胀结束时的扰动与后期视界再进入时的引力势联系起来。进入物质主导后，$\\zeta$ 与引力势的关系约为 $\\Phi=\\frac35\\zeta$（用我们的符号约定和 $\\zeta$ 定义），从而给出 Poisson 方程中的初始条件。$\\delta_k$ 和 $\\theta_k$ 是规范依赖的量，其演化还包含衰减/振荡模式；$\\Pi_k$ 是各向异性应力，理想流体中为零，也不能表示原初标量扰动。"
+  },
+  {
+    "id": "physics/cosmology/cosmological-perturbations#3",
+    "node": "physics/cosmology/cosmological-perturbations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 Einstein–de Sitter 宇宙中，线性密度扰动满足 $\\delta\\propto a$。某线性傅里叶模在 $z=100$ 时的振幅为 $\\delta=10^{-4}$。求它在今天 $z=0$ 的线性外推值 $\\delta_0$；若要求今天 $\\delta_0=\\delta_c\\simeq1.686$，则 $z=100$ 时应有多大？",
+    "options": [],
+    "answer": "$\\delta_0\\simeq1.01\\times10^{-2}$；若要今天达到 $\\delta_c$，$z=100$ 时需 $\\delta\\simeq1.67\\times10^{-2}$。",
+    "hint": "物质主导时 $a=(1+z)^{-1}$，故从 $z=100$ 到今天振幅增长 $1+100=101$ 倍；$\\delta_c$ 是球形坍缩的线性外推阈值。",
+    "explanation": "在 Einstein–de Sitter 中 $D(z)=(1+z)^{-1}$，所以从 $z=100$ 到 $z=0$，振幅乘以 $101$：$\\delta_0=10^{-4}\\times101=1.01\\times10^{-2}$。这仍远小于球对称坍缩的线性阈值 $\\delta_c\\simeq1.686$，因此该模在线性近似下不足以在今天坍缩。若要 $\\delta_0=\\delta_c$，则 $\\delta(z=100)=\\delta_c/101\\simeq1.686/101\\simeq1.67\\times10^{-2}$，是给定值的约 167 倍。注意 $\\delta_c$ 是从 EdS 球形坍缩得到的阈值，真实红移和 ΛCDM 增长会改变数值；这里的计算只作数量级说明。"
+  },
+  {
+    "id": "physics/cosmology/cosmological-perturbations#4",
+    "node": "physics/cosmology/cosmological-perturbations",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "在牛顿规范、共动坐标下，对无压、非相对论物质，从线性化的连续性方程 $\\dot\\delta=-\\theta$、Euler 方程 $\\dot\\theta+2H\\theta=-(1/a^2)\\nabla^2\\Phi$ 和 Poisson 方程 $(1/a^2)\\nabla^2\\Phi=4\\pi G\\bar\\rho\\delta$ 出发，其中 $\\theta\\equiv\\nabla\\cdot\\mathbf v/a$，推导 $\\ddot\\delta+2H\\dot\\delta=4\\pi G\\bar\\rho\\delta$，并说明摩擦项的物理来源与两个本征模式。",
+    "options": [],
+    "answer": "$\\ddot\\delta+2H\\dot\\delta=4\\pi G\\bar\\rho\\delta$；$2H\\dot\\delta$ 是膨胀引起的哈勃摩擦/速度红移项。在 EdS 中增长模 $\\delta\\propto a$，衰减模 $\\delta\\propto a^{-3/2}$。",
+    "hint": "由连续性方程 $\\dot\\delta=-\\theta$ 得 $-\\dot\\theta=\\ddot\\delta$；把 Euler 中的拉普拉斯项用 Poisson 方程换成 $4\\pi G\\bar\\rho\\delta$。",
+    "explanation": "线性连续性方程给出 $\\dot\\delta=-\\theta$，所以 $\\ddot\\delta=-\\dot\\theta$。Euler 方程取散度形式为 $\\dot\\theta+2H\\theta=-(1/a^2)\\nabla^2\\Phi$；由 Poisson 方程，右端 $= -4\\pi G\\bar\\rho\\delta$。代入 $\\theta=-\\dot\\delta$ 得 $-\\ddot\\delta-2H\\dot\\delta=-4\\pi G\\bar\\rho\\delta$，即 $\\ddot\\delta+2H\\dot\\delta=4\\pi G\\bar\\rho\\delta$。$2H\\dot\\delta$ 来自膨胀对 peculiar velocity 的红移：速度本身随 $a^{-1}$ 红移，其散度 $\\theta$ 随 $a^{-2}$ 衰减；没有引力源时密度扰动不能继续增长，衰减模被抹平，增长模趋于常数。EdS 中 $H=2/(3t)$、$\\rho\\propto t^{-2}$，方程有两解 $\\delta\\propto t^{2/3}\\propto a$ 和 $\\delta\\propto t^{-1}\\propto a^{-3/2}$；后者是衰减模。辐射主导或 $\\Lambda$ 主导时，$2H$ 摩擦与源项的相对大小使增长变慢（$\\Lambda$ 时期甚至近乎冻结），这解释了为什么需要先有物质主导时期才能有效成团。"
+  },
+  {
+    "id": "physics/cosmology/cosmological-perturbations#5",
+    "node": "physics/cosmology/cosmological-perturbations",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么线性物质功率谱 $P_m(k)$ 在 $k_{\\rm eq}\\simeq0.010\\,\\mathrm{Mpc^{-1}}$ 附近出现拐折，并在更小尺度上被压低？请用视界进入以及辐射主导时期的引力势演化解释，并给出转移函数的渐近行为。",
+    "options": [],
+    "answer": "$k\\ll k_{\\rm eq}$ 的模在物质主导期进入视界，$T(k)\\simeq1$，$P_m(k)\\propto k^{n_s}$。$k\\gg k_{\\rm eq}$ 的模在辐射主导期进入视界；视界内辐射压使引力势振荡、衰减，暗物质扰动只能近似对数增长，直到辐射—物质相等后恢复 $\\propto a$ 增长。因而 $T(k)$ 在 $k_{\\rm eq}$ 附近转折，小尺度振幅被压制约 $(k_{\\rm eq}/k)^2$（带对数修正），导致 $P_m\\propto k^{n_s-4}\\ln^2 k$。",
+    "hint": "原初谱满足 $P_m(k)\\propto k^4P_\\zeta(k)T^2(k)$；$T(k)$ 的拐折尺度就是物质—辐射相等时的视界尺度 $k_{\\rm eq}$，可从 $T(k)$ 的分段渐近理解。",
+    "explanation": "无量纲原初曲率功率谱 $\\Delta_\\zeta^2\\propto k^{n_s-1}$，故 $P_\\zeta\\propto k^{n_s-4}$；Poisson 方程使 $\\delta_m\\propto k^2\\zeta T$，于是 $P_m(k)\\propto k^4P_\\zeta T^2\\propto k^{n_s}T^2$。在 $k\\ll k_{\\rm eq}$ 的模式于物质主导期才进入视界，此时引力势恒定、转移函数 $T\\to1$，今天的小 $k$ 谱保留 $P_m\\propto k^{n_s}$。在 $k\\gg k_{\\rm eq}$ 的模式于辐射主导期进入视界：视界内辐射压和膨胀使引力势振荡并衰减，均匀的暗物质组分只受到衰减的势源，增长缓慢（近似对数）；等到 $z\\sim z_{\\rm eq}$ 后才恢复物质期的 $\\delta\\propto a$ 增长。相对于物质期进入的模，这个时期损失了一个与 $(a_{\\rm enter}/a_{\\rm eq})^2\\sim(k_{\\rm eq}/k)^2$ 成正比的增长因子，但还有对数增强，所以 $T(k)\\sim(k_{\\rm eq}/k)^2\\ln(k/k_{\\rm eq})$（$k\\gg k_{\\rm eq}$）。这就是功率谱从大尺度的 $k^{n_s}$ 在小尺度变红、并在 $k_{\\rm eq}$ 处转折的物理原因；这个尺度对应辐射—物质相等时的视界。更完整的转移函数还包含重子声学振荡和 Silk 阻尼等细节。"
+  },
+  {
+    "id": "physics/cosmology/dark-sector#1",
+    "node": "physics/cosmology/dark-sector",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项不属于暗物质存在的主要观测证据？",
+    "options": [
+      "A. 旋涡星系旋转曲线在外区近似平坦",
+      "B. 星系团的质量远超其可见重子质量",
+      "C. Bullet Cluster 中弱引力透镜质量峰与 X 射线气体峰分离",
+      "D. 局部测量的哈勃常数与 CMB 推断之间的差异"
+    ],
+    "answer": "D",
+    "hint": "暗物质证据来自引力动力学或星系团质量示踪，以及 CMB/BBN 对重子密度的独立限制；$H_0$ 张力是另一个问题。",
+    "explanation": "A、B、C 都是用引力质量示踪多余质量：平坦旋转曲线给出 $M(<r)\\propto r$，星系团维里/透镜质量超过可见重子，Bullet Cluster 则显示透镜质量峰在气体峰外侧、与无碰撞成分一致。CMB 声学峰和 BBN 的轻元素丰度还独立限制重子密度只占临界密度约 5%，而星系团/大尺度结构需要约 30% 的物质，因而需要非重子暗物质。D 是局部 $H_0$ 与 CMB/BAO 推断之间的“哈勃张力”；它涉及晚时 calibrations 或新物理，并不是暗物质存在的直接证据。"
+  },
+  {
+    "id": "physics/cosmology/dark-sector#2",
+    "node": "physics/cosmology/dark-sector",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在标准的热退耦 WIMP 图像中，下列哪项正确？",
+    "options": [
+      "A. 湮灭截面越大，冻结后的遗迹丰度越低；早期近似热平衡，当 $n\\langle\\sigma v\\rangle\\simeq H$ 时退耦，之后数密度随 $a^{-3}$ 稀释",
+      "B. 湮灭截面越大，遗迹丰度越高",
+      "C. WIMP 在 BBN 之后才产生，并始终与辐射处于热平衡直到今天",
+      "D. 遗迹密度完全由重子数不对称决定，与湮灭截面无关"
+    ],
+    "answer": "A",
+    "hint": "碰撞项使早期 $n\\simeq n_{\\rm eq}$；当湮灭率低于膨胀率时退出平衡，$n$ 随后只按体积稀释。截面越大，维持平衡越久、剩余越少。",
+    "explanation": "热遗迹粒子的数密度演化由 Boltzmann 方程 $\\dot n+3Hn=-\\langle\\sigma v\\rangle(n^2-n_{\\rm eq}^2)$ 描述。早期 $\\langle\\sigma v\\rangle n\\gg H$，粒子大致保持 $n\\simeq n_{\\rm eq}$；当温度降到约 $T\\sim m/20$、相互作用率 $n\\langle\\sigma v\\rangle$ 降到 $H$ 以下时发生冻结，此后 $n\\propto a^{-3}$。截面越大，粒子保持热平衡越久，冻结温度越低，残留丰度越小；量级上 $\\Omega h^2\\propto1/\\langle\\sigma v\\rangle$。弱相互作用尺度 $\\langle\\sigma v\\rangle\\sim3\\times10^{-26}\\,\\mathrm{cm^3\\,s^{-1}}$ 恰能给出观测到的 $\\Omega_\\chi h^2\\sim0.1$，这就是 WIMP miracle 的粗略含义。B 方向反了；C 错：热 WIMP 在早期高温时产生并已退耦，不是今天仍在平衡；D 错：重子不对称决定重子，不是 WIMP 遗迹。"
+  },
+  {
+    "id": "physics/cosmology/dark-sector#3",
+    "node": "physics/cosmology/dark-sector",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "取 $H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$、$\\Omega_\\Lambda=0.685$，求当前暗能量质量密度 $\\rho_\\Lambda$，以及 $\\epsilon_\\Lambda=\\rho_\\Lambda c^2$ 的等效能量尺度 $\\epsilon_\\Lambda^{1/4}$。",
+    "options": [],
+    "answer": "$\\rho_\\Lambda\\simeq6.3\\times10^{-27}\\,\\mathrm{kg\\,m^{-3}}$，$\\epsilon_\\Lambda\\simeq5.7\\times10^{-10}\\,\\mathrm{J\\,m^{-3}}\\simeq(2.3\\,\\mathrm{meV})^4$，故 $\\epsilon_\\Lambda^{1/4}\\simeq2.3\\,\\mathrm{meV}$。",
+    "hint": "$\\rho_c=3H_0^2/(8\\pi G)\\simeq9.2\\times10^{-27}\\,\\mathrm{kg\\,m^{-3}}$，再乘 $\\Omega_\\Lambda$；用 $\\hbar c=1.973\\times10^{-7}\\,\\mathrm{eV\\,m}$ 或 $1\\,\\mathrm{eV^4}=20.8\\,\\mathrm{J\\,m^{-3}}$ 换算。",
+    "explanation": "$H_0\\simeq2.27\\times10^{-18}\\,\\mathrm s^{-1}$，$\\rho_c=3H_0^2/(8\\pi G)\\simeq9.2\\times10^{-27}\\,\\mathrm{kg\\,m^{-3}}$，故 $\\rho_\\Lambda=0.685\\rho_c\\simeq6.3\\times10^{-27}\\,\\mathrm{kg\\,m^{-3}}$。乘以 $c^2$ 得 $\\epsilon_\\Lambda\\simeq5.7\\times10^{-10}\\,\\mathrm{J\\,m^{-3}}$。用 $1\\,\\mathrm{eV^4}=20.8\\,\\mathrm{J\\,m^{-3}}$ 得 $\\epsilon_\\Lambda\\simeq2.7\\times10^{-11}\\,\\mathrm{eV^4}$；取四次方根得 $\\epsilon_\\Lambda^{1/4}\\simeq2.3\\times10^{-3}\\,\\mathrm{eV}=2.3\\,\\mathrm{meV}$。这个极小的能标与 QFT 零点能的普朗克标度估计形成宇宙学常数问题；它也说明为什么暗能量密度虽然小，却在今天成为主导。"
+  },
+  {
+    "id": "physics/cosmology/dark-sector#4",
+    "node": "physics/cosmology/dark-sector",
+    "difficulty": 4,
+    "type": "short",
+    "question": "解释 Bullet Cluster（1E 0657−56）为何被视为暗物质的关键证据，以及它如何限制“用修改引力完全替代暗物质”的解释。还应说明这一证据的局限或争议。",
+    "options": [],
+    "answer": "X 射线观测显示两团热重子气体在并合后滞留在中间并受到冲压/激波；弱引力透镜重建的总质量峰值却在气体外侧、与无碰撞的星系成分重合。若质量只随可见重子并按某种修改引力追踪，则透镜峰应与 X 射线峰一致；观测到的空间分离支持存在无碰撞、耗散小的暗物质，并对没有额外质量成分的修改引力模型构成严重挑战。局限包括并合几何/时序、气体非热压与耗散、投影、团质量标定和某些修改引力模型的可调参数；它不能单独排除所有替代理论，需要与其他证据联合。",
+    "hint": "比较三种成分：星系/恒星（无碰撞）、X 射线热气体（耗散、受冲压滞后）以及弱透镜给出的总质量。想一想，若没有暗物质，质量峰应跟哪种成分走？",
+    "explanation": "Bullet Cluster 是两个星系团在约 $z\\simeq0.3$ 发生的碰撞并合。可见星系基本无碰撞地穿过；星系团内热气体占重子质量大部分，却通过电磁作用和冲压被拖慢，在 X 射线图中留在中央并出现激波。弱引力透镜测出的总质量峰位于气体两侧，与星系分布一致；这说明主导引力质量的是无碰撞、几乎无耗散的物质，必须与热气体分离，即暗物质。若只用修改引力、且假定质量完全由重子示踪，则透镜势应随可见重子（尤其热气体）分布，无法自然产生这种分离。但该系统不是一个理想实验室：并合可能尚未达到稳态，几何和投影方向有不确定性，气体有非热压，透镜质量受质量片简并和取样影响；不同修改引力模型或带额外场/中微子/重子的方案也可能试图调整。因此 Bullet Cluster 是有力证据之一，而不是单独的、无模型依赖的判决。"
+  },
+  {
+    "id": "physics/cosmology/dark-sector#5",
+    "node": "physics/cosmology/dark-sector",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么只含物质和辐射的均匀宇宙必然减速？若暗能量要驱动当前加速，其状态方程必须满足什么条件？$\\Lambda$ 如何满足这一条件？既然 $\\Lambda$ 密度恒定，如何理解它恰好在今天附近开始主导？",
+    "options": [],
+    "answer": "由加速方程 $\\ddot a/a=-(4\\pi G/3)(\\rho+3p)$，物质 $p=0$、辐射 $p=\\rho/3$ 都给出 $\\rho+3p>0$，故 $\\ddot a<0$。需要 $w\\equiv p/\\rho<-1/3$；$\\Lambda$ 有 $p=-\\rho$，故 $\\rho+3p=-2\\rho<0$，驱动加速。$\\Lambda$ 密度恒定，而物质、辐射分别按 $a^{-3}$、$a^{-4}$ 稀释，所以相等发生在特定时期；今天 $\\Omega_\\Lambda$ 与 $\\Omega_m$ 巧合地同量级是一个“巧合问题”，在标准模型中只能作为初始条件或选择效应来接受，尚无公认动力学解释。",
+    "hint": "对均匀各向同性宇宙用 Friedmann 加速方程；把 $p=w\\rho$ 代入，得到 $w<-1/3$ 的条件。再想 $\\Lambda$ 和物质的密度如何随 $a$ 变化。",
+    "explanation": "均匀各向同性且无各向异性应力的宇宙满足 $\\ddot a/a=-\\frac{4\\pi G}{3}(\\rho+3p)$（$c=1$）。非相对论物质 $w=0$ 和辐射 $w=1/3$ 都使 $\\ddot a<0$；在只含这两类成分时宇宙必然减速。若把暗能量近似为 $p=w\\rho$，则加速要求 $\\rho+3p<0$，即 $w<-1/3$。$\\Lambda$ 的状态方程是 $w=-1$，$\\rho_\\Lambda$ 为常数，给出 $\\rho+3p=-2\\rho_\\Lambda<0$，因此当它足够主导时加速。早期辐射、物质密度远大于 $\\rho_\\Lambda$，宇宙学常数项相对可忽略；物质按 $a^{-3}$ 稀释、辐射按 $a^{-4}$ 稀释，而 $\\Lambda$ 不稀释，于是 $\\rho_\\Lambda$ 会在某个特定时刻与物质相当（由 $\\Omega_\\Lambda/\\Omega_m$ 决定，约在 $z\\sim0.3$）。我们恰好生活在这个时期，而理论并没有先验地给出这一数值；这就是宇宙学巧合问题。它可能由人择选择解释，也可能是更基本理论的结果，但仍是开放问题。"
+  },
+  {
+    "id": "physics/cosmology/homogeneous-universe#1",
+    "node": "physics/cosmology/homogeneous-universe",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在均匀各向同性的 FLRW 宇宙中，随着宇宙膨胀，关于自由传播光子的波长，下列说法正确的是：",
+    "options": [
+      "A. 物理波长 $\\lambda_{\\rm phys}\\propto a$，共动波长 $\\lambda_{\\rm phys}/a$ 不变；红移满足 $1+z=a_0/a$",
+      "B. 物理波长不变，共动波长随 $a$ 增大",
+      "C. 物理波长 $\\lambda_{\\rm phys}\\propto a^{-1}$，所以光会变蓝",
+      "D. 红移完全来自星系本动速度的多普勒效应，与尺度因子无关"
+    ],
+    "answer": "A",
+    "hint": "FLRW 度规的空间部分是 $a^2(t)$ 乘共动坐标；自由传播的零测地线给出 $\\lambda\\propto a$。",
+    "explanation": "在 FLRW 度规中，光子的共动波数 $k$ 保持不变，物理波数为 $k/a$，故物理波长 $\\lambda_{\\rm phys}=2\\pi a/k\\propto a$。沿零测地线从发射时刻到观测时刻，相位不变给出观测与发射波长之比 $\\lambda_{\\rm obs}/\\lambda_{\\rm em}=a_0/a_{\\rm em}\\equiv1+z$。这是时空膨胀的累积红移，不是单纯的星系本动多普勒速度。B、C 方向错误；D 错在把宇宙学红移与局域本动混为一谈，虽然低 $z$ 可近似用多普勒拟合。"
+  },
+  {
+    "id": "physics/cosmology/homogeneous-universe#2",
+    "node": "physics/cosmology/homogeneous-universe",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在只含非相对论物质与宇宙学常数的均匀宇宙中（忽略辐射），当前膨胀加速的条件是：",
+    "options": [
+      "A. $\\Omega_m>2\\Omega_\\Lambda$",
+      "B. $\\Omega_\\Lambda>\\Omega_m/2$",
+      "C. $\\Omega_\\Lambda<\\Omega_m/2$",
+      "D. 只要 $\\Omega_m>0$ 就必然加速"
+    ],
+    "answer": "B",
+    "hint": "加速方程 $\\ddot a/a=-\\frac{4\\pi G}{3}(\\rho_m+\\rho_\\Lambda+3p_\\Lambda)$，且 $p_\\Lambda=-\\rho_\\Lambda$。",
+    "explanation": "把 $p_\\Lambda=-\\rho_\\Lambda$ 代入加速方程：$\\ddot a/a=-\\frac{4\\pi G}{3}(\\rho_m-2\\rho_\\Lambda)$。加速即右端为正，条件为 $\\rho_\\Lambda>\\rho_m/2$，即 $\\Omega_\\Lambda>\\Omega_m/2$。对空间平坦宇宙 $\\Omega_m+\\Omega_\\Lambda=1$，这等价于 $\\Omega_\\Lambda>1/3$。纯物质宇宙 $\\rho_\\Lambda=0$ 永远减速；正 $\\Omega_m$ 本身只提供吸引，D 错。观测值 $\\Omega_\\Lambda\\sim0.685$、$\\Omega_m\\sim0.315$ 满足此条件（$0.685>0.157$），所以今天加速。"
+  },
+  {
+    "id": "physics/cosmology/homogeneous-universe#3",
+    "node": "physics/cosmology/homogeneous-universe",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在空间平坦、物质主导的 Einstein–de Sitter 宇宙中，取 $H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$。求 $z=1$ 时的哈勃参数 $H(z)$、当时的宇宙年龄 $t(z)$，以及从 $z=1$ 到今天的回溯时间 $t_0-t(z)$。",
+    "options": [],
+    "answer": "$H(1)\\simeq198\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$，$t(1)\\simeq3.3\\,\\mathrm{Gyr}$，$t_0\\simeq9.3\\,\\mathrm{Gyr}$，故回溯时间约 $6.0\\,\\mathrm{Gyr}$。",
+    "hint": "EdS 中 $H(z)=H_0(1+z)^{3/2}$、$t(z)=\\frac{2}{3H_0}(1+z)^{-3/2}$；今天 $t_0=2/(3H_0)$。",
+    "explanation": "EdS 中 $H(z)=H_0(1+z)^{3/2}$。取 $z=1$，$(1+z)^{3/2}=2^{3/2}=2.828$，故 $H(1)=70\\times2.828\\simeq198\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$。用 $H_0^{-1}=9.78\\times10^9\\,h^{-1}\\,\\mathrm{yr}=13.97\\,\\mathrm{Gyr}$（$h=0.7$），$t_0=\\frac23H_0^{-1}\\simeq9.31\\,\\mathrm{Gyr}$；$t(1)=t_0\\times2^{-3/2}\\simeq3.29\\,\\mathrm{Gyr}$。回溯时间为 $9.31-3.29\\simeq6.02\\,\\mathrm{Gyr}$。注意这是纯物质 EdS 的结果；真实 ΛCDM 中 $H(z)$ 和年龄不同，但量级可作对照。"
+  },
+  {
+    "id": "physics/cosmology/homogeneous-universe#4",
+    "node": "physics/cosmology/homogeneous-universe",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "在空间平坦的 FLRW 宇宙中，证明 $D_L=(1+z)^2D_A$。请从角直径距离 $D_A=\\chi/(1+z)$（取 $a_0=1$，$\\chi$ 为共动径向坐标）和光度距离定义 $F=L/(4\\pi D_L^2)$ 出发，说明红移进入通量的两个效应。",
+    "options": [],
+    "answer": "$D_A=\\chi/(1+z)$，而观测通量 $F=L/[4\\pi\\chi^2(1+z)^2]$，故 $D_L=(1+z)\\chi$，从而 $D_L=(1+z)^2D_A$。通量中的两个 $1+z$ 分别来自每个光子能量红移和光子到达率的时间膨胀。",
+    "hint": "角直径距离：尺度因子 $a=1/(1+z)$ 使同一固有横向尺度在观测时张角变小。光度：光子能量 $E\\propto1/a$，而发射间隔 $\\Delta t_{\\rm em}$ 对应的到达间隔被拉伸 $(1+z)$ 倍。",
+    "explanation": "平坦 FLRW 的共动径向距离为 $\\chi$。若光源的固有横向尺度为 $\\ell$，其共动尺度为 $\\sigma=\\ell/a_{\\rm em}=(1+z)\\ell$，观测张角为 $\\theta=\\sigma/\\chi=\\ell/[\\chi/(1+z)]$。因此角直径距离定义为 $D_A\\equiv\\ell/\\theta=\\chi/(1+z)$：用发射时的固有尺度除以今天观测到的角尺度，而 $\\chi$ 是共动横向距离。光度方面：若源的固有光度为 $L$，发射时间间隔 $\\Delta t_{\\rm em}$ 内的能量为 $L\\Delta t_{\\rm em}$；每个光子的能量红移 $1+z$，到达时间间隔 $\\Delta t_{\\rm obs}=(1+z)\\Delta t_{\\rm em}$，且在 $a_0=1$ 时能量分布扩到半径 $\\chi$ 的球面。因此 $F=L\\Delta t_{\\rm em}/[(1+z)\\Delta t_{\\rm obs}\\cdot4\\pi\\chi^2]=L/[4\\pi\\chi^2(1+z)^2]$。与定义比较得 $D_L=(1+z)\\chi$。于是 $D_L/D_A=(1+z)^2$。这个关系在弯曲 FLRW 中经 Etherington 互易关系仍成立（此时用相应的 $D_A$），但上述简单推导用了空间平坦。它说明了为什么高 $z$ 的光度距离比角直径距离大得多，对超新星测距至关重要。"
+  },
+  {
+    "id": "physics/cosmology/homogeneous-universe#5",
+    "node": "physics/cosmology/homogeneous-universe",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么在 FLRW 宇宙中，宇宙学红移不能简单解释为星系在固定欧氏空间中以多普勒速度运动造成的？请从尺度因子、共动坐标和红移定义出发说明，并指出 $z>1$ 时为何不能把 $v=cz$ 当作真实速度。",
+    "options": [],
+    "answer": "FLRW 中光子沿零测地线传播，共动波数不变，物理波长被尺度因子拉伸 $\\lambda_{\\rm obs}/\\lambda_{\\rm em}=a_0/a=1+z$；这是时空膨胀的累积效应，不是固定背景中的局域多普勒效应。$v=cz$ 只是低 $z$ 的近似；$z>1$ 时 $cz>c$ 并不表示超光速，因为远处星系的“相对速度”没有唯一惯性系定义。用特殊相对论多普勒公式反解的有效速度 $v_{\\rm eff}=c[(1+z)^2-1]/[(1+z)^2+1]$ 始终小于 $c$，但真正的宇宙学退行速度是度规性质，可以超过 $c$。",
+    "hint": "写出零测地线：$\\int_{t_{\\rm em}}^{t_{\\rm obs}}\\mathrm dt/a(t)=\\int_0^\\chi\\mathrm d\\chi$，比较相邻波峰；不要把 $v=cz$ 当作真实速度。",
+    "explanation": "光子的共动波数 $k$ 在 FLRW 中恒定，物理波数 $k/a$；相邻波峰之间的物理距离随 $a$ 拉伸，故 $\\lambda_{\\rm obs}/\\lambda_{\\rm em}=a_0/a_{\\rm em}=1+z$。这个红移来自光子在全时空膨胀中累积的波长拉伸：它是几何的、全局的，而不是在固定惯性系中星系以某速度发射所产生的局域多普勒频移。只有在低 $z$、且把空间近似为欧氏、观测者与源距离远小于哈勃半径时，$v\\simeq cz$ 才是近似。对 $z>1$，$cz>c$ 不代表星系在局部超光速，因为两个远处共动观测者之间的距离变化率不是任一局域惯性系中的相对速度；广义相对论禁止的是局域信息的超光速传播，不是大尺度度规膨胀导致的“退行速度”。若硬用特殊相对论多普勒公式反解，$v_{\\rm eff}<c$ 对所有 $z$ 成立，说明它只是形式上的等效速度。"
+  },
+  {
+    "id": "physics/cosmology/inflation#1",
+    "node": "physics/cosmology/inflation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项不是标准暴胀模型主要解决的初始条件问题？",
+    "options": [
+      "A. 视界/均匀性问题：为何 CMB 在视界外也几乎各向同性",
+      "B. 平坦性问题：为何今天 $|\\Omega-1|$ 如此接近零",
+      "C. 磁单极等拓扑缺陷的过度产生问题",
+      "D. 为什么今天的 $\\Omega_\\Lambda$ 与 $\\Omega_m$ 恰好同量级（巧合问题）"
+    ],
+    "answer": "D",
+    "hint": "暴胀通过指数膨胀把可见宇宙拉伸成平坦、均匀、稀释拓扑缺陷；它并不预言真空能为何如此之小。",
+    "explanation": "暴胀的经典动机包括：视界问题（远处区域如何达到同一温度）、平坦性问题（曲率项被快速稀释）、以及 GUT 相变可能产生的磁单极等拓扑缺陷被稀释。暴胀还提供近尺度不变的原初扰动种子。它本身不解释为什么真空能/暗能量密度如此之小，也不解释为什么它恰好在今天与物质密度同量级；这些属于宇宙学常数问题和巧合问题，故 D 不是暴胀主要解决的初始条件问题。"
+  },
+  {
+    "id": "physics/cosmology/inflation#2",
+    "node": "physics/cosmology/inflation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在标准单场慢滚暴胀中（$\\epsilon_V,\\eta_V$ 为慢滚参数），下列关系正确的是：",
+    "options": [
+      "A. $n_s=1-6\\epsilon_V+2\\eta_V$，$r=16\\epsilon_V$",
+      "B. $n_s=1+6\\epsilon_V-2\\eta_V$，$r=8\\epsilon_V$",
+      "C. 对所有慢滚模型都有 $n_s=1$、$r=0$",
+      "D. $r=8\\epsilon_V$，$n_s=1-2\\epsilon_V$"
+    ],
+    "answer": "A",
+    "hint": "标量谱 tilts 同时受 $\\epsilon_V$ 和 $\\eta_V$ 影响，张量谱只由 $\\epsilon_V$ 控制；注意 $r$ 的归一化定义。",
+    "explanation": "单场慢滚暴胀的标量谱指数为 $n_s-1=-6\\epsilon_V+2\\eta_V$，张标比 $r=16\\epsilon_V$（$\\epsilon_V,\\eta_V$ 是势能定义的慢滚参数）。$\\epsilon_V$ 描述哈勃参数随 e-fold 的慢变，张量振幅相对标量振幅受 $\\epsilon_V$ 控制；$\\eta_V$ 描述势的曲率，对 $n_s$ 额外贡献 $2\\eta_V$。观测上 $n_s\\simeq0.965$、$r\\lesssim0.04$，说明慢滚参数很小，标量谱略偏红。C 错在把近 de Sitter 的极限当成对所有模型的精确预言；B、D 的系数/符号不对。"
+  },
+  {
+    "id": "physics/cosmology/inflation#3",
+    "node": "physics/cosmology/inflation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某单场慢滚暴胀模型给出 $\\epsilon_V=0.01$、$\\eta_V=0.005$。利用 $r=16\\epsilon_V$ 和 $n_s=1-6\\epsilon_V+2\\eta_V$，求 $r$ 与 $n_s$，并判断它与当前 CMB 观测（如 $n_s\\simeq0.965$、$r\\lesssim0.04$）是否相容。",
+    "options": [],
+    "answer": "$r=0.16$，$n_s=0.95$。$r$ 超出当前约 $0.04$ 的上限，模型被张标比观测排除；$n_s$ 也略低于中心值。",
+    "hint": "直接代入；$r=16\\times0.01$；$n_s=1-6\\times0.01+2\\times0.005$。注意 $r$ 上限依赖数据集和能标尺度，但 $0.16$ 远大于 $0.04$。",
+    "explanation": "$r=16\\epsilon_V=16\\times0.01=0.16=16\\%$。$n_s=1-6\\epsilon_V+2\\eta_V=1-0.06+0.01=0.95$。Planck 与 BICEP/Keck 联合对 $r$ 的限制约为 $r\\lesssim0.04$（95% CL，尺度依赖），因此 $r=0.16$ 被强烈排除；$n_s=0.95$ 与观测中心值 $0.965$ 相差约 $3\\sigma$（具体误差与模型拟合有关），也偏红。因此这个参数点不相容。需要 $\\epsilon_V\\lesssim0.0025$ 才能满足 $r\\lesssim0.04$；同时 $n_s$ 的观测要求也约束 $\\eta_V$。"
+  },
+  {
+    "id": "physics/cosmology/inflation#4",
+    "node": "physics/cosmology/inflation",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从 Friedmann 方程证明：标准辐射/物质主导时期 $|\\Omega-1|$ 随膨胀被放大，而在暴胀的加速膨胀时期反而被指数压低。据此说明暴胀如何缓解平坦性问题。",
+    "options": [],
+    "answer": "Friedmann 方程给出 $|\\Omega-1|=|k|c^2/(a^2H^2)$。辐射主导时 $a^2H^2\\propto a^{-2}$，故 $|\\Omega-1|\\propto a^2$；物质主导时 $a^2H^2\\propto a^{-1}$，故 $|\\Omega-1|\\propto a$。暴胀时 $\\ddot a>0$ 加速、$aH$ 快速增大（$|k|/(aH)^2$ 指数减小），所以 $|\\Omega-1|$ 被压到极小；经过约 50–60 个 e-fold 后，任意初始曲率都被稀释，今天的近似平坦不再是极端微调。",
+    "hint": "由 $H^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$ 和 $\\Omega=8\\pi G\\rho/(3H^2)$ 得关系；再用 $H$ 的标度判断 $a^2H^2$ 如何变化。",
+    "explanation": "定义 $\\Omega=8\\pi G\\rho/(3H^2)$，Friedmann 方程 $H^2=\\frac{8\\pi G}{3}\\rho-\\frac{kc^2}{a^2}$ 除以 $H^2$ 得 $1=\\Omega-\\frac{kc^2}{a^2H^2}$，所以 $|\\Omega-1|=|k|c^2/(a^2H^2)$。辐射主导：$H\\propto a^{-2}$，$a^2H^2\\propto a^{-2}$，故 $|\\Omega-1|\\propto a^2$；物质主导：$H\\propto a^{-3/2}$，$a^2H^2\\propto a^{-1}$，故 $|\\Omega-1|\\propto a$。在辐射/物质时代 $a$ 增大都会放大曲率项，若今天如此接近零，早期必须更接近零，这就是平坦性问题。暴胀是加速膨胀，$aH$ 不减小而快速增大（$\\ddot a>0$ 等价于 $\\mathrm d(aH)/\\mathrm dt>0$），于是 $|\\Omega-1|\\propto(aH)^{-2}$ 指数减小。若暴胀持续 $N\\sim50$–$60$ 个 e-fold，最后的 $(aH)^{-2}$ 会被压低约 $e^{-2N}\\sim10^{-52}$–$10^{-44}$；初始曲率若为数量级 1，经暴胀后变得极小，再经后续膨胀放大到今天仍小于 $10^{-2}$。因此暴胀把平坦性从极端初始条件微调变成吸引子式的动力学结果。"
+  },
+  {
+    "id": "physics/cosmology/inflation#5",
+    "node": "physics/cosmology/inflation",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么暴胀能把微观量子涨落变成宏观的近尺度不变原初密度扰动？请从模式离开视界、冻结以及慢滚参数控制倾斜来说明，并写出标量振幅的量级 $\\Delta_\\zeta^2$ 与 $n_s$、$r$ 的关系。",
+    "options": [],
+    "answer": "暴胀使物理波长 $\\lambda\\propto a$ 指数增长；当 $\\lambda>H^{-1}$ 即 $k<aH$ 时，模式冻结为经典的原初曲率扰动。慢滚期间 $H$ 和 $\\epsilon_V$ 近似恒定，所以不同时刻离开视界的模式振幅几乎相同，得到近尺度不变谱，其标量振幅量级 $\\Delta_\\zeta^2\\simeq H^2/(8\\pi^2\\epsilon_V M_{\\rm Pl}^2)$ 在视界穿越时计算。轻微的红倾斜 $n_s-1=-6\\epsilon_V+2\\eta_V$ 来自慢滚参数的小量修正；张标比 $r=16\\epsilon_V$，探测张量模（原初引力波）。",
+    "hint": "写出模式方程：物理波数 $k/a$ 相对 $H$；模式穿出视界后停止振荡、振幅冻结。然后考虑每个 e-fold 的 $H$ 几乎相同，因此谱的近尺度不变性来自近 de Sitter 背景。",
+    "explanation": "暴胀期间尺度因子近似指数增长，物理波长 $\\lambda=2\\pi a/k$ 被迅速拉伸。对暴胀子场的量子涨落，当 $k/aH$ 由大变小（模式穿出视界）后，梯度项和振荡衰减，超视界模式不再因果演化，振幅被冻结；随后从标量场涨落转到曲率扰动 $\\zeta$。因为慢滚势近似平坦，哈勃参数 $H$ 和慢滚参数 $\\epsilon_V$ 随 e-fold 变化很慢，不同尺度在离开视界时经历的膨胀历史几乎相同；每个 e-fold 产生的扰动统计上相同，故原初功率谱近尺度不变（尺度依赖仅由慢滚参数给出）。单场慢滚的标准结果是 $\\Delta_\\zeta^2\\simeq H^2/(8\\pi^2\\epsilon_V M_{\\rm Pl}^2)$（在视界穿越时评估，$M_{\\rm Pl}$ 为约化普朗克质量），观测值约 $2.1\\times10^{-9}$；这要求暴胀能标远低于普朗克能标、且 $\\epsilon_V$ 很小。谱倾斜为 $n_s-1=-6\\epsilon_V+2\\eta_V$，张量扰动的相对功率为 $r=16\\epsilon_V$。这些近高斯、绝热、近尺度不变的量子扰动在暴胀结束后成为宇宙学扰动的初始条件，经过辐射—物质时代的转移和增长形成大尺度结构。"
+  },
+  {
+    "id": "physics/cosmology/structure-formation#1",
+    "node": "physics/cosmology/structure-formation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在仅含冷暗物质、物质主导的 Einstein–de Sitter 宇宙中，线性密度扰动 $\\delta$ 的增长方式是：",
+    "options": [
+      "A. $\\delta\\propto a$（增长模），另有 $\\delta\\propto a^{-3/2}$ 的衰减模",
+      "B. $\\delta\\propto a^{-1}$，扰动随时间衰减",
+      "C. $\\delta=$ 常数，不发生引力增长",
+      "D. $\\delta\\propto a^2$，因为引力随手 $a$ 增强"
+    ],
+    "answer": "A",
+    "hint": "增长方程 $\\ddot\\delta+2H\\dot\\delta=4\\pi G\\bar\\rho\\delta$；在 EdS 中试解 $\\delta\\propto t^p$，或记住物质主导的引力不稳定性给出 $\\delta\\propto a$。",
+    "explanation": "EdS 中 $H=2/(3t)$、$4\\pi G\\bar\\rho=2/(3t^2)$，增长方程为 $\\ddot\\delta+\\frac{4}{3t}\\dot\\delta-\\frac{2}{3t^2}\\delta=0$。令 $\\delta\\propto t^p$ 得 $3p^2+p-2=0$，故 $p=2/3$ 或 $-1$；对应的 $\\delta\\propto t^{2/3}\\simeq a$ 是增长模，另一支 $\\delta\\propto t^{-1}\\propto a^{-3/2}$ 是衰减模。引力不稳定性使过密区越拉越密，所以是增长而非衰减。B、C、D 都不符合增长方程。"
+  },
+  {
+    "id": "physics/cosmology/structure-formation#2",
+    "node": "physics/cosmology/structure-formation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 Einstein–de Sitter 宇宙的球对称坍缩模型中，下列哪组关系正确？",
+    "options": [
+      "A. turn-around 时线性外推 $\\delta_{\\rm lin}\\simeq1.06$；坍缩时 $\\delta_{\\rm lin}\\simeq1.686$；位力化半径 $R_{\\rm vir}=R_{\\rm ta}/2$，相对于位力化时平均物质密度的 $\\Delta_{\\rm vir}\\simeq178$",
+      "B. turn-around 时 $\\delta_{\\rm lin}\\simeq1.686$；坍缩时 $\\delta_{\\rm lin}\\simeq1.06$；$R_{\\rm vir}=2R_{\\rm ta}$；$\\Delta_{\\rm vir}\\simeq200$",
+      "C. $\\delta_{\\rm lin}\\simeq1$、$R_{\\rm vir}=R_{\\rm ta}$、$\\Delta_{\\rm vir}=1$ 在所有时刻成立",
+      "D. 球对称坍缩中没有稳定位力化阶段，质量全部在坍缩时消失"
+    ],
+    "answer": "A",
+    "hint": "摆线参数化：$R=R_{\\rm ta}(1-\\cos\\theta)/2$，$t=t_{\\rm ta}(\\theta-\\sin\\theta)/\\pi$。turn-around 在 $\\theta=\\pi$，坍缩在 $\\theta=2\\pi$；位力定理给 $R_{\\rm vir}=R_{\\rm ta}/2$。",
+    "explanation": "EdS 中均匀球壳的半径随时间作摆线演化：$R=(R_{\\rm ta}/2)(1-\\cos\\theta)$，$t=(t_{\\rm ta}/\\pi)(\\theta-\\sin\\theta)$。turn-around（$\\theta=\\pi$）时线性外推的过密 $\\delta_{\\rm lin}=(3/20)(6\\pi)^{2/3}\\simeq1.06$。到坍缩时 $\\theta=2\\pi$、$t=2t_{\\rm ta}$，线性外推 $\\delta_{\\rm lin}=(3/20)(12\\pi)^{2/3}\\simeq1.686$。位力定理（无耗散、球对称）给出 $R_{\\rm vir}=R_{\\rm ta}/2$；从 turn-around 到坍缩期背景密度下降为原来的 $1/4$，而塌缩后密度增大为 $8$ 倍，故相对于当时平均物质的过密度为 $8\\times4\\times(9\\pi^2/16)=18\\pi^2\\simeq177.7$。所以 A 对，B 数值和方向错误，C、D 不符合。实际 ΛCDM 中 $\\delta_c$ 和 $\\Delta_{\\rm vir}$ 略有修正。"
+  },
+  {
+    "id": "physics/cosmology/structure-formation#3",
+    "node": "physics/cosmology/structure-formation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "取今天 $R=8h^{-1}\\,\\mathrm{Mpc}$ 处的线性均方根密度涨落 $\\sigma_8=0.81$。在 Einstein–de Sitter 近似下 $D(z)=1/(1+z)$，求 $z=1$ 时的 $\\sigma_8(z)$ 以及 $\\delta_c/\\sigma$（取 $\\delta_c=1.686$），并评论用 EdS 近似的影响。",
+    "options": [],
+    "answer": "$\\sigma_8(1)=0.405$，$\\delta_c/\\sigma\\simeq4.16$。EdS 在低 $z$ 下增长过快；ΛCDM 中暗能量抑制增长，对固定 $\\sigma_8(0)$ 会有稍大的 $\\sigma_8(1)$ 和稍小的 $\\nu$。",
+    "hint": "$\\sigma(R,z)=\\sigma_8 D(z)$（$D(0)=1$），所以 $z=1$ 时为今天的 $1/2$；数量级 $\\nu=\\delta_c/\\sigma$ 衡量达到坍缩阈值需要几倍标准差。",
+    "explanation": "$D(z)=1/(1+z)$，故 $\\sigma_8(1)=0.81/2=0.405$。于是 $\\nu=\\delta_c/\\sigma\\simeq1.686/0.405\\simeq4.16$；这表示在 EdS 外推下，$R=8h^{-1}\\,\\mathrm{Mpc}$ 的扰动到 $z=1$ 要达到坍缩阈值约需 $4.2\\sigma$ 的稀有涨落。用 EdS 近似要注意：真实 ΛCDM 在 $z\\lesssim2$ 后增长被暗能量抑制，对同样固定的 $\\sigma_8(0)$，$z=1$ 的 $\\sigma$ 会比 EdS 的 0.405 大（近似 $0.5$ 左右），所以 $\\nu$ 会小一些；另外 $\\delta_c$ 本身在 ΛCDM 也随红移略有变化。这里只是数量级估计，不能当作精确的晕坍缩概率。"
+  },
+  {
+    "id": "physics/cosmology/structure-formation#4",
+    "node": "physics/cosmology/structure-formation",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对一个在 Einstein–de Sitter 宇宙中从 turn-around 坍缩到位力化的均匀球形暗物质晕，证明其位力化半径 $R_{\\rm vir}=R_{\\rm ta}/2$，并推出相对于位力化时平均物质密度的 $\\Delta_{\\rm vir}\\simeq178$。",
+    "options": [],
+    "answer": "$R_{\\rm vir}=R_{\\rm ta}/2$；turn-around 时 $\\rho_{\\rm ta}=(9\\pi^2/16)\\bar\\rho_{\\rm ta}$，坍缩时背景密度降为 $\\bar\\rho_{\\rm ta}/4$，而位力化后密度升至 $8\\rho_{\\rm ta}$，所以 $\\Delta_{\\rm vir}=18\\pi^2\\simeq177.7$。",
+    "hint": "能量守恒：turn-around 时动能近似为零，能量为 $E=\\Omega_{\\rm ta}$；位力化后 $2K+\\Omega=0$，总能量 $E=\\Omega/2$，$\\Omega\\propto-1/R$。再用摆线结果 $\\rho_{\\rm ta}/\\bar\\rho_{\\rm ta}=9\\pi^2/16$ 和 $t_{\\rm coll}=2t_{\\rm ta}$。",
+    "explanation": "球对称均匀球在 turn-around（$\\theta=\\pi$）时动能约为零，总能量 $E=\\Omega_{\\rm ta}=-3GM^2/(5R_{\\rm ta})$（具体系数不影响比值）。位力化后满足 $2K+\\Omega=0$，故总能量 $E=K+\\Omega=\\Omega/2=\\Omega_{\\rm vir}/2$。无耗散能量守恒给出 $\\Omega_{\\rm vir}/2=\\Omega_{\\rm ta}$，即 $R_{\\rm vir}=R_{\\rm ta}/2$。turn-around 时球内密度相对于当时背景为 $\\rho_{\\rm ta}/\\bar\\rho_{\\rm ta}=9\\pi^2/16$（由摆线解 $R=(R_{\\rm ta}/2)(1-\\cos\\theta)$ 及 $t=(t_{\\rm ta}/\\pi)(\\theta-\\sin\\theta)$ 在 $\\theta=\\pi$ 得出）。坍缩发生在 $t_{\\rm coll}=2t_{\\rm ta}$，EdS 中 $\\bar\\rho\\propto t^{-2}$，故背景密度变为 $\\bar\\rho_{\\rm ta}/4$。位力化后密度 $\\rho_{\\rm vir}=8\\rho_{\\rm ta}$，于是 $\\Delta_{\\rm vir}=\\rho_{\\rm vir}/\\bar\\rho_{\\rm coll}=8\\rho_{\\rm ta}/(\\bar\\rho_{\\rm ta}/4)=32\\times(9\\pi^2/16)=18\\pi^2\\simeq177.7$。因此常用的 $\\Delta_{\\rm vir}\\simeq178$（相对平均物质密度）。注意真实晕有密度轮廓、并合和耗散，$\\Delta_{\\rm vir}$ 在 ΛCDM 中依赖于定义和红移。"
+  },
+  {
+    "id": "physics/cosmology/structure-formation#5",
+    "node": "physics/cosmology/structure-formation",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "Press–Schechter 质量函数为什么在大质量端是指数截断 $\\exp(-\\nu^2/2)$，又为什么前面会出现因子 2？其核心近似与失效方向是什么？",
+    "options": [],
+    "answer": "把在尺度 $R\\sim M^{1/3}$ 内平滑的线性密度场视为方差为 $\\sigma^2(M)$ 的零均值高斯随机场，并假定平滑过密超过阈值 $\\delta_c$ 的区域最终坍缩。坍缩概率是高斯尾 $P(\\delta>\\delta_c)=\\frac12\\operatorname{erfc}(\\nu/\\sqrt2)$，其中 $\\nu=\\delta_c/\\sigma(M)$；在冷暗物质谱中 $\\sigma(M)$ 随 $M$ 增大而减小，因此大质量对应大 $\\nu$，尾概率被 $e^{-\\nu^2/2}$ 指数压低，这就是大质量端的指数截断。标准质量函数中的因子 2 来自“云中云”修正：单一固定尺度的阈值计数会漏掉嵌入更大过密区域中的小尺度峰，乘 2 使其满足总质量归一化；后来 excursion set 的首次穿越（吸收边界）自然给出了同一个因子。核心近似包括高斯初始扰动、球对称坍缩、单一且尺度无关的阈值，以及忽略并合、椭球坍缩、非高斯性和重子反馈。",
+    "hint": "从方差为 $\\sigma^2(M)$ 的零均值高斯场出发，写出 $P(\\delta>\\delta_c)=\\frac12\\operatorname{erfc}(\\delta_c/[\\sqrt2\\sigma(M)])$；判断 $\\sigma(M)$ 随 $M$ 如何变化，从而判断 $\\nu=\\delta_c/\\sigma(M)$ 随 $M$ 如何变化。再考虑固定阈值计数漏掉了什么，以理解因子 2。",
+    "explanation": "Press–Schechter 假设：半径 $R\\propto M^{1/3}$ 的窗口内平滑后的线性过密 $\\delta_R$ 是零均值、方差 $\\sigma^2(M)$ 的高斯随机变量；若球对称坍缩的临界值为 $\\delta_c$（Einstein–de Sitter 中约为 1.686），则 $\\delta_R>\\delta_c$ 的尾概率为 $P(>\\delta_c)=\\frac{1}{\\sqrt{2\\pi}\\sigma}\\int_{\\delta_c}^{\\infty}e^{-\\delta^2/(2\\sigma^2)}\\,d\\delta=\\frac12\\operatorname{erfc}(\\nu/\\sqrt2)$，其中 $\\nu=\\delta_c/\\sigma(M)$。在冷暗物质谱中，小质量尺度的扰动更早进入非线性、已增长得更多，所以 $\\sigma(M)$ 随 $M$ 增大而减小（在对数坐标中是近似幂律）。于是 $\\nu$ 随 $M$ 增大而增大，$e^{-\\nu^2/2}$ 随 $M$ 增大迅速减小；乘上相空间和幂律因子后，晕的丰度在大质量端就呈指数截断。因子 2：如果把 $P(>\\delta_c)$ 直接对 $\\ln \\nu$ 微分，得到的质量分数归一化会少一半；Press 与 Schechter 为恢复“每个质量元最终都属于某个晕”的总质量归一化而乘了 2。其物理根源是“云中云”（cloud-in-cloud）：$R$ 尺度上的过密可能嵌在更大尺度、最终也会坍缩的过密区域中，固定尺度的一次阈值计数会遗漏这些嵌入的坍缩并低估总质量分数。后来 excursion set 把 $\\delta_R$ 随平滑尺度缩小看作零漂移的高斯随机游走，以首次穿越 $\\delta_c$ 作为吸收边界，自然得到相同的因子 2。核心近似包括：初始扰动是高斯随机场；坍缩是球对称并由与质量无关的固定阈值 $\\delta_c$ 判定；忽略并合、潮汐场、椭球坍缩和重子物理。大质量端会受椭球坍缩和高尾统计影响；小质量端会受重子反馈、气体冷却和暗物质自由流等修正；非高斯初始条件也会改变尾部分布。因此 Press–Schechter 质量函数是骨架式的解析近似，不是精确结果。"
+  },
+  {
+    "id": "physics/cosmology/thermal-history#1",
+    "node": "physics/cosmology/thermal-history",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在辐射为主的早期宇宙中，温度 $T$ 与尺度因子 $a$ 近似满足 $T\\propto a^{-1}$，而哈勃参数满足 $H\\propto T^2$。这两条关系的主要依据分别是：",
+    "options": [
+      "A. 绝热膨胀中熵守恒/光子红移，以及 Friedmann 方程中 $\\rho\\propto T^4$",
+      "B. 光子数守恒，以及 $\\rho\\propto T$",
+      "C. 宇宙学常数主导，以及物质密度 $\\propto a^{-3}$",
+      "D. 恒星核合成，以及辐射压 $p=\\rho/3$"
+    ],
+    "answer": "A",
+    "hint": "黑体辐射能量密度 $\\rho_\\gamma\\propto T^4$； Friedmann 方程 $H^2\\propto\\rho$。温度随膨胀下降来自光子红移和熵守恒。",
+    "explanation": "热宇宙近似绝热膨胀，辐射的熵密度 $s\\propto T^3$ 在共动体积中守恒，故 $T\\propto a^{-1}$；等价地，每个光子的能量和数密度随膨胀红移。辐射主导时 Friedmann 方程 $H^2=\\frac{8\\pi G}{3}\\rho$ 中 $\\rho\\propto T^4$，所以 $H\\propto T^2$（忽略常数 $g_*$ 的缓慢变化）；这给出早期 $H^{-1}\\propto T^{-2}$ 的时间—温度关系。B 的 $\\rho\\propto T$ 对辐射错误；C 描述的是晚期暗能量/物质；D 与 $T$、$H$ 关系无关。"
+  },
+  {
+    "id": "physics/cosmology/thermal-history#2",
+    "node": "physics/cosmology/thermal-history",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "虽然氘核的结合能约为 $2.22\\,\\mathrm{MeV}$，但大爆炸核合成直到 $T\\sim0.1\\,\\mathrm{MeV}$ 才大规模开始。最恰当的解释是：",
+    "options": [
+      "A. 在更高温度下高能光子不断光解氘，氘的丰度被压低，形成“氘瓶颈”；等温度降低、光解率下降后，$^{2}\\mathrm H(p,\\gamma)^{3}\\mathrm{He}$ 等反应才迅速进行",
+      "B. 氘核在高温下不稳定，半衰期只有几分钟",
+      "C. 中子在 $T>1\\,\\mathrm{MeV}$ 时已全部衰变",
+      "D. 核力在高温下消失"
+    ],
+    "answer": "A",
+    "hint": "BBN 主要受 $n+p\\leftrightarrow{}^{2}\\mathrm H+\\gamma$ 的光解平衡控制；光子数与重子数之比约为 $10^9$，即使高能光子只占极小的尾概率，也足以在 $T$ 较高时分解氘。",
+    "explanation": "氘核结合能 $B_D\\simeq2.22\\,\\mathrm{MeV}$，但早期光子数远多于重子数，$\\eta^{-1}\\sim10^9$。在 $T\\sim1\\,\\mathrm{MeV}$ 时，黑体谱 Wien 尾部仍有足够多能量大于 $B_D$ 的光子维持 $n+p\\leftrightarrow D+\\gamma$ 的光解平衡，使氘丰度很低；这就是氘瓶颈。随着膨胀降温，光子能量和数密度下降，约在 $T\\sim0.07$–$0.1\\,\\mathrm{MeV}$ 时氘大量形成，随后迅速通过 $D+D$ 等反应合成 $^3\\mathrm H$、$^3\\mathrm{He}$、$^4\\mathrm{He}$。B 错：氘核稳定；C 错：在 $T>1\\,\\mathrm{MeV}$ 弱相互作用仍维持中子—质子平衡，之后自由中子衰变但并非全部消失；D 错：核力在早期依然存在。"
+  },
+  {
+    "id": "physics/cosmology/thermal-history#3",
+    "node": "physics/cosmology/thermal-history",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在瞬时退耦、忽略中微子质量和振荡细节的近似下，$T_\\nu/T_\\gamma=(4/11)^{1/3}$，且 $N_{\\rm eff}=3.044$。取今天 $T_\\gamma=2.7255\\,\\mathrm K$，求今天 $T_\\nu$，以及中微子总能量密度与光子能量密度之比 $\\rho_\\nu/\\rho_\\gamma$。",
+    "options": [],
+    "answer": "$T_\\nu\\simeq1.95\\,\\mathrm K$，$\\rho_\\nu/\\rho_\\gamma\\simeq0.69$。",
+    "hint": "单代费米子与光子的能量密度比是 $(7/8)(T_\\nu/T_\\gamma)^4$；三大学参与 $N_{\\rm eff}=3.044$，故总比值 $=(7/8)(4/11)^{4/3}N_{\\rm eff}$。",
+    "explanation": "$T_\\nu=2.7255\\times(4/11)^{1/3}\\,\\mathrm K$。$(4/11)^{1/3}\\simeq0.714$，故 $T_\\nu\\simeq1.95\\,\\mathrm K$。单代相对论费米子对辐射能量密度的贡献为 $\\rho_\\nu/\\rho_\\gamma=(7/8)(T_\\nu/T_\\gamma)^4=(7/8)(4/11)^{4/3}\\simeq0.227$。用 $N_{\\rm eff}=3.044$ 计及三味中微子及微小非瞬时效应，总比值为 $0.227\\times3.044\\simeq0.69$。因此早期宇宙的总辐射密度约为光子的 $1.69$ 倍；这个中微子背景尚未被直接探测到，但影响 BBN、CMB 和结构形成。"
+  },
+  {
+    "id": "physics/cosmology/thermal-history#4",
+    "node": "physics/cosmology/thermal-history",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用 Saha 方程说明氢复合为什么发生在 $T\\sim0.3\\,\\mathrm{eV}$，而不是氢的电离能 $13.6\\,\\mathrm{eV}$ 对应的温度。请写出 Saha 方程的关键形式，并用光子—重子比 $\\eta\\sim6\\times10^{-10}$ 解释这一压低。",
+    "options": [],
+    "answer": "Saha 方程 $n_en_p/n_H\\propto T^{3/2}e^{-13.6\\,\\mathrm{eV}/kT}$（精确系数依赖统计权重）在 $x_e\\sim1/2$ 时，联立 $n_b=\\eta n_\\gamma\\propto\\eta T^3$ 给出 $kT\\simeq0.33\\,\\mathrm{eV}$。虽然 $e^{-13.6/kT}$ 在 $kT\\ll13.6\\,\\mathrm{eV}$ 时极小，但 $\\eta$ 也很小，意味着光子数远多于重子，高能光子尾仍足以维持大部分氢电离，直到约 $0.3\\,\\mathrm{eV}$ 才允许 $x_e$ 下降；非平衡效应使最后散射略晚（$z\\simeq1100$）。",
+    "hint": "令 $x_e=n_e/n_b$，并把 $n_H\\simeq(1-x_e)n_b$ 代入 Saha 方程，得到 $x_e^2/(1-x_e)\\propto T^{3/2}e^{-B/T}/(\\eta T^3)\\propto\\eta^{-1}T^{-3/2}e^{-B/T}$。取 $x_e=1/2$ 求解 $T$。",
+    "explanation": "热平衡下 Saha 方程为 $\\frac{n_en_p}{n_H}=\\left(\\frac{2\\pi m_e kT}{h^2}\\right)^{3/2}e^{-B/kT}$（忽略统计权重因子 2，取 $B=13.6\\,\\mathrm{eV}$）。设 $x_e=n_e/n_b=n_p/n_b$，$n_H\\simeq(1-x_e)n_b$，且 $n_b=\\eta n_\\gamma\\propto\\eta T^3$，则 $\\frac{x_e^2}{1-x_e}=\\frac{1}{n_b}\\left(\\frac{2\\pi m_e kT}{h^2}\\right)^{3/2}e^{-B/kT}$。虽然 $e^{-B/kT}$ 很小，但 $n_b^{-1}\\propto\\eta^{-1}T^{-3}$ 给出巨大因子：$\\eta\\sim6\\times10^{-10}$ 表示每个重子对应约 $1.6\\times10^9$ 个光子，黑体谱的 Wien 尾部总有足够多 $E>B$ 的光子不断光解氢。数值上取 $x_e\\sim1/2$，代入 $\\eta$ 得 $kT\\simeq0.33\\,\\mathrm{eV}$（在 $T\\sim0.3\\,\\mathrm{eV}$ 时 $x_e$ 约 0.1 左右），远低于 $13.6\\,\\mathrm{eV}$。这说明了复合的“滞后”。此外，复合开始后光子与物质退耦并非瞬时；最后散射发生在 $z\\simeq1100$、$T\\simeq0.26\\,\\mathrm{eV}$，略晚于 Saha 的 $x_e=1/2$ 点，因为复合产生的光子会被再吸收、激发态和辐射传输使实际 $x_e$ 更高。"
+  },
+  {
+    "id": "physics/cosmology/thermal-history#5",
+    "node": "physics/cosmology/thermal-history",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "CMB 温度各向异性谱的第一声学峰为什么位于 $\\ell\\simeq220$ 附近？峰的位置和相对峰高分别携带哪些宇宙学信息？为什么还需要测量偏振？",
+    "options": [],
+    "answer": "最后散射前的光子—重子等离子体近似理想流体，密度扰动以声速 $c_s\\simeq c/\\sqrt{3(1+R)}$ 振荡。从早期到复合，声波传播的共动距离为声视界 $r_s\\simeq147\\,\\mathrm{Mpc}$；最后散射面的共动角直径距离 $D_M(z_*)\\simeq14\\,\\mathrm{Gpc}$（$z_*\\simeq1090$，$D_A=D_M/(1+z_*)\\simeq12.7\\,\\mathrm{Mpc}$），故 $\\theta_s\\simeq r_s/D_M\\simeq0.0105\\,\\mathrm{rad}$，对应多极尺度 $\\ell_A\\equiv\\pi/\\theta_s\\simeq300$。温度各向异性谱的第一声学峰观测在 $\\ell_1\\simeq220\\simeq0.73\\ell_A$，相邻峰间距约为 $\\ell_A$；$\\ell_1$ 不是简单的 $\\pi/\\theta_s\\simeq300$，下移来自有效温度扰动（引力势、Sachs–Wolfe 与 Doppler 项）相对于纯密度振荡的相位差，而非另一个声学尺度。峰位与峰间距主要测量 $D_M(z_*)/r_s$，从而限制复合面的距离、空间曲率、暗能量和膨胀历史；$r_s$ 由重子与暗物质密度决定，并可由峰高联合约束。重子载荷增强压缩（奇）峰相对于稀疏（偶）峰，因此奇偶峰高比主要约束重子密度 $\\Omega_bh^2$；第三峰和阻尼尾等还联合限制暗物质密度 $\\Omega_ch^2$、谱指数 $n_s$、标量振幅 $A_s$ 和再电离光深 $\\tau$，小尺度阻尼尾受 Silk 阻尼及 $N_{\\rm eff}$ 影响。偏振（TE/EE/B）给出声学振荡的四极各向异性信息：TE 相位检验绝热模式并帮助分离峰高效应，EE 的低 $\\ell$ 再电离凸起测量 $\\tau$，引力透镜 B 模可重建物质分布，原初张量 B 模则检验暴胀并限制张标比 $r$；这些独立信息能打破温度谱的参数简并。",
+    "hint": "把多极与角尺度联系：$\\ell_A\\simeq\\pi/\\theta_s$ 给出声学尺度的量级。注意区分共动角直径距离 $D_M(z_*)\\simeq14\\,\\mathrm{Gpc}$ 与角直径距离 $D_A=D_M/(1+z_*)\\simeq12.7\\,\\mathrm{Mpc}$；声视界 $r_s\\simeq147\\,\\mathrm{Mpc}$ 应除以 $D_M$。再想：观测的第一峰为什么比 $\\ell_A$ 小？峰高取决于压缩/稀疏相位中的重子载荷、势阱深度和光子扩散（阻尼尾）；偏振编码最后散射时的四极各向异性。",
+    "explanation": "复合前光子与重子组成近乎理想流体，密度扰动以声速 $c_s\\simeq c/\\sqrt{3(1+R)}$（$R=3\\rho_b/(4\\rho_\\gamma)$）在引力势阱中振荡。声波从早期到复合的共动距离为 $r_s\\simeq147\\,\\mathrm{Mpc}$（略依赖 $\\Omega_bh^2$、$\\Omega_mh^2$）。在平直 ΛCDM 中 $z_*\\simeq1090$，最后散射面的共动角直径距离 $D_M\\simeq14\\,\\mathrm{Gpc}$，角直径距离 $D_A=D_M/(1+z_*)\\simeq12.7\\,\\mathrm{Mpc}$。因此 $\\theta_s=r_s/D_M\\simeq0.0105\\,\\mathrm{rad}$，声学尺度 $\\ell_A\\equiv\\pi/\\theta_s\\simeq300$。观测 TT 第一峰位于 $\\ell_1\\simeq220\\simeq0.73\\ell_A$，而相邻峰间距才约为 $\\ell_A$：不能把 $\\ell_1$ 直接写成 $\\pi/\\theta_s$，因为复合时温度各向异性除密度外还含引力势（Sachs–Wolfe）和速度的 Doppler 项，它们与密度振荡有相位差，使第一个温度峰相对声学尺度下移约 0.27 倍。峰位与峰间距测量 $D_M(z_*)/r_s$。由于 $r_s$ 由 $\\Omega_bh^2$、$\\Omega_mh^2$ 决定并可由峰高联合约束，峰位主要限制 $D_M(z_*)$，结合距离-红移关系可检验空间曲率、暗能量和膨胀历史；平坦性并非只由单个峰位决定，而是由声学峰结构和声视界的物理尺度共同确立。峰高的奇偶比主要测重子密度：重子载荷增加压缩（奇）峰相对稀疏（偶）峰的振幅，故测 $\\Omega_bh^2$；第三峰位置与高度、阻尼尾和总振幅还约束 $\\Omega_ch^2$、$n_s$、$A_s$ 与 $\\tau$（高 $\\ell$ 只依赖组合 $A_s e^{-2\\tau}$）、$N_{\\rm eff}$ 等；Silk 阻尼使小尺度阻尼尾指数下降。CMB 偏振由最后散射时的四极温度各向异性通过 Thomson 散射产生：TE 相关与 TT 的相位关系检验原初扰动是否为绝热模式，并帮助分离重子/暗物质效应；EE 在低 $\\ell$ 的再电离凸起独立测量 $\\tau$，高 $\\ell$ EE 提高参数约束；弱引力透镜把部分 E 模转成 B 模，透镜重建可测量物质分布并打破几何与物质参数的简并；原初张量 B 模是暴胀能标和张标比 $r$ 的独特探针。仅用温度谱有 $A_s$–$\\tau$ 等简并，偏振和透镜提供的独立信息正是必要的。"
+  }
+]

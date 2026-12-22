@@ -1,0 +1,392 @@
+[
+  {
+    "id": "chemistry/biochemistry/biomolecules#1",
+    "node": "chemistry/biochemistry/biomolecules",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "水溶液中，非极性基团倾向于彼此聚集，其直接的热力学驱动力主要是（ ）。",
+    "options": [
+      "A. 非极性基团之间的强静电吸引",
+      "B. 非极性基团周围有序水分子被释放，体系熵增",
+      "C. 非极性基团之间形成氢键",
+      "D. 范德华力显著增强并主导聚集"
+    ],
+    "answer": "B",
+    "hint": "思考疏水效应中水分子排列的有序性发生了什么变化。",
+    "explanation": "疏水效应主要由溶剂（水）的熵增驱动：非极性基团周围的水分子会形成相对有序的笼状结构；当这些基团聚集时，有序水被释放到体相，熵增加。范德华力虽存在但不是主导因素，非极性基团也不能形成氢键或强静电吸引。"
+  },
+  {
+    "id": "chemistry/biochemistry/biomolecules#2",
+    "node": "chemistry/biochemistry/biomolecules",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "蔗糖属于非还原糖，主要原因是（ ）。",
+    "options": [
+      "A. 分子中不含任何羟基",
+      "B. 葡萄糖与果糖的异头碳均参与糖苷键，无游离半缩醛/半缩酮羟基",
+      "C. 分子中只有酮基没有醛基",
+      "D. 分子内强氢键屏蔽了所有羟基"
+    ],
+    "answer": "B",
+    "hint": "还原糖需要保留游离的异头碳（半缩醛或半缩酮羟基）。",
+    "explanation": "蔗糖由葡萄糖的 C1 与果糖的 C2（两个异头碳）通过糖苷键连接，两个异头碳都被锁定，不能开环暴露游离醛基/酮基，因此不能作为还原剂。A、D 与事实不符；C 只描述了果糖部分，不能解释蔗糖整体非还原。"
+  },
+  {
+    "id": "chemistry/biochemistry/biomolecules#3",
+    "node": "chemistry/biochemistry/biomolecules",
+    "difficulty": 2,
+    "type": "short",
+    "question": "什么是氨基酸的等电点（pI）？对于侧链不解离的中性氨基酸，pI 如何由 $pK_a$ 近似计算？",
+    "options": [],
+    "answer": "净电荷为零时的 pH；$pI\\approx(pK_{a1}+pK_{a2})/2$",
+    "hint": "先写出两性离子物种，找到它两侧的电离平衡。",
+    "explanation": "等电点是氨基酸净电荷恰好为零时的 pH。中性氨基酸在低 pH 时以阳离子为主，随着 pH 升高依次失去 $\\alpha$-COOH 与 $\\alpha$-NH$_3^+$ 的质子，中间的两性离子（-COO⁻ 与 -NH$_3^+$）净电荷为零，其浓度在两侧 $pK_a$ 的中间最大，故 $pI\\approx(pK_{a1}+pK_{a2})/2$。"
+  },
+  {
+    "id": "chemistry/biochemistry/biomolecules#4",
+    "node": "chemistry/biochemistry/biomolecules",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "L-天冬氨酸的 $\\alpha$-COOH 的 $pK_a$ 为 1.88，侧链 $\\beta$-COOH 的 $pK_a$ 为 3.65，$\\alpha$-NH$_3^+$ 的 $pK_a$ 为 9.60。计算其等电点 pI。",
+    "options": [],
+    "answer": "约 2.77",
+    "hint": "侧链含可解离酸性基团时，要选取包夹两性离子的两个 $pK_a$，而不是想当然地取 $\\alpha$-COOH 与 $\\alpha$-NH$_3^+$。",
+    "explanation": "天冬氨酸在中性附近的主要物种为：$\\alpha$-COO⁻、$\\beta$-COO⁻、$\\alpha$-NH$_3^+$，净电荷为 -1。要得到净电荷为 0 的上一个质子化物种，需先把 $\\beta$-COO⁻ 质子化；此平衡由上侧两个酸性基团的 $pK_a$ 决定。故 $pI=(1.88+3.65)/2=2.765\\approx2.77$。若误用 1.88 与 9.60 会得到约 5.74，对应的物种净电荷为 -1，不是等电点。"
+  },
+  {
+    "id": "chemistry/biochemistry/biomolecules#5",
+    "node": "chemistry/biochemistry/biomolecules",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "Anfinsen 的核糖核酸酶复性实验（变性后去除尿素与还原剂，酶活性逐步恢复）说明了什么？这一结论是否意味着任意多肽链在任意条件下都能自发找到唯一正确构象？",
+    "options": [],
+    "answer": "一级结构（氨基酸序列）包含高级结构所需的全部信息，在适宜条件下可自发折叠到天然构象；但这不意味着任意条件、任意序列都能唯一折叠，错误折叠与聚集体也可能出现。",
+    "hint": "从热力学最稳定态、疏水塌缩与二硫键正确配对来考虑。",
+    "explanation": "Anfinsen 实验表明：纯化的核糖核酸酶经尿素变性和还原后，在去除变性剂、氧化恢复二硫键的条件下，可重新形成正确二硫键并恢复活性，说明天然构象是氨基酸序列所决定的自由能较低状态，折叠信息存在于一级结构中。但这是有条件的：需要正确的缓冲液、温度、二硫键氧化还原环境与分子伴侣等；并且许多多肽可能存在动力学捕获的亚稳态或聚集，故不能推广为“任何序列在任意条件下都必然唯一折叠”。"
+  },
+  {
+    "id": "chemistry/biochemistry/enzymes#1",
+    "node": "chemistry/biochemistry/enzymes",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "酶加速化学反应的机制是（ ）。",
+    "options": [
+      "A. 提高反应物的自由能",
+      "B. 降低反应的活化能，且不改变反应的平衡常数",
+      "C. 改变反应的 $\\Delta G^\\circ$，使反应向正方向移动",
+      "D. 通过消耗 ATP 改变反应的平衡位置"
+    ],
+    "answer": "B",
+    "hint": "酶是催化剂，只影响达到平衡的速率，不影响平衡位置。",
+    "explanation": "酶通过稳定过渡态、降低活化能垒来加快反应速率；它不改变始态与终态的自由能差，因此不改变 $\\Delta G^\\circ$ 与平衡常数。A 把能量变化方向说反；C、D 混淆了催化与改变反应热力学推动力的概念。"
+  },
+  {
+    "id": "chemistry/biochemistry/enzymes#2",
+    "node": "chemistry/biochemistry/enzymes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在竞争性抑制剂存在下，若不断增大底物浓度，按米氏动力学（纯竞争模型）将观察到（ ）。",
+    "options": [
+      "A. $V_{\\max}$ 不变，表观 $K_m$ 增大",
+      "B. $V_{\\max}$ 降低，$K_m$ 不变",
+      "C. $V_{\\max}$ 与 $K_m$ 按相同比例降低",
+      "D. $V_{\\max}$ 降低，表观 $K_m$ 增大"
+    ],
+    "answer": "A",
+    "hint": "竞争性抑制剂与底物争夺游离酶 E，高底物能把它“挤走”。",
+    "explanation": "竞争性抑制时表观 $K_m^{\\mathrm{app}}=K_m(1+[I]/K_i)$，增大；但 $V_{\\max}$ 由酶浓度与 $k_{cat}$ 决定，不被改变。足够高的 $[S]$ 可使平衡转向 ES，速率仍能趋近 $V_{\\max}$。B、D 描述的是非竞争性或混合型抑制；C 描述反竞争性抑制。"
+  },
+  {
+    "id": "chemistry/biochemistry/enzymes#3",
+    "node": "chemistry/biochemistry/enzymes",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某酶按米氏动力学反应，$K_m=2.0\\ \\mathrm{mM}$，$V_{\\max}=12\\ \\mu\\mathrm{mol\\cdot min^{-1}}$。当 $[S]=6.0\\ \\mathrm{mM}$ 时，初始速率 $v$ 为多少？",
+    "options": [],
+    "answer": "$9.0\\ \\mu\\mathrm{mol\\cdot min^{-1}}$",
+    "hint": "直接代入 $v=V_{\\max}[S]/(K_m+[S])$。",
+    "explanation": "$v=12\\times 6.0/(2.0+6.0)=12\\times 0.75=9.0\\ \\mu\\mathrm{mol\\cdot min^{-1}}$。此时 $[S]=3K_m$，反应已达到 $75\\%$ 的 $V_{\\max}$；这也是一个检验：$[S]/K_m=3$ 时 $v/V_{\\max}=3/4$。"
+  },
+  {
+    "id": "chemistry/biochemistry/enzymes#4",
+    "node": "chemistry/biochemistry/enzymes",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对机理 $E+S \\rightleftharpoons ES \\rightarrow E+P$，用稳态近似推导米氏方程 $v=V_{\\max}[S]/(K_m+[S])$，写出 $K_m$ 的表达式，并说明 $K_m\\approx K_d$ 的条件。",
+    "options": [],
+    "answer": "$K_m=(k_{-1}+k_2)/k_1$；当 $k_2\\ll k_{-1}$ 时 $K_m\\approx K_d=k_{-1}/k_1$。",
+    "hint": "设 $v=k_2[ES]$，$[E]_T=[E]+[ES]$，令 $d[ES]/dt=0$。",
+    "explanation": "按稳态近似，$d[ES]/dt=k_1[E][S]-(k_{-1}+k_2)[ES]=0$，故 $[ES]=k_1[E][S]/(k_{-1}+k_2)$。由 $[E]=[E]_T-[ES]$，解得 $[ES]=[E]_T[S]/\\big((k_{-1}+k_2)/k_1+[S]\\big)$。令 $K_m=(k_{-1}+k_2)/k_1$，$V_{\\max}=k_2[E]_T$，代入 $v=k_2[ES]$ 即得 $v=V_{\\max}[S]/(K_m+[S])$。$K_m$ 包含 $k_2$；只有当 $k_2\\ll k_{-1}$（催化步骤远慢于底物解离）时，$K_m\\approx k_{-1}/k_1=K_d$，此时它才可近似作为亲和力的度量。"
+  },
+  {
+    "id": "chemistry/biochemistry/enzymes#5",
+    "node": "chemistry/biochemistry/enzymes",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "酶为什么既能显著加快反应，又不改变反应的平衡？请结合过渡态稳定与结合能解释，并以丝氨酸蛋白酶为例说明。",
+    "options": [],
+    "answer": "酶选择性稳定过渡态，降低活化自由能，从而降低到达过渡态的概率；但不改变始态与终态的自由能差，故平衡常数不变。",
+    "hint": "过渡态理论 $k\\propto e^{-\\Delta G^\\ddagger/RT}$；酶与过渡态互补结合。",
+    "explanation": "反应速率由活化自由能垒 $\\Delta G^\\ddagger$ 决定。酶的结合位点与过渡态的几何和电荷分布更互补，提供的结合能优先稳定过渡态，于是 $\\Delta G^\\ddagger$ 降低、速率增大；而反应的 $\\Delta G^\\circ$ 只取决于始态与终态，酶不改变它，平衡常数也不变。丝氨酸蛋白酶中，Ser–His–Asp 三联体使 Ser 亲核进攻羰基；形成的四面体中间体带负电，氧阴离子洞以氢键稳定这个过渡态类似的负电荷，使这一高能步骤的能垒下降。"
+  },
+  {
+    "id": "chemistry/biochemistry/membranes-signaling#1",
+    "node": "chemistry/biochemistry/membranes-signaling",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "神经细胞的静息膜电位更接近 K⁺ 的平衡电位，主要原因是（ ）。",
+    "options": [
+      "A. 静息膜对 K⁺ 的通透性相对高于其他离子",
+      "B. 细胞内 K⁺ 浓度低于胞外",
+      "C. Na⁺/K⁺-ATPase 直接产生全部膜电位",
+      "D. 膜对 Na⁺ 完全不通透"
+    ],
+    "answer": "A",
+    "hint": "静息电位的数值由离子梯度与相对通透性共同决定。",
+    "explanation": "静息膜上有较多开放的 K⁺ 漏通道，对 K⁺ 的相对通透性远高于 Na⁺；K⁺ 顺浓度差外流，留下带负电的大分子，使膜内为负，膜电位接近 K⁺ 平衡电位。B 方向相反（K⁺ 内高外低）；C 错在钠钾泵是生电泵但静息电位主要由 K⁺ 通透性形成；D 错在膜对 Na⁺ 仍有少量通透性。"
+  },
+  {
+    "id": "chemistry/biochemistry/membranes-signaling#2",
+    "node": "chemistry/biochemistry/membranes-signaling",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Na⁺/K⁺-ATPase 每水解 1 分子 ATP 的化学计量是（ ）。",
+    "options": [
+      "A. 泵出 3 个 Na⁺，泵入 2 个 K⁺",
+      "B. 泵出 2 个 Na⁺，泵入 3 个 K⁺",
+      "C. 泵出 1 个 Na⁺，泵入 1 个 K⁺",
+      "D. 泵入 3 个 Na⁺，泵出 2 个 K⁺"
+    ],
+    "answer": "A",
+    "hint": "该泵每次循环向外净移 1 个正电荷。",
+    "explanation": "Na⁺/K⁺-ATPase 每水解 1 个 ATP 将 3 个 Na⁺ 泵出细胞、2 个 K⁺ 泵入细胞，净向外移出 1 个正电荷，因此具有生电性。B 的方向/数目写反；C 不是该泵的计量；D 把运输方向完全颠倒。"
+  },
+  {
+    "id": "chemistry/biochemistry/membranes-signaling#3",
+    "node": "chemistry/biochemistry/membranes-signaling",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $37^\\circ\\mathrm C$（约 310 K）时，某单价阳离子在胞外浓度是胞内的 10 倍。其平衡电位 $E=\\psi_{\\mathrm{in}}-\\psi_{\\mathrm{out}}$ 约为多少？按 Nernst 方程 $E=\\frac{RT}{zF}\\ln\\frac{C_{\\mathrm{out}}}{C_{\\mathrm{in}}}$ 计算。",
+    "options": [],
+    "answer": "约 +61 mV",
+    "hint": "310 K 下一价离子浓度比每差 10 倍，电位约差 61 mV。",
+    "explanation": "$E=\\frac{RT}{zF}\\ln 10\\approx\\frac{8.314\\times310}{1\\times96485}\\times2.303\\approx0.0615\\ \\mathrm V=+61\\ \\mathrm{mV}$。正号表示膜内相对于膜外为正，电化学梯度（浓度梯度向外）需要这个电场来平衡。若离子为二价阳离子，则 $z=2$，结果约为 +31 mV。"
+  },
+  {
+    "id": "chemistry/biochemistry/membranes-signaling#4",
+    "node": "chemistry/biochemistry/membranes-signaling",
+    "difficulty": 4,
+    "type": "short",
+    "question": "简述 Gq 偶联 GPCR 的信号通路：从配体结合到产生哪些第二信使、分别激活什么效应分子。",
+    "options": [],
+    "answer": "配体→GPCR→Gαq-GTP→PLCβ→水解 PIP₂ 生成 IP₃ 与 DAG；IP₃ 打开内质网 Ca²⁺ 通道，DAG 与 Ca²⁺ 激活 PKC。",
+    "hint": "记住 PLCβ 的底物是 PIP₂，产物有两个分支。",
+    "explanation": "配体结合 GPCR 后，Gαq 结合 GTP 并激活磷脂酶 Cβ（PLCβ），水解膜上的 PIP₂ 生成 IP₃（水溶性，扩散至内质网）与 DAG（留在膜上）。IP₃ 结合内质网 IP₃ 受体钙通道，释放 Ca²⁺；DAG 与 Ca²⁺ 共同激活蛋白激酶 C。Ca²⁺ 还可结合钙调蛋白调节其他靶蛋白。该通路把膜上信号转成胞内钙信号与磷酸化信号。"
+  },
+  {
+    "id": "chemistry/biochemistry/membranes-signaling#5",
+    "node": "chemistry/biochemistry/membranes-signaling",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么 Ca²⁺ 适合作为第二信使？请从静息浓度、跨膜梯度、细胞响应速度与终止机制几方面说明。",
+    "options": [],
+    "answer": "胞质静息 Ca²⁺ 极低（约 10⁻⁷ M），与胞外/内质网腔存在巨大梯度；刺激时通道开放使 Ca²⁺ 迅速升高，结合钙调蛋白等靶蛋白产生快速响应；泵与交换体及缓冲蛋白迅速降低 Ca²⁺，使信号可逆终止。",
+    "hint": "第二信使需要低本底、快速升高、可迅速清除。",
+    "explanation": "细胞质游离 Ca²⁺ 静息浓度约 $10^{-7}\\ \\mathrm M$，而胞外约 $10^{-3}\\ \\mathrm M$、内质网腔更高。巨大电化学梯度与泵（Ca²⁺-ATPase、Na⁺/Ca²⁺ 交换体）使静息时 Ca²⁺ 保持极低，因此少量 Ca²⁺ 内流或释放就足以显著改变浓度、提供高信噪比；Ca²⁺ 与钙调蛋白、PKC 等快速结合，响应迅速；随后由泵、交换体回收 Ca²⁺，信号及时结束。长期高 Ca²⁺ 会诱发凋亡等毒性，所以这种调控必须严格。"
+  },
+  {
+    "id": "chemistry/biochemistry/metabolism#1",
+    "node": "chemistry/biochemistry/metabolism",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "1 分子葡萄糖经糖酵解（到 2 分子丙酮酸）的净产物是（ ）。",
+    "options": [
+      "A. 4 ATP、2 NADH、2 丙酮酸",
+      "B. 2 ATP、2 NADH、2 丙酮酸",
+      "C. 2 ATP、0 NADH、2 丙酮酸",
+      "D. 30 ATP、2 丙酮酸"
+    ],
+    "answer": "B",
+    "hint": "注意投资阶段已经消耗了 2 ATP。",
+    "explanation": "糖酵解投资阶段消耗 2 ATP，收益阶段生成 4 ATP，净得 2 ATP；同时生成 2 NADH 与 2 丙酮酸。A 是粗产 ATP 数而非净得；C 漏掉 NADH；D 是完全氧化后的总 ATP 数量级，不属于糖酵解。"
+  },
+  {
+    "id": "chemistry/biochemistry/metabolism#2",
+    "node": "chemistry/biochemistry/metabolism",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "三羧酸循环每氧化 1 分子乙酰 CoA，直接产生的能量物质与还原当量是（ ）。",
+    "options": [
+      "A. 3 NADH、1 FADH₂、1 GTP、2 CO₂",
+      "B. 2 NADH、2 FADH₂、2 GTP、2 CO₂",
+      "C. 4 NADH、0 FADH₂、1 ATP、0 CO₂",
+      "D. 1 NADH、1 FADH₂、1 GTP、2 CO₂"
+    ],
+    "answer": "A",
+    "hint": "循环中有两次氧化脱羧和一次底物水平磷酸化。",
+    "explanation": "每轮 TCA 循环：异柠檬酸脱氢酶、α-酮戊二酸脱氢酶、苹果酸脱氢酶共生成 3 NADH；琥珀酸脱氢酶生成 1 FADH₂；琥珀酰 CoA 合成酶生成 1 GTP；同时释放 2 CO₂。这些还原当量随后进入电子传递链产生大量 ATP。"
+  },
+  {
+    "id": "chemistry/biochemistry/metabolism#3",
+    "node": "chemistry/biochemistry/metabolism",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "按 NADH 产生 2.5 ATP、FADH₂ 产生 1.5 ATP、GTP 按 1 ATP 计，且胞质 NADH 经苹果酸-天冬氨酸穿梭（每个 2.5 ATP）计，1 分子葡萄糖完全氧化净产生的 ATP 约为多少？",
+    "options": [],
+    "answer": "约 32 ATP",
+    "hint": "把糖酵解、丙酮酸脱氢、TCA 与氧化磷酸化的账逐项相加，别忘了净得 ATP 是 2。",
+    "explanation": "糖酵解净 2 ATP + 2 个胞质 NADH（2×2.5=5 ATP）；丙酮酸脱氢酶复合体 2 个 NADH（5 ATP）；TCA 每乙酰 CoA 3 NADH+1 FADH₂+1 GTP，两轮共 6 NADH（15）、2 FADH₂（3）、2 GTP（2）。合计 2+5+5+15+3+2=32 ATP。若胞质 NADH 走甘油-3-磷酸穿梭（每个 1.5 ATP），则为 30 ATP；数值依穿梭方式与教材约定而异。"
+  },
+  {
+    "id": "chemistry/biochemistry/metabolism#4",
+    "node": "chemistry/biochemistry/metabolism",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么糖异生不是糖酵解的简单逆过程？请指出糖酵解中被旁路的三个不可逆步骤及对应的糖异生旁路酶。",
+    "options": [],
+    "answer": "糖酵解三个不可逆步骤：己糖激酶、PFK-1、丙酮酸激酶；旁路：葡萄糖-6-磷酸酶、果糖-1,6-二磷酸酶-1、丙酮酸羧化酶+PEPCK。",
+    "hint": "从热力学上找“逆反应仍放能、不能直接倒着走”的步骤。",
+    "explanation": "糖酵解的己糖激酶、磷酸果糖激酶-1、丙酮酸激酶都伴随较大的负自由能变化，逆反应无法在生理条件下直接进行。糖异生分别用葡萄糖-6-磷酸酶把 6-磷酸葡萄糖去磷酸化、果糖-1,6-二磷酸酶-1 把 1,6-二磷酸果糖去磷酸化，以及丙酮酸羧化酶（丙酮酸→草酰乙酸）与 PEPCK（草酰乙酸→PEP）的联合旁路绕过丙酮酸激酶。F-2,6-二磷酸激活 PFK-1、抑制 FBPase-1，使合成与分解互反调控。"
+  },
+  {
+    "id": "chemistry/biochemistry/metabolism#5",
+    "node": "chemistry/biochemistry/metabolism",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "比较脂肪酸 β-氧化与脂肪酸合成的区室、关键辅因子与调控信号，并说明为什么二者不能简单视为互逆反应。",
+    "options": [],
+    "answer": "β-氧化在线粒体，需 FAD、NAD⁺、CoA，由肉碱穿梭输入；合成在胞质，需乙酰 CoA 羧化生成的丙二酰 CoA、NADPH 与不同酶系，受柠檬酸/胰岛素激活、脂酰 CoA 抑制。区室、酶、辅因子与调控均不同。",
+    "hint": "从“在哪里、用谁的还原力、由谁调控”三个角度比较。",
+    "explanation": "β-氧化发生在线粒体基质，活化在胞质，脂酰 CoA 经肉碱穿梭进入；每轮产生 FADH₂、NADH 与乙酰 CoA，由能量不足信号（AMP、胰高血糖素等）促进。脂肪酸合成在胞质，乙酰 CoA 羧化酶（ACC）催化生成丙二酰 CoA，以 NADPH 提供还原力，由脂肪酸合酶延长链；胰岛素与柠檬酸激活，长链脂酰 CoA 抑制。二者在空间、反应方向、辅因子（NAD⁺/FAD 对 NADPH）与调控上均不同；若同时开启会造成无效循环并浪费 ATP，因此受互反调控严格分离。"
+  },
+  {
+    "id": "chemistry/biochemistry/nucleic-acids#1",
+    "node": "chemistry/biochemistry/nucleic-acids",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "DNA 复制的方式是（ ）。",
+    "options": [
+      "A. 保守复制，子代保留完整亲代双链",
+      "B. 半保留复制，每个子代双链含一条亲代链与一条新链",
+      "C. 分散复制，子代链由亲代片段与新片段混合而成",
+      "D. 逆转录复制，以 RNA 为模板合成 DNA"
+    ],
+    "answer": "B",
+    "hint": "回忆 Meselson–Stahl 密度梯度离心实验第一代的条带。",
+    "explanation": "半保留复制中，亲代双链解开，每条链作模板合成互补新链，子代分子各含一条旧链与一条新链；Meselson–Stahl 实验第一代出现单一“中密度”条带，支持该模型。保守复制会产生全重与全轻两条带；分散复制与密度梯度结果不符；逆转录是某些病毒/端粒酶的机制，不是 DNA 复制的普遍方式。"
+  },
+  {
+    "id": "chemistry/biochemistry/nucleic-acids#2",
+    "node": "chemistry/biochemistry/nucleic-acids",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "DNA 聚合酶催化新生链延伸的方向是（ ）。",
+    "options": [
+      "A. 5'→3'，需要引物提供 3'-OH",
+      "B. 5'→3'，不需要引物",
+      "C. 3'→5'，需要引物提供 5'-P",
+      "D. 3'→5'，不需要引物"
+    ],
+    "answer": "A",
+    "hint": "新核苷酸加到链的哪一端？DNA 聚合酶能否从头起始？",
+    "explanation": "DNA 聚合酶以模板指导，将 dNTP 加到新生链的 3'-OH 上，因此延伸方向为 5'→3'；它不能从头合成，需要一段 RNA 引物提供起始的 3'-OH。其 3'→5' 外切酶活性用于校对，并非合成方向。"
+  },
+  {
+    "id": "chemistry/biochemistry/nucleic-acids#3",
+    "node": "chemistry/biochemistry/nucleic-acids",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某双链 DNA 样本中腺嘌呤 A 占全部碱基的 30%。按 Chargaff 规则，鸟嘌呤 G 占全部碱基的百分比是多少？",
+    "options": [],
+    "answer": "20%",
+    "hint": "A=T，故 A+T=60%；剩余为 G+C。",
+    "explanation": "双链 DNA 中 A=T，因此 T 也占 30%，A+T=60%；G+C=40%。又因 G=C，故 G=C=20%。注意 Chargaff 规则对双链 DNA 成立，对单链 RNA 不一定成立。"
+  },
+  {
+    "id": "chemistry/biochemistry/nucleic-acids#4",
+    "node": "chemistry/biochemistry/nucleic-acids",
+    "difficulty": 4,
+    "type": "short",
+    "question": "简述乳糖操纵子（lac operon）中乳糖与葡萄糖对转录的调控逻辑。",
+    "options": [],
+    "answer": "乳糖经异乳糖解除阻遏蛋白抑制；葡萄糖缺乏时 cAMP 升高、CAP-cAMP 正调控，二者同时满足时转录高效；葡萄糖存在时分解代谢物阻遏使转录很弱。",
+    "hint": "阻遏蛋白负责“底物是否存在”，CAP-cAMP 负责“能量是否充足”。",
+    "explanation": "无乳糖时 lacI 阻遏蛋白结合操纵基因，转录被阻断。乳糖的异构体异乳糖结合阻遏蛋白使其脱落，解除负调控。同时，cap 位点结合 CAP-cAMP 复合体提供正调控：葡萄糖缺乏时腺苷酸环化酶活性高、cAMP 升高，CAP-cAMP 结合启动子上游促进 RNA 聚合酶结合；葡萄糖充足时 cAMP 低，即使有乳糖，转录仍弱（分解代谢物阻遏）。因此 lac 操纵子只在“有乳糖、缺葡萄糖”时高效表达。"
+  },
+  {
+    "id": "chemistry/biochemistry/nucleic-acids#5",
+    "node": "chemistry/biochemistry/nucleic-acids",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么 DNA 复制需要 RNA 引物，而转录不需要引物？两者在化学机制上的根本区别是什么？",
+    "options": [],
+    "answer": "DNA 聚合酶只能把 dNTP 加到已有 3'-OH 上，不能从头起始；RNA 聚合酶能直接识别启动子并在起始位点从头合成。",
+    "hint": "比较两种聚合酶的起始能力与模板识别方式。",
+    "explanation": "DNA 聚合酶催化引物（或新生链）3'-OH 对 dNTP 的 $\\alpha$-磷酸进攻，必须有游离 3'-OH，因此需要引物酶先合成 RNA 引物提供起始端；其起始位点由复制起点、模板与引物酶复合体等决定。RNA 聚合酶则能在启动子处识别特定启动子元件，使起始核苷酸直接结合并以 3'-OH 发起磷酸二酯键形成，不需要引物；启动子本身提供序列特异性的起始定位。前者保证复制保真所需的校对与引物切除，后者适应转录对精确启动子依赖的调控。"
+  },
+  {
+    "id": "chemistry/biochemistry/proteins#1",
+    "node": "chemistry/biochemistry/proteins",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "多肽链的书写与合成方向是（ ）。",
+    "options": [
+      "A. 从 C 端到 N 端，N 端首先合成",
+      "B. 从 N 端到 C 端，N 端首先合成",
+      "C. 从 N 端到 C 端，C 端首先合成",
+      "D. 两个方向同时对称延伸"
+    ],
+    "answer": "B",
+    "hint": "核糖体在肽链的哪一端添加新的氨基酸？",
+    "explanation": "核糖体沿 mRNA 读取密码子，把新氨基酸加到新生肽链的 C 端，因此肽链从 N 端向 C 端延伸，按 N→C 方向书写；N 端是最先合成的、保留游离氨基的一端。"
+  },
+  {
+    "id": "chemistry/biochemistry/proteins#2",
+    "node": "chemistry/biochemistry/proteins",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 α-螺旋的结构，下列正确的是（ ）。",
+    "options": [
+      "A. 侧链向内，主链 NH 与 C=O 之间形成 i 与 i+4 的氢键",
+      "B. 侧链向外，主链 NH 与 C=O 之间形成 i 与 i+4 的氢键",
+      "C. 靠二硫键维持螺旋，每圈 3.6 个残基",
+      "D. 是 β-折叠的反平行排列"
+    ],
+    "answer": "B",
+    "hint": "α-螺旋是右手螺旋，侧链朝向外部，氢键沿螺旋轴方向平行。",
+    "explanation": "α-螺旋中，主链 C=O 的氧与后方第 4 个残基（i+4）的 NH 形成氢键，每圈约 3.6 个残基、螺距约 0.54 nm；侧链伸向螺旋外侧，主链与氢键沿轴排列。二硫键不是维持螺旋的常规因素；β-折叠是另一类二级结构。"
+  },
+  {
+    "id": "chemistry/biochemistry/proteins#3",
+    "node": "chemistry/biochemistry/proteins",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某球状蛋白由 200 个氨基酸残基组成。按蛋白质中平均残基分子量约 110 Da 估算，该蛋白的分子量约为多少？",
+    "options": [],
+    "answer": "约 22,000 Da（22 kDa）",
+    "hint": "110 Da 已是“残基”的平均质量，已扣除了形成肽键时失去的水。",
+    "explanation": "使用平均残基质量 110 Da 时已把每形成一个肽键失去的水折算进去，故 $200\\times110=22,000\\ \\mathrm{Da}\\approx22\\ \\mathrm{kDa}$。若用游离氨基酸平均分子量约 128 Da 再扣去 199 个水，同样得到约 $200\\times128-199\\times18\\approx22,000\\ \\mathrm{Da}$；注意不要重复扣水。"
+  },
+  {
+    "id": "chemistry/biochemistry/proteins#4",
+    "node": "chemistry/biochemistry/proteins",
+    "difficulty": 4,
+    "type": "short",
+    "question": "简述蛋白质变性后能否复性，以及 Anfinsen 核糖核酸酶实验对“结构决定功能”的启示。",
+    "options": [],
+    "answer": "在温和条件下去除变性剂并恢复正确二硫键，部分蛋白可以复性；说明一级结构（氨基酸序列）决定高级结构，天然构象是自由能较低状态。",
+    "hint": "区分“变性可逆”与“变性不可逆”，并注意二硫键的正确配对。",
+    "explanation": "变性是高级结构被破坏而一级结构（共价骨架）通常保持；若变性条件温和、去除变性剂后多肽链能正确折叠并重新形成二硫键，蛋白质可恢复活性（如核糖核酸酶）。这说明氨基酸序列提供了折叠所需信息，天然构象是热力学有利态；但强变性、高温或错误二硫键配对可导致不可逆失活或聚集，因此并非所有变性都可复性。"
+  },
+  {
+    "id": "chemistry/biochemistry/proteins#5",
+    "node": "chemistry/biochemistry/proteins",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么脯氨酸（Pro）和甘氨酸（Gly）常出现在 α-螺旋的末端、中断处或 β-转角中，而不易出现在 α-螺旋的内部？",
+    "options": [],
+    "answer": "Pro 的吡咯环使主链无法提供酰胺 NH 参与 i→i+4 氢键且构象受限制，破坏螺旋；Gly 侧链小、构象自由度大，增加螺旋的不稳定性，但二者都适合形成转角。",
+    "hint": "从主链氢键供体与构象熵两方面考虑。",
+    "explanation": "α-螺旋依赖每个残基的 NH 与 i-4 位 C=O 形成规则氢键。脯氨酸的氮原子参与吡咯环，没有可用的酰胺 NH，且其刚性环限制 $\\phi$ 角，会使螺旋产生弯折或中断；甘氨酸没有侧链，主链构象的熵代价小、过于灵活，也倾向于破坏规则螺旋。二者都能满足 β-转角中急剧转弯所需的构象，因此常位于转角或螺旋末端。"
+  }
+]

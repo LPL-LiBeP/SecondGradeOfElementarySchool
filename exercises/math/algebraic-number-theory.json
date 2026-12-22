@@ -513,5 +513,70 @@
     "answer": "逐素数比较局部 Euler 因子：分裂、惰性、分歧分别对应 $\\chi_D(p)=1,-1,0$。",
     "hint": "$p$ 在二次域中分裂 ⇔ $\\chi_D(p)=1$；惰性 ⇔ $-1$；分歧 ⇔ $0$。",
     "explanation": "两边有绝对收敛的 Euler 乘积，只需逐个素数比较局部因子。设 $p\\nmid D$。$p$ 在 $K$ 中分裂当且仅当 $\\chi_D(p)=1$，此时 $(p)=\\mathfrak p\\bar{\\mathfrak p}$，两素理想范数均为 $p$，$\\zeta_K$ 在 $p$ 的局部因子为 $(1-p^{-s})^{-2}$；而 $\\zeta(s)$ 的局部因子 $(1-p^{-s})^{-1}$ 乘 $L(s,\\chi_D)$ 的 $(1-p^{-s})^{-1}$ 正好相同。$p$ 惰性时 $\\chi_D(p)=-1$，$(p)$ 是范数 $p^2$ 的素理想，局部因子为 $(1-p^{-2s})^{-1}$，与 $(1-p^{-s})^{-1}(1+p^{-s})^{-1}$ 相等。$p\\mid D$ 时 $p$ 分歧，$\\chi_D(p)=0$，$L$ 的局部因子为 $1$，$\\zeta_K$ 的局部因子为 $(1-p^{-s})^{-1}$，也与 $\\zeta$ 相同。因此两边的 Euler 乘积在 $\\operatorname{Re}s>1$ 相等。"
+  },
+  {
+    "id": "math/algebraic-number-theory/local-fields#1",
+    "node": "math/algebraic-number-theory/local-fields",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "求 $v_2(12)$，其中 $v_2$ 为 $2$-进赋值。",
+    "options": [
+      "A. 1",
+      "B. 2",
+      "C. 3",
+      "D. 4"
+    ],
+    "answer": "B",
+    "hint": "把 12 分解为素因子幂的乘积。",
+    "explanation": "$12=2^2\\cdot 3$，故 $v_2(12)=2$，选 B。"
+  },
+  {
+    "id": "math/algebraic-number-theory/local-fields#2",
+    "node": "math/algebraic-number-theory/local-fields",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 $\\mathbb{Z}_p$（$p$ 为素数），下列哪一项正确？",
+    "options": [
+      "A. 每个非零理想都是 $p^n\\mathbb{Z}_p$（$n\\ge 0$）",
+      "B. 单位群为 $p\\mathbb{Z}_p$",
+      "C. 剩余域 $\\mathbb{Z}_p/p\\mathbb{Z}_p$ 同构于 $\\mathbb{Q}_p$",
+      "D. 每个 $\\mathbb{Z}_p$ 中的元素都是非负整数"
+    ],
+    "answer": "A",
+    "hint": "$\\mathbb{Z}_p$ 是离散赋值环，素元是 $p$。",
+    "explanation": "$\\mathbb{Z}_p$ 的非零理想恰为 $p^n\\mathbb{Z}_p$；单位群是 $\\mathbb{Z}_p^\\times=\\{v_p(x)=0\\}$ 而非 $p\\mathbb{Z}_p$；剩余域是 $\\mathbb{F}_p$；$\\mathbb{Z}_p$ 含有非整数的 $p$-进数，如 $\\sum_{n\\ge0}p^n=1/(1-p)$。故选 A。"
+  },
+  {
+    "id": "math/algebraic-number-theory/local-fields#3",
+    "node": "math/algebraic-number-theory/local-fields",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "计算 $v_3\\left(\\dfrac{81}{54}\\right)$。",
+    "options": [],
+    "answer": "$1$",
+    "hint": "分别计算分子与分母的 $3$-进赋值后相减。",
+    "explanation": "$81=3^4$，$54=2\\cdot 3^3$，故 $v_3(81/54)=4-3=1$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/local-fields#4",
+    "node": "math/algebraic-number-theory/local-fields",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用 Hensel 引理的简单根形式判断：$f(x)=x^2-6$ 在 $\\mathbb{Z}_5$ 中是否有根 $\\alpha\\equiv 1\\pmod 5$？说明条件。",
+    "options": [],
+    "answer": "有，且唯一；$f(1)=-5\\equiv0\\pmod 5$，$f'(1)=2\\not\\equiv0\\pmod 5$。",
+    "hint": "取 $a=1$，检查 $f(a)\\bmod 5$ 与 $f'(a)\\bmod 5$。",
+    "explanation": "$f(1)=1-6=-5\\equiv0\\pmod 5$，$f'(1)=2\\not\\equiv0\\pmod 5$。由 Hensel 引理存在唯一的 $\\alpha\\in\\mathbb{Z}_5$ 满足 $f(\\alpha)=0$ 且 $\\alpha\\equiv1\\pmod 5$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/local-fields#5",
+    "node": "math/algebraic-number-theory/local-fields",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $x,y\\in\\mathbb{Q}_p$，且 $|x|_p\\ne|y|_p$。证明 $|x+y|_p=\\max\\{|x|_p,|y|_p}$（超度量空间的“等腰三角形”性质）。",
+    "options": [],
+    "answer": "利用 $|x+y|_p\\le\\max\\{|x|_p,|y|_p\\}$，并假设 $|x|_p>|y|_p$ 后改写 $x=(x+y)-y$ 得反向不等式。",
+    "hint": "先假定 $|x|_p>|y|_p$，再对 $x=(x+y)-y$ 使用超度量不等式。",
+    "explanation": "设 $|x|_p>|y|_p$。由超度量不等式 $|x+y|_p\\le\\max\\{|x|_p,|y|_p\\}=|x|_p$。另一方面 $x=(x+y)-y$，再用一次超度量不等式得 $|x|_p\\le\\max\\{|x+y|_p,|y|_p\\}$。若 $|x+y|_p<|x|_p$，则右端 $=\\max\\{|x+y|_p,|y|_p\\}<|x|_p$，矛盾；故 $|x+y|_p\\ge|x|_p$。结合上界得 $|x+y|_p=|x|_p=\\max\\{|x|_p,|y|_p\\}$。"
   }
 ]

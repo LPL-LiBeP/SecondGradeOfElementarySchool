@@ -1,0 +1,322 @@
+[
+  {
+    "id": "chemistry/polymer-chemistry/basics#1",
+    "node": "chemistry/polymer-chemistry/basics",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出数均分子量 $M_n$ 与重均分子量 $M_w$ 的定义式，说明二者分别对高分子量级分还是低分子量级分更敏感，并解释为什么总有 $M_w\\ge M_n$。",
+    "options": [],
+    "answer": "$M_n=\\sum N_iM_i/\\sum N_i$，对低分子级分更敏感；以质量分数 $w_i=N_iM_i/\\sum N_iM_i$ 定义 $M_w=\\sum w_iM_i=\\sum N_iM_i^2/\\sum N_iM_i$，对高分子级分更敏感。$M_w-M_n=\\dfrac{\\sum_i\\sum_j N_iN_j(M_i-M_j)^2}{2\\left(\\sum N_i\\right)\\left(\\sum N_iM_i\\right)}\\ge0$，仅当所有分子等长时取等号。",
+    "hint": "把 $M_w$ 写成质量分数加权平均，利用均方偏差非负；权重看质量分数而不是分子数。",
+    "explanation": "设有 $N_i$ 个分子量为 $M_i$ 的分子，则 $M_n=\\dfrac{\\sum N_iM_i}{\\sum N_i}$ 按分子数平均，每个分子权重相同，低分子级分对平均值的拉低作用不被“稀释”，所以对低分子量级分更敏感。按质量加权时 $M_w=\\sum w_iM_i$，其中 $w_i=N_iM_i/\\sum N_iM_i$，即 $M_w=\\dfrac{\\sum N_iM_i^2}{\\sum N_iM_i}$；$M_i$ 越大权重越大，高分子级分被放大，所以对高分子量级分更敏感。$M_w-M_n=\\dfrac{1}{2(\\sum N_i)(\\sum N_iM_i)}\\sum_i\\sum_j N_iN_j(M_i-M_j)^2\\ge0$，等号当且仅当所有 $M_i$ 相等，即单分散时成立。两者之比 $M_w/M_n$ 是多分散指数，分布越宽比值越大。注意 $M_w$ 与 $M_n$ 都是统计平均值，单分散时二者相等。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/basics#2",
+    "node": "chemistry/polymer-chemistry/basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于聚合反应分类，下列哪项正确？",
+    "options": [
+      "A. 聚氨酯由二异氰酸酯与二元醇经逐步加聚生成，形成氨基甲酸酯键时没有小分子副产物",
+      "B. 开环聚合一定属于逐步缩聚",
+      "C. 加聚反应一定按连锁机理进行",
+      "D. 逐步聚合中，只有反应程度接近 1 时才会出现高分子，之前只有单体和二聚体"
+    ],
+    "answer": "A",
+    "hint": "区分两个分类维度：连锁/逐步按机理分，加聚/缩聚按是否有小分子副产物分。",
+    "explanation": "聚氨酯由二异氰酸酯与多元醇逐步加成，无小分子副产物，是“逐步加聚”的例子，A 正确。开环聚合通常无小分子副产物（属加聚），但机理可以是连锁的（如阴离子开环），也可以是逐步的，B 错。加聚/缩聚按组成变化划分，连锁/逐步按增长机理划分，两套分类不能一一对应：开环聚合常为加聚但属连锁，某些逐步聚合也可脱除小分子，故 C 的“一定”错误。逐步聚合通过官能团逐步反应增长，任何时刻都同时存在单体、低聚物和高分子，分子量随反应程度缓慢增长，并不是到 $p\\to1$ 才突然出现高分子，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/basics#3",
+    "node": "chemistry/polymer-chemistry/basics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某聚合物样品含等物质的量的两种链：一半为 $10\\ \\mathrm{kg\\,mol^{-1}}$，另一半为 $40\\ \\mathrm{kg\\,mol^{-1}}$。求 $M_n$、$M_w$ 及多分散指数 $M_w/M_n$。",
+    "options": [],
+    "answer": "$M_n=25\\ \\mathrm{kg\\,mol^{-1}}$，$M_w=34\\ \\mathrm{kg\\,mol^{-1}}$，$M_w/M_n=1.36$。",
+    "hint": "等物质的量意味着 $N_1=N_2$，可直接用两组的平均值；$M_w$ 要用 $M_i^2$ 加权。",
+    "explanation": "设两种链各为 $N$ mol。$M_n=\\dfrac{N\\times10+N\\times40}{2N}=25\\ \\mathrm{kg\\,mol^{-1}}$。总质量为 $N\\times10+N\\times40=50N$ kg，两种链的质量分数分别为 $10/50=0.20$ 与 $40/50=0.80$，所以 $M_w=0.20\\times10+0.80\\times40=2+32=34\\ \\mathrm{kg\\,mol^{-1}}$；等价地 $M_w=\\dfrac{\\sum N_iM_i^2}{\\sum N_iM_i}=\\dfrac{10^2+40^2}{10+40}=\\dfrac{1700}{50}=34\\ \\mathrm{kg\\,mol^{-1}}$。多分散指数 $M_w/M_n=34/25=1.36$。重均分子量更偏向较重的 40 kg/mol 级分，所以 $M_w>M_n$；注意 $\\sum N_iM_i^2/\\sum N_i$ 不给出 $M_w$，因为它缺少按质量归一化的分母。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/basics#4",
+    "node": "chemistry/polymer-chemistry/basics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某单体聚合时 $\\Delta H_p=-60\\ \\mathrm{kJ\\,mol^{-1}}$，$\\Delta S_p=-150\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$，取二者近似不随温度变化。求聚合上限温度 $T_c$，并判断 450 K 时聚合在热力学上是否自发。",
+    "options": [],
+    "answer": "$T_c=\\Delta H_p/\\Delta S_p=400\\ \\mathrm{K}$；450 K 时 $\\Delta G_p=-60+0.150\\times450=+7.5\\ \\mathrm{kJ\\,mol^{-1}}>0$，聚合非自发，解聚倾向占优。",
+    "hint": "注意两个量都要用同一能量单位（把 kJ 换成 J），再由 $\\Delta G_p=0$ 求 $T_c$。",
+    "explanation": "由 $\\Delta G_p=\\Delta H_p-T\\Delta S_p=0$ 得 $T_c=\\dfrac{\\Delta H_p}{\\Delta S_p}=\\dfrac{-60\\,000\\ \\mathrm{J\\,mol^{-1}}}{-150\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}}=400\\ \\mathrm{K}$（约 127 °C）。因 $\\Delta S_p<0$，温度升高时 $-T\\Delta S_p>0$ 的不利项增大；$T>T_c$ 时 $\\Delta G_p>0$。450 K 时 $\\Delta G_p=-60\\,000+450\\times150=-60\\,000+67\\,500=+7\\,500\\ \\mathrm{J\\,mol^{-1}}>0$，聚合非自发，解聚在热力学上更有利。注意这只判断热力学方向，450 K 下解聚是否快速发生还取决于动力学势垒与有无活性种。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/basics#5",
+    "node": "chemistry/polymer-chemistry/basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于聚合物分子量的测定，下列哪项正确？",
+    "options": [
+      "A. 渗透压法测得的是 $M_w$",
+      "B. 静光散射法是不需要标样的绝对方法，可同时给出 $M_w$ 与均方回转半径",
+      "C. 常规 GPC 中小分子先流出，测得的是绝对分子量",
+      "D. 端基分析法测得的总是 $M_w$"
+    ],
+    "answer": "B",
+    "hint": "渗透压与端基分析数的是分子个数，光散射的强度权重正比于 $M^2$；GPC 按流体力学体积分离。",
+    "explanation": "静光散射的过量散射强度与 $cM_w$ 成正比，得到绝对 $M_w$，并可同时求均方回转半径，B 正确。渗透压法满足 $\\Pi/(RT)=c/M_n+A_2c^2+\\cdots$，外推得 $M_n$，A 错。GPC（SEC）按流体力学体积分离，大分子排阻后先流出；常规 GPC 用已知分子量标准样校准，得到的是相对分子量而非绝对分子量，需多检测器（光散射、粘度）才能得绝对分子量，C 错。端基分析法由端基数与聚合物质量求分子数，给的是 $M_n$，且适用于分子量较低、端基已知的样品，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/step-growth#1",
+    "node": "chemistry/polymer-chemistry/step-growth",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "等当量的 A—A 与 B—B 线形缩聚，当反应程度 $p=0.98$ 时，数均聚合度 $X_n$ 为多少？若官能团比 $r=0.99$，即使 $p\\to1$，$X_n$ 的极限值又是多少？",
+    "options": [],
+    "answer": "$p=0.98$ 时 $X_n=1/(1-p)=50$；$r=0.99$ 且 $p\\to1$ 时 $X_n\\to(1+r)/(1-r)=199$。",
+    "hint": "等当量用 $X_n=1/(1-p)$；不等当量用 $X_n=(1+r)/(1+r-2rp)$ 再令 $p=1$。",
+    "explanation": "等当量时 $X_n=\\dfrac{1}{1-p}=\\dfrac{1}{1-0.98}=50$，即平均 50 个重复单元，需要 $p$ 达到 0.99 才到 100。若 $r=N_A/N_B=0.99$，由 $X_n=\\dfrac{1+r}{1+r-2rp}$ 在 $p=1$ 时得 $X_n=\\dfrac{1+r}{1-r}=\\dfrac{1.99}{0.01}=199$。这说明配比失衡存在分子量天花板：即使把能反应的 A 全部耗尽，过量的 B 端基也无法继续连接，链增长被“封端”。因此工业缩聚必须严格等当量，或有意加入单官能团封端剂来控制分子量。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/step-growth#2",
+    "node": "chemistry/polymer-chemistry/step-growth",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "等当量酸催化线形缩聚中，$k=1.0\\times10^{-2}\\ \\mathrm{L\\,mol^{-1}\\,s^{-1}}$，初始官能团浓度 $C_0=0.10\\ \\mathrm{mol\\,L^{-1}}$。若 $1/(1-p)=kC_0t+1$，求反应程度从 0 达到 $p=0.99$ 所需时间。这对应分子量增长是快还是慢？",
+    "options": [],
+    "answer": "$t\\approx9.9\\times10^4\\ \\mathrm{s}\\approx27.5\\ \\mathrm{h}$；达到 $p=0.99$ 需几十小时，说明逐步聚合靠逐步提高反应程度来增长分子量，速度较慢。",
+    "hint": "先把 $p=0.99$ 代入 $1/(1-p)-1$，再除以 $kC_0$。",
+    "explanation": "由 $\\dfrac{1}{1-p}=kC_0t+1$ 得 $t=\\dfrac{1/(1-p)-1}{kC_0}$。$p=0.99$ 时 $1/(1-p)=100$，分子为 99；$kC_0=1.0\\times10^{-2}\\times0.10=1.0\\times10^{-3}\\ \\mathrm{s^{-1}}$，故 $t=99/(1.0\\times10^{-3})=9.9\\times10^{4}\\ \\mathrm{s}\\approx27.5\\ \\mathrm{h}$。此时 $X_n=100$，可见要得到百量级聚合度就要反应一天以上；若要更高分子量，$p$ 必须更加接近 1，时间更长。该式来自二级动力学积分，假设官能团等活性、无副反应且等当量，实际缩聚还受平衡与传质限制。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/step-growth#3",
+    "node": "chemistry/polymer-chemistry/step-growth",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Flory 逐步聚合分布为 $N_x=N_0(1-p)^2p^{x-1}$。取 $p=0.98$，求数均聚合度 $X_n$、重均聚合度 $X_w$ 以及多分散指数 $X_w/X_n$，并求单体（$x=1$）的分子数分数。",
+    "options": [],
+    "answer": "$X_n=50$，$X_w=99$，$X_w/X_n=1.98$；单体分子数分数为 $(1-p)^2=4.0\\times10^{-4}$。",
+    "hint": "用 $X_n=1/(1-p)$、$X_w=(1+p)/(1-p)$，单体分数直接令 $x=1$。",
+    "explanation": "$X_n=\\dfrac{1}{1-0.98}=50$；$X_w=\\dfrac{1+p}{1-p}=\\dfrac{1.98}{0.02}=99$；$X_w/X_n=1+p=1.98$。单体摩尔分数 $N_1/N_0=(1-p)^2=0.02^2=4.0\\times10^{-4}$，即约 0.04 mol%。Flory 分布下 $X_w/X_n=1+p<2$，即使 $p\\to1$ 多分散指数也只趋于 2，说明逐步聚合的分子量分布比活性聚合（接近 Poisson 分布）宽，但不会无限宽。这里的 $N_0$ 指初始分子数，$N_x$ 是含 $x$ 个重复单元的分子数。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/step-growth#4",
+    "node": "chemistry/polymer-chemistry/step-growth",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "对官能团等当量的 A$_3$ + B$_2$ 体形缩聚（以 A 基团反应程度计），按 Carothers 法与 Flory–Stockmayer 法得到的凝胶点 $p_c$ 分别约为多少？",
+    "options": [
+      "A. Carothers 法 0.833，Flory–Stockmayer 法 0.707",
+      "B. Carothers 法 0.707，Flory–Stockmayer 法 0.833",
+      "C. 两法都给出 0.500",
+      "D. 两法都给出 1.000"
+    ],
+    "answer": "A",
+    "hint": "等当量时取 2 mol A$_3$ 与 3 mol B$_2$；先算数均官能度再代入 $p_c=2/f_{\\mathrm{avg}}$，Stockmayer 用 $1/\\sqrt{f-1}$。",
+    "explanation": "等官能团时取 2 mol A$_3$（含 6 mol A 基团）与 3 mol B$_2$（含 6 mol B 基团），总分子数 5 mol，总官能团数 12 mol，故 $f_{\\mathrm{avg}}=12/5=2.4$。Carothers 法令 $X_n\\to\\infty$，$p_c=2/f_{\\mathrm{avg}}=2/2.4=0.833$。Flory–Stockmayer 对等当量 A$_f$+B$_2$ 体系给出 $p_c=1/\\sqrt{f-1}=1/\\sqrt2\\approx0.707$。两法基于不同假设（Carothers 忽略环化、用平均官能度近似；Stockmayer 考虑分支的概率统计），因此数值有差异，凝胶点的表述必须说明所用模型。凝胶点远小于 1，凝胶后仍有未反应官能团可继续交联。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/step-growth#5",
+    "node": "chemistry/polymer-chemistry/step-growth",
+    "difficulty": 2,
+    "type": "short",
+    "question": "缩聚反应为什么要及时移除水、醇或 HCl 等小分子副产物？工业上常用哪些方法推动反应向高分子量方向进行？",
+    "options": [],
+    "answer": "多数缩聚是可逆平衡，小分子积累会按 Le Chatelier 原理使平衡向反应物方向移动、限制 $p$ 和分子量。常用减压/真空、共沸蒸馏、通惰性气体吹扫、高温或界面缩聚（及时分出产物）等手段移除小分子并推动平衡。",
+    "hint": "从化学平衡移动出发，再列举熔融缩聚和界面缩聚中移除小分子的具体操作。",
+    "explanation": "缩聚的每一步都生成小分子（聚酯化生成水、聚酰胺化生成水或 HCl），其逆反应是水解或醇解。若小分子积累，反应商增大，平衡回移，反应程度 $p$ 被限制，而逐步聚合的 $X_n$ 强烈依赖 $p$。根据 Le Chatelier 原理，移除产物小分子可以推动平衡向右。熔融缩聚在高温高真空下进行，或通入干燥惰性气体、采用共沸蒸馏带出水；界面缩聚把两种活性单体分别溶于互不相溶的有机相和水相，在界面快速反应，生成的 HCl 被碱水相吸收，可在低温下得到高分子量产物。固相缩聚则让预聚物在 $T_g$ 以上、$T_m$ 以下继续反应并抽真空移除小分子。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/radical#1",
+    "node": "chemistry/polymer-chemistry/radical",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在自由基聚合的稳态期，若只把引发剂浓度提高到原来的 4 倍（单体浓度、温度与其他条件不变），按 $R_p\\propto[\\mathrm I]^{1/2}$、$\\mathrm{DP}\\propto[\\mathrm I]^{-1/2}$，聚合速率与平均聚合度分别变为原来的多少倍？这一结果说明了什么矛盾？",
+    "options": [],
+    "answer": "$R_p$ 变为 2 倍，$\\mathrm{DP}$ 变为 1/2；提高引发剂可加快聚合却降低分子量，二者需要权衡。",
+    "hint": "4 的平方根是 2；逆平方根是 1/2。",
+    "explanation": "稳态下 $R_p=k_p[\\mathrm M]\\left(\\dfrac{fk_d[\\mathrm I]}{k_t}\\right)^{1/2}\\propto[\\mathrm I]^{1/2}$，引发剂浓度乘以 4，速率乘以 $\\sqrt4=2$。同时动力学链长 $\\nu=R_p/R_i$，而 $R_i=2fk_d[\\mathrm I]\\propto[\\mathrm I]$，故 $\\nu\\propto[\\mathrm M][\\mathrm I]^{-1/2}$，引发剂浓度增大到 4 倍时 $\\nu$ 减半；若终止方式不变且忽略链转移，偶合终止的 $\\mathrm{DP}=2\\nu$、歧化终止的 $\\mathrm{DP}=\\nu$，也随之为原来的 1/2。这说明在均相自由基聚合中，靠增加引发剂提高速率会缩短每条链的寿命、降低分子量；要同时提高速率和分子量，需要其他策略（如乳液聚合的隔室化效应）。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/radical#2",
+    "node": "chemistry/polymer-chemistry/radical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于自由基聚合的 Trommsdorff（自动加速）效应，下列解释最准确的是哪一项？",
+    "options": [
+      "A. 温度升高使引发剂快速分解，因此聚合速率加快",
+      "B. 单体浓度随转化率降低，链增长速率常数 $k_p$ 增大",
+      "C. 体系粘度升高使大分子自由基相遇困难，$k_t$ 大幅下降，而小分子单体扩散到链端使 $k_p$ 受影响较小，于是自由基浓度与 $R_p$ 升高，分子量增大、分布变宽",
+      "D. 链转移剂被消耗，使分子量下降"
+    ],
+    "answer": "C",
+    "hint": "比较链增长与链终止对扩散的依赖：前者只需小分子单体扩散，后者需要两个大分子自由基相遇。",
+    "explanation": "转化率升高后体系粘度急剧增大，链终止需两个大分子自由基扩散相遇，扩散控制使 $k_t$ 大幅下降；链增长只需小分子单体扩散到链端，$k_p$ 受影响较小。于是稳态被打破，$[\\mathrm P^\\bullet]$ 升高，$R_p=k_p[\\mathrm M][\\mathrm P^\\bullet]$ 自动加快；同时自由基寿命延长，分子量增大、分布变宽。A 错：自动加速不是由升温引起，而是粘度效应，且局部升温会使散热更困难；B 错：转化率升高时单体浓度下降，$k_p$ 本身不增大；D 错：自动加速期分子量增大而非下降。实际生产中应加强冷却、降低引发剂浓度、加入溶剂或链转移剂、分段聚合来避免飞温暴聚。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/radical#3",
+    "node": "chemistry/polymer-chemistry/radical",
+    "difficulty": 2,
+    "type": "short",
+    "question": "链转移对自由基聚合的速率和分子量各有什么影响？工业上如何利用链转移控制产物？",
+    "options": [],
+    "answer": "链转移把活性从增长链转移到另一分子（单体、溶剂、引发剂、聚合物或外加链转移剂），不改变自由基总数，对 $R_p$ 影响较小，但每条链平均长度缩短、分子量降低；可加入硫醇等链转移剂作分子量调节剂，也可向聚合物链转移产生支化或接枝。",
+    "hint": "注意转移后新自由基仍可继续引发，因此活性总数基本守恒；但原来的链变成了死链。",
+    "explanation": "链转移反应 $\\mathrm{P_n^\\bullet+XY\\to P_nX+Y^\\bullet}$ 只是把活性中心交给新分子 $Y^\\bullet$，$Y^\\bullet$ 通常又能引发单体，因此体系中自由基总数基本不变，聚合速率 $R_p$ 受影响很小（若生成的是低活性或稳定自由基则可能缓聚）。但原来的增长链终止为死链，新增的链从较短处重新开始，平均聚合度下降。用倒数加和式可写成 $1/\\mathrm{DP}_n=1/\\mathrm{DP}_{n,0}+C_M + C_I[\\mathrm I]/[\\mathrm M]+C_S[\\mathrm S]/[\\mathrm M]+\\cdots$（$C=k_{tr}/k_p$ 为链转移常数）。工业上加入硫醇等作分子量调节剂，把分子量控制在合适范围；向聚合物链转移会产生支化，向单体/溶剂转移可引入端基。链转移不改变聚合速率这一特征可与阻聚剂区分。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/radical#4",
+    "node": "chemistry/polymer-chemistry/radical",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某偶氮引发剂在聚合温度下的分解速率常数 $k_d=2.0\\times10^{-5}\\ \\mathrm{s^{-1}}$。按一级分解 $\\mathrm I\\to2\\mathrm R^\\bullet$，求其半衰期 $t_{1/2}$；若引发效率 $f=0.60$，引发速率与分解速率之比是多少？",
+    "options": [],
+    "answer": "$t_{1/2}=\\ln2/k_d\\approx3.47\\times10^{4}\\ \\mathrm{s}\\approx9.6\\ \\mathrm{h}$；$R_i/(k_d[\\mathrm I])=2f=1.2$，即每分解 1 mol 引发剂产生 2 mol 初级自由基，其中仅 60% 有效引发，所以有效引发速率为分解速率的 1.2 倍。",
+    "hint": "一级反应半衰期 $t_{1/2}=0.693/k_d$；每个引发剂分子分解出两个自由基，再乘以引发效率 $f$。",
+    "explanation": "$t_{1/2}=\\dfrac{\\ln2}{k_d}=\\dfrac{0.6931}{2.0\\times10^{-5}}\\approx3.47\\times10^{4}\\ \\mathrm{s}\\approx9.63\\ \\mathrm{h}$。引发剂分解产生一对自由基，初级自由基生成速率为 $2k_d[\\mathrm I]$，其中只有分数 $f$ 能逃离溶剂笼并引发增长，故有效引发速率 $R_i=2fk_d[\\mathrm I]=2\\times0.60\\times k_d[\\mathrm I]=1.2k_d[\\mathrm I]$。$f<1$ 是因为笼蔽效应（一对自由基在重新结合前被溶剂笼困住）、副反应等；$f$ 需实验测定，不能默认等于 1。半衰期与浓度无关，可用于选择聚合温度与时间：温度高 $k_d$ 大、半衰期短，但也要防止引发过快导致暴聚。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/radical#5",
+    "node": "chemistry/polymer-chemistry/radical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于阻聚剂与缓聚剂，下列哪项正确？",
+    "options": [
+      "A. 两者都能产生一段几乎不聚合的诱导期",
+      "B. 阻聚剂只降低速率，不改变自由基浓度",
+      "C. 缓聚剂通过与自由基快速结合使其失活，从而产生明显诱导期",
+      "D. 阻聚剂能与自由基快速反应生成稳定自由基或低活性产物，产生明显诱导期；缓聚剂只降低自由基活性或部分消耗自由基，速率下降但通常无诱导期"
+    ],
+    "answer": "D",
+    "hint": "关键区别是曲线是否出现一段“几乎不聚合”的诱导期。",
+    "explanation": "阻聚剂（如对苯二酚、氧气、某些醌类、DPPH）与自由基快速反应，生成稳定自由基或低活性产物，使链增长在一段诱导期内几乎完全停止，诱导期结束后才可能恢复聚合；单体储运常加阻聚剂并除氧，使用前需除去。缓聚剂只是降低自由基活性或部分消耗自由基，表现为速率曲线斜率减小，但通常没有明显的几乎不聚合阶段。A 错：缓聚剂一般无诱导期；B 错：阻聚剂正是通过消耗/稳定自由基起效；C 错：这是阻聚剂的特征。需注意氧气在低温是阻聚剂，高温下也可能参与引发而表现复杂，实际判断要结合条件。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/ionic-coordination#1",
+    "node": "chemistry/polymer-chemistry/ionic-coordination",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "苯乙烯以正丁基锂为引发剂进行活性阴离子聚合，$[\\mathrm M]_0=2.0\\ \\mathrm{mol\\,L^{-1}}$，$[\\mathrm I]_0=0.010\\ \\mathrm{mol\\,L^{-1}}$，苯乙烯重复单元摩尔质量 $M_0=104\\ \\mathrm{g\\,mol^{-1}}$。转化率 $x=0.80$ 时，求数均分子量 $M_n$；若想制备聚苯乙烯–聚丁二烯–聚苯乙烯（SBS）三嵌段共聚物，应如何操作？",
+    "options": [],
+    "answer": "$M_n=([\\mathrm M]_0/[\\mathrm I]_0)M_0x=1.66\\times10^4\\ \\mathrm{g\\,mol^{-1}}$；在无水无氧、无终止条件下依次加入苯乙烯、丁二烯、苯乙烯，使各段活性链端继续引发，即得 SBS 三嵌段共聚物。",
+    "hint": "单官能引发剂、一分子引发剂产生一条活性链；先算每条链含多少个重复单元，再乘 $M_0$。",
+    "explanation": "活性阴离子聚合中引发剂全部参与引发且无终止、无转移，所有链同时增长，平均每条链含 $x[\\mathrm M]_0/[\\mathrm I]_0$ 个重复单元，故 $M_n=\\dfrac{[\\mathrm M]_0}{[\\mathrm I]_0}M_0x=\\dfrac{2.0}{0.010}\\times104\\times0.80=16\\,640\\ \\mathrm{g\\,mol^{-1}}\\approx1.66\\times10^4\\ \\mathrm{g\\,mol^{-1}}$。该式要求引发快于增长、单官能度引发剂、无终止与链转移。因活性链端在单体耗尽后仍稳定存在，可按顺序加入 A、B、A 三种单体：先聚合苯乙烯形成活性 PSt 链，加入丁二烯继续增长成 PSt-b-PB 活性链，最后再加入苯乙烯，得到 SBS 三嵌段共聚物。产物端基仍可进一步官能化。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/ionic-coordination#2",
+    "node": "chemistry/polymer-chemistry/ionic-coordination",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列单体与聚合机理/催化体系的匹配，哪项最合理？",
+    "options": [
+      "A. 异丁烯适合阳离子聚合，通常需低温与超纯条件",
+      "B. 乙烯基醚适合阴离子聚合，因取代基强吸电子",
+      "C. 带强给电子取代基的烯烃适合阴离子聚合",
+      "D. 丙烯用 Ziegler–Natta 催化剂只能得到无规聚丙烯"
+    ],
+    "answer": "A",
+    "hint": "给电子取代基稳定碳正离子、吸电子/共轭取代基稳定碳负离子；Z–N 催化剂的价值在于立构规整性。",
+    "explanation": "阳离子聚合要求单体形成的碳正离子稳定，适合带给电子取代基的烯烃（异丁烯、乙烯基醚、α-甲基苯乙烯等）或环醚；异丁烯阳离子聚合链转移频繁，需在约 $-80$ 至 $-100\\,^\\circ\\mathrm C$ 的低温、超纯无水无氧条件下进行，A 正确。乙烯基醚的烷氧基是给电子基团，适合阳离子聚合而非阴离子，B 错；强给电子取代基稳定正电荷，适合阳离子，C 错。Ziegler–Natta 催化剂由过渡金属化合物（如 $\\mathrm{TiCl_4}$）与有机金属助催化剂（如 $\\mathrm{AlEt_3}$）组成，可通过配位–插入机理得到高等规度聚丙烯，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/ionic-coordination#3",
+    "node": "chemistry/polymer-chemistry/ionic-coordination",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Ziegler–Natta 与茂金属催化剂，下列哪项正确？",
+    "options": [
+      "A. 非均相 Ziegler–Natta 催化剂只有单一活性中心，产物分布很窄",
+      "B. 茂金属催化剂是单活性中心催化剂，分子量分布窄，可通过配体设计控制等规或间规结构",
+      "C. Ziegler–Natta 催化剂只能聚合乙烯，不能聚合丙烯等 α-烯烃",
+      "D. 茂金属催化剂不需要助催化剂，且立构不可控"
+    ],
+    "answer": "B",
+    "hint": "非均相 Z–N 有多个不同活性中心；茂金属如二氯二茂锆需 MAO 活化，配体对称性决定立构。",
+    "explanation": "非均相 Ziegler–Natta 催化剂（如负载于 $\\mathrm{MgCl_2}$ 的 $\\mathrm{TiCl_4}$ 加 $\\mathrm{AlEt_3}$）表面存在多种活性中心，产物分子量分布较宽，但通过内/外给电子体可得到高等规度聚丙烯，并能聚合乙烯、丙烯及其他 α-烯烃，故 A、C 错。茂金属催化剂（如二氯二茂锆/MAO）是单活性中心催化剂，活性中心结构均一、分布窄；桥联配体的对称性可控制等规（如 $C_2$ 对称）或间规（如 $C_s$ 对称）立构，B 正确。它通常需甲基铝氧烷（MAO）等助催化剂活化，且成本较高、用量较大，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/ionic-coordination#4",
+    "node": "chemistry/polymer-chemistry/ionic-coordination",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "“阴离子聚合没有终止，所以活性链可以永久保存”这一说法错在哪里？活性聚合的判据是什么？ATRP 与 RAFT 为何也被称为活性/可控自由基聚合？",
+    "options": [],
+    "answer": "阴离子聚合只是没有固有的双分子终止，实际操作中会被水、醇、酸、氧气、二氧化碳等质子源或杂质终止，必须严格无水无氧。活性聚合判据是无不可逆终止与链转移、所有链同时增长、分子量由投料比决定且分布窄。ATRP/RAFT 通过可逆的休眠–活化使自由基浓度极低，抑制双基终止，兼具自由基聚合的单体适应性与活性聚合的可控性。",
+    "hint": "把“无固有终止”与“绝对不终止”区分开；再说明 ATRP/RAFT 的可逆休眠机制。",
+    "explanation": "阴离子活性中心是碳负离子，会与质子源快速反应而终止：水、醇、酸、氧气、二氧化碳均可终止活性链；即使严格除杂，活性种也会缓慢衰变，长期储存还会发生副反应。因此“无终止”应理解为无偶合/歧化这类固有双分子终止，而不是任何条件下都能永久保存。活性聚合的判据是无不可逆终止与链转移、所有链同时且同步增长，因此分子量由 $[\\mathrm M]_0/[\\mathrm I]_0$ 决定、分布窄，并可用于嵌段与端基设计。ATRP 依靠卤素转移、RAFT 依靠可逆加成–断裂链转移，使增长自由基与休眠种快速交换，把自由自由基浓度维持在极低水平，从而大幅抑制双基终止；它们不是真正的“无终止”，但满足可控/活性聚合的特征。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/ionic-coordination#5",
+    "node": "chemistry/polymer-chemistry/ionic-coordination",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么阳离子聚合通常需要在低温和超纯条件下进行？链转移如何影响分子量与分布？",
+    "options": [],
+    "answer": "碳正离子活性高，易向单体、反离子、溶剂转移或发生 β-H 消除，链转移活化能低、随温度升高更快，导致分子量低、分布宽；低温抑制链转移，超纯无水无氧防杂质终止。向单体转移常生成不饱和端基并再生引发剂/碳正离子，向溶剂/反离子转移则生成死链并可能产生低聚物。",
+    "hint": "从碳正离子的不稳定性和 β-H 消除、向单体转移的机理出发，再联系链转移对链长的影响。",
+    "explanation": "阳离子聚合以碳正离子为增长中心，碳正离子活泼且易发生多种终止/转移反应：增长链端可发生 β-H 消除生成不饱和端基；向单体转移则把质子交给单体，生成不饱和链端并再生引发剂/新的碳正离子；向反离子或溶剂转移也会中断增长。这些链转移的活化能通常高于链增长，升温时更剧烈，因此需低温（如异丁烯约 $-80$ 至 $-100\\,^\\circ\\mathrm C$）抑制；水、氧、醇等杂质会与碳正离子/引发剂反应，必须深度干燥和惰性气氛。链转移使每条链的平均长度缩短、分子量降低；反复转移还使链长分布变宽，甚至只得到低聚物。活性种以紧对、松对、自由离子等形态存在，溶剂极性与反离子也会影响活性和立构选择性。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/copolymerization#1",
+    "node": "chemistry/polymer-chemistry/copolymerization",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两种单体自由基共聚，竞聚率 $r_1=0.50$、$r_2=0.20$，投料中单体 1 的摩尔分数 $f_1=0.50$。用 Mayo–Lewis 方程求瞬时共聚物中单体 1 的摩尔分数 $F_1$。",
+    "options": [],
+    "answer": "$F_1\\approx0.556$。",
+    "hint": "代入 $F_1=(r_1f_1^2+f_1f_2)/(r_1f_1^2+2f_1f_2+r_2f_2^2)$，注意 $f_2=0.50$。",
+    "explanation": "由 $f_1=f_2=0.50$：分子 $r_1f_1^2+f_1f_2=0.50\\times0.25+0.25=0.125+0.25=0.375$；分母 $r_1f_1^2+2f_1f_2+r_2f_2^2=0.125+2\\times0.25+0.20\\times0.25=0.125+0.50+0.05=0.675$。因此 $F_1=0.375/0.675=5/9\\approx0.556$。共聚物中单体 1 比投料（0.50）更富集，说明该投料下单体 1 消耗更快，随转化率升高剩余单体中 $f_1$ 会下降，发生组成漂移。因 $r_1<1$、$r_2<1$，两自由基都更倾向交叉增长，体系有无规共聚倾向并存在恒比点。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/copolymerization#2",
+    "node": "chemistry/polymer-chemistry/copolymerization",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对 $r_1=0.50$、$r_2=0.20$ 的共聚体系，求恒比点的投料组成 $f_1$；在该组成投料有什么好处？",
+    "options": [],
+    "answer": "$f_1=(1-r_2)/(2-r_1-r_2)=0.80/1.30\\approx0.615$；此投料下瞬时共聚物组成等于投料组成，聚合过程中组成不漂移，产物组成均匀。",
+    "hint": "令 $F_1=f_1$，由 Mayo–Lewis 方程解得 $f_1=(1-r_2)/(2-r_1-r_2)$；先确认该值在 0 与 1 之间。",
+    "explanation": "令 $F_1=f_1$ 并化简得恒比点 $f_1=\\dfrac{1-r_2}{2-r_1-r_2}=\\dfrac{1-0.20}{2-0.50-0.20}=\\dfrac{0.80}{1.30}\\approx0.615$，在 (0,1) 内，存在恒比共聚点。因为 $r_1<1$、$r_2<1$，组成曲线与对角线相交一次；在恒比点投料时，瞬时生成的共聚物组成与投料相同，消耗的单体比例也相同，所以未反应单体组成与共聚物组成保持不变，不随转化率发生组成漂移，产物组成最均匀。一般投料时，竞聚率较大的单体消耗更快，残余单体组成改变，瞬时 $F_1$ 随之漂移；工业上可采用恒比点投料、低转化率终止、补加消耗快的单体或连续进料来减小漂移。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/copolymerization#3",
+    "node": "chemistry/polymer-chemistry/copolymerization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某共聚体系 $r_1=2.0$、$r_2=0.50$。下列判断正确的是哪一项？",
+    "options": [
+      "A. 这是理想共聚，组成曲线无恒比点（无共沸组成），$F_1=r_1f_1/(r_1f_1+f_2)$",
+      "B. 这是交替共聚，共聚物中两种单体严格 1:1 交替",
+      "C. 因为 $r_1>1$，单体 1 的绝对活性一定大于单体 2，共聚物中 $F_1$ 一定大于 0.5",
+      "D. 在 $f_1=0.5$ 投料时必有恒比点"
+    ],
+    "answer": "A",
+    "hint": "先算 $r_1r_2$，再判断是理想共聚还是交替共聚；竞聚率是相对选择，不是绝对活性。",
+    "explanation": "$r_1r_2=2.0\\times0.50=1$ 且 $r_1\\ne r_2$，属于理想共聚，组成方程为 $F_1=r_1f_1/(r_1f_1+f_2)$，组成曲线在对角线之上或之下但不与之相交（除两端点外），无恒比点，A 正确。交替共聚要求 $r_1\\approx r_2\\approx0$，B 错。$r_1=k_{11}/k_{12}$ 只表示 $\\mathrm{M_1^\\bullet}$ 对两种单体的相对选择，不代表单体 1 的绝对活性；$F_1$ 还取决于 $r_2$ 与投料比，例如 $f_1$ 很小或很大时 $F_1$ 可小于或大于 0.5，C 错。恒比点 $f_1=(1-r_2)/(2-r_1-r_2)=0.50/1.50=1/3$，不是 0.5，D 错。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/copolymerization#4",
+    "node": "chemistry/polymer-chemistry/copolymerization",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么无规共聚在高转化率时会出现组成漂移？工业上可用哪些方法控制共聚物组成均匀性？",
+    "options": [],
+    "answer": "竞聚率不同使两种单体消耗速率不同，消耗快的单体在残余单体中比例下降，故瞬时共聚物组成随转化率改变；除非恰在恒比点或 $r_1=r_2=1$。控制方法：低转化率终止（如 10%–20%）、按恒比点投料、补加消耗快的单体、连续进料/半间歇聚合。",
+    "hint": "从 Mayo–Lewis 方程看 $F_1$ 依赖瞬时投料 $f_1$；再想工业上如何让 $f_1$ 保持恒定或避开高转化率。",
+    "explanation": "Mayo–Lewis 方程给出的是瞬时共聚物组成 $F_1$，它随瞬时投料组成 $f_1$ 而变。除非 $r_1=r_2=1$ 或投料恰在恒比点，两种单体的消耗速率不同：$r$ 较大（相对更倾向均聚）或浓度较高的单体消耗更快，其在残余单体中的分数下降，于是 $F_1$ 随转化率变化，得到组成沿链分布或不同批次分子间不均匀的产物。控制方法：在恒比点投料可使 $F_1=f_1$ 恒定；低转化率（如 10%–20%）停止可限制漂移但有产率损失；工业上更常用补加消耗较快单体的半间歇/连续进料，使 $f_1$ 维持在目标值，或采用连续聚合、按转化率分段收集。竞聚率随温度有变化，温度控制也会影响组成。"
+  },
+  {
+    "id": "chemistry/polymer-chemistry/copolymerization#5",
+    "node": "chemistry/polymer-chemistry/copolymerization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于乳液聚合，下列哪项正确？",
+    "options": [
+      "A. 使用油溶性引发剂，自由基在水相引发后进入胶束",
+      "B. 在 Smith–Ewart 情形 II 中，每个乳胶粒内同时最多只有一个自由基，双基终止被显著抑制，因此可同时获得较高的聚合速率和较高的分子量",
+      "C. 乳液聚合的产物是珠状聚合物，可直接过滤分离",
+      "D. 乳液聚合以水为连续相，因此聚合速率一定低于本体聚合"
+    ],
+    "answer": "B",
+    "hint": "乳液聚合用水溶性引发剂、乳化剂形成胶束和乳胶粒；隔离效应抑制双基终止是它能“又快又大”的关键。",
+    "explanation": "乳液聚合以水为连续相，加入乳化剂形成胶束，单体扩散进入胶束/乳胶粒（约 10–100 nm），通常使用水溶性引发剂，自由基在水相产生后进入乳胶粒增长，故 A 错。Smith–Ewart 情形 II 中，乳胶粒内平均只有半个自由基、同时最多一个自由基；新自由基进入一个已含自由基的粒子会立即终止，但整体上双基终止被“隔室化”隔离而大幅降低，因此速率可很快、分子量也可以很高，打破均相自由基聚合中速率与分子量的通常反比关系，B 正确，D 错。乳液聚合直接得到胶乳，需破乳、洗涤、干燥才能得到固体产物，不是珠状；珠状产物是悬浮聚合的特征，C 错。"
+  }
+]

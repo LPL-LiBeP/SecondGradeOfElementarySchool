@@ -1,0 +1,392 @@
+[
+  {
+    "id": "chemistry/structural-chemistry/quantum-basics#1",
+    "node": "chemistry/structural-chemistry/quantum-basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "按照 Born 的统计解释，$|\\psi|^2$ 的物理意义是：",
+    "options": [
+      "A. 电子运动的轨迹",
+      "B. 电子在空间某处出现的概率密度",
+      "C. 电子的能量",
+      "D. 电子的电荷密度"
+    ],
+    "answer": "B",
+    "hint": "波函数本身不是可观测的物理量，可观测的是它的模平方（概率密度）。",
+    "explanation": "解析：波函数 $\\psi(\\mathbf r,t)$ 是描述体系状态的复值概率幅，$|\\psi(\\mathbf r,t)|^2$ 表示 $t$ 时刻在 $\\mathbf r$ 附近单位体积内找到粒子的概率，即概率密度（Born 统计解释）。它并不给出确定的轨道，因为位置与动量不能同时有确定值；它也不直接是能量或电荷密度。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/quantum-basics#2",
+    "node": "chemistry/structural-chemistry/quantum-basics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一维势箱中电子从 $n=1$ 跃迁到 $n=2$，箱长 $L=1.0\\ \\mathrm{nm}$。求跃迁能量 $\\Delta E$（$h=6.626\\times10^{-34}\\ \\mathrm{J\\cdot s}$，$m_e=9.109\\times10^{-31}\\ \\mathrm{kg}$），并换算为 eV。",
+    "options": [],
+    "answer": "$\\Delta E\\approx1.81\\times10^{-19}\\ \\mathrm J\\approx1.13\\ \\mathrm{eV}$",
+    "hint": "一维势箱 $E_n=\\dfrac{n^2h^2}{8mL^2}$，跃迁能量为 $E_2-E_1$；最后用 $1\\ \\mathrm{eV}=1.602\\times10^{-19}\\ \\mathrm J$ 换算。",
+    "explanation": "解析：$E_2-E_1=(2^2-1^2)\\dfrac{h^2}{8mL^2}=\\dfrac{3\\times(6.626\\times10^{-34})^2}{8\\times9.109\\times10^{-31}\\times(1.0\\times10^{-9})^2}\\approx1.81\\times10^{-19}\\ \\mathrm J$。换算：$1.81\\times10^{-19}/1.602\\times10^{-19}\\approx1.13\\ \\mathrm{eV}$。注意 $L$ 要用米，且跃迁能量是两能级之差而不是 $E_2$ 本身。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/quantum-basics#3",
+    "node": "chemistry/structural-chemistry/quantum-basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一维势箱中粒子的基态能量不为零，其根本原因是：",
+    "options": [
+      "A. 粒子带有电荷",
+      "B. 边界条件使驻波量子化、$n$ 不能取 0，且不确定性原理不允许动量为零",
+      "C. 势箱的势能为无穷大",
+      "D. 电子有自旋"
+    ],
+    "answer": "B",
+    "hint": "把粒子约束在有限空间内，要使波函数在边界为零，只能形成半整数个驻波。",
+    "explanation": "解析：边界条件 $\\psi(0)=\\psi(L)=0$ 要求 $L=n\\lambda/2$，只有 $n=1,2,\\cdots$ 的驻波满足，$n=0$ 给出零波函数（无粒子），所以最低 $E_1=\\frac{h^2}{8mL^2}>0$。这与不确定性原理一致：若动量为零则动量不确定度为零，而位置又被限制在 $L$ 内，会违反 $\\Delta x\\Delta p\\ge\\hbar/2$。电荷、自旋不是一维势箱模型的条件；势箱内部的势能约定为常数（常取零），无穷大势垒只是边界条件。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/quantum-basics#4",
+    "node": "chemistry/structural-chemistry/quantum-basics",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：一维势箱（$0<x<L$ 内 $V=0$，边界外 $V=\\infty$）中粒子的能量为 $E_n=\\dfrac{n^2h^2}{8mL^2}$，并写出归一化波函数。",
+    "options": [],
+    "answer": "边界条件 $\\psi(0)=\\psi(L)=0$ 要求 $L=n\\lambda/2$，由 de Broglie 关系 $p=h/\\lambda=nh/(2L)$，得 $E=\\dfrac{p^2}{2m}=\\dfrac{n^2h^2}{8mL^2}$；归一化波函数为 $\\psi_n(x)=\\sqrt{\\dfrac{2}{L}}\\sin\\dfrac{n\\pi x}{L}$，$n=1,2,\\cdots$。",
+    "hint": "在箱内 $V=0$，定态 Schrödinger 方程化为自由粒子形式；用边界条件确定波矢，再用归一化条件确定系数。",
+    "explanation": "解析：箱内 $V=0$，定态方程为 $-\\dfrac{\\hbar^2}{2m}\\dfrac{\\mathrm d^2\\psi}{\\mathrm dx^2}=E\\psi$，其通解为 $\\psi(x)=A\\sin kx+B\\cos kx$，其中 $k=\\sqrt{2mE}/\\hbar$。边界外 $V=\\infty$ 要求 $\\psi$ 在边界为零：$\\psi(0)=0$ 得 $B=0$；$\\psi(L)=A\\sin kL=0$ 且 $A\\ne0$，故 $kL=n\\pi$，$n=1,2,\\cdots$。于是 $E=\\dfrac{\\hbar^2k^2}{2m}=\\dfrac{n^2\\pi^2\\hbar^2}{2mL^2}=\\dfrac{n^2h^2}{8mL^2}$。由 $\\int_0^L|A|^2\\sin^2(n\\pi x/L)\\,\\mathrm dx=1$ 得 $|A|^2=2/L$，取 $A=\\sqrt{2/L}$。等价地，$k=2\\pi/\\lambda$ 给出 $L=n\\lambda/2$，与驻波图像一致。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/quantum-basics#5",
+    "node": "chemistry/structural-chemistry/quantum-basics",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "有同学认为：定态波函数不随时间变化，所以处于定态的电子是静止的。请判断并说明理由。",
+    "options": [],
+    "answer": "错误。定态为 $\\psi(\\mathbf r,t)=\\psi(\\mathbf r)\\mathrm e^{-\\mathrm iEt/\\hbar}$，空间部分不随时间变化，但相位仍在随时间演化；粒子有动能，平均动量常为零但动量不确定度不为零，并非静止。",
+    "hint": "区分“概率密度不随时间变化”与“粒子不动”；再看动量算符作用在定态上的结果。",
+    "explanation": "解析：定态波函数是能量本征态，时间部分为 $\\mathrm e^{-\\mathrm iEt/\\hbar}$。因此 $|\\psi(\\mathbf r,t)|^2=|\\psi(\\mathbf r)|^2$ 不随时间变化，这是“定态”的含义——所有可观测量的概率分布稳定，而不是粒子静止。定态有确定的能量 $E$，对束缚态 $E>0$（如一维势箱 $E_n=n^2h^2/(8mL^2)$），说明粒子在运动。以势箱定态为例，$\\langle p\\rangle=0$ 是因为向左、向右运动分量等量叠加，但 $\\langle p^2\\rangle=\\hbar^2k^2\\ne0$，动量不确定度非零。所以不能由概率密度不变推出电子静止。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/atomic-structure#1",
+    "node": "chemistry/structural-chemistry/atomic-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "氢原子 $n=3$ 能级（不计电子自旋）的简并度是：",
+    "options": [
+      "A. 3",
+      "B. 6",
+      "C. 9",
+      "D. 18"
+    ],
+    "answer": "C",
+    "hint": "氢原子能级只依赖 $n$，对给定的 $n$，$l=0,1,\\cdots,n-1$，每个 $l$ 有 $2l+1$ 个 $m$ 态。",
+    "explanation": "解析：不计自旋时，氢原子能量只由主量子数 $n$ 决定。$n=3$ 时 $l=0,1,2$，分别对应 $3s$（1 个）、$3p$（3 个）、$3d$（5 个）空间轨道，简并度 $1+3+5=9=n^2$。若计入自旋，每个轨道还可容纳两个自旋态，简并度为 $18$；本题明确不计自旋，故选 C。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/atomic-structure#2",
+    "node": "chemistry/structural-chemistry/atomic-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列氢原子跃迁中，电偶极跃迁禁阻的是：",
+    "options": [
+      "A. $2p\\to1s$",
+      "B. $2s\\to1s$",
+      "C. $3p\\to1s$",
+      "D. $3d\\to2p$"
+    ],
+    "answer": "B",
+    "hint": "电偶极跃迁的选择定则为 $\\Delta l=\\pm1$，且初、末态宇称相反。",
+    "explanation": "解析：电偶极跃迁要求 $\\Delta l=\\pm1$（以及 $\\Delta m=0,\\pm1$）。$2p\\to1s$ 与 $3p\\to1s$ 都是 $l=1\\to0$，$\\Delta l=-1$，允许；$3d\\to2p$ 是 $l=2\\to1$，$\\Delta l=-1$，允许；$2s\\to1s$ 是 $l=0\\to0$，$\\Delta l=0$，禁阻（两态均为偶宇称，偶极算符为奇宇称，跃迁矩阵元为零）。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/atomic-structure#3",
+    "node": "chemistry/structural-chemistry/atomic-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求氢原子巴尔末系中 $n=3\\to2$ 跃迁（H$\\alpha$）的波长。取 $R_{\\mathrm H}=1.097\\times10^7\\ \\mathrm{m^{-1}}$。",
+    "options": [],
+    "answer": "约 $656\\ \\mathrm{nm}$",
+    "hint": "用 $\\dfrac{1}{\\lambda}=R_{\\mathrm H}\\left(\\dfrac{1}{2^2}-\\dfrac{1}{3^2}\\right)$，注意 $n$ 小的是终态。",
+    "explanation": "解析：$\\dfrac{1}{\\lambda}=R_{\\mathrm H}\\left(\\dfrac{1}{4}-\\dfrac{1}{9}\\right)=1.097\\times10^7\\times\\dfrac{5}{36}\\approx1.524\\times10^{6}\\ \\mathrm{m^{-1}}$，故 $\\lambda\\approx6.56\\times10^{-7}\\ \\mathrm m=656\\ \\mathrm{nm}$，位于可见红光区。巴尔末系是电子跃迁到 $n=2$ 的谱线系。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/atomic-structure#4",
+    "node": "chemistry/structural-chemistry/atomic-structure",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么多电子原子中 4s 先于 3d 填充，而电离时却先失去 4s 电子？请用屏蔽效应与穿透效应解释。",
+    "options": [],
+    "answer": "填充时 4s 钻穿能力强、受内层电子屏蔽小、感受到的有效核电荷较大，能量低于 3d，故先填；填充后 3d 受核束缚更紧、能量更低，4s 成为最外层、能量较高，故电离时先失 4s。",
+    "hint": "区分“填充时轨道能量的相对高低”和“填满后最外层电子的能量”；核心是穿透、屏蔽与有效核电荷。",
+    "explanation": "解析：在多电子原子中，轨道能量由 $n$ 和 $l$ 共同决定。4s 电子在近核处出现概率较大（穿透效应强），被内层电子屏蔽得较少，感受到的有效核电荷 $Z^*$ 较大，填充时能量低于 3d，所以按构造原理先填 4s。但电子填充后，3d 轨道较紧凑、受核束缚更强，能量更低；4s 位于最外层、能量更高，因此电离时先失去 4s 电子。这也解释了过渡金属中 $\\mathrm{Fe^{2+}}$ 为 $[\\mathrm{Ar}]3d^6$ 而非 $[\\mathrm{Ar}]3d^44s^2$。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/atomic-structure#5",
+    "node": "chemistry/structural-chemistry/atomic-structure",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并解释：氢原子中 2s 与 2p 能级简并，而 Li 原子中 2s 能量低于 2p。",
+    "options": [],
+    "answer": "正确。氢原子只有一个电子，势场为纯库仑势，能级只依赖 $n$，2s、2p 简并；Li 是多电子原子，内层电子屏蔽使 2s 穿透更强、有效核电荷更大、能量更低，简并解除。",
+    "hint": "单电子体系与多电子体系的差别在于是否存在电子间排斥导致的屏蔽；穿透效应在 2s 与 2p 间不同。",
+    "explanation": "解析：氢原子中电子只受核的库仑吸引，Schrödinger 方程的解给出 $E_n\\propto-1/n^2$，只与 $n$ 有关，与 $l$ 无关，故 2s 与 2p 简并。Li 原子有 3 个电子，内层 1s 电子对外层电子产生屏蔽，而外层电子本身也有彼此排斥；2s 轨道有一条径向节面、在近核处出现概率比 2p 大（穿透强），感受到的有效核电荷更大，能量更低。因此多电子原子中同一 $n$ 的轨道发生分裂，$E_{2s}<E_{2p}$，能级次序为 1s<2s<2p<3s<3p<…。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/molecular-orbital#1",
+    "node": "chemistry/structural-chemistry/molecular-orbital",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用分子轨道理论预测 $\\mathrm{O_2}$ 的键级与磁性：",
+    "options": [
+      "A. 键级 2，抗磁",
+      "B. 键级 2，顺磁",
+      "C. 键级 3，顺磁",
+      "D. 键级 1，抗磁"
+    ],
+    "answer": "B",
+    "hint": "价层电子数为 12，按 $\\sigma_{2s}\\sigma^*_{2s}\\sigma_{2p_z}\\pi_{2p}\\pi^*_{2p}$ 的顺序填充。",
+    "explanation": "解析：$\\mathrm{O_2}$ 价电子 12 个，排布为 $(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_z})^2(\\pi_{2p})^4(\\pi^*_{2p})^2$。成键电子数 $2+2+4=8$，反键电子数 $2+2=4$，键级 $=(8-4)/2=2$。两个未成对电子分别占据两个简并的 $\\pi^*_{2p}$ 轨道（Hund 规则），故 $\\mathrm{O_2}$ 为顺磁性。这是分子轨道理论成功解释的实验事实，价键理论难以说明。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/molecular-orbital#2",
+    "node": "chemistry/structural-chemistry/molecular-orbital",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "$\\mathrm{O_2}$ 的价电子排布为 $(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_z})^2(\\pi_{2p})^4(\\pi^*_{2p})^2$。写出 $\\mathrm{O_2^+}$ 的价电子排布，计算 $\\mathrm{O_2^+}$ 与 $\\mathrm{O_2}$ 的键级，并比较键长。",
+    "options": [],
+    "answer": "$\\mathrm{O_2^+}$：$(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_z})^2(\\pi_{2p})^4(\\pi^*_{2p})^1$；键级 $\\mathrm{O_2^+}=(8-3)/2=2.5$，$\\mathrm{O_2}=(8-4)/2=2$；$\\mathrm{O_2^+}$ 键级更大，键长更短。",
+    "hint": "从 $\\mathrm{O_2}$ 失去的是最高占据轨道（$\\pi^*_{2p}$）中的一个反键电子；键级=(成键电子数−反键电子数)/2。",
+    "explanation": "解析：$\\mathrm{O_2}$ 失去一个电子成为 $\\mathrm{O_2^+}$，该电子来自 $\\pi^*_{2p}$ 反键轨道，故排布中 $\\pi^*_{2p}$ 由 2 个减为 1 个。$\\mathrm{O_2}$ 成键 8、反键 4，键级 2；$\\mathrm{O_2^+}$ 成键 8、反键 3，键级 $(8-3)/2=2.5$。键级越大，键越强、键长越短，所以 $\\mathrm{O_2^+}$ 的键长比 $\\mathrm{O_2}$ 短。失去反键电子反而增强成键，这是分子轨道理论的重要结论。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/molecular-orbital#3",
+    "node": "chemistry/structural-chemistry/molecular-orbital",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$\\mathrm{H_2O}$ 分子所属的点群是：",
+    "options": [
+      "A. $C_{2v}$",
+      "B. $C_{3v}$",
+      "C. $D_{\\infty h}$",
+      "D. $T_d$"
+    ],
+    "answer": "A",
+    "hint": "水分子为角形，有 1 条 $C_2$ 轴和 2 个含该轴的镜面，无垂直于主轴的 $C_2$ 轴。",
+    "explanation": "解析：$\\mathrm{H_2O}$ 是角形（弯曲形）分子，唯一的主旋转轴是 2 重轴 $C_2$，且通过 O 与两个 H；有两个包含该轴的镜面（分子平面与垂直分子平面的平分面）。这种“1 条 $C_2$ + 2 个 $\\sigma_v$”的对称性对应 $C_{2v}$ 点群。$C_{3v}$ 对应三角锥（如 $\\mathrm{NH_3}$），$D_{\\infty h}$ 对应直线形（如 $\\mathrm{CO_2}$），$T_d$ 对应正四面体（如 $\\mathrm{CH_4}$）。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/molecular-orbital#4",
+    "node": "chemistry/structural-chemistry/molecular-orbital",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "用对称性匹配原理说明：$\\mathrm{H_2O}$ 中 O 的 $2p_x$ 轨道为什么是非键的，而 O 的 $2p_z$ 与 $2p_y$ 可分别与两个 H 的 $1s$ 形成成键轨道？",
+    "options": [],
+    "answer": "在 $C_{2v}$ 点群中，O 的 $2s$、$2p_z$ 属于 $a_1$，$2p_y$ 属于 $b_2$，$2p_x$ 属于 $b_1$。两个 H 的 $1s$ 只形成 $a_1$（同相）和 $b_2$（反相）两个对称匹配组合（SALC），没有 $b_1$ 组合；$2p_x$ 与 H 的组合同对称性不匹配，重叠积分为零，故保持非键。$2p_z$ 与 $a_1$ 组合、$2p_y$ 与 $b_2$ 组合同对称性，可有效重叠形成成键/反键轨道。",
+    "hint": "先定坐标系（分子在 yz 平面、$C_2$ 沿 z 轴），列出 O 各轨道的对称性，再看两个 H 的 $1s$ 能组合出哪些对称性。",
+    "explanation": "解析：取水分子在 yz 平面、$C_2$ 轴沿 z 方向，则 O 的 $2s$ 与 $2p_z$ 在 $C_{2v}$ 下按 $a_1$ 变换，$2p_y$ 按 $b_2$ 变换，$2p_x$（垂直分子平面）按 $b_1$ 变换。两个 H 的 $1s$ 构成对称匹配组合：同相组合 $\\phi_+\\propto(\\psi_{\\mathrm H1}+\\psi_{\\mathrm H2})$ 为 $a_1$，反相组合 $\\phi_-\\propto(\\psi_{\\mathrm H1}-\\psi_{\\mathrm H2})$ 为 $b_2$。没有 $b_1$ 对称性的配体组合，因此 $2p_x$ 与 H 轨道的重叠积分为零，不能成键，成为非键轨道（体现为水的 $b_1$ 孤对轨道）。$2p_z$ 与 $\\phi_+$、$2p_y$ 与 $\\phi_-$ 对称匹配，线性组合后形成成键和反键分子轨道。可见“能否成键”不仅取决于能量相近、轨道重叠，还必须满足对称性匹配。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/molecular-orbital#5",
+    "node": "chemistry/structural-chemistry/molecular-orbital",
+    "difficulty": 4,
+    "type": "short",
+    "question": "用 Hückel 模型说明：苯的 6 个 $\\pi$ 电子为什么稳定（芳香性），而环丁二烯的 4 个 $\\pi$ 电子为什么不稳定（反芳香性）。",
+    "options": [],
+    "answer": "环状共轭体系的 $\\pi$ 分子轨道中，最低能级单独，其余成对简并。$4n+2$ 个 $\\pi$ 电子恰好填满全部成键（含最低能级）轨道，形成闭壳层，体系稳定（苯 $6=4\\times1+2$）；$4n$ 个 $\\pi$ 电子会占据非键/反键简并轨道并留下未成对电子（环丁二烯 4 个电子），稳定性下降，表现为反芳香性。",
+    "hint": "抓住“环状体系能级最低者非简并、其余简并”的特点，数电子填充后是否出现未成对电子或反键占据。",
+    "explanation": "解析：对环状共轭体系（Hückel 模型），$\\pi$ 分子轨道的最低能级（$k=0$）是非简并的，其余能级成对简并（$k=\\pm1,\\pm2,\\cdots$）。按 Hund 规则填充时，简并轨道先各占一个电子再成对。苯有 6 个 $\\pi$ 电子：2 个填入最低非简并轨道，剩余 4 个恰好两两成对填入一对简并的成键轨道，所有成键轨道填满，无未成对电子，形成闭壳层，能量低而稳定，即芳香性（$4n+2$，$n=1$）。环丁二烯有 4 个 $\\pi$ 电子：2 个填最低轨道，剩下 2 个分占一对简并轨道（若为非键或反键），出现未成对电子且稳定性下降，行为上反芳香。更一般地，$4n+2$ 电子体系为闭壳层（Hückel 芳香性），$4n$ 电子体系会出现未成对电子或反键占据（反芳香性）。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/crystal-structure#1",
+    "node": "chemistry/structural-chemistry/crystal-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "面心立方晶胞中平均含有的原子数为：",
+    "options": [
+      "A. 1",
+      "B. 2",
+      "C. 4",
+      "D. 8"
+    ],
+    "answer": "C",
+    "hint": "顶点原子为 8 个晶胞共有，每个计 1/8；面心原子为 2 个晶胞共有，每个计 1/2。",
+    "explanation": "解析：面心立方晶胞中，8 个顶点原子各计 $1/8$，贡献 $8\\times1/8=1$；6 个面心原子各计 $1/2$，贡献 $6\\times1/2=3$；共 $1+3=4$ 个原子。故 C 正确。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/crystal-structure#2",
+    "node": "chemistry/structural-chemistry/crystal-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "$\\mathrm{NaCl}$ 晶体为面心立方结构，晶胞参数 $a=564\\ \\mathrm{pm}$。求 $\\mathrm{Na^+}$ 与 $\\mathrm{Cl^-}$ 的最近距离、$\\mathrm{Cl^-}$ 的配位数，并说明每个晶胞含多少个 $\\mathrm{NaCl}$ 化学式单位。",
+    "options": [],
+    "answer": "最近距离 $=a/2=282\\ \\mathrm{pm}$；$\\mathrm{Cl^-}$ 的配位数为 6（$\\mathrm{Na^+}$ 也为 6）；每个晶胞含 4 个 $\\mathrm{NaCl}$ 化学式单位。",
+    "hint": "在 NaCl 型结构中，两种离子沿立方体棱方向交替排列；最近异号离子间距为 $a/2$。",
+    "explanation": "解析：NaCl 型结构中，$\\mathrm{Na^+}$ 与 $\\mathrm{Cl^-}$ 各自构成面心立方点阵，彼此沿棱方向交错。最近异号离子间距为 $a/2=564/2=282\\ \\mathrm{pm}$。每个 $\\mathrm{Cl^-}$ 周围最近邻有 6 个 $\\mathrm{Na^+}$（沿 $\\pm x,\\pm y,\\pm z$），配位数 6；反之 $\\mathrm{Na^+}$ 的配位数也为 6。晶胞中 $\\mathrm{Na^+}$ 与 $\\mathrm{Cl^-}$ 各 4 个（面心立方点数），故含 4 个 $\\mathrm{NaCl}$ 化学式单位。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/crystal-structure#3",
+    "node": "chemistry/structural-chemistry/crystal-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "体心立方点阵的系统消光规律是：",
+    "options": [
+      "A. $h+k+l$ 为奇数时消光",
+      "B. $h+k+l$ 为偶数时消光",
+      "C. 只有 $h,k,l$ 全为偶数时出现",
+      "D. 不存在系统消光"
+    ],
+    "answer": "A",
+    "hint": "体心点阵额外有一个位于 $(1/2,1/2,1/2)$ 的点，其与原点散射的相位差为 $\\pi(h+k+l)$。",
+    "explanation": "解析：体心立方点阵中，每组晶面反射的结构因子为 $F=1+\\mathrm e^{\\pi\\mathrm i(h+k+l)}$。当 $h+k+l$ 为奇数时 $\\mathrm e^{\\pi\\mathrm i(h+k+l)}=-1$，$F=0$，发生消光；当 $h+k+l$ 为偶数时 $F=2$，反射出现。故 A 正确。$h+k+l$ 为偶数时不一定全偶，例如 (110) 允许出现，故 B、C 错；D 错。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/crystal-structure#4",
+    "node": "chemistry/structural-chemistry/crystal-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "立方晶系中 $a=400\\ \\mathrm{pm}$，求 (111) 与 (200) 晶面的间距（取 $\\sqrt3\\approx1.732$）。",
+    "options": [],
+    "answer": "$d_{(111)}\\approx231\\ \\mathrm{pm}$；$d_{(200)}=200\\ \\mathrm{pm}$。",
+    "hint": "立方晶系 $d_{hkl}=\\dfrac{a}{\\sqrt{h^2+k^2+l^2}}$。",
+    "explanation": "解析：$d_{111}=\\dfrac{400}{\\sqrt{1+1+1}}=\\dfrac{400}{1.732}\\approx231\\ \\mathrm{pm}$；$d_{200}=\\dfrac{400}{\\sqrt{4}}=200\\ \\mathrm{pm}$。注意 (200) 的面间距是 (100) 的一半，因为 (200) 的晶面更密。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/crystal-structure#5",
+    "node": "chemistry/structural-chemistry/crystal-structure",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：具有平移周期性的晶体中不存在 5 重旋转轴。",
+    "options": [],
+    "answer": "设点阵绕 5 重轴旋转 $\\theta=2\\pi/5$ 后仍映射为自身，则旋转矩阵在点阵基下为整数矩阵，其迹为整数；三维旋转的迹为 $1+2\\cos\\theta$，故 $2\\cos(2\\pi/5)=(\\sqrt5-1)/2\\approx0.618$ 必须为整数，矛盾，故不存在 5 重轴。",
+    "hint": "用整数矩阵的迹与旋转矩阵的迹比较；三维中绕轴旋转 $\\theta$ 的矩阵迹为 $1+2\\cos\\theta$。",
+    "explanation": "解析：假设晶体绕某轴旋转 $\\theta=2\\pi/n$ 后仍与自身重合。取三个不共面的点阵矢量 $\\mathbf a,\\mathbf b,\\mathbf c$ 为基，旋转后仍是点阵矢量，故旋转矩阵 $R$ 在基下的矩阵元均为整数，于是 $\\mathrm{tr}\\,R$ 为整数。另一方面，$R$ 是绕轴旋转 $\\theta$ 的 3 维旋转，其特征值为 $1,\\mathrm e^{\\pm\\mathrm i\\theta}$，故 $\\mathrm{tr}\\,R=1+2\\cos\\theta$。所以 $2\\cos\\theta$ 必须是整数。对 $n=5$，$2\\cos(2\\pi/5)=(\\sqrt5-1)/2$ 不是整数，矛盾；故 5 重轴不可能存在。同理可检验 $n=1,2,3,4,6$ 时 $2\\cos\\theta$ 分别为 $2,1,0,-1,-1$ 等整数（$n=3$ 为 $-1$），均允许。这正是晶体只能有 1、2、3、4、6 重旋转轴的原因。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/solid-state#1",
+    "node": "chemistry/structural-chemistry/solid-state",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "按能带理论，绝缘体的特征是：",
+    "options": [
+      "A. 满带与空带重叠",
+      "B. 能带部分填充",
+      "C. 满带与空带之间存在较大的带隙",
+      "D. 晶体中没有电子"
+    ],
+    "answer": "C",
+    "hint": "满带中的电子在电场下不能获得净动量；部分填充能带可以导电；带隙大小决定本征激发难易。",
+    "explanation": "解析：绝缘体的价带被填满，导带全空，中间存在较大带隙（通常 $E_g>3\\ \\mathrm{eV}$），常温下电子难以跃迁到导带，故不导电，C 正确。满带与空带重叠（或部分填充）是导体的典型特征；晶体中当然有电子，只是处于满带；部分填充能带可以导电。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/solid-state#2",
+    "node": "chemistry/structural-chemistry/solid-state",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 Si 中掺入少量 P（V 族元素）后形成的半导体及费米能级移动方向是：",
+    "options": [
+      "A. p 型，费米能级移向价带",
+      "B. n 型，费米能级移向导带",
+      "C. n 型，费米能级移向价带",
+      "D. p 型，费米能级移向导带"
+    ],
+    "answer": "B",
+    "hint": "P 比 Si 多一个价电子，占据格位时多出的电子易电离进入导带，成为施主。",
+    "explanation": "解析：P 有 5 个价电子，取代 Si 格位（Si 提供 4 个价电子成键）后多余 1 个电子，形成施主能级，容易电离进入导带，使电子为多数载流子，所以是 n 型半导体。施主浓度增加使费米能级从本征位置向导带底移动，B 正确。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/solid-state#3",
+    "node": "chemistry/structural-chemistry/solid-state",
+    "difficulty": 3,
+    "type": "short",
+    "question": "比较 Schottky 缺陷与 Frenkel 缺陷：各是什么结构、是否保持电中性和化学计量、对晶体密度有何影响？各举一例。",
+    "options": [],
+    "answer": "Schottky 缺陷：等量阴、阳离子空位成对，保持电中性与化学计量，密度略降，如 NaCl。Frenkel 缺陷：离子离开格位进入间隙，形成空位—间隙离子对，保持电中性与化学计量，密度基本不变，如 AgCl 中的 $\\mathrm{Ag^+}$ 间隙离子。",
+    "hint": "从“空位有没有伴随间隙离子”“是否只形成空位对”两个角度区分；二者都是离子晶体中的本征点缺陷。",
+    "explanation": "解析：Schottky 缺陷是晶体中同时出现等量的阴离子空位和阳离子空位，以保持电中性；由于晶格节点被空出、又无间隙离子补入，晶体体积略增、密度略降，化学式单位数减少，但化学计量比与电中性保持，如 NaCl 中成对形成的 $\\mathrm{Na^+}$、$\\mathrm{Cl^-}$ 空位。Frenkel 缺陷是某种离子从正常格位跃迁到间隙位置，同时留下空位，形成空位—间隙离子对；正负离子总数不变、密度基本不变，电中性与化学计量也保持，如 AgCl 中 $\\mathrm{Ag^+}$ 进入间隙。两者均为热平衡空位浓度随温度升高而增大的本征缺陷。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/solid-state#4",
+    "node": "chemistry/structural-chemistry/solid-state",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某本征半导体带隙 $E_g=1.12\\ \\mathrm{eV}$。忽略迁移率与有效状态密度随温度的变化，估算温度从 $300\\ \\mathrm K$ 升到 $310\\ \\mathrm K$ 时本征载流子浓度 $n_i$ 的比值（$k_{\\mathrm B}=8.617\\times10^{-5}\\ \\mathrm{eV\\cdot K^{-1}}$）。",
+    "options": [],
+    "answer": "比值约 $2.0$",
+    "hint": "$n_i\\propto\\exp\\left(-\\dfrac{E_g}{2k_{\\mathrm B}T}\\right)$，比值中指数项相减。",
+    "explanation": "解析：本征载流子浓度 $n_i\\propto\\exp\\left(-E_g/(2k_{\\mathrm B}T)\\right)$。于是 $\\dfrac{n_i(310)}{n_i(300)}=\\exp\\left[\\dfrac{E_g}{2k_{\\mathrm B}}\\left(\\dfrac{1}{300}-\\dfrac{1}{310}\\right)\\right]$。计算 $\\dfrac{E_g}{2k_{\\mathrm B}}=\\dfrac{1.12}{2\\times8.617\\times10^{-5}}\\approx6498.7\\ \\mathrm K$，$\\dfrac{1}{300}-\\dfrac{1}{310}\\approx1.075\\times10^{-4}\\ \\mathrm{K^{-1}}$，指数约为 $0.699$，故比值 $\\approx\\mathrm e^{0.699}\\approx2.0$。仅升高 $10\\ \\mathrm K$，本征载流子浓度就约翻一倍，说明其温度敏感性很强。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/solid-state#5",
+    "node": "chemistry/structural-chemistry/solid-state",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "说明为什么满带中的电子不导电，而部分填充能带可以导电；并据此解释金属电导率随温度升高而下降，而本征半导体电导率随温度升高而增大。",
+    "options": [],
+    "answer": "满带中电子在电场下无法获得净动量（正负 $\\mathbf k$ 贡献抵消，且无空态可跃迁），故不导电；部分填充能带中电子可跃迁到紧邻空态，正负动量不再抵消，产生净电流。金属载流子浓度几乎不变，升温增强声子散射、迁移率下降，电导率下降；本征半导体载流子浓度随温度指数增加，其增幅超过迁移率下降，电导率增大。",
+    "hint": "导电需要“部分填充（有电子也有空态）”和“净动量”；再比较载流子浓度与迁移率两个因素的温变。",
+    "explanation": "解析：外电场下电子受力、$\\mathbf k$ 随时间漂移。满带中所有 $\\mathbf k$ 态被占据，正、负 $\\mathbf k$ 的贡献完全抵消，且没有空态可让电子跃迁，故不产生净电流。部分填充能带在费米面附近既有占据态又有空态，电子可跃迁到邻近空态，电子分布向反电场方向偏移，产生净电流。金属是部分填充（或能带重叠）导体，载流子浓度几乎不随温度变化，升温使晶格振动（声子）增强、电子散射加大、迁移率下降，电导率降低。本征半导体的载流子由热激发产生，$n_i\\propto\\exp(-E_g/(2k_{\\mathrm B}T))$ 随温度指数增大；虽然迁移率也随温度略降，但载流子浓度的指数增长占主导（尤其带隙不太大时），故电导率随温度升高而增大。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/spectroscopy#1",
+    "node": "chemistry/structural-chemistry/spectroscopy",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列振动中，红外非活性的是：",
+    "options": [
+      "A. $\\mathrm{H_2O}$ 的弯曲振动",
+      "B. $\\mathrm{CO_2}$ 的对称伸缩振动",
+      "C. $\\mathrm{HCl}$ 的伸缩振动",
+      "D. $\\mathrm{CO}$ 的伸缩振动"
+    ],
+    "answer": "B",
+    "hint": "红外活性要求振动过程中分子偶极矩发生变化；对称伸缩可能因对称性使偶极矩变化为零。",
+    "explanation": "解析：$\\mathrm{CO_2}$ 为直线形对称分子，对称伸缩振动时两个 C=O 键同时伸长或缩短，两者偶极变化大小相等、方向相反，分子总偶极矩始终为零，偶极矩变化 $\\partial\\mu/\\partial Q=0$，故红外非活性（在红外光谱中不出现），B 正确。水的弯曲、HCl 与 CO 的伸缩都伴随偶极矩变化，红外活性。$\\mathrm{CO_2}$ 的对称伸缩虽红外非活性，但因极化率变化仍可在拉曼光谱中出现。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/spectroscopy#2",
+    "node": "chemistry/structural-chemistry/spectroscopy",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "波数为 $1700\\ \\mathrm{cm^{-1}}$ 的红外吸收，求对应的波长（$\\mu\\mathrm m$）与每摩尔光子的能量（$\\mathrm{kJ\\cdot mol^{-1}}$）。取 $h=6.626\\times10^{-34}\\ \\mathrm{J\\cdot s}$、$c=3.00\\times10^8\\ \\mathrm{m\\cdot s^{-1}}$、$N_{\\mathrm A}=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$。",
+    "options": [],
+    "answer": "$\\lambda\\approx5.88\\ \\mu\\mathrm m$；$E\\approx20.3\\ \\mathrm{kJ\\cdot mol^{-1}}$。",
+    "hint": "波数与波长关系 $\\tilde\\nu=1/\\lambda$（以 cm 计）；每摩尔能量 $E=N_{\\mathrm A}hc\\tilde\\nu$。",
+    "explanation": "解析：$\\tilde\\nu=1700\\ \\mathrm{cm^{-1}}=1.70\\times10^{5}\\ \\mathrm{m^{-1}}$，$\\lambda=1/\\tilde\\nu=5.88\\times10^{-6}\\ \\mathrm m=5.88\\ \\mu\\mathrm m$。每个光子能量 $E_0=hc\\tilde\\nu=6.626\\times10^{-34}\\times3.00\\times10^8\\times1.70\\times10^{5}\\approx3.38\\times10^{-20}\\ \\mathrm J$，每摩尔 $E=N_{\\mathrm A}E_0\\approx6.022\\times10^{23}\\times3.38\\times10^{-20}\\approx2.03\\times10^{4}\\ \\mathrm{J\\cdot mol^{-1}}\\approx20.3\\ \\mathrm{kJ\\cdot mol^{-1}}$。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/spectroscopy#3",
+    "node": "chemistry/structural-chemistry/spectroscopy",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列情况中，会导致比尔—朗伯定律明显偏离线性关系的是：",
+    "options": [
+      "A. 使用单色光",
+      "B. 稀溶液",
+      "C. 浓度过高或发生缔合",
+      "D. 光程固定"
+    ],
+    "answer": "C",
+    "hint": "比尔—朗伯定律 $A=\\varepsilon cl$ 假设：单色光、稀溶液、溶质不缔合、各物质独立吸收。",
+    "explanation": "解析：比尔—朗伯定律 $A=\\varepsilon cl$ 的适用条件是单色光、稀溶液、溶质不发生缔合或解离等化学变化、各吸光组分独立吸收。浓度过高时分子间相互作用增强、吸光系数随浓度改变，或溶质缔合，都会使 $A$ 与 $c$ 偏离线性，C 正确。单色光、稀溶液、固定光程是满足线性关系的条件，而非偏离原因。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/spectroscopy#4",
+    "node": "chemistry/structural-chemistry/spectroscopy",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么共轭多烯的吸收波长比孤立烯烃长？请用分子轨道能级（HOMO-LUMO）解释。",
+    "options": [],
+    "answer": "共轭使 $\\pi$ 电子离域，能级间距变小：HOMO 升高、LUMO 降低，带隙 $\\Delta E$ 减小；由 $\\Delta E=hc/\\lambda$，$\\Delta E$ 减小对应 $\\lambda$ 增大（红移）。共轭链越长，带隙越小，吸收越向长波移动。",
+    "hint": "吸收波长由 HOMO 到 LUMO 的能级差决定；共轭使 $\\pi$ 轨道重叠、离域，能级如何变化？",
+    "explanation": "解析：共轭多烯中相邻 $\\pi$ 轨道重叠形成离域的 $\\pi$ 分子轨道，能级数目增多、相邻能级间隔减小。电子填充后，HOMO 能量升高，LUMO 能量降低，HOMO-LUMO 能级差 $\\Delta E$ 减小。光子吸收需满足 $\\Delta E=hc/\\lambda$，故 $\\Delta E$ 越小，$\\lambda$ 越长，吸收向长波方向移动（红移）。共轭链增长时，能级进一步密集、带隙更小，吸收持续红移；这也是共轭染料有颜色以及“长共轭有颜色、短共轭紫外吸收”的原因。"
+  },
+  {
+    "id": "chemistry/structural-chemistry/spectroscopy#5",
+    "node": "chemistry/structural-chemistry/spectroscopy",
+    "difficulty": 4,
+    "type": "short",
+    "question": "预测 $\\mathrm{CH_3CH_2Br}$ 的 $^1\\mathrm H$ NMR 信号组数、峰形与积分比，并说明 $n+1$ 规则。",
+    "options": [],
+    "answer": "2 组信号：$\\mathrm{CH_3}$ 为三重峰（3H），$\\mathrm{CH_2}$ 为四重峰（2H），积分比 3:2。$\\mathrm{CH_3}$ 邻近 2 个等价 H，裂分为 $2+1=3$ 重；$\\mathrm{CH_2}$ 邻近 3 个等价 H，裂分为 $3+1=4$ 重。",
+    "hint": "先找化学等价质子（每种 1 组），再看每组质子邻碳上的等价质子数，按 $n+1$ 规则判断裂分重数。",
+    "explanation": "解析：$\\mathrm{CH_3CH_2Br}$ 中有两类化学不等价质子：$\\mathrm{CH_3}$ 的 3 个 H 互相等价，$\\mathrm{CH_2}$ 的 2 个 H 互相等价，故共 2 组信号。自旋—自旋偶合中，一组质子受邻近 $n$ 个等价质子裂分，峰形为 $n+1$ 重（简单一阶偶合）。$\\mathrm{CH_3}$ 与 $\\mathrm{CH_2}$ 是邻碳，邻近 $n=2$ 个 H，裂分为 3 重峰；$\\mathrm{CH_2}$ 邻近 $n=3$ 个 H，裂分为 4 重峰。两组积分比等于质子数之比 $3:2$，峰形为三峰（1:2:1）和四峰（1:3:3:1）。"
+  }
+]

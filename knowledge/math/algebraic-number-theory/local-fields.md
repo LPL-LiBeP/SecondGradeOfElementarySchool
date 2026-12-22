@@ -39,7 +39,7 @@ tags: [p进数, 局部域, Hensel引理, 赋值]
 $$v_p(xy)=v_p(x)+v_p(y),\qquad v_p(x+y)\ge\min\{v_p(x),v_p(y)\}.$$
 $p$-进绝对值定义为 $|x|_p=p^{-v_p(x)}$（$|0|_p=0$），它满足**超度量不等式**
 $$|x+y|_p\le\max\{|x|_p,|y|_p\},$$
-特别地，若 $|x|_p\ne|y|_p$ 则 $|x+y|_p=|x|_p\wedge|y|_p$ 中较大者（等腰三角形）。$\mathbb{Q}_p$ 是 $\mathbb{Q}$ 关于 $|\cdot|_p$ 的完备化，$\mathbb{Z}_p=\{x\in\mathbb{Q}_p:|x|_p\le1\}=\{v_p(x)\ge0\}$ 是整环，且 $\mathbb{Z}_p/p^n\mathbb{Z}_p\cong\mathbb{Z}/p^n\mathbb{Z}$，故
+特别地，若 $|x|_p\ne|y|_p$ 则 $|x+y|_p=\max\{|x|_p,|y|_p\}$（等腰三角形）。$\mathbb{Q}_p$ 是 $\mathbb{Q}$ 关于 $|\cdot|_p$ 的完备化，$\mathbb{Z}_p=\{x\in\mathbb{Q}_p:|x|_p\le1\}=\{v_p(x)\ge0\}$ 是整环，且 $\mathbb{Z}_p/p^n\mathbb{Z}_p\cong\mathbb{Z}/p^n\mathbb{Z}$，故
 $$\mathbb{Z}_p\cong\varprojlim_n\mathbb{Z}/p^n\mathbb{Z},\qquad \mathbb{Q}_p=\operatorname{Frac}\mathbb{Z}_p.$$
 每个 $x\in\mathbb{Z}_p$ 有唯一的 $p$-进展开
 $$x=\sum_{n=0}^{\infty}a_np^n,\qquad a_n\in\{0,1,\dots,p-1\},$$

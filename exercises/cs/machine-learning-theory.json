@@ -1,0 +1,362 @@
+[
+  {
+    "id": "cs/machine-learning-theory/statistical-learning#1",
+    "node": "cs/machine-learning-theory/statistical-learning",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "PAC 学习框架中，参数 $(\\varepsilon,\\delta)$ 的准确含义是？",
+    "options": [
+      "A. 训练误差不超过 $\\varepsilon$，测试误差不超过 $\\delta$",
+      "B. 对任意数据分布，只要样本量足够，算法以至少 $1-\\delta$ 的概率输出满足真实风险 $R(h)\\le\\varepsilon$ 的假设",
+      "C. 学习算法需要 $\\varepsilon$ 个样本、迭代 $\\delta$ 次",
+      "D. 假设类的 VC 维不超过 $\\varepsilon$"
+    ],
+    "answer": "B",
+    "hint": "PAC = Probably Approximately Correct：高概率（$1-\\delta$）地近似正确（误差 $\\varepsilon$）。",
+    "explanation": "PAC 关注的是：给定 $\\varepsilon,\\delta$，存在样本量 $n(\\varepsilon,\\delta)$，使学习算法以至少 $1-\\delta$ 的概率输出真实风险 $R(h)\\le\\varepsilon$ 的假设（可实现情形；不可知情形则要求 $R(h)\\le\\inf_{h\\in H}R(h)+\\varepsilon$）。A 把 PAC 误解为训练误差/测试误差的直接阈值；C 混淆了样本复杂度与误差参数；D 错，PAC 条件与 VC 维是不同概念，只能由 VC 维推出样本复杂度界，不能说“VC 维不超过 $\\varepsilon$”。"
+  },
+  {
+    "id": "cs/machine-learning-theory/statistical-learning#2",
+    "node": "cs/machine-learning-theory/statistical-learning",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "有限假设类 $|H|=1000$，样本量 $n=10^4$，置信参数 $\\delta=0.05$。用 Hoeffding 联合界 $$\\varepsilon=\\sqrt{\\frac{\\ln|H|+\\ln(1/\\delta)}{2n}}$$ 估计泛化间隙。求 $\\varepsilon$（自然对数，保留三位有效数字）。",
+    "options": [],
+    "answer": "约 0.0223",
+    "hint": "$\\ln 1000\\approx 6.908$，$\\ln 20\\approx 2.996$，相加除以 $2\\times 10^4$ 后再开方。",
+    "explanation": "分子 $=6.9078+2.9957=9.9035$，$\\varepsilon=\\sqrt{9.9035/20000}=\\sqrt{4.9517\\times10^{-4}}\\approx0.0223$。推导：对单个 $h$，Hoeffding 不等式给出 $P(\\widehat R_S(h)-R(h)\\ge t)\\le e^{-2nt^2}$；对 $|H|$ 个假设用 union bound，令 $|H|e^{-2n\\varepsilon^2}=\\delta$ 即得上式。对数必须是自然对数；一致收敛的 $\\varepsilon$ 比单假设的界多出 $\\ln|H|$ 项，且随 $n$ 以 $1/\\sqrt n$ 衰减。"
+  },
+  {
+    "id": "cs/machine-learning-theory/statistical-learning#3",
+    "node": "cs/machine-learning-theory/statistical-learning",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $H$ 为有限假设类，$|H|=M$，损失函数取值于 $[0,1]$，样本 $S\\sim D^n$ i.i.d.。证明：以至少 $1-\\delta$ 的概率，对所有 $h\\in H$ 同时有 $$R(h)\\le\\widehat R_S(h)+\\sqrt{\\frac{\\ln M+\\ln(1/\\delta)}{2n}}.$$",
+    "options": [],
+    "answer": "见解析（Hoeffding 不等式 + union bound）",
+    "hint": "对固定 $h$ 用 Hoeffding 控制 $\\widehat R_S(h)-R(h)$；再对 $M$ 个“坏事件”取并集。",
+    "explanation": "固定 $h$，$\\widehat R_S(h)=\\frac1n\\sum_{i=1}^n\\ell(h(x_i),y_i)$ 是 $n$ 个取值于 $[0,1]$ 的独立同分布随机变量的平均，期望为 $R(h)$。Hoeffding 不等式给出 $P(\\widehat R_S(h)-R(h)\\ge t)\\le e^{-2nt^2}$。令 $E_h$ 为该事件，由 union bound，$P\\big(\\bigcup_{h\\in H}E_h\\big)\\le\\sum_{h\\in H}P(E_h)\\le Me^{-2nt^2}$。取 $t=\\sqrt{(\\ln M+\\ln(1/\\delta))/(2n)}$，则 $Me^{-2nt^2}=M\\cdot\\frac{\\delta}{M}=\\delta$，故并集概率至多 $\\delta$；在其补事件上对所有 $h$ 同时有 $\\widehat R_S(h)-R(h)<t$。界中 $R(h)$ 虽未知但可直接使用，复杂度只以 $\\ln M$ 进入。"
+  },
+  {
+    "id": "cs/machine-learning-theory/statistical-learning#4",
+    "node": "cs/machine-learning-theory/statistical-learning",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "经验风险最小化（ERM）的总误差为什么不能只靠“选更大的假设类”解决？请用近似误差（approximation error）与估计误差（estimation error）的语言，结合一致收敛界解释 ERM 的权衡。",
+    "options": [],
+    "answer": "总风险 = 近似误差 + 估计误差；扩大假设类会降低近似误差但抬高估计误差，复杂度需随样本量适当增长。",
+    "hint": "近似误差由 $\\inf_{h\\in H}R(h)-R^*$ 衡量；估计误差由 $R(\\hat h_{\\mathrm{ERM}})-\\inf_{h\\in H}R(h)$ 衡量，可由 VC/Rademacher 一致收敛界控制。",
+    "explanation": "对 ERM 输出 $\\hat h$，$R(\\hat h)-R^*=\\underbrace{\\big(\\inf_{h\\in H}R(h)-R^*\\big)}_{近似误差}+\\underbrace{\\big(R(\\hat h)-\\inf_{h\\in H}R(h)\\big)}_{估计误差}$。近似误差随 $H$ 变大而下降（能更好逼近 Bayes 最优）；估计误差由 $O(\\sqrt{\\mathrm{VC}(H)/n})$ 或 Rademacher 界控制，随 $H$ 的复杂度增大而上升，因为需要更多样本才能从经验上“看清”整个类。于是固定 $n$ 时存在偏差—复杂度权衡：盲目扩大 $H$ 会使一致收敛界失去意义（甚至 $\\mathrm{VC}(H)=\\infty$ 时界空洞），而 $H$ 太小则即使样本无穷多也逼近不了 Bayes 最优。正确做法是让复杂度随 $n$ 适当增长（如结构风险最小化/正则化，使有效 VC 维为 $O(n)$ 量级），而不是一味增大。"
+  },
+  {
+    "id": "cs/machine-learning-theory/statistical-learning#5",
+    "node": "cs/machine-learning-theory/statistical-learning",
+    "difficulty": 3,
+    "type": "short",
+    "question": "分别写出可实现（realizable）PAC 与不可知（agnostic）PAC 的学习保证，并说明在不可知情形下为什么不能要求 ERM 找到零误差的假设，Bayes 风险 $R^*$ 起什么作用。",
+    "options": [],
+    "answer": "可实现：$R(\\hat h)\\le\\varepsilon$；不可知：$R(\\hat h)\\le R^*+\\varepsilon$，$R^*=\\inf_h R(h)$。不可知时标签可有噪声，$R^*$ 是 Bayes 风险/不可约误差，只能要求超出 $R^*$ 的 excess risk 小。",
+    "hint": "可实现假设 $R^*=0$，目标 $R(\\hat h)\\le\\varepsilon$；不可知时目标要加 $R^*$：$R(\\hat h)\\le R^*+\\varepsilon$。",
+    "explanation": "可实现 PAC：存在 $h\\in H$ 使 $R(h)=0$；给定 $\\varepsilon,\\delta$，算法以至少 $1-\\delta$ 的概率输出 $R(\\hat h)\\le\\varepsilon$ 的假设（可先保证 $\\widehat R_S(\\hat h)\\le\\varepsilon/2$ 再用一致收敛，或直接用可实现情形的样本复杂度界）。不可知 PAC：对任意分布 $D$（标签可含噪声，$R^*=\\inf_h R(h)$ 不必为 0），以至少 $1-\\delta$ 的概率输出 $R(\\hat h)\\le R^*+\\varepsilon$，即 excess risk 小。不可知时即使 $H$ 包含 Bayes 分类器，条件分布 $p(y\\mid x)$ 的非确定性也会使 $R^*>0$；若硬要求零误差，只有在 $R^*=0$ 且 $H$ 可实现时才有可能，含噪声时任何假设都做不到。$R^*$ 是 $D$ 的不可约误差（Bayes 风险），是自然的基准：ERM 在不可知时满足 $R(\\hat h)\\le R^*+O(\\sqrt{(\\mathrm{VC}(H)+\\ln(1/\\delta))/n})$（以高概率/期望形式），可实现情形是 $R^*=0$ 的特例。"
+  },
+  {
+    "id": "cs/machine-learning-theory/generalization-bounds#1",
+    "node": "cs/machine-learning-theory/generalization-bounds",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 $\\mathbb R^2$ 中，下列哪一组假设类的 VC 维完全正确？",
+    "options": [
+      "A. 仿射半空间 3，轴对齐矩形 4，圆盘 3",
+      "B. 仿射半空间 3，轴对齐矩形 3，圆盘 4",
+      "C. 仿射半空间 2，轴对齐矩形 4，圆盘 3",
+      "D. 仿射半空间 4，轴对齐矩形 4，圆盘 4"
+    ],
+    "answer": "A",
+    "hint": "半空间 $\\{x:w^\\top x+b\\ge0\\}$ 的 VC 维是 $d+1$；轴对齐矩形有 $2d$ 个参数；圆盘由 3 个参数决定。",
+    "explanation": "$\\mathbb R^d$ 中仿射半空间的 VC 维为 $d+1$：$d+1$ 个仿射无关点可被任意标记（$\\mathbb R^2$ 中 3 个不共线点实现全部 8 种标记），但 $d+2$ 个点不可 shatter（由 Radon 定理/凸包相交）。轴对齐矩形由左、右、下、上四条边界决定，VC 维为 $2d=4$：能 shatter 呈“十字”分布的点，但任意 5 点中总有一点落在其余四点的轴对齐凸包内，不能 shatter。圆盘（欧氏球）的 VC 维为 3：存在 3 个不共线点可 shatter，而 4 点不能 shatter（圆盘是凸集，$\\mathbb R^2$ 中任何凸集都 shatter 不了 4 点）；3 个共线点也不可 shatter（圆盘与直线的交集是区间）。一般 $\\mathbb R^d$ 中球（圆盘）的 VC 维为 $d+1$。故只有 A 全对。"
+  },
+  {
+    "id": "cs/machine-learning-theory/generalization-bounds#2",
+    "node": "cs/machine-learning-theory/generalization-bounds",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设假设类的 VC 维 $\\mathrm{VC}(H)=3$，样本量 $n=10$。用 Sauer–Shelah 引理估计增长函数 $\\Pi_H(n)$ 的上界 $$\\Pi_H(n)\\le\\sum_{i=0}^{3}\\binom{n}{i},$$ 并计算该上界。",
+    "options": [],
+    "answer": "176",
+    "hint": "依次算 $\\binom{10}{0},\\binom{10}{1},\\binom{10}{2},\\binom{10}{3}$。",
+    "explanation": "$\\binom{10}{0}=1$，$\\binom{10}{1}=10$，$\\binom{10}{2}=45$，$\\binom{10}{3}=120$，合计 $1+10+45+120=176$。Sauer–Shelah 引理说，若 $\\mathrm{VC}(H)=d$，则对任意 $n$ 个点最多实现 $\\sum_{i=0}^d\\binom{n}{i}$ 种不同标记；因此增长函数被 $n$ 的 $d$ 次多项式控制，而不是 $2^n$。当 $d\\ge n$ 时上界退化为 $2^n$。"
+  },
+  {
+    "id": "cs/machine-learning-theory/generalization-bounds#3",
+    "node": "cs/machine-learning-theory/generalization-bounds",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $\\mathcal F$ 是取值于 $[0,1]$ 的有限函数类，$|\\mathcal F|=M$，$S=(z_1,\\dots,z_n)$ 为独立样本。定义经验 Rademacher 复杂度 $$\\widehat{\\mathfrak R}_S(\\mathcal F)=\\mathbb E_{\\sigma}\\left[\\sup_{f\\in\\mathcal F}\\frac1n\\sum_{i=1}^n\\sigma_i f(z_i)\\right],\\quad \\sigma_i\\text{ i.i.d. 均匀于 }\\{\\pm1\\}.$$ 证明 $$\\widehat{\\mathfrak R}_S(\\mathcal F)\\le\\sqrt{\\frac{\\ln M}{2n}}.$$",
+    "options": [],
+    "answer": "见解析（中心化 + Hoeffding 引理 + 对 $M$ 个函数取 max + 优化 $\\lambda$）",
+    "hint": "把 $f$ 中心化为 $g=f-\\frac12\\in[-\\frac12,\\frac12]$（Rademacher 平均不变）；用 $\\cosh x\\le e^{x^2/2}$ 得 $\\mathbb E_\\sigma e^{\\lambda\\sum_i\\sigma_i g(z_i)}\\le e^{n\\lambda^2/8}$，再对 $M$ 个函数取 max、用 Jensen，最后对 $\\lambda>0$ 优化。",
+    "explanation": "令 $g=f-\\frac12\\in[-\\frac12,\\frac12]$。对固定 $\\sigma$，$\\sup_f\\sum_i\\sigma_i f(z_i)=\\frac12\\sum_i\\sigma_i+\\sup_f\\sum_i\\sigma_i g(z_i)$；取 $\\mathbb E_\\sigma$ 后第一项为 0，故可设 $f$ 已中心化。固定 $f$，$\\mathbb E_\\sigma e^{\\lambda\\sum_i\\sigma_i f(z_i)}=\\prod_i\\cosh(\\lambda f(z_i))\\le\\prod_i e^{\\lambda^2f(z_i)^2/2}\\le e^{n\\lambda^2/8}$。令 $Z=\\sup_f\\frac1n\\sum_i\\sigma_i f(z_i)$，则 $e^{\\lambda nZ}\\le\\sum_{f\\in\\mathcal F}e^{\\lambda\\sum_i\\sigma_i f(z_i)}$，取期望得 $\\mathbb E_\\sigma e^{\\lambda nZ}\\le Me^{n\\lambda^2/8}$。由 Jensen，$e^{\\lambda n\\mathbb E_\\sigma Z}\\le Me^{n\\lambda^2/8}$，即 $\\mathbb E_\\sigma Z\\le\\frac{\\ln M}{n\\lambda}+\\frac{\\lambda}{8}$。取 $\\lambda=\\sqrt{8\\ln M/n}$ 得 $\\widehat{\\mathfrak R}_S(\\mathcal F)\\le 2\\sqrt{\\ln M/(8n)}=\\sqrt{\\ln M/(2n)}$。"
+  },
+  {
+    "id": "cs/machine-learning-theory/generalization-bounds#4",
+    "node": "cs/machine-learning-theory/generalization-bounds",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "VC 维/Rademacher 复杂度的统一一致收敛界，为什么在解释现代深度网络的泛化时常显得“空洞”？请至少给出两条理由，并说明双下降（double descent）现象与经典偏差—方差图像的关系。",
+    "options": [],
+    "answer": "见解析：界太松、可插值随机标签、均匀最坏情形控制、忽略算法隐式偏置；双下降显示在插值阈值附近测试误差先升后降，泛化由有效复杂度而非参数量决定。",
+    "hint": "从三个角度想：深度网络的 VC 维与参数量同阶甚至更大；Rademacher 界可能超常数；网络可插值随机标签；真正起作用的是范数/margin/隐式正则/早停等。",
+    "explanation": "（1）界太松：带 $W$ 个参数的深度 ReLU 网络 VC 维可达 $O(WL\\log W)$ 量级，而 Rademacher 复杂度界常超过 1（对 $[0,1]$ 损失变得平凡），无法解释实际测试误差远小于 1 的现象。（2）可插值性：网络可在随机标签上做到零训练误差，经典 ERM 一致收敛要求类足够小（$\\mathrm{VC}\\ll n$）且控制类内最坏情形，而深度网络实际找到的是受初始化、SGD、小范数等归纳偏置影响的特定解，并非类内最坏假设。（3）均匀界对假设类所有成员同时成立，不考虑数据分布与算法偏好；需要 margin/范数/稳定性/压缩等算法相关的界才可能非平凡。（4）双下降：测试误差随模型宽度/参数量先按经典 U 形下降后上升，在插值阈值（训练误差首次到 0）附近达到峰值，随后在过参数化区域再次下降；这与“参数量=复杂度”的偏差—方差权衡相矛盾，说明泛化由有效复杂度（范数、margin、隐式正则、数据几何）控制。现代解释包括：范数/margin 界、SGD 的隐式偏置（最小范数/最大 margin）、稳定性与早停、以及 benign overfitting 的分布相关分析。"
+  },
+  {
+    "id": "cs/machine-learning-theory/generalization-bounds#5",
+    "node": "cs/machine-learning-theory/generalization-bounds",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某算法对损失在 $[0,1]$ 上的问题具有一致稳定性 $\\beta=0.01$；样本量 $n=10^4$，置信参数 $\\delta=0.05$。用稳定性界 $$R(A(S))\\le\\widehat R_S(A(S))+2\\beta+\\sqrt{\\frac{\\ln(1/\\delta)}{2n}}$$ 估计泛化间隙。",
+    "options": [],
+    "answer": "约 0.0322",
+    "hint": "$\\ln(1/\\delta)=\\ln20\\approx2.996$，$\\sqrt{2.996/20000}\\approx0.01224$。",
+    "explanation": "$2\\beta=0.02$；$\\ln20=2.9957$，$2.9957/20000=1.4979\\times10^{-4}$，开方得 $0.01224$；相加 $0.02+0.01224=0.03224\\approx0.0322$。稳定性界刻画的是算法整体（替换一个样本对输出的影响 $\\beta$）而非假设类容量，其形式为 $R\\le\\widehat R+2\\beta+\\cdots$：第一项 $2\\beta$ 来自换一个样本，第二项来自集中不等式（更完整的 Bousquet–Elisseeff 界中含 $(2n\\beta+M)\\sqrt{\\ln(1/\\delta)/(2n)}$，这里用的是简化形式）。稳定性好的算法（如强正则化的 ERM）可以给出与维度无关的界。"
+  },
+  {
+    "id": "cs/machine-learning-theory/kernel-methods#1",
+    "node": "cs/machine-learning-theory/kernel-methods",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "$x,z\\in\\mathbb R^2$，多项式核 $k(x,z)=(1+x^\\top z)^2$。把它写成特征映射的内积 $k(x,z)=\\phi(x)^\\top\\phi(z)$，并求显式特征空间的维数。",
+    "options": [],
+    "answer": "6 维；例如 $\\phi(x)=(1,\\sqrt2x_1,\\sqrt2x_2,x_1^2,\\sqrt2x_1x_2,x_2^2)$",
+    "hint": "展开 $(1+x_1z_1+x_2z_2)^2$，数所有次数 $\\le2$ 的单项式：常数 1 个、一次 2 个、二次 3 个。",
+    "explanation": "$(1+x_1z_1+x_2z_2)^2=1+2x_1z_1+2x_2z_2+x_1^2z_1^2+2x_1x_2z_1z_2+x_2^2z_2^2$。取 $\\phi(x)=(1,\\sqrt2x_1,\\sqrt2x_2,x_1^2,\\sqrt2x_1x_2,x_2^2)$，则 $\\phi(x)^\\top\\phi(z)$ 恰为上式，维数为 6。一般地，$k=(x^\\top z+c)^d$ 在 $m$ 维输入、次数 $d$ 时特征维数为 $\\binom{m+d}{d}$；这里 $m=2,d=2$ 得 $\\binom42=6$。注意系数可被特征缩放吸收（如 $2x_1z_1=(\\sqrt2x_1)(\\sqrt2z_1)$）。"
+  },
+  {
+    "id": "cs/machine-learning-theory/kernel-methods#2",
+    "node": "cs/machine-learning-theory/kernel-methods",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一维二分类数据：正类点 $x=1$，负类点 $x=-1$。求硬间隔线性 SVM 的最大间隔及此时 $(w,b)$（取 $w>0$，分类面为 $f(x)=wx+b$，标签 $y\\in\\{+1,-1\\}$，要求 $y_i(wx_i+b)\\ge1$）。",
+    "options": [],
+    "answer": "$w=1,\\ b=0$，间隔 $2/\\|w\\|=2$",
+    "hint": "两条约束 $w+b\\ge1$ 与 $w-b\\ge1$；取最小 $\\|w\\|$。",
+    "explanation": "约束为 $w+b\\ge1$（$x=1,y=+1$）和 $w-b\\ge1$（$x=-1,y=-1$，因为 $-1\\cdot(-w+b)\\ge1$ 即 $w-b\\ge1$）。两式相加得 $2w\\ge2$，即 $w\\ge1$；目标 $\\min\\|w\\|$ 在 $w=1$ 取得，此时两约束都取等号，$b=0$。决策边界 $wx+b=0$ 即 $x=0$，正、负支持向量 $x=\\pm1$ 到边界的距离各为 $1/\\|w\\|=1$，总间隔 $2/\\|w\\|=2$。由对偶或边界的几何意义可验证这是最优。"
+  },
+  {
+    "id": "cs/machine-learning-theory/kernel-methods#3",
+    "node": "cs/machine-learning-theory/kernel-methods",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列函数中，不能作为 Mercer 核（正定核）使用的是？",
+    "options": [
+      "A. $k(x,z)=\\exp(-\\gamma\\|x-z\\|^2)$，$\\gamma>0$",
+      "B. $k(x,z)=(1+x^\\top z)^2$",
+      "C. $k(x,z)=-\\|x-z\\|^2$",
+      "D. $k(x,z)=k_1(x,z)+k_2(x,z)$，其中 $k_1,k_2$ 都是正定核"
+    ],
+    "answer": "C",
+    "hint": "检查核矩阵是否对任意样本、任意系数向量 PSD；对 C 取两个不同点和系数 $c=(1,1)$。",
+    "explanation": "A 是高斯/RBF 核，正定（可展开成 $e^{2\\gamma x^\\top z}$ 的幂级数，系数全正）。B 是多项式核，是有限维特征映射的内积，正定。D：两个正定核之和显然正定（核矩阵相加仍半正定）。C：取两个不同点 $x_1\\ne x_2$，记 $d=\\|x_1-x_2\\|^2>0$，核矩阵 $K=\\begin{pmatrix}0&-d\\\\-d&0\\end{pmatrix}$，取 $c=(1,1)^\\top$ 得 $c^\\top Kc=-2d<0$，不半正定。注意 $-\\|x-y\\|^2$ 是条件负定的“距离”，不是核；而 $e^{-\\gamma\\|x-y\\|^2}$ 才是正定核。"
+  },
+  {
+    "id": "cs/machine-learning-theory/kernel-methods#4",
+    "node": "cs/machine-learning-theory/kernel-methods",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $\\mathcal H$ 是再生核 Hilbert 空间，$k$ 为正定核，给定训练点 $(x_1,y_1),\\dots,(x_n,y_n)\\in\\mathcal X\\times\\mathbb R$。考虑 $$\\min_{f\\in\\mathcal H}\\ \\sum_{i=1}^n\\big(f(x_i)-y_i\\big)^2+\\lambda\\|f\\|_{\\mathcal H}^2,\\quad \\lambda>0.$$ 证明存在最优解形如 $f^*=\\sum_{i=1}^n\\alpha_i k(\\cdot,x_i)$（表示定理）。",
+    "options": [],
+    "answer": "见解析（正交分解）",
+    "hint": "把 $f$ 分解为 $f=f_\\parallel+f_\\perp$，其中 $f_\\parallel\\in\\mathrm{span}\\{k(\\cdot,x_i)\\}$；用再生性说明 $f_\\perp(x_i)=0$。",
+    "explanation": "记 $V=\\mathrm{span}\\{k(\\cdot,x_1),\\dots,k(\\cdot,x_n)\\}\\subset\\mathcal H$。任取 $f\\in\\mathcal H$，作正交分解 $f=f_\\parallel+f_\\perp$，$f_\\parallel\\in V$，$f_\\perp\\perp V$。由再生性，对每个 $i$，$f_\\perp(x_i)=\\langle f_\\perp,k(\\cdot,x_i)\\rangle_{\\mathcal H}=0$，故 $f(x_i)=f_\\parallel(x_i)$，经验损失不变；而 $\\|f\\|^2=\\|f_\\parallel\\|^2+\\|f_\\perp\\|^2\\ge\\|f_\\parallel\\|^2$，当 $\\lambda>0$ 且 $f_\\perp\\ne0$ 时目标严格下降。因此最优解必满足 $f_\\perp=0$，即 $f^*\\in V$，$f^*=\\sum_i\\alpha_i k(\\cdot,x_i)$。代入后 $f^*(x_j)=\\sum_i\\alpha_iK_{ji}$（$K$ 为 $n\\times n$ 核矩阵），问题化为 $n$ 维凸二次规划，正规方程为 $(K+\\lambda I)\\alpha=y$，由 $\\lambda>0$ 保证解的存在唯一性。该结论也适用于更一般的正则化经验风险 $\\sum_i\\ell(f(x_i),y_i)+\\lambda\\|f\\|^2$。"
+  },
+  {
+    "id": "cs/machine-learning-theory/kernel-methods#5",
+    "node": "cs/machine-learning-theory/kernel-methods",
+    "difficulty": 3,
+    "type": "short",
+    "question": "核技巧（kernel trick）为什么能避免显式构造高维特征映射？与显式特征相比，核方法的计算/存储复杂度是多少？请给出两种降低核方法规模的办法及其原理。",
+    "options": [],
+    "answer": "对偶形式只依赖 $k(x_i,x_j)=\\phi(x_i)^\\top\\phi(x_j)$；需 $O(n^2)$ 存储核矩阵、约 $O(n^3)$ 求解。降低规模：Nyström 低秩近似（$O(nm^2+m^3)$）、随机傅里叶特征（$D$ 维近似特征）、数据子集/稀疏近似等。",
+    "hint": "对偶形式只依赖核值；求解 $n\\times n$ 核矩阵需要 $O(n^2)$ 存储、$O(n^3)$ 求解。",
+    "explanation": "核方法（SVM 对偶、核岭回归、核 PCA 等）只通过核函数 $k(x,z)=\\langle\\phi(x),\\phi(z)\\rangle$ 访问特征，而 $k$ 可直接由原空间计算（如多项式核/RBF 核），无需显式写出可能无穷维的 $\\phi$。但核方法仍要计算所有样本对的核值：存储 $n\\times n$ 核矩阵需 $O(n^2)$，一般求解需 $O(n^3)$（SVM 用 SMO 等可低于此），预测要对支持向量/训练样本做 $O(n)$ 次核计算。降低规模的办法：(1) Nyström 方法用 $m\\ll n$ 个诱导点作低秩近似 $K\\approx K_{nm}K_{mm}^{-1}K_{mn}$，存储 $O(nm)$、时间 $O(nm^2+m^3)$；(2) 随机傅里叶特征（RFF）对平移不变核利用 Bochner 定理从谱分布采样 $D$ 个特征 $z(x)$，使 $z(x)^\\top z(x')\\approx k(x,x')$，从而用 $D$ 维线性模型近似核方法（$D$ 越大方差越小）；(3) 还可用稀疏/低秩核近似、数据子集或分批处理。教训：核化并不免费，$n$ 很大时 $O(n^2)$ 内存和 $O(n^3)$ 时间可能成为瓶颈，需近似或改用 $D\\ll n$ 的显式特征。"
+  },
+  {
+    "id": "cs/machine-learning-theory/optimization-theory#1",
+    "node": "cs/machine-learning-theory/optimization-theory",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $f$ 为 $L$-光滑、$\\mu$-强凸的二次函数，条件数 $\\kappa=L/\\mu=10$。梯度下降 $x_{k+1}=x_k-\\eta\\nabla f(x_k)$ 取最优步长 $\\eta=2/(L+\\mu)$ 时，误差的每次迭代收缩因子是多少？",
+    "options": [],
+    "answer": "$(\\kappa-1)/(\\kappa+1)=9/11\\approx0.818$",
+    "hint": "在最坏方向（强凸曲率 $\\mu$）化为 $1-\\eta\\mu$；对比 $\\eta=1/L$ 时的 $1-1/\\kappa$。",
+    "explanation": "最坏情形是沿强凸曲率 $\\mu$ 的方向：误差按因子 $1-\\eta\\mu$ 收缩。取 $\\eta=2/(L+\\mu)$ 得 $1-2\\mu/(L+\\mu)=(L-\\mu)/(L+\\mu)=(\\kappa-1)/(\\kappa+1)=9/11\\approx0.818$。该步长在 $\\mu$ 与 $L$ 两个极端方向间“平衡”，使最大收缩因子最小。若只用 $\\eta=1/L$，最坏因子为 $1-\\mu/L=1-1/\\kappa=0.9$，更慢；一般 $\\kappa\\gg1$ 时 $2/(L+\\mu)$ 把迭代次数减少约一半。"
+  },
+  {
+    "id": "cs/machine-learning-theory/optimization-theory#2",
+    "node": "cs/machine-learning-theory/optimization-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $f:\\mathbb R^d\\to\\mathbb R$ 是 $L$-光滑的凸函数，$x^*$ 是最优解。关于梯度下降 $x_{k+1}=x_k-\\frac1L\\nabla f(x_k)$，下列哪项一定成立？",
+    "options": [
+      "A. $f(x_k)-f(x^*)\\le\\dfrac{L\\|x_0-x^*\\|^2}{2k}$",
+      "B. 存在常数 $\\mu>0$ 使 $f(x_k)-f(x^*)\\le(1-\\mu/L)^k(f(x_0)-f(x^*))$",
+      "C. $\\|\\nabla f(x_k)\\|$ 每一步都严格减小",
+      "D. 当 $f$ 凸但非光滑时，梯度下降保证收敛到全局最优"
+    ],
+    "answer": "A",
+    "hint": "光滑凸的经典收敛率是 $O(1/k)$；线性率需要强凸，非凸时只能保证收敛到驻点。",
+    "explanation": "A 是 $L$-光滑凸函数梯度下降 $\\eta=1/L$ 的标准界：由下降引理 $f(x_{k+1})\\le f(x_k)-\\frac{1}{2L}\\|\\nabla f(x_k)\\|^2$ 及凸性 $f(x_k)-f^*\\le\\langle\\nabla f(x_k),x_k-x^*\\rangle$，结合 $\\|x_{k+1}-x^*\\|^2$ 的望远镜求和可得。B 需要 $\\mu$-强凸，光滑凸但不强凸（如 $f(x)=\\log(1+e^x)$）不保证线性率。C 错，梯度范数不必单调，可能短暂上升。D 错，非光滑凸（如 $|x|$、不可微点）时该结论不成立，且非凸光滑时梯度下降只保证收敛到梯度为零的驻点，不保证全局最优。"
+  },
+  {
+    "id": "cs/machine-learning-theory/optimization-theory#3",
+    "node": "cs/machine-learning-theory/optimization-theory",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $f$ 是 $L$-光滑函数（不必凸），$L=1$，$f(x_0)-f^*=10$，其中 $f^*=\\inf_x f$。梯度下降取 $\\eta=1/L$。证明并估计 $$\\min_{0\\le t<K}\\|\\nabla f(x_t)\\|^2\\le\\frac{2L(f(x_0)-f^*)}{K}$$ 的上界，并代入 $K=100$。",
+    "options": [],
+    "answer": "$0.2$",
+    "hint": "对 $t=0,\\dots,K-1$ 的下降引理求和并望远镜消去 $f(x_K)-f(x_0)$。",
+    "explanation": "由下降引理 $f(x_{t+1})\\le f(x_t)-\\frac{1}{2L}\\|\\nabla f(x_t)\\|^2$，即 $\\frac{1}{2L}\\|\\nabla f(x_t)\\|^2\\le f(x_t)-f(x_{t+1})$。对 $t=0,\\dots,K-1$ 求和得 $\\frac{1}{2L}\\sum_{t=0}^{K-1}\\|\\nabla f(x_t)\\|^2\\le f(x_0)-f(x_K)\\le f(x_0)-f^*$。于是 $\\min_{t<K}\\|\\nabla f(x_t)\\|^2\\le\\frac1K\\sum_{t<K}\\|\\nabla f(x_t)\\|^2\\le\\frac{2L(f(x_0)-f^*)}{K}=\\frac{2\\cdot1\\cdot10}{100}=0.2$。注意这是“某个迭代”的保证，不是每一步；且非凸时梯度为零只是驻点条件，不保证全局最优。"
+  },
+  {
+    "id": "cs/machine-learning-theory/optimization-theory#4",
+    "node": "cs/machine-learning-theory/optimization-theory",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "小批量随机梯度下降（SGD）与全梯度下降相比，为什么在非凸深度学习里反而常更受青睐？请从噪声的“探索/隐式正则”作用、步长选择与末尾收敛行为、以及方差缩减/平均技术的适用场景三方面说明。",
+    "options": [],
+    "answer": "见解析：单步成本低、噪声无偏且有探索/隐式正则作用；固定步长只收敛到噪声球、需衰减或平均；方差缩减需凸/光滑等假设，深度场景较少直接使用。",
+    "hint": "SGD 梯度是真实梯度的无偏估计但方差 $\\sigma^2/B$ 不消失；固定步长会在极小点附近形成噪声球。",
+    "explanation": "（1）每步只用 $B$ 个样本，单步成本从 $O(n)$ 降到 $O(B)$，适合大数据；小批量梯度是真实梯度的无偏估计，噪声在非凸、多鞍点/平坦结构上有助于逃离鞍点与尖锐极小，并与 batch size 一起形成隐式正则，经验上偏好更平坦的极小（这是经验/启发式，不是普适定理）。（2）固定步长 $\\eta$ 时，在极小点附近 $\\mathbb E\\|x_k-x^*\\|^2$ 收敛到 $O(\\eta\\sigma^2/(\\mu B))$ 的“噪声球”，不会精确收敛；要精确收敛需 $\\sum_k\\eta_k=\\infty$、$\\sum_k\\eta_k^2<\\infty$（如 $\\eta_k\\propto1/\\sqrt k$），收敛变慢。实践中用学习率衰减、余弦退火、指数滑动平均（EMA）或 Polyak 平均减轻末段抖动。（3）方差缩减方法（SVRG/SAGA/SARAH）通过周期计算全梯度或保存旧梯度降低方差；在 $L$-光滑强凸情形，例如 SVRG 把梯度访问复杂度从全梯度的 $O(n\\kappa\\log(1/\\epsilon))$ 降到 $O((n+\\kappa)\\log(1/\\epsilon))$（加速版本可到 $O((n+\\sqrt{n\\kappa})\\log(1/\\epsilon))$ 量级，$\\kappa=L/\\mu$）；但它们依赖光滑/凸性或良好方差结构、需额外存储和调参，在非凸深度网络中并不常用。综上，单步成本、噪声的探索/正则作用与实现简单可扩展，使 SGD 成为深度学习默认优化器。"
+  },
+  {
+    "id": "cs/machine-learning-theory/optimization-theory#5",
+    "node": "cs/machine-learning-theory/optimization-theory",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $f$ 是 $L$-光滑且 $\\mu$-强凸的函数，$0<\\mu\\le L$。对梯度下降 $x_{k+1}=x_k-\\frac1L\\nabla f(x_k)$，证明 $$f(x_k)-f(x^*)\\le\\left(1-\\frac{\\mu}{L}\\right)^k\\big(f(x_0)-f(x^*)\\big).$$",
+    "options": [],
+    "answer": "见解析",
+    "hint": "用下降引理得到 $f_{k+1}-f^*\\le f_k-f^*-\\frac{1}{2L}\\|\\nabla f(x_k)\\|^2$；强凸性给出 $\\|\\nabla f(x_k)\\|^2\\ge 2\\mu(f(x_k)-f^*)$。",
+    "explanation": "$L$-光滑的下降引理（$\\eta=1/L$）：$f(x_{k+1})\\le f(x_k)-\\frac{1}{2L}\\|\\nabla f(x_k)\\|^2$。记 $\\delta_k=f(x_k)-f(x^*)$，则 $\\delta_{k+1}\\le\\delta_k-\\frac{1}{2L}\\|\\nabla f(x_k)\\|^2$。由 $\\mu$-强凸性，$f(x^*)\\ge f(x_k)+\\langle\\nabla f(x_k),x^*-x_k\\rangle+\\frac{\\mu}{2}\\|x^*-x_k\\|^2$，对 $x^*-x_k$ 配平方可得 $f(x_k)-f(x^*)\\le\\frac{1}{2\\mu}\\|\\nabla f(x_k)\\|^2$，即 $\\|\\nabla f(x_k)\\|^2\\ge2\\mu\\delta_k$。代入得 $\\delta_{k+1}\\le\\big(1-\\frac{\\mu}{L}\\big)\\delta_k$，迭代 $k$ 次即得所证。因 $\\mu/L>0$，这是线性收敛；条件数 $\\kappa=L/\\mu$ 越大收缩因子越接近 1。"
+  },
+  {
+    "id": "cs/machine-learning-theory/deep-learning-theory#1",
+    "node": "cs/machine-learning-theory/deep-learning-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于无限宽极限下的神经正切核（NTK）图景，下列哪项最准确？",
+    "options": [
+      "A. 网络在训练中大幅改变内部特征，因此等价于一个“深度核方法”",
+      "B. 参数变化足够小，可以把网络输出关于参数一阶线性化；训练在函数空间近似为以确定性 NTK 为核的核回归（线性化梯度流）",
+      "C. NTK 只对平方损失有意义，因此无法用于分类问题",
+      "D. 当宽度趋于无穷时，任意网络的泛化误差都趋于 0"
+    ],
+    "answer": "B",
+    "hint": "“lazy training”：宽度大时权重几乎不动，函数演化近似为核回归。",
+    "explanation": "NTK 图景（Jacot 等 2018）在宽度 $\\to\\infty$、参数按 $1/\\sqrt{\\text{width}}$ 尺度初始化等条件下表明：参数在训练中的相对变化趋于 0，输出关于参数一阶线性化，函数演化由 $K(x,x')=\\langle\\nabla_\\theta f(x),\\nabla_\\theta f(x')\\rangle$ 的梯度流/核回归描述。A 错，恰好相反：特征几乎冻结（lazy training）。C 错，NTK 描述线性化动力学；平方损失下最方便，但核思想也可用于其他可微损失/分类，只是闭式“核回归”解限于平方损失。D 错，宽度无穷并不消除偏差/噪声，泛化误差不会自动趋于 0，NTK 极限的性能也未必优于有限宽网络（缺少特征学习）。"
+  },
+  {
+    "id": "cs/machine-learning-theory/deep-learning-theory#2",
+    "node": "cs/machine-learning-theory/deep-learning-theory",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "给定两个训练点，NTK 核矩阵（初始化处计算）为 $K=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$，训练标签 $y=(1,-1)^\\top$，初始输出取 $f_0\\equiv0$。NTK 核回归解为 $f(x)=\\sum_{i=1}^2\\alpha_iK(x,x_i)$。求 $\\alpha$ 及测试点 $x_*$ 的预测值，其中 $k(x_*)=(K(x_*,x_1),K(x_*,x_2))=(1,0)$。",
+    "options": [],
+    "answer": "$\\alpha=(1,-1)^\\top$，$f(x_*)=1$",
+    "hint": "解 $K\\alpha=y$；$K^{-1}=\\frac13\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$。",
+    "explanation": "核回归在训练点上插值，需 $K\\alpha=y$。$K$ 的行列式为 3，$K^{-1}=\\frac13\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$，故 $\\alpha=K^{-1}y=\\frac13(2\\cdot1+(-1)(-1),\\ (-1)\\cdot1+2\\cdot(-1))^\\top=\\frac13(3,-3)^\\top=(1,-1)^\\top$。训练点预测 $f(x_1)=2\\cdot1+1\\cdot(-1)=1=y_1$，$f(x_2)=1-2=-1=y_2$。测试点 $f(x_*)=k(x_*)^\\top\\alpha=1\\cdot1+0\\cdot(-1)=1$。注意若 $K$ 奇异需加正则或取伪逆。"
+  },
+  {
+    "id": "cs/machine-learning-theory/deep-learning-theory#3",
+    "node": "cs/machine-learning-theory/deep-learning-theory",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "考虑线性化网络模型 $f_t(x)=f_0(x)+\\langle\\nabla_\\theta f_0(x),\\theta_t-\\theta_0\\rangle$，平方损失 $\\mathcal L=\\frac1{2n}\\sum_{i=1}^n(f_t(x_i)-y_i)^2$，参数梯度流 $\\dot\\theta_t=-\\nabla_\\theta\\mathcal L$。记 $K_{ij}=\\langle\\nabla_\\theta f_0(x_i),\\nabla_\\theta f_0(x_j)\\rangle$。证明训练点输出满足 $$\\dot f_t(X)=-\\frac1nK\\big(f_t(X)-y\\big),$$ 并推出：当 $K$ 正定时 $f_\\infty(X)=y$，且测试点预测为 $$f_\\infty(x)=f_0(x)+k(x)^\\top K^{-1}\\big(y-f_0(X)\\big),$$ 其中 $k(x)_i=K(x,x_i)$。",
+    "options": [],
+    "answer": "见解析（矩阵 ODE + 可对角化）",
+    "hint": "对线性化模型求 $\\dot f_t(X)$ 得 $\\langle\\nabla f_0(X),\\dot\\theta_t\\rangle$；代入梯度流得 $K$。矩阵 ODE 的解是 $e^{-tK/n}$。",
+    "explanation": "令 $f_t(X)\\in\\mathbb R^n$。$\\dot f_t(X)=\\langle\\nabla_\\theta f_0(X),\\dot\\theta_t\\rangle=-\\langle\\nabla f_0(X),\\nabla_\\theta\\mathcal L\\rangle$；而 $\\nabla_\\theta\\mathcal L=\\frac1n\\sum_j(f_t(x_j)-y_j)\\nabla_\\theta f_0(x_j)$，代入并用 $K_{ij}=\\langle\\nabla f_0(x_i),\\nabla f_0(x_j)\\rangle$ 得 $\\dot f_t(X)=-\\frac1nK(f_t(X)-y)$。令 $e_t=f_t(X)-y$，则 $\\dot e_t=-\\frac1nKe_t$，故 $e_t=e^{-tK/n}e_0$。$K$ 是 Gram 矩阵，对称半正定，正交对角化 $K=U\\Lambda U^\\top$ 得 $e^{-tK/n}\\to$ 到 $\\ker K$ 上的正交投影。若 $K\\succ0$，投影为 0，故 $f_\\infty(X)=y$。测试点：$\\theta_t-\\theta_0$ 始终在 $\\{\\nabla f_0(x_i)\\}$ 的张成空间内，可写为 $\\theta_t-\\theta_0=\\sum_i a_i\\nabla f_0(x_i)$，则 $f_t(X)-f_0(X)=Ka$。当 $K$ 可逆，$a=K^{-1}(f_t(X)-f_0(X))$，而 $f_t(x)-f_0(x)=\\langle\\nabla f_0(x),\\theta_t-\\theta_0\\rangle=k(x)^\\top a=k(x)^\\top K^{-1}(f_t(X)-f_0(X))$。令 $t\\to\\infty$ 并使用 $f_\\infty(X)=y$ 即得。注意这是线性化动力学；有限宽时 NTK 会随训练变化，结论只是近似。"
+  },
+  {
+    "id": "cs/machine-learning-theory/deep-learning-theory#4",
+    "node": "cs/machine-learning-theory/deep-learning-theory",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "“过参数化网络能完全拟合随机标签却仍泛化良好”这一现象，对经典 VC/Rademacher 泛化理论构成什么挑战？双下降（double descent）曲线说明了什么？请至少给出两种现代解释或缓解途径。",
+    "options": [],
+    "answer": "见解析：经典界依赖 VC 维/Rademacher 复杂度，对可插值噪声的网络可能大于 1；双下降：测试误差在插值阈值附近出现峰值，随后再下降；现代解释：范数/margin 界、隐式偏置、稳定性/早停、benign overfitting。",
+    "hint": "经典界依赖 VC 维/Rademacher 复杂度，对可插值噪声的网络可能大于 1；双下降：测试误差在插值阈值附近出现峰值，随后再下降。",
+    "explanation": "挑战：经典一致收敛界要求假设类容量小于样本量（$\\mathrm{VC}(H)\\lesssim n$）并控制类内最坏情形；深度网络参数量/VC 维常远超 $n$，还能拟合随机标签（训练误差 0），此时在随机标签下 $R$ 接近 $1/2$，界虽成立却毫无解释力（$\\sqrt{\\mathrm{VC}/n}>1$）。双下降：测试误差随模型宽度/参数量先在经典 U 形区间下降，在插值阈值（训练误差首次到 0）附近冲高，随后在过参数化区域再次下降，说明“复杂度=参数量”的偏差—方差图像不适用；泛化由有效复杂度（范数、margin、初始化、早停、数据几何）与算法隐式偏置决定。现代解释/缓解途径：(1) 基于范数/margin 的界：用 $\\ell_2$ 范数、谱范数乘积或路径范数替代 VC 维，可给出非平凡界；(2) 算法相关分析：SGD 的隐式偏置（最小范数/最大 margin 解）、一致稳定性（依赖算法对单个样本的敏感度）与早停；(3) benign overfitting/分布相关分析：在特定分布与核回归下，过参数化插值估计器的方差可以很小（高维下测试误差随 $d/n$ 再次下降）；(4) 压缩/信息论界。这些不否定经典理论，而是说明需要把分布、算法与函数空间几何一并纳入分析。"
+  },
+  {
+    "id": "cs/machine-learning-theory/deep-learning-theory#5",
+    "node": "cs/machine-learning-theory/deep-learning-theory",
+    "difficulty": 4,
+    "type": "short",
+    "question": "什么是深度分离（depth separation）？请用 Telgarsky 的锯齿构造说明“深层网络能高效表示、浅层网络需指数级宽度”的含义，并指出万能逼近定理（universal approximation）没有保证什么。",
+    "options": [],
+    "answer": "存在可由深度 $k$、多项式（甚至常数）宽度网络表示的函数，而任何两层网络要用指数级宽度才能逼近。Telgarsky：复合锯齿使线性段数每次翻倍至 $2^k$，两层 ReLU 网络 $m$ 个隐藏单元至多 $m+1$ 段。万能逼近只保证足够宽的两层网络可逼近任意连续函数，不保证宽度多项式、样本复杂度、可训练性或泛化。",
+    "hint": "Telgarsky 的 $\\sigma$-锯齿函数反复复合：一个斜率 $2^k$ 的折线函数有 $2^k$ 段；两层 ReLU 网络若用 $m$ 个隐藏单元，至多 $O(m)$ 个线性段。",
+    "explanation": "深度分离指：存在一族函数可被深度 $k$（或 $L$）的多项式宽度网络逼近，而任何深度为 2 的网络要用指数级宽度才能达到同样精度。Telgarsky（2016）的经典构造用 ReLU 的“锯齿”函数：把一维折线映射反复复合，每复合一次线性段数翻倍，于是深度 $k$、$O(1)$ 宽的 ReLU 网络表示的函数可有 $2^k$ 个“齿”；而两层 ReLU 网络 $x\\mapsto\\sum_{j=1}^m a_j\\sigma(w_jx+b_j)$ 是分段线性函数，至多 $m+1$ 个线性段，要用带 $m$ 个隐藏单元的浅层网络逼近该函数，$m$ 必须指数级于 $k$。这说明“表达效率”可随深度指数提升，是深度优于浅层的一个理论依据。万能逼近定理只保证：对任意连续函数与任意 $\\varepsilon>0$，存在足够宽（可能非常宽）的一层/两层网络使逼近误差 $<\\varepsilon$；它不保证所需宽度是多项式、不给出样本复杂度、不保证 SGD 能找到该网络、也不保证泛化。因此“宽网络可逼近一切”与“深度有指数级效率优势”并不矛盾。"
+  },
+  {
+    "id": "cs/machine-learning-theory/representation-learning#1",
+    "node": "cs/machine-learning-theory/representation-learning",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "InfoNCE 中 $K=3$（1 个正样本 + 2 个负样本），温度 $\\tau=1$，相似度 $s(x,z^+)=1$，两个负样本的相似度均为 $0$。求 InfoNCE 损失 $\\mathcal L_{\\mathrm{NCE}}$ 及互信息下界 $\\log K-\\mathcal L_{\\mathrm{NCE}}$（自然对数，保留三位小数）。",
+    "options": [],
+    "answer": "$\\mathcal L_{\\mathrm{NCE}}=\\ln(1+2/e)\\approx0.551$，下界 $\\ln3-\\mathcal L\\approx0.547$",
+    "hint": "$\\mathcal L=-\\ln\\frac{e^1}{e^1+e^0+e^0}=-\\ln\\frac{e}{e+2}=\\ln(1+2/e)$。",
+    "explanation": "$\\mathcal L=-\\ln\\frac{e}{e+2}=\\ln(1+2/e)$；$2/e\\approx0.7358$，$\\ln1.7358\\approx0.551$。故下界 $\\ln3-\\mathcal L\\approx1.0986-0.551=0.547$。注意这是 $K=3$ 时的下界：一般 InfoNCE 下界在 $K\\to\\infty$ 且 critic 达到似然比时趋于紧，$K$ 很小或打分函数受限时会较松；损失越小，说明正样本相对负样本越可区分，下界越高。"
+  },
+  {
+    "id": "cs/machine-learning-theory/representation-learning#2",
+    "node": "cs/machine-learning-theory/representation-learning",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "变分自编码器（VAE）中，编码器给出近似后验 $q(z\\mid x)$，解码器给出 $p_\\theta(x\\mid z)$，先验为 $p(z)$。证明 $$\\log p_\\theta(x)\\ge\\mathbb E_{q(z\\mid x)}\\big[\\log p_\\theta(x\\mid z)+\\log p(z)-\\log q(z\\mid x)\\big],$$ 并说明这个下界（ELBO）与 $\\log p_\\theta(x)$ 之间的间隙是什么。",
+    "options": [],
+    "answer": "见解析（Jensen 不等式 / KL 分解）；间隙为 $D_{\\mathrm{KL}}(q(z\\mid x)\\|p_\\theta(z\\mid x))\\ge0$。",
+    "hint": "把 $\\log p_\\theta(x)$ 写成 $\\log\\mathbb E_{q}\\big[p_\\theta(x,z)/q(z\\mid x)\\big]$，再用 Jensen；或用 $\\log p(x)=\\log\\frac{p(x,z)}{q(z\\mid x)}+\\log\\frac{q(z\\mid x)}{p(z\\mid x)}$ 取期望。",
+    "explanation": "由 $p_\\theta(x)=\\int p_\\theta(x,z)\\,dz$，对任意 $q(z\\mid x)>0$：$\\log p_\\theta(x)=\\log\\int q(z\\mid x)\\frac{p_\\theta(x,z)}{q(z\\mid x)}dz\\ge\\int q(z\\mid x)\\log\\frac{p_\\theta(x,z)}{q(z\\mid x)}dz$（Jensen，$\\log$ 凹）。代入 $p_\\theta(x,z)=p_\\theta(x\\mid z)p(z)$ 即得 ELBO $\\mathcal L(\\theta;x)$。间隙：$\\log p_\\theta(x)-\\mathcal L=\\int q(z\\mid x)\\log\\frac{q(z\\mid x)}{p_\\theta(z\\mid x)}dz=D_{\\mathrm{KL}}\\big(q(z\\mid x)\\|p_\\theta(z\\mid x)\\big)\\ge0$（用 $p_\\theta(z\\mid x)=p_\\theta(x,z)/p_\\theta(x)$）。因此最大化 ELBO 同时提高数据似然的下界并让 $q$ 逼近后验；ELBO 也可写成 $\\mathbb E_q[\\log p_\\theta(x\\mid z)]-D_{\\mathrm{KL}}(q(z\\mid x)\\|p(z))$，即重构项减 KL 正则。间隙的紧度取决于变分族 $q$ 的拟合能力；$q$ 离真实后验越远，下界越松。"
+  },
+  {
+    "id": "cs/machine-learning-theory/representation-learning#3",
+    "node": "cs/machine-learning-theory/representation-learning",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于对比学习中的“对齐—均匀性”（alignment–uniformity）视角，下列哪项最准确？",
+    "options": [
+      "A. 对齐项鼓励正样本对的特征距离大，均匀性项鼓励特征挤成一个簇",
+      "B. 均匀性项鼓励特征在单位球面上均匀分布，从而抑制表示坍塌；温度 $\\tau$ 较小会使损失更关注相似度高的困难负样本",
+      "C. 只要负样本数量足够多，温度 $\\tau$ 的取值对表示没有任何影响",
+      "D. 均匀性要求所有特征两两正交，这只有在特征维度不小于样本数时才能实现"
+    ],
+    "answer": "B",
+    "hint": "Wang & Isola 2020 把对比损失分解为 alignment（正对接近）与 uniformity（特征在球面上均匀）；InfoNCE 的 log-sum-exp 使 $\\tau$ 控制 softmax 的尖锐程度。",
+    "explanation": "对齐项让正样本对在球面上接近（不是远）；均匀性项鼓励特征在球面上铺开，避免全部坍缩到一点。B 对：$\\tau$ 小则 softmax 更尖锐，梯度集中于与正样本最相似的负样本（困难负样本），通常带来更均匀的分布；$\\tau$ 大则更平滑，对困难负样本的惩罚被稀释。C 错：温度明显改变损失对负样本的加权。D 错：“均匀”不等于严格两两正交，也不要求维度≥样本数；均匀性是分布层面的近似性质，可在任意维球面上定义。注意该分解是在 $K\\to\\infty$、函数族受限等特定/渐近设定下得到的几何直觉，并非 InfoNCE 的精确等价分解。"
+  },
+  {
+    "id": "cs/machine-learning-theory/representation-learning#4",
+    "node": "cs/machine-learning-theory/representation-learning",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "BYOL、SimSiam 等无负样本方法如何避免表示坍塌？与 SimCLR/MoCo 等基于负样本的对比方法相比，它们的理论解释现状如何？请举出至少两种防坍塌机制。",
+    "options": [],
+    "answer": "见解析：预测头 + stop-gradient 的非对称设计、动量目标（EMA）、方差/协方差正则（VICReg/Barlow Twins）等；其理论解释多依赖简化假设，尚无统一理论。",
+    "hint": "预测头 + stop-gradient + 动量目标（EMA）的非对称设计；VICReg/Barlow Twins 用方差/协方差正则。没有负样本时“恒等映射”是平凡解。",
+    "explanation": "如果只最小化正样本对之间的距离，优化器可把编码器输出变成常数（对所有输入相同），得到零损失但无信息——表示坍塌。无负样本方法的机制：(1) 非对称性：在线网络有额外预测头，去预测目标网络（stop-gradient）的输出，使目标不是让两支都输出同一常数；stop-gradient 切断了导致坍塌的梯度通路。(2) 动量教师：目标网络参数用 EMA $\\theta_{\\text{target}}\\leftarrow m\\theta_{\\text{target}}+(1-m)\\theta_{\\text{online}}$ 更新，提供更稳定的回归目标，经验上稳定训练。(3) 显式统计正则：VICReg 保持每个特征维的方差不低于阈值并减小协方差（各维去相关）；Barlow Twins 让批次特征的互相关矩阵接近单位阵；二者都通过惩罚低方差/冗余防止常数解。(4) 其他：更强数据增广、负样本队列（MoCo）等。理论现状：SimCLR/MoCo 的 InfoNCE 有互信息下界/谱对比学习等解释；BYOL/SimSiam 的防坍塌分析多依赖简化假设（线性化、特定预测器、stop-grad 动力学），尚无统一、被普遍接受的理论，经验上对动量、预测头、增广等设计细节敏感。"
+  },
+  {
+    "id": "cs/machine-learning-theory/representation-learning#5",
+    "node": "cs/machine-learning-theory/representation-learning",
+    "difficulty": 4,
+    "type": "short",
+    "question": "什么是表示学习的可识别性（identifiability）问题？为什么“无监督学习可以得到解耦表示”通常无法无条件成立？请提到 ICA 的可识别性条件，以及用额外结构（时间、标签、多视角）帮助识别的一个例子。",
+    "options": [],
+    "answer": "可识别性指能否从观测唯一（至多差置换/缩放）恢复真实隐变量。一般无监督重构/独立性先验对可逆变换 $z\\mapsto Az$（或非线性换元）无法区分，故解耦不能无条件成立（Locatello 等 2019）。ICA 在源独立+线性混合等条件下可识别到置换/尺度；时间结构和多视角/辅助变量可帮助非线性情形识别。",
+    "hint": "对任意可逆变换 $z\\mapsto Az$ 或非线性换元，仅凭重构/独立先验无法确定真实因子；Locatello 等（2019）给出无监督解耦的不可能性结果；ICA 需要源独立+线性混合。",
+    "explanation": "可识别性指能否从可观测量唯一（至多差置换、缩放等平凡变换）恢复“真实”的隐变量。仅靠重构目标或无监督独立性先验，任何可逆变换 $z=Az'$（非线性时更一般）都给出同样的观测似然，故因子不可识别；Locatello 等（2019）证明仅用无监督、无归纳偏置时，解耦表示无法既保证可识别又与下游任务无关，需要模型/数据的归纳偏置。ICA 在“源相互独立 + 线性混合 + 至多一个高斯源”等条件下可识别到置换/尺度，这依赖独立性与线性混合假设；非线性 ICA 一般不可识别。额外结构可打破歧义：(1) 时间结构：Hyvärinen–Morioka 的时间对比学习利用同一时间序列中相邻帧共享因子、时间上不独立作为监督来恢复非线性混合的独立成分；(2) 辅助变量/标签/多视角：多视角模型让视图共享内容因子、视角特有因子，或用已知标签做弱监督；(3) 机制变化/干预。这说明“解耦”需要假设，而非无监督的免费午餐；MIG、DCI 等评价指标也有局限，不能直接等同于下游性能。"
+  }
+]

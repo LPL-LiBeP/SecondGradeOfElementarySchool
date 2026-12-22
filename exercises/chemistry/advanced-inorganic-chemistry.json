@@ -1,0 +1,387 @@
+[
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/point-groups#1",
+    "node": "chemistry/advanced-inorganic-chemistry/point-groups",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "弯曲构型的 H₂O 分子所属的点群是？",
+    "options": [
+      "A. $C_{2v}$",
+      "B. $C_{2h}$",
+      "C. $D_{2h}$",
+      "D. $C_{3v}$"
+    ],
+    "answer": "A",
+    "hint": "先找最高次旋转轴，再检查经过该轴的镜面。",
+    "explanation": "H₂O 有一条约平分 ∠HOH 的 $C_2$ 轴，并有分子平面和垂直于分子平面的平分面两个镜面，二者都包含该 $C_2$ 轴，因此属于 $C_{2v}$。它没有反演中心，所以不是 $C_{2h}$ 或 $D_{2h}$；也没有三重轴，所以不是 $C_{3v}$。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/point-groups#2",
+    "node": "chemistry/advanced-inorganic-chemistry/point-groups",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列微粒中具有反演中心 $i$ 的是？",
+    "options": [
+      "A. H₂O",
+      "B. NH₃",
+      "C. BF₃",
+      "D. 反式-PtCl₂(NH₃)₂"
+    ],
+    "answer": "D",
+    "hint": "反演操作把每个原子 $(x,y,z)$ 送到 $(-x,-y,-z)$；$\\sigma_h$ 不等于 $i$。",
+    "explanation": "反式-PtCl₂(NH₃)₂ 中两个 Cl 与两个 NH₃ 分别处于对位，中心 Pt 位于反演中心，分子属 $D_{2h}$ 并含 $i$。H₂O 是 $C_{2v}$，NH₃ 是 $C_{3v}$，BF₃ 是 $D_{3h}$：BF₃ 虽有与分子平面重合的 $\\sigma_h$，但每个原子经反演后并不落到同种原子的等价位置，故无 $i$。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/point-groups#3",
+    "node": "chemistry/advanced-inorganic-chemistry/point-groups",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "CH₄ 属 $T_d$ 点群，其 3N 个笛卡尔位移约化后给出 $\\Gamma_{\\mathrm{vib}}=A_1+E+2T_2$。请验证振动自由度数，并指出哪些模式（以及多少个简并自由度）是红外活性、哪些是拉曼活性。",
+    "options": [],
+    "answer": "振动自由度 $1+2+2\\times3=9=3N-6$；红外活性为 2 个 $T_2$ 模式（共 6 个自由度），拉曼活性为全部 $A_1+E+2T_2$（9 个自由度）。",
+    "hint": "$T_d$ 特征标表中，$(x,y,z)$ 按 $T_2$ 变换，$(x^2-y^2,\\ 2z^2-x^2-y^2)$ 按 $E$ 变换，$x^2+y^2+z^2$ 按 $A_1$ 变换。",
+    "explanation": "CH₄ 有 $N=5$ 个原子，非线性分子有 $3N-6=9$ 个振动自由度；$A_1$ 为 1 维，$E$ 为 2 维，每个 $T_2$ 为 3 维，故 $1+2+2\\times3=9$，一致。$T_d$ 无对称中心，不存在中心对称分子的互斥规则。查 $T_d$ 特征标表：$A_1$ 与 $x^2+y^2+z^2$ 同变换，拉曼活性；$E$ 与 $(2z^2-x^2-y^2,\\ x^2-y^2)$ 同变换，拉曼活性；$T_2$ 同时与 $(x,y,z)$ 和 $(xy,yz,zx)$ 同变换，因而同时红外和拉曼活性。所以红外活性的是 2 个 $T_2$（6 个自由度），拉曼活性的是全部 4 个对称性模式（9 个自由度）。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/point-groups#4",
+    "node": "chemistry/advanced-inorganic-chemistry/point-groups",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：若分子同时含有绕 $z$ 轴和绕 $x$ 轴的两个 $C_2$ 轴，则必含绕 $y$ 轴的第三个 $C_2$ 轴，并由此说明 $D_2$ 及以上点群至少要有一组三条互相垂直的 $C_2$ 轴。",
+    "options": [],
+    "answer": "两操作的乘积把 $(x,y,z)\\mapsto(-x,-y,z)\\mapsto(-x,y,-z)$，这正是绕 $y$ 轴转 $\\pi$；故第三个 $C_2$ 轴必存在。",
+    "hint": "分别写出 $C_2(z)$ 与 $C_2(x)$ 对坐标的作用，再按“先 $C_2(z)$ 后 $C_2(x)$”复合。",
+    "explanation": "取分子中心为原点。$C_2(z)$ 的作用为 $(x,y,z)\\mapsto(-x,-y,z)$，$C_2(x)$ 的作用为 $(x,y,z)\\mapsto(x,-y,-z)$。二者的乘积（先 $C_2(z)$ 后 $C_2(x)$）为 $(x,y,z)\\mapsto(-x,-y,z)\\mapsto(-x,y,-z)$，即 $x\\mapsto-x$、$y\\mapsto y$、$z\\mapsto-z$，正是 $C_2(y)$。由于对称操作集合对复合封闭，第三个 $C_2$ 轴必须属于该点群；它同时与原来两轴垂直。反复应用可知 $D_2$ 或更高对称性的群具有三条互相垂直的 $C_2$ 轴，这是群闭合性最直观的体现。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/point-groups#5",
+    "node": "chemistry/advanced-inorganic-chemistry/point-groups",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某分子具有 $S_4$ 轴，但既没有镜面也没有反演中心。它是否可能具有光学活性？请说明手性的对称性判据。",
+    "options": [],
+    "answer": "不具有光学活性（不是手性分子）；手性要求不存在任何 $S_n$（$n\\ge1$，含 $S_1=\\sigma$、$S_2=i$），$S_4$ 本身即是非真旋转，足以使分子与镜像重合。",
+    "hint": "旋转反射 $S_n$ 把右手坐标架变成左手坐标架；$S_1$ 和 $S_2$ 分别是什么操作？",
+    "explanation": "手性判据是分子不存在任何非真旋转 $S_n$（$n\\ge1$），它把 $S_1=\\sigma$、$S_2=i$ 都包含在内；只检查“无镜面、无反演中心”并不充分。$S_4$ 是旋转 $C_4$ 后再经垂直于该轴的平面反射，会改变坐标架的宇称，使分子与其镜像重合，因此含 $S_4$ 的分子一定非手性（可能还有光学活性以外的其他对称性）。反过来，$C_n$、$D_n$、$T$、$O$、$I$ 等只含真旋转的群才可能容纳手性分子。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/coordination-theory#1",
+    "node": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "正八面体晶体场中，以 $d$ 轨道能量重心为零，$t_{2g}$ 与 $e_g$ 的能量分别为？",
+    "options": [
+      "A. $t_{2g}=+6Dq,\\ e_g=-4Dq$",
+      "B. $t_{2g}=-4Dq,\\ e_g=+6Dq$",
+      "C. $t_{2g}=-6Dq,\\ e_g=+4Dq$",
+      "D. $t_{2g}=+4Dq,\\ e_g=-6Dq$"
+    ],
+    "answer": "B",
+    "hint": "八面体配体沿坐标轴靠近，直接指向坐标轴的 $e_g$ 轨道受到更强排斥。",
+    "explanation": "正八面体中配体沿 $\\pm x,\\pm y,\\pm z$ 方向接近金属，$d_{z^2}$ 与 $d_{x^2-y^2}$（$e_g$）直接指向配体，能量升高为 $+6Dq$；$d_{xy},d_{xz},d_{yz}$（$t_{2g}$）伸向坐标轴之间，能量降低为 $-4Dq$。重心守恒要求 $2(+6Dq)+3(-4Dq)=0$，且 $\\Delta_o=E(e_g)-E(t_{2g})=10Dq$。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/coordination-theory#2",
+    "node": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列八面体配合物中，中心金属为 $d^6$ 且预期为低自旋、抗磁性的是？",
+    "options": [
+      "A. $[\\mathrm{Fe(H_2O)_6}]^{2+}$",
+      "B. $[\\mathrm{Fe(CN)_6}]^{4-}$",
+      "C. $[\\mathrm{CoF_6}]^{3-}$",
+      "D. $[\\mathrm{Mn(H_2O)_6}]^{2+}$"
+    ],
+    "answer": "B",
+    "hint": "先数 $d$ 电子，再比较 $\\Delta_o$ 与配对能 $P$；CN⁻ 位于光谱化学序列的强场端。",
+    "explanation": "B 中 Fe(II) 为 $d^6$，CN⁻ 是强场配体，$\\Delta_o>P$，电子排布为 $t_{2g}^6$，无未成对电子，低自旋且抗磁性。A 中 $[Fe(H_2O)_6]^{2+}$ 是弱场高自旋 $t_{2g}^4e_g^2$，有 4 个未成对电子；C 中 Co(III) 为 $d^6$，F⁻ 是弱场配体，高自旋 $t_{2g}^4e_g^2$，有 4 个未成对电子；D 中 Mn(II) 为 $d^5$，高自旋时有 5 个未成对电子。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/coordination-theory#3",
+    "node": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "按本节点约定（把配对能代价计入），分别写出正八面体 $d^6$ 高自旋与低自旋的电子排布、电子对数及 CFSE 表达式，并求低自旋相对高自旋更稳定的条件。",
+    "options": [],
+    "answer": "高自旋 $t_{2g}^4e_g^2$：CFSE=$-4Dq+P$（1 对）；低自旋 $t_{2g}^6$：CFSE=$-24Dq+3P$（3 对）；低自旋更稳定的条件为 $\\Delta_o>P$。",
+    "hint": "$\\mathrm{CFSE}=(-4n_t+6n_e)Dq+n_pP$，其中 $n_p$ 为电子对数；两者之差为 $-20Dq+2P$。",
+    "explanation": "高自旋 $d^6$ 为 $t_{2g}^4e_g^2$，$n_t=4,n_e=2,n_p=1$，CFSE=$[4(-4)+2(+6)]Dq+P=-4Dq+P$。低自旋 $d^6$ 为 $t_{2g}^6$，$n_t=6,n_e=0,n_p=3$（轨道全满时同一 $t_{2g}$ 轨道中有 3 对），CFSE=$6(-4Dq)+3P=-24Dq+3P$。低自旋减高自旋为 $(-24Dq+3P)-(-4Dq+P)=-20Dq+2P=-2\\Delta_o+2P$，故低自旋更稳定当且仅当 $\\Delta_o>P$。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/coordination-theory#4",
+    "node": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "用配位场理论解释：为什么中性配体 CO 是强场配体，而带负电的 Cl⁻ 反而是弱场配体？并说明红外 $\\nu_{\\mathrm{CO}}$ 如何为这一图像提供证据。",
+    "options": [],
+    "answer": "CO 是 $\\pi$ 受体，空的 $\\pi^*$ 轨道接受金属 $d$ 电子反馈而稳定 $t_{2g}$，增大 $\\Delta_o$；Cl⁻ 是 $\\pi$ 给体，已占 $p$ 轨道向金属 $t_{2g}$ 给电子而升高 $t_{2g}$，减小 $\\Delta_o$。反馈增强使 C—O 键级下降，$\\nu_{\\mathrm{CO}}$ 由自由 CO 的约 2143 cm⁻¹ 红移至末端配位的约 2000 cm⁻¹。",
+    "hint": "比较两类配体对 $t_{2g}$ 能量的相反作用；CO 的反馈键既增强 M—C，又削弱 C—O。",
+    "explanation": "在分子轨道（配位场）图像中，金属 $d_{xy},d_{xz},d_{yz}$ 与配体的 $\\pi$ 轨道相互作用。Cl⁻ 的已占据 $p$ 轨道是 $\\pi$ 给体，与金属 $t_{2g}$ 形成成键组合，把 $t_{2g}$ 能级推高，因此 $\\Delta_o$ 变小，成为弱场配体。CO 的 $\\pi^*$ 是空的 $\\pi$ 受体，接受金属 $t_{2g}$ 电子的反馈（backbonding），使含金属电子的 $t_{2g}$ 组合显著稳定，$\\Delta_o$ 增大，成为强场配体。反馈到 $\\pi^*$ 会削弱 C—O 键：自由 CO 的 $\\nu_{\\mathrm{CO}}\\approx2143\\ \\mathrm{cm^{-1}}$，末端配位后降到约 2100～2000 cm⁻¹；金属电子密度越高、反馈越强，$\\nu_{\\mathrm{CO}}$ 越低。这说明配体强弱由成键类型与轨道能差决定，不能只看配体电荷。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/coordination-theory#5",
+    "node": "chemistry/advanced-inorganic-chemistry/coordination-theory",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "从配体场分裂与电子填充出发，解释：[Ni(CN)₄]²⁻ 为平面正方形且抗磁性，而 [NiCl₄]²⁻ 为四面体且顺磁性；并说明为什么八面体 Cu(II) 常发生显著的四方拉长。",
+    "options": [],
+    "answer": "两者 Ni(II) 均为 $d^8$：CN⁻ 强场、分裂大，$d^8$ 在平面正方形中成对填充，抗磁；Cl⁻ 弱场、四面体 $\\Delta_t=\\frac49\\Delta_o$ 小，$e^4t_2^4$ 有 2 个未成对电子，顺磁。Cu(II) 为 $d^9$，八面体 $t_{2g}^6e_g^3$ 的 $e_g$ 不等占据导致简并，四方拉长可消除简并并降低能量（Jahn–Teller 效应）。",
+    "hint": "先确认 Ni(II) 的 $d$ 电子数；再比较强场/弱场与四面体分裂大小。对 Cu(II)，看不均占据的是 $e_g$ 还是 $t_{2g}$。",
+    "explanation": "Ni(II) 是 $d^8$。CN⁻ 为强场配体、$\\Delta_o$ 大，平面正方形中最高能的 $d_{x^2-y^2}$ 基本空着，其余四个 $d$ 轨道被 8 个电子成对填满，未成对电子数为 0，故抗磁性并强烈偏好平面正方形。Cl⁻ 为弱场配体，四面体的 $\\Delta_t=\\frac49\\Delta_o$ 又只有八面体分裂的约 44%，不足以克服配对能，因此四面体 $d^8$ 为 $e^4t_2^4$：3 个 $t_2$ 轨道容纳 4 个电子，必有 2 个未成对电子，呈顺磁性。Cu(II) 是 $d^9$，理想八面体 $t_{2g}^6e_g^3$ 中两个 $e_g$ 轨道只有一个获得两个电子、另一个只有一个电子，基态简并；由于 $e_g$ 直接指向配体，体系沿 $z$ 轴拉长使 $d_{z^2}$ 能级降低、消除简并并降低总能量，这就是强的 Jahn–Teller 四方拉长，也解释了 Cu(II) 配合物的畸变八面体结构与配位可塑性。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/organometallic#1",
+    "node": "chemistry/advanced-inorganic-chemistry/organometallic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "氧化加成 $\\mathrm{M}+\\mathrm{X-Y}\\to\\mathrm{M(X)(Y)}$ 中，按离子法计数，金属的氧化态、$d$ 电子数与总价电子数通常如何变化？",
+    "options": [
+      "A. 氧化态 $+2$，$d$ 电子数 $-2$，总价电子数 $+2$",
+      "B. 氧化态 $+2$，$d$ 电子数 $-2$，总价电子数 $-2$",
+      "C. 氧化态 $-2$，$d$ 电子数 $+2$，总价电子数 $+2$",
+      "D. 氧化态不变，$d$ 电子数不变，总价电子数 $+2$"
+    ],
+    "answer": "A",
+    "hint": "X—Y 键断裂后两个片段按 X 型配体各提供 2 个电子；氧化态升高会减少 $d$ 电子数。",
+    "explanation": "氧化加成中金属氧化态升高 $+2$，因而 $d$ 电子数 $=$ 族序数 $-$ 氧化态，减少 2。同时两个新配体 X、Y 各以阴离子形式提供 2 个电子，配体总给电子数增加 4，所以总价电子数净增 2，常见的是 $d^8$ 16e 物种变为 $d^6$ 18e 物种，例如 Vaska 配合物加 H₂。需注意“$d$ 电子数减少”不等于“总价电子数减少”，后者还须计入新配体提供的电子。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/organometallic#2",
+    "node": "chemistry/advanced-inorganic-chemistry/organometallic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对 $\\mathrm{Cp^*Ru(CO)_2Cl}$（Cp* 按 6e 阴离子配体计），Ru 的氧化态、$d$ 电子数与总价电子数依次为？",
+    "options": [
+      "A. $+2$、$d^6$、16e",
+      "B. $+2$、$d^6$、18e",
+      "C. $+3$、$d^5$、18e",
+      "D. $+1$、$d^7$、16e"
+    ],
+    "answer": "B",
+    "hint": "Cp*⁻ 与 Cl⁻ 各给 Ru 一个负电荷；再逐个加配体给电子数并与 Ru 的 $d$ 电子相加。",
+    "explanation": "Cp*⁻ 带一个负电荷、Cl⁻ 带一个负电荷，故 Ru 为 $+2$；第 8 族 Ru 的 $d$ 电子数为 $8-2=6$。按离子法：Cp*⁻ 给 6e，Cl⁻ 给 2e，两个 CO 各给 2e，共 12e 配体电子；加上 Ru 的 6 个 $d$ 电子，总价电子数为 $6+6+2+2+2=18$。中性法同样得到 $8+5+1+2+2=18$，两种计数一致。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/organometallic#3",
+    "node": "chemistry/advanced-inorganic-chemistry/organometallic",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Vaska 配合物 $\\mathrm{IrCl(CO)(PPh_3)_2}$ 是 16e 物种。写出其中 Ir 的氧化态与 $d$ 电子数；若它使 H₂ 发生氧化加成生成 $\\mathrm{IrCl(CO)(PPh_3)_2(H)_2}$，用离子法计算产物的氧化态、$d$ 电子数与总价电子数。",
+    "options": [],
+    "answer": "起始 Ir(I)、$d^8$；加 H₂ 后 Ir(III)、$d^6$、总价电子数 18e。",
+    "hint": "Cl⁻、CO、每个 PPh₃ 各给 2e；H₂ 氧化加成后两个 H 均按 H⁻ 计，各给 2e。",
+    "explanation": "起始物中 Cl⁻、CO 和两个 PPh₃ 分别给 2、2、2、2e，配体共 8e；Ir 为 $+1$（$d^8$），总价电子数 $8+8=16$。H₂ 氧化加成后，两个氢负离子 H⁻ 各给 2e，新配体增加 4e；Ir 被氧化到 $+3$，$d$ 电子数变为 $9-3=6$。总价电子数为 $6+2(\\mathrm{Cl})+2(\\mathrm{CO})+4(\\mathrm{PPh_3})+4(\\mathrm{H^-})=18$。氧化态 $+2$、$d$ 电子数 $-2$、总价电子数 $+2$ 的三个变化彼此自洽。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/organometallic#4",
+    "node": "chemistry/advanced-inorganic-chemistry/organometallic",
+    "difficulty": 4,
+    "type": "short",
+    "question": "β-H 消除为什么要求 β-H 与金属处于顺式共平面，并要求金属有空配位点？甲基配合物为什么通常不发生这一基元步骤？",
+    "options": [],
+    "answer": "顺式共平面使 C—H σ 键与金属的空轨道/未占轨道有效重叠，形成 agostic 相互作用并同步生成 M—H 与配位烯烃；空位接受烯烃产物。甲基没有 β-碳上的 H，故无 β-H 可消除。",
+    "hint": "从轨道重叠与 18e/16e 电子计数两方面回答；再看 M—CH₃ 中金属碳的邻位有没有 C—H。",
+    "explanation": "β-H 消除中，β 碳上的 C—H σ 电子向金属的空轨道给予，同时 C—C 键的电子形成配位烯烃，生成 M—H；这要求 β-H 与金属（以及 M—C 键）处于顺式共平面，才有足够的轨道重叠。金属必须有一个空配位点来接受新生成的烯烃（或先解离配体腾出空位），否则会超过 18e。甲基配合物 M—CH₃ 中金属直接相连的碳没有邻位碳，即不存在 β-H，因此不能按此机理生成 M—H 和烯烃；这也是甲基物种常在催化循环中积累的原因。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/organometallic#5",
+    "node": "chemistry/advanced-inorganic-chemistry/organometallic",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "由过渡态理论证明对映选择性关系 $\\mathrm{ee}=\\tanh\\!\\left(\\dfrac{\\Delta\\Delta G^\\ddagger}{2RT}\\right)$，其中 $\\Delta\\Delta G^\\ddagger=|\\Delta G_R^\\ddagger-\\Delta G_S^\\ddagger|$，并据此说明固定 $\\Delta\\Delta G^\\ddagger$ 时温度对 ee 的影响。",
+    "options": [],
+    "answer": "$k_R/k_S=\\exp(\\Delta\\Delta G^\\ddagger/RT)$，代入 $\\mathrm{ee}=(k_R-k_S)/(k_R+k_S)$ 并令 $x=\\Delta\\Delta G^\\ddagger/(RT)$，得 $\\mathrm{ee}=(e^x-1)/(e^x+1)=\\tanh(x/2)$。温度升高使 $x$ 减小，ee 下降。",
+    "hint": "先由 Eyring/过渡态理论写出两个对映路径的速率比，再用 $\\tanh(y)=(e^{2y}-1)/(e^{2y}+1)$。",
+    "explanation": "按过渡态理论，$k_R=A\\exp(-\\Delta G_R^\\ddagger/RT)$，$k_S=A\\exp(-\\Delta G_S^\\ddagger/RT)$，指前因子近似相同，故 $k_R/k_S=\\exp[(\\Delta G_S^\\ddagger-\\Delta G_R^\\ddagger)/RT]=\\exp(\\Delta\\Delta G^\\ddagger/RT)$（取 $R$ 为较快、能量较低的路径）。于是 $\\mathrm{ee}=(k_R-k_S)/(k_R+k_S)=(e^x-1)/(e^x+1)$，其中 $x=\\Delta\\Delta G^\\ddagger/(RT)$。利用 $\\tanh(x/2)=(e^x-1)/(e^x+1)$ 即得关系式。固定 $\\Delta\\Delta G^\\ddagger$ 时升高温度使 $x$ 变小，$\\tanh$ 单调递增故 ee 下降；这说明对映选择性由两个竞争过渡态的自由能差决定，温度、溶剂、底物和配体构象都会影响该差值，不能把室温高 ee 简单外推到高温工艺。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/cluster-boron#1",
+    "node": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "B₅H₉ 属于哪一类硼烷？其骨架电子对数是多少？",
+    "options": [
+      "A. closo，6 对",
+      "B. nido，7 对",
+      "C. arachno，8 对",
+      "D. hypho，9 对"
+    ],
+    "answer": "B",
+    "hint": "写出 $n$ 与 $x$；B₅H₉ 可写成 BₙHₙ₊ₓ，再套 $(2n+x+q)/2$。",
+    "explanation": "B₅H₉ 中 $n=5$、$x=4$、$q=0$，骨架电子对数 $\\mathrm{SEP}=(2\\times5+4)/2=7$，即 $n+2$，所以是 nido（巢型）硼烷；它可看作八面体 closo B₆H₆²⁻ 去掉一个顶点后的四方锥结构。通式 BₙHₙ₊₄ 对应 nido，骨架电子对数为 $n+2$。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/cluster-boron#2",
+    "node": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "计算 B₄H₁₀ 的骨架电子对数并判断其硼烷类型。它可看作哪个 closo 多面体去掉几个顶点？",
+    "options": [],
+    "answer": "SEP=$(2\\times4+6)/2=7$ 对；$7=4+3$，为 arachno（网型）；可看作六顶点八面体 closo 去掉两个相邻顶点。",
+    "hint": "$x=6$；再用 $n+3$ 与 arachno 对应；六顶点的 closo 是八面体 B₆H₆²⁻。",
+    "explanation": "将 B₄H₁₀ 写成 BₙHₙ₊ₓ 形式时 $n=4,x=6,q=0$，故 $\\mathrm{SEP}=(2n+x+q)/2=(8+6)/2=7$。它对 $n=4$ 的顶点数多 3 对（$n+3$），属于 arachno，几何上为蝴蝶形。Wade 规则中 arachno 可由 closo 去掉两个相邻顶点得到；六顶点的 closo 硼烷是八面体 B₆H₆²⁻，去掉两个相邻顶点即得 B₄H₁₀ 的骨架。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/cluster-boron#3",
+    "node": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用 3c-2e 键和分子轨道图像解释：B₂H₆ 只有 12 个价电子，为何仍能形成稳定分子？并核对端基 B—H 键、桥键与总价电子数。",
+    "options": [],
+    "answer": "B₂H₆ 有 4 个端基 B—H 2c-2e 键（8e）和 2 个 B—H—B 3c-2e 键（4e），共 12e。每个桥键由 B—H—B 的三个轨道组合成一个成键、一个非键、一个反键 MO，2 个电子填成键 MO，电子离域在三原子上。",
+    "hint": "先扣除端基 B—H 所用的电子；剩余 4 个电子恰好形成两个桥键。MO 方面数三个原子轨道组合。",
+    "explanation": "B₂H₆ 的 12 个价电子中，4 个端基 B—H 键各用 2e（共 8e），剩下 4e 形成两个 B—H—B 三中心两电子键。每个桥键中，两个 B 的杂化轨道与桥 H 的 1s 组合成三个 MO：全对称的成键组合、有一个节面的非键组合和能量较高的反键组合；两个电子占据成键 MO，电子在两个 B—H 区域离域。故总价电子数为 $4\\times2+2\\times2=12$，与分子式相符。每个 B 周围近似四面体方向（2 个端 H、跨两个桥键），而不是形成 6 个普通 2c-2e 端基键。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/cluster-boron#4",
+    "node": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "分别计算中性邻碳硼烷 C₂B₁₀H₁₂ 与 B₁₂H₁₂²⁻ 的骨架电子数，说明二者为何都是 closo 二十面体；并解释 CH 单元与 BH 单元在骨架电子计数上的差别。",
+    "options": [],
+    "answer": "C₂B₁₀H₁₂：$2\\times3+10\\times2=26$ 个骨架电子（13 对）；B₁₂H₁₂²⁻：$12\\times2+2=26$（13 对）。二者均为 $n=12$ 的 $n+1$ 对闭式体系，故都是 closo 二十面体；CH 贡献 3e，BH 贡献 2e。",
+    "hint": "BH 的三个价电子中用于外向 B—H 键的 2 个电子不计入骨架；CH 比 BH 多一个骨架电子，恰相当于一个负电荷。",
+    "explanation": "每个 BH 单元的 B 有 3 个价电子、H 有 1 个，共 4 个；形成外向 B—H 键消耗 2 个，余 2 个进入骨架。每个 CH 单元有 C 的 4 个价电子加 H 的 1 个，共 5 个；外向 C—H 键消耗 2 个，余 3 个进入骨架。故 C₂B₁₀H₁₂ 骨架电子数为 $2\\times3+10\\times2=26=13$ 对；B₁₂H₁₂²⁻ 为 $12\\times2+2=26=13$ 对。顶点数都是 $n=12$，而 closo 需要 $n+1=13$ 对，所以两者是等电子体，均为 12 顶点 closo 二十面体；两个 CH 取代两个 BH 新增的 2 个电子恰好与 B₁₂H₁₂²⁻ 的两个负电荷抵消。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/cluster-boron#5",
+    "node": "chemistry/advanced-inorganic-chemistry/cluster-boron",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从“每个 BH 单元向骨架贡献 2 个电子”出发，证明 closo BₙHₙ²⁻ 有 $n+1$ 对骨架电子；并据此说明 nido BₙHₙ₊₄ 与 arachno BₙHₙ₊₆ 分别为 $n+2$ 和 $n+3$ 对。",
+    "options": [],
+    "answer": "closo BₙHₙ²⁻ 骨架电子数 $2n+2$，故 $2n+2=2(n+1)$ 即 $n+1$ 对；nido BₙHₙ₊₄ 额外 4 个 H 各给 1e，共 $2n+4=2(n+2)$ 对；arachno BₙHₙ₊₆ 额外 6e，共 $2n+6=2(n+3)$ 对。",
+    "hint": "每个额外氢原子向骨架贡献 1 个电子；负电荷 $q$ 也贡献 $q$ 个电子。",
+    "explanation": "先看 closo BₙHₙ²⁻：$n$ 个 BH 单元各贡献 2e，共 $2n$ 个；二价负电荷再提供 2e，总骨架电子数为 $2n+2$，即 $n+1$ 对，正好填满 $n$ 顶点闭式多面体所需的 $n+1$ 个骨架成键轨道。对 BₙHₙ₊₄，多出的 $x=4$ 个 H 各贡献 1e，故骨架电子数为 $2n+4$，即 $n+2$ 对；这对应 nido，可理解为从 closo 去掉一个 BH 顶点（顶点数 $n$）但保留原有骨架电子数，于是相对新顶点数多一对。同理 BₙHₙ₊₆ 的 $x=6$ 给出 $2n+6$，即 $n+3$ 对，对应 arachno（相对闭式容量多两对，打开两个顶点）。这说明 Wade 分类的根源是骨架电子对数，而不是氢原子数本身。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/bioinorganic#1",
+    "node": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "碳酸酐酶活性中心 Zn²⁺ 的典型配位环境是？",
+    "options": [
+      "A. 三个 His 咪唑氮 + 一个水分子",
+      "B. 四个 Cys 硫醇盐",
+      "C. 两个 His + 两个 Met 硫醚",
+      "D. 一个 Tyr 酚氧 + 三个水分子"
+    ],
+    "answer": "A",
+    "hint": "该酶是锌指之外研究金属配位催化最经典的例子；配位环境为畸变四面体。",
+    "explanation": "碳酸酐酶的 Zn²⁺ 由三个 His 咪唑氮配位，第四个配位点结合水分子，形成畸变四面体。Zn²⁺ 作为路易斯酸把配位水的 pKa 从约 14 降到约 7，产生亲核的 Zn—OH⁻ 进攻 CO₂ 生成 HCO₃⁻。Zn²⁺ 是 $d^{10}$ 离子，没有可变价态带来的氧化还原副反应，适合稳定催化中的电荷和过渡态。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/bioinorganic#2",
+    "node": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "血红蛋白四聚体摩尔质量约 64,500 g·mol⁻¹，每个亚基含 1 个 Fe。1 g 血红蛋白约含多少毫克铁？（$A_r(\\mathrm{Fe})=55.85$）",
+    "options": [],
+    "answer": "约 3.46 mg。",
+    "hint": "一个血红蛋白四聚体含 4 个 Fe；先算 1 mol 血红蛋白中 Fe 的质量，再按 1 g 样品换算。",
+    "explanation": "每个血红蛋白分子有 4 个亚基，故含 4 个 Fe，每个 Fe 的摩尔质量为 55.85 g·mol⁻¹。1 mol 血红蛋白（64,500 g）含铁 $4\\times55.85=223.4$ g，因此 1 g 血红蛋白含铁 $223.4/64500\\approx3.46\\times10^{-3}$ g $=3.46$ mg。计算时必须乘以化学计量数 4，不能按每分子 1 个 Fe 计，否则会低估 4 倍。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/bioinorganic#3",
+    "node": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于血红蛋白（Hb）与肌红蛋白（Mb）的氧结合，下列说法正确的是？",
+    "options": [
+      "A. 两者都是单体，因此都没有协同性",
+      "B. Hb 是四聚体，T 态与 R 态转变产生正协同、S 形结合曲线；Mb 是单体，结合曲线为双曲线",
+      "C. Mb 有正协同，Hb 没有协同",
+      "D. 2,3-BPG 与 Hb 的 R 态结合并提高其对 O₂ 的亲和力"
+    ],
+    "answer": "B",
+    "hint": "从亚基数、亚基间协同和 2,3-BPG 稳定哪个构象三方面判断。",
+    "explanation": "血红蛋白为四聚体，氧结合时由低亲和力的 T 态向高亲和力的 R 态转变，亚基间协同使结合曲线呈 S 形；肌红蛋白是单体，只有一条多肽链，结合曲线为双曲线，无亚基间协同。2,3-BPG 结合并稳定 Hb 的 T 态（去氧态），降低其对 O₂ 的亲和力，有利于外周组织释氧；肌红蛋白没有这种四聚体调节。因此 B 正确。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/bioinorganic#4",
+    "node": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+    "difficulty": 4,
+    "type": "short",
+    "question": "同一种 [4Fe-4S] 簇在不同蛋白质中的标准还原电位可相差数百毫伏。请说明蛋白质环境调节电位的结构因素，并用 $\\Delta G^\\circ=-nFE^{\\circ\\prime}$ 解释稳定某一氧化态会使电位如何移动。",
+    "options": [],
+    "answer": "氢键、局部介电常数、溶剂可及性、簇间静电、Cys 配位几何及质子化/氧化态等调控。若蛋白质对还原态稳定更强，还原更难失去电子，$E^{\\circ\\prime}$ 正移；若对氧化态稳定更强，$E^{\\circ\\prime}$ 负移。",
+    "hint": "把电位变化看成对还原半反应 $\\mathrm{簇}_{\\rm ox}+e^-\\to\\mathrm{簇}_{\\rm red}$ 两侧相对稳定化的改变。",
+    "explanation": "铁硫簇周围的氢键供体、埋藏深度、局部低介电环境、溶剂可及性、带电荷残基的静电作用以及 Cys 配位几何都会改变簇的电子结构，从而不等程度地稳定还原态（额外一个负电荷）或氧化态。由 $\\Delta G^\\circ=-nFE^{\\circ\\prime}$，$E^{\\circ\\prime}$ 越高，还原态相对氧化态越稳定。若蛋白质通过氢键/低介电环境优先稳定还原态，则还原反应的 $\\Delta G^\\circ$ 更负，$E^{\\circ\\prime}$ 正移；若优先稳定氧化态，则 $E^{\\circ\\prime}$ 负移。因此同一种簇的电位不是孤立簇的固定属性，而是“簇 + 蛋白质环境”的整体性质，可被进化调谐到不同电子传递链的位置。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/bioinorganic#5",
+    "node": "chemistry/advanced-inorganic-chemistry/bioinorganic",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "（1）顺铂 $\\mathrm{cis\\text{-}Pt(NH_3)_2Cl_2}$ 为何顺式异构体抗癌活性显著高于反式？（2）Hg²⁺ 中毒为何常用二巯基丙醇（BAL）而不是单用 EDTA？请用 HSAB 原理解释。",
+    "options": [],
+    "answer": "（1）顺铂进入细胞后 Cl⁻ 水解，两个顺式配位点可与同一 DNA 链上相邻鸟嘌呤 N7（如 1,2-GG）形成链内交联，弯曲 DNA、抑制复制/转录；反式几何难以形成同样的链内交联。（2）Hg²⁺ 是软酸，亲和软碱；BAL 的两个巯基是软碱，可与 Hg²⁺ 强螯合。EDTA 的胺/羧酸根偏硬，对 Ca²⁺、Fe³⁺ 等硬/交界离子亲和更强，单用会误螯合必需金属，对 Hg²⁺ 的选择性较差。",
+    "hint": "顺铂的活性与两个可水解 Cl⁻ 的相对位置有关；HSAB 中 Hg²⁺ 与巯基、EDTA 供体原子分别属于软/硬哪一类？",
+    "explanation": "顺铂在细胞内发生配体水解后产生反应性铂物种，两个 cis 位配位点可与 DNA 同一条链上相邻的鸟嘌呤 N7 依次结合，形成 1,2-GG 或 AG 链内交联；这种加合物使 DNA 弯曲并阻断复制/转录，触发凋亡。反式的两个含氯位点相反，难以形成同样的链内双加合物，活性明显较低，说明几何构型决定生物活性。毒理方面，Hg²⁺ 是典型软酸，对蛋白质 Cys 的软硫醇盐亲和力高；BAL 含两个 −SH（软碱），是软酸 Hg²⁺ 的强螯合剂。EDTA 的胺氮与羧酸根氧是较硬的供体，优先与 Ca²⁺、Fe³⁺ 等硬/交界金属结合，可能造成必需金属流失，且对 Hg²⁺ 选择性不足。因此螯合治疗要按 HSAB 匹配选择供体原子，并平衡选择性与内源金属稳态。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/solid-inorganic#1",
+    "node": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 NaCl 型晶体的结构，下列描述正确的是？",
+    "options": [
+      "A. Cl⁻ 作 fcc，Na⁺ 填满全部八面体空隙，配位数 6:6",
+      "B. Cl⁻ 作 hcp，Na⁺ 填一半四面体空隙，配位数 4:4",
+      "C. Cl⁻ 作简单立方，Na⁺ 填立方体空隙，配位数 8:8",
+      "D. Ca²⁺ 作 fcc，F⁻ 填全部四面体空隙，配位数 8:4"
+    ],
+    "answer": "A",
+    "hint": "NaCl 可看成 Cl⁻ 的 fcc 骨架，Na⁺ 占据八面体空隙；B、C、D 分别对应 ZnS、CsCl、CaF₂。",
+    "explanation": "NaCl 中 Cl⁻ 作立方最密堆积（fcc），Na⁺ 填入其全部八面体空隙（每 $n$ 个 Cl⁻ 对应 $n$ 个八面体空隙），两种离子的配位数均为 6，即 6:6。B 描述符合闪锌矿 ZnS（S²⁻ 作 fcc、Zn²⁺ 填一半四面体空隙，4:4）；C 符合 CsCl（Cl⁻ 简单立方、Cs⁺ 填立方体空隙，8:8）；D 符合 CaF₂（Ca²⁺ 作 fcc、F⁻ 填全部四面体空隙，8:4）。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/solid-inorganic#2",
+    "node": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Schottky 缺陷与 Frenkel 缺陷，下列说法正确的是？",
+    "options": [
+      "A. Schottky 缺陷是等数目的阴、阳离子空位，化学计量基本不变，质量和密度下降",
+      "B. Frenkel 缺陷是阴、阳离子空位对，质量减少、密度显著下降",
+      "C. Schottky 缺陷是离子从格点进入间隙，质量基本不变",
+      "D. Frenkel 缺陷使晶体质量明显减少、晶格常数不变"
+    ],
+    "answer": "A",
+    "hint": "Schottky 是“移走一对离子到表面”；Frenkel 是“一个离子从格点挪到间隙”。",
+    "explanation": "Schottky 缺陷同时产生等数目的阳离子空位和阴离子空位（离子迁移到晶体表面），保持化学计量与电中性，但晶体质量减少、密度下降，晶格常数通常基本不变。Frenkel 缺陷是离子从正常格点位移到间隙位置，形成一个空位和一个间隙离子；质量与组成不变，密度变化很小（体积和晶格常数可能略变）。因此 B、C、D 都把两种缺陷的机制或密度后果说反了。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/solid-inorganic#3",
+    "node": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "NaCl 型晶胞参数 $a=5.64\\ \\text{\\AA}$，$Z=4$，$M(\\mathrm{NaCl})=58.44\\ \\mathrm{g\\,mol^{-1}}$。利用 $\\rho=\\dfrac{ZM}{N_A a^3}$ 计算其密度（$N_A=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$）。",
+    "options": [],
+    "answer": "$\\rho\\approx2.16\\ \\mathrm{g\\,cm^{-3}}$。",
+    "hint": "把 $a$ 换算为 cm：$5.64\\ \\text{\\AA}=5.64\\times10^{-8}$ cm；先算 $a^3$ 再算分子。",
+    "explanation": "$a^3=(5.64\\times10^{-8}\\ \\mathrm{cm})^3\\approx1.794\\times10^{-22}\\ \\mathrm{cm^3}$。$\\rho=\\dfrac{4\\times58.44}{6.022\\times10^{23}\\times1.794\\times10^{-22}}\\approx\\dfrac{233.76}{108.05}\\approx2.16\\ \\mathrm{g\\,cm^{-3}}$。该值接近 NaCl 的实测密度，也说明晶胞中 4 个 NaCl 化学式单元（4 个 Na⁺ 与 4 个 Cl⁻）与 fcc 结构的计数一致。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/solid-inorganic#4",
+    "node": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出 Y₂O₃ 掺入 ZrO₂ 生成氧空位的 Kröger–Vink 反应式，检验电中性，并说明每引入 1 个 Y₂O₃ 产生多少氧空位。该掺杂为何能使 ZrO₂ 成为优良的氧离子导体？",
+    "options": [],
+    "answer": "$\\mathrm{Y_2O_3}\\xrightarrow{\\mathrm{ZrO_2}}2Y_{\\mathrm{Zr}}'+3O_{\\mathrm O}^{\\times}+V_{\\mathrm O}^{\\bullet\\bullet}$；两个 $Y_{\\mathrm{Zr}}'$ 共 $-2$，一个 $V_{\\mathrm O}^{\\bullet\\bullet}$ 为 $+2$，电中性。每 1 个 Y₂O₃ 产生 1 个氧空位；高浓度可迁移氧空位使氧离子在高温下经空位机制迁移，因而 YSZ 是 SOFC 的氧离子电解质。",
+    "hint": "Y³⁺ 取代 Zr⁴⁺ 的格点有效电荷为 $-1$（记作 $Y_{\\mathrm{Zr}}'$）；氧空位带 $+2$ 有效电荷（$V_{\\mathrm O}^{\\bullet\\bullet}$）。",
+    "explanation": "以 ZrO₂ 为基体，Y³⁺ 取代 Zr⁴⁺ 时每个 Y 相对格点少一个正电荷，记作 $Y_{\\mathrm{Zr}}'$（有效电荷 $-1$）。一个 Y₂O₃ 带入两个 Y，故有两个 $Y_{\\mathrm{Zr}}'$，净有效电荷 $-2$；为保持电中性必须产生一个氧空位 $V_{\\mathrm O}^{\\bullet\\bullet}$（有效电荷 $+2$）。同时 $3O_{\\mathrm O}^{\\times}$ 占据三个氧格位，另一个氧以 $\\frac12\\mathrm{O_2}$ 逸出，所以反应式为 $\\mathrm{Y_2O_3}\\xrightarrow{\\mathrm{ZrO_2}}2Y_{\\mathrm{Zr}}'+3O_{\\mathrm O}^{\\times}+V_{\\mathrm O}^{\\bullet\\bullet}$。电中性检验：$2(-1)+(+2)=0$。若 Y₂O₃ 的摩尔分数为 $x$，忽略热缺陷和缺陷缔合时 $[V_{\\mathrm O}^{\\bullet\\bullet}]\\approx x$。这些氧空位为 O²⁻ 提供跳跃位点，显著提高氧离子电导率，使 YSZ 成为固体氧化物燃料电池的常用电解质；但总电导率升高不能直接等同于离子电导，仍需用阻塞电极/交流阻抗等区分电子贡献。"
+  },
+  {
+    "id": "chemistry/advanced-inorganic-chemistry/solid-inorganic#5",
+    "node": "chemistry/advanced-inorganic-chemistry/solid-inorganic",
+    "difficulty": 5,
+    "type": "short",
+    "question": "写出固相反应的 Wagner 抛物线规律并说明各符号的意义。若产物层厚度从 $x$ 增至 $2x$，在相同速率常数下所需时间变为原来的几倍？Tammann 温度约为多少，对固相反应有何意义？",
+    "options": [],
+    "answer": "$x^2=2k_p t$（$x$ 为产物层厚度，$k_p$ 为抛物线速率常数，$t$ 为时间）；$x\\to2x$ 时 $t\\to4t$。Tammann 温度约为 $0.5T_m$（$T_m$ 取反应物中较低的熔点，绝对温度），高于它时晶格扩散显著，固相反应才切实发生。",
+    "hint": "反应物必须穿过不断增厚的产物层扩散，扩散通量与厚度成反比，因此 $\\mathrm{d}x/\\mathrm{d}t\\propto1/x$。",
+    "explanation": "当产物层已形成时，反应速率受反应物穿过产物层的扩散控制。扩散通量与产物层厚度成反比，积分得 $x^2=2k_p t$，其中 $x$ 为产物层厚度，$k_p$ 为抛物线速率常数（包含扩散系数与浓度梯度等因素），$t$ 为时间。产物层越厚，扩散路径越长，反应越慢；$x$ 加倍时 $t$ 变为原来的 $2^2=4$ 倍。Tammann 温度定义为 $\\approx0.5T_m$，$T_m$ 取反应物中较低的熔点并以绝对温度计；低于该温度时晶格扩散很慢，固相反应难以实际进行，高于它时扩散显著。因此固相合成常需高温，并通过减小粒径、充分混合、球磨或前驱体法缩短扩散距离以降低温度和时间。"
+  }
+]

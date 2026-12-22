@@ -1,0 +1,257 @@
+[
+  {
+    "id": "physics/quantum-information/qubits#1",
+    "node": "physics/quantum-information/qubits",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列哪个态与 $|+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt2$ 代表同一个物理态？",
+    "options": [
+      "A. $|-\\rangle=(|0\\rangle-|1\\rangle)/\\sqrt2$",
+      "B. $-|+\\rangle$",
+      "C. $|1\\rangle$",
+      "D. $(|0\\rangle+i|1\\rangle)/\\sqrt2$"
+    ],
+    "answer": "B",
+    "hint": "整体相位不影响任何测量概率。",
+    "explanation": "$|\\psi\\rangle$ 与 $e^{i\\alpha}|\\psi\\rangle$ 的所有测量概率与干涉结果相同；取 $\\alpha=\\pi$ 得 $-|+\\rangle$。$|-\\rangle$ 是把相对相位改成 $-1$，它与 $|+\\rangle$ 正交（$X$ 测量结果不同），不是同一态；$|1\\rangle$ 也不是。相对相位（Bloch 球方位角）可观测，整体相位才不可观。"
+  },
+  {
+    "id": "physics/quantum-information/qubits#2",
+    "node": "physics/quantum-information/qubits",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单比特态 $|\\psi\\rangle=(|0\\rangle+i|1\\rangle)/\\sqrt2$。写出它的 Bloch 向量；在 $X$ 基测量得到本征值 $+1$ 的概率是多少？",
+    "options": [],
+    "answer": "Bloch 向量沿 $+\\hat y$；$P(+1)=\\tfrac12$。",
+    "hint": "该态是 $Y$ 的本征态；把 $|\\psi\\rangle$ 在 $|\\pm\\rangle$ 基下展开。",
+    "explanation": "$|\\psi\\rangle=(|0\\rangle+i|1\\rangle)/\\sqrt2$ 满足 $Y|\\psi\\rangle=+|\\psi\\rangle$，故 Bloch 向量沿 $+\\hat y$，即 $\\theta=\\pi/2,\\ \\phi=\\pi/2$。在 $X$ 基 $|\\pm\\rangle=(|0\\rangle\\pm|1\\rangle)/\\sqrt2$ 下，$|\\psi\\rangle=\\frac{1+i}{2}|+\\rangle+\\frac{1-i}{2}|-\\rangle$，故 $P(+1)=|\\frac{1+i}{2}|^2=\\frac12$，$P(-1)=\\frac12$。$Y$ 本征态在 $X$ 基测量是等概率的，因为 $X$ 与 $Y$ 反对易。"
+  },
+  {
+    "id": "physics/quantum-information/qubits#3",
+    "node": "physics/quantum-information/qubits",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用内积守恒证明：不存在一个幺正操作能把任意未知单比特态 $|\\psi\\rangle$ 与固定初态 $|0\\rangle$ 复制成 $|\\psi\\rangle|\\psi\\rangle$。并指出哪类态可以被克隆。",
+    "options": [],
+    "answer": "内积要求 $\\langle\\psi|\\phi\\rangle=\\langle\\psi|\\phi\\rangle^2$，故内积只能为 $0$ 或 $1$；只有正交态（或相同态）可被克隆。",
+    "hint": "假设 $U|\\psi\\rangle|0\\rangle=|\\psi\\rangle|\\psi\\rangle$ 对所有 $|\\psi\\rangle$ 成立，比较 $|\\psi\\rangle$ 与 $|\\phi\\rangle$ 的内积。",
+    "explanation": "设 $U|\\psi\\rangle|0\\rangle=|\\psi\\rangle|\\psi\\rangle$、$U|\\phi\\rangle|0\\rangle=|\\phi\\rangle|\\phi\\rangle$。幺正保持内积：$\\langle\\psi|\\phi\\rangle=\\langle\\psi|\\phi\\rangle\\langle\\psi|\\phi\\rangle=\\langle\\psi|\\phi\\rangle^2$。令 $x=|\\langle\\psi|\\phi\\rangle|\\in[0,1]$，则 $x=x^2$，得 $x=0$ 或 $x=1$，即两态正交或相同（差一整体相位）。因此不存在对任意未知态的通用克隆；但对一组固定正交基态（如 $|0\\rangle,|1\\rangle$）可用 CNOT 加辅助比特复制，因为此时 $\\langle0|1\\rangle=0$，条件不被违反。已知基（或已知有限正交集）的态可克隆；“未知叠加态”不可克隆。"
+  },
+  {
+    "id": "physics/quantum-information/qubits#4",
+    "node": "physics/quantum-information/qubits",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两比特 Bell 态 $|\\Psi^-\\rangle=(|01\\rangle-|10\\rangle)/\\sqrt2$。求第一比特的约化密度矩阵 $\\rho_A$、纯度 $\\operatorname{Tr}\\rho_A^2$ 与纠缠熵 $S(\\rho_A)$。",
+    "options": [],
+    "answer": "$\\rho_A=I/2$，$\\operatorname{Tr}\\rho_A^2=1/2$，$S=1$ bit。",
+    "hint": "$\\rho_A=\\operatorname{Tr}_B|\\Psi^-\\rangle\\langle\\Psi^-|$；求 $\\rho_A$ 的两个特征值。",
+    "explanation": "$\\rho_A=\\operatorname{Tr}_B|\\Psi^-\\rangle\\langle\\Psi^-|=\\frac12(|0\\rangle\\langle0|+|1\\rangle\\langle1|)=I/2$，故 $\\operatorname{Tr}\\rho_A^2=\\frac12$，$S(\\rho_A)=-\\sum_i\\lambda_i\\log_2\\lambda_i=-\\frac12\\log_2\\frac12-\\frac12\\log_2\\frac12=1$ bit。尽管全局 $|\\Psi^-\\rangle$ 是纯态（$S_{AB}=0$），其约化态是最大混合的；这体现了纠缠，局域观察者无法用纯态描述自己的子系统。"
+  },
+  {
+    "id": "physics/quantum-information/qubits#5",
+    "node": "physics/quantum-information/qubits",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么纠缠不能用来超光速传递信号？请用 Bell 态的约化密度矩阵与局域测量说明。再解释为什么“密度矩阵是混合的”不一定意味着我们单纯不知道真实状态。",
+    "options": [],
+    "answer": "局域约化态在另一方做局域操作时不变，边缘测量统计不变（无信号）；混合约化态可以来自全局纯态与环境的纠缠，而非单纯经典无知。",
+    "hint": "无信号条件：Bob 的边缘分布不随 Alice 的局域操作改变；全局纯态的约化态可为混合。",
+    "explanation": "例如 $|\\Phi^+\\rangle$ 有 $\\rho_A=\\rho_B=I/2$。Alice 对自己的比特做任何局域幺正或测量，都不会改变 Bob 的约化密度矩阵（仍为 $I/2$），Bob 在任何基下的结果概率与 Alice 操作前相同；只有 Alice 通过经典信道把测量基与结果告知 Bob 后，双方才能比较、看到关联。所以纠缠不违反无信号（no-signalling）条件，量子隐形传态还需两位经典通信。混合性有两类来源：系综制备的经典无知，以及全局纯态与环境的纠缠；后者的 $\\rho_A$ 即使全局纯态已知仍为混合，而且同一密度矩阵有多种系综分解，因此不能把混合度等同于“不知道真实纯态”。"
+  },
+  {
+    "id": "physics/quantum-information/gates#1",
+    "node": "physics/quantum-information/gates",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列哪组门可以构成通用量子门集（允许以任意有限精度逼近任意幺正变换）？",
+    "options": [
+      "A. $\\{X,Z,\\mathrm{CNOT}\\}$",
+      "B. $\\{H,T,\\mathrm{CNOT}\\}$",
+      "C. $\\{H,S,\\mathrm{CNOT}\\}$",
+      "D. 仅 $\\{\\mathrm{CNOT}\\}$"
+    ],
+    "answer": "B",
+    "hint": "Clifford 门单独不通用；需要非 Clifford 门如 $T$。",
+    "explanation": "$\\{H,T,\\mathrm{CNOT}\\}$ 是 Clifford+$T$ 通用门集：$H$、$S$、CNOT 等生成 Clifford 群，$T$ 提供非 Clifford 资源，能以有限精度逼近任意幺正。A 的 $X,Z$ 与 CNOT 只生成 Clifford 群；C 的 $H,S,\\mathrm{CNOT}$ 也生成 Clifford 群，可在稳定子形式下经典高效模拟；D 的 CNOT 只有受控非，无法产生叠加与任意单比特旋转。"
+  },
+  {
+    "id": "physics/quantum-information/gates#2",
+    "node": "physics/quantum-information/gates",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "线路：初态 $|00\\rangle$。先对第一比特施加 $H$，再施加 $\\mathrm{CNOT}_{1\\to2}$，最后对第一比特再施加 $H$。测量两个比特。求 $P(00)$、$P(q_1=0)$ 与 $P(q_2=0)$。",
+    "options": [],
+    "answer": "$P(00)=1/4$，$P(q_1=0)=1/2$，$P(q_2=0)=1/2$。",
+    "hint": "中间态是 Bell 态；最后一步 $H$ 把 $|+\\rangle|0\\rangle$ 与 $|-\\rangle|1\\rangle$ 重新组合。",
+    "explanation": "初态 $H_1|00\\rangle=(|00\\rangle+|10\\rangle)/\\sqrt2$；CNOT 得 $(|00\\rangle+|11\\rangle)/\\sqrt2$；再对第一比特施加 $H$：$H|0\\rangle=|+\\rangle$、$H|1\\rangle=|-\\rangle$，故 $|\\psi_{\\rm f}\\rangle=\\frac12(|00\\rangle+|01\\rangle+|10\\rangle-|11\\rangle)$。$P(00)=|1/2|^2=1/4$；$q_1=0$ 对应 $|00\\rangle,|01\\rangle$，概率 $1/4+1/4=1/2$；$q_2=0$ 对应 $|00\\rangle,|10\\rangle$，概率也为 $1/4+1/4=1/2$。$|11\\rangle$ 上的负号体现干涉，两个比特的边缘概率却仍均匀。"
+  },
+  {
+    "id": "physics/quantum-information/gates#3",
+    "node": "physics/quantum-information/gates",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明 $\\mathrm{CNOT}_{1\\to2}\\mathrm{CNOT}_{2\\to1}\\mathrm{CNOT}_{1\\to2}=\\mathrm{SWAP}$（按从右到左的作用顺序；在计算基上验证即可），其中 SWAP 交换两个比特。",
+    "options": [],
+    "answer": "对 $|a,b\\rangle$ 依次作用，得到 $|b,a\\rangle$，故三 CNOT 等于 SWAP。",
+    "hint": "从 $|a,b\\rangle$ 出发，按“先右后左”依次计算。",
+    "explanation": "按时间顺序施加右端的 $\\mathrm{CNOT}_{1\\to2}$、中间的 $\\mathrm{CNOT}_{2\\to1}$、左端的 $\\mathrm{CNOT}_{1\\to2}$：$|a,b\\rangle\\to|a,a\\oplus b\\rangle\\to|a\\oplus(a\\oplus b),a\\oplus b\\rangle=|b,a\\oplus b\\rangle\\to|b,b\\oplus(a\\oplus b)\\rangle=|b,a\\rangle$。对四个计算基态都是交换，由线性性推广到任意叠加态，故三 CNOT 实现 SWAP。注意 CNOT 的方向与次序不可随意交换。"
+  },
+  {
+    "id": "physics/quantum-information/gates#4",
+    "node": "physics/quantum-information/gates",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "为什么 Clifford 门（如 $H,S,\\mathrm{CNOT}$）单独不能实现通用量子计算？",
+    "options": [
+      "A. 它们不能作用于多个比特。",
+      "B. 它们把 Pauli 群映到 Pauli 群；稳定子态只需多项式量经典信息描述，任意 Clifford 线路可被经典高效模拟。",
+      "C. 它们的矩阵元素都是实数，无法产生复振幅。",
+      "D. Clifford 门不对应任何物理操作。"
+    ],
+    "answer": "B",
+    "hint": "稳定子形式：Clifford 共轭把 Pauli 变为 Pauli；稳定子由 $n$ 个对易的 Pauli 生成元描述。",
+    "explanation": "Clifford 群定义为使 Pauli 群不变的幺正群。稳定子态由 $n$ 个对易 Pauli 生成元指定，每个生成元是 $n$ 比特 Pauli 串，总经典描述长度 $O(n^2)$；$H,S,\\mathrm{CNOT}$ 对生成元的更新（共轭）以及测量都可在多项式时间完成，因此 Clifford 线路可被经典模拟，不能提供通用量子优势。$S=\\mathrm{diag}(1,i)$ 是复矩阵，C 错误；$H,S$ 可作用于单比特，CNOT 作用于多比特，A 错误。加入 $T$ 后，例如 $TXT^\\dagger=(X+Y)/\\sqrt2$ 不再是 Pauli，稳定子参数化失效，才获得通用性。"
+  },
+  {
+    "id": "physics/quantum-information/gates#5",
+    "node": "physics/quantum-information/gates",
+    "difficulty": 4,
+    "type": "short",
+    "question": "整体相位对单个量子比特不可观测，但为什么 $T$ 门与 Clifford 门并不等价？受控操作如何让相位变得可观测？",
+    "options": [],
+    "answer": "$T$ 不是 Clifford 门（$TXT^\\dagger=(X+Y)/\\sqrt2\\notin$ Pauli）；受控-$T$ 把控制比特两分支的相对相位变成可干涉的相位，再经 $H$ 转为布居概率。",
+    "hint": "受控 $U$：控制比特处于 $|+\\rangle$ 时，相对相位成为可干涉测量的相位；判断是否 Clifford 可看共轭是否把 Pauli 映回 Pauli。",
+    "explanation": "$T$ 门中的整体相位不能通过单比特测量观察，但 $T$ 不是 Clifford 门：$TXT^\\dagger=(X+Y)/\\sqrt2$ 不是 Pauli 算符（而 $SXS^\\dagger=Y$ 是 Pauli）。受控-$T$ 把控制比特 $|0\\rangle$ 与 $|1\\rangle$ 分支之间的相对相位变成可观测的干涉：例如把受控-$T$ 作用于控制比特 $|+\\rangle$ 与目标比特 $|1\\rangle$，再对控制比特施加 $H$，控制比特处于 $|0\\rangle$ 的概率为 $\\cos^2(\\pi/8)\\approx0.85$；若把 $T$ 换成 $S$（相位 $\\pi/2$），该概率变成 $\\cos^2(\\pi/4)=1/2$。可见受控操作把相对相位转化为可测量的布居差。受控-$S$ 仍是 Clifford 门，受控-$T$ 是非 Clifford 资源，也是容错通用计算中 magic state 的来源。"
+  },
+  {
+    "id": "physics/quantum-information/algorithms#1",
+    "node": "physics/quantum-information/algorithms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Deutsch–Jozsa 算法（$f:\\{0,1\\}^n\\to\\{0,1\\}$ 承诺为常数或平衡），下列说法正确的是：",
+    "options": [
+      "A. 量子算法用 1 次查询，对平衡函数测量到全零输出的概率为 0（理想无噪声）。",
+      "B. 量子算法需要 $2^{n-1}+1$ 次查询。",
+      "C. 算法输出所有 $f(x)$ 的值。",
+      "D. 它证明 $\\mathrm{BQP}$ 包含 $\\mathrm{NP}$。"
+    ],
+    "answer": "A",
+    "hint": "相位回踢后，对 $|0^n\\rangle$ 的振幅是 $\\frac1{2^n}\\sum_x(-1)^{f(x)}$。",
+    "explanation": "用相位回踢，$|x\\rangle|-\\rangle\\mapsto(-1)^{f(x)}|x\\rangle|-\\rangle$；再对输入寄存器施加 $H^{\\otimes n}$，$|0^n\\rangle$ 的振幅为 $\\frac1{2^n}\\sum_x(-1)^{f(x)}$。常数函数给出 $\\pm1$，测量必为全零；平衡函数给出 $0$，测量必非全零。故只需 1 次量子查询（经典确定性最坏情形要 $2^{n-1}+1$ 次）。算法只输出“常数还是平衡”一位信息，不输出所有函数值；这是查询复杂度分离，不是 $\\mathrm{NP}\\subseteq\\mathrm{BQP}$ 的证明。"
+  },
+  {
+    "id": "physics/quantum-information/algorithms#2",
+    "node": "physics/quantum-information/algorithms",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用 Grover 算法在 $N=10^6$ 个无序元素中搜索唯一标记元素。按 $k\\approx\\frac\\pi4\\sqrt N$ 估算最优轮数，并给出相对经典线性搜索的加速倍率。",
+    "options": [],
+    "answer": "$k\\approx785$ 轮；经典平均查询数约 $5\\times10^5$，加速约 $6\\times10^2$ 倍（量级 $\\sqrt N$）。",
+    "hint": "$\\sqrt{10^6}=1000$，$\\pi/4\\approx0.785$。",
+    "explanation": "$k\\approx(\\pi/4)\\sqrt{10^6}=0.785\\times1000\\approx785$ 轮。每轮含一次 oracle 查询与一次扩散；经典平均查询数 $N/2=5\\times10^5$（最坏 $N$），加速约 $5\\times10^5/785\\approx6.4\\times10^2$，量级为 $\\sqrt N=1000$。Grover 是平方根加速，不是指数加速；在 oracle 模型下 $\\Omega(\\sqrt N)$ 查询下界是紧的。"
+  },
+  {
+    "id": "physics/quantum-information/algorithms#3",
+    "node": "physics/quantum-information/algorithms",
+    "difficulty": 4,
+    "type": "short",
+    "question": "描述量子相位估计（QPE）的基本线路与输出：输入什么、做什么、测量得到什么？为什么需要 $m$ 个辅助比特与逆 QFT？",
+    "options": [],
+    "answer": "输入 $U$ 的本征态 $|\\psi\\rangle$（$U|\\psi\\rangle=e^{2\\pi i\\phi}|\\psi\\rangle$）与 $m$ 个 $|0\\rangle$ 辅助比特；施加 $H^{\\otimes m}$、受控-$U^{2^j}$、逆 QFT；测量辅助比特得到 $\\phi$ 的 $m$ 位近似。",
+    "hint": "线路核心：$\\frac1{\\sqrt{2^m}}\\sum_{j=0}^{2^m-1}e^{2\\pi i\\phi j}|j\\rangle$，逆 QFT 把它转为相位峰。",
+    "explanation": "制备 $|0\\rangle^{\\otimes m}|\\psi\\rangle$，对辅助比特施加 $H^{\\otimes m}$，然后施加受控-$U^{2^j}$（$j=0,1,\\ldots,m-1$）。若 $U|\\psi\\rangle=e^{2\\pi i\\phi}|\\psi\\rangle$，辅助寄存器变为 $\\frac1{\\sqrt{2^m}}\\sum_{j=0}^{2^m-1}e^{2\\pi i\\phi j}|j\\rangle$；对其施加逆 QFT，相位梯度被“聚焦”为局域在 $\\phi$ 附近的 $m$ 位二进制值，测量得到 $\\tilde\\phi$。$m$ 个辅助比特给出 $m$ 位相位精度；逆 QFT 是把相位差转成位置（可测结果）的关键，若 $\\phi$ 不是 $m$ 位二进制数，测量仍以较高概率给出近似值，可通过增加比特数或重复提高成功概率。QPE 是 Shor 求阶与量子模拟的子程序。"
+  },
+  {
+    "id": "physics/quantum-information/algorithms#4",
+    "node": "physics/quantum-information/algorithms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Shor 算法中取 $a=2,N=21$。先求 $a$ 模 $N$ 的阶 $r$，再用 $r$ 求 $21$ 的非平凡因子（并验证 $a^r\\equiv1\\pmod{21}$）。",
+    "options": [],
+    "answer": "$r=6$；$2^{r/2}=8$，$\\gcd(8-1,21)=7$、$\\gcd(8+1,21)=3$，故 $21=3\\times7$。",
+    "hint": "若 $r$ 为偶数且 $a^{r/2}\\not\\equiv-1\\pmod N$，则 $\\gcd(a^{r/2}\\pm1,N)$ 给出因子。",
+    "explanation": "$2^1=2$，$2^2=4$，$2^3=8$，$2^4=16$，$2^5=32\\equiv11$，$2^6=64\\equiv1\\pmod{21}$，故 $r=6$，且 $2^6=64\\equiv1\\pmod{21}$。$r$ 为偶数，$2^{r/2}=2^3=8\\not\\equiv-1\\equiv20\\pmod{21}$。于是 $\\gcd(8-1,21)=\\gcd(7,21)=7$，$\\gcd(8+1,21)=\\gcd(9,21)=3$，得 $21=3\\times7$。若 $r$ 为奇数或 $a^{r/2}\\equiv-1\\pmod N$，这次尝试失败，需换 $a$ 重试；算法用 QPE 求 $r$，再以经典连分数与 gcd 完成分解。"
+  },
+  {
+    "id": "physics/quantum-information/algorithms#5",
+    "node": "physics/quantum-information/algorithms",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "下列关于量子算法能力与限制的说法，正确的是：",
+    "options": [
+      "A. Grover 搜索给出平方根加速，并在无序 oracle 模型中达到 $\\Omega(\\sqrt N)$ 的查询下界。",
+      "B. 因为量子并行，Shor 算法能在一个时钟周期内分解任意大整数。",
+      "C. $\\mathrm{BQP}=\\mathrm{NP}$ 已被证明，所以量子计算机能在多项式时间解 NP 完全问题。",
+      "D. HHL 算法对任意线性方程组都给出指数加速，并能高效输出完整解向量。"
+    ],
+    "answer": "A",
+    "hint": "Grover 查询下界、Shor 的资源增长、BQP 与 NP 的已知关系、HHL 的读出限制。",
+    "explanation": "A 正确：Grover 的 $O(\\sqrt N)$ 查询在 oracle 模型中是最优的。B 错误：Shor 的复杂度关于 $\\log N$ 是多项式的，但需要大规模容错量子线路实现相干模幂与 QPE，资源随 $N$ 增长，并非“一个周期”。C 错误：$\\mathrm{BQP}$ 与 $\\mathrm{NP}$ 的关系未知，没有已知多项式解 NP 完全问题的方法。D 错误：HHL 需稀疏性、条件数控制、QRAM/态制备等条件，输出是量子态，读出全部经典分量需指数次测量，不能当作任意方程组的通用求解器。"
+  },
+  {
+    "id": "physics/quantum-information/error-correction#1",
+    "node": "physics/quantum-information/error-correction",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "尽管未知量子态不可克隆，为什么量子纠错仍然可能？",
+    "options": [
+      "A. 先测量未知态，再重新制备多份拷贝。",
+      "B. 把逻辑信息非局域地编码到多比特纠缠子空间；测量与逻辑算符对易的稳定子得到错误综合征，而不读出逻辑信息。",
+      "C. 量子比特其实可以被复制，只是需要保密。",
+      "D. 量子错误一定是经典比特翻转，直接多数表决即可。"
+    ],
+    "answer": "B",
+    "hint": "编码不是复制；稳定子测量只测错误综合征。",
+    "explanation": "编码 $|\\psi\\rangle=\\alpha|0\\rangle+\\beta|1\\rangle\\mapsto\\alpha|0_L\\rangle+\\beta|1_L\\rangle$ 是到多比特纠缠子空间的等距映射，不违反不可克隆；信息非局域分布。测量稳定子 $S_i$：它们与逻辑算符对易且码空间本征值已知，得到错误综合征，不区分 $\\alpha,\\beta$，故不坍缩逻辑态。任意单比特连续错误可按 Pauli 基展开，纠正 Pauli 错误即可纠正任意单比特错误；但必须距离足够且错误局域，不是“直接多数表决”。"
+  },
+  {
+    "id": "physics/quantum-information/error-correction#2",
+    "node": "physics/quantum-information/error-correction",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "三比特比特翻转码 $|0_L\\rangle=|000\\rangle$、$|1_L\\rangle=|111\\rangle$，稳定子 $S_1=Z_1Z_2$、$S_2=Z_2Z_3$。若第二比特发生 $X$ 错误，求 $S_1,S_2$ 的测量结果（以 $+1/-1$ 表示），并指出如何恢复。",
+    "options": [],
+    "answer": "$(S_1,S_2)=(-1,-1)$；再施加 $X_2$ 恢复。",
+    "hint": "只有包含该错误比特的稳定子会因反对易而变号。",
+    "explanation": "$X_2$ 与 $S_1=Z_1Z_2$、$S_2=Z_2Z_3$ 都反对易，因此两个稳定子本征值均从 $+1$ 变为 $-1$，综合征为 $(-1,-1)$。查表：$X_1\\to(-1,+1)$、$X_2\\to(-1,-1)$、$X_3\\to(+1,-1)$，故错误在第二比特，施加 $X_2$ 恢复。无错误为 $(+1,+1)$。该码只纠正 $X$ 错误：单比特 $Z$ 与所有 $Z_iZ_j$ 对易，测不到。"
+  },
+  {
+    "id": "physics/quantum-information/error-correction#3",
+    "node": "physics/quantum-information/error-correction",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出 Knill–Laflamme 可纠正条件 $PE_a^\\dagger E_bP=c_{ab}P$（$P$ 为码空间投影），并解释：为什么只需纠正单比特 Pauli 错误，就能纠正该比特上的任意单比特错误？",
+    "options": [],
+    "answer": "KL 条件保证错误子空间中的信息可恢复；任意单比特算符是 Pauli 算符的线性组合，条件对 Pauli 基成立则由双线性性对任意单比特错误成立。",
+    "hint": "用 Pauli 基展开任意单比特算符；KL 条件对线性组合保持成立。",
+    "explanation": "设 $P$ 为码空间投影，$\\{E_a\\}$ 为可纠正错误集。Knill–Laflamme 条件为：对所有 $a,b$，$PE_a^\\dagger E_bP=c_{ab}P$，其中 $c_{ab}$ 与编码态无关。它保证不同错误后的子空间可区分（综合征正交），且错误不泄露逻辑信息，从而存在恢复操作。任意单比特错误 $E=\\sum_{i\\in\\{I,X,Y,Z\\}}c_iE_i$ 是 Pauli 算符的线性组合；若 Pauli 集 $\\{I,X,Y,Z\\}$ 满足 KL（各错误综合征正交且不含逻辑算符），则由双线性性，展开后的任意 $E$ 也满足 KL。码距 $d$ 保证可纠正 $t=\\lfloor(d-1)/2\\rfloor$ 个任意错误；若错误涉及太多比特则 KL 失效。"
+  },
+  {
+    "id": "physics/quantum-information/error-correction#4",
+    "node": "physics/quantum-information/error-correction",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于表面码，下列说法正确的是：",
+    "options": [
+      "A. 顶点型 $X$ 稳定子与面型 $Z$ 稳定子彼此对易，因为任意重叠的顶点与面共享偶数条边；逻辑 $Z$ 是横穿晶格的 $Z$ 弦。",
+      "B. 表面码只需 $X$ 型稳定子，不需要 $Z$ 型，因为相位错误可忽略。",
+      "C. 任何单比特错误都会导致逻辑错误；增大晶格会增大逻辑错误率。",
+      "D. 表面码阈值与噪声模型无关，且不需要综合征提取电路容错。"
+    ],
+    "answer": "A",
+    "hint": "每个顶点周围边上的 $X$ 之积、每个面周围边上的 $Z$ 之积；相邻的顶点与面重叠两条边。",
+    "explanation": "表面码的 $X$ 稳定子定义在顶点周围四条边上，$Z$ 稳定子定义在面周围四条边上；相邻的顶点与面共享两条边，故 $X$ 与 $Z$ 对易；同种稳定子显然对易。逻辑 $Z$ 是连接边界的一条 $Z$ 弦，逻辑 $X$ 是与之交叉的 $X$ 弦。单比特 Pauli 错误产生缺陷对，可由解码器配对纠正；只有非平凡（跨边界）的弦错误导致逻辑错误，其概率随 $\\sim(p/p_{\\rm th})^{(d+1)/2}$ 降低（低于阈值时）。阈值依赖噪声模型、测量错误、泄漏与解码器，且多轮综合征提取本身须容错设计。"
+  },
+  {
+    "id": "physics/quantum-information/error-correction#5",
+    "node": "physics/quantum-information/error-correction",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在简化阈值递归模型中，每层逻辑错误率满足 $p_{k+1}=Cp_k^2$，取 $C=1.0\\times10^2$。若物理错误率 $p_0=1.0\\times10^{-3}$，求 $p_1$、$p_2$，并给出模型的阈值 $p_{\\rm th}$。",
+    "options": [],
+    "answer": "$p_1=1.0\\times10^{-4}$，$p_2=1.0\\times10^{-6}$，$p_{\\rm th}=1/C=1.0\\times10^{-2}$。",
+    "hint": "直接代入 $p_{k+1}=Cp_k^2$；阈值是映射的不稳定不动点，由 $p=Cp^2$ 得。",
+    "explanation": "$p_1=100\\times(10^{-3})^2=1.0\\times10^{-4}$；$p_2=100\\times(10^{-4})^2=1.0\\times10^{-6}$。阈值对应不动点 $p=Cp^2$ 的非零解 $p_{\\rm th}=1/C=1.0\\times10^{-2}$；$p<p_{\\rm th}$ 时 $p_k\\to0$，$p>p_{\\rm th}$ 时 $p_k$ 增大。该模型省略了测量错误、门错误、错误传播与组合常数，只用于说明“低于阈值时递归编码指数压低逻辑错误”的直觉；真实阈值须由具体码、容错方案与噪声模型计算。"
+  }
+]

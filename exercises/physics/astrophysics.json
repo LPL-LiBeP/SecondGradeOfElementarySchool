@@ -1,0 +1,322 @@
+[
+  {
+    "id": "physics/astrophysics/observation#1",
+    "node": "physics/astrophysics/observation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "两颗星在同一波段的星等差为 5 mag，则较亮星与较暗星的流量之比 $F_{\\rm bright}/F_{\\rm faint}$ 为：",
+    "options": ["A. 10", "B. 50", "C. 100", "D. 2.512"],
+    "answer": "C",
+    "hint": "$m_1-m_2=-2.5\\log_{10}(F_1/F_2)$；星等越小越亮。",
+    "explanation": "由星等定义，$m_{\\rm bright}-m_{\\rm faint}=-2.5\\log_{10}(F_{\\rm bright}/F_{\\rm faint})=-5$，所以 $\\log_{10}(F_{\\rm bright}/F_{\\rm faint})=2$，即流量比为 100。$2.512^5\\simeq100$ 也可快速得到同一结果。注意星等是倒向对数标度：星等数值越小，天体越亮。"
+  },
+  {
+    "id": "physics/astrophysics/observation#2",
+    "node": "physics/astrophysics/observation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两台口径均为 $D$ 的光学望远镜，相距基线 $B\\gg D$，在波长 $\\lambda$ 上组成干涉仪。关于其理想角分辨率，下列说法正确的是：",
+    "options": [
+      "A. 由单口径衍射极限 $\\theta\\simeq1.22\\lambda/D$ 决定，增大 $B$ 无效",
+      "B. 在理想条件下由最长基线设定，$\\theta\\simeq\\lambda/B$（具体系数取决于阵列和成像方式）",
+      "C. 由两架望远镜口径之和决定，$\\theta\\simeq\\lambda/(2D)$",
+      "D. 干涉仪只测总流量，不能给出角分辨率"
+    ],
+    "answer": "B",
+    "hint": "角分辨率对应干涉条纹可见度随基线下降的尺度；可见度是天空亮度分布的空间相干函数（van Cittert–Zernike 定理）的傅里叶变换。",
+    "explanation": "两架望远镜接收同一波前并在基线 $B$ 上干涉，条纹的相位和可见度携带天空亮度的角尺度信息；可分辨的最小角尺度由 $\\lambda/B$ 设定，而不是由单镜口径 $D$ 决定。这正是厘米波射电干涉能用地球尺度基线获得毫角秒分辨率的原因（例如事件视界望远镜）。$\\theta\\simeq\\lambda/B$ 是量级关系，实际点扩散函数和灵敏度取决于阵列排布与孔径合成。A、C、D 都把单口径或总流量图像误用到干涉仪上。"
+  },
+  {
+    "id": "physics/astrophysics/observation#3",
+    "node": "physics/astrophysics/observation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一颗恒星测得视星等 $V=12.0$，视差 $\\varpi=20\\,\\mathrm{mas}$，色余 $E(B-V)=0.20$。取 $R_V=3.1$，求绝对星等 $M_V$。",
+    "options": [],
+    "answer": "$M_V\\simeq7.9$",
+    "hint": "先由 $d=1/\\varpi$（pc）求距离，再用距离模数；消光 $A_V=R_VE(B-V)$，故 $M_V=V-5\\log_{10}(d/10\\,\\mathrm{pc})-A_V$。",
+    "explanation": "视差 $20\\,\\mathrm{mas}=0.020\\,\\mathrm{arcsec}$，故 $d=1/\\varpi=50\\,\\mathrm{pc}$；距离模数 $\\mu=5\\log_{10}(d/10\\,\\mathrm{pc})=5\\log_{10}5\\simeq3.49$。$A_V=R_VE(B-V)=3.1\\times0.20=0.62$。由 $m-M=\\mu+A_V$ 得 $M_V=12.0-3.49-0.62\\simeq7.9$。若漏掉消光，会把恒星误判为更亮（$M_V$ 约小 0.6 等）。"
+  },
+  {
+    "id": "physics/astrophysics/observation#4",
+    "node": "physics/astrophysics/observation",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么宇宙距离阶梯必须从几何距离（如视差）逐级校准到造父变星和 Ia 型超新星？请说明每一级的关键校准量与主要系统误差。",
+    "options": [],
+    "answer": "几何视差直接给出绝对距离尺度，用于定标近邻造父变星周光关系的零点；造父变星作为标准烛光可测到宿主星系中的 Ia 型超新星，把零点传到 Ia 型超新星；Ia 型超新星经光变形状和颜色标准化后把尺度延伸到 $z\\sim0.1$ 并约束 $H_0$。系统误差主要有视差零点与银河消光、造父变星的宿主消光及金属丰度依赖、Ia 型超新星模板与演化、样本选择偏差，以及各级相关误差的传播。",
+    "hint": "距离阶梯是绝对零点的逐级接力：视差→造父变星 P–L 关系→Ia 型超新星。不要只说“标准烛光”，要说出每一级怎样把绝对星等传下去。",
+    "explanation": "第一级：视差 $\\varpi$ 给出 $d=1/\\varpi$（pc），Gaia 的视差测量把近邻造父变星的绝对星等定标；关键系统误差是视差零点、银河系消光和样本截断（Lutz–Kelker 类偏差）。第二级：造父变星的周光关系提供内禀光度，使它能测量宿主星系的距离；但零点需要几何距离锚定，且受宿主消光、金属丰度、周光关系斜率、混叠和周期选择的影响。第三级：Ia 型超新星经过光变形状（Phillips 关系/stretch）和颜色—消光校正后标准差约 0.1 mag，可在 $z\\lesssim0.1$ 的造父变星宿主星系中校准，并延伸至高红移；系统误差来自标准化模板、尘埃、前身星演化与选择效应。各环节的零点误差会相乘式传播，这也是本地 $H_0$ 测量与 CMB/BAO 推断之间紧张关系必须认真核对系统误差的原因。"
+  },
+  {
+    "id": "physics/astrophysics/observation#5",
+    "node": "physics/astrophysics/observation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "在无消光、无红移的欧氏空间中，一个表面亮度分布给定的扩展天体其角面积 $\\Omega$ 和总流量 $F$ 都随距离变化。证明平均表面亮度 $F/\\Omega$ 与距离无关，并说明为什么这个结论不能原样用于高红移星系。",
+    "options": [],
+    "answer": "$F\\propto d^{-2}$，$\\Omega\\propto d^{-2}$，故 $F/\\Omega$ 与 $d$ 无关；高红移时必须考虑红移引起的能量与到达率变化以及固定波段的 K 校正（bolometric 表面亮度按 $(1+z)^{-4}$ 变暗）。",
+    "hint": "把面元投影面积与立体角联系起来：$\\mathrm d\\Omega=\\mathrm dA_\\perp/d^2$，而 $\\mathrm dF=I\\,\\mathrm d\\Omega$；积分后看 $F/\\Omega$。",
+    "explanation": "距离 $d$ 处，面积元 $\\mathrm dA$ 的投影 $\\mathrm dA_\\perp=\\mathrm dA\\cos\\theta$，故其对观测者张开的立体角为 $\\mathrm d\\Omega=\\mathrm dA_\\perp/d^2$，总角面积 $\\Omega\\propto d^{-2}$。无消光时面亮度（比强度）$I$ 与距离无关，每个面元的流量 $\\mathrm dF=I\\,\\mathrm d\\Omega$；积分得到 $F\\propto d^{-2}$。因此 $F/\\Omega$ 等于平均面亮度，与 $d$ 无关。日常中远处建筑张角变小但表面亮度不变（忽略空气散射）就是同一几何。但在 FLRW 宇宙中，观测到的光子能量因红移降低 $1+z$ 倍，到达率再降低 $1+z$ 倍；角直径距离和光度距离不同，固定观测波段还有波段移动的 K 校正。因此欧氏结论不能直接用于高红移星系；对全波段总表面亮度，要附加 $(1+z)^{-4}$ 的宇宙学变暗。"
+  },
+  {
+    "id": "physics/astrophysics/stellar-structure#1",
+    "node": "physics/astrophysics/stellar-structure",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "恒星内部静力学平衡方程是：",
+    "options": [
+      "A. $\\frac{\\mathrm dP}{\\mathrm dr}=-\\frac{GM_r\\rho}{r^2}$",
+      "B. $\\frac{\\mathrm dP}{\\mathrm dr}=+\\frac{GM_r\\rho}{r^2}$",
+      "C. $\\frac{\\mathrm dP}{\\mathrm dr}=-\\frac{GM_r^2}{r^2}$",
+      "D. $\\frac{\\mathrm dP}{\\mathrm dr}=-\\frac{m_pG\\rho}{r^2}$"
+    ],
+    "answer": "A",
+    "hint": "取半径 $r$ 处厚度 $\\mathrm dr$ 的薄壳，比较内外压力差与壳层自重。",
+    "explanation": "厚度 $\\mathrm dr$、截面积 $A$ 的壳层内外压力差为 $-A\\,\\mathrm dP$；其质量为 $\\mathrm dm=\\rho A\\,\\mathrm dr$，所受引力为 $-GM_r\\mathrm dm/r^2$。令二者平衡并约去 $A\\,\\mathrm dr$，得 $\\mathrm dP/\\mathrm dr=-GM_r\\rho/r^2$。压力必须向外减小以支撑内层物质，故右端为负。B 的符号反了；C 的量纲和因子不对；D 缺少 $M_r$，且 $m_p$ 不是该处总质量。"
+  },
+  {
+    "id": "physics/astrophysics/stellar-structure#2",
+    "node": "physics/astrophysics/stellar-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于恒星内部能量输运与对流，下列说法正确的是：",
+    "options": [
+      "A. 如果实际温度梯度比绝热温度梯度更陡，流体元向上绝热移动后比周围热，从而继续上升，形成对流",
+      "B. 辐射区中的温度梯度总是严格等于绝热温度梯度",
+      "C. 太阳从中心到表面全部由对流输运能量",
+      "D. 对流只能在温度随半径增加的区域发生"
+    ],
+    "answer": "A",
+    "hint": "Schwarzschild 判据：$|\\mathrm dT/\\mathrm dr|>|\\mathrm dT/\\mathrm dr|_{\\rm ad}$ 时对流不稳定；辐射区由辐射扩散维持较小的梯度。",
+    "explanation": "A 正确：把流体元向上微移并绝热展开，若环境的实际温度下降比他绝热冷却得更快，该元就比环境热、密度更低，浮力使其继续上升，发生对流不稳定性。B 错：辐射区是次绝热梯度（稳定），只有近绝热或更陡时才可能对流。C 错：太阳核心是辐射区，外包层约三成半径是对流包层；大质量和低质量恒星的内部结构也不同。D 错：太阳等主序星温度向外递减，浮力对流仍可由上冷下热的熵梯度驱动。"
+  },
+  {
+    "id": "physics/astrophysics/stellar-structure#3",
+    "node": "physics/astrophysics/stellar-structure",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一颗 $10M_\\odot$ 的主序星以 $L=10^4L_\\odot$ 发光。取电子散射不透明度 $\\kappa=0.34\\,\\mathrm{cm^2\\,g^{-1}}$，求其 Eddington 光度及 $L/L_{\\rm Edd}$。",
+    "options": [],
+    "answer": "$L_{\\rm Edd}\\simeq3.8\\times10^5L_\\odot$，$L/L_{\\rm Edd}\\simeq0.026$。",
+    "hint": "球对称辐射压梯度与引力平衡给出 $L_{\\rm Edd}=4\\pi GMc/\\kappa$；代入 $M=10M_\\odot$、$\\kappa=0.34$。",
+    "explanation": "令外向辐射力与内向引力平衡：$\\frac{\\kappa L}{4\\pi r^2c}=\\frac{GM\\rho}{r^2}$，约去 $\\rho$ 得 $L_{\\rm Edd}=4\\pi GMc/\\kappa$。代入 $M=10\\times1.989\\times10^{33}\\,\\mathrm g$、$\\kappa=0.34\\,\\mathrm{cm^2\\,g^{-1}}$ 得 $L_{\\rm Edd}\\simeq1.47\\times10^{39}\\,\\mathrm{erg\\,s^{-1}}$，除以 $L_\\odot=3.828\\times10^{33}\\,\\mathrm{erg\\,s^{-1}}$ 得 $3.8\\times10^5L_\\odot$。于是 $L/L_{\\rm Edd}=10^4/3.8\\times10^5\\simeq0.026$。它远低于 Eddington 极限；$L_{\\rm Edd}\\propto M/\\kappa$，所以大质量恒星必须靠对流等机制调节结构。"
+  },
+  {
+    "id": "physics/astrophysics/stellar-structure#4",
+    "node": "physics/astrophysics/stellar-structure",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从静力学平衡和理想单原子气体 $P=(2/3)u$（$u$ 为单位体积内能）出发，证明无转动、无磁场的恒星满足维里定理 $3\\int P\\,\\mathrm dV=-\\Omega$，并说明总能量 $E=U+\\Omega=\\Omega/2$ 怎样导致恒星的负热容。",
+    "options": [],
+    "answer": "$3\\int P\\,\\mathrm dV=-\\Omega$，$U=\\frac32\\int P\\,\\mathrm dV$，故 $E=\\Omega/2=-U$；失去能量时 $\\Omega$ 更负（收缩），$U$ 增大、温度升高。",
+    "hint": "把 $\\mathrm dP/\\mathrm dr=-GM_r\\rho/r^2$ 乘以 $4\\pi r^3$ 后从 $0$ 到 $R$ 积分并分部积分；$\\Omega=-\\int GM_r/r\\,\\mathrm dm$。",
+    "explanation": "将静力学平衡乘以 $4\\pi r^3\\mathrm dr$ 并积分。左端为 $\\int_0^R4\\pi r^3\\frac{\\mathrm dP}{\\mathrm dr}\\mathrm dr=[4\\pi r^3P]_0^R-3\\int_0^R4\\pi r^2P\\,\\mathrm dr=-3\\int P\\,\\mathrm dV$（用表面 $P=0$ 和中心 $r^3P=0$）。右端为 $-\\int_0^R\\frac{GM_r\\rho}{r^2}4\\pi r^3\\mathrm dr=-\\int\\frac{GM_r}{r}\\,\\mathrm dm=\\Omega$。故 $3\\int P\\,\\mathrm dV=-\\Omega$。对理想单原子气体 $U=\\frac32\\int P\\,\\mathrm dV$，所以 $E=U+\\Omega=-\\Omega/2+\\Omega=\\Omega/2$。因 $\\Omega<0$，恒星失去能量（$E$ 更负）时必然收缩、$\\Omega$ 更负，而 $U=-\\Omega/2$ 反而增大，即核心升温。定义热容 $C=\\mathrm dE/\\mathrm dT<0$。这解释了恒星为何能在引力收缩时升温并维持核燃烧。注意推导假设静态球对称、理想单原子气体且忽略辐射压和其他能量项。"
+  },
+  {
+    "id": "physics/astrophysics/stellar-structure#5",
+    "node": "physics/astrophysics/stellar-structure",
+    "difficulty": 5,
+    "type": "short",
+    "question": "为什么主序星在核燃烧率小幅升高时能够稳定，而低质量红巨星简并氦核的氦闪却无法靠同样的机制调节？",
+    "options": [],
+    "answer": "主序星：温度升高使核反应率增大，但非简并气体压力随之升高，核心膨胀并绝热冷却，形成稳定的负反馈（恒温器）；其负热容也使能量损失对应升温与进一步释能之间的自调节。简并氦核：压力几乎由电子简并压决定、不随 $T$ 增大，$3\\alpha$ 反应率对温度极敏感，升温不能靠膨胀降压，于是热失控形成氦闪。",
+    "hint": "比较 $P_{\\rm gas}=nkT$（非简并）与 $P_{\\rm deg}$（几乎与 $T$ 无关）的温度依赖；再看 $3\\alpha$ 反应率对温度的敏感指数。",
+    "explanation": "主序阶段的核心是理想气体（或辐射压）支撑。若核反应率短暂升高，核心温度上升、压力增大，静力学平衡要求核心膨胀；膨胀做功和绝热冷却使温度回落，同时核反应率对温度的正反馈被抑制。维里定理给出负热容，说明这一自调节并不违反能量守恒。对 $3\\alpha$ 反应，$\\varepsilon_{3\\alpha}$ 在约 $10^8\\,\\mathrm K$ 附近随温度变化极陡（有效幂指数可达约 40），因为需要克服库仑势垒且中间态 $^{8}\\mathrm{Be}$ 极不稳定。低质量恒星红巨星阶段氦核已高度简并，$P_{\\rm deg}\\propto\\rho^{5/3}$（非相对论）；温度升高几乎不增加压力，核心不能膨胀冷却，于是 $3\\alpha$ 加热失去控制，直到简并解除、核心膨胀后氦闪才终止。氦闪释放的引力能主要被外层吸收并调整结构，所以它并不是在主序阶段核燃烧率微调所依赖的那种稳定恒温器。"
+  },
+  {
+    "id": "physics/astrophysics/compact-objects#1",
+    "node": "physics/astrophysics/compact-objects",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于白矮星的支撑机制与质量—半径关系，下列说法正确的是：",
+    "options": [
+      "A. 由热辐射压支撑，质量越大半径越大",
+      "B. 由电子简并压支撑；质量越大，半径越小，存在 Chandrasekhar 极限",
+      "C. 由电子简并压支撑，但质量没有上限",
+      "D. 由核心的氢聚变长期维持，因此不冷却"
+    ],
+    "answer": "B",
+    "hint": "电子简并压对密度的依赖（非相对论 $P\\propto\\rho^{5/3}$，相对论 $P\\propto\\rho^{4/3}$）和广义相对论不稳定性共同决定质量上限。",
+    "explanation": "白矮星的热压远小于电子简并压；简并压来自泡利不相容原理，几乎不依赖温度。非相对论简并星的质量—半径关系约为 $R\\propto M^{-1/3}$，所以质量越大半径越小。随着质量增大，电子速度趋于相对论化，绝热指数从 $5/3$ 降到 $4/3$，超过约 $1.44M_\\odot$（Chandrasekhar 极限；化学组成和自转略有影响）就不能稳定，故 B 对、C 错。白矮星内部一般已停止聚变，靠残余热能冷却；A、D 错。实际上更精确的 $M$–$R$ 关系和稳定性还要考虑广义相对论效应。"
+  },
+  {
+    "id": "physics/astrophysics/compact-objects#2",
+    "node": "physics/astrophysics/compact-objects",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于脉冲星（旋转中子星）的脉冲辐射与自转减慢，下列说法正确的是：",
+    "options": [
+      "A. 脉冲来自中子星表面的热辐射，周期等于双星轨道周期",
+      "B. 脉冲来自磁极附近的相对论性粒子或辐射束，自转扫过视线形成灯塔效应；自转能损常由磁偶极辐射描述，因而观测到周期缓慢变长",
+      "C. 脉冲星是白矮星，由电子简并压支撑",
+      "D. 自转减慢完全由质量吸积引起，与磁偶极辐射无关"
+    ],
+    "answer": "B",
+    "hint": "把磁轴与自转轴错开，磁极辐射随自转扫过视线；磁偶极辐射功率随 $\\Omega^4$ 增大，带走转动能。",
+    "explanation": "脉冲星是快速旋转、强磁场的中子星。当其磁轴与自转轴不共线时，磁极附近加速的相对论性粒子产生的束状辐射随自转扫过观测者，形成周期性脉冲，这是灯塔模型，而不是双星轨道周期或热辐射。旋转磁偶极会辐射电磁能，功率随角速度四次方增长，转动能减少使 $\\dot P>0$（周期变长）；广义相对论引力波辐射对普通孤立脉冲星通常远小于磁偶极作用，双星并合才是强引力波源。脉冲星不是白矮星，后者自转周期通常为秒到分钟且磁场较弱，不会出现毫秒级稳定射电脉冲。D 错。"
+  },
+  {
+    "id": "physics/astrophysics/compact-objects#3",
+    "node": "physics/astrophysics/compact-objects",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "质量 $M=10M_\\odot$ 的无转动（Schwarzschild）黑洞的视界半径 $r_s$ 与光子球半径 $r_{\\rm ph}$ 分别是多少？",
+    "options": [],
+    "answer": "$r_s\\simeq29.5\\,\\mathrm{km}$，$r_{\\rm ph}=1.5r_s\\simeq44.3\\,\\mathrm{km}$。",
+    "hint": "$r_s=2GM/c^2$、$r_{\\rm ph}=3GM/c^2$；用 $GM_\\odot/c^2\\simeq1.48\\,\\mathrm{km}$。",
+    "explanation": "Schwarzschild 视界在 $r_s=2GM/c^2$，光子球由不稳定圆光子轨道给出，$r_{\\rm ph}=3GM/c^2=\\frac32r_s$。对 $M=10M_\\odot$，$GM/c^2=10\\times1.477\\,\\mathrm{km}\\simeq14.77\\,\\mathrm{km}$，故 $r_s\\simeq29.5\\,\\mathrm{km}$，$r_{\\rm ph}\\simeq44.3\\,\\mathrm{km}$。作为对照，从远处看 Schwarzschild 黑洞阴影的临界碰撞参数是 $b_c=3\\sqrt3GM/c^2\\simeq76.7\\,\\mathrm{km}$；它比视界大，是光线捕获截面造成的表观边界，并不是视界。"
+  },
+  {
+    "id": "physics/astrophysics/compact-objects#4",
+    "node": "physics/astrophysics/compact-objects",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对 Schwarzschild 黑洞的赤道面圆轨道，单位质量粒子的比能量为 $E=(1-2M/r)/\\sqrt{1-3M/r}$（$G=c=1$），最内稳定圆轨道在 $r_{\\rm ISCO}=6M$。证明薄吸积盘从无穷远缓慢旋进至 ISCO 最多可把约 5.7% 的静质量能转化为辐射，即 $\\eta=1-E_{\\rm ISCO}$，并解释为什么 ISCO 以内的引力能不能按同一薄盘模型释放。",
+    "options": [],
+    "answer": "$E_{\\rm ISCO}=\\sqrt{8/9}\\simeq0.943$，$\\eta=1-\\sqrt{8/9}\\simeq0.057$，即约 5.7%；ISCO 以内有效势没有稳定圆轨道，物质会快速径向掉落，不能维持标准薄盘的黏滞耗散和局域辐射。",
+    "hint": "把 $r=6M$ 代入 $E$；吸积物质从静止于无穷远（$E=1$）变为 ISCO 的束缚轨道，减少的能量即释放。再用有效势没有极小值说明 ISCO 的含义。",
+    "explanation": "代入 $r=6M$：$E_{\\rm ISCO}=\\frac{1-2/6}{\\sqrt{1-3/6}}=\\frac{2/3}{\\sqrt{1/2}}=\\sqrt{8/9}\\simeq0.9428$。粒子从无穷远静止出发 $E=1$，到达 ISCO 时比能减少 $1-E_{\\rm ISCO}\\simeq0.0572$。薄吸积盘假定物质在每个半径上近似沿稳定圆轨道，黏滞把轨道能差转化为辐射，因此效率为约 5.7%（Schwarzschild；Kerr 顺向吸积可达约 42%）。$r<6M$ 时圆轨道的有效势没有稳定极小值；物质的轨道能量随半径减小仍可降低，但会沿不稳定轨道快速向内掉落（plunge），不能准静态地把能量交给局域黏滞，所以这一部分能量不能由同一标准薄盘模型有效辐射。部分能量可能以内流物质的动能/热能或暴震等形式被带过视界，而不是全部变成远处看到的辐射。"
+  },
+  {
+    "id": "physics/astrophysics/compact-objects#5",
+    "node": "physics/astrophysics/compact-objects",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么远处观测者看到黑洞的“阴影”比 $r=2GM/c^2$ 的视界大得多？阴影边界由什么决定，为什么它不能简单理解为视界本身？",
+    "options": [],
+    "answer": "阴影是背景光被捕获后留下的暗区，其边界由临界碰撞参数 $b_c=3\\sqrt3GM/c^2\\simeq2.6r_s$（Schwarzschild）决定，对应不稳定光子球 $r=3GM/c^2$；视界是不可发光的单向膜，本身不形成可见边界，故阴影尺寸大于视界角半径。",
+    "hint": "考虑从无穷远来的光线在 Schwarzschild 势中的偏折；瞄准距离小于临界值时被捕获。用光子球半径和有效势峰求临界碰撞参数。",
+    "explanation": "在 Schwarzschild 时空中，光子的有效势在 $r=3M$ 处有极大值，对应不稳定圆光子轨道。从无穷远来的光线若碰撞参数 $b=J/E<b_c=3\\sqrt3M\\simeq5.196M$，就会越过势垒落入视界；$b=b_c$ 的光线绕光子球有限圈后飞出。因此远处观测者看到的是半径 $b_c$ 的暗区（角半径约 $b_c/D$），其边缘聚集了来自光子球附近的多重像。视界在 $r=2M$，是一个因果边界：任何东西都不能从它向外到达远处观测者；它本身不发光，因此不能被直接“看见”。阴影比面小，并不矛盾，因为阴影由光子的引力捕获截面决定，而不是由视界表面的角直径决定。自旋会使光子球和阴影变成非圆，EHT 的图像还受到吸积流辐射的影响。"
+  },
+  {
+    "id": "physics/astrophysics/galaxies#1",
+    "node": "physics/astrophysics/galaxies",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "旋涡星系外区的旋转曲线近似平坦。若可见物质主要集中在内区，且其包围质量在测量半径以外不再显著增加，则由圆轨道关系可得：",
+    "options": [
+      "A. $M(<r)\\propto r$，需要可见盘之外的额外（暗）质量",
+      "B. $M(<r)\\propto r^{-1}$，证明引力定律失效",
+      "C. $M(<r)$ 为常数，可见物质已经足够",
+      "D. $M(<r)\\propto r^2$，且完全由恒星盘决定"
+    ],
+    "answer": "A",
+    "hint": "对轴对称近似，$v_c^2(r)=GM(<r)/r$；$v_c$ 不随 $r$ 下降意味着 $M$ 仍随 $r$ 增长。",
+    "explanation": "若 $v_c(r)\\simeq v_0$ 为常数，则 $M(<r)=rv_c^2/G\\propto r$。但可见的恒星盘和气体在更外侧的贡献有限，质量不随半径增长，因此必须有延伸到盘外的暗物质晕。这是旋转曲线支持非重子暗物质的主要论据之一。B 的结论与观测不符；C 在常数 $v$ 下要求 $M\\propto r$，并非恒定；D 在平坦曲线下 $M\\propto r$，不是 $r^2$。需要注意：由旋转曲线推断的是“额外质量”，其粒子性质还需其他证据；修改引力是另一种假设，但也要面对星系团和宇宙学数据。"
+  },
+  {
+    "id": "physics/astrophysics/galaxies#2",
+    "node": "physics/astrophysics/galaxies",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用一维速度色散 $\\sigma$ 和特征半径 $R$ 估计位力化星系团的质量时，正确的量级关系是：",
+    "options": [
+      "A. $M\\propto\\sigma R/G$",
+      "B. $M\\propto\\sigma^2R/G$",
+      "C. $M\\propto\\sigma^2/(GR)$",
+      "D. $M\\propto\\sigma^2R^2/G$"
+    ],
+    "answer": "B",
+    "hint": "维里定理 $2K+W=0$；速度各向同性时 $K=\\frac32M\\sigma^2$，束缚体系的引力能尺度为 $|W|\\simeq GM^2/R$。",
+    "explanation": "对近似稳态、各向同性的星系团，动能 $K=\\frac12M\\langle v^2\\rangle=\\frac32M\\sigma^2$（这里 $\\sigma$ 是一维速度色散）。引力势能 $W\\simeq-GM^2/R$，量级因子取决于密度轮廓和边界。由 $2K+W=0$ 得 $3M\\sigma^2\\simeq GM^2/R$，因此 $M\\propto\\sigma^2R/G$（具体系数约 3，不是精确普适常数）。该关系只对位力化体系成立，并假设没有显著转动、非热支持和投影污染；并合或未弛豫系统需要更仔细处理。A、C、D 的量纲或物理图像不对。"
+  },
+  {
+    "id": "physics/astrophysics/galaxies#3",
+    "node": "physics/astrophysics/galaxies",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某旋涡星系在半径 $R=10\\,\\mathrm{kpc}$ 处的圆轨道速度为 $v_c=200\\,\\mathrm{km\\,s^{-1}}$。求该半径内的包围质量 $M(<R)$，并与 $10^{11}M_\\odot$ 比较。",
+    "options": [],
+    "answer": "$M(<R)\\simeq9.3\\times10^{10}M_\\odot$，约为 $10^{11}M_\\odot$ 的 93%。",
+    "hint": "球对称近似下 $M(<R)=Rv_c^2/G$；先统一单位，$1\\,\\mathrm{kpc}=3.086\\times10^{19}\\,\\mathrm m$。",
+    "explanation": "$v_c=200\\,\\mathrm{km\\,s^{-1}}=2.00\\times10^5\\,\\mathrm{m\\,s^{-1}}$，$R=10\\times3.086\\times10^{19}=3.086\\times10^{20}\\,\\mathrm m$。于是 $M=Rv_c^2/G=(3.086\\times10^{20})(4.00\\times10^{10})/(6.674\\times10^{-11})\\,\\mathrm{kg}=1.849\\times10^{41}\\,\\mathrm{kg}$。除以 $M_\\odot=1.989\\times10^{30}\\,\\mathrm{kg}$ 得 $9.30\\times10^{10}M_\\odot$。这个质量是动态包围质量（在球对称/旋转支撑近似下）；它包括恒星、气体和任何暗物质，单从旋转曲线不能直接区分各组分，需要测光模型或示踪物进一步分解。"
+  },
+  {
+    "id": "physics/astrophysics/galaxies#4",
+    "node": "physics/astrophysics/galaxies",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么用星系团的一维速度色散和位力定理估计质量时，必须假设或检验星系团近似处于动力学平衡？并列举冷却核、并合、子结构和投影效应对质量估计的主要影响。",
+    "options": [],
+    "answer": "维里定理 $2K+W=0$ 只适用于束缚且近似位力化的体系，一维速度色散必须代表整个引力势中的宏观运动；冷却核或气体凝聚、并合激波、外侧物质下落、子结构、速度各向异性和投影污染都会使这一关系偏离，从而系统偏置质量。需要结合 X 射线热压、引力透镜、成员星系巡天并在不同半径和示踪物间交叉检验。",
+    "hint": "写下 $K=\\frac32M\\sigma^2$ 与 $W\\simeq-GM^2/R$；这些式子隐含稳态、完全弛豫和各向同性。再想各效应对 $\\sigma$ 或对 $M(<R)$ 的污染方向。",
+    "explanation": "位力质量 $M_{\\rm vir}\\sim3\\sigma^2R/G$ 的推导用了稳态、无旋转、各向同性、无额外非热压力，并假定成员星系统统束缚在该势中。实际星系团：冷却核中的重子凝聚，使恒星质量集中在中心，但散热与反馈会改变热力学状态；正在并合的系统有激波、暗物质与星系相对运动，速度场尚未弛豫，$\\sigma$ 可能包含整体流；视线上投影的前景/背景星系和子结构会抬高或污染 $\\sigma$；速度各向异性和速度偏转也会破坏简单维里估计。X 射线静力学质量还假设气体静力学平衡且支撑以热压为主，非热压（湍流、磁场、宇宙线）会使之偏置；弱/强引力透镜不依赖平衡假设但受质量片简并、投影和选取函数影响。因此需要多探针交叉检验。"
+  },
+  {
+    "id": "physics/astrophysics/galaxies#5",
+    "node": "physics/astrophysics/galaxies",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么星系形成效率（例如 $M_\\star/M_{\\rm baryon}$）在 $M_{\\rm halo}\\sim10^{12}M_\\odot$ 附近最高，而在低质量暗物质晕和星系团级暗物质晕中都显著下降？",
+    "options": [],
+    "answer": "低质量端：超新星和恒星风反馈、再电离光致加热把气体驱出或加热，浅势阱难以留住冷气体；高质量端：维里温度高，气体被激波加热，中心冷却流又受到活动星系核（AGN）反馈的强烈加热/吹出，防止过多气体冷却成星，因此形成效率在约 $10^{12}M_\\odot$ 的晕质量附近达到峰值。",
+    "hint": "从晕势阱深度、维里温度 $T_{\\rm vir}\\propto M_{\\rm halo}^{2/3}(1+z)$、气体冷却与反馈能量注入的竞争，分别讨论低质量端和高质量端。",
+    "explanation": "低质量暗物质晕的引力势浅、维里温度低，超新星爆发和恒星风可把大量气体加热并吹出；再电离后的紫外背景也加热、蒸发低质量晕中的气体，因此冷气体的供应受限，恒星质量占比低。高质量晕势阱深、$T_{\\rm vir}$ 高，气体落入时被激波加热成热团内介质；如果没有反馈，中心会因辐射冷却产生冷却流而过度恒星化。AGN（中心超大质量黑洞）吸积释放能量加热或机械吹出气体，使团介质维持高温，从而抑制恒星形成。两种反馈在不同质量端主导，导致效率在 $M_{\\rm halo}\\approx10^{12}M_\\odot$ 附近翻折并达到峰值（对应的中心星系恒星质量约 $10^{10}$–$10^{11}M_\\odot$，但具体峰值随红移与测量定义变）。这是数值宇宙学中“星系形成效率”曲线的标准物理图像。"
+  },
+  {
+    "id": "physics/astrophysics/cosmology#1",
+    "node": "physics/astrophysics/cosmology",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项不属于经典热大爆炸模型的三大观测支柱？",
+    "options": [
+      "A. 宇宙微波背景辐射",
+      "B. 轻元素的原初丰度",
+      "C. 哈勃膨胀",
+      "D. 旋涡星系旋转曲线的平坦性"
+    ],
+    "answer": "D",
+    "hint": "经典三支柱是宇宙膨胀、CMB 和 BBN 轻元素丰度；旋转曲线检验的是星系中的质量分布，并非热大爆炸本身的直接证据。",
+    "explanation": "哈勃膨胀说明宇宙在过去更致密、更热；CMB 是约 $z\\simeq1100$ 时复合留下的近似 $2.725\\,\\mathrm K$ 黑体辐射，其谱形和各向异性支持热大爆炸；BBN 用大爆炸后若干分钟的热核反应成功解释 H、D、$^3\\mathrm{He}$、$^4\\mathrm{He}$、$^7\\mathrm{Li}$ 的丰度。旋转曲线平坦说明星系中存在大量非发光的额外质量，是暗物质证据，但并不是“大爆炸模型三大支柱”之一，故 D 错。"
+  },
+  {
+    "id": "physics/astrophysics/cosmology#2",
+    "node": "physics/astrophysics/cosmology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Ia 型超新星的距离模数—红移关系显示，在 $z\\sim0.5$ 附近它们比纯物质主导的减速模型预期更暗。这一事实意味着：",
+    "options": [
+      "A. 在给定红移处光度距离更大，需要近年加速膨胀（例如正的宇宙学常数）",
+      "B. 光度距离更小，需要减速膨胀",
+      "C. 超新星的内禀亮度与宇宙学无关，所以这一结果不构成加速膨胀的证据",
+      "D. 宇宙年龄必然为零"
+    ],
+    "answer": "A",
+    "hint": "更暗意味着距离模数 $\\mu=5\\log_{10}(D_L/\\mathrm{Mpc})+25$ 更大、给定 $z$ 的 $D_L$ 更大；在平坦 FRW 中 $D_L$ 由膨胀历史积分决定。",
+    "explanation": "标准烛光的视亮度由 $$F=\\frac{L}{4\\pi D_L^2}$$ 决定；在固定 $z$ 处测得更暗，表示 $D_L$ 比物质主导的减速模型更大（距离模数更大）。在平坦 FRW 中 $D_L=(1+z)\\chi$，$\\chi$ 是共动距离积分，更大的 $D_L$ 需要较晚时期更快的膨胀（加速），拟合通常给出 $\\Omega_\\Lambda\\sim0.7$。这里的结论依赖 Ia 型超新星被光变形状和颜色标准化、且零点经过距离阶梯校准；若标准化不完善会产生系统误差。C 错在忽视标准化；B 与观测方向相反；D 与超新星光度无关。"
+  },
+  {
+    "id": "physics/astrophysics/cosmology#3",
+    "node": "physics/astrophysics/cosmology",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "取 $H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$，求当前临界密度 $\\rho_c$，并估算若全部由氢原子组成，这相当于每立方米多少个原子。",
+    "options": [],
+    "answer": "$\\rho_c\\simeq9.2\\times10^{-27}\\,\\mathrm{kg\\,m^{-3}}=9.2\\times10^{-30}\\,\\mathrm{g\\,cm^{-3}}$，约每立方米 5.5 个氢原子质量。",
+    "hint": "$\\rho_c=3H_0^2/(8\\pi G)$；先换算 $H_0$ 为 $\\mathrm s^{-1}$，再用氢原子质量 $1.673\\times10^{-27}\\,\\mathrm{kg}$。",
+    "explanation": "$H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}=70\\times10^3/(3.086\\times10^{22})\\,\\mathrm s^{-1}\\simeq2.27\\times10^{-18}\\,\\mathrm s^{-1}$。$\\rho_c=3H_0^2/(8\\pi G)=3(2.27\\times10^{-18})^2/(8\\pi\\times6.674\\times10^{-11})\\,\\mathrm{kg\\,m^{-3}}\\simeq9.2\\times10^{-27}\\,\\mathrm{kg\\,m^{-3}}$。除以氢原子质量约 $1.673\\times10^{-27}\\,\\mathrm{kg}$ 得约 5.5 个原子每立方米。实际宇宙中重子只占临界密度的约 5%，所以平均重子数密度约 $0.3$ 个氢原子每立方米；其余为暗物质和暗能量。"
+  },
+  {
+    "id": "physics/astrophysics/cosmology#4",
+    "node": "physics/astrophysics/cosmology",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "考虑空间平坦、仅含非相对论物质的 Einstein–de Sitter 宇宙。由 Friedmann 方程推导 $a(t)\\propto t^{2/3}$、$t(z)=\\frac{2}{3H_0}(1+z)^{-3/2}$，并取 $H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$ 计算 $t_0$。与观测到的约 $13.8\\,\\mathrm{Gyr}$ 比较，说明为什么纯物质主导模型不够。",
+    "options": [],
+    "answer": "$a\\propto t^{2/3}$，$t(z)=\\frac{2}{3H_0}(1+z)^{-3/2}$；$H_0=70$ 时 $t_0\\simeq9.3\\,\\mathrm{Gyr}$，远短于约 $13.8\\,\\mathrm{Gyr}$，需要暗能量等加速成分（或改变模型的假设）。",
+    "hint": "由 $H^2=H_0^2a^{-3}$ 得 $\\dot a\\propto a^{-1/2}$，分离变量积分；今天 $a_0=1$ 时 $H_0=2/(3t_0)$。",
+    "explanation": "平坦物质主导时 $\\rho\\propto a^{-3}$，Friedmann 方程给出 $H^2=H_0^2a^{-3}$。取膨胀解 $\\dot a=H_0a^{-1/2}$，即 $a^{1/2}\\mathrm da=H_0\\mathrm dt$；积分得 $\\frac23a^{3/2}=H_0t$（取 $t=0$ 时 $a=0$），所以 $a\\propto t^{2/3}$。由今天 $a_0=1$ 得 $t_0=2/(3H_0)$。又 $a(t)=(t/t_0)^{2/3}=(1+z)^{-1}$，故 $t(z)=t_0(1+z)^{-3/2}$。代入 $H_0=70\\,\\mathrm{km\\,s^{-1}\\,Mpc^{-1}}$，$H_0^{-1}=13.97\\,\\mathrm{Gyr}$，$t_0=9.31\\,\\mathrm{Gyr}$。这与球状星团中最老恒星的年龄（约 12–13 Gyr）及 ΛCDM 拟合的 $13.8\\,\\mathrm{Gyr}$ 不符，说明必须引入使膨胀更快、年龄更长的成分；$\\Omega_\\Lambda\\approx0.7$ 的平坦 ΛCDM 正好给出约 $13.8\\,\\mathrm{Gyr}$。"
+  },
+  {
+    "id": "physics/astrophysics/cosmology#5",
+    "node": "physics/astrophysics/cosmology",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么宇宙学常数问题常被称为物理学中最严重的精细调节问题？请从量子场论真空能密度量纲估计与观测值比较，并说明“巧合问题”的含义。",
+    "options": [],
+    "answer": "量子场论零点能按最高能标四次方估算，取普朗克标度约 $\\rho_{\\rm vac}\\sim M_{\\rm Pl}^4$；观测暗能量密度约 $(2.3\\,\\mathrm{meV})^4$，两者相差约 $10^{120}$ 倍。若用标准模型相变能标估算也仍有巨大偏差。$\\Lambda$ 不随膨胀稀释，而物质密度 $\\propto a^{-3}$，今天二者同量级要求初始条件高度精细，这就是巧合问题。",
+    "hint": "零点能没有绝对零点：每个模式 $\\frac12\\hbar\\omega$，总和对紫外截断极其敏感；把截断取为 $M_{\\rm Pl}$ 做量纲估计。再比较当前 $\\Omega_\\Lambda$ 和 $\\Omega_m$ 随 $a$ 的不同演化。",
+    "explanation": "在量子场论中，场的每个振动模式都有 $\\frac12\\hbar\\omega$ 的零点能；真空能密度是对模式数积分的结果，量级由最高能标四次方决定。若把普朗克能标 $M_{\\rm Pl}\\simeq2.4\\times10^{18}\\,\\mathrm{GeV}$ 当作截断，$\\rho_{\\rm vac}\\sim M_{\\rm Pl}^4$；观测由宇宙加速给出的 $\\rho_\\Lambda\\sim(2.3\\times10^{-3}\\,\\mathrm{eV})^4$，比值约 $(10^{30})^4=10^{120}$。即使截断取电弱能标，也需要惊人的抵消；而引力会感受总真空能，因此不能简单“减去算符次序”。此外，$\\Lambda$ 密度恒定，物质密度按 $a^{-3}$ 稀释，只在特定时刻二者接近；我们恰生活在 $\\Omega_\\Lambda$ 开始主导的短暂宇宙学时期，这就是巧合问题。它可能与人类存在的选择效应有关，但目前没有公认的动力学解决；量子引力如何解释真空能仍是开放问题。"
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "math/riemannian-geometry/metric-connection#1",
+    "node": "math/riemannian-geometry/metric-connection",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "黎曼流形 $(M,g)$ 上的 Levi-Civita 联络由下列哪组条件唯一确定？",
+    "options": [
+      "A. 无挠且度量相容（$\\nabla g=0$）",
+      "B. 平坦且度量相容（$\\nabla g=0$）",
+      "C. 无挠且 Christoffel 符号在任意坐标下都为零",
+      "D. 定向且测地完备"
+    ],
+    "answer": "A",
+    "hint": "黎曼几何基本定理：Levi-Civita 联络的两个公理条件是“无挠”和“度量相容”。",
+    "explanation": "Levi-Civita 联络是唯一同时满足无挠（$T(X,Y)=\\nabla_XY-\\nabla_YX-[X,Y]=0$）与度量相容（$\\nabla g=0$，等价于 $Xg(Y,Z)=g(\\nabla_XY,Z)+g(Y,\\nabla_XZ)$）的仿射联络。平坦是曲率条件，不是定义联络的要求；Christoffel 符号在弯曲坐标中非零，且本身不是张量；定向与完备性都与联络的唯一确定无关。因此 A 正确。"
+  },
+  {
+    "id": "math/riemannian-geometry/metric-connection#2",
+    "node": "math/riemannian-geometry/metric-connection",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在平面极坐标中，欧氏度量写成 $g=dr^2+r^2\\,d\\theta^2$。求非零的 Christoffel 符号 $\\Gamma^r_{\\theta\\theta}$ 与 $\\Gamma^\\theta_{r\\theta}$。",
+    "options": [],
+    "answer": "$\\Gamma^r_{\\theta\\theta}=-r,\\qquad \\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=\\dfrac1r$",
+    "hint": "用 $\\Gamma^k_{ij}=\\frac12 g^{kl}(\\partial_i g_{jl}+\\partial_j g_{il}-\\partial_l g_{ij})$，注意 $g^{rr}=1$、$g^{\\theta\\theta}=r^{-2}$。",
+    "explanation": "这里 $g_{rr}=1$、$g_{\\theta\\theta}=r^2$、$g_{r\\theta}=0$，逆度量为 $g^{rr}=1$、$g^{\\theta\\theta}=r^{-2}$。取 $k=r$、$i=j=\\theta$ 得 $\\Gamma^r_{\\theta\\theta}=\\frac12 g^{rr}(-\\partial_r g_{\\theta\\theta})=-r$。取 $k=\\theta$、$i=r$、$j=\\theta$ 得 $\\Gamma^\\theta_{r\\theta}=\\frac12 g^{\\theta\\theta}\\partial_r g_{\\theta\\theta}=\\frac12 r^{-2}\\cdot 2r=\\frac1r$。其余分量中只有对称的 $\\Gamma^\\theta_{\\theta r}=\\frac1r$；例如 $\\Gamma^r_{r\\theta}=\\frac12 g^{rr}\\partial_\\theta g_{rr}=0$。"
+  },
+  {
+    "id": "math/riemannian-geometry/metric-connection#3",
+    "node": "math/riemannian-geometry/metric-connection",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在上半平面模型 $\\mathbb H^2=\\{(x,y):y>0\\}$ 上取度量 $g=y^{-2}(dx^2+dy^2)$。下列哪组非零 Christoffel 符号正确？",
+    "options": [
+      "A. $\\Gamma^x_{xy}=-\\dfrac1y,\\ \\Gamma^y_{xx}=\\dfrac1y,\\ \\Gamma^y_{yy}=-\\dfrac1y$",
+      "B. $\\Gamma^x_{xy}=\\dfrac1y,\\ \\Gamma^y_{xx}=-\\dfrac1y,\\ \\Gamma^y_{yy}=\\dfrac1y$",
+      "C. $\\Gamma^x_{xx}=\\dfrac1y,\\ \\Gamma^y_{xy}=-\\dfrac1y,\\ \\Gamma^y_{yy}=-\\dfrac1y$",
+      "D. $\\Gamma^x_{xy}=-\\dfrac1y,\\ \\Gamma^y_{xx}=-\\dfrac1y,\\ \\Gamma^y_{yy}=-\\dfrac1y$"
+    ],
+    "answer": "A",
+    "hint": "度量是共形的：$g_{ij}=e^{2u}\\delta_{ij}$，其中 $u=-\\ln y$；用共形度量的 Christoffel 公式 $\\Gamma^k_{ij}=\\delta^k_i u_j+\\delta^k_j u_i-\\delta_{ij}u^k$。",
+    "explanation": "$g_{xx}=g_{yy}=y^{-2}$，故 $u=-\\ln y$，$u_x=0$、$u_y=-1/y$。由共形度量的 Christoffel 公式得 $\\Gamma^x_{xy}=\\Gamma^x_{yx}=u_y=-\\dfrac1y$，$\\Gamma^y_{xx}=-u_y=\\dfrac1y$，$\\Gamma^y_{yy}=u_y=-\\dfrac1y$，而 $\\Gamma^y_{xy}=u_x=0$、$\\Gamma^x_{xx}=0$。因此 A 正确；B 把 $u_y$ 的符号弄反，C 的指标位置不符，D 的 $\\Gamma^y_{xx}$ 符号错误。"
+  },
+  {
+    "id": "math/riemannian-geometry/metric-connection#4",
+    "node": "math/riemannian-geometry/metric-connection",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：黎曼流形上的 Levi-Civita 联络是唯一的。",
+    "options": [],
+    "answer": "两个无挠且度量相容的联络之差 $A$ 满足 $A(X,Y)=A(Y,X)$ 与 $g(A(X,Y),Z)+g(Y,A(X,Z))=0$；循环使用这两式可得 $2g(A(X,Y),Z)=0$，故 $A=0$。",
+    "hint": "设 $\\nabla^1,\\nabla^2$ 都无挠且度量相容，令 $A(X,Y)=\\nabla^1_XY-\\nabla^2_XY$。先证明 $A$ 对称且满足 $g(A(X,Y),Z)+g(Y,A(X,Z))=0$。",
+    "explanation": "设 $\\nabla^1,\\nabla^2$ 都无挠且度量相容，令 $A(X,Y)=\\nabla^1_XY-\\nabla^2_XY$。由于 $[X,Y]$ 与联络无关，两个无挠条件相减得 $A(X,Y)-A(Y,X)=0$，即 $A(X,Y)=A(Y,X)$。把 $Xg(Y,Z)=g(\\nabla^k_XY,Z)+g(Y,\\nabla^k_XZ)$ 对 $k=1,2$ 相减，得 $g(A(X,Y),Z)+g(Y,A(X,Z))=0$。于是对任意 $X,Y,Z$ 有 $g(A(X,Y),Z)=-g(Y,A(X,Z))=-g(Y,A(Z,X))=g(X,A(Z,Y))=g(X,A(Y,Z))=-g(Z,A(Y,X))=-g(Z,A(X,Y))=-g(A(X,Y),Z)$。因此 $2g(A(X,Y),Z)=0$，由 $g$ 非退化得 $A(X,Y)=0$，即 $\\nabla^1=\\nabla^2$。Koszul 公式给出满足这两条性质的联络确实存在，故 Levi-Civita 联络存在且唯一。"
+  },
+  {
+    "id": "math/riemannian-geometry/metric-connection#5",
+    "node": "math/riemannian-geometry/metric-connection",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在上半平面模型 $g=y^{-2}(dx^2+dy^2)$ 中，计算连接 $i$ 与 $2i$ 的竖直测地线段的长度。",
+    "options": [],
+    "answer": "$\\ln 2$",
+    "hint": "竖直曲线 $x=0$ 的切向量只有 $y$ 分量，$ds=y^{-1}dy$；曲线长度与参数化无关。",
+    "explanation": "取 $\\gamma(y)=(0,y)$，其中 $1\\le y\\le2$。其速度长度为 $\\sqrt{g(\\gamma',\\gamma')}=y^{-1}$，故长度为 $\\int_1^2\\frac1y\\,dy=\\ln2$。曲线 $x=0$ 是测地线：代入测地线方程得 $y''-y'^2/y=0$，而 $y=ae^{bt}$ 满足此方程。故这段竖直曲线是连接 $i$ 与 $2i$ 的测地线；在双曲几何中它也是连接这两点的唯一最短测地线，所以其长度即两点间的黎曼距离 $\\ln2$。"
+  },
+  {
+    "id": "math/riemannian-geometry/geodesics#1",
+    "node": "math/riemannian-geometry/geodesics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在局部坐标中，Levi-Civita 联络 $\\nabla$ 下曲线 $\\gamma$ 的测地线方程是：",
+    "options": [
+      "A. $\\ddot\\gamma^k-\\Gamma^k_{ij}\\dot\\gamma^i\\dot\\gamma^j=0$",
+      "B. $\\ddot\\gamma^k+\\Gamma^k_{ij}\\dot\\gamma^i\\dot\\gamma^j=0$",
+      "C. $\\ddot\\gamma^k+\\Gamma^i_{kj}\\dot\\gamma^i\\dot\\gamma^j=0$",
+      "D. $\\ddot\\gamma^k=0$"
+    ],
+    "answer": "B",
+    "hint": "把 $\\nabla_{\\dot\\gamma}\\dot\\gamma=0$ 在坐标基下展开；Christoffel 符号的两个下指标是对称的。",
+    "explanation": "在坐标基下有 $\\nabla_{\\dot\\gamma}\\dot\\gamma=\\left(\\ddot\\gamma^k+\\Gamma^k_{ij}\\dot\\gamma^i\\dot\\gamma^j\\right)\\partial_k$，所以 B 正确。A 的符号错；C 的指标收缩位置错（$\\Gamma^i_{kj}$ 与 $\\dot\\gamma^i$ 缩并后剩下自由指标不对）；D 只在 $\\Gamma^k_{ij}=0$ 的坐标中成立，例如平坦空间的直线坐标，不能作为一般黎曼流形的测地线方程。常值曲线 $\\gamma\\equiv p$ 满足 B，因而是测地线。"
+  },
+  {
+    "id": "math/riemannian-geometry/geodesics#2",
+    "node": "math/riemannian-geometry/geodesics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在平坦欧氏平面 $\\mathbb R^2$ 中，取单位速直线测地线 $\\gamma:[0,L]$ 和沿其平行的单位法向量场 $N$。对固定端点的变分场 $V(t)=\\sin(\\pi t/L)N(t)$，计算指标形式 $I(V,V)$，并根据 $E''(0)$ 的符号判断该变分使能量增加还是减少（$E(s)$ 为变分的能量泛函）。",
+    "options": [],
+    "answer": "$I(V,V)=\\dfrac{\\pi^2}{2L}>0$；对固定端点变分 $E''(0)=I(V,V)>0$，故小扰动使能量增加。",
+    "hint": "平坦空间曲率项为零；$N$ 平行，故 $\\nabla_{\\dot\\gamma}V=(\\pi/L)\\cos(\\pi t/L)N$。",
+    "explanation": "平坦空间曲率张量为零，故 $I(V,V)=\\int_0^L|\\nabla_{\\dot\\gamma}V|^2\\,dt$。由 $\\nabla_{\\dot\\gamma}V=(\\pi/L)\\cos(\\pi t/L)N$ 得 $I(V,V)=(\\pi/L)^2\\int_0^L\\cos^2(\\pi t/L)\\,dt=(\\pi/L)^2\\cdot L/2=\\pi^2/(2L)>0$。由于 $\\gamma$ 是测地线，能量的一阶变分为零，二阶变分 $E''(0)=I(V,V)>0$，所以这条变分方向上能量在 $s=0$ 取严格局部极小、离开时增加。更一般地，在平坦欧氏空间的直线上指标形式正定，这与那里没有共轭点一致。"
+  },
+  {
+    "id": "math/riemannian-geometry/geodesics#3",
+    "node": "math/riemannian-geometry/geodesics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于最短测地线、割点与共轭点，下列说法正确的是：",
+    "options": [
+      "A. 每条测地线段都是全局最短曲线",
+      "B. 割点总是共轭点",
+      "C. 沿测地线的割点不晚于第一个共轭点；平坦环面上没有共轭点，但割迹非空",
+      "D. 在完备流形上任意两点之间的最短测地线唯一"
+    ],
+    "answer": "C",
+    "hint": "比较球面、平坦环面与圆柱面：最短性丧失与指数映射退化不是同一件事。",
+    "explanation": "测地线只保证局部最短。单位球面上长度超过 $\\pi$ 的大圆弧不再最短，故 A 错。割点有两种来源：共轭点，或存在两条等长的极小测地线连接端点，因此 B 错。沿测地线割点不晚于第一个共轭点，C 正确。平坦环面的万有覆盖是欧氏空间，没有共轭点，但从一点出发有多个方向的等长最短测地线，割迹非空；平坦圆柱面上与给定母线相对的母线也是只有割点而无共轭点的例子。D 错：单位球面上对径点之间有无数条等长最短测地线；完备且 $K\\le0$ 时还需单连通才由 Cartan–Hadamard 保证唯一。"
+  },
+  {
+    "id": "math/riemannian-geometry/geodesics#4",
+    "node": "math/riemannian-geometry/geodesics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 Gauss 引理：设 $v\\in\\mathcal D_p$、$w\\in T_pM$，则 $\\langle d(\\exp_p)_v(w),d(\\exp_p)_v(v)\\rangle=\\langle w,v\\rangle$。",
+    "options": [],
+    "answer": "取过 $0$ 的光滑曲线 $v(s)$ 使 $v(0)=v$、$v'(0)=w$，对测地变分 $H(s,t)=\\exp_p(tv(s))$ 的混合导数 $\\partial_t\\langle\\partial_sH,\\partial_tH\\rangle$ 积分，得到 $\\partial_sH(0,1)$ 与 $\\partial_tH(0,1)$ 的内积等于 $\\langle w,v\\rangle$。",
+    "hint": "记 $S=\\partial_sH$、$T=\\partial_tH$。证明 $\\partial_t\\langle S,T\\rangle=\\frac12S|T|^2$，且固定 $t$ 时 $|T|^2=|v(s)|^2$ 与 $t$ 无关。",
+    "explanation": "取过 $0$ 的光滑曲线 $v(s)$ 使 $v(0)=v$、$v'(0)=w$，并令 $H(s,t)=\\exp_p(tv(s))$，其中 $0\\le t\\le1$、$|s|$ 足够小。记 $S=\\partial_sH$、$T=\\partial_tH$。固定 $s$ 时 $t\\mapsto H(s,t)$ 是测地线，故 $\\nabla_TT=0$，且 $|T(s,t)|^2=|v(s)|^2$ 与 $t$ 无关。参数坐标向量场可交换，$[S,T]=0$，所以 $\\nabla_TS=\\nabla_ST$。于是 $\\partial_t\\langle S,T\\rangle=\\langle\\nabla_TS,T\\rangle=\\langle\\nabla_ST,T\\rangle=\\frac12S|T|^2$。在 $s=0$ 处 $S|T|^2=2\\langle v(0),v'(0)\\rangle=2\\langle v,w\\rangle$，故 $\\partial_t\\langle S,T\\rangle|_{s=0}=\\langle v,w\\rangle$ 与 $t$ 无关。对 $t$ 从 $0$ 到 $1$ 积分，注意 $S(0,0)=0$（因为 $H(s,0)=p$），得到 $\\langle S(0,1),T(0,1)\\rangle=\\langle w,v\\rangle$。而 $S(0,1)=d(\\exp_p)_v(v'(0))=d(\\exp_p)_v(w)$，$T(0,1)=d(\\exp_p)_v(v)$，这正是所证。"
+  },
+  {
+    "id": "math/riemannian-geometry/geodesics#5",
+    "node": "math/riemannian-geometry/geodesics",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "对连通黎曼流形 $(M,g)$，Hopf–Rinow 定理说明下列哪项与度量完备性等价？",
+    "options": [
+      "A. $M$ 紧致",
+      "B. 每条测地线都能延拓到 $\\mathbb R$ 上（测地完备）",
+      "C. 任意两点由唯一的最短测地线连接",
+      "D. 对某点 $p$，$\\exp_p$ 是整个 $T_pM$ 上的微分同胚"
+    ],
+    "answer": "B",
+    "hint": "Hopf–Rinow 的等价条件包括测地完备、闭有界子集紧致，以及指数映射在某点定义于整个切空间。",
+    "explanation": "Hopf–Rinow 的等价条件为：度量完备；测地完备；每个闭有界子集紧致；存在一点 $p$ 使 $\\exp_p$ 定义在整个 $T_pM$ 上（一点成立则每点成立）。因此 B 正确。紧致性推出完备，但 $\\mathbb R^n$ 完备而非紧，故 A 错。完备性只保证最短测地线存在，不保证唯一（单位球面上的对径点），故 C 错。D 中“微分同胚”过强：Hopf–Rinow 只给出 $\\exp_p$ 在全切空间上有定义；紧致球面上 $\\exp_p$ 有共轭点，平坦环面上它非单射，只有在完备、单连通且 $K\\le0$ 时（Cartan–Hadamard）才成为整体微分同胚。"
+  },
+  {
+    "id": "math/riemannian-geometry/curvature-tensor#1",
+    "node": "math/riemannian-geometry/curvature-tensor",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在本课程约定 $R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z$ 下，若 $X,Y$ 是标准正交切向量，则截面曲率 $K(X,Y)$ 等于：",
+    "options": [
+      "A. $\\langle R(X,Y)X,Y\\rangle$",
+      "B. $\\langle R(X,Y)Y,X\\rangle$",
+      "C. $\\langle R(X,X)Y,Y\\rangle$",
+      "D. $\\langle R(X,Y)Y,Y\\rangle$"
+    ],
+    "answer": "B",
+    "hint": "从定义 $K(X,Y)=\\dfrac{\\langle R(X,Y)Y,X\\rangle}{|X|^2|Y|^2-\\langle X,Y\\rangle^2}$ 出发，注意标准正交时分母为 $1$。",
+    "explanation": "按本课程约定 $R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z$，截面曲率为 $K(X,Y)=\\dfrac{\\langle R(X,Y)Y,X\\rangle}{|X|^2|Y|^2-\\langle X,Y\\rangle^2}$；当 $X,Y$ 标准正交时分母等于 $1$，故 B 正确。由反对称性 $R(X,Y)=-R(Y,X)$ 得 $\\langle R(X,Y)X,Y\\rangle=-\\langle R(X,Y)Y,X\\rangle$，所以 A 是相反数。C 中 $R(X,X)=0$，D 也由 $R(X,Y)Y$ 与 $Y$ 的内积及曲率对称性为零（$K(X,Y)$ 应为非零时可正可负）。"
+  },
+  {
+    "id": "math/riemannian-geometry/curvature-tensor#2",
+    "node": "math/riemannian-geometry/curvature-tensor",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设 $S^3$ 取半径为 $2$ 的圆形度量。求其标量曲率 $S$。",
+    "options": [],
+    "answer": "$S=\\dfrac32$",
+    "hint": "$n$ 维常截面曲率 $c$ 的空间有 $\\mathrm{Ric}=(n-1)c\\,g$、$S=n(n-1)c$；半径为 $r$ 的球面 $c=1/r^2$。",
+    "explanation": "半径为 $2$ 的三维球面截面曲率 $c=1/2^2=1/4$。于是 $\\mathrm{Ric}=(n-1)c\\,g=2\\cdot\\frac14 g=\\frac12 g$，从而 $S=\\mathrm{tr}_g\\mathrm{Ric}=3\\cdot\\frac12=\\frac32$。等价地 $S=n(n-1)c=3\\cdot2\\cdot\\frac14=\\frac32$。"
+  },
+  {
+    "id": "math/riemannian-geometry/curvature-tensor#3",
+    "node": "math/riemannian-geometry/curvature-tensor",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "满足曲率张量所有代数对称性的 $(0,4)$ 型张量，在 $n=4$ 维时构成的向量空间维数是多少？",
+    "options": [
+      "A. $10$",
+      "B. $15$",
+      "C. $20$",
+      "D. $35$"
+    ],
+    "answer": "C",
+    "hint": "用维数公式 $\\dfrac{n^2(n^2-1)}{12}$，代入 $n=4$。",
+    "explanation": "曲率张量关于前两指标反对称、关于后两指标反对称，并满足指标对交换对称及第一 Bianchi 恒等式。满足这些代数对称性的 $4$ 阶张量空间维数为 $\\dfrac{n^2(n^2-1)}{12}$，当 $n=4$ 时等于 $\\dfrac{16\\cdot15}{12}=20$，故 C 正确。注意 $n=4$ 时完整曲率张量比 Ricci 张量多出 Weyl 部分，不能仅由 $10$ 维的对称 $(0,2)$ 张量空间计数。"
+  },
+  {
+    "id": "math/riemannian-geometry/curvature-tensor#4",
+    "node": "math/riemannian-geometry/curvature-tensor",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：若黎曼流形 $(M,g)$ 的 Ricci 曲率处处为正，是否一定有截面曲率处处为正？",
+    "options": [],
+    "answer": "不一定。例如 $S^2(1)\\times S^2(1)$ 配乘积度量时 Ricci 曲率处处为正，但由两个不同因子的切向量张成的混合平面截面曲率为零。",
+    "hint": "考虑乘积流形中两个分别来自不同因子的切向量张成的平面。",
+    "explanation": "不一定。取 $M=S^2(1)\\times S^2(1)$ 配乘积度量，两个因子都是曲率 $1$ 的常曲率空间。对单位切向量 $X=(X_1,X_2)$，有 $\\mathrm{Ric}(X,X)=|X_1|^2+|X_2|^2=1>0$，故 Ricci 曲率处处正。但取 $X=(e_1,0)$、$Y=(0,e_2)$（$e_1,e_2$ 分别为两个因子的单位向量），乘积曲率的混合分量为零，故 $K(X,Y)=\\langle R(X,Y)Y,X\\rangle=0$。另一方面，若所有截面曲率都正，则由 $\\mathrm{Ric}(v,v)=\\sum_{k=1}^{n-1}K(v,e_k)$ 可知 Ricci 曲率必正。因此截面曲率正推出 Ricci 正，反之不成立。"
+  },
+  {
+    "id": "math/riemannian-geometry/curvature-tensor#5",
+    "node": "math/riemannian-geometry/curvature-tensor",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：在黎曼流形上，若 $\\nabla$ 与 $g$ 相容，则曲率张量满足 $R(X,Y,Z,W)=-R(X,Y,W,Z)$，其中 $R(X,Y,Z,W)=\\langle R(X,Y)Z,W\\rangle$。",
+    "options": [],
+    "answer": "用度量相容性展开 $\\langle\\nabla_X\\nabla_YZ,W\\rangle$ 与 $\\langle\\nabla_Y\\nabla_XZ,W\\rangle$，代入曲率定义并利用 $[X,Y]\\langle Z,W\\rangle=\\langle\\nabla_{[X,Y]}Z,W\\rangle+\\langle Z,\\nabla_{[X,Y]}W\\rangle$，化简得 $R(X,Y,Z,W)=\\langle Z,-R(X,Y)W\\rangle=-R(X,Y,W,Z)$。",
+    "hint": "反复使用 $U\\langle V,W\\rangle=\\langle\\nabla_UV,W\\rangle+\\langle V,\\nabla_UW\\rangle$；把各项都化为对 $Z,W$ 的微分与二次项，注意 ${}-R(X,Y)W$ 中包含的 $\\nabla_{[X,Y]}W$ 项。",
+    "explanation": "记 $R(X,Y,Z,W)=\\langle R(X,Y)Z,W\\rangle$。由度量相容性 $U\\langle V,W\\rangle=\\langle\\nabla_UV,W\\rangle+\\langle V,\\nabla_UW\\rangle$，对第一项展开两次得 $\\langle\\nabla_X\\nabla_YZ,W\\rangle=XY\\langle Z,W\\rangle-\\langle\\nabla_XZ,\\nabla_YW\\rangle-\\langle Z,\\nabla_X\\nabla_YW\\rangle-\\langle\\nabla_YZ,\\nabla_XW\\rangle$。同理 $\\langle\\nabla_Y\\nabla_XZ,W\\rangle=YX\\langle Z,W\\rangle-\\langle\\nabla_YZ,\\nabla_XW\\rangle-\\langle Z,\\nabla_Y\\nabla_XW\\rangle-\\langle\\nabla_XZ,\\nabla_YW\\rangle$。按定义两式相减并减去 $\\langle\\nabla_{[X,Y]}Z,W\\rangle$，四个梯度内积项恰好相消；再用 $[X,Y]\\langle Z,W\\rangle=\\langle\\nabla_{[X,Y]}Z,W\\rangle+\\langle Z,\\nabla_{[X,Y]}W\\rangle$，得 $R(X,Y,Z,W)=\\langle Z,\\nabla_Y\\nabla_XW-\\nabla_X\\nabla_YW+\\nabla_{[X,Y]}W\\rangle=\\langle Z,-R(X,Y)W\\rangle=-R(X,Y,W,Z)$。以上先在光滑向量场上计算，两边都是张量，故逐点成立。"
+  },
+  {
+    "id": "math/riemannian-geometry/jacobi-fields#1",
+    "node": "math/riemannian-geometry/jacobi-fields",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "沿测地线 $\\gamma$ 的变分场 $J$ 所满足的 Jacobi 方程是（本课程约定 $R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z$）：",
+    "options": [
+      "A. $\\nabla_{\\dot\\gamma}^2J=0$",
+      "B. $\\nabla_{\\dot\\gamma}^2J+R(J,\\dot\\gamma)\\dot\\gamma=0$",
+      "C. $\\nabla_{\\dot\\gamma}^2J-R(J,\\dot\\gamma)\\dot\\gamma=0$",
+      "D. $\\nabla_{\\dot\\gamma}J+R(J,\\dot\\gamma)\\dot\\gamma=0$"
+    ],
+    "answer": "B",
+    "hint": "Jacobi 方程是二阶线性方程；在截面曲率为正的球面上，法向 Jacobi 场应像 $\\sin(\\sqrt{c}\\,t)$ 一样振荡。",
+    "explanation": "由测地变分第二变分公式，变分场 $J$ 满足 $\\nabla_{\\dot\\gamma}^2J+R(J,\\dot\\gamma)\\dot\\gamma=0$，即 B。A 缺少曲率项，只在平坦空间成立；C 把曲率项的符号写反。D 是一阶方程，其含义不正确：在单位球面上取单位速测地线与平行单位法向量 $E$，$J(t)=\\sin t\\,E$ 满足 $\\nabla_{\\dot\\gamma}^2J=-J$ 与 $R(J,\\dot\\gamma)\\dot\\gamma=J$，从而 B 成立（$t=0,\\pi$ 时 $J=0$）。"
+  },
+  {
+    "id": "math/riemannian-geometry/jacobi-fields#2",
+    "node": "math/riemannian-geometry/jacobi-fields",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设流形的截面曲率恒为 $-4$。沿一条测地线取截面曲率对应的平行单位法向量 $E$，并取法向 Jacobi 场 $J(t)=j(t)E$，满足 $J(0)=0$、$J'(0)=E$。求 $j(t)$ 及 $|J(\\ln2)|$。",
+    "options": [],
+    "answer": "$j(t)=\\dfrac12\\sinh(2t)$，$|J(\\ln2)|=\\dfrac{15}{8}$。",
+    "hint": "写 $J=j(t)E$，因 $E$ 平行，Jacobi 方程化为 $j''-4j=0$。",
+    "explanation": "由 $J(t)=j(t)E$、$\\nabla_{\\dot\\gamma}E=0$ 得 $\\nabla_{\\dot\\gamma}^2J=j''(t)E$；又对单位切向量 $\\dot\\gamma$ 与单位法向量 $E$，$R(J,\\dot\\gamma)\\dot\\gamma=j(t)R(E,\\dot\\gamma)\\dot\\gamma=-4j(t)E$，所以 Jacobi 方程化为 $j''-4j=0$。初值 $j(0)=0$、$j'(0)=1$ 给出 $j(t)=\\frac12\\sinh(2t)=\\frac12(e^{2t}-e^{-2t})$。当 $t=\\ln2$ 时 $e^{2t}=4$、$e^{-2t}=\\frac14$，故 $j(\\ln2)=\\frac12(4-\\frac14)=\\frac{15}{8}$，于是 $|J(\\ln2)|=j(\\ln2)=\\frac{15}{8}$。该函数仅在 $t=0$ 为零，所以在正曲率球面上不同的行为是：负曲率空间中没有共轭点。"
+  },
+  {
+    "id": "math/riemannian-geometry/jacobi-fields#3",
+    "node": "math/riemannian-geometry/jacobi-fields",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于沿测地线的共轭点、割点与 Jacobi 场，下列哪项正确？",
+    "options": [
+      "A. 若测地线的两端点共轭，则该测地线段不可能是极小测地线",
+      "B. 沿一条测地线，第一个共轭点总早于割点",
+      "C. 平坦环面上没有共轭点，但存在割点",
+      "D. Jacobi 场只要在一点为零，就必为零场"
+    ],
+    "answer": "C",
+    "hint": "分别想球面上的对径点、割点的两种成因、平坦环面的万有覆盖、Jacobi 方程的二阶初值问题。",
+    "explanation": "A 错：单位球面上从南极到北极的测地线两端共轭，但对径点之间的每一条大圆弧半圆都是最短测地线（长度 $\\pi$），所以端点共轭不能排除极小性；只有共轭点作为内点时才必不极小。B 错：割点不晚于第一共轭点，等号可以在球面出现，也可以严格更早。C 对：平坦环面的万有覆盖为欧氏空间，曲率为零故 Jacobi 方程化为 $J''=0$，没有非零 Jacobi 场同时在两不同点为零；但环面上有多个方向的等长最短测地线，所以有割点。D 错：Jacobi 方程二阶，需给定 $J(0)$ 和 $J'(0)$；例如 $J(0)=0,J'(0)=w\\ne0$ 给出非零 Jacobi 场。"
+  },
+  {
+    "id": "math/riemannian-geometry/jacobi-fields#4",
+    "node": "math/riemannian-geometry/jacobi-fields",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设 $M=S^3$ 取半径为 $\\tfrac12$ 的圆形度量。沿单位速测地线 $\\gamma$，取平行单位法向量 $E$ 和法向 Jacobi 场 $J(t)=j(t)E$，满足 $J(0)=0$、$J'(0)=E$。求 $J(t)$、它的第一个正零点，以及在三维球面上沿该测地线满足 $J(0)=J(t_1)=0$ 的法向 Jacobi 场的空间维数（$t_1$ 为该正零点）。",
+    "options": [],
+    "answer": "$J(t)=\\dfrac12\\sin(2t)\\,E$，第一个正零点为 $t_1=\\dfrac{\\pi}{2}$，对应的法向 Jacobi 场空间维数为 $2$。",
+    "hint": "半径 $\\tfrac12$ 的三维球面截面曲率为 $4$，故 $j''+4j=0$；所有法向方向都同样振荡。",
+    "explanation": "半径为 $\\tfrac12$ 的三维球面常截面曲率 $c=1/(1/2)^2=4$。写 $J=jE$，由 $E$ 平行及 $R(E,\\dot\\gamma)\\dot\\gamma=4E$，Jacobi 方程化为 $j''+4j=0$；初值 $j(0)=0$、$j'(0)=1$ 给出 $j(t)=\\frac12\\sin(2t)$，所以 $J(t)=\\frac12\\sin(2t)E$。其第一个正零点是 $t_1=\\pi/2$。在 $\\gamma$ 的法空间（二维）中任取单位正交基 $E_1,E_2$，同样构造两个线性无关的解 $\\sin(2t)E_1/2$、$\\sin(2t)E_2/2$。反之任一法向 Jacobi 场由 $J(0)=0$ 及 $J'(0)\\perp\\dot\\gamma$ 决定，并在 $t_1$ 处消失当且仅当其初速度属于该二维法空间，故维数为 $2$（即该共轭点的重数）。"
+  },
+  {
+    "id": "math/riemannian-geometry/jacobi-fields#5",
+    "node": "math/riemannian-geometry/jacobi-fields",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $\\gamma(t)=\\exp_p(tv)$，$t\\in[0,1]$，并取 $w\\in T_pM$。证明 $J(t)=d(\\exp_p)_{tv}(tw)$ 是沿 $\\gamma$ 的 Jacobi 场，且 $d(\\exp_p)_v$ 奇异当且仅当存在沿 $\\gamma$ 的非零 Jacobi 场满足 $J(0)=J(1)=0$。",
+    "options": [],
+    "answer": "令 $v(s)=v+sw$、$V(s,t)=\\exp_p(tv(s))$，则 $V$ 是测地变分，$J(t)=\\partial_sV(0,t)=d(\\exp_p)_{tv}(tw)$ 是 Jacobi 场，且 $J(0)=0$、$J(1)=d(\\exp_p)_v(w)$、$J'(0)=w$。再由 Jacobi 方程初值唯一性即得所需等价。",
+    "hint": "测地变分的变分场满足 Jacobi 方程；反向利用 Jacobi 方程在给定 $J(0)$ 与 $J'(0)$ 后的唯一性。",
+    "explanation": "对充分小的 $|s|$，令 $v(s)=v+sw$、$V(s,t)=\\exp_p(tv(s))$，$t\\in[0,1]$。固定 $s$ 时 $t\\mapsto V(s,t)$ 是测地线，所以 $V$ 是测地变分，其变分场 $J(t)=\\partial_sV(0,t)$ 满足 Jacobi 方程，且 $J(t)=d(\\exp_p)_{tv}(tw)$。因为 $V(s,0)=p$，有 $J(0)=0$；又 $V(s,1)=\\exp_p(v(s))$，有 $J(1)=d(\\exp_p)_v(w)=d(\\exp_p)_{tv}(tw)|_{t=1}$。此外 $\\partial_tV(s,0)=v(s)$，故 $J'(0)=\\nabla_{\\partial_t}\\partial_sV(0,0)=\\nabla_{\\partial_s}\\partial_tV(0,0)=w$。现在若 $d(\\exp_p)_v$ 奇异，即存在 $0\\ne w\\in\\ker d(\\exp_p)_v$，则由上式得到的 $J$ 是沿 $\\gamma$ 的非零 Jacobi 场且 $J(0)=J(1)=0$。反过来，设存在非零 Jacobi 场 $J$ 满足 $J(0)=J(1)=0$。令 $w=J'(0)$，并用上式构造 $\\tilde J(t)=d(\\exp_p)_{tv}(tw)$，则 $\\tilde J$ 满足 $\\tilde J(0)=0$、$\\tilde J'(0)=w=J'(0)$。由 Jacobi 方程二阶线性初值问题的唯一性，$J=\\tilde J$，于是 $d(\\exp_p)_v(w)=\\tilde J(1)=J(1)=0$。若 $w=0$，则 $\\tilde J\\equiv0$，与 $J$ 非零矛盾，故 $w\\ne0$，$d(\\exp_p)_v$ 奇异。"
+  },
+  {
+    "id": "math/riemannian-geometry/comparison-theorems#1",
+    "node": "math/riemannian-geometry/comparison-theorems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $\\dot\\gamma$ 单位速，$J,\\tilde J$ 是沿测地线的法向 Jacobi 场，满足 $J(0)=\\tilde J(0)=0$、$|J'(0)|=|\\tilde J'(0)|$，且 $\\tilde J$ 在 $(0,L]$ 上无零点。若沿 $\\gamma$ 的截面曲率满足 $K\\le k$，由 Rauch 比较定理可得：",
+    "options": [
+      "A. $|J(t)|\\le|\\tilde J(t)|$，$0<t\\le L$",
+      "B. $|J(t)|\\ge|\\tilde J(t)|$，$0<t\\le L$",
+      "C. $|J(t)|=|\\tilde J(t)|$，$0\\le t\\le L$",
+      "D. $|J(t)|$ 与 $|\\tilde J(t)|$ 的大小无法比较"
+    ],
+    "answer": "B",
+    "hint": "直观上曲率越小，相邻测地线发散得越快，Jacobi 场的长度越大；模型空间截面曲率为 $k$ 时 $|\\tilde J(t)|=|J'(0)|s_k(t)$。",
+    "explanation": "Rauch 比较定理指出，在相同初值且模型 Jacobi 场无零点的区间内，$K\\le k$ 推出 $|J(t)|\\ge|\\tilde J(t)|$，所以 B 正确而 A 错。模型空间 $M_k$ 中满足 $\\tilde J(0)=0$、$|\\tilde J'(0)|=|J'(0)|$ 的解长度恰为 $|J'(0)|s_k(t)$，其中 $s_k(t)=\\sin(\\sqrt{k}t)/\\sqrt{k}$（$k>0$）。一般并不相等，只有在相应切平面上曲率与 $k$ 相等或特殊模型情形才可能相等，故 C 错。比较的是场长，不只是零点个数，故 D 错。"
+  },
+  {
+    "id": "math/riemannian-geometry/comparison-theorems#2",
+    "node": "math/riemannian-geometry/comparison-theorems",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设 $(M,g)$ 是完备连通的三维黎曼流形，且 $\\mathrm{Ric}\\ge 6g$。用 Bonnet–Myers 定理求 $\\operatorname{diam}(M)$ 的一个上界。",
+    "options": [],
+    "answer": "$\\operatorname{diam}(M)\\le\\dfrac{\\pi}{\\sqrt{3}}$。",
+    "hint": "Bonnet–Myers 的条件写成 $\\mathrm{Ric}\\ge(n-1)k\\,g$，此处 $n=3$，比较 $6g=(n-1)k\\,g$。",
+    "explanation": "这里 $n=3$，$\\mathrm{Ric}\\ge 6g$ 即 $\\mathrm{Ric}\\ge(n-1)k\\,g$ 中的 $(n-1)k=2k=6$，所以 $k=3>0$。Bonnet–Myers 定理给出完备连通流形 $\\operatorname{diam}(M)\\le\\pi/\\sqrt{k}=\\pi/\\sqrt{3}$。同时该定理还推出 $M$ 紧致且基本群有限。上界是锐的：半径 $1/\\sqrt3$ 的三维球面满足 $\\mathrm{Ric}=\\frac{2}{r^2}g=6g$，直径为 $\\pi r=\\pi/\\sqrt3$。"
+  },
+  {
+    "id": "math/riemannian-geometry/comparison-theorems#3",
+    "node": "math/riemannian-geometry/comparison-theorems",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列哪组条件能保证：对任意 $p\\in M$，测地指数映射 $\\exp_p:T_pM\\to M$ 是整体微分同胚，且任意两点之间有唯一的最短测地线？",
+    "options": [
+      "A. $M$ 完备且连通",
+      "B. $M$ 完备、单连通，且截面曲率 $K\\le0$",
+      "C. $M$ 紧致，且 Ricci 曲率处处为正",
+      "D. $M$ 单连通，且截面曲率 $K\\ge1$"
+    ],
+    "answer": "B",
+    "hint": "这是 Cartan–Hadamard 定理；注意“完备”“单连通”“$K\\le0$”三个条件的作用分别是保证测地线存在、排除多条最短线与共轭点。",
+    "explanation": "Cartan–Hadamard 定理指出：完备、单连通且截面曲率 $K\\le0$ 的黎曼流形，其 $\\exp_p$ 对任意 $p$ 都是整体微分同胚，任意两点由唯一的最短测地线连接，因此 B 正确。A 不足：平坦环面完备连通但有多个方向的短程测地线；球面 $S^2$ 完备连通但 $\\exp_p$ 有割迹和对径点的多值性。C 不足：$S^2$ 紧致且 Ricci 曲率为正，但对径点之间有无穷多条等长最短测地线。D 不足：$K\\ge1$ 反而会由 Bonnet–Myers（或共轭点比较）引发共轭点，例如 $S^n$ 上 $\\exp_p$ 在 $|v|\\ge\\pi$ 时退化，不可能是整体微分同胚。"
+  },
+  {
+    "id": "math/riemannian-geometry/comparison-theorems#4",
+    "node": "math/riemannian-geometry/comparison-theorems",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断并说明：若一个完备黎曼流形处处满足 $\\mathrm{Ric}>0$，是否一定能推出它紧致？",
+    "options": [],
+    "answer": "不一定。$M=\\{(x,y,z)\\in\\mathbb R^3:z=x^2+y^2\\}$ 配诱导度量时完备，且 $K=4/(1+4r^2)^2>0$（$r^2=x^2+y^2$），故 $\\mathrm{Ric}=Kg>0$，但 $M$ 无界、非紧。",
+    "hint": "Bonnet–Myers 需要 $\\mathrm{Ric}\\ge(n-1)k\\,g$ 这样一致的正常数下界；让曲率随距离趋于 $0$ 试试旋转抛物面。",
+    "explanation": "不一定。取旋转抛物面 $M=\\{(x,y,z)\\in\\mathbb R^3:z=x^2+y^2\\}$ 配诱导度量，它是 $\\mathbb R^3$ 的闭嵌入子流形，故完备且非紧。令 $r^2=x^2+y^2$，直接由旋转曲面的 Gauss 曲率公式（或主曲率 $k_1=\\frac{2}{(1+4r^2)^{3/2}}$、$k_2=\\frac{2}{(1+4r^2)^{1/2}}$）得 $K=k_1k_2=\\frac{4}{(1+4r^2)^2}>0$。在二维流形上 $\\mathrm{Ric}=Kg$，所以 $\\mathrm{Ric}$ 处处为正，但它没有统一的正下界：$r\\to\\infty$ 时 $K\\to0$。Bonnet–Myers 的条件是 $\\mathrm{Ric}\\ge(n-1)k\\,g$，其中 $k>0$ 为常数；仅有逐点正的 Ricci 曲率不足以保证紧致。"
+  },
+  {
+    "id": "math/riemannian-geometry/comparison-theorems#5",
+    "node": "math/riemannian-geometry/comparison-theorems",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $(M,g)$ 是完备连通 $n$ 维黎曼流形，且存在常数 $k>0$ 使 $\\mathrm{Ric}\\ge(n-1)k\\,g$。证明 $\\operatorname{diam}(M)\\le\\pi/\\sqrt{k}$，从而 $M$ 紧致。（可引用 Hopf–Rinow、指标形式的第二变分公式和 $\\exp$ 的基本性质。）",
+    "options": [],
+    "answer": "反设存在 $p,q$ 使 $L=d(p,q)>\\pi/\\sqrt{k}$，由 Hopf–Rinow 取单位速极小测地线 $\\gamma:[0,L]$。取沿 $\\gamma$ 平行的单位正交法标架 $E_1,\\dots,E_{n-1}$，令 $V_i(t)=\\sin(\\pi t/L)E_i(t)$。则 $V_i(0)=V_i(L)=0$，且 $\\sum_{i=1}^{n-1}I(V_i,V_i)=\\frac{L}{2}(n-1)((\\pi/L)^2-k)<0$，故某个 $I(V_i,V_i)<0$，与 $\\gamma$ 极小矛盾。所以 $L\\le\\pi/\\sqrt{k}$；完备性加有界直径由 Hopf–Rinow 给出紧致。",
+    "hint": "固定端点变分取 $\\sin(\\pi t/L)$ 截断后再沿平行法标架展开；把 $V_i$ 的指标形式对 $i$ 求和，用 $\\sum_iK(\\dot\\gamma,E_i)=\\mathrm{Ric}(\\dot\\gamma,\\dot\\gamma)$。",
+    "explanation": "反设存在 $p,q$ 使 $L=d(p,q)>\\pi/\\sqrt{k}$。由 Hopf–Rinow，存在连接 $p,q$ 的单位速极小测地线 $\\gamma:[0,L]$。取沿 $\\gamma$ 平行的单位正交法标架 $E_1,\\dots,E_{n-1}$，令 $V_i(t)=\\sin(\\pi t/L)E_i(t)$；则 $V_i(0)=V_i(L)=0$，故它是固定端点变分的容许变分场。由指标形式公式 $I(V,V)=\\int_0^L(|\\nabla_{\\dot\\gamma}V|^2-\\langle R(V,\\dot\\gamma)\\dot\\gamma,V\\rangle)\\,dt$，有 $I(V_i,V_i)=\\int_0^L\\left[(\\pi/L)^2\\cos^2(\\pi t/L)-K(\\dot\\gamma,E_i)\\sin^2(\\pi t/L)\\right]dt$。对 $i$ 求和，利用 $\\sum_{i=1}^{n-1}K(\\dot\\gamma,E_i)=\\mathrm{Ric}(\\dot\\gamma,\\dot\\gamma)\\ge(n-1)k$ 以及 $\\int_0^L\\cos^2=\\int_0^L\\sin^2=L/2$，得 $\\sum_{i=1}^{n-1}I(V_i,V_i)\\le\\frac{L}{2}(n-1)[(\\pi/L)^2-k]$。由于 $L>\\pi/\\sqrt{k}$，括号为负，故某个 $I(V_i,V_i)<0$。这些 $V_i$ 是法向固定端点变分场，其长度二阶变分 $L''(0)=I(V_i,V_i)<0$，与 $\\gamma$ 极小矛盾。因此对所有 $p,q$ 有 $d(p,q)\\le\\pi/\\sqrt{k}$，即直径上界；完备且直径有限的流形是闭有界集，由 Hopf–Rinow 的闭有界子集紧致性，$M$ 紧致。"
+  },
+  {
+    "id": "math/riemannian-geometry/homogeneous-spaces#1",
+    "node": "math/riemannian-geometry/homogeneous-spaces",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "黎曼流形 $(M,g)$ 上的对称空间（symmetric space）的标准定义是：",
+    "options": [
+      "A. 等距群在 $M$ 上可迁的黎曼流形",
+      "B. 连通且完备，并且对每一点 $p\\in M$ 存在等距 $\\sigma_p$ 使 $\\sigma_p(p)=p$ 且 $d\\sigma_p|_p=-\\operatorname{id}_{T_pM}$ 的黎曼流形",
+      "C. 截面曲率为常数的完备黎曼流形",
+      "D. 曲率张量平行（$\\nabla R=0$）的任意黎曼流形"
+    ],
+    "answer": "B",
+    "hint": "对称性的核心是每一点处存在“关于该点的中心对称”等距，它在切空间上的微分是负恒等。",
+    "explanation": "定义正是 B：连通完备的黎曼流形，若对每点 $p$ 存在固定 $p$ 的等距 $\\sigma_p$ 且其切映射为 $-\\operatorname{id}$，则称为黎曼对称空间。这样的 $\\sigma_p$ 称为中心对称，满足 $\\sigma_p(\\exp_ptv)=\\exp_p(-tv)$，且对称空间必为齐性空间。A 只是齐性空间的定义，齐性不必对称。C 给出的常曲率空间是一类对称空间，但对称空间可以不是常曲率（如 $\\mathbb C P^n$ 或 $S^2\\times S^2$），故 C 不是定义。D 是曲率平行的条件，刻画局部对称性；整体对称空间的定义还要求每点中心对称等距的存在，故不能直接作为定义。"
+  },
+  {
+    "id": "math/riemannian-geometry/homogeneous-spaces#2",
+    "node": "math/riemannian-geometry/homogeneous-spaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $G/K$ 是对称空间，$\\mathfrak g=\\mathfrak k\\oplus\\mathfrak m$ 是关于 Cartan 对合 $\\theta$ 的 Cartan 分解（$\\mathfrak k$、$\\mathfrak m$ 分别为 $+1$、$-1$ 特征空间）。下列包含关系正确的是：",
+    "options": [
+      "A. $[\\mathfrak k,\\mathfrak k]\\subset\\mathfrak k$，$[\\mathfrak k,\\mathfrak m]\\subset\\mathfrak m$，$[\\mathfrak m,\\mathfrak m]\\subset\\mathfrak k$",
+      "B. $[\\mathfrak m,\\mathfrak m]\\subset\\mathfrak m$，所以 $\\mathfrak m$ 是 $\\mathfrak g$ 的 Lie 子代数",
+      "C. $[\\mathfrak k,\\mathfrak m]\\subset\\mathfrak k$ 且 $[\\mathfrak m,\\mathfrak m]=0$",
+      "D. $[\\mathfrak g,\\mathfrak g]=\\mathfrak k$ 且 $\\mathfrak m$ 是交换理想"
+    ],
+    "answer": "A",
+    "hint": "Cartan 对合是 Lie 代数自同构；若 $X$ 的特征值为 $\\epsilon$、$Y$ 为 $\\delta$，则 $\\theta([X,Y])=[\\theta X,\\theta Y]$ 的特征值为 $\\epsilon\\delta$。",
+    "explanation": "由 $\\theta([X,Y])=[\\theta X,\\theta Y]$，若 $X\\in\\mathfrak k$（$\\theta X=X$）、$Y\\in\\mathfrak m$（$\\theta Y=-Y$），则 $\\theta[X,Y]=[X,-Y]=-[X,Y]$，故 $[\\mathfrak k,\\mathfrak m]\\subset\\mathfrak m$；同理 $\\theta[\\mathfrak m,\\mathfrak m]=[-X,-Y]=[X,Y]$，故 $[\\mathfrak m,\\mathfrak m]\\subset\\mathfrak k$。因此 A 正确，B、C 错。D 也错：$[\\mathfrak k,\\mathfrak m]\\subset\\mathfrak m$ 一般非零，故 $\\mathfrak m$ 通常不是理想；$[\\mathfrak m,\\mathfrak m]$ 也不必为零，例如球面 $S^n=SO(n+1)/SO(n)$ 中它等于 $\\mathfrak{so}(n)=\\mathfrak k$。几何上 $\\mathfrak k$ 是紧子群 $K$ 的 Lie 代数、$\\mathfrak m$ 可与 $T_{eK}(G/K)$ 等同；$\\mathfrak m$ 一般不是 Lie 子代数，这正是对称空间一般不是群流形的原因。"
+  },
+  {
+    "id": "math/riemannian-geometry/homogeneous-spaces#3",
+    "node": "math/riemannian-geometry/homogeneous-spaces",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列齐性黎曼流形中，不是黎曼对称空间的是：",
+    "options": [
+      "A. 标准圆球面 $S^3$（常曲率度量）",
+      "B. 平坦环面 $\\mathbb R^2/\\mathbb Z^2$",
+      "C. 实双曲平面 $\\mathbb H^2$",
+      "D. 将 $S^3$ 的圆度量沿 Hopf 纤维方向拉伸一个非平凡比例（比例不为 $1$）所得的 Berger 球面"
+    ],
+    "answer": "D",
+    "hint": "对称空间都有每点处的中心对称等距；检查拉伸后的 Berger 球面是否仍对每点存在这样的等距。",
+    "explanation": "A、B、C 都是对称空间：$S^3$ 是常曲率正空间，$\\mathbb H^2$ 是常曲率负空间，平坦环面是欧氏空间商，平移与 $x\\mapsto 2p-x$ 给出每点的中心对称等距（在环面上 $x\\mapsto 2p-x$ 良定义）。D 的 Berger 球面 $(S^3,g_\\lambda)$（$\\lambda\\ne1$）是齐性的：$S^3$ 上的左平移本质上是等距，故等距群可迁；但它不是对称空间。直观上非圆度量破坏了圆球面关于任意点的中心对称等距，具体的曲率计算显示这种度量的中心对称并非等距。因此齐性不推出对称性，选 D。"
+  },
+  {
+    "id": "math/riemannian-geometry/homogeneous-spaces#4",
+    "node": "math/riemannian-geometry/homogeneous-spaces",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断并说明：黎曼对称空间是否一定具有常截面曲率？",
+    "options": [],
+    "answer": "不一定。复射影空间 $\\mathbb C P^n$（$n\\ge2$，配 Fubini–Study 度量）是紧型不可约对称空间且 $\\nabla R=0$，但截面曲率不是常数：它只取在最大值与最小值的区间内，且最大值是最小值的 $4$ 倍。",
+    "hint": "对称空间只保证中心对称等距和 $\\nabla R=0$，不保证曲率对各向同性；可考虑秩大于 $1$ 的对称空间或 $\\mathbb C P^n$ 非全纯平面的截面曲率。",
+    "explanation": "不一定。$\\mathbb C P^n$ 可取为 $SU(n+1)/S(U(n)\\times U(1))$，是紧型不可约黎曼对称空间，因此曲率平行且每点有中心对称等距。当 $n\\ge2$ 时，配标准 Fubini–Study 度量，它的全纯截面曲率为正常数（常归一化为 $4$），而一般实截面曲率随平面变化，取值满足 $1\\le K\\le4$，不是常数。另一个更简单的例子是乘积 $S^2\\times S^2$：它是对称空间，但两个因子方向张成的混合平面的截面曲率为 $0$，而因子内平面曲率为 $1$。所以对称性与常曲率是两个不同的条件。"
+  },
+  {
+    "id": "math/riemannian-geometry/homogeneous-spaces#5",
+    "node": "math/riemannian-geometry/homogeneous-spaces",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $(M,g)$ 是连通黎曼对称空间。证明 $\\nabla R=0$。",
+    "options": [],
+    "answer": "对每点 $p$，取中心对称等距 $\\sigma_p$（$\\sigma_p(p)=p$、$d\\sigma_p|_p=-\\mathrm{id}$）。因为 $\\sigma_p$ 是等距，$\\sigma_p^*\\nabla=\\nabla$、$\\sigma_p^*R=R$，故 $\\sigma_p^*(\\nabla R)=\\nabla R$。但 $\\nabla R$ 是含 $5$ 个协变指标的张量，而 $\\sigma_p^*$ 在 $T_pM$ 上等于 $(-\\mathrm{id})^{\\otimes5}$ 的对偶作用，因而 $\\sigma_p^*(\\nabla R)_p=-(\\nabla R)_p$。所以 $(\\nabla R)_p=0$，由 $p$ 任意得 $\\nabla R=0$。",
+    "hint": "对每点 $p$ 使用中心对称等距 $\\sigma_p$；注意 $\\nabla R$ 是 $(0,5)$ 型张量，$d\\sigma_p=-\\mathrm{id}$ 给出因子 $(-1)^5=-1$。",
+    "explanation": "对任意 $p\\in M$，对称空间的定义给出等距 $\\sigma_p:M\\to M$ 使 $\\sigma_p(p)=p$ 且 $d\\sigma_p|_p=-\\mathrm{id}_{T_pM}$。等距保持 Levi-Civita 联络和曲率张量：$\\sigma_p^*\\nabla=\\nabla$、$\\sigma_p^*R=R$，因此也保持曲率张量的协变导数，$(\\sigma_p^*\\nabla R)_p=(\\nabla_p R)$ 在自然等同下相等。$\\nabla R$ 是 $(0,5)$ 型张量：一个指标来自求导方向，另外四个指标来自 $R$ 的四个协变槽。对任意 $v_0,\\dots,v_4\\in T_pM$，由拉回定义有 $(\\sigma_p^*\\nabla R)_p(v_0,\\dots,v_4)=(\\nabla R)_p(d\\sigma_p v_0,\\dots,d\\sigma_p v_4)=(\\nabla R)_p(-v_0,\\dots,-v_4)=(-1)^5(\\nabla R)_p(v_0,\\dots,v_4)=-(\\nabla R)_p(v_0,\\dots,v_4)$。结合保持性，$(\\nabla R)_p(v_0,\\dots,v_4)=-(\\nabla R)_p(v_0,\\dots,v_4)$，故 $(\\nabla R)_p=0$。由于 $p$ 任意，$\\nabla R\\equiv0$。注意证明只用到了每点中心对称是等距以及负恒等对 $5$ 个协变指标的作用；对称空间未必是常曲率或平坦的，本证明也不依赖截面曲率符号。"
+  }
+]

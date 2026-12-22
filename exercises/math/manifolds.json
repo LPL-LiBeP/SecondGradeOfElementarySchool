@@ -1,0 +1,257 @@
+[
+  {
+    "id": "math/manifolds/smooth-manifolds#1",
+    "node": "math/manifolds/smooth-manifolds",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对单位球面 $S^n=\\{x\\in\\mathbb R^{n+1}:|x|=1\\}$，记 $x\\in\\mathbb R^n$ 为前 $n$ 个坐标、$z$ 为最后一个坐标。用 $\\mathbb R^n$ 参数化的球极投影定义为 $u=x/(1-z)$（从北极投影，$z\\ne1$）和 $v=x/(1+z)$（从南极投影，$z\\ne-1$）。在两张图都适用的区域上，$v$ 用 $u$ 表示是什么？",
+    "options": [
+      "A. $\\displaystyle v=\\frac{u}{|u|^2}$",
+      "B. $\\displaystyle v=-\\frac{u}{|u|^2}$",
+      "C. $\\displaystyle v=\\frac{u}{1+|u|^2}$",
+      "D. $v=u$"
+    ],
+    "answer": "A",
+    "hint": "由 $x=u(1-z)$ 和 $x=v(1+z)$ 比较 $x$；也可先算 $|u|^2=(1+z)/(1-z)$。",
+    "explanation": "由 $x=u(1-z)=v(1+z)$ 得 $u(1-z)=v(1+z)$，故 $v=u\\frac{1-z}{1+z}$。又 $|u|^2=\\frac{|x|^2}{(1-z)^2}=\\frac{1-z^2}{(1-z)^2}=\\frac{1+z}{1-z}$，所以 $\\frac{1-z}{1+z}=\\frac1{|u|^2}$，从而 $v=u/|u|^2$。在 $u\\ne0$ 处这是光滑映射，其逆映射也是它自身（$u=v/|v|^2$），因此两张图给出了 $\\mathbb R^n$ 上的光滑坐标转换；这正说明球面除北极和南极外被两张欧氏空间坐标图覆盖。"
+  },
+  {
+    "id": "math/manifolds/smooth-manifolds#2",
+    "node": "math/manifolds/smooth-manifolds",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在实射影直线 $\\mathbb R\\mathbb P^1$ 上，用齐次坐标 $[x_0:x_1]$ 定义图：当 $x_0\\ne0$ 时令 $\\varphi_0([x_0:x_1])=x_1/x_0$；当 $x_1\\ne0$ 时令 $\\varphi_1([x_0:x_1])=x_0/x_1$。在重叠区域 $t=\\varphi_1([x])\\ne0$ 上，过渡映射 $\\varphi_0\\circ\\varphi_1^{-1}(t)$ 是什么？",
+    "options": [
+      "A. $\\displaystyle \\frac1t$",
+      "B. $\\displaystyle -\\frac1t$",
+      "C. $t$",
+      "D. $t^2$"
+    ],
+    "answer": "A",
+    "hint": "把 $t$ 理解为 $x_0/x_1$。由 $\\varphi_1([x])=t$，可取代表元 $[x_0:x_1]=[t:1]$，再代入 $\\varphi_0$。",
+    "explanation": "$\\varphi_1([x])=t$ 意味着 $x_0/x_1=t$，故可把该点写成 $[t:1]$（这里 $t\\ne0$）。对此代表元 $\\varphi_0([t:1])=1/t$。所以 $\\varphi_0\\circ\\varphi_1^{-1}(t)=1/t$。它在 $\\mathbb R^\\times$ 上光滑且为自身的逆，因而 $\\mathbb R\\mathbb P^1$ 是光滑流形；由两张图和这个过渡映射还可以看出 $\\mathbb R\\mathbb P^1\\cong S^1$。"
+  },
+  {
+    "id": "math/manifolds/smooth-manifolds#3",
+    "node": "math/manifolds/smooth-manifolds",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $F:M_n(\\mathbb R)\\to\\operatorname{Sym}_n(\\mathbb R)$ 为 $F(X)=X^{\\mathsf T}X-I$，其中 $\\operatorname{Sym}_n(\\mathbb R)$ 是可逆地等同于 $\\mathbb R^{n(n+1)/2}$ 的实对称矩阵空间。证明 $0$ 是 $F$ 的正则值，并计算 $O(n)=F^{-1}(0)$ 的维数。",
+    "options": [],
+    "answer": "对任意 $X\\in O(n)$ 及任意对称矩阵 $S$，取 $H=XS$ 就有 $dF_X(H)=2S$，故 $dF_X$ 满射。由正则值定理得 $\\dim O(n)=n^2-\\frac{n(n+1)}2=\\frac{n(n-1)}2$。",
+    "hint": "写出 $dF_X(H)=X^{\\mathsf T}H+H^{\\mathsf T}X$；不要忘了 $X^{\\mathsf T}X=I$。",
+    "explanation": "$F$ 是光滑映射，$M_n(\\mathbb R)$ 的维数为 $n^2$，像空间 $\\operatorname{Sym}_n(\\mathbb R)$ 的维数为 $n(n+1)/2$。在 $X\\in F^{-1}(0)=O(n)$ 处，方向导数为\n$dF_X(H)=X^{\\mathsf T}H+H^{\\mathsf T}X$。\n任取 $S\\in\\operatorname{Sym}_n(\\mathbb R)$，令 $H=XS$，由 $X^{\\mathsf T}X=I$ 得 $dF_X(H)=S+S=2S$，因此 $dF_X$ 是满射，$0$ 是正则值。由正则值定理，$O(n)$ 是维数为 $\\dim M_n-\\dim\\operatorname{Sym}_n$ 的嵌入子流形，即\n$\\dim O(n)=n^2-\\frac{n(n+1)}2=\\frac{n(n-1)}2$。\n此外 $F^{-1}(0)$ 本身是紧致的（闭且有界），所以 $O(n)$ 是紧李群。"
+  },
+  {
+    "id": "math/manifolds/smooth-manifolds#4",
+    "node": "math/manifolds/smooth-manifolds",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "解释单位分解“从属于开覆盖 $\\{U_\\alpha\\}$”和“局部有限”的含义。给定每个 $U_\\alpha$ 上的局部 Riemannian 度量 $g_\\alpha$，如何用从属于 $\\{U_\\alpha\\}$ 的单位分解构造 $M$ 上的整体 Riemannian 度量？为什么局部有限性与正性都不可缺少？",
+    "options": [],
+    "answer": "从属：$\\operatorname{supp}\\rho_\\alpha\\subset U_\\alpha$；局部有限：每点有邻域只与有限个支集相交。令 $g=\\sum_\\alpha\\rho_\\alpha g_\\alpha$：局部有限保证只有有限项，光滑；每项正定且 $\\sum\\rho_\\alpha=1$ 保证至少一项为正，故 $g$ 正定且光滑并局部等于有限凸组合。",
+    "hint": "先确认单位分解满足 $\\sum_\\alpha\\rho_\\alpha=1$、$\\rho_\\alpha\\ge0$。再分别检查对称性、双线性、光滑性和正定性。",
+    "explanation": "从属于覆盖 $\\{U_\\alpha\\}$ 指每个 $\\rho_\\alpha$ 是光滑非负函数，$\\operatorname{supp}\\rho_\\alpha\\subset U_\\alpha$；局部有限指每一点有邻域与至多有限个支集相交。由于 $M$ 是第二可数 Hausdorff 流形，局部有限的光滑单位分解对任意开覆盖存在，并满足 $\\sum_\\alpha\\rho_\\alpha=1$。在局部坐标中每个 $g_\\alpha$ 给出正定对称矩阵。定义\n$g_p(X,Y)=\\sum_\\alpha\\rho_\\alpha(p)\\,g_\\alpha(X,Y)$。\n支集外的 $\\rho_\\alpha$ 为零，所以可把该项视为零；局部有限使每个点附近和实际上只有有限项，故 $g$ 光滑且对称、双线性。正性：若 $X\\ne0$，每项 $\\rho_\\alpha g_\\alpha(X,X)\\ge0$，又因为 $\\sum_\\alpha\\rho_\\alpha(p)=1$，至少有一个 $\\rho_\\alpha(p)>0$，对应项 $>0$，故 $g(X,X)>0$。局部有限不可少，因为无穷多个正项相加可能不收敛、也不保证光滑；正性不可少，因为凸组合的权如果可负，就可能把非零方向上的正定形式抵消。"
+  },
+  {
+    "id": "math/manifolds/smooth-manifolds#5",
+    "node": "math/manifolds/smooth-manifolds",
+    "difficulty": 5,
+    "type": "short",
+    "question": "分析 $F_1(x,y)=x^2+y^2$ 的零集与 $F_2(x,y)=xy$ 的零集在原点附近的形状。它们是否为零正则值的原像？分别是否为一维光滑子流形？",
+    "options": [],
+    "answer": "$F_1^{-1}(0)=\\{(0,0)\\}$ 是一个点，不是一维流形；$dF_1=2(x,y)$ 仅在原点为零，所以 $0$ 不是正则值。$F_2^{-1}(0)=\\{xy=0\\}=\\{x=0\\}\\cup\\{y=0\\}$ 是两条交叉直线；$dF_2=(y,x)$ 也仅在原点为零，$0$ 不是正则值；去原点后局部有四个分支，而一维流形去一点只能有两个分支（或一个区间），故不是一维子流形。",
+    "hint": "先解出零集，再看梯度在零点处是否为零。不要误以为“梯度可能为零”就自动推出零点集奇异，要具体看局部拓扑。",
+    "explanation": "$F_1$ 的梯度 $(2x,2y)$ 只在原点为零，而 $F_1^{-1}(0)$ 恰是原点。单独一个点不是一维流形，所以 $0$ 不但不是正则值，该原像也不能是一维子流形；它其实是零维流形。对于 $F_2$，梯度 $(y,x)$ 在 $xy=0$ 上仅在原点消失，故 $0$ 也不是正则值。零点集是两条坐标轴之并，在原点附近由四个开象限分支组成；删去原点后有四个连通分支，而一维流形上的一点有去心邻域同胚于两个开区间之并，只有两个分支，所以交集处不可能有与 $\\mathbb R$ 同胚的坐标邻域。正则值定理是充分条件：若 $0$ 是正则值，原像自动是余维 $1$ 子流形；这里条件失效，原像也确实不是一维流形。"
+  },
+  {
+    "id": "math/manifolds/tangent-bundles#1",
+    "node": "math/manifolds/tangent-bundles",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $(U,x^1,\\dots,x^n)$ 是流形 $M$ 在 $p$ 附近的坐标卡，$D$ 是 $p$ 处的一个导子（即满足线性与 Leibniz 律的 $\\mathbb R$-线性映射），$\\partial_i|_p$ 是坐标向量场在 $p$ 处的值。下列哪个表达式恒成立？",
+    "options": [
+      "A. $D(f)=\\displaystyle\\sum_{i=1}^n D(x^i)\\,\\partial_i f(p)$",
+      "B. $D(f)=f(p)\\,D(1)$",
+      "C. $D(f)=\\displaystyle\\sum_{i=1}^n \\partial_i f(p)\\,x^i(p)$",
+      "D. $D(f)=\\displaystyle\\sum_{i=1}^n D(x^i)\\,(x^i-x^i(p))$"
+    ],
+    "answer": "A",
+    "hint": "利用 $D(1)=0$ 与在某点取值后的 Leibniz 律：若 $g(p)=h(p)=0$，则 $D(gh)=0$。把 $f$ 在 $p$ 处 Taylor 展开到一阶。",
+    "explanation": "设 $a^i=D(x^i)$。对 $f$ 在 $p$ 处展开并应用导子：$D(f)=D(f(p)+\\sum(x^i-x^i(p))\\partial_i f(p)+\\text{高阶项})$。常数项给出 $f(p)D(1)=0$；高阶项是由两个在 $p$ 处为零的函数之积生成的，由 $D(gh)=g(p)D(h)+h(p)D(g)=0$ 被消去；一次项给出 $\\sum D(x^i)\\partial_i f(p)$。因此 A 正确。B 对任意 $f$ 不可能，因为 $D(1)=0$；C、D 都不是处处等于 $D(f)$ 的表达式。这也给出切向量与速度的对应：$\\gamma'(0)$ 在坐标下系数为 $\\dot\\gamma^i(0)$。"
+  },
+  {
+    "id": "math/manifolds/tangent-bundles#2",
+    "node": "math/manifolds/tangent-bundles",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于圆周与二维球面的切丛，下列哪项正确？",
+    "options": [
+      "A. $TS^1\\cong S^1\\times\\mathbb R$ 是平凡向量丛；$TS^2$ 不是平凡向量丛",
+      "B. $TS^1$ 不是平凡向量丛；$TS^2\\cong S^2\\times\\mathbb R^2$ 是平凡向量丛",
+      "C. $TS^1$ 与 $TS^2$ 都是平凡向量丛",
+      "D. $TS^1$ 与 $TS^2$ 都不是平凡向量丛"
+    ],
+    "answer": "A",
+    "hint": "$S^1$ 上有整体非零单位切向量场 $\\partial_\\theta$；而球面上是否存在处处非零的切向量场？回想毛球定理。",
+    "explanation": "$S^1$ 的单位切向量场 $\\partial_\\theta$ 处处非零，且 $T_pS^1=\\operatorname{span}\\{\\partial_\\theta|_p\\}$，故 $\\Phi(p,t)\\mapsto$ 点 $p$ 处沿 $\\partial_\\theta$ 的 $t$ 倍给出整体 trivialization，$TS^1\\cong S^1\\times\\mathbb R$。若 $TS^2\\cong S^2\\times\\mathbb R^2$，则第一因子给出一个处处非零的切向量场，这与毛球定理（任何 $S^2$ 上的连续切向量场必有零点）矛盾。所以 $TS^2$ 非平凡。切丛是否平凡是“能不能在整个流形上一致地把纤维附着到切空间”的全局问题，不是每一点切空间都同构于 $\\mathbb R^n$ 就能保证的。"
+  },
+  {
+    "id": "math/manifolds/tangent-bundles#3",
+    "node": "math/manifolds/tangent-bundles",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathbb R$ 上考虑光滑向量场 $X=x^2\\partial_x$。求其经过初始点 $x(0)=x_0$ 的积分曲线，说明最大存在区间，并判断该向量场是否完备。",
+    "options": [],
+    "answer": "分离变量得 $x(t)=x_0/(1-tx_0)$（$x_0\\ne0$），$x_0=0$ 时恒为零。$x_0>0$ 时最大区间 $(-\\infty,1/x_0)$；$x_0<0$ 时为 $(1/x_0,\\infty)$；$x_0=0$ 时为 $\\mathbb R$。因此 $X$ 不完备。",
+    "hint": "解 $\\dot x=x^2$。注意 $t=1/x_0$ 时分母为零、解爆破，不能把解延拓过去。",
+    "explanation": "积分曲线满足 $\\dot x(t)=x(t)^2$。若 $x_0\\ne0$，分离变量 $\\int_{x_0}^{x}\\frac{dx}{x^2}=\\int_0^t ds$ 得 $-1/x+1/x_0=t$，即 $x(t)=x_0/(1-tx_0)$；若 $x_0=0$，解为 $x(t)\\equiv0$。对 $x_0>0$，分母在 $t=1/x_0$ 为零，且当 $t\\to(1/x_0)^-$ 时 $x(t)\\to+\\infty$，故最大存在区间为 $(-\\infty,1/x_0)$。对 $x_0<0$，当 $t\\to(1/x_0)^+$ 时 $x(t)\\to-\\infty$，最大存在区间为 $(1/x_0,\\infty)$。两者都只定义在有限长度的参数区间上，不能延拓到所有 $t\\in\\mathbb R$，所以 $X$ 不完备；这也说明流形 $\\mathbb R$ 本身完备（欧氏度量下）并不意味着其上的任意光滑向量场完备。"
+  },
+  {
+    "id": "math/manifolds/tangent-bundles#4",
+    "node": "math/manifolds/tangent-bundles",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在 $\\mathbb R^2$ 上令 $X=\\partial_x$、$Y=x\\partial_x+\\partial_y$。计算 Lie 括号 $[X,Y]$，求两者的流 $\\varphi_t,\\psi_s$，并通过比较 $\\varphi_t\\circ\\psi_s$ 与 $\\psi_s\\circ\\varphi_t$ 说明该括号的几何意义。",
+    "options": [],
+    "answer": "$[X,Y]=\\partial_x\\ne0$。$\\varphi_t(x,y)=(x+t,y)$，$\\psi_s(x,y)=(x e^s,y+s)$。$\\varphi_t(\\psi_s(x,y))=(x e^s+t,y+s)$，而 $\\psi_s(\\varphi_t(x,y))=((x+t)e^s,y+s)$；当 $t\\ne0$、$s\\ne0$ 时一般不相等。因此非零括号反映流的无穷小非交换性。",
+    "hint": "对坐标向量场用 $[X,Y]^j=X^i\\partial_iY^j-Y^i\\partial_iX^j$；流只需分别解 $\\dot x=1,\\dot y=0$ 与 $\\dot x=x,\\dot y=1$。",
+    "explanation": "$Y$ 的系数为 $(Y^x,Y^y)=(x,1)$，$X$ 的系数为 $(1,0)$，故\n$[X,Y]=(X(Y^x)-Y(X^x))\\partial_x+(X(Y^y)-Y(X^y))\\partial_y=(1-0)\\partial_x=\\partial_x$。\n流：$X$ 给出 $\\varphi_t(x,y)=(x+t,y)$；$Y$ 给出 $x(s)=x e^s$、$y(s)=y+s$，即 $\\psi_s(x,y)=(x e^s,y+s)$。先作 $X$ 再作 $Y$ 得 $\\psi_s(\\varphi_t(x,y))=((x+t)e^s,y+s)$；先作 $Y$ 再作 $X$ 得 $\\varphi_t(\\psi_s(x,y))=(x e^s+t,y+s)$。两者之差为 $t(e^s-1)$，一般不为零。这说明流一般不对易；$[X,Y]$ 正是这一非交换性的一阶（无穷小人）测度：交换子流的二次项由括号控制。"
+  },
+  {
+    "id": "math/manifolds/tangent-bundles#5",
+    "node": "math/manifolds/tangent-bundles",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $M$ 是紧致光滑流形，$X\\in\\Gamma(TM)$ 是光滑向量场。证明 $X$ 完备，并指出证明中紧致性用在哪里。",
+    "options": [],
+    "answer": "局部存在性：每点附近有 $\\varepsilon>0$ 使初值问题的流对所有 $|t|<\\varepsilon$ 有定义。紧致性给出有限子覆盖，从而可取不依赖初始点的统一 $\\varepsilon$；再对任意时间分段重复迭代，得到所有 $t\\in\\mathbb R$ 的流。",
+    "hint": "先在每一点取局部流，再用紧致性取有限子覆盖和统一时间；最后用唯一性把分段定义的流拼起来。",
+    "explanation": "对 $X$ 的任一初始点 $q$，由常微分方程局部存在定理，存在邻域 $U_q$ 和 $\\varepsilon_q>0$，使得 $\\Phi(t,q')$ 在 $|t|<\\varepsilon_q$ 时对 $q'\\in U_q$ 有定义。$\\{U_q\\}$ 覆盖紧致流形 $M$，故有有限子覆盖 $U_{q_1},\\dots,U_{q_m}$；令 $\\varepsilon=\\min_i\\varepsilon_{q_i}>0$，则任意 $q\\in M$ 的积分曲线至少在 $|t|<\\varepsilon$ 内有定义。对任意 $t\\in\\mathbb R$，取正整数 $N>|t|/\\varepsilon$，把 $t$ 分成 $N$ 段并逐段应用时间 $\\varepsilon$ 的流，利用积分曲线局部唯一性（或流的群性质）可知拼接结果与分割无关，且唯一。因此流对一切 $t\\in\\mathbb R$ 有定义，$X$ 完备。\n紧致性用在两处：（1）把每点的局部存在时间变成全局统一的 $\\varepsilon$；（2）保证在有限时间边界处不会“逃向无穷远”，任意趋近边界的序列都有收敛子列，其极限点处可继续延拓。反之，在非紧的 $\\mathbb R$ 上，$X=x^2\\partial_x$ 从 $x_0>0$ 出发在 $t=1/x_0$ 处爆破，故不完备。"
+  },
+  {
+    "id": "math/manifolds/differential-forms#1",
+    "node": "math/manifolds/differential-forms",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于外微分 $d$，下列哪一项正确？",
+    "options": [
+      "A. $d^2=0$，且 $d(x\\,dy)=dx\\wedge dy$",
+      "B. $d^2=0$，且 $d(x\\,dy)=0$",
+      "C. $d^2=\\mathrm{id}$，且 $d(x\\,dy)=dx\\wedge dy$",
+      "D. $d^2=0$，且对任意微分形式 $\\alpha,\\beta$ 都有 $d(\\alpha\\wedge\\beta)=d\\alpha\\wedge d\\beta$"
+    ],
+    "answer": "A",
+    "hint": "用带次数的 Leibniz 律 $d(\\alpha\\wedge\\beta)=d\\alpha\\wedge\\beta+(-1)^{|\\alpha|}\\alpha\\wedge d\\beta$；并注意 $d^2x=0$。",
+    "explanation": "$d^2=0$ 来自混合偏导的对称性以及外积的反对称性。对 $x\\,dy$（其中 $dy$ 是一次形式）：$d(x\\,dy)=dx\\wedge dy+x\\,d(dy)=dx\\wedge dy$，因为 $d^2y=0$。所以 A 正确、B、C 错。D 中正确的 Leibniz 律为 $d(\\alpha\\wedge\\beta)=d\\alpha\\wedge\\beta+(-1)^{|\\alpha|}\\alpha\\wedge d\\beta$，多出的第一项一般不为零；例如 $\\alpha=dx$、$\\beta=y$ 时 $d(\\alpha\\wedge\\beta)=-dx\\wedge dy$，而 $d\\alpha\\wedge d\\beta=0$，故 D 错。"
+  },
+  {
+    "id": "math/manifolds/differential-forms#2",
+    "node": "math/manifolds/differential-forms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 $\\mathbb R^2\\setminus\\{0\\}$ 上定义 $\\alpha=\\dfrac{x\\,dy-y\\,dx}{x^2+y^2}$。下列说法哪项正确？",
+    "options": [
+      "A. $\\alpha$ 闭但不恰当",
+      "B. $\\alpha$ 恰当但不闭",
+      "C. $\\alpha$ 既闭又恰当",
+      "D. $\\alpha$ 既不闭也不恰当"
+    ],
+    "answer": "A",
+    "hint": "在极坐标下 $\\alpha=d\\theta$。检查 $d\\alpha=0$，再沿单位圆积分。",
+    "explanation": "直接计算或用极坐标 $x=r\\cos\\theta$、$y=r\\sin\\theta$：$\\alpha=d\\theta$，于是 $d\\alpha=0$（在去掉原点的开集上），故闭。沿单位圆一周 $\\theta$ 增加 $2\\pi$，$\\oint_{S^1}\\alpha=2\\pi\\ne0$。若 $\\alpha=df$ 为整体恰当形式，则沿闭路 $\\oint df=0$，与 $2\\pi$ 矛盾。因此 $\\alpha$ 闭而不恰当。关键是 $d\\theta$ 只是局部存在，不存在单值整体函数 $\\theta$ 定义在整个穿孔平面上。"
+  },
+  {
+    "id": "math/manifolds/differential-forms#3",
+    "node": "math/manifolds/differential-forms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathbb R^2$ 中取单位圆盘 $D=\\{(x,y):x^2+y^2\\le1\\}$ 的标准定向与 $\\omega=x\\,dy$。用 Stokes 定理把 $\\iint_D dx\\wedge dy$ 化为 $\\partial D$ 上的线积分，并算出数值。",
+    "options": [],
+    "answer": "由 $d\\omega=dx\\wedge dy$ 得 $\\iint_D dx\\wedge dy=\\int_{\\partial D}\\omega=\\int_0^{2\\pi}\\cos^2t\\,dt=\\pi$。",
+    "hint": "参数化 $\\partial D: (x,y)=(\\cos t,\\sin t)$，边界取使圆盘在左侧的逆时针方向。",
+    "explanation": "$\\omega=x\\,dy$ 满足 $d\\omega=dx\\wedge dy$。$D$ 的边界 $\\partial D$ 以逆时针定向，由 Stokes 定理\n$\\iint_D dx\\wedge dy=\\int_{\\partial D}x\\,dy$。令 $x=\\cos t$、$y=\\sin t$，$0\\le t\\le2\\pi$，则 $dy=\\cos t\\,dt$，故\n$\\int_{\\partial D}x\\,dy=\\int_0^{2\\pi}\\cos^2t\\,dt=\\pi$。\n这既是单位圆盘的面积，也验证了 $\\int_Ddx\\wedge dy$ 的几何意义。注意边界定向必须与圆盘定向相容；如果反向，线积分会给出 $-\\pi$。"
+  },
+  {
+    "id": "math/manifolds/differential-forms#4",
+    "node": "math/manifolds/differential-forms",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对正整数 $k$，令 $F:S^1\\to S^1$ 为 $F(e^{it})=e^{ikt}$。设 $\\alpha=\\frac{x\\,dy-y\\,dx}{x^2+y^2}$ 为 $S^1\\subset\\mathbb R^2$ 上的角形式。计算 $F^*\\alpha$ 与积分 $\\int_{S^1}F^*\\alpha$，从而求出 $F$ 的度。",
+    "options": [],
+    "answer": "在单位圆上 $\\alpha=dt$，$F$ 把角 $t$ 变为 $kt$，故 $F^*\\alpha=k\\,dt$，从而 $\\int_{S^1}F^*\\alpha=2\\pi k$，度为 $k$。",
+    "hint": "用 $S^1$ 的角参数 $t$；拉回形式时坐标变为什么、微分多出什么因子？度为 $\\frac1{2\\pi}\\int_{S^1}F^*\\alpha$。",
+    "explanation": "在单位圆 $S^1$ 上取角参数 $t\\in[0,2\\pi)$，有 $x=\\cos t$、$y=\\sin t$，且\n$\\alpha=\\frac{x\\,dy-y\\,dx}{x^2+y^2}=(\\cos^2t+\\sin^2t)\\,dt=dt$。\n映射 $F$ 在此参数下为 $t\\mapsto kt$，所以\n$F^*\\alpha=k\\,dt=k\\,\\alpha$。\n于是 $\\int_{S^1}F^*\\alpha=\\int_0^{2\\pi}k\\,dt=2\\pi k$，度为\n$\\deg(F)=\\frac1{2\\pi}\\int_{S^1}F^*\\alpha=k$。\n从几何上看，$F$ 把定义域绕目标圆 $k$ 次；诱导的角形式积分正好数出定向重数，负的 $k$ 会给出负度。"
+  },
+  {
+    "id": "math/manifolds/differential-forms#5",
+    "node": "math/manifolds/differential-forms",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "说明 Möbius 带为什么不可定向、为什么不存在整体处处非零的 $2$-形式（体积形式）。定向在流形上的积分与 Stokes 公式中究竟起什么作用？",
+    "options": [],
+    "answer": "把 Möbius 带写成 $[0,1]\\times(-1,1)$ 并将 $(0,t)$ 与 $(1,-t)$ 粘合；跨越接缝的坐标转换的 Jacobian 行列式为 $-1$，定向翻转，故无法选出全局相容的定向。处处非零最高次形式会给出定向，因此体积形式不存在。积分需要一致的正向坐标和正定向；否则局部积分拼起来会有符号歧义。",
+    "hint": "先看“扭转粘贴”对切标架和 $ds\\wedge dt$ 的符号的作用。最高次形式与定向一一对应（在处处非零的前提下）。",
+    "explanation": "把 Möbius 带看作 $[0,1]\\times(-1,1)$ 按 $(0,t)\\sim(1,-t)$ 粘合。在带内用小坐标 $(s,t)$，跨越接缝时 $(s,t)\\mapsto(s+1,-t)$（沿 $s$ 方向换图），切标架的变换 Jacobian 为 $\\operatorname{diag}(1,-1)$，行列式为 $-1$。因此一张图给出的正定向跨过接缝后必须反号，任何连续选择都会产生矛盾，故 Möbius 带不可定向。若存在整体处处非零的 $2$-形式 $\\omega$，则在任一定向坐标图 $(s,t)$ 中写 $\\omega=f(s,t)\\,ds\\wedge dt$；$f$ 连续且不为零，因而在每个连通图中符号固定，$\\omega$ 会指定一个定向。跨接缝换图时 $ds\\wedge dt$ 反号，要保持 $\\omega$ 不变，$f$ 的符号必须相反，与图中符号固定矛盾，所以不存在整体体积形式。定向在积分中的作用是：把局部坐标中的最高次形式 $f\\,dx^1\\wedge\\cdots\\wedge dx^n$ 按正定向坐标拼成全局积分，若换图定向反转，微分形式本身也反号，两者相互抵消；没有定向时局部积分只在密度意义下可定义。Stokes 定理同样需要边界定向与内部定向相容，否则边界项的符号无法统一。"
+  },
+  {
+    "id": "math/manifolds/connections-curvature#1",
+    "node": "math/manifolds/connections-curvature",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 Riemannian 流形 $(M,g)$ 上，下列哪组条件是 Levi-Civita 联络的特征（即恰由这组条件唯一确定）？",
+    "options": [
+      "A. 度量相容（$\\nabla g=0$）且无挠（$T(X,Y)=\\nabla_XY-\\nabla_YX-[X,Y]=0$）",
+      "B. 只要求度量相容",
+      "C. 只要求无挠",
+      "D. 要求平坦（$R=0$）且无挠"
+    ],
+    "answer": "A",
+    "hint": "度量相容和无挠各给出一组方程；把它们在坐标中组合并使用 Koszul 公式可得唯一性。",
+    "explanation": "Levi-Civita 联络同时满足度量相容 $\\nabla g=0$ 与无挠，并由这组条件唯一确定。事实上 Koszul 公式 $2g(\\nabla_XY,Z)=Xg(Y,Z)+Yg(X,Z)-Zg(X,Y)-g(X,[Y,Z])+g(Y,[Z,X])+g(Z,[X,Y])$ 的右端全由 $g$ 与 $X,Y,Z$ 决定，因此至多一个；反过来在局部坐标中解出 Christoffel 符号，便得到存在性。只要求度量相容，可以加取值在反对称自同态中的张量；只要求无挠也可加对称张量；D 是更强的特殊情形，且平坦性不是 Levi-Civita 联络的必要条件，球面上的 Levi-Civita 联络就有 $R\\ne0$。应选 A。"
+  },
+  {
+    "id": "math/manifolds/connections-curvature#2",
+    "node": "math/manifolds/connections-curvature",
+    "difficulty": 2,
+    "type": "proof",
+    "question": "在局部坐标 $(x^i)$ 下，Christoffel 符号为 $\\Gamma^k_{ij}$，联络满足 $\\nabla_{\\partial_i}\\partial_j=\\Gamma^k_{ij}\\partial_k$。写出测地线方程，并证明按弧长参数（或任一仿射参数）前进的测地线速度长度守恒。",
+    "options": [],
+    "answer": "测地线方程：$\\ddot x^k+\\Gamma^k_{ij}(x)\\dot x^i\\dot x^j=0$。速度守恒：$\\frac d{ds}g(\\dot\\gamma,\\dot\\gamma)=2g(\\nabla_{\\dot\\gamma}\\dot\\gamma,\\dot\\gamma)=0$，或直接用度量相容展开。",
+    "hint": "曲线加速度 $\\ddot x^k\\partial_k$ 的切向分量等于 $\\frac{D}{ds}\\dot\\gamma$，令其为零；再用 $\\nabla g=0$。",
+    "explanation": "对曲线 $\\gamma(s)$，$\\dot\\gamma=\\dot x^i\\partial_i$，协变导数为\n$\\frac{D}{ds}\\dot\\gamma=(\\ddot x^k+\\Gamma^k_{ij}\\dot x^i\\dot x^j)\\partial_k$。测地线正是 $\\frac{D}{ds}\\dot\\gamma=0$，化简即得方程。设 $v=\\dot\\gamma$，则\n$\\frac{d}{ds}g(v,v)=2g(\\nabla_{\\dot\\gamma}v,v)$\n（因为 $\\nabla_{\\dot\\gamma}g=0$）；若 $\\gamma$ 是测地线，则 $\\nabla_{\\dot\\gamma}v=0$，所以 $g(v,v)$ 为常数。初始速度长度是 $1$ 时，测地线以弧长参数化。反之，等速或弧长参数化本身并不保证是测地线：球面上小圆也可以等速参数化，但其切向加速度（在曲面内的协变加速度）非零。"
+  },
+  {
+    "id": "math/manifolds/connections-curvature#3",
+    "node": "math/manifolds/connections-curvature",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $S^n(r)\\subset\\mathbb R^{n+1}$ 是半径 $r$ 的球面，取欧氏度量诱导的 Riemannian 度量，$n\\ge2$。写出它的截面曲率 $K$、Ricci 张量 $\\operatorname{Ric}$ 与标量曲率 $S$；当 $n=2$ 时说明它们与 Gauss 曲率的关系。",
+    "options": [],
+    "answer": "$K=1/r^2$（对一切 $2$-平面）。$\\operatorname{Ric}=(n-1)r^{-2}g$，$S=n(n-1)r^{-2}$。当 $n=2$ 时唯一的截面曲率就是 Gauss 曲率 $1/r^2$，$\\operatorname{Ric}=K g$，$S=2K$。",
+    "hint": "黎曼曲率约定为 $R(X,Y)Z=\\nabla_X\\nabla_YZ-\\nabla_Y\\nabla_XZ-\\nabla_{[X,Y]}Z$，$K=\\langle R(X,Y)Y,X\\rangle$。可用球面是常曲率空间、或用公式 $\\operatorname{Ric}=(n-1)K g$。",
+    "explanation": "半径 $r$ 的球面是常截面曲率空间，$K=1/r^2$：对任意点 $p$ 与任意一组正交单位切向量 $X,Y$，$\\langle R(X,Y)Y,X\\rangle=1/r^2$。由 Ricci 的定义\n$\\operatorname{Ric}(X,X)=\\sum_{j=1}^n\\langle R(e_j,X)X,e_j\\rangle$\n（对一组正交单位基求和），除一个方向外其余贡献均为 $1/r^2$，故有 $n-1$ 项，得 $\\operatorname{Ric}(X,X)=(n-1)/r^2$，因而 $\\operatorname{Ric}=(n-1)r^{-2}g$。再缩并得标量曲率 $S=\\operatorname{tr}_g\\operatorname{Ric}=n(n-1)/r^2$。当 $n=2$ 时切空间只有二维，唯一的截面曲率 $R(e_1,e_2,e_2,e_1)$ 就是 Gauss 曲率 $K=1/r^2$，此时 $\\operatorname{Ric}=K g$、$S=2K$；与 Gauss–Bonnet 公式中的 $K$ 一致。"
+  },
+  {
+    "id": "math/manifolds/connections-curvature#4",
+    "node": "math/manifolds/connections-curvature",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么 $R\\equiv0$（平坦）在非单连通空间上并不保证和乐（绕闭路的平行移动）平凡？以从平面割去扇形（扇角 $\\alpha$）并把两边粘合、再挖去顶点所得的圆锥为例，说明其曲率与绕顶点的和乐角。",
+    "options": [],
+    "answer": "曲率只控制无穷小/可缩闭路的和乐；非单连通流形上的非可缩闭路可以有非平凡和乐。圆锥去掉顶点后与扇角 $\\alpha$ 的平坦扇形区域局部等距，故 $R\\equiv0$；绕顶点的闭路不能缩为一点，其和乐旋转角为角亏 $2\\pi-\\alpha$（模 $2\\pi$，定向决定符号）。",
+    "hint": "把圆锥剪开铺平成角 $\\alpha$ 的扇形。扇形是平坦的，但绕顶点的闭路在圆锥中不能收缩。比较“整个圆周 $2\\pi$”与扇形的总角 $\\alpha$。",
+    "explanation": "去掉顶点的圆锥可以由 $0<\\theta<\\alpha$ 的平坦扇形区域按边 $\\theta=0$ 与 $\\theta=\\alpha$ 粘合得到；局部上它与欧氏平面的开集等距，因此曲率张量处处为零。但绕顶点一周的闭路在去顶点圆锥中不可缩。把圆锥剪开铺成扇角 $\\alpha$ 的平面扇形：沿以顶点为心的圆弧平行移动时，向量在背景欧氏坐标中保持固定方向；当路径到达扇形的另一条边时，向量相对径向标架已转过 $-\\alpha$。把两条边按圆锥的粘合重新对齐后，相对出发点的净效果是旋转 $2\\pi-\\alpha$（模 $2\\pi$；按相反定向看是相反数）。可以这样看：完整欧氏平面总角 $2\\pi$，把它剪去角度 $2\\pi-\\alpha$ 的楔形，留下角度 $\\alpha$ 的扇形并把两条边粘合；少掉的角 $2\\pi-\\alpha$ 就是角亏，也就是和乐角；当 $\\alpha=2\\pi$ 时圆锥平整、和乐为零。这不是矛盾：平坦只说明 $R=0$、绕可缩小闭路的和乐为恒等，非单连通的基本群可以产生非平凡整体和乐。若在顶点补回奇点，曲率会以角亏的 Dirac $\\delta$ 形式集中在那里。"
+  },
+  {
+    "id": "math/manifolds/connections-curvature#5",
+    "node": "math/manifolds/connections-curvature",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "令 $M=\\mathbb R^2\\setminus\\{0\\}$，赋以欧氏平面诱导的 Riemannian 度量。说明它不满足 Hopf–Rinow 定理结论的哪几项：给出一个在有限时间内“跑到奇点”的测地线，说明两点间最短测地线不存在，并举出一个闭有界但非紧的子集。",
+    "options": [],
+    "answer": "$M$ 连通且局部欧氏但不完备。$\\gamma(t)=(1-t,0)$（$0\\le t<1$）是单位速度测地线，长度有限（到 $t=1$ 为 $1$），极限 $(0,0)\\notin M$，故不完备。对 $p=(-1,0)$、$q=(1,0)$，任何连接两点的曲线长度下确界为 $2$，但直线段经过原点，故该长度不被任何 $M$ 中曲线达到，因而不存在最短测地线。$S=\\{(x,0):0<|x|\\le1\\}$ 在 $M$ 中闭、有界但非紧，因为 $ (1/n,0)$ 无在 $M$ 中的收敛子列。",
+    "hint": "Hopf–Rinow：连通 Riemannian 流形上，度量完备 ⇔ 测地完备 ⇔ 任意两点可由最短测地线连接 ⇔ 闭有界集紧。逐条找出反例。注意“闭”“有界”要在 $M$ 的相对拓扑和 $M$ 的度量下判断。",
+    "explanation": "$M$ 连通、局部紧、第二可数，但去掉原点的度量不完备。令 $\\gamma(t)=(1-t,0)$，$0\\le t<1$：$\\gamma$ 是单位速度测地线（就是直线的一段），$|\\gamma'(t)|=1$，到 $t\\to1^-$ 的弧长为 $\\int_0^1dt=1$，但极限 $(0,0)$ 不在 $M$，因此它不能延拓为所有 $t\\in\\mathbb R$ 的测地线，$M$ 测地不完备，距离也不完备。取 $p=(-1,0)$、$q=(1,0)$，其欧氏距离 $2$ 是 $M$ 中连接两点的所有曲线长度的下确界；若某条曲线达到长度 $2$，它必须是欧氏直线段，但该线段经过被删除的原点，所以下确界不达到，不存在最短测地线。最后，$S=\\{(x,0):0<|x|\\le1\\}$ 在 $M$ 中是闭集（其欧氏闭包多出的点只有 $(0,0)$，而该点不在 $M$ 中）、有界，但不紧：序列 $(1/n,0)\\subset S$ 在 $M$ 中没有收敛子列。这分别违反了 Hopf–Rinow 的测地完备性、最短测地线存在性和闭有界集紧性。"
+  }
+]

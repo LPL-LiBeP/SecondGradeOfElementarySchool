@@ -1,0 +1,417 @@
+[
+  {
+    "id": "chemistry/advanced-analytical-chemistry/chemometrics#1",
+    "node": "chemistry/advanced-analytical-chemistry/chemometrics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于主成分分析（PCA）的说法，正确的是：",
+    "options": [
+      "A. 第一主成分就是原始变量中方差最大的那个变量",
+      "B. PCA 是有监督方法，会根据响应 $y$ 选取方差最大的方向",
+      "C. 第一主成分方向是中心化后数据矩阵 $\\mathbf{X}$ 的协方差矩阵最大特征值对应的单位特征向量，得分是样本在该方向上的投影",
+      "D. 前若干个主成分的累计解释方差达到 95%，就说明模型对 $y$ 的预测一定准确"
+    ],
+    "answer": "C",
+    "hint": "从投影方差最大化出发：主成分是原始变量的线性组合，不是某一个原始变量；PCA 不使用 $y$。",
+    "explanation": "PCA 对中心化数据 $\\mathbf{X}$ 作奇异值分解 $\\mathbf{X}=\\mathbf{U}\\mathbf{S}\\mathbf{V}^{\\mathsf T}$，得分 $\\mathbf{T}=\\mathbf{U}\\mathbf{S}$，载荷 $\\mathbf{P}=\\mathbf{V}$。第一主成分方向是在 $\\lVert\\mathbf{w}\\rVert=1$ 约束下使投影方差 $\\mathbf{w}^{\\mathsf T}\\mathbf{X}^{\\mathsf T}\\mathbf{X}\\mathbf{w}$ 最大的单位向量，即 $\\mathbf{X}^{\\mathsf T}\\mathbf{X}$ 最大特征值对应的特征向量，得分为 $\\mathbf{X}\\mathbf{w}$。因此 C 正确。A 把主成分误解为某个原始变量；B 错在 PCA 不使用 $y$，属于无监督方法；D 错在方差大不等于与 $y$ 相关，解释方差高不等于预测能力强，还需交叉验证或独立验证。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/chemometrics#2",
+    "node": "chemistry/advanced-analytical-chemistry/chemometrics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "研究者测了 60 条近红外光谱，建模前先用全部 60 条光谱的均值和标准差做标准化，然后在同一批数据上做 10 折交叉验证来选择 PLS 潜变量数，并报告交叉验证误差。下列评价最恰当的是：",
+    "options": [
+      "A. 标准化和交叉验证都只是计算步骤，不会影响误差估计的客观性",
+      "B. 全部样本的均值和标准差包含了验证折的信息，属于数据泄漏；这样得到的交叉验证误差会偏乐观，预处理参数应只在每折训练集内估计",
+      "C. 只要增加潜变量数，交叉验证误差就一定下降，因此无需独立测试集",
+      "D. 数据泄漏只影响训练误差 RMSEC，不影响 RMSECV"
+    ],
+    "answer": "B",
+    "hint": "注意标准化参数是从哪些样本计算出来的，以及验证样本是否参与了这一步。",
+    "explanation": "标准化所用的均值和标准差若由全部 60 条光谱（包括当前验证折）计算，就把验证集信息带入了训练流程；随后又用同一批数据的交叉验证误差选择潜变量数，会产生乐观偏差。正确做法是把预处理参数估计、潜变量数选择都放在每折训练集内完成，并用独立测试集或嵌套交叉验证评估泛化误差。A、D 低估了泄漏的影响；C 与过拟合规律相悖，RMSECV 通常随模型复杂度先下降后上升，最终仍需独立测试集评估。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/chemometrics#3",
+    "node": "chemistry/advanced-analytical-chemistry/chemometrics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "对某中心化数据矩阵做 PCA，得到主成分的特征值依次为 6、3、1（其余特征值为 0）。前两个主成分的累计解释方差比是多少？",
+    "options": [],
+    "answer": "90%",
+    "hint": "每个主成分解释的方差等于其特征值；总方差为全部特征值之和。",
+    "explanation": "总方差为 $6+3+1=10$，前两个主成分的解释方差为 $6+3=9$，故累计解释方差比为 $9/10=90\\%$，第三个主成分只解释 $10\\%$。需要注意：累计解释方差高只说明前两个主成分保留了较多的 $\\mathbf{X}$ 方差，并不保证它们与目标 $y$ 相关，也不保证预测能力好；是否只保留两个主成分应结合交叉验证、独立测试集与实际任务判断。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/chemometrics#4",
+    "node": "chemistry/advanced-analytical-chemistry/chemometrics",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "某 PLS 模型的训练误差和交叉验证误差随潜变量数 $a$ 的变化为：RMSEC 从 $a=1$ 时的 0.80 单调降至 $a=10$ 时的 0.15；RMSECV 从 0.90 降至 $a=5$ 时的 0.42，随后升至 $a=10$ 时的 0.70。下列选择与解释最合理的是：",
+    "options": [
+      "A. 取 $a=10$，因为 RMSEC 最低，训练集拟合最好",
+      "B. 取 $a\\approx5$，此时 RMSECV 最低；继续增加潜变量已开始拟合噪声，出现典型过拟合",
+      "C. 取 $a=1$，因为潜变量越少模型一定越好",
+      "D. 取 $a=10$，因为 RMSECV 与 RMSEC 的差值可以用仪器噪声解释"
+    ],
+    "answer": "B",
+    "hint": "分别看训练误差与交叉验证误差随复杂度的变化方向：哪条曲线用于选择模型复杂度？",
+    "explanation": "RMSEC 随模型复杂度增加而单调下降，只说明训练集拟合越来越好，不能证明泛化能力。RMSECV 刻画未参与训练的样本上的预测误差，通常呈先降后升的 U 形；题目中 $a=5$ 时 RMSECV 最小（0.42），$a=10$ 时训练误差继续下降但交叉验证误差升到 0.70，说明模型已把训练集中的噪声也拟合进去，出现典型的过拟合。因此应取 $a$ 约为 5，并再用独立测试集验证；A、D 只看训练误差或错误解释其差值，C 把模型过度简化。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/chemometrics#5",
+    "node": "chemistry/advanced-analytical-chemistry/chemometrics",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "从潜变量的提取方式出发，说明 PCR 与 PLS 的本质区别，并解释为什么 PLS 不一定优于 PCR。",
+    "options": [],
+    "answer": "PCR 先按 $X$ 的方差做 PCA，再回归 $y$；PLS 同时分解 $X$ 与 $y$，按与 $y$ 的协方差提取潜变量。PLS 更目标导向，但也可能拟合偶然相关而更易过拟合，须用交叉验证或独立验证比较。",
+    "hint": "比较两种方法在选择潜变量方向时是否使用响应 $y$，并考虑方差信息与噪声带来的过拟合风险。",
+    "explanation": "PCR 分两步：先对 $\\mathbf{X}$ 做 PCA，取方差最大的前 $a$ 个主成分（只看 $\\mathbf{X}$ 的方差），再以这些得分为自变量回归 $\\mathbf{y}$。若与 $y$ 相关的方向在 $\\mathbf{X}$ 中方差很小，就可能被 PCR 丢掉；若方差最大的方向与 $y$ 无关，又可能被保留。PLS 对 $\\mathbf{X}$ 与 $\\mathbf{y}$ 同时分解，依次提取与 $y$ 协方差较大的潜变量，因而更服务于预测，在上述情形下可能优于 PCR。但 PLS 的潜变量是协方差导向的，也可能把噪声与 $y$ 的偶然相关拟合进去，潜变量过多时更易过拟合；在小样本、强噪声数据上未必更好。二者应通过交叉验证、独立测试集与可解释性比较，不能先验断言 PLS 一定更优。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/advanced-separations#1",
+    "node": "chemistry/advanced-analytical-chemistry/advanced-separations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "相同柱长与线速度下，将 HPLC 填料粒径从 $5\\,\\mu\\mathrm{m}$ 减小到 $2\\,\\mu\\mathrm{m}$。若 $H\\propto d_p$、$\\Delta P\\propto d_p^{-2}$，则柱效 $N$ 和压降分别约为原来的：",
+    "options": [
+      "A. 0.4 倍、0.16 倍",
+      "B. 2.5 倍、6.25 倍",
+      "C. 2.5 倍、2.5 倍",
+      "D. 6.25 倍、2.5 倍"
+    ],
+    "answer": "B",
+    "hint": "由 $N=L/H$ 看 $N$ 与 $d_p$ 的关系，由 Darcy 定律看压降与 $d_p$ 的平方关系。",
+    "explanation": "由 $H\\approx h d_p$、$N=L/H$ 得 $N\\propto 1/d_p$，粒径由 5 μm 降到 2 μm，柱效变为 $5/2=2.5$ 倍。填充床压降 $\\Delta P\\propto \\eta L u/d_p^2$，故变为 $(5/2)^2=6.25$ 倍。A 把两个变化都取成了倒数；C 误以为压降只与粒径成反比；D 把柱效与压降的指数对调。这正是 UHPLC 需要耐高压系统、低扩散体积流路，并需权衡柱温、黏度与柱寿命的原因。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/advanced-separations#2",
+    "node": "chemistry/advanced-analytical-chemistry/advanced-separations",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于毛细管区带电泳（CZE）中的电渗流（EOF），下列说法正确的是：",
+    "options": [
+      "A. 熔融石英壁的硅羟基带正电，EOF 由阴极向阳极",
+      "B. 熔融石英壁的硅羟基解离使内壁带负电，双电层中的阳离子受电场驱动向阴极运动，并带动管中溶液，通常形成阳极→阴极的 EOF；中性分子只随 EOF 迁移，彼此不能按电泳迁移率分开",
+      "C. EOF 与缓冲液 pH 无关，无法通过改变壁面电荷来调节",
+      "D. 中性分子带净负电，因此在 CZE 中比阳离子先到达阴极"
+    ],
+    "answer": "B",
+    "hint": "从石英内壁硅羟基解离、双电层和黏性拖曳出发；再考虑中性分子的电泳迁移率。",
+    "explanation": "熔融石英内壁的 $\\mathrm{Si-OH}$ 在通常 pH 下解离为 $\\mathrm{Si-O^-}$，壁面带负电，吸引缓冲液中的阳离子形成双电层。施加轴向电场后，双电层中的阳离子向阴极迁移，通过黏性拖曳带动整体溶液，形成近似平塞状的 EOF；通常 EOF 由阳极指向阴极。EOF 大小与 $\\zeta$ 电位有关，而 $\\zeta$ 电位受 pH、离子强度和表面涂层影响，故 C 错。中性分子电泳迁移率为零，表观迁移率只有 $\\mu_{\\mathrm{eof}}$，所以彼此不能分开；D 错；A 的壁面电荷与流向也都错。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/advanced-separations#3",
+    "node": "chemistry/advanced-analytical-chemistry/advanced-separations",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 $50\\,\\mathrm{mL}$ 有机相从 $50\\,\\mathrm{mL}$ 水相中萃取某溶质，分配比 $D=4.0$，平衡时按 $E=D/(D+V_w/V_o)$ 计算。(1) 若有机相一次加入，萃取率为多少？(2) 若把 $50\\,\\mathrm{mL}$ 有机相分成两次、每次 $25\\,\\mathrm{mL}$ 萃取，总萃取率为多少？哪一种更好？",
+    "options": [],
+    "answer": "(1) 80%；(2) 两次萃取约 88.9%，分两次更好。",
+    "hint": "第二次萃取时，水相体积仍为 50 mL、有机相体积为 25 mL；每次的残留分数为 $1-E$。",
+    "explanation": "(1) $V_o=50\\,\\mathrm{mL}$ 时 $V_w/V_o=1$，$E=4/(4+1)=0.80$，即 80%。 (2) 每次 $V_o=25\\,\\mathrm{mL}$ 时 $V_w/V_o=2$，单次 $E=4/(4+2)=2/3$，残留分数 $1/3$。连续两次后残留 $(1/3)^2=1/9\\approx11.1\\%$，总萃取率 $1-1/9=8/9\\approx88.9\\%$。在有机相总量相同的前提下，分两次用小体积萃取比一次大体积萃取更充分，因为总残留按 $(1-E)^m$ 下降（$m$ 为萃取次数）；代价是操作步骤增加，并可能带来乳化与损失。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/advanced-separations#4",
+    "node": "chemistry/advanced-analytical-chemistry/advanced-separations",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用毛细管区带电泳分离苯、甲苯、萘等电中性分子时，它们常随 EOF 一起出峰而无法彼此分开。下列改进思路最合理的是：",
+    "options": [
+      "A. 单纯提高电压，使中性分子按分子量先后迁移",
+      "B. 采用 MEKC：在缓冲液中加入 SDS 等表面活性剂形成胶束，中性分子按疏水性在胶束相与水相之间分配而被分离",
+      "C. 降低 pH 使这些中性分子质子化而带正电",
+      "D. 在缓冲液中加入手性选择剂，通过识别对映体把三者分开"
+    ],
+    "answer": "B",
+    "hint": "中性分子没有电泳迁移率；需要给它们引入另一种分配或保留机制。思考胶束电动色谱与手性识别的适用对象。",
+    "explanation": "CZE 中中性分子的电泳迁移率为零，表观迁移率只有 EOF，因此提高电压只能改变整体迁移速度，不能产生彼此间的选择性，A 错。MEKC 在缓冲液中加入 SDS 等表面活性剂形成胶束（准固定相），中性分子依据疏水性在胶束相与水相间分配，不同分子的分配系数不同从而分开，B 正确。苯、甲苯、萘没有可质子化的碱性基团，降低 pH 不能让它们带正电，C 错。手性选择剂是用于拆分对映体的；苯、甲苯、萘彼此不是对映体且都无手性，不能靠手性识别把它们分开，D 错。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/advanced-separations#5",
+    "node": "chemistry/advanced-analytical-chemistry/advanced-separations",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么复杂样品常需要二维色谱？二维分离的总峰容量近似等于两维峰容量之积，需要满足哪些条件？实际总小于理想乘积，主要原因有哪些？",
+    "options": [],
+    "answer": "两维分离机制应正交（如极性×沸点），且调制/切换不损失第一维分离、第二维足够快并能充分采样；实际受调制周期与第一维峰宽不匹配、第二维展宽与采样不足、检测器速率、非正交及第一维损失等限制。",
+    "hint": "从一维峰容量有限、两维正交的乘积关系，以及调制周期与第二维分析时间、峰宽的匹配来考虑。",
+    "explanation": "一维色谱的峰容量有限，复杂样品（数百至数千组分）难以在一维完全分离，因此用两种不同机制的色谱串联，第一维流出物经调制器（GC×GC 热调制、LC×LC 阀切换）进入第二维。理想情况下两维机制正交、调制不损失且第二维有足够分离空间，总峰容量约等于 $n_1\\times n_2$。实际中：调制周期相对于第一维峰宽过短会采样不足或切分不均匀，过长则第一维峰在第二维展宽、重叠；第二维必须足够快，否则来不及在下一个调制周期前完成分离；检测器采集速率和数据处理速度限制峰容量；两维机制不可能完全正交，第一维也可能有损失。因此实际峰容量低于乘积，不能仅因为“用了二维色谱”就断定分离能力一定提高。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/mass-spectrometry#1",
+    "node": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于质谱的分辨率与质量精度，下列说法正确的是：",
+    "options": [
+      "A. 分辨率越高，质量精度必然越高，两者是同一个概念",
+      "B. 分辨率 $R=m/\\Delta m$ 描述区分相近 $m/z$ 峰的能力，质量精度用 ppm 表示峰位测定的准确度；二者相关但不等价，后者还受校准、峰形、离子统计与空间电荷效应影响",
+      "C. 质量精度用 ppm 表示绝对质量误差，即 $(m_{\\text{实测}}-m_{\\text{理论}})$ 乘以 $10^6$",
+      "D. 高分辨质谱只要测准精确质量，就能唯一确定分子式并区分所有同分异构体"
+    ],
+    "answer": "B",
+    "hint": "区分峰能否分开（分辨率）与峰位测得多准（质量精度），并注意 ppm 是相对误差；同分异构体的问题也不能忽略。",
+    "explanation": "分辨率 $R=m/\\Delta m$，常以单峰 FWHM 定义 $\\Delta m$，反映把相邻峰分开的能力。质量精度为 $(m_{\\text{实测}}-m_{\\text{理论}})/m_{\\text{理论}}\\times10^6$，单位为 ppm，是相对偏差，反映峰位测量的准确度；它受校准、离子统计、峰形、空间电荷与数据处理影响，所以高分辨不保证高精度。精确质量只能约束元素组成，不能区分同分异构体；即使确定分子式，也需同位素分布、氮规则、不饱和度与 MS/MS 等约束和验证。因此 B 正确，A、C（ppm 定义错误）、D 均错。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/mass-spectrometry#2",
+    "node": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "高分辨质谱测得某未知物（中性分子）的精确质量为 $180.063\\,\\mathrm{u}$，研究者据此直接认定其为 $\\mathrm{C_6H_{12}O_6}$，并认为结构已确定。下列评价最恰当的是：",
+    "options": [
+      "A. 精确质量可唯一给出分子式，且该分子式对应唯一结构，所以结论正确",
+      "B. 精确质量还需与同位素分布、氮规则、不饱和度、化学合理性和 MS/MS 等联合判断；它只能约束元素组成，不能区分同分异构体，结构确证还需标准品或 MS/MS 等证据",
+      "C. 高分辨质谱的读数只能用于定性筛查，不能用于限制元素组成",
+      "D. 只要质量精度优于 5 ppm，任何元素组成都唯一，不需要考虑其他约束"
+    ],
+    "answer": "B",
+    "hint": "想想同分异构体在质荷比上有什么相同之处，以及精确质量之外还有哪些约束。",
+    "explanation": "精确质量配合 ppm 级质量精度，可根据各元素的质量亏损缩小分子式候选范围，但不是唯一决定因素：同位素峰分布（C、Cl、Br、S 等的特征）、氮规则、不饱和度与化学合理性都是约束；同分异构体具有相同元素组成和质量，无法仅凭精确质量区分。要确定结构需 MS/MS 碎裂、对照品保留时间或标准品谱图等证据。因此 B 正确。A 忽略同分异构体；C 否定了精确质量可用于约束分子式；D 把“缩小候选”误说成“必然唯一”。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/mass-spectrometry#3",
+    "node": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "利用下列单同位素质量（u）：$^{12}\\mathrm{C}=12$、$^{1}\\mathrm{H}=1.007825$、$^{16}\\mathrm{O}=15.994915$，计算乙酸 $\\mathrm{C_2H_4O_2}$ 的精确质量（单同位素质量），并求其相对名义质量 60 的质量亏损。",
+    "options": [],
+    "answer": "$M=60.02113\\,\\mathrm{u}$；质量亏损约 $+0.02113\\,\\mathrm{u}$。",
+    "hint": "把 2 个 C、4 个 H、2 个 O 的精确质量相加；质量亏损等于精确质量减名义质量（名义质量用整数质量数计算）。",
+    "explanation": "$M=2\\times12+4\\times1.007825+2\\times15.994915=24+4.03130+31.98983=60.02113\\,\\mathrm{u}$。名义质量为 $2\\times12+4\\times1+2\\times16=60$，故质量亏损 $=60.02113-60=+0.02113\\,\\mathrm{u}$。质量亏损来自各元素精确质量相对整数质量数的偏差：H 偏正（$+0.007825$），O 偏负（$-0.005085$），C 由定义恰为 12。本题中 4 个 H 贡献约 $+0.0313$，2 个 O 贡献约 $-0.01017$，合计约 $+0.02113$。精确质量差可用于区分名义质量相同而元素组成不同的离子（如 $\\mathrm{N_2}$ 与 CO），但同分异构体无法区分。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/mass-spectrometry#4",
+    "node": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "分析一个多位点磷酸化肽段并需定位磷酸化位点。下列关于碎裂方式的说法正确的是：",
+    "options": [
+      "A. CID/HCD 通过多次碰撞使内能再分布，容易先丢失不稳定的磷酸基；ETD 属非遍历自由基裂解，骨架断裂时较多保留磷酸基，适合定位磷酸化，但对低电荷、缺乏碱性残基的肽段效率可能较低，需与 CID/HCD 互补",
+      "B. ETD 对所有肽段都适用，无需考虑电荷状态，可完全替代 CID/HCD",
+      "C. CID 是单次高能过程，只断裂骨架而不发生磷酸基中性丢失",
+      "D. HCD 与 ETD 机制相同，都属于多次碰撞的能量弛豫过程"
+    ],
+    "answer": "A",
+    "hint": "比较 CID/HCD 的遍历性能量再分布与 ETD 的非遍历电子转移自由基过程，并注意 ETD 对前体电荷和碱性残基的依赖。",
+    "explanation": "CID 为低能碰撞诱导解离，多次碰撞把动能转为内能并统计再分布（遍历过程），最弱的键先断，不稳定的磷酸酯键常先脱落，因此磷酸化位点信息会丢失。HCD 能量更高、碎裂更彻底，同样属于碰撞活化的遍历过程。ETD 通过电子转移引发自由基裂解，速度快、非遍历，N–C$_\\alpha$ 骨架断裂而侧链磷酸基或糖基常保留，适合磷酸化、糖基化定位；但它依赖多电荷前体与碱性残基，对低电荷肽段效率低，常与 CID/HCD 互补。因此 A 正确，B、C、D 均与机制不符。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/mass-spectrometry#5",
+    "node": "chemistry/advanced-analytical-chemistry/mass-spectrometry",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 MRM、PRM、DDA 与 DIA 的特点，下列说法正确的是：",
+    "options": [
+      "A. MRM 在三重四极杆中由 Q1 选前体、Q3 选产物，经两级质量过滤选择性高、线性范围宽，适合已知目标物的靶向定量，但需要预先知道离子对；PRM 在高分辨仪器上采集选定前体的全部产物高分辨谱，可兼顾定量与结构确证",
+      "B. DDA 对 $m/z$ 窗口内所有前体无偏碎裂，覆盖和重现性最好，且无需去卷积",
+      "C. DIA 每个调查扫描只选强度最高的若干前体，谱图简单、低丰度组分不易漏检",
+      "D. MRM 可同时发现未知物，适合非靶向筛查，不需要标准品和内标"
+    ],
+    "answer": "A",
+    "hint": "把四种采集方式按靶向/非靶向、低分辨/高分辨、前体选择方式对号入座，并注意 DDA 与 DIA 恰好相反的特点。",
+    "explanation": "MRM/SRM 在 Q1 选定前体、碰撞后在 Q3 选定特征产物，只有同时满足两个 $m/z$ 条件的离子被计数，背景低、选择性高，是已知目标物定量（药代、代谢物、农残）的常用方法；但它依赖预先设定的离子对，是靶向方法，不能发现未知物，仍需同位素内标校正回收率与基质效应，故 A 对、D 错。PRM 使用高分辨质量分析器对窄窗口选择的前体采集全部产物高分辨谱，可同时定量与提供结构信息。DDA 在每个调查扫描选强度最高的若干前体做 MS/MS，谱图较简单，但低丰度组分可能漏检，重现性不如 DIA，B 错。DIA 按 $m/z$ 窗口对窗口内所有前体碎裂采集，覆盖与重现性好，但谱图高度混合，需要去卷积和谱库，C 把 DDA/DIA 的特征对调，错。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/surface-analysis#1",
+    "node": "chemistry/advanced-analytical-chemistry/surface-analysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "XPS 的探测信息深度通常只有约 5–10 nm。最主要的原因是：",
+    "options": [
+      "A. X 射线只能穿透固体表面 10 nm",
+      "B. 样品表面的污染层恰好只有 10 nm 厚",
+      "C. 激发的光电子在固体中传播时会发生非弹性散射，只有能量未损失、来自最表层的电子能贡献特征峰；其非弹性平均自由程在几百 eV 动能下约 1–3 nm，信息深度约为 3 倍 IMFP",
+      "D. XPS 只能分析绝缘体，绝缘体的信号只来自表面"
+    ],
+    "answer": "C",
+    "hint": "区分 X 射线的穿透深度与出射电子的逃逸深度；真正限制信息深度的是电子的非弹性平均自由程。",
+    "explanation": "X 射线在固体中的穿透深度远大于 10 nm（常为微米量级），但光电子离开表面时会在固体中发生非弹性散射而损失能量，损失能量后不再贡献特征光电子峰。只有靠近表面、未损失能量的电子才能用于 XPS，因此信息深度由电子的非弹性平均自由程（IMFP）决定，常取约 3 倍 IMFP，即 5–10 nm。A 把 X 射线穿透深度当成限制；B 的污染层解释片面；D 与 XPS 可测导体、半导体和绝缘体的实际情况不符。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/surface-analysis#2",
+    "node": "chemistry/advanced-analytical-chemistry/surface-analysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某聚合物 XPS C 1s 谱中 C=O（约 288 eV）和 O–C=O（约 289 eV）组分的结合能高于 C–C/C–H（约 285 eV）。下列解释最合理的是：",
+    "options": [
+      "A. C=O 中的碳原子核电荷数比 C–C 中的碳多，所以结合能高",
+      "B. 与 O 成键后价电子被电负性更强的氧拉走，碳原子周围电子云密度降低、对内层电子的屏蔽减弱，因此内层电子结合能升高",
+      "C. 结合能越高说明该内层电子越容易被激发，所以 C=O 的峰在动能轴上更高",
+      "D. 这一定是样品荷电造成的整体位移，与化学环境无关"
+    ],
+    "answer": "B",
+    "hint": "从屏蔽效应与氧化态出发：电子云密度降低时，内层电子受到的有效核电荷增大，结合能升高。",
+    "explanation": "同一元素的内层电子结合能与化学环境有关：C 与电负性强的 O 成键时，价电子被拉向 O，碳周围电子云密度降低，对内层电子的屏蔽减弱，有效核电荷增大，内层电子被束缚得更紧，$E_B$ 升高；氧化态越高、键合氧越多，化学位移通常越大，顺序常为 C–C/C–H < C–O < C=O < O–C=O。A 错，碳的核电荷数（质子数）都是 6；C 把结合能与动能的关系说反，结合能高意味着更难激发；D 忽略了化学位移：荷电效应会使所有峰整体位移，需先用电子中和枪并以外来碳 C 1s（约 284.8 eV）或已知峰校准，再分析化学态。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/surface-analysis#3",
+    "node": "chemistry/advanced-analytical-chemistry/surface-analysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Al Kα 辐射（$h\\nu=1486.6\\,\\mathrm{eV}$）激发样品，测得某 C 1s 光电子的动能为 $E_k=1195.1\\,\\mathrm{eV}$，谱仪功函数修正项为 $\\varphi=4.6\\,\\mathrm{eV}$。忽略其他修正，求该电子的结合能，并指出它大致对应哪类碳化学态。",
+    "options": [],
+    "answer": "$E_B=286.9\\,\\mathrm{eV}$，接近 C–O（约 286.5 eV）一类氧化态碳。",
+    "hint": "用能量守恒 $E_B=h\\nu-E_k-\\varphi$；算完与常见 C 1s 化学位移：C–C/C–H 约 284.8 eV、C–O 约 286.5 eV 比较。",
+    "explanation": "$E_B=1486.6-1195.1-4.6=286.9\\,\\mathrm{eV}$。该结合能明显高于 C–C/C–H 的约 284.8 eV，接近 C–O 型（约 286.5 eV）的区域，提示存在与氧成单键的碳；但化学态归属还需结合荷电校正、全谱、其他元素峰、峰拟合与标准样品等证据，不能只凭一个数值断言。若漏减功函数会得到 291.5 eV，是常见错误。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/surface-analysis#4",
+    "node": "chemistry/advanced-analytical-chemistry/surface-analysis",
+    "difficulty": 3,
+    "type": "short",
+    "question": "XPS、AES 与 LEED 通常需要在超高真空（UHV）中进行。请从残余气体吸附与电子散射两方面说明原因，并估算为什么常规高真空还不够。",
+    "options": [],
+    "answer": "残余气体吸附速率与压强成正比，约 $10^{-6}\\,\\mathrm{Torr}$ 时约 1 s 即可覆盖一个单层；UHV（约 $10^{-7}\\,\\mathrm{Pa}$ 或更低）可把清洁表面保持时间延长到分钟至小时量级。同时低气压减少电子与气体分子的散射，保证电子能量分析与低能电子衍射。表面信息仅几纳米，污染会改变表面组成与电子结构。",
+    "hint": "气体分子对表面的碰撞频率正比于压强；表面单层吸附只需约 1 s（$10^{-6}$ Torr 量级）。再考虑电子平均自由程与低能电子衍射。",
+    "explanation": "由气体动理论，单位面积表面的分子碰撞频率与压强成正比。在 $10^{-6}\\,\\mathrm{Torr}$ 附近，清洁表面在约 1 s 内即可被残余气体覆盖一个单层；而 XPS 的信息深度只有约 5–10 nm，AES、LEED 更表面敏感，吸附的外来碳、氧会显著改变表面组成、电子结构和衍射/能谱信号。UHV（约 $10^{-7}\\,\\mathrm{Pa}$ 或更低，远低于 $10^{-6}\\,\\mathrm{Torr}$）把覆盖时间延长几个数量级，可让实验在清洁表面上有足够测量时间（分钟至小时量级）；低气压还减少出射电子被残余气体散射，保证分析器测量。样品清洁、真空度和测量时间共同决定数据真实性。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/surface-analysis#5",
+    "node": "chemistry/advanced-analytical-chemistry/surface-analysis",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从吸附与脱附速率相等出发，推导 Langmuir 吸附等温线 $\\theta=\\frac{Kp}{1+Kp}$。列出模型的关键假设，并指出至少两种会使该模型失效的情形。",
+    "options": [],
+    "answer": "$\\theta=\\frac{Kp}{1+Kp}$，其中 $K=k_a/k_d$；低压时 $\\theta\\approx Kp$，高压时 $\\theta\\to1$。",
+    "hint": "设已占据位比例为 $\\theta$，吸附速率正比于 $p(1-\\theta)$、脱附速率正比于 $\\theta$；平衡时令两者相等。",
+    "explanation": "设表面覆盖度为 $\\theta$（已占据吸附位比例）。吸附速率 $r_a=k_a p(1-\\theta)$，脱附速率 $r_d=k_d\\theta$；平衡时 $r_a=r_d$，得 $k_a p(1-\\theta)=k_d\\theta$。令 $K=k_a/k_d$，则 $Kp(1-\\theta)=\\theta$，解得 $\\theta=Kp/(1+Kp)$。低压（$Kp\\ll1$）时 $\\theta\\approx Kp$，呈线性；高压（$Kp\\gg1$）时 $\\theta\\to1$，单层趋于饱和。模型假设：单层吸附、表面均匀、各吸附位等价独立、无横向相互作用、吸附/脱附可逆且动态平衡。若发生多层吸附（应改用 BET 等）、表面能量不均匀（Freundlich、Temkin 等）、吸附分子间有强横向相互作用或发生解离/不可逆化学吸附，Langmuir 模型就可能失效。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/trace-analysis#1",
+    "node": "chemistry/advanced-analytical-chemistry/trace-analysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "空白响应的标准偏差为 $s_b$，校准曲线斜率为 $k$。按常用的 $3s_b$、$10s_b$ 约定，下列说法正确的是：",
+    "options": [
+      "A. LOD $=10s_b/k$，LOQ $=3s_b/k$，两者都表示能准确定量的最低浓度",
+      "B. LOD $=3s_b/k$ 是可可靠检出的下限，LOQ $=10s_b/k$ 是可满足一定精密度与准确度要求的定量下限",
+      "C. LOD $=3k/s_b$，LOQ $=10k/s_b$",
+      "D. LOD 等于空白信号的平均值，LOQ 等于空白信号加噪声"
+    ],
+    "answer": "B",
+    "hint": "LOD/LOQ 分别是空白标准偏差的 3 倍、10 倍除以灵敏度（斜率）；注意区分“能否检出”和“能否定量”。",
+    "explanation": "常用定义 $\\mathrm{LOD}=3s_b/k$、$\\mathrm{LOQ}=10s_b/k$（IUPAC 常取 $3.3\\sigma/S$ 与 $10\\sigma/S$，系数依定义略有差异），其中 $k$ 为校准曲线斜率（灵敏度）。LOD 是给定置信度下能与空白区分的最低浓度或量，只保证检出；LOQ 才满足一定的精密度与准确度要求，可用于定量。它们不是把空白均值直接当检出限，而是基于空白波动的统计量，故 D 错；C 把斜率与标准差位置颠倒；A 把 LOD 与 LOQ 的公式对调并混淆用途。报告时必须写明定义、置信水平与空白标准差的测定方式，且方法检出限 MDL 通常高于仪器检出限 IDL。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/trace-analysis#2",
+    "node": "chemistry/advanced-analytical-chemistry/trace-analysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "痕量 Pb 分析中，超纯水与优级纯 $\\mathrm{HNO_3}$ 的空白都低，但“样品全程（含离心管、移液枪头、过滤膜）”的方法空白显著高于仅进样的仪器空白。最可能的原因与恰当的处理是：",
+    "options": [
+      "A. 检测器噪声变大，应直接提高灯电流",
+      "B. 前处理环节的容器或耗材溶出、操作污染；应做全过程方法空白，逐环节做空白以定位来源，清洗或更换容器与耗材、使用洁净操作",
+      "C. 样品本身 Pb 含量高导致基体效应；应稀释后重测",
+      "D. 校准曲线斜率偏低；应更换标准溶液"
+    ],
+    "answer": "B",
+    "hint": "比较“仪器空白”和“方法空白”涵盖的步骤差异：后者包括前处理、容器、试剂与操作；定位污染要做各环节的空白。",
+    "explanation": "仪器空白只反映进样系统与仪器本底；方法空白经历与样品完全相同的前处理、容器、试剂与操作步骤。题目中试剂与水本底低，但全程空白升高，说明污染来自前处理中的离心管、枪头、滤膜等耗材或容器溶出与操作环境（如 Fe、Pb、Zn 等尘埃）。应做全过程方法空白，并分别做容器空白、试剂空白、耗材空白以定位来源；使用酸浸泡清洗、低溶出材料（PTFE、石英等）、洁净台、洁净手套、减少暴露、分区操作。A、C、D 均不能解释“方法空白高于仪器空白”这一现象；仪器空白正常也不能排除前处理污染。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/trace-analysis#3",
+    "node": "chemistry/advanced-analytical-chemistry/trace-analysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某痕量元素校准曲线为 $A=0.0125c+0.003$，其中 $c$ 的单位为 $\\mu\\mathrm{g/L}$，$A$ 为空白校正前的响应。连续测 10 次空白的响应标准偏差 $s_b=0.00045$。按 $\\mathrm{LOD}=3s_b/k$、$\\mathrm{LOQ}=10s_b/k$ 计算该方法的 LOD 和 LOQ。",
+    "options": [],
+    "answer": "LOD $\\approx0.108\\,\\mu\\mathrm{g/L}$，LOQ $\\approx0.36\\,\\mu\\mathrm{g/L}$。",
+    "hint": "先由校准曲线读出灵敏度（斜率）$k=0.0125$，再分别用 $3s_b/k$ 和 $10s_b/k$ 计算，注意单位。",
+    "explanation": "灵敏度是校准曲线斜率 $k=0.0125$（响应单位每 $\\mu\\mathrm{g/L}$）。$\\mathrm{LOD}=3s_b/k=3\\times0.00045/0.0125=0.00135/0.0125=0.108\\,\\mu\\mathrm{g/L}$。$\\mathrm{LOQ}=10s_b/k=10\\times0.00045/0.0125=0.0045/0.0125=0.36\\,\\mu\\mathrm{g/L}$。截距 0.003 不参与按空白标准差计算的这一公式，但空白均值与波动应通过足够多次空白测量获得；实际样品还需扣除方法空白，并注意 LOD 与 LOQ 的定义、基体与置信水平。LOQ 约为 LOD 的 3.33 倍，是更可靠的定量下限。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/trace-analysis#4",
+    "node": "chemistry/advanced-analytical-chemistry/trace-analysis",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某水样中待测物用 SPE 富集 100 倍，回收率为 90%；但 SPE 柱带来的空白波动使 $s_b$ 增大约 150 倍，校准斜率基本不变。按 $\\mathrm{LOD}=3s_b/k$ 判断，富集后 LOD 是否改善？请解释原因，并给出改进思路。",
+    "options": [],
+    "answer": "不会改善，反而约变为原来的 $150/90\\approx1.67$ 倍（约变差 67%）；因为空白噪声增大的倍数超过净信号增大的倍数。",
+    "hint": "净信号增大倍数为富集倍数 × 回收率（$100\\times90\\%=90$），空白标准偏差增大 150 倍；LOD 与 $s_b$ 成正比、与 $k$ 成反比。",
+    "explanation": "设原方法空白标准差为 $s_b$、校准斜率为 $k$。富集后待测物浓度约提高 $F\\times R=100\\times0.90=90$ 倍，若富集后的标准曲线与样品经历同样前处理，则校准斜率相应增大为约 $90k$；但空白标准偏差增大为 $150s_b$。于是 $\\mathrm{LOD}'=3(150s_b)/(90k)=1.67\\times(3s_b/k)=1.67\\,\\mathrm{LOD}$，检出限反而变差约 67%。原因是富集同时把柱、试剂和操作中的待测物本底及波动放大：若空白噪声增长快于信号增长，净收益为负。改进：使用更低空白、更洁净的吸附剂/试剂/容器，做柱空白与方法空白校正，增加净化/选择性以减少共洗脱基体，提高回收率，优化 SPE 步骤以减少暴露；只有信号增益明显大于空白噪声增长时，富集才降低 LOD。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/trace-analysis#5",
+    "node": "chemistry/advanced-analytical-chemistry/trace-analysis",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从分配比 $D=c_o/c_w$ 的定义出发，推导一次液液萃取的萃取率 $E=\\frac{D}{D+V_w/V_o}$，并说明为什么在有机相总体积一定时，分多次萃取通常比一次萃取更有效。",
+    "options": [],
+    "answer": "$E=\\frac{DV_o}{DV_o+V_w}=\\frac{D}{D+V_w/V_o}$；$m$ 次萃取后残留分数为 $(1-E)^m$，故分多次可降低残留。",
+    "hint": "设水相与有机相体积分别为 $V_w$、$V_o$，平衡时 $D=(n_o/V_o)/(n_w/V_w)$，且 $n_o+n_w=n_0$；解出 $n_o/n_0$。多次时每次残留分数相乘。",
+    "explanation": "设初始待测物物质的量为 $n_0$，平衡后水相和有机相中分别为 $n_w$、$n_o$，则 $n_w+n_o=n_0$。分配比 $D=\\frac{c_o}{c_w}=\\frac{n_o/V_o}{n_w/V_w}$，所以 $\\frac{n_o}{n_w}=D\\frac{V_o}{V_w}$。从而 $n_o=\\frac{DV_o}{DV_o+V_w}n_0$，萃取率 $E=\\frac{n_o}{n_0}=\\frac{DV_o}{DV_o+V_w}=\\frac{D}{D+V_w/V_o}$。一次萃取后残留分数为 $1-E=\\frac{V_w}{DV_o+V_w}$。若将有机相总体积分成 $m$ 份并在每份新鲜有机相中重复萃取，$m$ 次后总残留分数为 $(1-E_{\\text{单份}})^m$（每份体积与 $D$ 相同），它小于同样总体积一次萃取的残留分数，所以分多次更有效。例：$D=4$、$V_w=V_o$ 时一次 $E=0.8$；分两次且每次体积减半，每次 $E=2/3$，总萃取率 $1-(1/3)^2=8/9\\approx88.9\\%$。代价是操作次数增加，可能带来乳化、损失与更大的溶剂/污染风险。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/bioanalysis#1",
+    "node": "chemistry/advanced-analytical-chemistry/bioanalysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "要用 ELISA 定量一个只有单一表位的小分子药物（半抗原）。下列模式及其信号—浓度关系正确的是：",
+    "options": [
+      "A. 夹心法：信号随药物浓度升高而升高，因为形成更多“抗体–药物–抗体”复合物",
+      "B. 竞争法：样品中的药物与固定量的标记药物竞争有限的抗体结合位点；药物浓度越高，结合的标记药物越少，信号越低",
+      "C. 竞争法：药物浓度越高，结合的标记药物越多，信号越高",
+      "D. 间接法：直接定量抗原，信号与药物浓度正相关且不需标记二抗"
+    ],
+    "answer": "B",
+    "hint": "小分子半抗原只有一个表位，不能同时被两株抗体夹住；竞争法中样品抗原与标记抗原争夺有限抗体位点。",
+    "explanation": "夹心 ELISA 需要抗原至少有两个不同表位，小分子半抗原因只有一个表位不能形成夹心，故 A 不适用。竞争法中抗体结合位点有限，样品中未标记药物与固定量的标记药物（或酶标药物）竞争；样品药物浓度越高，占据的位点越多，洗涤后保留的标记物越少，信号越低，故 B 正确、C 把关系说反。间接法主要用于检测样品中的抗体（固相抗原—样品抗体—酶标二抗），不是直接与游离小分子抗原竞争定量的模式，且需要酶标二抗，D 错。实际定量需标准曲线、空白、质控，并注意交叉反应与基质效应。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/bioanalysis#2",
+    "node": "chemistry/advanced-analytical-chemistry/bioanalysis",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "表面等离子体共振（SPR）为什么能在无标记条件下实时监测分子结合？如何由结合/解离传感图求出平衡解离常数 $K_D$？",
+    "options": [],
+    "answer": "金属膜表面的消逝波只感知约 200 nm 内的折射率（质量）变化，结合导致共振角或波长移动；由曲线拟合得 $k_{\\mathrm{on}}$ 与 $k_{\\mathrm{off}}$，$K_D=k_{\\mathrm{off}}/k_{\\mathrm{on}}$。",
+    "hint": "从消逝波场与表面质量/折射率的关系、以及结合/解离的速率方程出发。",
+    "explanation": "SPR 在金属膜（常用金膜）表面激发表面等离子体，消逝波穿透深度约 200 nm。分析物与固定在膜表面的配体结合时，表面质量浓度和折射率改变，使共振角或共振波长移动；检测器实时跟踪这一位移，因此无需标记即可监测结合与解离过程。对 1:1 结合模型 $A+B\\rightleftharpoons AB$，结合相 $dR/dt=k_{\\mathrm{on}}C(R_{\\max}-R)-k_{\\mathrm{off}}R$，解离相 $dR/dt=-k_{\\mathrm{off}}R$；拟合传感图可得 $k_{\\mathrm{on}}$、$k_{\\mathrm{off}}$，平衡解离常数 $K_D=k_{\\mathrm{off}}/k_{\\mathrm{on}}$（平衡时也可由 $R_{\\mathrm{eq}}$ 与浓度关系求 $K_D$）。需设参比通道扣除非特异性吸附与体相折射率变化，且结果依赖浓度范围、传质与所选模型是否适用。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/bioanalysis#3",
+    "node": "chemistry/advanced-analytical-chemistry/bioanalysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "25 °C 时，一价离子选择性电极按 $E=E^\\circ+\\frac{RT}{nF}\\ln a$ 响应。求理论能斯特斜率（mV/decade，即活度每增大 10 倍引起的电位变化），并计算活度从 $1.0\\times10^{-4}$ 增至 $1.0\\times10^{-3}$ 时电位变化多少。",
+    "options": [],
+    "answer": "斜率约 $59.2\\,\\mathrm{mV/decade}$；活度增大 10 倍，电位约升高 $59.2\\,\\mathrm{mV}$（阳离子；阴离子响应方向相反）。",
+    "hint": "对一价离子 $n=1$，取 $T=298.15\\,\\mathrm{K}$、$R=8.314\\,\\mathrm{J\\,mol^{-1}K^{-1}}$、$F=96485\\,\\mathrm{C/mol}$，用 $\\Delta E=\\frac{RT}{F}\\ln10$；decade 指活度乘 10。",
+    "explanation": "对一价阳离子，$E=E^\\circ+\\frac{RT}{F}\\ln a$。活度由 $a$ 增至 $10a$ 时，$\\Delta E=\\frac{RT}{F}\\ln 10=\\frac{8.314\\times298.15}{96485}\\times2.303\\approx0.05916\\,\\mathrm{V}=59.16\\,\\mathrm{mV}$，故理论斜率约 59.2 mV/decade。活度从 $10^{-4}$ 到 $10^{-3}$ 正是增大 10 倍，电位升高约 59.2 mV。对一价阴离子，响应方向相反（约 $-59.2$ mV/decade），应按相应的能斯特方程处理。实际电极常有亚能斯特响应、交叉响应与温度影响，需要校准并控制温度。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/bioanalysis#4",
+    "node": "chemistry/advanced-analytical-chemistry/bioanalysis",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "用 LC-MS/MS 测定血浆中的药物浓度，分别考察稳定同位素标记内标与结构类似物内标。下列评价最恰当的是：",
+    "options": [
+      "A. 稳定同位素内标与待测物化学性质几乎相同，常共洗脱，前处理回收率、电离效率与基质效应相近，能更好地校正这些波动；结构类似物内标匹配较差，且内标不能校正待测物与内标不同的非特异性结合或降解",
+      "B. 同位素内标质量更大，因此色谱保留时间必然与待测物完全不同，无法校正回收率",
+      "C. 结构类似物内标一定更好，因为它与待测物是完全相同的化合物",
+      "D. 只要加入内标，基质效应和前处理损失就被完全消除，无需再做方法验证"
+    ],
+    "answer": "A",
+    "hint": "比较同位素内标与待测物在色谱保留、前处理与电离上的相似性，以及内标法定量能校正和不能校正的因素。",
+    "explanation": "稳定同位素标记内标（如 $^{13}\\mathrm{C}$、$^{2}\\mathrm{H}$、$^{15}\\mathrm{N}$ 标记）与待测物结构相同、仅质量不同，物理化学性质、色谱保留、前处理回收和 ESI 电离行为都非常接近，在 LC-MS/MS 中常用峰面积比定量，能有效校正前处理损失、进样波动与离子抑制/增强（基质效应）等比例误差，故 A 正确。B 错：同位素质量差通常不显著改变反相色谱保留，二者常近似共洗脱。结构类似物内标不是同一化合物，保留和电离可能不同，校正能力较弱，C 错。D 错：内标不能消除所有基质效应，也不能校正如非特异性结合、降解、同位素交换或内标与待测物行为差异等误差；方法仍需选择性、基质效应、回收率、准确度、精密度与稳定性等验证，并用实际来源的空白基质配制标准与质控。"
+  },
+  {
+    "id": "chemistry/advanced-analytical-chemistry/bioanalysis#5",
+    "node": "chemistry/advanced-analytical-chemistry/bioanalysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某安培型酶葡萄糖传感器灵敏度不足。下列改进思路最合理的是：",
+    "options": [
+      "A. 只提高放大器增益；传感器灵敏度只取决于换能器，与酶固定化无关",
+      "B. 提高葡萄糖氧化酶的载量与固定化取向/电子传递效率，并用选择性膜或抗污层减少干扰物与非特异性吸附，同时优化换能器信噪比",
+      "C. 把识别元件换成普通抗体，利用其与葡萄糖的特异性结合直接产生催化电流",
+      "D. 只需增大取样体积；检出限与识别元件和噪声无关"
+    ],
+    "answer": "B",
+    "hint": "传感器由识别元件（酶等）与换能器组成；灵敏度、选择性、检出限受酶活性与固定化、传质、非特异性吸附和换能器噪声共同影响。",
+    "explanation": "化学/生物传感器的识别元件与换能器共同决定性能。葡萄糖氧化酶电极依靠酶催化葡萄糖氧化产生过氧化氢或转移电子，酶载量、固定化取向（保持活性与电子传递）、膜内传质、干扰物共氧化、非特异性吸附及换能器噪声都会影响灵敏度、选择性和 LOD。B 同时从识别元件、抗干扰与换能器信噪比角度改进，最合理。A 把灵敏度全归于换能器，单纯增大增益也会放大噪声，不能改善信噪比；C 普通抗体通常只结合不催化，不能直接产生安培催化电流，且对葡萄糖并不具备酶那样适用于催化放大的特异性；D 增大取样体积不能补偿识别元件与噪声的限制。灵敏度是校准曲线斜率，LOD 还受空白噪声影响，应综合优化并做方法验证。"
+  }
+]

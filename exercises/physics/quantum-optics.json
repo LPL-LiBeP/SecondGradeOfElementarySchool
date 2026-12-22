@@ -1,0 +1,392 @@
+[
+  {
+    "id": "physics/quantum-optics/quantized-field#1",
+    "node": "physics/quantum-optics/quantized-field",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "单模光场沿某一偏振方向的电场算符写成 $E=iE_0(a e^{i(\\mathbf k\\cdot\\mathbf r-\\omega t)}-a^\\dagger e^{-i(\\mathbf k\\cdot\\mathbf r-\\omega t)})$，其中 $E_0=\\sqrt{\\hbar\\omega/(2\\epsilon_0V)}$。在真空态 $|0\\rangle$ 中，下列哪一项正确？（取该单模、该点、该偏振分量。）",
+    "options": [
+      "A. $\\langle E\\rangle=0$，且 $\\langle E^2\\rangle=0$，所以真空没有电场涨落",
+      "B. $\\langle E\\rangle=0$，且 $\\langle E^2\\rangle=\\hbar\\omega/(2\\epsilon_0V)$",
+      "C. $\\langle E\\rangle=0$，且 $\\langle E^2\\rangle=3\\hbar\\omega/(2\\epsilon_0V)$",
+      "D. $\\langle E\\rangle\\neq0$，但 $\\langle E^2\\rangle=\\langle E\\rangle^2$"
+    ],
+    "answer": "B",
+    "hint": "把 $E^2$ 展开，注意 $aa|0\\rangle=0$，但 $aa^\\dagger|0\\rangle=|0\\rangle$。",
+    "explanation": "在数态 $|n\\rangle$ 中 $\\langle E^2\\rangle=E_0^2(2n+1)$；取 $n=0$ 得 $E_0^2=\\hbar\\omega/(2\\epsilon_0V)$，故 B 正确。$E^2$ 的交叉项 $a^2$、$(a^\\dagger)^2$ 在真空中的期望为零，但 $aa^\\dagger$ 项保留，所以不是零（A 错）；$3\\hbar\\omega/(2\\epsilon_0V)$ 对应 $n=1$（C 错）；真空的 $\\langle E\\rangle=0$ 而 $\\langle E^2\\rangle>0$，方差不为零（D 错）。这正是真空涨落；正规序只改变算符排列顺序，不代表物理电场算符的方差为零。"
+  },
+  {
+    "id": "physics/quantum-optics/quantized-field#2",
+    "node": "physics/quantum-optics/quantized-field",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "单模光场处于光子数态 $|n=2\\rangle$。它的归一化二阶相干函数 $g^{(2)}(0)=\\langle a^\\dagger a^\\dagger a a\\rangle/\\langle a^\\dagger a\\rangle^2$ 等于",
+    "options": [
+      "A. $0$",
+      "B. $0.5$",
+      "C. $1$",
+      "D. $2$"
+    ],
+    "answer": "B",
+    "hint": "对 $|n\\rangle$，$a^\\dagger a^\\dagger a a|n\\rangle=n(n-1)|n\\rangle$，不是 $n^2|n\\rangle$。",
+    "explanation": "$g^{(2)}(0)=n(n-1)/n^2=1-1/n$。$n=2$ 时为 $1/2$，选 B。$0$ 对应 $|1\\rangle$ 的反聚束；$1$ 是相干态的泊松极限；$2$ 是单模热光的聚束值。这里的关键是算符 $a^\\dagger a^\\dagger a a$ 与 $(a^\\dagger a)^2$ 不同，前者先湮灭两个光子再产生，本征值为 $n(n-1)$。"
+  },
+  {
+    "id": "physics/quantum-optics/quantized-field#3",
+    "node": "physics/quantum-optics/quantized-field",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单模光场处于光子数态 $|n=3\\rangle$。该态的电场方差 $\\langle(\\Delta E)^2\\rangle$ 是真空态相应方差的多少倍？并写出该态的平均光子数。",
+    "options": [],
+    "answer": "$7$ 倍；$\\langle n\\rangle=3$。",
+    "hint": "用 $\\langle E^2\\rangle=E_0^2(2n+1)$，其中 $E_0^2=\\hbar\\omega/(2\\epsilon_0V)$。",
+    "explanation": "由 $E=E_0\\cdot i(ae^{i\\theta}-a^\\dagger e^{-i\\theta})$ 得 $\\langle E^2\\rangle=E_0^2(2n+1)$，且 $\\langle E\\rangle=0$，所以方差就是该值。真空 $n=0$ 为 $E_0^2$，$n=3$ 为 $7E_0^2$，故为 $7$ 倍。平均光子数 $3$。注意数态的相位完全不定，电场均值虽为零，方差却比真空大；$g^{(2)}(0)=1-1/3=2/3$，是亚泊松（反聚束）统计。"
+  },
+  {
+    "id": "physics/quantum-optics/quantized-field#4",
+    "node": "physics/quantum-optics/quantized-field",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "激发态原子置于真空腔中，即使没有热光子也能自发辐射。请从电场算符的正负频分解说明这一现象；并解释为什么对哈密顿量做正规序（normal ordering）并不能把该效应“删掉”。",
+    "options": [],
+    "answer": "关键是 $E^{(-)}$ 含产生算符 $a^\\dagger$，作用在真空上不为零；而且电偶极相互作用 $-d\\cdot E$ 不是只由 $\\langle E\\rangle$ 决定。正规序只移去哈密顿量的真空零点能，不改变物理电场的真空涨落和跃迁矩阵元。",
+    "hint": "写出 $E=E^{(+)}+E^{(-)}$，分别含 $a$ 与 $a^\\dagger$，注意它们互为伴随。",
+    "explanation": "电偶极耦合中 $H_{\\rm int}=-\\hat d\\,E$，取旋波近似时，原子下降项 $\\sigma_-$ 与 $E^{(-)}$ 中的 $a^\\dagger$ 配对，矩阵元 $\\langle g,1|H_{\\rm int}|e,0\\rangle\\propto\\langle0|a a^\\dagger|0\\rangle$ 非零；等价地，真空的 $\\langle E^2\\rangle\\neq0$ 提供零点涨落。因此“真空没有光子”只意味着数算符的平均值为零，不意味着场算符没有量子涨落。正规序 $:H:$ 把 $a^\\dagger a$ 排在前面，仅将零点能 $\\tfrac12\\hbar\\omega$ 从能量中减去（重整化能量零点）；它既不改变电场算符在海森堡演化中的方差，也不使 $|e,0\\rangle$ 与 $|g,1\\rangle$ 的耦合矩阵元归零。若把 $E^{(-)}$ 忽略，会同时丢掉自发辐射、Lamb 位移和压缩等真空效应。"
+  },
+  {
+    "id": "physics/quantum-optics/quantized-field#5",
+    "node": "physics/quantum-optics/quantized-field",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：对单模光子数态 $|n\\rangle$（$n\\ge1$），有 $g^{(2)}(0)=1-1/n$，并据此判断 $|1\\rangle$ 与 $|2\\rangle$ 是否反聚束。",
+    "options": [],
+    "answer": "证明 $a^\\dagger a^\\dagger a a|n\\rangle=n(n-1)|n\\rangle$，然后除以 $\\langle n\\rangle^2$。",
+    "hint": "先算 $N(N-1)$ 在 $|n\\rangle$ 的期望，再除以 $\\langle N\\rangle^2$；注意 $g^{(2)}(0)$ 的分母是平均光子数的平方。",
+    "explanation": "令 $N=a^\\dagger a$。先作用右边两个 $a$：$a|n\\rangle=\\sqrt n|n-1\\rangle$，再作用 $a$ 得 $\\sqrt{n(n-1)}|n-2\\rangle$；随后两个 $a^\\dagger$ 逐步产生回来，得到 $a^\\dagger a^\\dagger a a|n\\rangle=n(n-1)|n\\rangle$。因此分子期望为 $n(n-1)$，分母 $\\langle a^\\dagger a\\rangle^2=n^2$，故 $g^{(2)}(0)=(n(n-1))/n^2=1-1/n$。$|1\\rangle$ 给出 $g^{(2)}(0)=0$，是理想反聚束（不可能同时探测到两个光子）；$|2\\rangle$ 给出 $1/2<1$，也是反聚束但较“浅”。只有相干态/大数极限才趋近 1，热光的 $g^{(2)}(0)=2$。注意证明用到 $n\\ge1$，$n=0$ 时分母为零，$g^{(2)}$ 在该态未定义。"
+  },
+  {
+    "id": "physics/quantum-optics/coherent-states#1",
+    "node": "physics/quantum-optics/coherent-states",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "单模相干态 $|\\alpha\\rangle$ 是下列哪个算符的本征态？",
+    "options": [
+      "A. 湮灭算符 $a$，本征值 $\\alpha$",
+      "B. 产生算符 $a^\\dagger$，本征值 $\\alpha$",
+      "C. 光子数算符 $a^\\dagger a$，本征值 $|\\alpha|^2$",
+      "D. 电场算符的相位算符，本征值 $0$"
+    ],
+    "answer": "A",
+    "hint": "$|\\alpha\\rangle=e^{-|\\alpha|^2/2}\\sum_n \\alpha^n|n\\rangle/\\sqrt{n!}$，直接作用 $a$ 并用 $\\sqrt n/\\sqrt{(n-1)!}=\\sqrt{n!}$。",
+    "explanation": "$a|\\alpha\\rangle=e^{-|\\alpha|^2/2}\\sum_n \\alpha^n\\sqrt n|n-1\\rangle/\\sqrt{n!}=\\alpha|\\alpha\\rangle$，选 A。$a^\\dagger$ 没有归一化本征态（B 错）；相干态不是数态，光子数有泊松分布而非确定值（C 错）；它也不是相位本征态，只是相对经典场有确定复振幅、相位由 $|\\alpha|$ 和 $\\arg\\alpha$ 描述（D 错）。相干态是湮灭算符的非厄米本征态，这与“经典场有确定振幅”相对应，但并不意味着没有真空噪声。"
+  },
+  {
+    "id": "physics/quantum-optics/coherent-states#2",
+    "node": "physics/quantum-optics/coherent-states",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "取无量纲正交分量 $X=(a+a^\\dagger)/2$、$P=(a-a^\\dagger)/(2i)$（故 $[X,P]=i/2$）。对压缩参数 $r>0$ 的压缩真空态 $S(r)|0\\rangle$，下列哪组正交分量方差正确？",
+    "options": [
+      "A. $\\operatorname{Var}X=\\operatorname{Var}P=1/4$",
+      "B. $\\operatorname{Var}X=e^{-2r}/4$，$\\operatorname{Var}P=e^{2r}/4$",
+      "C. $\\operatorname{Var}X=e^{r}/2$，$\\operatorname{Var}P=e^{-r}/2$",
+      "D. $\\operatorname{Var}X=e^{-2r}/2$，$\\operatorname{Var}P=e^{2r}/2$"
+    ],
+    "answer": "B",
+    "hint": "压缩算符把 $X$ 乘以 $e^{-r}$、把 $P$ 乘以 $e^{r}$；真空方差本来各为 $1/4$。",
+    "explanation": "在压缩算符 $S(r)=\\exp[\\tfrac r2(a^{\\dagger 2}-a^2)]$ 下，$X$ 的涨落被压缩 $e^{-r}$ 倍、$P$ 的涨落被放大 $e^{r}$ 倍；真空方差均为 $1/4$，故 B 正确。$1/2$ 是按另一种无量纲约定（$X\\propto a+a^\\dagger$ 而不是除以 2）写出的真空方差，若采用不同定义要整体核对因子；在本题 $[X,P]=i/2$ 下真空为 $1/4$（A 错）。$e^{\\pm r}$ 与 $e^{\\pm2r}$ 的混用是常见错误：$r$ 同时使振幅和方差改变，但方差按 $e^{\\mp2r}$ 变化（C、D 错）。乘积 $\\operatorname{Var}X\\operatorname{Var}P=1/16$，仍是最小不确定态。"
+  },
+  {
+    "id": "physics/quantum-optics/coherent-states#3",
+    "node": "physics/quantum-optics/coherent-states",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "取相干态 $|\\alpha\\rangle$，$\\alpha=2$（实数）。求真空概率 $P(0)$ 与单光子概率 $P(1)$，并求平均光子数。",
+    "options": [],
+    "answer": "$P(n)=e^{-|\\alpha|^2}|\\alpha|^{2n}/n!$；$P(0)=e^{-4}\\approx0.0183$，$P(1)=4e^{-4}\\approx0.0733$，$\\langle n\\rangle=4$。",
+    "hint": "相干态服从参数为 $|\\alpha|^2$ 的泊松分布，直接代入。",
+    "explanation": "将 $|\\alpha=2\\rangle=e^{-2}\\sum_n 2^n|n\\rangle/\\sqrt{n!}$ 展开，得 $P(n)=e^{-4}4^n/n!$。所以 $P(0)=e^{-4}\\approx0.0183$（约 $1.83\\%$），$P(1)=4e^{-4}\\approx0.0733$（约 $7.33\\%$）。平均光子数 $\\langle n\\rangle=|\\alpha|^2=4$，方差也是 $4$。注意 $|\\alpha|^2$ 是平均光子数，不是非对角相干项；也不要把真空概率写成 $e^{-2}$（那是归一化因子的平方，不是 $P(0)$）。"
+  },
+  {
+    "id": "physics/quantum-optics/coherent-states#4",
+    "node": "physics/quantum-optics/coherent-states",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "不同相干态 $|\\alpha\\rangle$、$|\\beta\\rangle$ 是否正交？既然它们不正交，为何仍常用相干态展开或描述光场？请给出至少两点理由，并写出重叠模平方。",
+    "options": [],
+    "answer": "$|\\langle\\beta|\\alpha\\rangle|^2=e^{-|\\alpha-\\beta|^2}$，一般不为零；相干态是“超完备”而非正交基。它们有确定复振幅、服从泊松统计并保持相干性，且满足单位分解。",
+    "hint": "写出 $|\\alpha\\rangle=e^{-|\\alpha|^2/2}\\sum_n \\alpha^n|n\\rangle/\\sqrt{n!}$，做内积；再想经典场描述的极限与 $(1/\\pi)\\int d^2\\alpha|\\alpha\\rangle\\langle\\alpha|=I$。",
+    "explanation": "$\\langle\\beta|\\alpha\\rangle=e^{-(|\\alpha|^2+|\\beta|^2)/2}e^{\\beta^*\\alpha}$，故 $|\\langle\\beta|\\alpha\\rangle|^2=e^{-|\\alpha-\\beta|^2}$。仅当 $|\\alpha-\\beta|\\to\\infty$ 才近似正交，有限间隔时非正交；因此全部相干态不能构成正交本征基。但相干态“超完备”：存在单位分解 $(1/\\pi)\\int d^2\\alpha|\\alpha\\rangle\\langle\\alpha|=I$，可用来展开任意态或算符的 $P$ 表示；它们是湮灭算符本征态，期望值可平滑地对应经典复振幅，光子数服从泊松分布（$\\operatorname{Var}n=\\langle n\\rangle$），且与真空一样满足最小不确定关系。非正交不造成矛盾：它们不是可完美区分的经典状态，激光/相干态的测量结果也含真空噪声。"
+  },
+  {
+    "id": "physics/quantum-optics/coherent-states#5",
+    "node": "physics/quantum-optics/coherent-states",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一束相干光平均光子数为 $\\bar n=4$，通过损耗效率 $\\eta=0.5$ 的分束器（其余端口为真空）。求输出光子的平均数和光子数方差。",
+    "options": [],
+    "answer": "输出 $\\bar n'=\\eta\\bar n=2$，方差也为 $2$（输出仍是相干态）。",
+    "hint": "理想分束器将相干态 $|\\alpha\\rangle$ 变为 $|\\sqrt\\eta\\,\\alpha\\rangle$；相干态光子数方差等于平均数。",
+    "explanation": "分束器对相干态的变换是 $|\\alpha\\rangle\\to|\\sqrt\\eta\\,\\alpha\\rangle$，另外的真空不贡献光子。于是 $\\bar n'=\\eta|\\alpha|^2=0.5\\times4=2$。输出仍是相干态（纯态），光子数服从泊松分布，所以 $\\operatorname{Var}n'=\\bar n'=2$。也可用分束器统计：透过光子数服从参数 $\\eta$ 的二项稀释，得到 $\\bar n'=\\eta\\bar n$、$\\operatorname{Var}n'=\\eta(1-\\eta)\\bar n+\\eta^2\\operatorname{Var}n=0.5(0.5)(4)+0.25(4)=2$；两项必须都计入。注意输出不是“平均 2 个但方差仍为 4”；损耗把一部分真空噪声混入，但相干态整体仍为相干态、方差等于均值。"
+  },
+  {
+    "id": "physics/quantum-optics/cavity-qed#1",
+    "node": "physics/quantum-optics/cavity-qed",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Jaynes–Cummings 模型在腔模与原子的共振点（$\\Delta=0$）处取单光子耦合强度为 $g$。在总激发数为 1 的子空间 $\\{|e,0\\rangle,|g,1\\rangle\\}$ 中，两个缀饰能级之间的真空 Rabi 分裂是",
+    "options": [
+      "A. $hbar g$",
+      "B. $sqrt2hbar g$",
+      "C. $2hbar g$",
+      "D. $4hbar g$"
+    ],
+    "answer": "C",
+    "hint": "写出 $2\\times2$ 矩阵 $\\begin{pmatrix}0&g\\\\g&0\\end{pmatrix}$（以 $\\hbar g$ 为单位），本征值为 $\\pm g$。",
+    "explanation": "在 $\\{|e,0\\rangle,|g,1\\rangle\\}$ 中，$H_{\\rm int}=\\hbar g(\\sigma_+a+\\sigma_-a^\\dagger)$ 的非对角元为 $\\hbar g$，矩阵 $\\begin{pmatrix}0&\\hbar g\\\\\\hbar g&0\\end{pmatrix}$ 的本征值为 $\\pm\\hbar g$，两本征值之差为 $2\\hbar g$，选 C。这里 $g$ 是单光子耦合（角频率量纲）；$\\sqrt2 g$ 只会出现在 $n=1$ 的激发子空间 $\\sqrt{n+1}g$ 等位置，不是真空劈裂。实验上“真空 Rabi 双峰”的间距是 $2g$（按循环频率写作 $2g/(2\\pi)$），不要把 $g$ 本身当峰间距。"
+  },
+  {
+    "id": "physics/quantum-optics/cavity-qed#2",
+    "node": "physics/quantum-optics/cavity-qed",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某单模腔与二能级原子的共振耦合强度为 $g=2\\pi\\times10\\,\\mathrm{MHz}$，腔光子数衰减率为 $\\kappa=2\\pi\\times2\\,\\mathrm{MHz}$，原子布居衰减率为 $\\gamma=2\\pi\\times0.5\\,\\mathrm{MHz}$。按 $C=g^2/(\\kappa\\gamma)$ 计算协同参数 $C$；并判断参数上是否处于强耦合（$g\\gg\\kappa,\\gamma$）。",
+    "options": [],
+    "answer": "$C=\\dfrac{(10)^2}{2\\times0.5}=100$（公因子 $2\\pi$ 消去）；$g$ 比 $\\kappa,\\gamma$ 都大，参数上满足强耦合。",
+    "hint": "取 $g/2\\pi=10$、$\\kappa/2\\pi=2$、$\\gamma/2\\pi=0.5$ 代入 $C=g^2/(\\kappa\\gamma)$；共同因子 $2\\pi$ 会约掉。",
+    "explanation": "$C=\\frac{(2\\pi\\times10)^2}{(2\\pi\\times2)(2\\pi\\times0.5)}=\\frac{100}{1}=100$。$g/(2\\pi)=10\\,\\mathrm{MHz}$ 大于 $\\kappa/(2\\pi)=2\\,\\mathrm{MHz}$ 和 $\\gamma/(2\\pi)=0.5\\,\\mathrm{MHz}$，所以在“$\\kappa,\\gamma$ 为布居/光子数衰减率、$g$ 为角频率”的约定下满足强耦合参数条件。$C=100\\gg1$ 表明合作耦合速率超过耗散。注意不同文献把 $\\kappa,\\gamma$ 定义为振幅衰减率或线宽时，$C$ 可能相差因子 2 或 4；强耦合的严格边界也需考虑失谐和两个耗散通道，不能只以 $C\\gg1$ 作为充分条件。"
+  },
+  {
+    "id": "physics/quantum-optics/cavity-qed#3",
+    "node": "physics/quantum-optics/cavity-qed",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在色散区 $|\\Delta|=|\\omega_a-\\omega_c|\\gg g\\sqrt{n+1}$，有效哈密顿量给出腔频率移动 $\\pm\\chi$，其中 $\\chi$ 等于",
+    "options": [
+      "A. $g$",
+      "B. $g^2/Delta$",
+      "C. $g/Delta$",
+      "D. $Delta^2/g$"
+    ],
+    "answer": "B",
+    "hint": "对 $|e,n\\rangle$ 与 $|g,n+1\\rangle$ 作二阶微扰，能移 $\\sim g^2(n+1)/\\Delta$，对 $n$ 的线性系数即 $\\chi$。",
+    "explanation": "把 $\\frac{\\Delta}{2}\\pm\\frac12\\sqrt{\\Delta^2+4g^2(n+1)}$ 在 $\\Delta\\gg g\\sqrt{n+1}$ 下展开；或对交换项做二阶微扰。得能移中含 $\\pm g^2(n+1)/\\Delta$，因此光子数每增加 1、腔频率移动约 $\\pm g^2/\\Delta$（数值符号和能级有关）。选 B。$g/\\Delta$ 无量纲（若 $g,\\Delta$ 为频率）而 $\\chi$ 必须有频率量纲，故 C 错；A、D 也不符合二阶展开。色散读出正是利用腔透射峰随原子状态 $\\pm\\chi$ 移动，若 $|\\Delta|$ 不够大会进入强耦合而非简单色散。"
+  },
+  {
+    "id": "physics/quantum-optics/cavity-qed#4",
+    "node": "physics/quantum-optics/cavity-qed",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么真空 Rabi 分裂可以在腔内“没有外部激光光子”的条件下出现？请从能量守恒与缀饰态角度解释，并说明它与“自发辐射”的联系。",
+    "options": [],
+    "answer": "共振时 $|e,0\\rangle$ 与 $|g,1\\rangle$ 能量相同；原子激发能、腔场零光子和一光子态构成简并子空间，交换耦合使两者杂化成缀饰态，分裂 $2\\hbar g$。真空场涨落提供耦合；原子激发的能量在原子与腔场间可逆转移。",
+    "hint": "总激发数 $N_{\\rm exc}=\\sigma_+\\sigma_-+a^\\dagger a$ 与 JCM 哈密顿量对易；$|e,0\\rangle$ 和 $|g,1\\rangle$ 的 $N_{\\rm exc}$ 都为 1。",
+    "explanation": "取共振 $\\omega_a=\\omega_c$，RWA 下 $|e,0\\rangle$ 与 $|g,1\\rangle$ 是总激发数 1 的简并态。耦合项 $\\hbar g(\\sigma_+a+\\sigma_-a^\\dagger)$ 把它们相连，本征态为 $(|e,0\\rangle\\pm|g,1\\rangle)/\\sqrt2$，能量 $\\omega_0\\pm g$，故可见 $2g$ 的真空 Rabi 劈裂。这一过程不需要预先存在的实光子：系统的能量是原子激发能；“真空”指腔模处于零光子态，但腔场 $E^{(-)}$ 中的产生算符与 $\\sigma_-$ 配对，允许原子把激发能变成腔光子，随后又可吸收回来。它是可逆的真空耦合，与开放系统里原子通过连续真空模式不可逆衰变的自发辐射同源；区别在于腔把模式的态密度和 $g$ 集中起来，使相干交换速率 $g$ 超过 $\\kappa,\\gamma$，于是看到分裂而不是单纯指数衰减。若给腔一个探测光子，线性透射谱同样会在 $\\omega_0\\pm g$ 处出现双峰；那是“单光子探测”极限下的同一缀饰结构，并非经典强激光的功率展宽效应。"
+  },
+  {
+    "id": "physics/quantum-optics/cavity-qed#5",
+    "node": "physics/quantum-optics/cavity-qed",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "比较高 Q 腔中的“强耦合真空 Rabi 分裂”与“Purcell 增强/抑制”。它们分别处在什么耦合区、各自的判据是什么？为什么仅说“腔的 Q 很高”不能保证出现强耦合或 Purcell 增强？",
+    "options": [],
+    "answer": "强耦合：增大的 $g$ 使可逆交换快于耗散，约 $g\\gg\\kappa,\\gamma$，光谱出现缀饰分裂；Purcell：弱耦合 $g\\ll\\kappa$（或更大失谐），腔模可绝热消去，改变自发辐射速率，零失谐时 $\\Gamma_P/\\gamma_0=4g^2/(\\kappa\\gamma_0)$。还需原子在模式波腹、偶极取向与偏振匹配、频率近共振；模式体积 $V_{\\rm eff}$ 也关键。",
+    "hint": "从 $g$、$\\kappa$、$\\gamma$ 三者的比较出发；Purcell 公式含 $g^2/\\kappa$ 与失谐分母。",
+    "explanation": "强耦合与 Purcell 都要求 $g$ 足够大，但 $g$ 不只是由 $Q$ 决定：$g\\propto d\\sqrt{\\omega/(\\epsilon_0V_{\\rm eff})}$，还需有效模式体积小、原子位于波腹、偶极矩与场偏振对齐。强耦合区 $g$ 大于 $\\kappa,\\gamma$（严格比较需计入因子约定），腔—原子间能量可逆交换，单个激发在 $|e,0\\rangle$ 与 $|g,1\\rangle$ 间 Rabi 振荡，谱线分裂为 $2g$；耗散只是加宽谱线。Purcell 区 $g\\ll\\kappa$（或远失谐），腔不能保存激发，消去腔模后原子通过腔通道不可逆衰变，速率 $\\Gamma_P=g^2\\kappa/[\\Delta^2+(\\kappa/2)^2]$，零失谐时 $\\Gamma_P=4g^2/\\kappa$；与自由空间 $\\gamma_0$ 比较得增强倍数 $4g^2/(\\kappa\\gamma_0)$。通过相干反馈可抑制/增强辐射，取决于干涉相位。高 $Q$ 只使 $\\kappa$ 小，但若 $V_{\\rm eff}$ 大、$g$ 小或位置失配，仍可能不够；反之高 $Q$ 也未必缩短原子寿命，因为只有进入腔模且被收集的辐射才被改变。"
+  },
+  {
+    "id": "physics/quantum-optics/photon-entanglement#1",
+    "node": "physics/quantum-optics/photon-entanglement",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两个全同的单光子分别从 50:50 对称分束器的两个输入端口入射（输入态 $|1,1\\rangle$）。输出端的符合计数概率（两输出口各探测到一个光子）等于",
+    "options": [
+      "A. $0$",
+      "B. $1/4$",
+      "C. $1/2$",
+      "D. $1$"
+    ],
+    "answer": "A",
+    "hint": "分束器变换 $|1,1\\rangle\\to(|2,0\\rangle-|0,2\\rangle)/\\sqrt2$；$|2,0\\rangle$ 和 $|0,2\\rangle$ 都没有“每口一个”的项。",
+    "explanation": "理想对称分束器对光子产生算符作 Hubbard–Stratonovich 变换（相位约定可差符号），输出为 $(|2,0\\rangle-|0,2\\rangle)/\\sqrt2$。所以每个输出口要么 2 个要么 0 个，符合概率为 0，选 A。这是 HOM 双光子干涉（聚束）；经典可区分光子的符合概率为 $1/2$。注意这是理想全同、单模和零时间延迟的极限，真实实验有可见度限制；且 HOM 零符合证明模式全同性/聚束，不等于证明输入一定是纠缠光子对，相干光/热光也可能给出类似图案，需联合统计检验。"
+  },
+  {
+    "id": "physics/quantum-optics/photon-entanglement#2",
+    "node": "physics/quantum-optics/photon-entanglement",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某偏振纠缠源的退相干使非对角元按因子 $\\eta=0.85$ 缩小，其余布居不变。取最优 CHSH 测量角时 $S=2\\sqrt2\\eta$。求 $S$（保留三位小数），并判断是否违反 CHSH 不等式。",
+    "options": [],
+    "answer": "$S=2\\sqrt2\\times0.85\\approx2.404$。因为 $S>2$，在该统计/模型下违反局域实在论的 CHSH 界；但 $S<2\\sqrt2$ 表示非理想可见度，且真正的无漏洞结论还需关闭探测、定域性等漏洞。",
+    "hint": "CHSH 经典界 $|S|\\le2$，量子 Tsirelson 界 $2\\sqrt2$，退相干后的可见度阈值为 $\\eta>1/\\sqrt2$。",
+    "explanation": "$S=2\\sqrt2\\times0.85=2.405$（更精确地 $2.40416$，三位小数 $2.404$）。$S>2$ 所以超出经典 CHSH 界；但 $S<2.828$，是部分退相干。注意若固定用正文那组测量角并只把相位相干项乘 $\\eta$，线性关系正是 $S=2\\sqrt2\\eta$；对非最优角或别的噪声模型常数可能不同。无漏洞检验还要求探测效率足够高（或采用无效率漏洞方案）、两端空间类分离、设置选择独立，不能只看 $S>2$。可见度阈值 $\\eta_{\\rm crit}=1/\\sqrt2\\approx0.707$。"
+  },
+  {
+    "id": "physics/quantum-optics/photon-entanglement#3",
+    "node": "physics/quantum-optics/photon-entanglement",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于纠缠与相对论因果性，下列哪项正确？",
+    "options": [
+      "A. 一方测量可让另一方瞬时看到信息变化，因此可用于超光速通信",
+      "B. 对纠缠纯态做局域测量，另一方的局域约化密度矩阵和统计结果不变；只有关联联合测量才显示纠缠",
+      "C. 任何纠缠态都一定违反 CHSH 不等式，反之亦然",
+      "D. 混合态的 concurrence $C=0$ 也可能含有一定纠缠"
+    ],
+    "answer": "B",
+    "hint": "对 $|\\Phi^+\\rangle$，任一方约化密度矩阵为 $I/2$，与对方所在基/测量结果无关；无信号定理仍成立。",
+    "explanation": "$B$ 说的是无信号性：局域操作和经典通信不会改变另一方的约化态。A 错（不能超光速传信）；C 错：某些纠缠态（如可分离阈值附近的 Werner 态）仍不违反 CHSH，而 Bell 违反一定意味着纠缠，但“任何”两字不成立；D 错：对两比特态，concurrence 为零当且仅当可分（Wootters），$C>0$ 才算纠缠。故选 B。注意 $|\\Phi^+\\rangle$ 的条件结果在双方关联中体现为 100% 相关，但单独看任何一方都是均匀随机，不能传信号。"
+  },
+  {
+    "id": "physics/quantum-optics/photon-entanglement#4",
+    "node": "physics/quantum-optics/photon-entanglement",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "纯两比特偏振态为 $|\\psi\\rangle=\\cos(\\pi/6)|HH\\rangle+\\sin(\\pi/6)|VV\\rangle$。求其 concurrence $C$。",
+    "options": [],
+    "answer": "$C=2|\\alpha\\beta|=2\\cos\\theta\\sin\\theta=\\sin2\\theta=\\sin(\\pi/3)=\\sqrt3/2\\approx0.866$。",
+    "hint": "对两比特纯态，concurrence $C=2|\\alpha\\beta|$，其中 $\\alpha,\\beta$ 是 $\\{|00\\rangle,|11\\rangle\\}$ 分量的概率振幅；本题 $\\theta=\\pi/6$。",
+    "explanation": "这里 $\\alpha=\\cos(\\pi/6)=\\sqrt3/2$，$\\beta=\\sin(\\pi/6)=1/2$。故 $C=2|\\alpha\\beta|=2\\cdot(\\sqrt3/2)(1/2)=\\sqrt3/2\\approx0.866$。它是纯态最大纠缠值 1 的 $86.6\\%$；$C=0$ 可分、$C=1$ 最大纠缠。也可以用约化态：$\\rho_A=\\cos^2\\theta|H\\rangle\\langle H|+\\sin^2\\theta|V\\rangle\\langle V|$，$\\det\\rho_A=\\alpha^2\\beta^2=3/16$，$C=2\\sqrt{\\det\\rho_A}=\\sqrt3/2$。"
+  },
+  {
+    "id": "physics/quantum-optics/photon-entanglement#5",
+    "node": "physics/quantum-optics/photon-entanglement",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "SPDC 产生的单臂输出常测到 $g^{(2)}(0)\\approx2$（类似热光）。能否据此断言该光源没有纠缠、不能用于量子信息？请说明应测量什么，并指出后选择的作用与限制。",
+    "options": [],
+    "answer": "不能。SPDC 每个输出模式单独看是热态，但两模（信号/闲频）可以有强光子数关联和相位纠缠，如双模压缩态/偏振纠缠；单臂 $g^{(2)}=2$ 只说明该边缘模式是热统计。应测跨模式关联、单模宣布后的反聚束、HOM 可见度、Bell/CHSH 及全同性与损耗；宣布/后选择可改善可见度但会限制成码率/公平采样，并引入探测效率等漏洞。",
+    "hint": "想想双模压缩真空 $\\sum_n c_n|n,n\\rangle$：只看一路，光子数分布是热分布；但联合测量有强关联，且两模之间存在相位信息。",
+    "explanation": "SPDC 的低增益哈密顿量 $H_{\\rm int}\\propto a_s^\\dagger a_i^\\dagger+aa$ 主要产生成对光子；其双模压缩真空 $\\sum_n c_n|n,n\\rangle$ 的边缘统计是热的，所以单臂 $g^{(2)}(0)\\approx2$，但两臂有强光子数关联与相位相干，可以作为 heralded 单光子源、纠缠源（经偏振/路径编码）或 HOM 输入。单臂 $g^{(2)}$ 不包含跨模式关联信息，不能作为“无纠缠”的判据；反之单臂 $g^{(2)}=2$ 也不足以证明有纠缠，需要联合测量。用“宣布式”后选择（如在闲频臂探测到光子）可得到条件单光子，$g^{(2)}_c(0)$ 可很低，但宣布效率/多对抑制/损耗决定亮度与纯度；Bell 检验还需注意后选择公平性、探测效率与空间类分离。"
+  },
+  {
+    "id": "physics/quantum-optics/open-optical-systems#1",
+    "node": "physics/quantum-optics/open-optical-systems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "二能级原子在零温热库中只经历振幅阻尼 $\\gamma\\mathcal D[\\sigma_-]$，且没有纯退相干。其布居弛豫时间 $T_1$ 与相干时间 $T_2$ 的关系是",
+    "options": [
+      "A. $T_2=T_1$",
+      "B. $T_2=2T_1$",
+      "C. $T_2=T_1/2$",
+      "D. $T_2$ 与 $T_1$ 无关，可以为任意值"
+    ],
+    "answer": "B",
+    "hint": "主方程中 $\\rho_{ee}$ 以速率 $\\gamma$ 衰减，$\\rho_{eg}$ 以速率 $\\gamma/2$ 衰减；$T_1=1/\\gamma$，$T_2=2/\\gamma$。",
+    "explanation": "由 $\\dot\\rho_{ee}=-\\gamma\\rho_{ee}$ 与 $\\dot\\rho_{eg}=-\\tfrac{\\gamma}{2}\\rho_{eg}$ 得 $T_1=1/\\gamma$、$T_2=2/\\gamma$，选 B。相干项有两个态振幅，各衰减 $\\gamma/2$，所以无纯退相干时 $T_2=2T_1$；若存在纯退相干 $\\gamma_\\phi$，则 $1/T_2=\\gamma/2+\\gamma_\\phi$，$T_2$ 更短（D 错，但只在含额外噪声时可变；题设限定无纯退相干）。注意不要与“$T_2$ 是能量弛豫的两倍”记反：是 $T_2=2T_1$。"
+  },
+  {
+    "id": "physics/quantum-optics/open-optical-systems#2",
+    "node": "physics/quantum-optics/open-optical-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某超导量子比特测得 $T_1=100\\,\\mu\\mathrm{s}$；在只考虑能量弛豫贡献时，它的纯相位相干时间本应为 $2T_1=200\\,\\mu\\mathrm{s}$。若实验测得 $T_2=50\\,\\mu\\mathrm{s}$，求纯退相干时间 $T_\\phi=1/\\gamma_\\phi$。",
+    "options": [],
+    "answer": "由 $1/T_2=1/(2T_1)+1/T_\\phi$，得 $1/T_\\phi=1/50-1/200=3/200\\,\\mu\\mathrm{s}^{-1}$，所以 $T_\\phi=200/3\\approx66.7\\,\\mu\\mathrm{s}$；纯退相干速率 $\\gamma_\\phi=3/200\\,\\mu\\mathrm{s}^{-1}=0.015\\,\\mu\\mathrm{s}^{-1}$（若再问 $T_2$ 与 $T_\\phi$ 的区别）。",
+    "hint": "使用 $1/T_2=1/(2T_1)+\\gamma_\\phi$，其中 $\\gamma_\\phi=1/T_\\phi$。",
+    "explanation": "能量弛豫贡献速率 $1/(2T_1)=1/200\\,\\mu\\mathrm{s}^{-1}$，总退相干速率 $1/T_2=1/50\\,\\mu\\mathrm{s}^{-1}=4/200\\,\\mu\\mathrm{s}^{-1}$。故纯退相干速率 $\\gamma_\\phi=(4-1)/200=3/200\\,\\mu\\mathrm{s}^{-1}=0.015\\,\\mu\\mathrm{s}^{-1}$，$T_\\phi=200/3\\approx66.7\\,\\mu\\mathrm{s}$。此时 $T_2$ 比 $2T_1$ 短得多，说明额外纯退相干（如电荷/磁通噪声或测量驱动）显著。注意 $T_2$ 是总相干时间，不能把 $T_\\phi$ 与 $T_2$ 混为一谈；若 $T_2=50\\,\\mu\\mathrm{s}$ 而只有 $T_1$ 机制，$T_2$ 应为 $200\\,\\mu\\mathrm{s}$。"
+  },
+  {
+    "id": "physics/quantum-optics/open-optical-systems#3",
+    "node": "physics/quantum-optics/open-optical-systems",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在一端口的输入–输出关系 $a_{\\rm out}(t)=a_{\\rm in}(t)+\\sqrt{\\kappa}a(t)$（$\\kappa$ 为光子数衰减率）中，真空输入项 $a_{\\rm in}$ 的作用是",
+    "options": [
+      "A. 可以省略，因为真空的 $langle a_{\rm in}\rangle=0$，平均值不影响反射/透射功率",
+      "B. 仅把平均场乘以一个经典衰减因子",
+      "C. 必须保留，以保证输出场满足玻色对易关系 $[a_{\rm out}(t),a_{\rm out}^dagger(t')]=delta(t-t')$，并给出量子噪声/散粒噪声",
+      "D. 只有当输入是强激光时才需要保留"
+    ],
+    "answer": "C",
+    "hint": "平均场为零不代表算符为零；把真空输入去掉后输出对易子会少掉 $\\delta$ 项。",
+    "explanation": "真空输入的平均值为零，但其二点涨落 $\\langle a_{\\rm in}(t)a_{\\rm in}^\\dagger(t')\\rangle$ 非零。保留它才能得到正确的输出噪声/对易关系；忽略真空项会得到不符合玻色统计的场。因此 C 正确。A 错在只看均值；B 只描述经典反射/透射；D 错，量子噪声在任何输入下都需保留（强激光时散粒噪声仍存在，只是相对经典振幅较小）。符号与端口相位约定可不同（如 $-\\sqrt\\kappa a$），但真空项本身不能删。"
+  },
+  {
+    "id": "physics/quantum-optics/open-optical-systems#4",
+    "node": "physics/quantum-optics/open-optical-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单模光腔与平均热占据 $n_{\\rm th}=0.1$ 的热库耦合，腔光子数衰减率为 $\\kappa=2\\pi\\times1\\,\\mathrm{MHz}$。若初始平均光子数为 $1$，经过足够长时间，平均光子数趋于何值？初始过量平均光子数衰减到 $1/e$ 的时间约为多少？",
+    "options": [],
+    "answer": "稳态 $\\langle n\\rangle_{\\infty}=n_{\\rm th}=0.1$；过量 $\\langle n\\rangle-n_{\\rm th}$ 按 $e^{-\\kappa t}$ 衰减，时间常数 $\\tau=1/\\kappa\\approx0.159\\,\\mu\\mathrm{s}$。",
+    "hint": "从 $\\dot{\\langle n\\rangle}=-\\kappa\\langle n\\rangle+\\kappa n_{\\rm th}$ 看稳态与弛豫速率；$\\kappa$ 是光子数衰减率。",
+    "explanation": "热库的腔主方程为 $\\kappa(n_{\\rm th}+1)\\mathcal D[a]+\\kappa n_{\\rm th}\\mathcal D[a^\\dagger]$。平均光子数满足 $\\dot{\\bar n}=-\\kappa(\\bar n-n_{\\rm th})$，所以稳态为 $n_{\\rm th}=0.1$，而不是零温时的 $0$。解为 $\\bar n(t)=n_{\\rm th}+(\\bar n(0)-n_{\\rm th})e^{-\\kappa t}$；初始 $1$，过量 $0.9$ 在 $t=1/\\kappa=1/(2\\pi\\times10^6)\\approx1.59\\times10^{-7}\\,\\mathrm{s}=0.159\\,\\mu\\mathrm{s}$ 时衰减为 $0.9/e$。注意 $\\kappa$ 已指光子数衰减率，不能用 $2\\kappa$ 的振幅衰减因子；若是振幅衰减率，时间常数会差 2 倍。"
+  },
+  {
+    "id": "physics/quantum-optics/open-optical-systems#5",
+    "node": "physics/quantum-optics/open-optical-systems",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么“对输出场进行光子计数并保留一条没有点击的记录”的条件状态通常是纯态，而把所有可能轨迹按概率加权平均却恢复 Lindblad 主方程的混合态？这是否意味着环境在未被观测时把纯态变成了混合态？",
+    "options": [],
+    "answer": "光子计数是对环境（输出场）作连续测量：no-click 条件演化由有效非厄米哈密顿量 $H_{\\rm eff}=H-\\tfrac{i}{2}\\sum_jL_j^\\dagger L_j$ 描述，条件态保持纯态（归一化）；对随机跳跃轨迹按概率加权得到非选择性主方程 $\\dot\\rho=-i[H,\\rho]+\\sum_j\\mathcal D[L_j]\\rho$，在忽略记录时成为混合态。前者是“给定记录”的知识状态，后者是“未读取环境”的系综描述；开放系统的平均退相干不是因我们看了一眼，而是因系统与环境的纠缠/经典混合在迹掉环境后出现。",
+    "hint": "把 Lindblad 方程分别看作“既有跳跃又有无跳跃”的非选择性平均；而每一条记录对应一个条件纯态轨迹。",
+    "explanation": "理想光子计数把环境输出分成“在 $dt$ 内探测到光子”和“未探测到”两种结果。未点击时，只知道系统没有向该通道发射光子，条件态按 $H_{\\rm eff}=H-\\tfrac{i}{2}\\sum L_j^\\dagger L_j$ 演化为归一化纯态 $|\\psi(t)\\rangle\\propto e^{-iH_{\\rm eff}t}|\\psi(0)\\rangle$；点击时跳到 $L_j|\\psi\\rangle/\\sqrt{\\langle\\psi|L_j^\\dagger L_j|\\psi\\rangle}$，仍是纯态。每一个全记录（点击/未点击）对应一个纯态；把所有可能记录按出生概率求和，得到 $\\rho(t)=\\sum_{\\rm records}p_{\\rm rec}|\\psi_{\\rm rec}\\rangle\\langle\\psi_{\\rm rec}|$，即非选择性 Lindblad 解。它通常是混合的，因为不同记录对应的环境状态可区分（或系统与记录方式纠缠）；混合性不是基本演化把纯态非幺正地“变成”混合，而是忽略/平均环境记录后的有效描述。若对所有输出做理想测量并保留记录，系统条件态可保持纯；这并不违反主方程的系综平均。"
+  },
+  {
+    "id": "physics/quantum-optics/quantum-optics-applications#1",
+    "node": "physics/quantum-optics/quantum-optics-applications",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在理想 BB84 中，Eve 对每个单光子随机选基进行拦截–重发；Alice 和 Bob 也随机选基，只保留选基相同的结果。Eve 的这种攻击造成的渐近量子误码率（QBER）约为",
+    "options": [
+      "A. $0$",
+      "B. $12.5%$",
+      "C. $25%$",
+      "D. $50%$"
+    ],
+    "answer": "C",
+    "hint": "Eve 选错基概率 $1/2$；在错基情形下，Bob 在筛选后的正确基中得到随机结果，错误概率 $1/2$；相乘 $1/2\\times1/2=1/4$。",
+    "explanation": "A 错：Eve 重发改变了状态；B 错（$12.5\\%$）不是此处的概率；C 对：对筛选后仍用 Alice 基的比特，当 Eve 用错基（概率 1/2）时，她的测量把态投影到共轭基的随机态，Bob 再测 Alice 基得随机结果，故条件错误率 1/2，总计 1/4。D 错：Eve 选对基时 Bob 能无误得到；只有错基时的一半出错。实际系统暗计数、探测效率失配、有限码长会使 QBER 与阈值偏离，上述为理想单光子、对称情形。"
+  },
+  {
+    "id": "physics/quantum-optics/quantum-optics-applications#2",
+    "node": "physics/quantum-optics/quantum-optics-applications",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "理想 $N=4$ 光子 NOON 态 $(|4,0\\rangle+|0,4\\rangle)/\\sqrt2$ 输入马赫–曾德尔干涉仪。忽略损耗和探测噪声：（1）条纹对相位 $\\phi$ 的周期如何？（2）单次测量的理想相位不确定度 $\\Delta\\phi\\sim1/N$ 是多少？",
+    "options": [],
+    "answer": "（1）概率随 $\\cos^2(2\\phi)$ 变化，周期 $\\pi/2$；（2）$\\Delta\\phi=1/4=0.25$（弧度，按 $\\Delta\\phi\\sim1/N$ 的单次理想估计；若重复 $\\nu$ 次则为 $1/(4\\sqrt{\\nu})$）。",
+    "hint": "NOON 态两条路径的相对相位差被放大为 $N\\phi$，故相位因子 $e^{iN\\phi}$，概率含 $\\cos^2(N\\phi/2)$。",
+    "explanation": "态 $(|4,0\\rangle+|0,4\\rangle)/\\sqrt2$ 的两条路径分别积累 $0$ 与 $N\\phi$ 的相对相位，相对相位差 $4\\phi$，故干涉项按 $\\cos(4\\phi)$ 或 $\\cos^2(2\\phi)$ 变化，周期 $\\pi/2$。在 $N$ 个光子的总预算下，理想海森堡标度给出 $\\Delta\\phi\\sim1/N=1/4$ rad（单次测量；严格常数和置信区间依测量与估计量；$\\nu$ 次重复给 $1/(N\\sqrt\\nu)$）。与相干态 $N=4$ 的散粒噪声极限 $1/\\sqrt N=0.5$ rad 相比，理想 NOON 的 $1/N$ 更小。但实际中光子损耗会使 NOON 相干性快速消失，不能把 $1/N$ 当成有损装置中无条件可达到的精度。"
+  },
+  {
+    "id": "physics/quantum-optics/quantum-optics-applications#3",
+    "node": "physics/quantum-optics/quantum-optics-applications",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在实用 BB84 系统中，用衰减激光（弱相干态）代替理想单光子源时，为什么需要诱骗态（decoy states）？",
+    "options": [
+      "A. 诱骗态用来消除所有探测器的侧信道漏洞",
+      "B. 通过随机改变脉冲强度并统计不同强度下的增益/误码，估计单光子与多光子成分，从而限制光子数分裂（PNS）攻击的影响",
+      "C. 诱骗态把弱相干源变成真正的单光子源，使多光子概率严格为零",
+      "D. 诱骗态替代了经典信道的消息认证"
+    ],
+    "answer": "B",
+    "hint": "弱相干态的泊松分布含多光子脉冲，PNS 让 Eve 只对多光子脉冲下手；诱骗态利用不同平均光子数的统计差来约束单光子贡献和多光子比例。",
+    "explanation": "诱骗态核心是“拿不同强度的脉冲做统计层析”，不是改变探测器的物理漏洞，也不能让激光成为严格单光子源。选 B。A 错：探测器盲化/效率失配等侧信道需独立防护与器件建模；C 错：弱相干脉冲始终有 $P(n\\ge2)>0$，诱骗态只是可证明地约束 PNS，不把源变成单光子源；D 错：认证、纠错与隐私放大仍是经典后处理必需部分。诱骗态可在实用弱相干源下逼近单光子源的密钥率并提升安全距离，但有限统计与实际器件非理想性仍要处理。"
+  },
+  {
+    "id": "physics/quantum-optics/quantum-optics-applications#4",
+    "node": "physics/quantum-optics/quantum-optics-applications",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么把压缩真空注入马赫–曾德尔干涉仪的暗端口可以提高相位灵敏度？与理想 NOON 态相比，压缩真空在有损干涉仪中为何通常更实用？请写出压缩的噪声缩放并说明“3 dB 压缩”对应什么。",
+    "options": [],
+    "answer": "压缩真空在一个正交分量上的方差降为 $e^{-2r}/4$（相对真空 $1/4$），理想相位噪声按 $e^{-r}$ 降低；损耗只混入真空，方差变为 $\\eta e^{-2r}/4+(1-\\eta)/4$，仍保留部分压缩（有限改进）。NOON 的 $1/N$ 虽优，但任何光子损失都会泄露路径信息、抹去相干项，且损耗概率随 N 增大。3 dB 压缩指噪声功率/方差降低到 $1/2$，理想相位标准差降低 $1/\\sqrt2$。",
+    "hint": "从暗端口注入压缩真空，输出端口做平衡零拍/强度差测量；压缩的一个分量噪声降低，正交分量升高，但总不确定关系不破。损耗通道用分束器模型。",
+    "explanation": "马赫–曾德尔干涉仪暗端口的真空涨落通过分束器进入输出，限制相位测量；注入压缩真空后，与相位有关的那个正交分量方差从 $1/4$ 降为 $e^{-2r}/4$（$X$ 或 $P$ 取决于相位设置），理想相位灵敏度 $\\Delta\\phi\\propto e^{-r}/\\sqrt N$，优于相干态的 $1/\\sqrt N$。但正交共轭分量方差增大，超过真空，不能同时降低两个分量（不确定关系）。经过效率 $\\eta$ 的损耗，压缩态与真空混合，方差变为 $\\eta e^{-2r}/4+(1-\\eta)/4$；当 $\\eta<1$ 时噪声不可能任意小，但仍有压缩（只要 $r>0$ 且除去纯真空混合），且压缩高斯态在损耗下保持高斯、可用协方差矩阵跟踪。相比之下，NOON 态 $(|N,0\\rangle+|0,N\\rangle)/\\sqrt2$ 的相干项对每个路径的光子损失极为敏感：损失一个光子会标记路径并破坏叠加，成功率随 N 迅速下降；所以理想无损耗时 $1/N$ 的海森堡标度并不自动适用于有损系统，实际引力波干涉仪用压缩光。3 dB 压缩对应方差/噪声功率减半（$10\\log_{10}2\\approx3.01$ dB），幅度/相位标准差降为 $1/\\sqrt2$。"
+  },
+  {
+    "id": "physics/quantum-optics/quantum-optics-applications#5",
+    "node": "physics/quantum-optics/quantum-optics-applications",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一束平均光子数为 $N=100$ 的相干光输入干涉仪，散粒噪声极限给出相位标准差 $\\Delta\\phi_{\\rm SQL}=1/\\sqrt N=0.10\\,\\mathrm{rad}$。若在暗端口注入压缩真空，其与相位有关正交分量的噪声方差相对真空降低 $3.0\\,\\mathrm{dB}$（即减半），且忽略损耗、探测效率等其他限制，理想情况下相位标准差变为多少？",
+    "options": [],
+    "answer": "$0.10/\\sqrt2\\approx0.0707\\,\\mathrm{rad}$。",
+    "hint": "方差减半意味着该正交分量的幅度（标准差）降到 $1/\\sqrt2$；相位估计的标准差按同一因子缩放。",
+    "explanation": "$3.0$ dB 压缩对应噪声方差 $e^{-2r}=1/2$，即 $r=\\tfrac12\\ln2$，振幅/标准差压缩因子 $e^{-r}=1/\\sqrt2$。相干光本身的散粒噪声极限为 $\\Delta\\phi_{\\rm SQL}=1/\\sqrt N=0.10$ rad。注入理想压缩真空后，与相位相关的正交分量噪声乘 $1/\\sqrt2$，在零点与最佳测量下 $\\Delta\\phi=0.10/\\sqrt2\\approx0.0707$ rad（约降低 3 dB）。注意是方差减半、标准差降 $1/\\sqrt2$，不是把 $0.10$ 换成 $0.05$；也不是 $1/N=0.01$，因为相干光的光子数散粒噪声仍由 $N$ 决定，压缩光只降低暗端口真空噪声，不能把总资源变成海森堡极限的 NOON。若含损耗 $\\eta$，有效压缩因子变差：$\\Delta\\phi\\propto\\sqrt{\\eta e^{-2r}+1-\\eta}/\\sqrt N$。"
+  }
+]

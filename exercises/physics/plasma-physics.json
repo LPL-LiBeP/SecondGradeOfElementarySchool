@@ -1,0 +1,262 @@
+[
+  {
+    "id": "physics/plasma-physics/basics#1",
+    "node": "physics/plasma-physics/basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列哪组条件最能保证一个带电粒子系统可以当作等离子体处理？",
+    "options": [
+      "A. $L\\ll\\lambda_D$，$N_D\\ll1$，$\\omega_{pe}\\tau\\ll1$",
+      "B. $L\\gg\\lambda_D$，$N_D\\gg1$，$\\omega_{pe}\\tau\\gg1$",
+      "C. 所有粒子都是中性，不存在自由电荷",
+      "D. 德拜长度远大于系统尺寸，且只发生二体碰撞"
+    ],
+    "answer": "B",
+    "hint": "三条件：宏观准中性、德拜球内多粒子、集体振荡时间尺度。",
+    "explanation": "$L\\gg\\lambda_D$ 保证宏观尺度准电中性；$N_D\\gg1$ 保证屏蔽由大量粒子集体完成、平均场有效；$\\omega_{pe}\\tau\\gg1$ 保证所研究过程比集体振荡慢，集体响应成立。三者共同定义理想等离子体极限。仅靠“部分电离”不能判定；完全中性气体不满足。"
+  },
+  {
+    "id": "physics/plasma-physics/basics#2",
+    "node": "physics/plasma-physics/basics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "托卡马克芯部 $n_e=1.0\\times10^{20}\\,\\mathrm{m^{-3}}$，$T_e=10\\,\\mathrm{keV}$。取 $\\lambda_D\\simeq7430\\sqrt{T_e[\\mathrm{eV}]/n_e[\\mathrm{m^{-3}}]}\\,\\mathrm m$，估算德拜长度与德拜球内粒子数 $N_D$，并判断理想等离子体近似是否可靠。",
+    "options": [],
+    "answer": "$\\lambda_D\\approx74\\,\\mu\\mathrm m$；$N_D\\approx1.7\\times10^8$。",
+    "hint": "$10\\,\\mathrm{keV}=10^4\\,\\mathrm{eV}$；$N_D=\\frac43\\pi n_e\\lambda_D^3$。",
+    "explanation": "$\\lambda_D=7430\\sqrt{10^4/10^{20}}=7430\\times10^{-8}\\,\\mathrm m=7.43\\times10^{-5}\\,\\mathrm m\\approx74\\,\\mu\\mathrm m$。$N_D=\\frac43\\pi(10^{20})(7.43\\times10^{-5})^3\\approx4.19\\times10^{20}\\times4.10\\times10^{-13}\\approx1.7\\times10^8$。$N_D\\gg1$ 对应弱耦合（$\\Gamma\\sim(1/N_D)^{2/3}$ 量级，远小于 1），平均场与理想等离子体描述在芯部尺度可靠；但输运时间远长于碰撞时间，磁化与湍流效应仍需专门处理。"
+  },
+  {
+    "id": "physics/plasma-physics/basics#3",
+    "node": "physics/plasma-physics/basics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某等离子体 $n_e=1.0\\times10^{18}\\,\\mathrm{m^{-3}}$，忽略离子贡献。求电子等离子体频率 $\\omega_{pe}$ 与普通频率 $f_{pe}$（用 $\\omega_{pe}\\simeq5.64\\times10^4\\sqrt{n_e[\\mathrm{cm^{-3}}]}\\,\\mathrm{rad/s}$）。",
+    "options": [],
+    "answer": "$\\omega_{pe}\\approx5.6\\times10^{10}\\,\\mathrm{rad/s}$，$f_{pe}\\approx9.0\\times10^9\\,\\mathrm{Hz}$。",
+    "hint": "$1\\,\\mathrm{m^{-3}}=10^{-6}\\,\\mathrm{cm^{-3}}$；$f=\\omega/(2\\pi)$。",
+    "explanation": "$n_e=10^{18}\\,\\mathrm{m^{-3}}=10^{12}\\,\\mathrm{cm^{-3}}$，$\\omega_{pe}\\simeq5.64\\times10^4\\times10^6=5.64\\times10^{10}\\,\\mathrm{rad/s}$，$f_{pe}=\\omega_{pe}/(2\\pi)\\simeq8.98\\times10^9\\,\\mathrm{Hz}\\approx9.0\\,\\mathrm{GHz}$。对应集体振荡周期约 $1.1\\times10^{-10}\\,\\mathrm s$。无磁场时，频率低于 $f_{pe}$ 的电磁波不能在等离子体中传播；有磁场时还需考虑电子回旋频率与截止/共振。"
+  },
+  {
+    "id": "physics/plasma-physics/basics#4",
+    "node": "physics/plasma-physics/basics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用 Saha 方程解释：为什么 $T\\approx10^4\\,\\mathrm K$ 的氢等离子体可以有显著电离，尽管 $k_BT\\approx0.86\\,\\mathrm{eV}$ 远小于氢的电离能 $13.6\\,\\mathrm{eV}$？同时说明提高密度如何改变电离度。",
+    "options": [],
+    "answer": "$n_en_p/n_H\\propto T^{3/2}e^{-\\chi/kT}$；$T^{3/2}$ 前因子与低密度共同使电离显著，高密度增强复合、降低电离度。",
+    "hint": "写出 $n_en_p/n_H\\propto T^{3/2}e^{-\\chi/kT}$；不要只看 Boltzmann 因子。",
+    "explanation": "对氢，Saha 方程（量级形式）$n_en_p/n_H\\simeq2(2\\pi m_ek_BT/h^2)^{3/2}e^{-\\chi/kT}$。在 $T=10^4\\,\\mathrm K$，指数因子 $e^{-15.8}\\approx1.4\\times10^{-7}$ 很小，但 $T^{3/2}$ 前因子很大：$(2\\pi m_ek_BT/h^2)^{3/2}\\approx2.4\\times10^{27}\\,\\mathrm{m^{-3}}$，乘积约 $7\\times10^{20}\\,\\mathrm{m^{-3}}$。令 $n_p\\simeq n_e$、电离度 $x=n_e/n_H$，有 $x^2/(1-x)=C(T)/n_H$；当 $n_H\\sim10^{21}\\,\\mathrm{m^{-3}}$ 时 $C/n_H\\sim0.7$，$x\\sim0.5$，电离显著。密度升高，$C/n_H$ 减小，复合增强，电离度下降；极低密度时 $x$ 可接近 1。高密度下电子简并或压致电离会超出理想 Saha 适用范围。"
+  },
+  {
+    "id": "physics/plasma-physics/basics#5",
+    "node": "physics/plasma-physics/basics",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么准电中性只在大于德拜长度的尺度上成立？结合 Poisson 方程与 Boltzmann 分布说明等离子体如何屏蔽一个试验电荷，以及为什么屏蔽势是指数的而不是被截断的。",
+    "options": [],
+    "answer": "线性化 Poisson–Boltzmann 得 $\\nabla^2\\phi=\\phi/\\lambda_D^2$；解为 $\\phi=\\frac{Q}{4\\pi\\varepsilon_0r}e^{-r/\\lambda_D}$，屏蔽云总电荷 $-Q$。",
+    "hint": "$\\phi(r)=\\frac{Q}{4\\pi\\varepsilon_0r}e^{-r/\\lambda_D}$；线性化后的 Helmholtz 方程。",
+    "explanation": "取 Boltzmann 分布 $n_s(\\phi)=n_{s0}e^{-q_s\\phi/k_BT_s}$，对弱势线性化：$n_s-n_{s0}\\approx-n_{s0}q_s\\phi/(k_BT_s)$。代入 Poisson 方程得 $\\nabla^2\\phi=\\phi/\\lambda_D^2$（远处无外电荷），其中 $\\lambda_D^{-2}=\\sum_s n_{s0}q_s^2/(\\varepsilon_0k_BT_s)$。点电荷解为 $\\phi=\\frac{Q}{4\\pi\\varepsilon_0r}e^{-r/\\lambda_D}$，屏蔽云总电荷 $-Q$，势在 $r\\gg\\lambda_D$ 指数趋零。指数形式来自热运动熵与静电能的竞争：线性化 Poisson–Boltzmann 方程的解本就是指数衰减，而不是人为截断。偏离准中性的电荷分离只能在 $\\lambda_D$ 尺度内维持；当系统尺度 $L\\gg\\lambda_D$ 时宏观电场被屏蔽，故准电中性成立。"
+  },
+  {
+    "id": "physics/plasma-physics/single-particle#1",
+    "node": "physics/plasma-physics/single-particle",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 $\\mathbf E\\times\\mathbf B$ 漂移，下列说法正确的是：",
+    "options": [
+      "A. 漂移速度与粒子电荷符号有关，正负电荷反向。",
+      "B. 漂移速度 $\\mathbf v_E=\\mathbf E\\times\\mathbf B/B^2$，与电荷、质量、能量无关。",
+      "C. 只有正离子发生漂移，电子静止。",
+      "D. 漂移速度正比于粒子质量。"
+    ],
+    "answer": "B",
+    "hint": "把电场力代入一般力漂移公式，注意 $F=qE$。",
+    "explanation": "一般漂移 $\\mathbf v_F=\\mathbf F\\times\\mathbf B/(qB^2)$，对 $\\mathbf F=q\\mathbf E$ 得 $\\mathbf v_E=\\mathbf E\\times\\mathbf B/B^2$，电荷在分子与分母中抵消，故与电荷、质量、能量无关。因此磁化等离子体整体以 $\\mathbf E\\times\\mathbf B$ 速度运动（无碰撞、低频极限），正负电荷一起漂，不产生净电荷分离。又因 $\\mathbf v_E\\cdot\\mathbf E=0$，静电场对这种漂移不做功。"
+  },
+  {
+    "id": "physics/plasma-physics/single-particle#2",
+    "node": "physics/plasma-physics/single-particle",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $B=5.0\\,\\mathrm T$ 的均匀磁场中，热平衡温度为 $T_e=10\\,\\mathrm{keV}$ 的电子作垂直回旋。取 $v_\\perp\\simeq\\sqrt{2k_BT_e/m_e}$，求电子回旋半径。",
+    "options": [],
+    "answer": "$v_\\perp\\approx5.9\\times10^7\\,\\mathrm{m/s}$，$\\rho_e\\approx6.7\\times10^{-5}\\,\\mathrm m\\approx67\\,\\mu\\mathrm m$。",
+    "hint": "$k_BT_e=10^4\\,\\mathrm{eV}=1.602\\times10^{-15}\\,\\mathrm J$，$\\rho=mv_\\perp/(eB)$。",
+    "explanation": "$v_\\perp=\\sqrt{2\\times1.602\\times10^{-15}/9.109\\times10^{-31}}\\approx5.93\\times10^7\\,\\mathrm{m/s}$。$\\omega_c=eB/m_e\\approx1.76\\times10^{11}\\times5.0=8.80\\times10^{11}\\,\\mathrm{rad/s}$。$\\rho_e=v_\\perp/\\omega_c=5.93\\times10^7/(8.80\\times10^{11})\\approx6.7\\times10^{-5}\\,\\mathrm m\\approx67\\,\\mu\\mathrm m$。也可由 $p=\\sqrt{2m_ek_BT_e}$ 与 $\\rho=p/(eB)$ 得到同一结果。$10\\,\\mathrm{keV}$ 电子的热回旋半径远小于托卡马克尺寸，但与电子尺度湍流的波长可比，因此有限拉莫尔半径效应重要。"
+  },
+  {
+    "id": "physics/plasma-physics/single-particle#3",
+    "node": "physics/plasma-physics/single-particle",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $\\mathbf B=B\\hat z$，且 $\\nabla B$ 沿 $+\\hat x$。一个正电荷的 $\\nabla B$ 漂移方向是：",
+    "options": [
+      "A. $+\\hat y$",
+      "B. $-\\hat y$",
+      "C. $+\\hat x$",
+      "D. $-\\hat z$"
+    ],
+    "answer": "A",
+    "hint": "$\\mathbf v_{\\nabla B}\\propto \\mathbf B\\times\\nabla B$；用右手定则。",
+    "explanation": "$\\mathbf v_{\\nabla B}=\\frac{\\mu}{qB^2}\\mathbf B\\times\\nabla B$，$\\mathbf B\\times\\nabla B=\\hat z\\times\\hat x=+\\hat y$，故正电荷沿 $+\\hat y$，负电荷沿 $-\\hat y$。物理上回旋轨道在弱场侧半径较大，平均后导心横向位移；正负电荷回旋方向相反，漂移方向也相反，所以产生漂移电流。曲率漂移号也随电荷改变；$\\mathbf E\\times\\mathbf B$ 漂移则不然。"
+  },
+  {
+    "id": "physics/plasma-physics/single-particle#4",
+    "node": "physics/plasma-physics/single-particle",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一个粒子在磁镜中部 $B_0=1.0\\,\\mathrm T$ 处投掷角 $\\theta_0=45^\\circ$，喉部镜子场 $B_m=4.0\\,\\mathrm T$。判断它是否能被约束；若能，求其反射点的磁场。",
+    "options": [],
+    "answer": "$\\sin^2\\theta_0=0.5>B_0/B_m=0.25$，粒子被约束；反射点 $B_{\\rm mirror}=B_0/\\sin^2\\theta_0=2.0\\,\\mathrm T$。",
+    "hint": "镜像点满足 $v_\\parallel=0$；$\\mu$ 守恒给出 $B_{\\rm mirror}=B_0/\\sin^2\\theta_0$。",
+    "explanation": "磁场不做功，总动能 $W$ 守恒；磁矩 $\\mu=W_\\perp/B$ 守恒，故 $W\\sin^2\\theta_0/B_0=W/B_{\\rm mirror}$，$B_{\\rm mirror}=B_0/\\sin^2\\theta_0=1.0/0.5=2.0\\,\\mathrm T$。因为 $2.0\\,\\mathrm T<B_m=4.0\\,\\mathrm T$，反射点在中部与喉部之间，粒子往返运动，被约束。损失锥判据为 $\\sin^2\\theta_0<B_0/B_m=0.25$（$\\theta_0<30^\\circ$ 时逃逸）；$45^\\circ$ 不在损失锥内。"
+  },
+  {
+    "id": "physics/plasma-physics/single-particle#5",
+    "node": "physics/plasma-physics/single-particle",
+    "difficulty": 4,
+    "type": "short",
+    "question": "磁矩 $\\mu=mv_\\perp^2/(2B)$ 为什么是绝热不变量？它成立的条件是什么？当条件被破坏时会出现什么？",
+    "options": [],
+    "answer": "回旋作用量 $J=\\oint p_\\perp dl\\propto\\mu$ 守恒；条件是场在一回旋周期与回旋半径尺度内变化缓慢；破坏导致回旋共振加热、散射与磁矩不守恒。",
+    "hint": "从回旋周期运动的作用量 $J=\\oint p_\\perp dl$，或感生电场做功来理解。",
+    "explanation": "回旋运动是周期运动，作用量 $J=\\oint p_\\perp dl=2\\pi mv_\\perp^2/\\omega_c\\propto\\mu$ 在参数缓慢变化时是绝热不变量（第一绝热不变量），故 $\\mu=W_\\perp/B$ 守恒。条件：$\\omega_c^{-1}|\\partial_t\\ln B|\\ll1$，$\\rho|\\nabla B|/B\\ll1$。$\\mu$ 守恒使 $W_\\perp=\\mu B$：进入强场区 $W_\\perp$ 增大、$W_\\parallel$ 减小，产生磁镜反射。若外场以回旋频率附近变化（回旋共振，如电子回旋共振加热）、梯度尺度接近 $\\rho$、或有强激波/强碰撞，绝热性被破坏，$\\mu$ 不守恒，粒子被加热、散射或损失。"
+  },
+  {
+    "id": "physics/plasma-physics/fluid-mhd#1",
+    "node": "physics/plasma-physics/fluid-mhd",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "理想 MHD 的欧姆定律是：",
+    "options": [
+      "A. $\\mathbf E=0$",
+      "B. $\\mathbf E+\\mathbf v\\times\\mathbf B=0$",
+      "C. $\\mathbf J=\\sigma\\mathbf E$",
+      "D. $\\mathbf E+\\mathbf v\\times\\mathbf B=\\eta\\mathbf J$"
+    ],
+    "answer": "B",
+    "hint": "取广义欧姆定律 $\\eta\\to0$，并忽略电子惯性、Hall 项与电子压强项。",
+    "explanation": "理想 MHD 取 $\\sigma\\to\\infty$，忽略电子惯性、Hall 与电子压强梯度，得 $\\mathbf E+\\mathbf v\\times\\mathbf B=0$。它不是 $\\mathbf E=0$：在随流体运动的参考系中电场才为零；静止导体中 $\\mathbf v=0$ 时才是 $\\mathbf E=0$。代入 Faraday 定律得磁感应方程 $\\partial_t\\mathbf B=\\nabla\\times(\\mathbf v\\times\\mathbf B)$，磁通冻结。D 是含电阻的广义欧姆定律，C 是静止导体的本构关系。"
+  },
+  {
+    "id": "physics/plasma-physics/fluid-mhd#2",
+    "node": "physics/plasma-physics/fluid-mhd",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "日冕中取 $B=1.0\\times10^{-3}\\,\\mathrm T$、$n=1.0\\times10^{15}\\,\\mathrm{m^{-3}}$（质子为主，$m_i=1.67\\times10^{-27}\\,\\mathrm{kg}$）。求阿尔芬速度 $v_A$，并估计阿尔芬波穿过 $L=1.0\\times10^8\\,\\mathrm m$ 所需时间。",
+    "options": [],
+    "answer": "$v_A\\approx6.9\\times10^5\\,\\mathrm{m/s}$，$t\\approx1.5\\times10^2\\,\\mathrm s$。",
+    "hint": "$v_A=B/\\sqrt{\\mu_0\\rho}$，$\\rho\\simeq nm_i$。",
+    "explanation": "$\\rho=10^{15}\\times1.67\\times10^{-27}=1.67\\times10^{-12}\\,\\mathrm{kg/m^3}$；$\\mu_0\\rho=1.2566\\times10^{-6}\\times1.67\\times10^{-12}=2.10\\times10^{-18}$，$\\sqrt{\\mu_0\\rho}=1.45\\times10^{-9}$；$v_A=10^{-3}/(1.45\\times10^{-9})=6.9\\times10^5\\,\\mathrm{m/s}$。$t=L/v_A=10^8/(6.9\\times10^5)\\approx1.45\\times10^2\\,\\mathrm s$。若包含氦丰度与部分电离，数值会改变，但 $v_A\\propto B/\\sqrt\\rho$ 的标度不变。"
+  },
+  {
+    "id": "physics/plasma-physics/fluid-mhd#3",
+    "node": "physics/plasma-physics/fluid-mhd",
+    "difficulty": 3,
+    "type": "short",
+    "question": "理想 MHD 中磁通为什么冻结在流体中？磁冻结在什么条件下失效？举一个必须用非理想效应解释的天体物理现象。",
+    "options": [],
+    "answer": "$d\\Phi/dt=-\\oint(\\mathbf E+\\mathbf v\\times\\mathbf B)\\cdot d\\mathbf l=0$；有限电阻导致扩散，磁雷诺数 $R_m=LV/\\eta_m$ 大时只在薄电流片/小尺度失效；太阳耀斑磁重联是例子。",
+    "hint": "对随流运动回路用 Faraday 定律；磁雷诺数 $R_m=LV/\\eta_m$。",
+    "explanation": "对随流体运动的闭合回线，Faraday 定律给出 $d\\Phi/dt=-\\oint(\\mathbf E+\\mathbf v\\times\\mathbf B)\\cdot d\\mathbf l$；理想欧姆定律使积分为零，故磁通守恒，磁力线“标记”流体。含电阻时磁感应方程为 $\\partial_t\\mathbf B=\\nabla\\times(\\mathbf v\\times\\mathbf B)+\\eta_m\\nabla^2\\mathbf B$，$\\eta_m=1/(\\mu_0\\sigma)$，$R_m=LV/\\eta_m$。$R_m\\gg1$ 的等离子体整体上冻结，但薄电流片或小尺度湍流中有效扩散增强（电阻、Hall、动理学效应），磁拓扑可以改变。太阳耀斑与日冕加热中的快速磁重联、恒星与星系发电机都需破坏严格冻结；理想 MHD 本身不能改变磁拓扑。"
+  },
+  {
+    "id": "physics/plasma-physics/fluid-mhd#4",
+    "node": "physics/plasma-physics/fluid-mhd",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从 $\\mathbf J\\times\\mathbf B$ 出发，推导磁场力分解为磁压力与磁张力，并说明两项的物理意义。已知安培定律 $\\mathbf J=\\nabla\\times\\mathbf B/\\mu_0$。",
+    "options": [],
+    "answer": "$\\mathbf J\\times\\mathbf B=-\\nabla(B^2/2\\mu_0)+(1/\\mu_0)(\\mathbf B\\cdot\\nabla)\\mathbf B$；磁压 $p_B=B^2/(2\\mu_0)$，张力 $B^2/\\mu_0$。",
+    "hint": "用矢量恒等式 $(\\nabla\\times\\mathbf B)\\times\\mathbf B=(\\mathbf B\\cdot\\nabla)\\mathbf B-\\nabla(B^2/2)$。",
+    "explanation": "$\\mathbf J\\times\\mathbf B=\\frac1{\\mu_0}(\\nabla\\times\\mathbf B)\\times\\mathbf B$。矢量恒等式给出 $(\\nabla\\times\\mathbf B)\\times\\mathbf B=(\\mathbf B\\cdot\\nabla)\\mathbf B-\\nabla(B^2/2)$，故 $\\mathbf J\\times\\mathbf B=-\\nabla(B^2/2\\mu_0)+(1/\\mu_0)(\\mathbf B\\cdot\\nabla)\\mathbf B$。第一项是磁压力 $p_B=B^2/(2\\mu_0)$ 的负梯度，把等离子体由强场区推向弱场区；第二项沿磁力线，对弯曲场线有 $(B^2/\\mu_0)\\boldsymbol\\kappa$，是磁张力，倾向拉直磁力线。两者合起来是洛伦兹力，也可写成 Maxwell 应力张量的散度；理想 MHD 动量方程由此得到。"
+  },
+  {
+    "id": "physics/plasma-physics/fluid-mhd#5",
+    "node": "physics/plasma-physics/fluid-mhd",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "均匀磁场 $\\mathbf B_0=B_0\\hat z$ 的理想 MHD 等离子体中，垂直传播（$\\theta=90^\\circ$，$\\mathbf k\\perp\\mathbf B_0$）的磁声波。下列说法正确的是：",
+    "options": [
+      "A. 阿尔芬波不能在此方向传播；快磁声波速度为 $\\sqrt{c_s^2+v_A^2}$，慢磁声波速度为 0。",
+      "B. 快磁声波速度为 $c_s$，慢磁声波速度为 $v_A$，阿尔芬波为 0。",
+      "C. 三种波速度都等于 $\\sqrt{c_s^2+v_A^2}$。",
+      "D. 快磁声波速度为 $\\sqrt{c_s^2+v_A^2}$，阿尔芬波仍以 $v_A$ 传播。"
+    ],
+    "answer": "A",
+    "hint": "一般色散 $c_{f,s}^2=\\frac12[c_s^2+v_A^2\\pm\\sqrt{(c_s^2+v_A^2)^2-4c_s^2v_A^2\\cos^2\\theta}]$；再令 $\\cos\\theta=0$。",
+    "explanation": "令 $\\cos\\theta=0$：$c_{f,s}^2=\\frac12[c_s^2+v_A^2\\pm(c_s^2+v_A^2)]$，快模 $\\sqrt{c_s^2+v_A^2}$，慢模 $0$。阿尔芬波 $\\omega=k_\\parallel v_A$ 在垂直传播时 $k_\\parallel=0$，故不传播。垂直传播的压缩波由热压与磁压共同提供恢复力；慢模在垂直方向不压缩，退化为零频。斜传播时三种模式耦合，慢模速度可小于 $v_A$ 与 $c_s$ 中的较小者。"
+  },
+  {
+    "id": "physics/plasma-physics/waves-instabilities#1",
+    "node": "physics/plasma-physics/waves-instabilities",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "线性化色散关系写成 $\\omega=\\omega_r+i\\gamma$。下列判断不稳定性正确的是：",
+    "options": [
+      "A. $\\gamma<0$ 且 $\\omega_r\\neq0$",
+      "B. $\\gamma>0$",
+      "C. $\\omega_r=0$，无论 $\\gamma$ 符号",
+      "D. $\\gamma=0$"
+    ],
+    "answer": "B",
+    "hint": "扰动 $\\propto e^{i(kx-\\omega t)}=e^{i(kx-\\omega_rt)}e^{\\gamma t}$。",
+    "explanation": "若 $\\omega=\\omega_r+i\\gamma$，时间因子 $e^{-i\\omega t}=e^{-i\\omega_rt}e^{\\gamma t}$。$\\gamma>0$ 时振幅指数增长，为不稳定性；$\\gamma<0$ 为阻尼；$\\gamma=0$ 为中性稳定。$\\omega_r$ 是振荡频率；$\\omega_r=0$ 的纯增长模是单调不稳定性（如某些热不稳定性），而 $\\omega_r\\neq0,\\gamma>0$ 为过稳定性。负能模等也可导致不稳定，但判据仍是线性增长。"
+  },
+  {
+    "id": "physics/plasma-physics/waves-instabilities#2",
+    "node": "physics/plasma-physics/waves-instabilities",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于朗道阻尼，下列说法正确的是：",
+    "options": [
+      "A. 由电子–电子碰撞产生，碰撞越少阻尼越弱。",
+      "B. 是无碰撞机制，来自波与相速度 $\\omega/k$ 附近粒子的共振；对 Maxwell 分布 $\\partial f_0/\\partial v<0$ 给出阻尼，若 $\\partial f_0/\\partial v>0$ 则可变为增长。",
+      "C. 只发生在有磁场时，与速度分布无关。",
+      "D. 朗道阻尼总使波增长。"
+    ],
+    "answer": "B",
+    "hint": "共振条件 $v=\\omega/k$；虚部与 $\\partial f_0/\\partial v$ 的符号相关。",
+    "explanation": "静电波的粒子共振条件为 $v=\\omega/k$。线性 Vlasov 响应的虚部与共振速度处 $-\\partial f_0/\\partial v$ 的符号相关。Maxwell 分布尾部斜率为负，净效应为阻尼（无碰撞耗散，熵来自相位混合与分布平台形成）；若分布反转（束流或 bump-on-tail），$\\partial f_0/\\partial v>0$，则可变为增长。它不是碰撞阻尼，在无磁场、无碰撞的 Vlasov 极限已存在。"
+  },
+  {
+    "id": "physics/plasma-physics/waves-instabilities#3",
+    "node": "physics/plasma-physics/waves-instabilities",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "电子束以 $v_b=1.0\\times10^7\\,\\mathrm{m/s}$ 穿过 $n_e=1.0\\times10^{18}\\,\\mathrm{m^{-3}}$ 的等离子体，激发朗缪尔波。取 $\\omega\\approx\\omega_{pe}$，求共振波数 $k=\\omega_{pe}/v_b$ 与 $k\\lambda_D$（设背景电子温度 $T_e=10\\,\\mathrm{eV}$），并判断电子束是否位于热分布尾部。",
+    "options": [],
+    "answer": "$k\\approx5.6\\times10^3\\,\\mathrm{m^{-1}}$，$k\\lambda_D\\approx0.13$；$v_b/v_{th}\\approx5.3$，束流位于 Maxwell 尾部。",
+    "hint": "$1\\,\\mathrm{eV}$ 对应 $1.602\\times10^{-19}\\,\\mathrm J$；$\\omega_{pe}\\simeq56.4\\sqrt{n_e[\\mathrm{m^{-3}}]}\\,\\mathrm{rad/s}$。",
+    "explanation": "$\\omega_{pe}\\simeq56.4\\sqrt{10^{18}}=5.64\\times10^{10}\\,\\mathrm{rad/s}$，$k=\\omega_{pe}/v_b=5.64\\times10^3\\,\\mathrm{m^{-1}}$。$\\lambda_D=7430\\sqrt{10/10^{18}}\\approx2.35\\times10^{-5}\\,\\mathrm m$，$k\\lambda_D\\approx0.133$。$v_{th}=\\sqrt{2k_BT_e/m_e}\\approx1.87\\times10^6\\,\\mathrm{m/s}$，$v_b/v_{th}\\approx5.3$，电子束在热分布尾部。$\\partial f_0/\\partial v>0$ 的束流分量可提供自由能，激发朗缪尔波；$k\\lambda_D\\approx0.13$ 时电子朗道阻尼较小，束流模可以增长。"
+  },
+  {
+    "id": "physics/plasma-physics/waves-instabilities#4",
+    "node": "physics/plasma-physics/waves-instabilities",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "具有强温度各向异性 $p_\\perp\\gg p_\\parallel$ 且 $\\beta_\\perp$ 较高的磁化等离子体，最可能触发哪种不稳定性？",
+    "options": [
+      "A. 镜模不稳定性",
+      "B. 火管不稳定性",
+      "C. 电子束流不稳定性",
+      "D. 撕裂模"
+    ],
+    "answer": "A",
+    "hint": "镜模条件 $p_\\perp/p_\\parallel>1+1/\\beta_\\perp$；火管条件 $p_\\parallel-p_\\perp>B^2/\\mu_0$。",
+    "explanation": "镜模由 $p_\\perp>p_\\parallel$ 驱动：垂直压强使磁通管像被撑粗，磁力线会自发形成低场/高场交替结构并增长。条件为 $p_\\perp/p_\\parallel>1+1/\\beta_\\perp$，$\\beta_\\perp=p_\\perp/(B^2/2\\mu_0)$。火管相反由 $p_\\parallel>p_\\perp$ 驱动；电子束流激发朗缪尔/离子声波；撕裂模由电流片电阻重联驱动。"
+  },
+  {
+    "id": "physics/plasma-physics/waves-instabilities#5",
+    "node": "physics/plasma-physics/waves-instabilities",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么密度或温度梯度驱动的漂移波能产生“反常输运”？回旋动理学相对简单流体描述保留了什么关键物理？",
+    "options": [],
+    "answer": "漂移波把背景梯度自由能转为涨落，密度/温度扰动与电势扰动存在相位差，径向 $\\mathbf E\\times\\mathbf B$ 涨落产生净径向通量；$k_\\perp\\rho_i\\sim1$ 时须用回旋动理学保留有限拉莫尔半径与平行动理学。",
+    "hint": "漂移频率 $\\omega_*\\sim k_y k_BT/(eBL)$；$k_\\perp\\rho_i\\sim1$ 时流体闭合失效。",
+    "explanation": "漂移波把背景自由能（密度、温度梯度）通过 $\\mathbf E\\times\\mathbf B$ 扰动与电荷分离转化为涨落；抗磁漂移使密度/温度扰动与电势扰动存在相位差。径向 $\\mathbf E\\times\\mathbf B$ 速度 $\\tilde v_E$ 与密度涨落同相部分有净平均 $\\langle\\tilde n\\tilde v_E\\rangle\\neq0$，产生径向粒子与热流，即反常输运。漂移频率 $\\omega_*\\sim k_yk_BT/(eBL)$ 远低于离子回旋频率，但 $k_\\perp\\rho_i\\sim1$ 时简单流体闭合失效；回旋动理学对回旋轨道平均，保留有限 Larmor 半径（FLR）、平行电子/离子动力学、朗道共振与磁捕获等。湍流饱和、纬向流剪切与输运垒决定实际输运水平，不能只由线性增长率判断。"
+  }
+]

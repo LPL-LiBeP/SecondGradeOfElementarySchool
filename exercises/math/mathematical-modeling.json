@@ -1,0 +1,322 @@
+[
+  {
+    "id": "math/mathematical-modeling/modeling-process#1",
+    "node": "math/mathematical-modeling/modeling-process",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项最准确地描述了数学建模的一般流程？",
+    "options": [
+      "A. 提出假设 → 问题分析 → 建模 → 检验 → 求解 → 评价",
+      "B. 问题分析 → 提出假设 → 建立模型 → 求解 → 检验 → 评价与改进",
+      "C. 建立模型 → 求解 → 提出假设 → 检验 → 问题分析",
+      "D. 问题分析 → 求解 → 检验 → 提出假设 → 建立模型"
+    ],
+    "answer": "B",
+    "hint": "假设必须在建模之前提出，检验必须在求解之后。",
+    "explanation": "一般流程是：先分析并界定问题，再提出假设、设定变量、建立模型，然后求解，接着用数据、极限情形、量纲与灵敏度检验，最后评价并改进；若检验不通过，则回到前面的环节迭代。因此 B 正确。A 把假设置于问题分析之前，且求解与检验顺序颠倒；C 在建模后才提假设，逻辑颠倒；D 在已求解后才提出假设，无法解释假设如何决定模型。"
+  },
+  {
+    "id": "math/mathematical-modeling/modeling-process#2",
+    "node": "math/mathematical-modeling/modeling-process",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于数学建模中的假设，下列说法正确的是：",
+    "options": [
+      "A. 假设越少越好，假设越少模型越真实",
+      "B. 假设是模型的一部分，应明确、合理、可检验或可讨论，并与建模目的匹配",
+      "C. 假设只需写在报告开头，对模型的适用范围没有影响",
+      "D. 只要模型能拟合已有数据，就说明其假设成立"
+    ],
+    "answer": "B",
+    "hint": "假设决定了模型的结构和适用边界；拟合不等于假设被证明。",
+    "explanation": "B 正确。假设不是客套话，而是模型的一部分：模型结论只在假设成立的范围内有效，因此假设应明确、合理、必要，并能被检验或讨论其影响。A 错：不切实际地减少假设可能使模型不可解、参数不可辨识或与问题不匹配；评价标准是目的匹配与合理，而非越少越好。C 错：模型适用范围由假设决定，假设改变（如从恒定出生率到密度制约）会改变结论。D 错：拟合数据只说明与已有数据相容，不能证明假设为真；还应用独立数据、极限情形与灵敏度分析检验。"
+  },
+  {
+    "id": "math/mathematical-modeling/modeling-process#3",
+    "node": "math/mathematical-modeling/modeling-process",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单摆周期 $T$ 依赖于摆长 $L$、重力加速度 $g$、摆球质量 $m$ 和初始摆角 $\\theta_0$。用量纲分析说明 $T$ 的可能形式，并说明为什么 $m$ 不出现以及小角度时 $\\Phi(0)$ 的值。",
+    "options": [],
+    "answer": "$T=\\sqrt{\\dfrac{L}{g}}\\,\\Phi(\\theta_0)$，其中 $\\Phi$ 是无量纲函数；在通常量纲分析（幂律形式）下 $m$ 的量纲 $\\mathsf M$ 没有其他变量可以抵消，故不出现；小角度时单摆近似为简谐振子，$\\Phi(0)=2\\pi$，即 $T=2\\pi\\sqrt{L/g}$。",
+    "hint": "设 $T=C L^a g^b m^c \\theta_0^d$，比较 $\\mathsf M,\\mathsf L,\\mathsf T$ 三个基本量纲的指数；$[g]=\\mathsf L\\mathsf T^{-2}$。",
+    "explanation": "设 $T=C L^a g^b m^c \\theta_0^d$（$C$ 为无量纲常数）。量纲方程：$\\mathsf T^1=(\\mathsf L)^a(\\mathsf L\\mathsf T^{-2})^b(\\mathsf M)^c(\\mathsf L)^0$。比较三个基本量纲：$\\mathsf M$：$c=0$；$\\mathsf T$：$1=-2b\\Rightarrow b=-1/2$；$\\mathsf L$：$0=a+b\\Rightarrow a=1/2$。于是 $T=C\\sqrt{L/g}\\,\\theta_0^d$，把常数与 $\\theta_0^d$ 一起并入无量纲函数 $\\Phi(\\theta_0)$ 得 $T=\\sqrt{L/g}\\,\\Phi(\\theta_0)$。由于 $m$ 是问题中唯一带质量量纲的量，$c=0$ 说明质量不出现；更一般地，Buckingham $\\Pi$ 定理给出两个无量纲量 $\\theta_0$ 与 $T\\sqrt{g/L}$，质量不能组成无量纲量，故不在其中。量纲分析不能确定 $\\Phi$ 的具体形式；小角度时 $\\sin x\\approx x$，方程近似为简谐振动，周期 $T=2\\pi\\sqrt{L/g}$，故 $\\Phi(0)=2\\pi$。大角度时 $\\Phi$ 随 $\\theta_0$ 增大（周期变长），这需要动力学或实验给出。"
+  },
+  {
+    "id": "math/mathematical-modeling/modeling-process#4",
+    "node": "math/mathematical-modeling/modeling-process",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "要用模型 $y=(ab)x$（其中 $a,b$ 为未知常数，$x$ 为已知自变量）拟合观测数据。仅凭观测数据，下列判断正确的是：",
+    "options": [
+      "A. 可以分别唯一确定 $a$ 与 $b$",
+      "B. 只能确定乘积 $ab$，不能分别确定 $a$ 与 $b$",
+      "C. 只能确定 $b$，$a$ 完全无法进入模型",
+      "D. 连乘积 $ab$ 也无法确定"
+    ],
+    "answer": "B",
+    "hint": "把 $ab$ 看成一个新参数 $c$；对任意非零 $k$，把 $a$ 换成 $ka$、$b$ 换成 $b/k$，预测值不变。",
+    "explanation": "模型可写成 $y=cx$，其中 $c=ab$ 是从数据（若数据有变异）可以估计的；但对任意 $k\\ne0$，$(a,b)$ 与 $(ka,b/k)$ 给出相同的 $c$ 与完全相同的预测，故 $a,b$ 分别不可辨识。这属于参数的可辨识性问题。若要把它们分开，需要改变参数化（只保留 $c=ab$），或增加额外信息/约束，例如固定其中一个参数、引入另一个能单独观测 $a$ 或 $b$ 的观测方程。A、C、D 均不正确。"
+  },
+  {
+    "id": "math/mathematical-modeling/modeling-process#5",
+    "node": "math/mathematical-modeling/modeling-process",
+    "difficulty": 4,
+    "type": "short",
+    "question": "请为“校园共享单车的分时段需求”建立一个数学建模的初步方案：说明问题界定、变量与假设、模型选择与数据检验。",
+    "options": [],
+    "answer": "可把需求界定为“某站点或校园分区在各小时段的借车数（或借还差额）”。变量：时段、日期类型、天气、气温、站点位置与周边设施、课程安排/活动；数据：平台借还记录、天气、校历。可假设需求 $Y_{s,t}$ 服从参数为 $\\lambda_{s,t}$ 的 Poisson 分布（若过散则用负二项），并令 $\\log\\lambda_{s,t}$ 是时段、天气、是否为上课日等特征的线性函数；也可用线性回归/梯度提升树。用历史数据划分训练/验证（按时间留出），用残差、Poisson 拟合优度、MAPE 等检验，做灵敏度与局限分析（供给不足、活动、遗漏变量）。",
+    "hint": "先界定“需求”是借车量还是借还差额，再选离散计数模型（Poisson/负二项）或回归；注意训练验证按时间划分。",
+    "explanation": "一个可操作方案：（1）问题界定：预测未来某日各站点每小时借车需求，用于车辆调度；需求定义为借车次数（若关心净流入则用借还差，可正可负，需另选模型）。（2）变量：时间（小时、星期类型）、天气（晴/雨、温度）、地点（宿舍、教学楼、食堂）、校历（上课日、考试周）、活动等；响应变量为计数 $Y_{s,t}$。（3）假设：各时段需求相互独立（或短期相关可加自回归项）、与观测特征的关系在样本期内稳定、借车量受供给限制时记录的是“实际借车”而非潜在需求，需说明这一测量偏误；解释变量外生。（4）模型：$\\log \\mathbb E[Y_{s,t}]=\\beta_0+\\sum_k\\beta_k x_{k,s,t}$，取 $Y\\sim\\text{Poisson}$；若方差大于均值（过散），改用负二项或加站点随机效应。也可直接用随机森林/梯度提升树作预测对照，但牺牲可解释性。（5）求解与检验：用历史数据估计参数，按时间留出最后若干周做验证，计算 MAE、RMSE、计分规则与预测区间覆盖率；检查残差、过散与特征重要性；按天气与时段做分层检验。（6）评价与改进：模型对临时活动、供给不足敏感；可加入事件哑变量、供给状态，或改用时变强度模型；在报告中说明数据与假设的局限。"
+  },
+  {
+    "id": "math/mathematical-modeling/differential-models#1",
+    "node": "math/mathematical-modeling/differential-models",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对 logistic 模型 $\\dot N=rN(1-N/K)$（$r,K>0$），当 $N_0>0$ 时，平衡点 $0$ 与 $K$ 的稳定性分别是：",
+    "options": [
+      "A. $0$ 稳定，$K$ 不稳定",
+      "B. $0$ 不稳定，$K$ 渐近稳定",
+      "C. 两者都渐近稳定",
+      "D. 两者都不稳定"
+    ],
+    "answer": "B",
+    "hint": "令 $f(N)=rN(1-N/K)$，看 $f'(0)$ 与 $f'(K)$。",
+    "explanation": "$f(N)=rN(1-N/K)=rN-rN^2/K$，$f'(N)=r(1-2N/K)$。$f'(0)=r>0$，原点不稳定；$f'(K)=r(1-2)=-r<0$，$K$ 渐近稳定。从 $0<N_0<K$ 出发解单调增至 $K$，从 $N_0>K$ 出发单调减至 $K$，故在 $(0,\\infty)$ 内 $K$ 吸引所有正初值；$N=0$ 本身是平衡点，但任何正扰动都会使种群增长离开。"
+  },
+  {
+    "id": "math/mathematical-modeling/differential-models#2",
+    "node": "math/mathematical-modeling/differential-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 SIR 模型中 $\\dot S=-\\beta SI/N$，$\\dot I=\\beta SI/N-\\gamma I$，$\\dot R=\\gamma I$，其中 $\\beta=0.3/\\text{天}$，$\\gamma=0.1/\\text{天}$。求基本再生数 $\\mathcal R_0$；若在暴发前对人群随机接种完全有效的疫苗，要使有效再生数降到 1 以下，人群免疫比例至少应为多少？",
+    "options": [],
+    "answer": "$\\mathcal R_0=\\beta/\\gamma=3$；随机接种且疫苗完全有效时需要免疫比例 $p>1-1/\\mathcal R_0=2/3\\approx66.7\\%$。",
+    "hint": "有效再生数 $\\mathcal R_e=\\mathcal R_0 S/N$；要求 $\\mathcal R_e<1$。",
+    "explanation": "基本再生数为 $\\mathcal R_0=\\beta/\\gamma=0.3/0.1=3$。初始时刻若易感者占 $s_0=S_0/N$，则 $\\dot I(0)=I_0(\\beta s_0-\\gamma)$，只有 $\\mathcal R_0 s_0>1$ 时感染才会增长。随机接种比例 $p$ 的完全有效疫苗后，易感比例降为 $s_0=1-p$，要求 $3(1-p)<1$，即 $p>2/3$。这就是群体免疫阈值 $p_c=1-1/\\mathcal R_0$。它是“使有效再生数小于 1”的阈值条件，不是保证立即没有新发病例的时刻；若 $\\mathcal R_0$ 更大，阈值更高。若疫苗不完美或接种非随机，阈值公式需要相应修正。"
+  },
+  {
+    "id": "math/mathematical-modeling/differential-models#3",
+    "node": "math/mathematical-modeling/differential-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某种群服从 logistic 方程 $\\dot N=0.2N(1-N/1000)$，$N(0)=100$。问何时达到 $N=500$？此时种群增长速率是否达到最大？最大增长速率是多少？",
+    "options": [],
+    "answer": "$t=\\dfrac{1}{0.2}\\ln 9\\approx10.99$（时间单位，如年）；此时 $N=K/2=500$，恰为增长速率最大处；最大增长速率 $rK/4=0.2\\times1000/4=50$（个体/时间单位）。",
+    "hint": "logistic 解为 $N(t)=K/[1+(K/N_0-1)e^{-rt}]$；增长速率 $\\dot N$ 最大在拐点 $N=K/2$。",
+    "explanation": "$N(t)=\\dfrac{1000}{1+9e^{-0.2t}}$。令 $N=500$ 得 $1+9e^{-0.2t}=2$，即 $e^{-0.2t}=1/9$，故 $t=\\ln9/0.2=5\\ln3\\approx10.986$。又 $\\dot N=rN(1-N/K)$ 关于 $N$ 的二次函数在 $N=K/2=500$ 处取最大值 $rK/4=50$；也可由 $\\ddot N=r(1-2N/K)\\dot N=0$ 判断拐点。因此 $N=500$ 时增长速率最大：之前加速，之后减速并趋于 $K$。"
+  },
+  {
+    "id": "math/mathematical-modeling/differential-models#4",
+    "node": "math/mathematical-modeling/differential-models",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对 Lotka–Volterra 模型 $\\dot x=x(2-0.5y)$，$\\dot y=y(-1+0.25x)$，求非零平衡点、首次积分，并判断平衡点的类型。",
+    "options": [],
+    "answer": "非零平衡点 $(x^*,y^*)=(4,4)$；首次积分 $H(x,y)=0.25x-\\ln x+0.5y-2\\ln y$；线性化特征值为 $\\pm i\\sqrt2$，是中心，附近轨道为闭的周期轨道。",
+    "hint": "令 $\\dot x=\\dot y=0$ 得 $y=4$、$x=4$；首次积分形式为 $dx-c\\ln x+by-a\\ln y$；在平衡点处线性化。",
+    "explanation": "由 $2-0.5y=0$ 得 $y=4$，由 $-1+0.25x=0$ 得 $x=4$，非零平衡点为 $(4,4)$（另 $(0,0)$ 为鞍点）。把方程写成 $\\dot x=x(a-by)$、$\\dot y=y(-c+dx)$，其中 $a=2,b=0.5,c=1,d=0.25$。首次积分 $H=dx-c\\ln x+by-a\\ln y=0.25x-\\ln x+0.5y-2\\ln y$，验证：$\\dot H=(d-c/x)\\dot x+(b-a/y)\\dot y=(0.25-1/x)x(2-0.5y)+(0.5-2/y)y(-1+0.25x)$。两项分别为 $(0.25x-1)(2-0.5y)$ 与 $(0.5y-2)(-1+0.25x)$，注意到 $2-0.5y=-(0.5y-2)$、$-1+0.25x=0.25x-1$，故两项相消，$\\dot H=0$。在 $(4,4)$ 线性化：$J=\\begin{pmatrix}0&-bx^*\\\\dy^*&0\\end{pmatrix}=\\begin{pmatrix}0&-2\\\\1&0\\end{pmatrix}$，特征方程 $\\lambda^2+2=0$，$\\lambda=\\pm i\\sqrt2$，纯虚且中心为非线性中心（有首次积分保证闭轨），不是极限环。"
+  },
+  {
+    "id": "math/mathematical-modeling/differential-models#5",
+    "node": "math/mathematical-modeling/differential-models",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "在 SIR 模型 $\\dot S=-\\beta SI/N$，$\\dot I=\\beta SI/N-\\gamma I$，$\\dot R=\\gamma I$ 中，设 $S(0)=N-I_0$、$I(0)=I_0$、$R(0)=0$，其中 $I_0>0$，总人数 $N$ 为常数。证明当 $I_0\\to0^+$ 时，最终感染比例 $z=R_\\infty/N$ 满足 $1-z=e^{-\\mathcal R_0 z}$，其中 $\\mathcal R_0=\\beta/\\gamma$。",
+    "options": [],
+    "answer": "由 $\\dfrac{\\mathrm dS}{\\mathrm dR}=-\\dfrac{\\beta S}{\\gamma N}=-\\mathcal R_0\\dfrac S N$，积分得 $S(R)=(N-I_0)e^{-\\mathcal R_0 R/N}$。当 $t\\to\\infty$ 时 $I_\\infty=0$、$R\\to R_\\infty$、$S\\to N-R_\\infty$。令 $I_0\\to0^+$、$z=R_\\infty/N$，对 $N-R_\\infty=(N-I_0)e^{-\\mathcal R_0 R_\\infty/N}$ 取极限即得 $1-z=e^{-\\mathcal R_0 z}$。",
+    "hint": "把 $S$ 看成 $R$ 的函数，消去时间；$I$ 的极限为 0 是闭合方程的关键。",
+    "explanation": "先说明极限存在：$S$ 单调不增且 $\\ge0$，$R$ 单调不减且 $\\le N$，故 $S_\\infty,R_\\infty$ 存在；由 $I=N-S-R$，$I$ 的极限也存在且 $I_\\infty=N-S_\\infty-R_\\infty\\ge0$。又 $\\dot R=\\gamma I$，$R$ 有界；若 $I_\\infty>0$，则 $R(t)$ 最终线性增长而超过 $N$，矛盾，所以 $I_\\infty=0$，从而 $S_\\infty+R_\\infty=N$。由微分方程\n$\\dfrac{\\mathrm dS}{\\mathrm dR}=\\dfrac{\\dot S}{\\dot R}=\\dfrac{-\\beta SI/N}{\\gamma I}=-\\mathcal R_0\\dfrac SN$。\n在 $[0,R_\\infty)$ 上积分 $\\mathrm dS/S=-\\mathcal R_0\\,\\mathrm dR/N$，得 $S(R)=(N-I_0)e^{-\\mathcal R_0 R/N}$（用 $S(0)=N-I_0$）。令 $t\\to\\infty$，得 $N-R_\\infty=(N-I_0)e^{-\\mathcal R_0 R_\\infty/N}$。再令 $I_0\\to0^+$、$z=R_\\infty/N$，得 $1-z=e^{-\\mathcal R_0 z}$。$z=0$ 恒为解；当 $\\mathcal R_0>1$ 时还存在唯一的正解，它才是 $I_0\\to0^+$ 时的最终感染比例。"
+  },
+  {
+    "id": "math/mathematical-modeling/optimization-models#1",
+    "node": "math/mathematical-modeling/optimization-models",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在线性规划中，关于影子价格（对偶变量），下列说法正确的是：",
+    "options": [
+      "A. 影子价格是资源的全部总量，与目标函数值无关",
+      "B. 影子价格度量约束右端项 $b_i$ 增加一单位时最优目标值的边际变化，且在最优基不变的范围内有效",
+      "C. 影子价格在任何参数下都是常数",
+      "D. 影子价格总是严格大于零"
+    ],
+    "answer": "B",
+    "hint": "对偶变量是最优基处的边际价值；若约束不紧，资源有剩余，再增加一单位不会改善目标。",
+    "explanation": "B 正确。若最优基不变，最优值 $z^*(b)$ 对右端项 $b_i$ 的偏导等于对应的最优对偶变量 $y_i^*$，这就是影子价格，表示“再多一单位资源值多少”。它只在最优基不变的区间内保持常数，超出该区间最优基会改变，影子价格可能变化。若某约束不紧（有松弛），增加一单位该资源不会改变最优值，对应影子价格为零，故 D 错。影子价格是边际变化率，不是资源总量（A 错）；它随最优基和右端项变化，不是常数（C 错）。"
+  },
+  {
+    "id": "math/mathematical-modeling/optimization-models#2",
+    "node": "math/mathematical-modeling/optimization-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求解线性规划 $\\max 3x+2y$，s.t. $x+y\\le4$，$x+0.5y\\le3$，$x,y\\ge0$，并求其对偶问题的最优变量。",
+    "options": [],
+    "answer": "最优解 $(x,y)=(2,2)$，最优值 $10$。对偶问题 $\\min 4u+3v$ s.t. $u+v\\ge3$，$u+0.5v\\ge2$，$u,v\\ge0$；最优 $(u,v)=(1,2)$，对偶值 $10$。",
+    "hint": "两条约束都紧时有唯一交点 $(2,2)$；也可用互补松弛：$x,y>0$ 对应对偶约束紧，解 $u+v=3$、$u+0.5v=2$。",
+    "explanation": "可行四边形的顶点为 $(0,0)$、$(3,0)$、$(2,2)$、$(0,4)$，目标值分别为 $0,9,10,8$，故最优值 $10$ 在 $(2,2)$ 取得，两条约束均紧。对偶问题为 $\\min 4u+3v$ s.t. $u+v\\ge3$，$u+0.5v\\ge2$，$u,v\\ge0$；由 $x=2>0$、$y=2>0$ 及互补松弛，两条对偶约束在最优处取等：$u+v=3$，$u+0.5v=2$，相减 $0.5v=1$，得 $v=2$、$u=1$，对偶值 $4\\cdot1+3\\cdot2=10$，与强对偶一致。因此两种资源每增加一单位分别带来边际利润 $1$ 与 $2$。"
+  },
+  {
+    "id": "math/mathematical-modeling/optimization-models#3",
+    "node": "math/mathematical-modeling/optimization-models",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "考虑 0-1 背包问题 $\\max 5x_1+4x_2+3x_3$，s.t. $2x_1+3x_2+x_3\\le4$，$x_j\\in\\{0,1\\}$。求 LP 松弛最优值、整数最优值以及整性差距。",
+    "options": [],
+    "answer": "LP 松弛最优解 $x=(1,1/3,1)$，值 $28/3$；整数最优解 $(1,0,1)$，值 $8$；整性差距 $28/3-8=4/3$。",
+    "hint": "松弛后按价值/重量比 $2.5,4/3,3$ 贪心；整数情形枚举可行子集（注意 $x_1,x_2$ 不能同时为 1）。",
+    "explanation": "LP 松弛：$\\max 5x_1+4x_2+3x_3$，s.t. $2x_1+3x_2+x_3\\le4$，$0\\le x_j\\le1$。按单位重量价值 $5/2=2.5$、$4/3\\approx1.33$、$3$，依次取 $x_1=1$、$x_3=1$，剩余容量 $1$，取 $x_2=1/3$，得值 $5+3+4/3=28/3\\approx9.333$；这是分数背包的最优解（贪心法对分数背包最优）。整数可行子集：$\\{1\\}$ 值 $5$（重 $2$）；$\\{2\\}$ 值 $4$（重 $3$）；$\\{3\\}$ 值 $3$（重 $1$）；$\\{1,3\\}$ 值 $8$（重 $3$）；$\\{2,3\\}$ 值 $7$（重 $4$）；$\\{1,2\\}$ 重 $5$ 不可行，三元组重 $6$ 不可行。最大为 $8$，在 $(1,0,1)$。整性差距 $=28/3-8=4/3>0$。注意把松弛解中的 $x_2=1/3$ 舍入为 $0$ 恰好可行，但并非所有四舍五入都能保持可行性，因此需要分支定界等有保证的方法。"
+  },
+  {
+    "id": "math/mathematical-modeling/optimization-models#4",
+    "node": "math/mathematical-modeling/optimization-models",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于约束优化 $\\min f(x)$ s.t. $g_i(x)\\le0$、$h_j(x)=0$ 的 KKT 条件，下列说法正确的是：",
+    "options": [
+      "A. 任意问题的任意局部最优解都必然满足 KKT 条件",
+      "B. 在约束规范（如有效约束梯度线性无关或 Slater 条件）下，局部最优解满足 KKT；对凸问题，KKT 在适当条件下也是全局最优的充分条件",
+      "C. KKT 条件只对无约束问题有意义",
+      "D. 互补松弛条件要求所有约束在最优点都取等号"
+    ],
+    "answer": "B",
+    "hint": "反例：$\\min x$ s.t. $x^2\\le0$ 在 $x=0$ 最优但不存在乘子满足一阶条件；约束规范与凸性分别提供必要性与充分性。",
+    "explanation": "B 正确。KKT 条件为 $\\nabla f+\\sum\\lambda_i\\nabla g_i+\\sum\\mu_j\\nabla h_j=0$、$g_i\\le0$、$h_j=0$、$\\lambda_i\\ge0$、$\\lambda_ig_i=0$。在约束规范下它们是局部最优的必要条件；若 $f,g_i$ 凸、$h_j$ 仿射且满足适当条件（如 Slater），KKT 也是全局最优的充分条件。A 错：没有约束规范时可能失效，如 $\\min x$ s.t. $x^2\\le0$ 的唯一可行点 $x=0$ 最优，但 $\\nabla f+\\lambda\\nabla g=1+\\lambda\\cdot0=0$ 无解。C 错：KKT 正是处理约束的。D 错：互补松弛只要求 $\\lambda_i g_i=0$，即乘子为零或约束紧，不要求所有约束都紧。"
+  },
+  {
+    "id": "math/mathematical-modeling/optimization-models#5",
+    "node": "math/mathematical-modeling/optimization-models",
+    "difficulty": 4,
+    "type": "short",
+    "question": "某决策有五个可行方案，按（成本，排放）两目标最小化的数据为 $A(110,55)$、$B(120,40)$、$C(105,52)$、$D(80,60)$、$E(100,70)$。找出全部 Pareto 最优方案，并说明 $C$ 为什么不能用正权重的加权和得到。",
+    "options": [],
+    "answer": "Pareto 最优为 $B(120,40)$、$C(105,52)$、$D(80,60)$。$A$ 被 $C$ 支配，$E$ 被 $D$ 支配。对加权和 $c+\\lambda e$（$\\lambda\\ge0$，即权重比为 $\\lambda=w_2/w_1$），$C$ 要优于 $B$ 需 $\\lambda<1.25$，要优于 $D$ 需 $\\lambda>3.125$，不能同时成立；故 $C$ 是非支撑 Pareto 点，任何正权重加权和只能选 $B$ 或 $D$（或 $\\lambda=2$ 时二者并列）。",
+    "hint": "分别写出 $C$ 的加权目标不劣于 $B$、$D$ 的条件并求交集；注意 $B$ 与 $D$ 的连线在成本 $105$ 处排放为 $47.5$，低于 $C$ 的 $52$。",
+    "explanation": "支配关系：$C$ 的成本 $105<110$ 且排放 $52<55$，故 $C$ 支配 $A$；$D$ 的成本 $80<100$、排放 $60<70$，故 $D$ 支配 $E$。$B$ 没有被任何可行点同时以更小或相等的两目标压过（成本比 $B$ 低的点排放都更高），故 Pareto；$C$ 同理（成本比 $C$ 低的 $D,E$ 排放更高，$A,B$ 成本更高）；$D$ 成本最小，显然 Pareto。因此 Pareto 集为 $\\{B,C,D\\}$。加权和：$w_1c+w_2e$，$w_1,w_2>0$，记 $\\lambda=w_2/w_1$。$C$ 优于 $B$：$105+52\\lambda<120+40\\lambda\\iff \\lambda<1.25$；$C$ 优于 $D$：$105+52\\lambda<80+60\\lambda\\iff \\lambda>3.125$。二者无交集；且 $B$ 与 $D$ 的比较为 $120+40\\lambda<80+60\\lambda\\iff\\lambda>2$，所以在 $\\lambda>2$ 时 $B$ 最优，$\\lambda<2$ 时 $D$ 最优，$\\lambda=2$ 时并列。几何上，$B$ 与 $D$ 的连线在成本 $105$ 处的排放为：$B$ 排放 $40$、$D$ 排放 $60$，成本 $120$ 到 $80$ 的中点成本 $100$ 时排放 $50$；在成本 $105$ 处，参数 $\\theta=(120-105)/(120-80)=15/40=0.375$，排放 $40+0.375\\cdot20=47.5<52$。故 $C$ 在 $B,D$ 连线上方，是非支撑点；可用 $\\varepsilon$-约束法（如固定排放上限）把它找出。"
+  },
+  {
+    "id": "math/mathematical-modeling/probabilistic-models#1",
+    "node": "math/mathematical-modeling/probabilistic-models",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $X_1,\\dots,X_n$ 独立同分布，均值 $\\mu$、方差 $\\sigma^2\\in(0,\\infty)$。下列关于中心极限定理的说法正确的是：",
+    "options": [
+      "A. 对每个 $n$，$\\bar X_n-\\mu$ 的分布都精确为 $\\mathcal N(0,\\sigma^2/n)$",
+      "B. $\\dfrac{\\sqrt n(\\bar X_n-\\mu)}{\\sigma}$ 依分布收敛到标准正态分布 $\\mathcal N(0,1)$",
+      "C. 样本均值依概率收敛到 $\\mu$ 是中心极限定理的内容",
+      "D. 中心极限定理要求 $X_i$ 本身服从正态分布"
+    ],
+    "answer": "B",
+    "hint": "区分大数定律（依概率收敛）与中心极限定理（标准化后依分布收敛）；正态性不是前提，有限方差是条件。",
+    "explanation": "B 正确，这是独立同分布有限方差情形的 Lindeberg–Lévy 中心极限定理。A 错：只有当每个 $X_i$ 本身是正态时，$\\bar X_n$ 才对所有 $n$ 精确正态；CLT 只给 $n$ 大时的近似。C 错：$\\bar X_n\\to\\mu$ 是弱大数定律，CLT 描述的是标准化后的分布形状，不是收敛到常数。D 错：独立同分布且方差有限即可，例如 Bernoulli 或均匀分布也可用 CLT；重尾无方差时需其他稳定律，不适用本题结论。"
+  },
+  {
+    "id": "math/mathematical-modeling/probabilistic-models#2",
+    "node": "math/mathematical-modeling/probabilistic-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对 M/M/1 排队系统，到达率 $\\lambda=2$ 人/小时、服务率 $\\mu=3$ 人/小时。求服务强度 $\\rho$、平均队长 $L$、平均逗留时间 $W$、平均等待队长 $L_q$ 与平均等待时间 $W_q$。",
+    "options": [],
+    "answer": "$\\rho=2/3$，$L=2$ 人，$W=1$ 小时，$L_q=4/3$ 人，$W_q=2/3$ 小时。",
+    "hint": "$\\rho=\\lambda/\\mu$，$L=\\rho/(1-\\rho)$，$L_q=\\rho^2/(1-\\rho)$，$W=1/(\\mu-\\lambda)$，$W_q=\\rho/(\\mu-\\lambda)$。",
+    "explanation": "$\\rho=\\lambda/\\mu=2/3<1$，稳态存在。$L=\\rho/(1-\\rho)=(2/3)/(1/3)=2$；$W=1/(\\mu-\\lambda)=1$ 小时；$L_q=\\rho^2/(1-\\rho)=(4/9)/(1/3)=4/3$；$W_q=L_q/\\lambda=(4/3)/2=2/3$ 小时。也可由 Little 定律核对：$L=\\lambda W=2\\times1=2$，$L_q=\\lambda W_q=2\\times(2/3)=4/3$。平均逗留时间包含服务时间 $1/\\mu=1/3$ 小时与等待时间 $2/3$ 小时。"
+  },
+  {
+    "id": "math/mathematical-modeling/probabilistic-models#3",
+    "node": "math/mathematical-modeling/probabilistic-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设二状态 Markov 链的转移矩阵为 $P=\\begin{pmatrix}0.8&0.2\\\\0.3&0.7\\end{pmatrix}$。求平稳分布。",
+    "options": [],
+    "answer": "$\\pi=(0.6,0.4)$。",
+    "hint": "解 $\\pi P=\\pi$、$\\pi_1+\\pi_2=1$；第一行方程给出 $0.2\\pi_1=0.3\\pi_2$。",
+    "explanation": "设 $\\pi=(\\pi_1,\\pi_2)$，$\\pi P=\\pi$ 给出 $\\pi_1=0.8\\pi_1+0.3\\pi_2$，即 $0.2\\pi_1=0.3\\pi_2$，故 $\\pi_1=1.5\\pi_2$；结合 $\\pi_1+\\pi_2=1$ 得 $\\pi_1=0.6$、$\\pi_2=0.4$。检验第二行：$0.2\\cdot0.6+0.7\\cdot0.4=0.12+0.28=0.40$，成立。该链不可约且对角元为正（非周期），故从任意初始分布迭代 $P^n$ 都趋于 $\\pi$。"
+  },
+  {
+    "id": "math/mathematical-modeling/probabilistic-models#4",
+    "node": "math/mathematical-modeling/probabilistic-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $X_1,\\dots,X_n$ 独立同分布于参数为 $\\lambda>0$ 的指数分布（密度 $\\lambda e^{-\\lambda x}$，$x>0$）。求 $\\lambda$ 的最大似然估计；若样本均值为 $2000$ 小时，估计值为多少？",
+    "options": [],
+    "answer": "$\\hat\\lambda=1/\\bar X$；当 $\\bar x=2000$ 小时，$\\hat\\lambda=1/2000=5\\times10^{-4}$（每小时）。",
+    "hint": "对数似然 $\\ell(\\lambda)=n\\ln\\lambda-\\lambda\\sum x_i$，令导数为零。",
+    "explanation": "$L(\\lambda)=\\prod_{i=1}^n\\lambda e^{-\\lambda x_i}=\\lambda^n e^{-\\lambda\\sum x_i}$，$\\ell(\\lambda)=n\\ln\\lambda-\\lambda\\sum x_i$。$\\ell'(\\lambda)=n/\\lambda-\\sum x_i=0$ 给出 $\\hat\\lambda=n/\\sum x_i=1/\\bar X$；又 $\\ell''=-n/\\lambda^2<0$，故为最大点。$\\bar x=2000$ 时 $\\hat\\lambda=1/2000=5\\times10^{-4}$ 每小时。注意 $\\hat\\lambda$ 是有偏估计（$E[1/\\bar X]>1/E[\\bar X]$），但相合且渐近无偏；$\\hat\\lambda$ 的不确定性可用 Fisher 信息 $I(\\lambda)=n/\\lambda^2$ 得渐近方差 $\\lambda^2/n$，从而构造置信区间。"
+  },
+  {
+    "id": "math/mathematical-modeling/probabilistic-models#5",
+    "node": "math/mathematical-modeling/probabilistic-models",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "设 Markov 链的转移矩阵为 $P=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$。它有平稳分布吗？从状态 1 出发，分布会收敛吗？这说明有限状态 Markov 链收敛到平稳分布还需要什么条件？",
+    "options": [],
+    "answer": "有，平稳分布为 $\\pi=(1/2,1/2)$。但从状态 1 出发，偶数步分布为 $(1,0)$、奇数步为 $(0,1)$，振荡而不收敛。该链不可约但周期为 2；有限状态链要保证从任意初始分布收敛到唯一平稳分布，还需非周期（以及不可约；本例说明仅有不可约不够）。",
+    "hint": "先验证 $\\pi P=\\pi$，再计算 $P^n$；该链每步必然在状态间跳转。",
+    "explanation": "$\\pi P=(1/2,1/2)\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}=(1/2,1/2)=\\pi$，故 $\\pi$ 是平稳分布。$P^2=I$，故 $P^n=I$（$n$ 偶）、$P$（$n$ 奇）；从初始分布 $(1,0)$ 出发，偶数步仍为 $(1,0)$，奇数步为 $(0,1)$，不趋于 $\\pi$。链不可约（两状态互达）但周期为 2，所以平稳分布存在且唯一，却不对应分布收敛。收敛定理需要：有限状态、不可约、非周期（等价于存在 $i$ 使对某 $n_0$，$p_{ii}^{(n)}>0$ 对所有 $n\\ge n_0$），此时 $P^n\\to\\mathbf 1\\pi$。本例去掉周期性的反例说明必须检查此条件；可加入自环打破周期性。"
+  },
+  {
+    "id": "math/mathematical-modeling/discrete-models#1",
+    "node": "math/mathematical-modeling/discrete-models",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对一阶线性差分方程 $x_{n+1}=ax_n+b$（$a\\ne1$），其不动点为 $x^*=b/(1-a)$。下列正确的是：",
+    "options": [
+      "A. 只要 $a\\ne1$，任意初值的解都收敛到 $x^*$",
+      "B. 对任意初值 $x_n\\to x^*$ 当且仅当 $|a|<1$",
+      "C. $a=-1$ 时对任意初值也收敛到 $x^*$",
+      "D. 解的收敛性与 $a$ 的取值无关"
+    ],
+    "answer": "B",
+    "hint": "令 $e_n=x_n-x^*$，则 $e_{n+1}=ae_n$，所以 $e_n=a^n e_0$。",
+    "explanation": "$x_{n+1}-x^*=a(x_n-x^*)$，故 $x_n=x^*+a^n(x_0-x^*)$。当 $|a|<1$ 时 $a^n\\to0$，对任意初值收敛到 $x^*$；$|a|>1$ 时除 $x_0=x^*$ 外发散；$a=-1$ 时 $x_n$ 在 $x_0$ 与 $2x^*-x_0$ 间振荡，除 $x_0=x^*$ 外不收敛；$a=1$ 时 $x_n=x_0+nb$，$b\\ne0$ 时线性增长，本题已排除 $a=1$。因此 B 正确，A、C、D 错误。"
+  },
+  {
+    "id": "math/mathematical-modeling/discrete-models#2",
+    "node": "math/mathematical-modeling/discrete-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "贷款 $L=100000$ 元，月利率 $i=0.005$（年利率 $6\\%$），分 $N=360$ 期等额本息偿还，余额满足 $B_{n+1}=(1+i)B_n-p$，$B_0=L$，$B_N=0$。求月供 $p$，并估算总利息。",
+    "options": [],
+    "answer": "$p=\\dfrac{Li(1+i)^N}{(1+i)^N-1}\\approx599.55$ 元；总还款约 $599.55\\times360\\approx215838$ 元，总利息约 $115838$ 元。",
+    "hint": "解线性递推 $B_n=(1+i)^nL-p\\frac{(1+i)^n-1}{i}$，再令 $B_N=0$；$(1.005)^{360}\\approx6.022575$。",
+    "explanation": "递推解：$B_n=(1+i)^nL-p\\sum_{k=0}^{n-1}(1+i)^k=(1+i)^nL-p\\frac{(1+i)^n-1}{i}$。令 $B_N=0$：$p=\\frac{Li(1+i)^N}{(1+i)^N-1}$。代入 $L=100000$、$i=0.005$、$N=360$，$(1.005)^{360}\\approx6.022575$，$p=100000\\times0.005\\times6.022575/5.022575\\approx599.55$ 元。总还款约 $215838$ 元，利息约 $115838$ 元，约为本金 $1.16$ 倍——这体现了长期复利与期限的效应。月供对 $i$ 与 $N$ 的灵敏度可由公式求导或数值比较得到：期限延长月供下降，但总利息上升。"
+  },
+  {
+    "id": "math/mathematical-modeling/discrete-models#3",
+    "node": "math/mathematical-modeling/discrete-models",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对差分方程 $x_{n+1}=2.5x_n(1-x_n)$（$x_0\\in(0,1)$），求不动点，判断其稳定性并描述长期行为（含偏差方向）。",
+    "options": [],
+    "answer": "不动点为 $0$ 与 $x^*=0.6$；$F'(0)=2.5>1$，$0$ 不稳定；$F'(0.6)=-0.5$，$|F'(0.6)|<1$，$x^*=0.6$ 渐近稳定。由于导数为负，$x_n$ 在 $0.6$ 两侧交替地趋于 $0.6$。",
+    "hint": "$F(x)=2.5x(1-x)$，$F'(x)=2.5(1-2x)$；$F'(x^*)$ 的符号决定偏差是否交替，模长决定是否收敛。",
+    "explanation": "令 $x=2.5x(1-x)$：$x=0$ 或 $1=2.5(1-x)$，得 $x^*=1-1/2.5=0.6$。$F'(x)=2.5-5x$，故 $F'(0)=2.5>1$（$0$ 不稳定），$F'(0.6)=2.5-3=-0.5$。在 $x^*$ 附近 $x_{n+1}-x^*\\approx-0.5(x_n-x^*)$，故误差符号每步反转、绝对值每次约减半，趋于 $0$：$x_n$ 交替地从两侧逼近 $0.6$。由于 $r=2.5<3$，不存在非平凡的 2-周期轨道；$x^*$ 是全局吸引的（在 $(0,1)$ 内）。注意连续 logistic 模型不会出现这种交替振荡，它是离散一步更新的特性。"
+  },
+  {
+    "id": "math/mathematical-modeling/discrete-models#4",
+    "node": "math/mathematical-modeling/discrete-models",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于元胞自动机，下列说法错误的是：",
+    "options": [
+      "A. 规则 90 可以生成谢尔宾斯基三角形样的分形图案",
+      "B. 规则 110 已被证明具有图灵完备性",
+      "C. 局部规则简单必然意味着整体行为简单、长期可预测",
+      "D. 标准元胞自动机的演化规则是确定的，给定初始状态后状态序列唯一确定"
+    ],
+    "answer": "C",
+    "hint": "想想规则 110、生命游戏与规则 90：局部规则很短，但整体行为复杂甚至可模拟任意计算。",
+    "explanation": "C 是错误的，也是本题应选项。规则 90 的异或规则生成分形，规则 110 被证明图灵完备；生命游戏也能产生滑翔机等复杂结构。这说明简单局部规则可以产生复杂整体行为，不能据此断定长期简单可预测。A、B 是正确的事实；D 也正确：标准元胞自动机局部更新规则确定且同步更新，初态给定后演化完全确定（随机元胞自动机是另一类扩展）。其状态空间随元胞数 $N$ 按指数增长，故穷举所有状态并不可行。"
+  },
+  {
+    "id": "math/mathematical-modeling/discrete-models#5",
+    "node": "math/mathematical-modeling/discrete-models",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "考虑度分布为 $p_k$ 的随机配置网络，边上的有效传播概率为 $T$。用分支过程近似推导 SIR 传播阈值，并求 Poisson 度分布时的特例。",
+    "options": [],
+    "answer": "随机选一条边到达的节点，其度数服从规模偏置分布 $q_k=kp_k/\\langle k\\rangle$，剩余期望度为 $\\sum_k(k-1)q_k=\\langle k(k-1)\\rangle/\\langle k\\rangle$。一个感染者平均产生二代病例数 $\\mathcal R_{\\mathrm{net}}=T\\langle k(k-1)\\rangle/\\langle k\\rangle$，阈值 $\\mathcal R_{\\mathrm{net}}>1$ 即 $T>T_c=\\langle k\\rangle/\\langle k(k-1)\\rangle$。Poisson 度分布时 $\\langle k(k-1)\\rangle=\\langle k\\rangle^2$，故 $T_c=1/\\langle k\\rangle$。",
+    "hint": "沿一条边到达的节点不能沿原边返回，剩余边数为 $k-1$；注意用规模偏置而不是原始度分布。",
+    "explanation": "把传播的早期看成 Galton–Watson 分支过程。随机选一条边，其端点度数为 $k$ 的概率正比于 $kp_k$，归一化为 $q_k=kp_k/\\langle k\\rangle$。该端点除来源边外还有 $k-1$ 条边，每条以概率 $T$ 把感染传下去，故平均每个感染者产生 $\\sum_k q_k T(k-1)=T\\frac{\\sum kp_k(k-1)}{\\sum kp_k}=T\\frac{\\langle k(k-1)\\rangle}{\\langle k\\rangle}$ 个二代感染者。分支过程能否持续爆发的临界条件为期望后代数 $>1$，得 $T_c=\\langle k\\rangle/\\langle k(k-1)\\rangle$（需 $\\langle k(k-1)\\rangle>0$）。对 Poisson($\\lambda$) 度分布，$\\langle k\\rangle=\\lambda$，$\\langle k(k-1)\\rangle=\\lambda^2$，故 $T_c=1/\\lambda=1/\\langle k\\rangle$。异质网络方差大，$\\langle k(k-1)\\rangle$ 大，阈值可以远小于 $1/\\langle k\\rangle$，说明枢纽节点对传播很重要。该推导忽略了环、度相关与多次碰撞，是近似阈值；精确阈值需用配置模型上的逾渗理论或模拟。"
+  }
+]

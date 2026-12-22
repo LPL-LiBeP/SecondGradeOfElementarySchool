@@ -1,0 +1,392 @@
+[
+  {
+    "id": "physics/quantum-field-theory/free-fields#1",
+    "node": "physics/quantum-field-theory/free-fields",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "实标量场的模式展开为 $\\phi(x)=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3}\\frac{1}{\\sqrt{2\\omega_{\\mathbf p}}}\\left(a_{\\mathbf p}e^{-\\mathrm ip\\cdot x}+a_{\\mathbf p}^\\dagger e^{\\mathrm ip\\cdot x}\\right)$，$\\omega_{\\mathbf p}=\\sqrt{\\mathbf p^2+m^2}$。关于 $a_{\\mathbf p}$ 与 $a^\\dagger_{\\mathbf p}$ 的解释，下列哪项正确？",
+    "options": [
+      "A. $a_{\\mathbf p}$ 产生粒子，$a^\\dagger_{\\mathbf p}$ 湮灭粒子；两个指数项都对应正能粒子。",
+      "B. $a_{\\mathbf p}$ 湮灭粒子，$a^\\dagger_{\\mathbf p}$ 产生粒子；负频项经二次量子化被重新解释为反粒子的产生，在实场中粒子就是自己的反粒子，因此两项分别与湮灭和产生同一种粒子相关。",
+      "C. $a_{\\mathbf p}$ 与 $a^\\dagger_{\\mathbf p}$ 都湮灭真空，只有 $\\phi^\\dagger$ 能产生粒子。",
+      "D. 负频项 $e^{\\mathrm ip\\cdot x}$ 对应负能量粒子，因此真空会不断衰变。"
+    ],
+    "answer": "B",
+    "hint": "把 $\\phi$ 写成 $a$ 与 $a^\\dagger$ 的组合，注意 $[a_{\\mathbf p},a_{\\mathbf q}^\\dagger]=(2\\pi)^3\\delta^3(\\mathbf p-\\mathbf q)$ 且 $a_{\\mathbf p}|0\\rangle=0$。",
+    "explanation": "$\\phi(x)=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3\\sqrt{2\\omega_{\\mathbf p}}}(a_{\\mathbf p}e^{-\\mathrm ip\\cdot x}+a^\\dagger_{\\mathbf p}e^{\\mathrm ip\\cdot x})$ 中，正频项 $e^{-\\mathrm i\\omega t}$ 伴随 $a$（湮灭），而 $e^{+\\mathrm i\\omega t}$ 项由 $a^\\dagger$ 伴随，实际产生能量 $+\\omega_{\\mathbf p}$ 的量子，因此没有负能量激发。对实标量场，$a^\\dagger$ 产生的量子就是自己的反粒子；对复标量场，展开中还有独立的 $b^\\dagger_{\\mathbf p}$，产生与粒子带相反 $U(1)$ 荷的反粒子，这一点由守恒荷 $Q=\\int(a^\\dagger a-b^\\dagger b)$ 体现。负频解的“重新解释”与 Dirac 的反粒子图像一致：正频模式乘湮灭算符，负频模式乘产生算符。"
+  },
+  {
+    "id": "physics/quantum-field-theory/free-fields#2",
+    "node": "physics/quantum-field-theory/free-fields",
+    "difficulty": 2,
+    "type": "short",
+    "question": "复标量场 $\\phi$ 与实标量场 $\\phi=\\phi^\\dagger$ 的自由场论相比，粒子的反粒子有何不同？为何复标量场的粒子与反粒子带相反的 $U(1)$ 荷？",
+    "options": [],
+    "answer": "复标量场的模式展开含两套独立算符 $a_{\\mathbf p}$（粒子湮灭）与 $b_{\\mathbf p}$（反粒子湮灭），及对应的产生算符 $a^\\dagger,b^\\dagger$；粒子与反粒子质量相同、$U(1)$ 荷相反。实标量场满足 $\\phi=\\phi^\\dagger$，只允许一套算符，粒子即自身反粒子，净 $U(1)$ 荷只能为零。Noether 荷在模式展开下正比于 $\\int(a^\\dagger a-b^\\dagger b)$，两套模式贡献相反符号。",
+    "hint": "写 $\\phi=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3\\sqrt{2\\omega_{\\mathbf p}}}(a_{\\mathbf p}e^{-\\mathrm ip\\cdot x}+b^\\dagger_{\\mathbf p}e^{\\mathrm ip\\cdot x})$，并做 $\\phi\\to e^{\\mathrm i\\alpha}\\phi$ 的整体 $U(1)$ 变换求 Noether 荷。",
+    "explanation": "复标量场 $\\phi$ 与 $\\phi^\\dagger$ 独立。其模式展开需要两组模式：$\\phi(x)=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3\\sqrt{2\\omega_{\\mathbf p}}}(a_{\\mathbf p}e^{-\\mathrm ip\\cdot x}+b^\\dagger_{\\mathbf p}e^{\\mathrm ip\\cdot x})$；$a^\\dagger$ 产生粒子，$b^\\dagger$ 产生反粒子，二者质量相同。拉氏量在整体 $U(1)$：$\\phi\\to e^{\\mathrm i\\alpha}\\phi$ 下不变，Noether 荷 $Q=\\int\\mathrm d^3x\\,\\mathrm i(\\phi^\\dagger\\dot\\phi-\\dot\\phi^\\dagger\\phi)$ 在正规序后正比于 $\\int\\mathrm d^3p\\,(a^\\dagger_{\\mathbf p}a_{\\mathbf p}-b^\\dagger_{\\mathbf p}b_{\\mathbf p})$，故粒子带 $+1$ 荷、反粒子带 $-1$ 荷，总荷守恒。实标量场是 $\\phi$ 自共轭的特殊情形，展开中 $a$ 与 $b$ 被迫相同（$b=a$），故它只有一种量子，反粒子就是自身，且没有守恒的 $U(1)$ 荷。注意复标量场不是“带电荷”的实场，而是两个实自由度写成复数；场的 $U(1)$ 相位旋转对应的正是这两个自由度之间的旋转。"
+  },
+  {
+    "id": "physics/quantum-field-theory/free-fields#3",
+    "node": "physics/quantum-field-theory/free-fields",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "实标量场（连续归一化）$\\phi(x)=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3}\\frac{1}{\\sqrt{2\\omega_{\\mathbf p}}}\\left(a_{\\mathbf p}e^{-\\mathrm ip\\cdot x}+a^\\dagger_{\\mathbf p}e^{\\mathrm ip\\cdot x}\\right)$，$[a_{\\mathbf p},a^\\dagger_{\\mathbf q}]=(2\\pi)^3\\delta^3(\\mathbf p-\\mathbf q)$。验证等时对易关系 $[\\phi(t,\\mathbf x),\\dot\\phi(t,\\mathbf y)]=\\mathrm i\\delta^3(\\mathbf x-\\mathbf y)$。",
+    "options": [],
+    "answer": "用 $\\dot\\phi$ 的展开与 $[a_{\\mathbf p},a^\\dagger_{\\mathbf q}]$ 计算，$\\mathbf p$ 积分给出 $\\mathrm i\\int\\frac{\\mathrm d^3p}{(2\\pi)^3}e^{\\mathrm i\\mathbf p\\cdot(\\mathbf x-\\mathbf y)}=\\mathrm i\\delta^3(\\mathbf x-\\mathbf y)$。",
+    "hint": "$\\pi=\\dot\\phi=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3\\sqrt{2\\omega_{\\mathbf p}}}(-\\mathrm i\\omega_{\\mathbf p}a_{\\mathbf p}e^{-\\mathrm ipx}+\\mathrm i\\omega_{\\mathbf p}a^\\dagger_{\\mathbf p}e^{\\mathrm ipx})$；在 $t$ 相等时指数中的 $\\mathrm i\\omega$ 相消。",
+    "explanation": "直接代入 $\\pi=\\dot\\phi$：\n$\\left[\\phi(t,\\mathbf x),\\pi(t,\\mathbf y)\\right]=\\int\\frac{\\mathrm d^3p\\,\\mathrm d^3q}{(2\\pi)^6\\,2\\sqrt{\\omega_{\\mathbf p}\\omega_{\\mathbf q}}}\\left(\\mathrm i\\omega_{\\mathbf q}[a_{\\mathbf p},a^\\dagger_{\\mathbf q}]e^{-\\mathrm ip\\cdot x+\\mathrm iq\\cdot y}-\\mathrm i\\omega_{\\mathbf q}[a^\\dagger_{\\mathbf p},a_{\\mathbf q}]e^{\\mathrm ip\\cdot x-\\mathrm iq\\cdot y}\\right)$。\n代入 $[a_{\\mathbf p},a^\\dagger_{\\mathbf q}]=(2\\pi)^3\\delta^3(\\mathbf p-\\mathbf q)$、$[a^\\dagger_{\\mathbf p},a_{\\mathbf q}]=-(2\\pi)^3\\delta^3(\\mathbf p-\\mathbf q)$，第二项的负号与对易子的负号相消，两项系数都成为 $+\\mathrm i\\omega_{\\mathbf p}/(2\\omega_{\\mathbf p})$。取 $t$ 相等，得\n$[\\phi,\\pi]=\\mathrm i\\int\\frac{\\mathrm d^3p}{(2\\pi)^3}\\frac12\\left(e^{\\mathrm i\\mathbf p\\cdot(\\mathbf x-\\mathbf y)}+e^{-\\mathrm i\\mathbf p\\cdot(\\mathbf x-\\mathbf y)}\\right)=\\mathrm i\\delta^3(\\mathbf x-\\mathbf y)$。\n这里 $\\mathbf p\\to-\\mathbf p$ 换元使第二个指数与第一个合并。等时对易关系是正则量子化条件，模式展开中的 $1/\\sqrt{2\\omega}$ 归一化正是为此服务；若用箱体归一化（$[a_{\\mathbf p},a^\\dagger_{\\mathbf q}]=\\delta_{\\mathbf p\\mathbf q}$），则场离散求和、$\\delta$ 函数换成 Kronecker $\\delta$，最终同样给出 $[\\phi,\\pi]=\\mathrm i\\delta^3$。"
+  },
+  {
+    "id": "physics/quantum-field-theory/free-fields#4",
+    "node": "physics/quantum-field-theory/free-fields",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "若对 Dirac 场采用对易关系 $[a_{\\mathbf p,s},a^\\dagger_{\\mathbf q,r}]=(2\\pi)^3\\delta_{sr}\\delta^3(\\mathbf p-\\mathbf q)$、$[b_{\\mathbf p,s},b^\\dagger_{\\mathbf q,r}]=(2\\pi)^3\\delta_{sr}\\delta^3(\\mathbf p-\\mathbf q)$（其余对易子为零）代替反对易关系，哈密顿量会出现什么问题？由此说明自旋统计定理要求 Dirac 场采用反对易关系。",
+    "options": [],
+    "answer": "用对易关系时正规序后的哈密顿量中 $b$ 模贡献为负：$H=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3}\\omega_{\\mathbf p}\\left(a^\\dagger_{\\mathbf p}a_{\\mathbf p}-b^\\dagger_{\\mathbf p}b_{\\mathbf p}\\right)+\\text{const}$，反粒子激发使能量降低且无下界；改用反对易关系后 $a^\\dagger a$ 与 $b^\\dagger b$ 两项系数都为正，真空稳定、能量有下界，并自动得到 Pauli 原理。",
+    "hint": "反粒子部分的能量符号来自把 $b\\,b^\\dagger$ 整理成 $b^\\dagger b$ 时换序所带的负号；反对易关系恰好把这个负号翻正。",
+    "explanation": "把 Dirac 场的模式展开代入 $H=\\int\\mathrm d^3x\\,\\psi^\\dagger(-\\mathrm i\\boldsymbol\\alpha\\cdot\\nabla+\\beta m)\\psi$ 并做正规序。对 $b$ 项，用反对易关系 $\\{b_{\\mathbf p,s},b^\\dagger_{\\mathbf q,r}\\}=(2\\pi)^3\\delta_{sr}\\delta^3(\\mathbf p-\\mathbf q)$ 把 $b\\,b^\\dagger$ 换成 $b^\\dagger b$ 时带一个负号，而负频解对 $H$ 的矩阵元本身也带负号，两者相乘使 $b^\\dagger b$ 的系数为正：\n$H=\\int\\frac{\\mathrm d^3p}{(2\\pi)^3}\\sum_s\\omega_{\\mathbf p}\\left(a^\\dagger_{\\mathbf p,s}a_{\\mathbf p,s}+b^\\dagger_{\\mathbf p,s}b_{\\mathbf p,s}\\right)$（忽略与真空能有关的常数）。\n若改用对易关系，上面两个负号不能相消，得到 $H=\\int\\omega(a^\\dagger a-b^\\dagger b)+\\cdots$，产生反粒子反而降低能量，激发谱无下界，真空不稳定。另一方面反对易关系给出 $(a^\\dagger)^2=0$，自动实现 Pauli 不相容。更一般地，相对论协变性、能量正定与微观因果性共同要求“自旋统计关联”：整数自旋玻色子用对易关系，半整数自旋费米子用反对易关系。Dirac 场是自旋 $1/2$，因此必须反对易量子化；这也是“负能海”模型在现代量子场论中被二次量子化取代的原因。"
+  },
+  {
+    "id": "physics/quantum-field-theory/free-fields#5",
+    "node": "physics/quantum-field-theory/free-fields",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于标量 Feynman 传播子 $D_F(x-y)=\\int\\frac{\\mathrm d^4p}{(2\\pi)^4}\\frac{\\mathrm i}{p^2-m^2+\\mathrm i\\epsilon}e^{-\\mathrm ip\\cdot(x-y)}$ 中的 $\\mathrm i\\epsilon$，下列哪项正确？",
+    "options": [
+      "A. $\\mathrm i\\epsilon$ 只是让积分收敛的技术约定，取 $\\epsilon\\to0^+$ 后对任何结果都没有影响。",
+      "B. 它规定 $p^0$ 平面上极点的位置与绕行方式：正极点位于实轴下方（$p^0\\approx\\omega_{\\mathbf p}-\\mathrm i0^+$），负极点位于实轴上方。这等价于时间排序的 Feynman 边界条件，使正频沿正时间传播，并把反粒子解释为负频模式沿时间反向传播。",
+      "C. 它表示粒子有一个虚质量 $m+\\mathrm i\\epsilon$，因而必然是不稳定粒子。",
+      "D. $\\mathrm i\\epsilon$ 只对费米子传播子必要，对玻色子可以去掉。"
+    ],
+    "answer": "B",
+    "hint": "解 $p^2-m^2+\\mathrm i\\epsilon=0$，看 $p^0$ 的极点在哪；再回忆时间排序 $\\langle0|T\\phi(x)\\phi(y)|0\\rangle$ 的两项。",
+    "explanation": "在 $p^0$ 平面，$(p^0)^2-\\mathbf p^2-m^2+\\mathrm i\\epsilon=0$ 的根为 $p^0\\approx\\pm(\\omega_{\\mathbf p}-\\mathrm i\\epsilon')$（$\\epsilon'=\\epsilon/(2\\omega_{\\mathbf p})>0$），即正极点在下半平面、负极点在上半平面。计算 $\\int\\mathrm dp^0$ 时，$t>0$ 需在下半平面闭合围道、$t<0$ 在上半平面闭合；两种情形分别选到正、负极点，给出 $e^{-\\mathrm i\\omega t}$ 的正频传播与 $e^{+\\mathrm i\\omega t}$ 的负频反粒子传播，组合正好等于 $\\theta(x^0-y^0)\\langle0|\\phi(x)\\phi(y)|0\\rangle+\\theta(y^0-x^0)\\langle0|\\phi(y)\\phi(x)|0\\rangle=\\langle0|T\\phi(x)\\phi(y)|0\\rangle$。所以 $\\mathrm i\\epsilon$ 编码的是时间排序边界条件，不能简单取零：取不同的围道约定会得到不同积分，物理结果改变。它不是虚质量，也不表示粒子不稳定（不稳定共振对应极点移入复平面更远处，即有限宽度）。对 Fermi 传播子 $S_F=\\mathrm i(\\slashed p+m)/(p^2-m^2+\\mathrm i\\epsilon)$ 有同样的 $+\\mathrm i\\epsilon$ 处方。"
+  },
+  {
+    "id": "physics/quantum-field-theory/feynman-rules#1",
+    "node": "physics/quantum-field-theory/feynman-rules",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "实标量场 $\\mathcal L_{\\rm int}=-\\frac{\\lambda}{4!}\\phi^4$。$2\\to2$ 散射的树级截腿振幅 $\\mathrm i\\mathcal M$ 为：",
+    "options": [
+      "A. $-\\mathrm i\\lambda$",
+      "B. $+\\mathrm i\\lambda$",
+      "C. $-\\mathrm i\\lambda^2\\left(\\frac{1}{s-m^2}+\\frac{1}{t-m^2}+\\frac{1}{u-m^2}\\right)$",
+      "D. $-\\mathrm i\\lambda\\left(\\frac{s}{s-m^2}+\\frac{t}{t-m^2}+\\frac{u}{u-m^2}\\right)$"
+    ],
+    "answer": "A",
+    "hint": "数一数树级图需要几个顶点、几个内线；四维 $\\phi^4$ 顶点是接触顶点。",
+    "explanation": "$\\phi^4$ 的顶点直接耦合四个场，树级 $2\\to2$ 图只有一个顶点，没有内线。Feynman 规则给顶点因子 $-\\mathrm i\\lambda$，因此 $\\mathrm i\\mathcal M=-\\mathrm i\\lambda$，即 $\\mathcal M=-\\lambda$（取标准约定）。选项 C 是 $\\phi^3$ 理论树级交换图（$s,t,u$ 三个道各一对顶点），$\\phi^4$ 的树级没有传播子；选项 B 符号错；选项 D 的分子动量因子不出现在 $\\phi^4$ 顶点（$\\phi^4$ 是无导数的接触顶点）。注意 $4!$ 在拉氏量中是约定，其抵消使顶点规则恰为 $-\\mathrm i\\lambda$；用 Wick 收缩直接从 Dyson 级数的一阶项也可得到该结果。"
+  },
+  {
+    "id": "physics/quantum-field-theory/feynman-rules#2",
+    "node": "physics/quantum-field-theory/feynman-rules",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么 $\\phi^4$ 理论的树级 $2\\to2$ 振幅没有传播子极点，而 $\\phi^3$ 理论树级交换图有 $s,t,u$ 三个道？",
+    "options": [],
+    "answer": "$\\phi^4$ 的相互作用是四点接触顶点，树级 $2\\to2$ 只需一个顶点，不含内线传播子；$\\phi^3$ 是三点顶点，$2\\to2$ 需要两个顶点和一条内线，内线动量由外部动量共享，分别有 $s,t,u$ 三种配对，所以出现 $1/(s-m^2)$、$1/(t-m^2)$、$1/(u-m^2)$ 三个道。",
+    "hint": "看顶点的价数和外部腿数：每条内线贡献一个传播子 $1/(p^2-m^2)$；四个外腿如何分到两个三顶点？",
+    "explanation": "Feynman 图的每条内线贡献 $1/(p^2-m^2)$。在 $\\phi^4$ 理论中四点顶点本身已连接四条外腿，树级 $2\\to2$ 图就是一个顶点，$\\mathrm i\\mathcal M=-\\mathrm i\\lambda$，所以 $s,t,u$ 都不出现极点；极点要到单圈或更高阶图或 $\\phi^4$ 中产生束缚态/共振时才会出现。$\\phi^3$ 理论中每个顶点连三条线，$2\\to2$ 需要两个三顶点：四个外腿分到两个顶点，两个顶点间由一条内线连接。分组方式有三种：$(12)|(34)$ 对应 $s=(p_1+p_2)^2$，$(13)|(24)$ 对应 $t$，$(14)|(23)$ 对应 $u$，三种道各有一个传播子极点。这时 $\\mathrm i\\mathcal M=-\\mathrm i\\lambda^2\\left[\\frac1{s-m^2}+\\frac1{t-m^2}+\\frac1{u-m^2}\\right]$。需注意 $\\phi^3$ 理论势能无下界，只作为树级结构示例；物理上更高阶的 $\\phi^4$ 也会通过圈图产生 $s$ 道极点，对应可交换的束缚态（若存在）。"
+  },
+  {
+    "id": "physics/quantum-field-theory/feynman-rules#3",
+    "node": "physics/quantum-field-theory/feynman-rules",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathcal L_{\\rm int}=-\\frac{\\lambda}{4!}\\phi^4$ 中，单圈 $s$ 道四点图（两个四顶点由两条内线连接）的对称因子是多少？请用 Wick 收缩或 Dyson 展开说明其来源。",
+    "options": [],
+    "answer": "对称因子 $S=2$，即图的权重为 $\\frac12$ 乘上顶点与传播子因子。",
+    "hint": "在二阶 Dyson 展开中有 $\\frac{1}{2!}$；固定外腿分配到两个顶点后，数一数两条内线的连接方式以及顶点标签的交换。",
+    "explanation": "二阶 Dyson 项含 $\\frac1{2!}\\left(\\frac{-\\mathrm i\\lambda}{4!}\\right)^2$。对固定的外腿分组（$p_1,p_2$ 在顶点 $A$，$p_3,p_4$ 在顶点 $B$）：把 $p_1,p_2$ 收缩到 $A$ 的四个场中有 $4\\times3=12$ 种，$p_3,p_4$ 到 $B$ 有 $12$ 种；$A$ 中剩余的两个场与 $B$ 中剩余的两个场配对有 $2$ 种；此外 $A,B$ 互换（即 $p_1,p_2$ 接到 $B$）还有 $2$ 种。于是组合数为 $2\\times12\\times12\\times2=576=(4!)^2$，与 $1/(4!)^2$ 相消，再乘 $\\frac1{2!}$ 得 $\\frac12$。因此图的对称因子 $S=2$。这个因子也可以直接理解为：两条连接同一对顶点的内线是全同的，交换它们不改变图，故对称因子为 $2$。类似的图论规则（对称因子 = 保持图不变的内线/顶点置换数）贯穿所有微扰阶，计算截面时不可遗漏。"
+  },
+  {
+    "id": "physics/quantum-field-theory/feynman-rules#4",
+    "node": "physics/quantum-field-theory/feynman-rules",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从积分方程 $U(t,t_0)=\\mathbb 1-\\mathrm i\\int_{t_0}^t\\mathrm dt_1\\,H_I(t_1)U(t_1,t_0)$（$\\hbar=1$）出发，说明迭代如何得到 $U(t,t_0)=T\\exp\\left[-\\mathrm i\\int_{t_0}^t\\mathrm dt'\\,H_I(t')\\right]$，以及为什么时间排序是必要的。",
+    "options": [],
+    "answer": "迭代得 $n$ 阶项 $(-\\mathrm i)^n\\int_{t_0<t_1<\\cdots<t_n<t}\\mathrm dt_1\\cdots\\mathrm dt_n\\,H_I(t_1)\\cdots H_I(t_n)$；把它改写为对 $1/n!$ 全区域 $[t_0,t]^n$ 积分并定义时间排序，即得 $T\\exp$。时间排序保证物理时序，因为不同时刻的 $H_I$ 不对易。",
+    "hint": "把 $[t_0,t]^n$ 按 $t_1<\\cdots<t_n$ 的 $n!$ 个排列拆开，每个排列对应同一被积函数的重排。",
+    "explanation": "$n$ 阶迭代给出有序积分 $\\int_{t_0}^{t}\\mathrm dt_n\\int_{t_0}^{t_n}\\mathrm dt_{n-1}\\cdots\\int_{t_0}^{t_2}\\mathrm dt_1\\,H_I(t_n)\\cdots H_I(t_1)$，积分区域 $t_0<t_1<\\cdots<t_n<t$ 是 $T^n$ 的 $1/n!$。把这个区域扩充到整个立方体 $[t_0,t]^n$：立方体被分成 $n!$ 个顺序区域；定义时间排序算符 $T$ 使 $T[H_I(t_1)\\cdots H_I(t_n)]=H_I(t_{a_1})\\cdots H_I(t_{a_n})$，其中 $t_{a_1}>\\cdots>t_{a_n}$。每个顺序区域内的积分经变量重命名都等于原来的有序积分，故立方体积分等于 $n!$ 倍的有序积分。于是\n$U(t,t_0)=\\sum_n\\frac{(-\\mathrm i)^n}{n!}\\int_{t_0}^t\\mathrm dt_1\\cdots\\mathrm dt_n\\,T[H_I(t_1)\\cdots H_I(t_n)]=T\\exp\\left[-\\mathrm i\\int_{t_0}^t\\mathrm dt'\\,H_I(t')\\right]$。\n时间排序不可省：$H_I(t)$ 在不同时刻不对易；若把 $n!$ 个排列都当作同一顺序的乘积，会错误地把不对易的算符当成可交换的。费曼规则正是对这个展开的每个时间排序乘积作 Wick 收缩所得：每个顶点因子 $-\\mathrm i\\lambda$、每条内线传播子、每个闭合费米环的 $-1$ 都是展开与配对规则的副产品。"
+  },
+  {
+    "id": "physics/quantum-field-theory/feynman-rules#5",
+    "node": "physics/quantum-field-theory/feynman-rules",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于不稳定粒子的传播子、宽度与共振，下列哪项正确？",
+    "options": [
+      "A. 树级传播子 $\\mathrm i/(k^2-M^2)$ 在 $k^2=M^2$ 给出有限峰，宽度来自树级顶点。",
+      "B. 把自能圈图求和后，传播子约化为 $\\mathrm i/(k^2-M^2+\\mathrm iM\\Gamma)$，极点位于 $k^2\\approx M^2-\\mathrm iM\\Gamma$，即 $E\\approx M-\\mathrm i\\Gamma/2$；极点虚部对应寿命 $\\tau=\\hbar/\\Gamma$ 的指数衰减。",
+      "C. 宽度 $\\Gamma$ 与圈图无关，只由外部粒子的质量决定；共振峰是 $\\delta$ 函数。",
+      "D. 极点移到下半平面意味着概率不守恒，因此不稳定粒子不能有 Breit–Wigner 线形。"
+    ],
+    "answer": "B",
+    "hint": "几何求和 $\\frac{\\mathrm i}{k^2-M^2}+\\frac{\\mathrm i}{k^2-M^2}(\\mathrm iM\\Gamma)\\frac{\\mathrm i}{k^2-M^2}+\\cdots$。",
+    "explanation": "自由传播子 $\\mathrm i/(k^2-M^2)$ 的极点在实轴 $k^2=M^2$ 上，散射截面出现 $\\delta$ 型峰值。考虑自能修正后，在共振附近可取 $\\Pi(k^2)\\simeq\\Pi(M^2)+\\mathrm iM\\Gamma$（$\\Gamma$ 为衰变宽度），把自能插入作几何求和得 $\\mathrm i/(k^2-M^2+\\mathrm iM\\Gamma)$。在静止系 $k^2=E^2\\approx M^2+2M(E-M)$，若 $E-M\\ll M$，则 $k^2-M^2+\\mathrm iM\\Gamma\\approx2M(E-M)+\\mathrm iM\\Gamma$，传播子的极点在 $E\\approx M-\\mathrm i\\Gamma/2$。含时振幅按 $e^{-\\mathrm iE_{\\rm pole}t}=e^{-\\mathrm iMt}e^{-\\Gamma t/2}$ 衰减（$\\hbar=1$），概率按 $e^{-\\Gamma t}$ 衰减，故 $\\tau=1/\\Gamma$（恢复 $\\hbar$ 为 $\\tau=\\hbar/\\Gamma$）。振幅模平方给出 Breit–Wigner 线形 $\\frac{(\\Gamma/2)^2}{(E-M)^2+(\\Gamma/2)^2}$，峰有限宽；衰变只把概率转移到其它态，总概率仍守恒，所以极点在下半平面并不违反概率守恒。宽度 $\\Gamma$ 由衰变道的耦合（圈图/自能的虚部）决定，而不是树级顶点。"
+  },
+  {
+    "id": "physics/quantum-field-theory/path-integral-qft#1",
+    "node": "physics/quantum-field-theory/path-integral-qft",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于生成泛函 $Z[J]$、$W[J]=-\\mathrm i\\ln Z[J]$ 与有效作用量 $\\Gamma[\\phi_c]$，下列哪项正确？",
+    "options": [
+      "A. $Z[J]$ 只包含连通图，$W[J]$ 包含所有图，$\\Gamma$ 就是经典作用量。",
+      "B. $Z[J]$ 包含所有图（包括真空泡），$W[J]=-\\mathrm i\\ln Z[J]$ 只生成连通图，$\\Gamma[\\phi_c]$ 是 $W[J]$ 的 Legendre 变换、生成 1PI 顶点；树级近似下 $\\Gamma$ 回到经典作用量。",
+      "C. $W[J]$ 是 $Z[J]$ 的 Legendre 变换，$\\Gamma[\\phi_c]=-\\mathrm i\\ln Z[J]$。",
+      "D. $\\Gamma[\\phi_c]$ 的自变量 $\\phi_c$ 恒等于 $J=0$ 时的 $\\langle\\phi\\rangle$，与源无关。"
+    ],
+    "answer": "B",
+    "hint": "连通图的指数化：$Z=\\exp(\\text{连通图之和})$；1PI 是 $\\Gamma$ 的顶点。",
+    "explanation": "按微扰展开，$Z[J]=\\sum$（所有图，包含真空泡）。真空泡因子取出后 $Z[J]=\\exp(\\text{连通图之和})$，所以取对数后 $W[J]=-\\mathrm i\\ln Z[J]$ 只含连通图；$\\langle\\phi\\rangle_J=-\\mathrm i\\,\\delta W/\\delta J$。定义 $\\phi_c=\\langle\\phi\\rangle_J$（依赖 $J$），作 Legendre 变换 $\\Gamma[\\phi_c]=W[J]-\\int J\\phi_c$（符号视度规约定），对 $\\phi_c$ 变分给出 $\\delta\\Gamma/\\delta\\phi_c=-J$，再二阶变分取逆得到传播子，其顶点是 1PI。树级时 $\\Gamma^{(2)}=p^2-m^2$，所有高阶顶点等于经典作用的相应导数；圈图修正给出 $\\Gamma^{(2)}=p^2-m^2-\\Pi(p)$，完整传播子为 $\\mathrm i/\\Gamma^{(2)}$。变量 $\\phi_c$ 与 $J$ 一一对应，并非固定的 $\\langle\\phi\\rangle_{J=0}$。选项 C、D 把 Legendre 变换的对象与自变量关系弄反。"
+  },
+  {
+    "id": "physics/quantum-field-theory/path-integral-qft#2",
+    "node": "physics/quantum-field-theory/path-integral-qft",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 $n$ 点 Schwinger 函数 $\\langle0|T\\phi(x_1)\\cdots\\phi(x_n)|0\\rangle$ 与 $Z[J]$ 的关系；对自由实标量场，为什么奇数点的 $n$ 点函数为零？",
+    "options": [],
+    "answer": "$\\langle0|T\\phi(x_1)\\cdots\\phi(x_n)|0\\rangle=\\left.\\frac{(-\\mathrm i)^n}{Z[0]}\\frac{\\delta^nZ[J]}{\\delta J(x_1)\\cdots\\delta J(x_n)}\\right|_{J=0}$；自由场 $Z_0[J]=e^{-\\frac12\\int J D_F J}$ 是 $J$ 的偶函数，或等价地 $\\phi\\to-\\phi$ 对称，故奇数阶导数在 $J=0$ 为零。",
+    "hint": "自由场的高斯泛函 $Z_0[J]=\\exp\\left[-\\frac12\\int J(x)D_F(x-y)J(y)\\right]$；求导一次拉下一个 $\\mathrm i\\phi$。",
+    "explanation": "引入源后 $Z[J]=\\int\\mathcal D\\phi\\,e^{\\mathrm i(S+\\int J\\phi)}$，路径积分对 $J$ 求一次导数会拉下一个 $\\mathrm i\\phi$，所以 $n$ 阶导数给出 $\\mathrm i^n\\langle T\\phi\\cdots\\phi\\rangle$ 乘 $Z$，整理得上面的公式。对自由实标量场，把作用量配成完全平方，$Z_0[J]=Z_0[0]\\exp\\left[-\\frac12\\int J D_F J\\right]$；指数是 $J$ 的二次型，故只含偶次幂。因此奇数点函数（如 $\\langle\\phi\\rangle$、三点函数）在真空下严格为零。这个结论也可以从 $\\phi\\to-\\phi$ 的整体 $\\mathbb Z_2$ 对称性看出：奇数个 $\\phi$ 的插入改变符号，而真空不变。有相互作用时，若拉氏量仍保持 $\\phi\\to-\\phi$ 的 $\\mathbb Z_2$ 对称性（如纯 $\\phi^4$ 理论），所有奇数点函数仍严格为零；只有加入 $\\phi^3$ 等破坏该对称性的项，三点函数才可能非零。这里的关键是自由理论的高斯性质：所有偶数点函数都由两两收缩的 Wick 定理给出，奇数点全为零。"
+  },
+  {
+    "id": "physics/quantum-field-theory/path-integral-qft#3",
+    "node": "physics/quantum-field-theory/path-integral-qft",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "已知自由实标量场 $Z_0[J]=Z_0[0]\\exp\\left[-\\frac12\\int\\mathrm d^4x\\,\\mathrm d^4y\\,J(x)D_F(x-y)J(y)\\right]$。计算 $\\left.\\frac{\\delta^2Z_0}{\\delta J(x)\\delta J(y)}\\right|_{J=0}$，并用下标公式推出 $\\langle0|T\\phi(x)\\phi(y)|0\\rangle=D_F(x-y)$。",
+    "options": [],
+    "answer": "$\\left.\\frac{\\delta^2Z_0}{\\delta J(x)\\delta J(y)}\\right|_{J=0}=-Z_0[0]D_F(x-y)$，而 $\\langle T\\phi(x)\\phi(y)\\rangle=\\frac{1}{Z_0[0]}(-\\mathrm i)^2(-Z_0[0]D_F(x-y))=D_F(x-y)$。",
+    "hint": "记 $A(x)=\\int\\mathrm d^4y\\,D_F(x-y)J(y)$；一阶导数为 $-A(x)Z$，二阶导数多出 $-D_F(x-y)Z$ 与 $A(x)A(y)Z$ 两项。",
+    "explanation": "记 $A(x)=\\int\\mathrm d^4y\\,D_F(x-y)J(y)$，则 $Z=Z_0[0]e^{-\\frac12\\int JA}$。一阶变分 $\\frac{\\delta Z}{\\delta J(x)}=-A(x)Z$。再变分：$\\frac{\\delta A(x)}{\\delta J(y)}=D_F(x-y)$，故 $\\frac{\\delta^2Z}{\\delta J(x)\\delta J(y)}=\\left[-D_F(x-y)+A(x)A(y)\\right]Z$；令 $J=0$（$A=0$）得 $-Z_0[0]D_F(x-y)$。而 $(-\\mathrm i)^2=-1$，于是 $\\langle T\\phi(x)\\phi(y)\\rangle=Z_0[0]^{-1}(-\\mathrm i)^2(-Z_0[0]D_F(x-y))=D_F(x-y)$。这里 $D_F(x-y)=\\int\\frac{\\mathrm d^4p}{(2\\pi)^4}\\frac{\\mathrm i}{p^2-m^2+\\mathrm i\\epsilon}e^{-\\mathrm ip\\cdot(x-y)}$ 是 Feynman 传播子；该计算说明“路径积分对源求导 = 插入场算符”，并固定了 $(-\\mathrm i)^n$ 的符号约定，使两点函数恰为传播子而不是其它符号。高阶导数给出 Wick 定理的两两配对。"
+  },
+  {
+    "id": "physics/quantum-field-theory/path-integral-qft#4",
+    "node": "physics/quantum-field-theory/path-integral-qft",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "路径积分中为什么费米子要用 Grassmann（反交换）变量？下列哪项正确？",
+    "options": [
+      "A. 只是书写方便，费米子场仍是普通复数，高斯积分结果与玻色子相同。",
+      "B. 费米子算符反对易，其路径积分的“数”必须反交换；Grassmann 高斯积分给出矩阵的行列式（正幂），正好对应费米子环的 $-1$ 与泡利原理，而普通数的高斯积分给出逆矩阵的负幂（行列式的 $-1/2$ 次方）。",
+      "C. Grassmann 积分给出逆矩阵平方根，描述玻色统计；因此费米子路径积分不需要 Grassmann 变量。",
+      "D. 因为费米子没有 $\\mathrm i\\epsilon$ 问题，所以不需要 Grassmann 变量。"
+    ],
+    "answer": "B",
+    "hint": "$\\int\\mathrm d\\theta\\,\\theta=1$，$\\int\\mathrm d\\theta=0$，$\\{\\theta_i,\\theta_j\\}=0$；比较 $\\int\\prod_i\\mathrm d\\bar\\psi_i\\mathrm d\\psi_i\\,e^{-\\bar\\psi_iM_{ij}\\psi_j}=\\det M$。",
+    "explanation": "费米子场算符满足 $\\{\\psi(x),\\psi^\\dagger(y)\\}=\\delta^3(x-y)$，其本征值不是普通复数；路径积分用反对易的 Grassmann 数代替，使经典极限仍保留反对称性。Grassmann 变量的 Berezin 积分满足 $\\int\\mathrm d\\theta=0$、$\\int\\mathrm d\\theta\\,\\theta=1$，且多个变量按约定顺序积分；对二次型有 $\\int\\mathrm d\\bar\\psi\\,\\mathrm d\\psi\\,e^{-\\bar\\psi M\\psi}=M$（多个模式时给出行列式），多点函数由行列式与逆矩阵的元素组成。这与玻色高斯积分 $\\int\\mathrm d\\phi\\,e^{-\\frac12\\phi M\\phi}\\propto(\\det M)^{-1/2}$ 不同：费米子的行列式来自“先积分、后配对”的符号结构，正好对应费米子环的 $-1$；泡利不相容则由 Grassmann 数 $\\theta_i^2=0$ 体现。因此 Grassmann 变量不是形式上的方便，而是把费米统计编码进路径积分的必要工具；$\\mathrm i\\epsilon$ 仍是传播子/边界条件的约定，与此无关。"
+  },
+  {
+    "id": "physics/quantum-field-theory/path-integral-qft#5",
+    "node": "physics/quantum-field-theory/path-integral-qft",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "说明为什么 $W[J]=-\\mathrm i\\ln Z[J]$ 只生成连通图。可以用两个独立源 $J_1,J_2$ 的集团展开作论证。",
+    "options": [],
+    "answer": "$Z[J]$ 的图分成互不相连的集团；不相连图由各连通部分的乘积给出，对 $Z$ 取对数后乘积变成和，从而只留下连通图。例如把源分成互不耦合的两部分：$Z[J_1,J_2]=Z_1[J_1]Z_2[J_2]$，则 $W=W_1+W_2$，不含同时依赖两部分的项；交叉连通图只在乘积 $Z_1Z_2$ 的展开中作为“混合项”出现，取对数即被抵消。",
+    "hint": "把连通图按是否接触源 1 和源 2 分类；$Z=\\exp(\\mathrm iW)$，相乘的图对应指数的相加。",
+    "explanation": "记所有连通图（含真空泡）的贡献之和为 $C$，则微扰展开中任一图都是若干连通分量的互不相连并集，且每个并集有唯一的连通分量分解。因此把所有图求和相当于对所有连通图取指数：$Z=\\exp C$。取对数得 $\\ln Z=C$，即 $W=-\\mathrm i\\ln Z$ 只保留连通图。用两个独立源看得更清楚：若 $J_1$ 只耦合区域 1、$J_2$ 只耦合区域 2 且两区域无相互作用，则 $Z[J_1,J_2]=Z_1[J_1]Z_2[J_2]$，$W=W_1+W_2$；任何同时依赖 $J_1,J_2$ 的“交叉项”都不出现在 $W$ 中，而那些恰是由两部分拼接起来的不连通图产生的。更一般地，$W$ 的 $n$ 阶导数给出连通 $n$ 点函数。需要区分两步：取对数去掉的是“不连通”图；而 $\\Gamma$（$W$ 的 Legendre 变换）去掉的才是“可约”（单粒子可约）图，生成 1PI 顶点。一个交换图本身可以是连通的但不是 1PI，因此它出现在 $W$ 中而不出现在 $\\Gamma$ 的圈级顶点中（树级时 $\\Gamma$ 的顶点就是经典顶点）。"
+  },
+  {
+    "id": "physics/quantum-field-theory/qed#1",
+    "node": "physics/quantum-field-theory/qed",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 QED 中，要求自由费米子拉氏量在局域 $U(1)$ 变换 $\\psi\\to e^{-\\mathrm ie\\alpha(x)}\\psi$ 下不变。下列哪项正确？",
+    "options": [
+      "A. 必须给光子加质量项 $\\frac12m_\\gamma^2A_\\mu A^\\mu$ 才能保持规范不变。",
+      "B. 引入协变导数 $D_\\mu=\\partial_\\mu+\\mathrm ieA_\\mu$ 并要求 $A_\\mu\\to A_\\mu-\\frac1e\\partial_\\mu\\alpha$，相互作用形式被固定为 $-\\mathrm e\\bar\\psi\\gamma^\\mu\\psi A_\\mu$；$A_\\mu A^\\mu$ 质量项破坏规范不变性，因此光子无质量。",
+      "C. 可以令 $A_\\mu$ 在变换下不变，只把 $\\partial_\\mu$ 换成 $D_\\mu$，规范不变性仍然成立。",
+      "D. 局域 $U(1)$ 只允许 $\\bar\\psi\\psi$ 与 $F_{\\mu\\nu}F^{\\mu\\nu}$ 两项，所以 QED 没有相互作用。"
+    ],
+    "answer": "B",
+    "hint": "$\\partial_\\mu(e^{-\\mathrm ie\\alpha}\\psi)=e^{-\\mathrm ie\\alpha}(\\partial_\\mu\\psi-\\mathrm ie\\,\\partial_\\mu\\alpha\\,\\psi)$，$A_\\mu$ 的变换必须把多出的项抵消。",
+    "explanation": "自由 Dirac 拉氏量 $\\bar\\psi(\\mathrm i\\gamma^\\mu\\partial_\\mu-m)\\psi$ 在局域相位变换下多出 $\\bar\\psi\\gamma^\\mu(\\partial_\\mu\\alpha)\\psi$ 项。引入 $D_\\mu=\\partial_\\mu+\\mathrm ieA_\\mu$，并要求 $A_\\mu\\to A_\\mu-\\frac1e\\partial_\\mu\\alpha$，可使 $D_\\mu\\psi$ 协变（也乘同样的相位），拉氏量不变。展开相互作用为 $-\\mathrm e\\bar\\psi\\gamma^\\mu\\psi A_\\mu$，顶点因子为 $-\\mathrm ie\\gamma^\\mu$；耦合常数与变换中的 $e$ 是同一个，这保证了电荷普适性。光子质量项 $\\frac12m_\\gamma^2A_\\mu A^\\mu$ 不是规范不变的（$A\\to A-\\partial\\alpha/e$ 会给它非零的变换项），因此局域规范对称性要求光子无质量；这一结论在粒子上被实验证实。选项 A 错在加质量项；C 错在忽略 $A_\\mu$ 的变换（此时 $D_\\mu\\psi$ 不协变）；D 错在遗漏了 $\\bar\\psi\\gamma^\\mu\\psi A_\\mu$ 这类由协变导数自动给出的相互作用。"
+  },
+  {
+    "id": "physics/quantum-field-theory/qed#2",
+    "node": "physics/quantum-field-theory/qed",
+    "difficulty": 3,
+    "type": "short",
+    "question": "陈述 QED 中 Ward–Takahashi 恒等式（至少给出壳上形式），并说明它的两条重要推论。",
+    "options": [],
+    "answer": "Ward–Takahashi 恒等式把顶点的纵向分量与费米子逆传播子之差联系起来（常数因子随 $S,\\Gamma$ 的约定而异）：$k_\\mu\\Gamma^\\mu(p+k,p)\\propto[S^{-1}(p+k)-S^{-1}(p)]$；当两条费米子腿在壳上、$k=p'-p$ 时化为 $k_\\mu\\mathcal M^\\mu=0$。推论：① 顶角重整化常数满足 $Z_1=Z_2$，电子电荷重整化只来自光子波函数 $Z_3$（电荷普适）；② 物理 $S$ 矩阵与规范固定参数 $\\xi$ 无关，纵向/时间极化不贡献物理振幅；③ $F_1(0)=1$。",
+    "hint": "从流守恒 $\\partial_\\mu j^\\mu=0$ 或路径积分对局域相位的 Ward 恒等式入手；树级可用 $k_\\mu\\gamma^\\mu=\\slashed k=(\\slashed p+\\slashed k-m)-(\\slashed p-m)$ 检验。",
+    "explanation": "Ward 恒等式本质上是流守恒 $\\partial_\\mu j^\\mu=0$ 的关联函数形式。对 QED，把光子外线的极化矢量替换为动量，利用 $k_\\mu\\Gamma^\\mu(p+k,p)\\propto[S^{-1}(p+k)-S^{-1}(p)]$，当两条费米子腿在壳上时右边为零（差一个在壳的正规化因子），得到 $k_\\mu\\mathcal M^\\mu=0$。这意味着把外线光子偏振从横向换成纵向（$\\epsilon^\\mu\\to k^\\mu$）不改变振幅，非物理极化不与守恒的流耦合。因此光子传播子 $-\\mathrm i\\frac{g_{\\mu\\nu}-(1-\\xi)k_\\mu k_\\nu/(k^2+\\mathrm i\\epsilon)}{k^2+\\mathrm i\\epsilon}$ 中依赖 $\\xi$ 的 $k_\\mu k_\\nu$ 部分自动抵消，物理 $S$ 矩阵与规范参数无关。另一方面，Ward 恒等式对动量求导可推出 $Z_1=Z_2$：顶点与费米子波函数重整化相同，电荷重整化只剩光子波函数部分 $Z_3$，保证了电子电荷的普适性与 $F_1(0)=1$（电荷取物理值 $e$）。这些结论对任意阶成立，不只是树级；Ward 恒等式也是证明 QED 可重整且只含 $Z_3$ 相关电荷重整化的关键。"
+  },
+  {
+    "id": "physics/quantum-field-theory/qed#3",
+    "node": "physics/quantum-field-theory/qed",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $s\\gg m_\\mu^2$ 的高能极限下，$e^-e^+\\to\\mu^-\\mu^+$ 的树级微分散射截面为 $\\frac{\\mathrm d\\sigma}{\\mathrm d\\Omega}=\\frac{\\alpha^2}{4s}(1+\\cos^2\\theta)$。求总截面 $\\sigma$，并用迹或螺旋度说明 $(1+\\cos^2\\theta)$ 的来源。",
+    "options": [],
+    "answer": "$\\sigma=\\frac{4\\pi\\alpha^2}{3s}$；$(1+\\cos^2\\theta)$ 来自 $|M|^2=2e^4(t^2+u^2)/s^2$ 的迹（或螺旋度振幅 $|M_{LL}|^2+|M_{RR}|^2$），其中 $t=-s(1-\\cos\\theta)/2$、$u=-s(1+\\cos\\theta)/2$。",
+    "hint": "$\\int\\mathrm d\\Omega=\\int_0^{2\\pi}\\mathrm d\\phi\\int_{-1}^1\\mathrm d\\cos\\theta$；$\\int_{-1}^1(1+x^2)\\mathrm dx=\\frac83$。",
+    "explanation": "总截面 $\\sigma=\\int\\mathrm d\\Omega\\frac{\\alpha^2}{4s}(1+\\cos^2\\theta)=\\frac{\\alpha^2}{4s}\\cdot2\\pi\\int_{-1}^1(1+x^2)\\mathrm dx=\\frac{\\alpha^2}{4s}\\cdot2\\pi\\cdot\\frac83=\\frac{4\\pi\\alpha^2}{3s}$。这是 $s$ 道光子交换 $e^+e^-\\to\\gamma^*\\to\\mu^+\\mu^-$ 的最低阶结果。角分布 $(1+\\cos^2\\theta)$ 来自 $|M|^2=2e^4(t^2+u^2)/s^2$（电子与 $\\mu$ 子均近似无质量，$t=-s(1-\\cos\\theta)/2$、$u=-s(1+\\cos\\theta)/2$），代入 $\\frac{\\mathrm d\\sigma}{\\mathrm d\\Omega}=\\frac{|M|^2}{64\\pi^2s}$ 即得题给公式。从迹计算看，$t^2+u^2=\\frac{s^2}{4}[(1-\\cos\\theta)^2+(1+\\cos\\theta)^2]=\\frac{s^2}{2}(1+\\cos^2\\theta)$，所以 $|M|^2=2e^4\\frac{t^2+u^2}{s^2}=e^4(1+\\cos^2\\theta)$。从螺旋度看，角动量守恒只允许 $e^-_Le^+_R\\to\\mu^-_L\\mu^+_R$ 与 $e^-_Re^+_L\\to\\mu^-_R\\mu^+_L$ 两个振幅，二者对 $|M|^2$ 的贡献叠加出 $1+\\cos^2\\theta$。$\\cos\\theta=\\pm1$（前/后向）时 $t=0$ 或 $u=0$，位于角分布最大处。若保留 $m_\\mu$（能量接近阈值），角分布会偏离 $(1+\\cos^2\\theta)$，且总截面有阈值抑制。"
+  },
+  {
+    "id": "physics/quantum-field-theory/qed#4",
+    "node": "physics/quantum-field-theory/qed",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 QED 的红外发散，下列哪项正确？",
+    "options": [
+      "A. 红外发散是紫外截断不够大造成的，取 $\\Lambda\\to\\infty$ 会自动消失。",
+      "B. 它来自软光子（$k\\to0$）区域：虚光子的圈修正与实软光子的轫致辐射各自发散，但二者的发散在可观测截面上相消（Bloch–Nordsieck/KLN），因为能量低于探测器分辨阈值的软光子无法被区分。",
+      "C. 可以用维度正则化把 $1/\\epsilon$ 去掉，完全不需要在物理上包括软辐射。",
+      "D. 红外发散只出现在 QCD 中，QED 没有红外发散。"
+    ],
+    "answer": "B",
+    "hint": "比较虚修正中 $\\int\\mathrm d^4k/(k^2+\\mathrm i\\epsilon)$ 在小 $k$ 的行为，以及 $\\int\\mathrm d^3k/\\omega_{\\mathbf k}$ 的软光子相空间。",
+    "explanation": "在 QED 中，电子外线之间的虚光子积分在软区 $k\\to0$ 有 $\\int\\frac{\\mathrm d^4k}{k^4}\\sim\\int\\frac{\\mathrm dk}{k}$ 型对数发散（以光子质量 $\\lambda$ 截断时为 $-\\ln\\lambda$）。同时，任何带电粒子的散射都伴随轫致辐射 $e^-\\to e^-+\\gamma$，软光子相空间 $\\int\\mathrm d^3k/(2\\omega)\\sim\\int\\omega\\,\\mathrm d\\omega$ 乘以 $1/\\omega^2$ 的振幅平方也给出 $\\ln\\lambda$ 型发散。Bloch–Nordsieck 证明把两类贡献在给定能量分辨率 $\\Delta E$ 下相加，$\\ln\\lambda$ 抵消，留下 $\\ln(E/\\Delta E)$ 的有限项；KLN 把它系统化。红外发散不是紫外问题（不能用大 $\\Lambda$ 消除），也不是“正则化后 $1/\\epsilon$ 去掉了就没有物理”——它反映在有限的分辨率下必须把不可分辨的软辐射计入截面。QCD 中由于胶子带色，也有类似的软与共线发散以及因子化问题。"
+  },
+  {
+    "id": "physics/quantum-field-theory/qed#5",
+    "node": "physics/quantum-field-theory/qed",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "电子一圈 Schwinger 修正给出 $a_e=\\frac{g_e-2}{2}=\\frac{\\alpha}{2\\pi}+\\mathcal O(\\alpha^2)$。取 $\\alpha\\simeq1/137.036$，估算 $a_e$ 与 $g_e$ 的数值，并说明 $g_e\\simeq2$ 的来源。",
+    "options": [],
+    "answer": "$a_e\\simeq\\frac{1}{137.036\\times2\\pi}\\simeq1.16\\times10^{-3}$，$g_e=2(1+a_e)\\simeq2.00232$。$g\\simeq2$ 是 Dirac 方程（最小耦合）的树级预言；$a_e$ 是量子圈（顶点修正）的效应。",
+    "hint": "$2\\pi\\times137.036\\simeq861.0$；$g=2(1+a_e)$。",
+    "explanation": "计算 $a_e\\simeq\\alpha/(2\\pi)=\\frac{1}{137.036\\times2\\pi}=\\frac{1}{861.0}\\simeq1.161\\times10^{-3}$。于是 $g_e=2(1+a_e)\\simeq2.002323$。$g\\simeq2$ 不是额外假设：Dirac 方程的最小耦合在非相对论极限下给出 $H_{\\rm int}\\supset-\\frac{e}{m}\\mathbf S\\cdot\\mathbf B$（$S_z=\\pm\\hbar/2$），对应 $g=2$；轨道磁矩与自旋磁矩的比值由 Dirac 方程固定为 $2$。$a_e=(g-2)/2$ 是顶点修正（Schwinger 项，一圈 QED）带来的反常磁矩：虚光子改变顶角函数，使 $F_2(0)=a_e$ 不为零。更高阶 $(\\alpha/\\pi)^2$ 等已被计算到很高精度，理论与实验的符合是 QED 最精确的检验之一，也用来限制新物理。实验值 $a_e\\simeq1.15965\\times10^{-3}$，与上述单圈估计的差别正是高阶修正。"
+  },
+  {
+    "id": "physics/quantum-field-theory/renormalization#1",
+    "node": "physics/quantum-field-theory/renormalization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "四维 $\\phi^4$ 理论是可重整的，最直接的理由是：",
+    "options": [
+      "A. 所有单圈图都有限，因此不需要任何重整化。",
+      "B. 场的量纲为 $[\\phi]=1$、耦合无量纲；幂计数表明发散振幅只有有限种类型（质量项、$\\phi^4$ 顶角与动能项），且截断依赖的最高次数不随微扰阶增长，可被 $\\delta m^2$、$\\delta\\lambda$ 与场重整化 $Z_\\phi$ 吸收。",
+      "C. 因为耦合 $\\lambda$ 跑向零（渐近自由），所以所有紫外发散自动没有。",
+      "D. 因为 $\\phi^4$ 理论只有费米子图，没有标量自能。"
+    ],
+    "answer": "B",
+    "hint": "$D=4L-2I$ 或用拓扑关系化为 $D=4-E$（$\\phi^4$，$E$ 为外腿数）；看 $[\\lambda]=4-d=0$。",
+    "explanation": "在 $d=4$ 时标量场量纲 $[\\phi]=1$，拉氏量中 $\\phi^4$ 项的系数 $\\lambda$ 无量纲。任一图的表观发散度由 $D=4L-2I$（$L$ 圈数、$I$ 内线数）给出；用拓扑关系 $4V=2I+E$ 与 $L=I-V+1$ 可得 $D=4-E$。因此 $D$ 只由外腿数 $E$ 决定，不随微扰阶增长；可能发散的只有 $E=0$（真空能）、$E=1$（被平移掉）、$E=2$（质量自能，需 $\\delta m^2$）、$E=3$（奇宇称下为零）、$E=4$（顶角，需 $\\delta\\lambda$）。同时，动能项的发散要求场重整化 $\\phi_0=Z_\\phi^{1/2}\\phi$。这些有限种反项足以把所有发散吸收到参数与场的重定义中，所以理论可重整；重整化后还剩有限的可计算修正。$\\phi^4$ 不是渐近自由的（$\\beta_\\lambda>0$），这正说明“可重整”不等于“单圈有限”或“耦合跑向零”；C 错。"
+  },
+  {
+    "id": "physics/quantum-field-theory/renormalization#2",
+    "node": "physics/quantum-field-theory/renormalization",
+    "difficulty": 2,
+    "type": "short",
+    "question": "在维度正则化中为什么引入能标 $\\mu$？$\\overline{\\mathrm{MS}}$ 方案吸收什么？",
+    "options": [],
+    "answer": "把时空维数解析延拓到 $d=4-2\\epsilon$ 后，耦合的量纲变为 $[\\lambda]=2\\epsilon$；为使重整化后的耦合无量纲，裸耦合写成 $\\lambda_0=\\mu^{2\\epsilon}Z_\\lambda\\lambda$（四维原无量纲），$\\mu$ 是任意重整化能标并在物理量中与被减去的 $\\ln\\mu$ 依赖相消。MS 方案只吸收 $1/\\epsilon$ 的极点；$\\overline{\\mathrm{MS}}$ 吸收 $\\frac{1}{\\epsilon}-\\gamma_E+\\ln4\\pi$（即 $\\frac{1}{\\bar\\epsilon}$），其余有限部分保留。",
+    "hint": "$\\lambda\\phi^4$ 的场量纲 $[\\phi]=(d-2)/2$，故 $[\\lambda]=4-d=2\\epsilon$。",
+    "explanation": "在 $d=4-2\\epsilon$ 维，标量场量纲 $[\\phi]=(d-2)/2=1-\\epsilon$，拉氏量中 $\\lambda\\phi^4$ 的 $\\lambda$ 量纲为 $d-4[\\phi]=4-d=2\\epsilon$。为了让重整化耦合无量纲，引入任意能标 $\\mu$，把裸耦合写成 $\\lambda_0=\\mu^{2\\epsilon}\\lambda$（再乘 $Z_\\lambda$ 等）；于是跑动耦合和圈积分的对数都带有 $\\mu$。物理量不依赖 $\\mu$，这种依赖在 $\\beta$ 函数中体现。维数正则化把紫外发散化成 $1/\\epsilon$ 极点（过程解析且保持规范/手征对称性）；MS（minimal subtraction）只减去极点；$\\overline{\\mathrm{MS}}$ 额外减去与欧拉常数和 $4\\pi$ 相伴的项，即用 $\\frac1{\\bar\\epsilon}=\\frac1\\epsilon-\\gamma_E+\\ln4\\pi$，使得圈积分中常见的 $\\gamma_E-\\ln4\\pi$ 不再出现。这些是方案选择，不改变物理结果，但会改变耦合与 $\\beta$ 函数系数的高阶表示。"
+  },
+  {
+    "id": "physics/quantum-field-theory/renormalization#3",
+    "node": "physics/quantum-field-theory/renormalization",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "四维 $\\phi^4$ 理论的一圈 $\\beta$ 函数为 $\\beta_\\lambda=\\mu\\frac{\\mathrm d\\lambda}{\\mathrm d\\mu}=\\frac{3\\lambda^2}{16\\pi^2}$，初值 $\\lambda(\\mu_0)=\\lambda_0>0$。解出 $\\lambda(\\mu)$，指出 Landau 极点的位置，并讨论 $\\mu\\to\\infty$ 时耦合的行为。",
+    "options": [],
+    "answer": "$\\lambda(\\mu)=\\frac{\\lambda_0}{1-\\frac{3\\lambda_0}{16\\pi^2}\\ln\\frac{\\mu}{\\mu_0}}$，Landau 极点在 $\\mu=\\Lambda=\\mu_0\\exp\\left(\\frac{16\\pi^2}{3\\lambda_0}\\right)$；$\\mu\\to\\infty$ 时耦合增长并在有限能标 $\\Lambda$ 发散，而 $\\mu\\to0$ 时 $\\lambda\\to0$（红外自由）。",
+    "hint": "$\\frac{\\mathrm d\\lambda}{\\lambda^2}=\\frac{3}{16\\pi^2}\\frac{\\mathrm d\\mu}{\\mu}$，积分得 $-\\frac1\\lambda=-\\frac{3}{16\\pi^2}\\ln\\mu+C$。",
+    "explanation": "分离变量：$\\int_{\\lambda_0}^{\\lambda}\\frac{\\mathrm d\\lambda'}{\\lambda'^2}=\\int_{\\mu_0}^{\\mu}\\frac{3}{16\\pi^2}\\frac{\\mathrm d\\mu'}{\\mu'}$，得 $-\\frac1\\lambda+\\frac1{\\lambda_0}=\\frac{3}{16\\pi^2}\\ln\\frac{\\mu}{\\mu_0}$，所以 $\\frac1\\lambda=\\frac1{\\lambda_0}\\left[1-\\frac{3\\lambda_0}{16\\pi^2}\\ln\\frac{\\mu}{\\mu_0}\\right]$，即 $\\lambda(\\mu)=\\frac{\\lambda_0}{1-\\frac{3\\lambda_0}{16\\pi^2}\\ln\\frac{\\mu}{\\mu_0}}$。分母在 $\\mu=\\mu_0\\exp\\left(\\frac{16\\pi^2}{3\\lambda_0}\\right)\\equiv\\Lambda$ 处为零，$\\lambda(\\Lambda)\\to\\infty$，即 Landau 极点。在 $\\mu<\\Lambda$ 时 $\\lambda$ 随 $\\mu$ 增大而增大；$\\mu\\to0$ 时 $\\lambda\\to0$，说明微扰论在低能红外端是可靠的。$\\lambda_0>0$ 时 $\\Lambda$ 指数极大，微扰论在极大范围内有效（例如 $\\lambda_0\\sim0.1$ 时 $\\ln(\\Lambda/\\mu_0)\\sim 500$）。这一行为与 QED 的 Landau 极点类似，也说明 $\\beta>0$ 的理论不是渐近自由的；Landau 极点通常被诠释为微扰有效场论在极短距离失效的信号，而不是严格的理论矛盾。"
+  },
+  {
+    "id": "physics/quantum-field-theory/renormalization#4",
+    "node": "physics/quantum-field-theory/renormalization",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "只保留一个 Dirac 费米子（电子）时，一圈 QED 给出 $\\beta_\\alpha=\\mu\\frac{\\mathrm d\\alpha}{\\mathrm d\\mu}=\\frac{2\\alpha^2}{3\\pi}$。取 $\\alpha(0)\\simeq1/137.036$ 并把 $m_e$ 以上视为纯 QED，估算 $\\alpha(100\\,\\mathrm{GeV})$；并说明为什么实际值（$M_Z$ 处约 $1/128.9$）比单圈估计更大，以及 $\\alpha$ 随能量如何变化。",
+    "options": [],
+    "answer": "$\\alpha(\\mu)=\\alpha_0\\left[1-\\frac{2\\alpha_0}{3\\pi}\\ln\\frac{\\mu}{m_e}\\right]^{-1}$；$\\alpha(100\\,\\mathrm{GeV})\\simeq1/134\\simeq0.00744$，比 $\\alpha(0)$ 大约 $2\\%$。$\\alpha$ 随能量升高而增大（真空极化屏蔽：低能有效电荷被屏蔽，高能探测到更多电荷）。真实 $\\alpha(M_Z)\\simeq1/128.9$ 更大，是因为 $\\mu,\\tau$ 与夸克在相应质量阈值以上也参与跑动，而单圈估计只保留了电子、且忽略高阶与阈值。",
+    "hint": "$\\frac{\\mathrm d\\alpha}{\\alpha^2}=\\frac{2}{3\\pi}\\frac{\\mathrm d\\mu}{\\mu}$；$\\ln(100\\,\\mathrm{GeV}/0.511\\,\\mathrm{MeV})\\approx12.2$。",
+    "explanation": "分离变量：$\\int_{\\alpha_0}^{\\alpha}\\frac{\\mathrm d\\alpha'}{\\alpha'^2}=\\frac{2}{3\\pi}\\ln\\frac{\\mu}{m_e}$，得 $-\\frac1\\alpha+\\frac1{\\alpha_0}=\\frac{2}{3\\pi}\\ln\\frac{\\mu}{m_e}$，即 $\\frac1{\\alpha(\\mu)}=\\frac1{\\alpha_0}-\\frac{2}{3\\pi}\\ln\\frac{\\mu}{m_e}$。取 $\\alpha_0^{-1}=137.036$，$\\ln\\frac{100\\,\\mathrm{GeV}}{0.511\\,\\mathrm{MeV}}=\\ln(1.957\\times10^5)\\simeq12.18$，第二项为 $\\frac{2}{3\\pi}\\times12.18\\simeq2.58$，于是 $\\frac1\\alpha=137.04-2.58=134.46$，$\\alpha\\simeq7.44\\times10^{-3}$。$\\alpha$ 增大表示高能时有效电荷更大：低能时真空极化把电荷屏蔽，高能探测到更强的“裸”电荷。不过这个单圈电子估计把 $\\mu,\\tau$、夸克等重费米子的贡献全忽略了；它们只在 $\\mu$ 高于相应质量阈值后才“解冻”，但到 $M_Z$ 时都会跑动。完整的 QED 一圈跑动（计入全部带电费米子）给出 $\\alpha(M_Z)\\simeq1/128.9$，即约 $0.00776$，比只计电子的结果显著更大。此外在 $M_Z$ 附近的跑动要把电动弱统一处理，$\\alpha$ 的定义（Thomson 极限 vs $\\overline{\\mathrm{MS}}$）也需说明。定性结论是：QED 的 $\\alpha$ 随能标升高而增大，渐近不是自由。"
+  },
+  {
+    "id": "physics/quantum-field-theory/renormalization#5",
+    "node": "physics/quantum-field-theory/renormalization",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于重整化方案与 $\\beta$ 函数，下列哪项正确？",
+    "options": [
+      "A. $\\beta$ 函数对任意阶都完全不依赖重整化方案，因此是可直接测量的物理量。",
+      "B. 物理振幅（在壳散射截面、质量谱等）与方案无关，但耦合的数值以及 $\\beta$ 函数、反常维度的高阶系数依赖方案（最低两阶 $\\beta$ 系数在常见方案下相同）；$\\overline{\\mathrm{MS}}$ 与在壳方案给出的耦合数值不同，可通过有限重定义相互换算。",
+      "C. $\\overline{\\mathrm{MS}}$ 与在壳耦合数值不同，说明它们对应不同的物理理论。",
+      "D. 在有限部分可以任意加减，因此任何方案都会给出相同的 $\\beta$ 函数和相同的耦合数值。"
+    ],
+    "answer": "B",
+    "hint": "方案变换 $\\lambda'=\\lambda+c_2\\lambda^2+\\cdots$ 会改变 $\\beta$ 函数的高阶系数。",
+    "explanation": "重整化方案只规定如何减去发散并选取有限部分，理论本身不变。例如 $\\overline{\\mathrm{MS}}$ 只减 $1/\\bar\\epsilon$ 的极点，而动量减除或在壳方案在某个能标固定物理耦合的数值；二者由有限的参数重定义 $\\lambda'=\\lambda+c_2\\lambda^2+\\cdots$ 联系。物理可观测量（在壳截面、质量比、谱）在固定阶截断后严格方案无关（截断误差以内）；而裸参数、重整化耦合的数值以及 $\\beta$ 函数和反常维度的高阶系数依赖方案。具体地，若 $\\lambda'=\\lambda+c_2\\lambda^2+\\cdots$，则 $\\beta'(\\lambda')=\\beta(\\lambda)\\frac{\\mathrm d\\lambda'}{\\mathrm d\\lambda}$，一圈与二圈系数在常见方案下相同，三圈及以上开始依赖方案。MS 与在壳不是不同理论，只是同一理论的参数化不同；可观测组合（如临界指数）必须方案无关。选项 A 说 $\\beta$ 函数是可直接测量的物理量，错误；C、D 分别错在把方案差异当成理论不同、以及以为 $\\beta$ 函数可以任意改变（最低阶系数是固定的）。"
+  },
+  {
+    "id": "physics/quantum-field-theory/nonabelian-gauge#1",
+    "node": "physics/quantum-field-theory/nonabelian-gauge",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在 $SU(N)$ Yang–Mills 理论中，$F_{\\mu\\nu}=\\partial_\\mu A_\\nu-\\partial_\\nu A_\\mu+\\mathrm ig[A_\\mu,A_\\nu]$。下列哪项正确？",
+    "options": [
+      "A. 对易子项 $\\mathrm ig[A_\\mu,A_\\nu]$ 可以去掉，非阿贝尔自相互作用来自额外的手征耦合。",
+      "B. 该项是规范协变 $[D_\\mu,D_\\nu]=\\mathrm igF_{\\mu\\nu}$ 所必需的；把 $-\\frac14\\mathrm{tr}F_{\\mu\\nu}F^{\\mu\\nu}$ 展开会自动给出三胶子与四胶子顶点，其耦合均由同一个 $g$ 决定。",
+      "C. 该项只影响经典场方程，在量子理论中胶子没有自耦合。",
+      "D. $F_{\\mu\\nu}$ 里的对易子给出 $\\gamma\\gamma\\gamma$ 顶点，所以 QED 也需要这一项。"
+    ],
+    "answer": "B",
+    "hint": "$D_\\mu=\\partial_\\mu+\\mathrm igA_\\mu$，$A_\\mu=A^a_\\mu T^a$；算 $[D_\\mu,D_\\nu]$。",
+    "explanation": "把协变导数写成 $D_\\mu=\\partial_\\mu+\\mathrm igA_\\mu$（$A_\\mu=A^a_\\mu T^a$）。要求 $[D_\\mu,D_\\nu]=\\mathrm igF_{\\mu\\nu}$ 且 $F$ 在规范变换下协变，就必须含对易子项 $\\mathrm ig[A_\\mu,A_\\nu]$。把 $-\\frac14\\mathrm{tr}F_{\\mu\\nu}F^{\\mu\\nu}$（或 $-\\frac14F^a_{\\mu\\nu}F^{a\\mu\\nu}$）展开：$(\\partial A)^2$ 给出胶子动能，$\\partial A\\cdot[A,A]$ 给出三胶子顶点，$[A,A]^2$ 给出四胶子顶点；两个顶点的耦合都由 $g$ 与结构常数 $f^{abc}$ 固定（三胶子顶点 $\\propto gf^{abc}$、四胶子顶点 $\\propto g^2f^{abe}f^{cde}$ 等组合）。因此胶子自相互作用不是“额外引入”的，而是非阿贝尔规范协变性的必然结果；这也是渐近自由（$\\beta$ 函数中胶子贡献为正的 $b_0$ 项）的根源。QED 是阿贝尔的，$[A_\\mu,A_\\nu]=0$，故光子不带电、无光子自耦合顶点（只有圈图），与胶子情形完全不同。"
+  },
+  {
+    "id": "physics/quantum-field-theory/nonabelian-gauge#2",
+    "node": "physics/quantum-field-theory/nonabelian-gauge",
+    "difficulty": 3,
+    "type": "short",
+    "question": "在非阿贝尔规范场的路径积分量子化中为什么需要 Faddeev–Popov 鬼场？鬼场是否是可观测的真实粒子？BRST 对称性起什么作用？",
+    "options": [],
+    "answer": "非阿贝尔规范变换的群体积不再是常数（每个规范轨道有连续简并），对路径积分“除去规范轨道”会得到一个依赖规范场的 $\\det(\\partial_\\mu D^\\mu)$；把它写成 Grassmann 路径积分就需要反交换的鬼场 $c,\\bar c$。鬼场只出现在圈图中，不是物理态（不是真实粒子）；BRST 对称性把鬼场与纵向、时间胶子配对，保证只有横极化胶子进入物理谱、物理 $S$ 矩阵与规范参数无关，并给出规范场 Ward 恒等式。",
+    "hint": "$\\int\\mathcal DA\\,e^{\\mathrm iS}$ 中含 Faddeev–Popov 行列式 $\\det(\\partial_\\mu D^\\mu)$；用 Grassmann 变量表示行列式。",
+    "explanation": "路径积分要对每个规范轨道只计一次。阿贝尔情形 Faddeev–Popov 行列式与 $A$ 无关，可提出并丢弃；非阿贝尔情形 $D_\\mu=\\partial_\\mu+\\mathrm ig[A_\\mu,\\cdot]$ 使行列式依赖 $A$，不能忽略。于是 $Z\\propto\\int\\mathcal DA\\,\\det(\\partial_\\mu D^\\mu)\\,e^{\\mathrm iS}$，把行列式表示成 Grassmann 积分就得到鬼场作用量 $\\int\\bar c(-\\partial_\\mu D^\\mu)c$（符号与规范固定项依约定）。鬼场是反交换的，只在中介圈图里传播，不满足物理态的正性条件（Kugo–Ojima 构造中与纵向、时间极化胶子一起被 BRST 配对），所以不在物理谱中。BRST 变换 $\\delta_B A_\\mu=D_\\mu c$、$\\delta_B c=-\\frac g2[c,c]$、$\\delta_B\\bar c=B$（$B$ 为 Nakanishi–Lautrup 辅助场）是幂零的 $\\delta_B^2=0$，它取代了阿贝尔情形的规范 Ward 恒等式：物理态是 BRST 上同调的 $Q_B|\\psi\\rangle=0$ 模去 $Q_B|\\chi\\rangle$，从而保证规范参数 $\\xi$ 与鬼场在壳 $S$ 矩阵元中抵消，且仅有物理的横向胶子计入初末态。"
+  },
+  {
+    "id": "physics/quantum-field-theory/nonabelian-gauge#3",
+    "node": "physics/quantum-field-theory/nonabelian-gauge",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "QCD（$SU(3)$，$N_f=5$ 味），一圈 $\\beta$ 函数为 $\\beta(\\alpha_s)=\\mu\\frac{\\mathrm d\\alpha_s}{\\mathrm d\\mu}=-\\frac{b_0}{2\\pi}\\alpha_s^2$，$b_0=11-\\frac{2}{3}N_f$。(1) 计算 $b_0$，并由 $\\alpha_s(M_Z)\\simeq0.118$（$M_Z\\simeq91.2\\,\\mathrm{GeV}$）估算 $\\alpha_s(10\\,\\mathrm{GeV})$；(2) 说明 $b_0$ 中胶子与费米子贡献的符号，以及 $N_f$ 为何不能太大还保持渐近自由。",
+    "options": [],
+    "answer": "(1) $N_f=5$：$b_0=11-\\frac{10}{3}=\\frac{23}{3}\\simeq7.67$。解 $\\frac1{\\alpha_s(\\mu_2)}=\\frac1{\\alpha_s(\\mu_1)}+\\frac{b_0}{2\\pi}\\ln\\frac{\\mu_2}{\\mu_1}$，得 $\\frac1{\\alpha_s(10)}\\simeq\\frac1{0.118}+\\frac{7.67}{2\\pi}\\ln\\frac{91.2}{10}=8.47+2.70=11.17$，$\\alpha_s(10\\,\\mathrm{GeV})\\simeq0.090$。(2) $b_0=\\frac{11}{3}C_2(G)-\\frac{4}{3}T_FN_f$，$SU(3)$ 时 $C_2(G)=3$、$T_F=\\frac12$，故 $b_0=11-\\frac23N_f$；胶子（及鬼场）贡献 $+\\frac{11}{3}C_2(G)$，费米子贡献 $-\\frac43T_FN_f$。$b_0>0\\iff N_f<16.5$，即最多 $16$ 味才能保持渐近自由（$\\beta<0$）。",
+    "hint": "$\\frac1{\\alpha_s}$ 随 $\\ln\\mu$ 线性增长；注意 $\\alpha_s$ 随能量升高而下降。",
+    "explanation": "一圈跑动的解为 $\\frac1{\\alpha_s(\\mu_2)}=\\frac1{\\alpha_s(\\mu_1)}+\\frac{b_0}{2\\pi}\\ln\\frac{\\mu_2}{\\mu_1}$（$\\mu_2>\\mu_1$）。$N_f=5$ 时 $b_0=\\frac{11\\times3}{3}-\\frac{4}{3}\\times\\frac12\\times5=11-\\frac{10}{3}=\\frac{23}{3}$。$\\ln(91.2/10)=\\ln9.12\\simeq2.211$，$\\frac{b_0}{2\\pi}\\times2.211=\\frac{7.667}{6.283}\\times2.211\\simeq2.698$。$1/0.118\\simeq8.475$，相加为 $11.173$，倒数为 $0.0895$。从高能往低能跑时 $\\alpha_s$ 增大，故 $\\alpha_s(10\\,\\mathrm{GeV})>\\alpha_s(M_Z)$，符合渐近自由。一般公式 $b_0=\\frac{11}{3}C_2(G)-\\frac{4}{3}T_FN_f$：$SU(3)$ 时 $C_2(G)=3$、$T_F=1/2$，胶子与鬼场的反屏蔽贡献使 $b_0$ 正（$\\beta$ 为负，渐近自由方向），费米子圈是屏蔽贡献（$-\\frac23N_f$）。当 $N_f$ 太大时 $b_0$ 变负，理论不再渐近自由并在高能出现 Landau 极点；这是 QCD 渐近自由对物质场含量的限制（$N_f\\le16$）。$\\alpha_s$ 在 $M_Z$ 处约 $0.118$、在 $10\\,\\mathrm{GeV}$ 处约 $0.09$，与 $\\Lambda_{\\rm QCD}\\sim200$–$300\\,\\mathrm{MeV}$ 的量级相符（依赖方案与圈阶）。"
+  },
+  {
+    "id": "physics/quantum-field-theory/nonabelian-gauge#4",
+    "node": "physics/quantum-field-theory/nonabelian-gauge",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "解释 Wilson 圈的“面积律”与禁闭势 $V(r)\\simeq\\sigma r$ 的关系；为什么微扰 QCD 只给出周长律？",
+    "options": [],
+    "answer": "取矩形 Wilson 圈，时间边 $T$、空间边 $R$，$W(R,T)\\sim e^{-\\mathrm iV(R)T}$（欧氏为 $e^{-V(R)T}$）。若 $W\\sim e^{-\\sigma RT}$（面积律），则 $V(R)\\simeq\\sigma R$，线性禁闭势（弦张力 $\\sigma$）；若 $W\\sim e^{-c(R+T)}$（周长律），则 $V$ 有限，对应非禁闭的库仑型（微扰）行为。微扰 QCD 中胶子交换给出 $V(R)\\sim-\\alpha_s/R$（$1/r$ 库仑势），圈的期望为周长指数；面积律来自大尺度非微扰的色通量管（弦）形成，需格点 QCD 研究。",
+    "hint": "$W(C)=\\langle\\operatorname{tr}\\mathcal P e^{\\mathrm ig\\oint_CA_\\mu\\mathrm dx^\\mu}\\rangle/N_c$，取 $\\langle W\\rangle\\propto e^{-S_{\\rm string}}$。",
+    "explanation": "Wilson 圈是沿闭合路径 $C$ 输运色荷的相位因子取迹：$W(C)=\\frac1{N_c}\\langle\\operatorname{tr}\\mathcal P\\exp(\\mathrm ig\\oint_CA_\\mu\\mathrm dx^\\mu)\\rangle$。对长宽为 $T\\times R$ 的矩形圈，$W\\sim e^{-\\mathrm iV(R)T}$ 的欧氏版本 $W\\sim e^{-V(R)T}$。若 $V(R)=\\sigma R$，则 $W\\sim e^{-\\sigma RT}=e^{-\\sigma\\cdot\\mathrm{area}}$，即面积律，$\\sigma$ 称为弦张力（QCD 中约 $(420\\,\\mathrm{MeV})^2$ 量级，约 $0.18\\,\\mathrm{GeV}^2$）。这表示能量随距离线性增长，把夸克分开需无限能量，对应禁闭。微扰论中交换一个胶子给出 $V(R)\\sim-\\frac{4}{3}\\frac{\\alpha_s}{R}$，圈期望按周长指数衰减（周长律），没有弦张力；在大 $R$ 时非微扰的胶子场自相互作用使色通量管（弦）形成，能量集中在截面积约为几个强子尺度的管中，单位长度能量 $\\sigma$ 近似常数，于是面积律出现。格点 QCD 的数值模拟确实看到面积律与弦张力；面积律（禁闭机制）在四维 QCD 中仍没有严格解析证明，属于开放问题。"
+  },
+  {
+    "id": "physics/quantum-field-theory/nonabelian-gauge#5",
+    "node": "physics/quantum-field-theory/nonabelian-gauge",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 QCD 低能区的手征对称性，下列哪项正确？",
+    "options": [
+      "A. 无质量夸克极限下 $SU(N_f)_L\\times SU(N_f)_R$ 自发破缺为 $SU(N_f)_V$，Goldstone 数目为 $N_f^2-1$；真实 QCD 中因夸克质量不为零，它们成为赝 Goldstone 玻色子（$\\pi,K,\\eta$）。$U(1)_A$ 被手征反常破缺，对应的 $\\eta'$ 质量较大。",
+      "B. 手征对称的自发破缺是由 $U(1)_A$ 反常引起的，Goldstone 玻色子数目为 $N_f^2$。",
+      "C. 无质量夸克极限下 $SU(N_f)_L\\times SU(N_f)_R$ 破缺为 $SU(N_f)_V$，产生 $N_f^2$ 个严格无质量的 Goldstone 玻色子；$U(1)_A$ 反常不改变谱。",
+      "D. $U(1)_A$ 反常破缺了 $SU(N_f)_L\\times SU(N_f)_R$ 的非阿贝尔部分，因此 $\\pi$ 介子获得与大 $N_c$ 无关的质量。"
+    ],
+    "answer": "A",
+    "hint": "数数 $N_f^2-1$ 个伴随表示；$U(1)_A$ 只被反常破缺，而 $SU(N_f)_A$ 被夸克凝聚与真空破缺。",
+    "explanation": "在无质量 $N_f$ 味夸克的极限，QCD 拉氏量（忽略弱作用）具有 $SU(N_f)_L\\times SU(N_f)_R\\times U(1)_B\\times U(1)_A$ 的表面上手征对称性。真空的夸克凝聚 $\\langle\\bar q q\\rangle\\ne0$ 把 $SU(N_f)_L\\times SU(N_f)_R$ 破缺到矢量的 $SU(N_f)_V$，自发破缺产生的 Goldstone 玻色子数为 $\\dim SU(N_f)=N_f^2-1$（$N_f=2,3$ 时为 $3$ 个 $\\pi$ 与 $8$ 个 $\\pi,K,\\eta$ 型介子）。真实夸克有质量（$m_u,m_d,m_s\\ll\\Lambda_{\\rm QCD}$），这些玻色子获得小质量，称为赝 Goldstone 玻色子。$U(1)_A$ 整体轴矢流则只被 $SU(3)_c^2$ 反常破缺，对应的是 $\\eta'$ 的较大质量（与拓扑贡献、Witten–Veneziano 机制相关），它并不是 $SU(N_f)_L\\times SU(N_f)_R$ 的 Goldstone 模；因此 $U(1)_A$ 不可能把非阿贝尔手征对称性破缺成 $SU(N_f)_V$。$N_f^2$ 个含 $U(1)_A$ 的计数与“严格无质量”的说法都错，因为反常把 $\\eta'$ 质量抬高，而真实 $\\pi$ 介子质量为 $135\\,\\mathrm{MeV}$ 是夸克质量造成的。"
+  }
+]

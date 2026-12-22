@@ -1,0 +1,392 @@
+[
+  {
+    "id": "chemistry/quantum-chemistry/born-oppenheimer#1",
+    "node": "chemistry/quantum-chemistry/born-oppenheimer",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 Born–Oppenheimer 近似中，被忽略的主要项是什么？",
+    "options": [
+      "A. 电子–电子排斥",
+      "B. 电子–核吸引",
+      "C. 核动能作用在随核坐标变化的电子波函数上产生的非绝热耦合",
+      "D. 核–核排斥"
+    ],
+    "answer": "C",
+    "hint": "BO 近似只保留一个电子态；被丢掉的项来自核动能对绝热基展开中其他电子态的耦合。",
+    "explanation": "在绝热基展开中，核动能作用在 $\\Phi_l(\\mathbf r;\\mathbf R)$ 上会产生 $\\langle\\Phi_k|\\nabla_R\\Phi_l\\rangle$ 与 $\\langle\\Phi_k|\\nabla_R^2\\Phi_l\\rangle$ 等非对角耦合。BO 近似把总波函数截断到单个绝热态，忽略这些 $k\\neq l$ 的耦合；电子–电子、电子–核与核–核库仑项都保留在电子哈密顿量或势能面中。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/born-oppenheimer#2",
+    "node": "chemistry/quantum-chemistry/born-oppenheimer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于第 $k$ 个电子态势能面 $U_k(\\mathbf R)$，下列哪项正确？",
+    "options": [
+      "A. $U_k(\\mathbf R)=E_k(\\mathbf R)$",
+      "B. $U_k(\\mathbf R)=E_k(\\mathbf R)+V_{NN}(\\mathbf R)$",
+      "C. $U_k(\\mathbf R)=T_N+E_k(\\mathbf R)$",
+      "D. $U_k(\\mathbf R)=E_k(\\mathbf R)-V_{NN}(\\mathbf R)$"
+    ],
+    "answer": "B",
+    "hint": "核运动感受到的势能必须包括核之间的排斥。",
+    "explanation": "电子本征方程给出的是固定核下的电子能量 $E_k(\\mathbf R)$，其中通常不含核–核排斥（或已把核排斥单列）。核在其上运动时所用的势能面应是 $U_k(\\mathbf R)=E_k(\\mathbf R)+V_{NN}(\\mathbf R)$。几何优化、频率与反应路径都应在完整 $U_k$ 上进行。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/born-oppenheimer#3",
+    "node": "chemistry/quantum-chemistry/born-oppenheimer",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "由电子本征方程 $\\hat H_{\\mathrm{el}}\\Phi_j=E_j\\Phi_j$ 对核坐标 $\\mathbf R$ 求导，推导非绝热耦合的 Hellmann–Feynman 形式 $\\langle\\Phi_i|\\nabla_R\\Phi_j\\rangle=\\langle\\Phi_i|\\nabla_R\\hat H_{\\mathrm{el}}|\\Phi_j\\rangle/(E_j-E_i)$（$i\\neq j$），并说明它能隙分母的物理意义。",
+    "options": [],
+    "answer": "$\\langle\\Phi_i|\\nabla_R\\Phi_j\\rangle=\\dfrac{\\langle\\Phi_i|\\nabla_R\\hat H_{\\mathrm{el}}|\\Phi_j\\rangle}{E_j-E_i}$；能隙越小耦合越大，近简并处 BO 近似失效。",
+    "hint": "求导后用正交归一性消去 $\\langle\\Phi_i|\\Phi_j\\rangle$ 项，再用 $\\hat H_{\\mathrm{el}}$ 的厄米性把 $E_i$ 提到左边。",
+    "explanation": "对 $\\hat H_{\\mathrm{el}}\\Phi_j=E_j\\Phi_j$ 求 $\\nabla_R$ 得 $(\\nabla_R\\hat H_{\\mathrm{el}})\\Phi_j+\\hat H_{\\mathrm{el}}\\nabla_R\\Phi_j=(\\nabla_R E_j)\\Phi_j+E_j\\nabla_R\\Phi_j$。左乘 $\\Phi_i$（$i\\neq j$），用 $\\langle\\Phi_i|\\Phi_j\\rangle=0$ 消去 $\\nabla_R E_j$ 项，并用 $\\hat H_{\\mathrm{el}}$ 厄米性得 $E_i\\langle\\Phi_i|\\nabla_R\\Phi_j\\rangle- E_j\\langle\\Phi_i|\\nabla_R\\Phi_j\\rangle=-\\langle\\Phi_i|\\nabla_R\\hat H_{\\mathrm{el}}|\\Phi_j\\rangle$，整理即得。分子是外势等显式依赖核坐标的项，分母 $E_j-E_i$ 是电子能隙；能隙大则耦合小，能隙趋零时耦合发散，正是锥形交叉附近 BO 失效的原因。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/born-oppenheimer#4",
+    "node": "chemistry/quantum-chemistry/born-oppenheimer",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么电子–核质量比支持 BO 近似？它在什么情形下失效？",
+    "options": [],
+    "answer": "电子质量比核小约三个数量级，电子运动远快于核，可瞬时适应核构型；当电子能隙与核动能可比、存在近简并或锥形交叉、光化学超快非绝热过程中失效。",
+    "hint": "从 $m_e/M$ 小参数与能隙分母两个角度回答。",
+    "explanation": "电子质量约为质子质量的 $1/1836$，核动能相对电子能量含 $m_e/M$ 量级的小因子，非对角耦合还被电子能隙进一步压低，因此单绝热态近似通常很好。若电子能隙小（近简并、键断裂、锥形交叉）或核运动很快（超快光化学），耦合不可忽略；另外核量子效应、自旋–轨道耦合与相对论效应属于不同层次的修正，不能与 BO 失效混为一谈。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/born-oppenheimer#5",
+    "node": "chemistry/quantum-chemistry/born-oppenheimer",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "解释锥形交叉“余维 2”的含义、几何相位，以及为什么单面绝热经典动力学在交叉附近失效。",
+    "options": [],
+    "answer": "锥形交叉需要两个独立核坐标条件（能隙为零与对称性/耦合条件），因此在核坐标空间是余维 2 的缝；绕交叉点一周电子波函数变号（几何相位）；交叉点能隙为零、非绝热耦合发散，单面绝热 BO 近似失效。",
+    "hint": "从能隙对核坐标的线性展开、两个独立条件，以及绕交叉点的拓扑相位思考。",
+    "explanation": "在交叉点附近，两个电子态的能量差可在一对核坐标构成的“分支平面”上展开，两个独立条件同时满足才使能隙为零，故交叉点在多维核坐标空间中为余维 2。绕交叉点一周，绝热电子波函数获得 $\\pi$ 的几何相位（符号反转），在绝热表象中表现为非绝热耦合的奇异性。能隙趋于零使耦合发散，单面绝热经典核轨迹不能描述电子态间的跃迁，需要多态耦合、透热表象与非绝热动力学（面跳跃、Ehrenfest 等），并在计算中做态追踪。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/hartree-fock#1",
+    "node": "chemistry/quantum-chemistry/hartree-fock",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Hartree–Fock 能量中的交换积分来源于反对称性，且只存在于下列哪类电子对之间？",
+    "options": [
+      "A. 所有电子对",
+      "B. 自旋相同的电子对",
+      "C. 自旋相反的电子对",
+      "D. 只存在于原子核之间"
+    ],
+    "answer": "B",
+    "hint": "交换项来自 Slater 行列式中同自旋电子间的反对称组合。",
+    "explanation": "在 Slater 行列式中，交换积分 $\\langle ij|ji\\rangle$ 仅在两电子自旋相同时不为零；异自旋电子之间没有交换项，只有库仑平均排斥。交换是一种“费米相关”，并非完整 Coulomb 相关；$i=j$ 时库仑与交换精确相消，体现同一电子不与自身相互作用。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/hartree-fock#2",
+    "node": "chemistry/quantum-chemistry/hartree-fock",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Brillouin 定理的直接推论是下列哪一项？",
+    "options": [
+      "A. HF 波函数已包含全部电子相关",
+      "B. HF 基态与任一单激发行列式的哈密顿矩阵元为零，单激发对基态没有一阶改进",
+      "C. 双激发对基态完全没有贡献",
+      "D. $-\\varepsilon_i$ 严格等于第 $i$ 个电离能"
+    ],
+    "answer": "B",
+    "hint": "Brillouin 定理写成 $\\langle\\Phi_0|\\hat H|\\Phi_i^a\\rangle=0$，它来自变分驻点条件。",
+    "explanation": "在正则 HF 轨道下，变分驻点使 HF 基态与单激发行列式之间的耦合为零，即 $\\langle\\Phi_0|\\hat H|\\Phi_i^a\\rangle=0$。因此仅含单激发的 CIS 对基态没有改进，相关能的第一步来自双激发（MP2 也只含双激发）。A 错，HF 缺少瞬时 Coulomb 相关；C 错，双激发与基态耦合不为零；D 是 Koopmans 近似，并非严格等式。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/hartree-fock#3",
+    "node": "chemistry/quantum-chemistry/hartree-fock",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在平衡几何与同一基组下，H$_2$ 的 $E_{\\mathrm{HF}}=-1.1336$ Hartree，精确非相对论 BO 能量 $E_{\\mathrm{exact}}=-1.1745$ Hartree。求相关能，并换算为 kcal/mol（取 1 Hartree = 627.51 kcal/mol）。",
+    "options": [],
+    "answer": "$E_{\\mathrm{corr}}=-1.1745-(-1.1336)=-0.0409$ Hartree $\\approx -25.7$ kcal/mol。",
+    "hint": "定义 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}$，再由 Hartree 换算到 kcal/mol。",
+    "explanation": "相关能 $E_{\\mathrm{corr}}=E_{\\mathrm{exact}}-E_{\\mathrm{HF}}=-1.1745+1.1336=-0.0409$ Hartree，符号为负（HF 是变分上界，高于精确能量）。乘以 627.51 kcal/mol/Hartree 得约 $-25.7$ kcal/mol。这说明相关能对每对电子可达数十 kcal/mol 量级，和化学键能、反应势垒同量级，因此不能忽略。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/hartree-fock#4",
+    "node": "chemistry/quantum-chemistry/hartree-fock",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从变分原理出发，说明 HF 方程为什么是非线性自洽方程，并说明 Brillouin 定理如何由变分驻点条件得到。",
+    "options": [],
+    "answer": "在轨道正交归一约束下对 Slater 行列式能量变分，引入 Lagrange 乘子得到 Fock 方程；Fock 算符依赖占据轨道（即依赖待求轨道），所以必须迭代求解。变分驻点对单激发方向的能量一阶变分为零，给出 Brillouin 定理。",
+    "hint": "写出带正交约束的拉格朗日函数，变分后 Fock 算符含 $\\sum_j(\\hat J_j-\\hat K_j)$；再对单激发混合做一阶展开。",
+    "explanation": "设 $\\mathcal L=\\langle\\Phi|\\hat H|\\Phi\\rangle-\\sum_{ij}\\varepsilon_{ij}(\\langle\\phi_i|\\phi_j\\rangle-\\delta_{ij})$。对轨道变分并利用行列式能量对轨道的一阶变分，可得 $\\hat F\\phi_i=\\sum_j\\varepsilon_{ij}\\phi_j$；在正则基下对角化为 $\\hat F\\phi_i=\\varepsilon_i\\phi_i$。由于 $\\hat F=\\hat h+\\sum_j(\\hat J_j-\\hat K_j)$ 依赖占据轨道，而占据轨道正是解，故为非线性自洽问题。Brillouin 定理来自驻点条件：沿把占据轨道 $i$ 与虚轨道 $a$ 混合的单激发方向做一阶变分，能量变化为零，即 $\\langle\\Phi_0|\\hat H|\\Phi_i^a\\rangle=0$。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/hartree-fock#5",
+    "node": "chemistry/quantum-chemistry/hartree-fock",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "以 H$_2$ 解离为例，解释 RHF 为什么给出错误解离能，UHF 改进了什么又付出了什么代价。",
+    "options": [],
+    "answer": "RHF 强制成对电子占据同一成键轨道，解离极限仍含 50% 离子项，能量远高于两个 H 原子；UHF 允许 $\\alpha$、$\\beta$ 轨道不同并可局域到不同中心，给出正确解离能，但破坏自旋纯态、产生自旋污染。",
+    "hint": "把 RHF 的闭壳层波函数展开成共价项与离子项；再考虑 UHF 的自旋极化与 $\\langle\\hat S^2\\rangle$。",
+    "explanation": "RHF 的 H$_2$ 基态波函数是 $\\sigma_g^2$，展开后为 50% 共价项和 50% 离子项；$R\\to\\infty$ 时离子项能量不衰减，所以解离能错误。这是静态相关。UHF 允许 $\\alpha$、$\\beta$ 电子分占不同中心，离子项权重降低，解离能量改善；但 UHF 波函数不再是纯自旋单重态，$\\langle\\hat S^2\\rangle\\approx1\\neq0$，出现自旋污染，自旋密度与能量都受影响。更严格的处理用 CASSCF 等恢复正确解离与自旋对称性。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ci-mp2#1",
+    "node": "chemistry/quantum-chemistry/ci-mp2",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在正则 HF 轨道下，MP2 二阶相关能求和中出现的是哪类激发？",
+    "options": [
+      "A. 单激发",
+      "B. 双激发",
+      "C. 三激发",
+      "D. 所有激发"
+    ],
+    "answer": "B",
+    "hint": "Brillouin 定理关闭单激发通道；微扰算符是双电子算符。",
+    "explanation": "MP 二阶能量中，单激发矩阵元因 Brillouin 定理为零；电子排斥是双电子算符，只能直接耦合双激发，因此求和只包含 $i<j,a<b$ 的双激发。这也是为什么 MP2 通常只能部分修正动态相关：更高激发通过高阶项或耦合簇进入。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ci-mp2#2",
+    "node": "chemistry/quantum-chemistry/ci-mp2",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于截断到单双激发的 CI（CISD）的尺寸一致性，下列哪项正确？",
+    "options": [
+      "A. 是尺寸一致的，因为包含单双激发",
+      "B. 不是尺寸一致的，因为缺少两个单体同时发生双激发的连通四激发",
+      "C. 不是尺寸一致的，因为它是变分方法",
+      "D. 是尺寸一致的，因为 CISD 是哈密顿量对角化"
+    ],
+    "answer": "B",
+    "hint": "两个相距无穷远的分子中，每个分子的双激发同时出现时属于四激发。",
+    "explanation": "CISD 的线性展开只含单、双激发；对两个远离分子，若每个分子各有一个双激发，同时出现就是四激发，CISD 无法表示，导致 $E_{AB}\\neq E_A+E_B$。这与变分性无关（变分性指截断空间内为上界）；耦合簇的指数 ansatz 通过乘积项产生非连通四激发，因此尺寸广延。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ci-mp2#3",
+    "node": "chemistry/quantum-chemistry/ci-mp2",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某双激发贡献 $|\\langle ij\\Vert ab\\rangle|^2=0.040\\ \\mathrm{Hartree}^2$，轨道能差 $\\varepsilon_i+\\varepsilon_j-\\varepsilon_a-\\varepsilon_b=-1.0\\ \\mathrm{Hartree}$。求该轨道对 $E^{(2)}$ 的贡献，并说明符号来源。",
+    "options": [],
+    "answer": "$E^{(2)}_{ijab}=0.040/(-1.0)=-0.040$ Hartree $\\approx -25.1$ kcal/mol。",
+    "hint": "直接代入 $E^{(2)}$ 公式；分子为正，分母为负。",
+    "explanation": "对占据轨道 $i,j$ 与虚轨道 $a,b$，$E^{(2)}$ 项为 $|\\langle ij\\Vert ab\\rangle|^2/(\\varepsilon_i+\\varepsilon_j-\\varepsilon_a-\\varepsilon_b)=0.040/(-1.0)=-0.040$ Hartree。通常 $\\varepsilon_i+\\varepsilon_j<\\varepsilon_a+\\varepsilon_b$，分母为负，故 $E^{(2)}<0$，MP2 降低 HF 能量。换算为 kcal/mol：$-0.040\\times627.51\\approx-25.1$ kcal/mol（这是该对的贡献，不是全部相关能）。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ci-mp2#4",
+    "node": "chemistry/quantum-chemistry/ci-mp2",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么耦合簇 $e^{\\hat T}\\Phi_0$ 能自动包含非连通激发并保证尺寸广延？",
+    "options": [],
+    "answer": "指数展开 $e^{\\hat T}=1+\\hat T+\\hat T^2/2+\\cdots$ 中的乘积项会自动生成两个独立激发的非连通组合（如两个双激发合成四激发），且 $\\hat T$ 与 $\\Phi_0$ 的连通簇幅度不随体系重复而交叉，因此能量可加。",
+    "hint": "看指数展开的二阶项 $\\hat T_2^2/2$；再考虑两个无相互作用单体的簇算符是相加的。",
+    "explanation": "对两个无相互作用单体，$\\hat T=\\hat T^{(A)}+\\hat T^{(B)}$，指数因子化为 $e^{\\hat T^{(A)}}e^{\\hat T^{(B)}}$，所以总波函数是乘积、能量是相加，满足尺寸广延。指数展开中的 $\\hat T_2^{(A)}\\hat T_2^{(B)}$ 项正好给出“两边各一个双激发”的四激发，这正是截断 CI 缺少的非连通项。CCSD(T) 等截断保留此结构。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ci-mp2#5",
+    "node": "chemistry/quantum-chemistry/ci-mp2",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "什么情形下必须放弃单参考 MP2/CCSD(T) 转向多参考方法？列举诊断信号与对应方法。",
+    "options": [],
+    "answer": "近简并/强静态相关体系（键断裂、双自由基、过渡金属配合物、某些激发态与强共轭）需多参考；诊断包括近简并轨道、自然占据数偏离 0/2、$T_1$ 诊断大、自旋污染、不同参考下结果不一致；可用 CASSCF、MRCI、CASPT2/NEVPT2 等。",
+    "hint": "不要只看 SCF 是否收敛；看轨道能隙、自然轨道占据、$T_1$ 与自旋污染。",
+    "explanation": "单参考 MP2/CCSD(T) 围绕一个 HF 行列式展开，当两个或多个电子组态近简并时，单一行列式权重不足，微扰级数收敛差甚至发散。典型信号：近简并轨道（HOMO–LUMO 很小）、自然轨道占据数明显偏离 0 或 2、$T_1$ 诊断偏大、UHF 自旋污染严重、不同参考或不同方法给出定性相反结果。此时应使用 CASSCF 捕获静态相关，再用 MRCI/CASPT2/NEVPT2 加动态相关，并检查活性空间与收敛。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/dft#1",
+    "node": "chemistry/quantum-chemistry/dft",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Hohenberg–Kohn 第一定理指出，非简并基态电子密度决定了什么？",
+    "options": [
+      "A. 外势（可差一个常数），从而决定基态能量与所有基态性质",
+      "B. 全部激发态的波函数",
+      "C. 仅决定体系的动能",
+      "D. 原子核的平衡坐标"
+    ],
+    "answer": "A",
+    "hint": "密度与外势通过薛定谔方程和变分原理相连；差一个常数不改变密度。",
+    "explanation": "第一定理：非简并基态密度 $\\rho(\\mathbf r)$ 唯一决定外势 $v(\\mathbf r)$（至多差一个可加常数），从而决定哈密顿量、基态波函数与所有基态性质。它并不直接给出激发态；激发态需要响应理论或含时理论。常数差使势的零点任意，但不影响密度与力。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/dft#2",
+    "node": "chemistry/quantum-chemistry/dft",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Kohn–Sham 总能量中的交换相关能 $E_{\\mathrm{xc}}[\\rho]$ 包含下列哪些贡献？",
+    "options": [
+      "A. 只有精确交换能",
+      "B. 只有动态相关能",
+      "C. 真实动能与无相互作用参考动能之差，以及交换和电子排斥相关修正",
+      "D. 核–核排斥能"
+    ],
+    "answer": "C",
+    "hint": "由定义 $E_{\\mathrm{xc}}=F[\\rho]-T_s[\\rho]-E_{\\mathrm H}[\\rho]$，注意 $F$ 中是真实动能与真实电子排斥。",
+    "explanation": "$F[\\rho]$ 包含真实动能与真实电子–电子排斥，而 KS 能量显式使用无相互作用动能 $T_s$ 与经典库仑能 $E_{\\mathrm H}$。两者之差全部归入 $E_{\\mathrm{xc}}$：既有 $\\langle\\hat T\\rangle-T_s$ 的动能相关，也有真实电子排斥超出经典库仑的交换与相关部分。核–核排斥是独立项，不在 $E_{\\mathrm{xc}}$ 中。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/dft#3",
+    "node": "chemistry/quantum-chemistry/dft",
+    "difficulty": 2,
+    "type": "short",
+    "question": "什么是自相互作用误差？举一个后果。",
+    "options": [],
+    "answer": "近似泛函中一个电子与自身的库仑排斥不能被交换相关能完全抵消，导致电子过量离域；后果包括分数电荷能曲线弯曲、势垒偏低、电荷转移态被错误稳定与自由基自旋过度弥散。",
+    "hint": "考虑单电子体系：真实体系自库仑与自交换应精确抵消；LDA/GGA 做不到。",
+    "explanation": "在精确泛函中，单电子体系的自库仑能 $E_{\\mathrm H}$ 与自交换能精确抵消，$E_{\\mathrm H}+E_{\\mathrm{xc}}=0$。LDA/GGA 等近似泛函不能完全抵消，产生自相互作用误差（SIE），电子云因而过度离域。典型后果包括：分数电荷能曲线偏离分段线性、反应势垒被低估、长程电荷转移激发能偏低、自由基自旋密度过于分散；可用精确交换、范围分离、DFT+U 或自相互作用校正缓解。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/dft#4",
+    "node": "chemistry/quantum-chemistry/dft",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "为什么 KS 能隙通常不是真实的基本带隙？写出二者的关系并解释导数不连续项。",
+    "options": [],
+    "answer": "精确关系中 $E_g=(\\varepsilon_{\\mathrm{LUMO}}-\\varepsilon_{\\mathrm{HOMO}})+\\Delta_{\\mathrm{xc}}$，其中 $\\Delta_{\\mathrm{xc}}$ 是交换相关势的导数不连续；半局域泛函缺少或低估它，因此 KS 能隙偏小。",
+    "hint": "从总能量对电子数 $N$ 的曲线在整数处的斜率跳变，以及加电子时屏蔽变化的非连续性入手。",
+    "explanation": "精确泛函下 $\\varepsilon_{\\mathrm{HOMO}}=-I$（IP 定理），但 $\\varepsilon_{\\mathrm{LUMO}}$ 不等于 $-A$，因为把电子数从 $N$ 增到 $N+1$ 时，交换相关势会因分数占据的导数不连续而跳变 $\\Delta_{\\mathrm{xc}}$。于是 $E_g=I-A=(\\varepsilon_{\\mathrm{LUMO}}-\\varepsilon_{\\mathrm{HOMO}})+\\Delta_{\\mathrm{xc}}$。LDA/GGA 的 $E(N)$ 近似平滑，$\\Delta_{\\mathrm{xc}}$ 很小，KS 能隙系统性偏低；带隙与激发能需用 $\\Delta$SCF、TDDFT、GW 或杂化/范围分离泛函。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/dft#5",
+    "node": "chemistry/quantum-chemistry/dft",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用反证法证明 Hohenberg–Kohn 第一定理，并指出证明所依赖的关键假设。",
+    "options": [],
+    "answer": "设两个不同外势 $v,v'$（差不为常数）给出同一非简并基态密度 $\\rho$，对应基态 $\\Psi,\\Psi'$。用 $\\Psi'$ 作 $v$ 体系的试探态得 $E<E'+\\int(v-v')\\rho$；反向得 $E'<E+\\int(v'-v)\\rho$；两式相加得 $E+E'<E+E'$ 的矛盾。关键假设是基态非简并、两势之差不是常数。",
+    "hint": "注意“用对方的基态作试探态”时，波函数相同但外势不同，因此额外项是 $\\int(v-v')\\rho$。",
+    "explanation": "设 $\\hat H=\\hat T+\\hat V_{ee}+\\int v\\hat\\rho$，$\\hat H'$ 对应 $v'$，两者给出同一密度 $\\rho(\\mathbf r)$。由于 $\\Psi'$ 是 $\\hat H'$ 的基态，$\\Psi$ 是 $\\hat H$ 的基态：$E=\\langle\\Psi|\\hat H|\\Psi\\rangle<\\langle\\Psi'|\\hat H|\\Psi'\\rangle=E'+\\int(v-v')\\rho$；同理 $E'<E+\\int(v'-v)\\rho$。两式相加得 $E+E'<E+E'$，矛盾。故 $v-v'$ 必为常数，密度唯一决定外势至多差常数。证明依赖基态非简并（否则需用系综/简并处理）以及所涉密度为 $v$ 可表示等条件；Levy 的约束搜索进一步绕开 $v$ 可表示性。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/excited-states#1",
+    "node": "chemistry/quantum-chemistry/excited-states",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "实验吸收光谱对应的垂直激发能，通常在哪个几何下计算？",
+    "options": [
+      "A. 激发态的绝热最低点",
+      "B. 基态的平衡几何",
+      "C. 基态与激发态之间的任意构型",
+      "D. 过渡态几何"
+    ],
+    "answer": "B",
+    "hint": "吸收是电子跃迁瞬间发生的，Franck–Condon 近似下核坐标来不及改变。",
+    "explanation": "垂直激发能是在基态平衡几何下，把电子从基态激发到激发态所需的能量，对应吸收峰；绝热激发能则是在激发态自身平衡几何下的能量差，包含激发态弛豫。吸收光谱由垂直激发与振动重叠决定，发射/弛豫过程涉及激发态几何。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/excited-states#2",
+    "node": "chemistry/quantum-chemistry/excited-states",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "TDDFT 在下列哪类情形最容易出现原理性失败？",
+    "options": [
+      "A. 局域价层单激发",
+      "B. 长程电荷转移激发与双激发主导的态",
+      "C. 闭壳层小分子的低激发价层态",
+      "D. 单重态到单重态的弱吸收"
+    ],
+    "answer": "B",
+    "hint": "考虑 $f_{\\mathrm{xc}}$ 的局域性：难以给出长程 $-1/R$，且单激发响应缺少双激发。",
+    "explanation": "半局域 TDDFT 的交换相关核局域，长程电荷转移中电子–空穴相距远，$f_{\\mathrm{xc}}$ 无法提供正确 $-1/R$ 行为，通常低估转移激发能；同时线性响应空间只含单激发，双激发主导的态会缺失或能量错误。A、C 是 TDDFT 的相对优势区域（需足够基组与合适泛函）。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/excited-states#3",
+    "node": "chemistry/quantum-chemistry/excited-states",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "若某跃迁的垂直激发能 $\\Delta E$ 与跃迁偶极平方 $|\\boldsymbol\\mu_{m0}|^2$ 都变为原来的 2 倍，振子强度 $f\\propto\\Delta E|\\boldsymbol\\mu_{m0}|^2$ 变为原来的多少倍？",
+    "options": [],
+    "answer": "$f$ 变为原来的 $2\\times2=4$ 倍。",
+    "hint": "注意题目：$\\Delta E$ 变为 2 倍、$|\\mu|^2$ 也变为 2 倍。代公式 $f=\\frac23\\Delta E|\\mu|^2$。",
+    "explanation": "$f_{m0}=\\frac23\\Delta E_{m0}|\\boldsymbol\\mu_{m0}|^2$（原子单位）。$\\Delta E'=2\\Delta E$，$|\\boldsymbol\\mu'|^2=2|\\boldsymbol\\mu|^2$，故 $f'=\\frac23(2\\Delta E)(2|\\mu|^2)=4f$。注意 $|\\mu|$ 本身若变为 2 倍，则 $|\\mu|^2$ 变为 4 倍，$f$ 会变为 8 倍；本题是“平方”变为 2 倍，所以为 4 倍。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/excited-states#4",
+    "node": "chemistry/quantum-chemistry/excited-states",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么三重态通常不能通过吸收直接布居？为什么三重态能量较低不意味着吸收峰在低能侧？",
+    "options": [],
+    "answer": "单重态到三重态的电偶极跃迁自旋禁阻，振子强度近似为零，因此不能直接吸收；三重态能量低只说明能量差，吸收强度还受自旋选择定则限制，往往通过系间窜越等间接布居。",
+    "hint": "区分“能量高低”与“跃迁是否允许（自旋选择定则、振子强度）”。",
+    "explanation": "电偶极算符不翻转电子自旋，闭壳层基态为单重态，到三重态的跃迁是自旋禁阻的，$f\\approx0$，直接吸收很弱甚至不可见。三重态能量可以低于对应单重态，但吸收强度取决于跃迁偶极与选择定则，不是只看能量。三重态通常经系间窜越（需自旋–轨道耦合）或敏化过程布居；在重元素体系中自旋–轨道耦合增强，禁阻程度减弱。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/excited-states#5",
+    "node": "chemistry/quantum-chemistry/excited-states",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "在锥形交叉附近，为什么单参考绝热经典轨迹不可靠？计算上应如何处理态追踪与非绝热耦合？",
+    "options": [],
+    "answer": "交叉点能隙为零、非绝热耦合发散且 BO 单面近似失效；需用多态/非绝热动力学（面跳跃、Ehrenfest 等）与透热表象，保持电子态身份、避免“态翻转”，并在交叉点附近用多态梯度/耦合；必要时用多参考方法描述电子结构。",
+    "hint": "从能隙为零导致耦合发散、绝热态在交叉附近交换特征，以及几何相位思考。",
+    "explanation": "在锥形交叉区，两个绝热态近简并，非绝热耦合 $\\propto1/(E_j-E_i)$ 发散，单一绝热势能面与经典核轨迹不能描述电子态跃迁；同时沿路径追踪未加区分的“第 $n$ 个本征态”会在特征交换处发生态翻转，导致错误曲面。应采用多态非绝热动力学（Tully 面跳跃、Ehrenfest、多组态含时 Hartree 等），用透热表象或重叠追踪保持态身份，并在交叉点附近使用多态梯度/非绝热耦合；电子结构本身可能需 CASSCF/多参考方法，并注意几何相位。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ab-initio-md#1",
+    "node": "chemistry/quantum-chemistry/ab-initio-md",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 BOMD 中，若使用随核位置移动的原子中心基组，核力中通常必须额外包含下列哪一项？",
+    "options": [
+      "A. Pulay 力",
+      "B. 核自旋力",
+      "C. 相对论力",
+      "D. 卡西米尔力"
+    ],
+    "answer": "A",
+    "hint": "基组本身随核坐标变化，能量对核坐标的导数多出一项。",
+    "explanation": "当基组（如原子中心高斯函数）跟随原子核移动时，波函数对核坐标的依赖不仅通过哈密顿量，也通过基函数。此时 Hellmann–Feynman 定理不再给出完整力，必须加入 Pulay 力 $\\langle\\Psi|\\partial\\Psi/\\partial\\mathbf R\\rangle$ 相关项，或使用包含基组导数的解析梯度。否则能量与力不一致，轨迹会能量漂移。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ab-initio-md#2",
+    "node": "chemistry/quantum-chemistry/ab-initio-md",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Car–Parrinello MD，下列哪项正确？",
+    "options": [
+      "A. 与 BOMD 完全等价，且对金属体系也总是稳定",
+      "B. 采用扩展拉格朗日与虚拟电子质量，依赖电子与核自由度的绝热分离",
+      "C. 不需要任何电子结构计算",
+      "D. 总能严格保持 NVE，且不需要选择时间步"
+    ],
+    "answer": "B",
+    "hint": "CPMD 把电子轨道也当作动力学变量，用虚拟质量 $\\mu$ 控制其“惯性”；关键是绝热分离。",
+    "explanation": "CPMD 用扩展拉格朗日同时演化核与电子轨道，电子轨道的惯性由虚拟质量 $\\mu$ 控制。若电子激发能隙足够大且 $\\mu$ 足够小，电子自由度绝热跟随核运动，避免每步完整 SCF，节省成本。但它与 BOMD 不完全等价，金属/小能隙处绝热分离失效，电子可能被非物理加热；仍需时间步与数值参数，且轨道正交约束需要处理。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ab-initio-md#3",
+    "node": "chemistry/quantum-chemistry/ab-initio-md",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "AIMD 中 O–H 伸缩振动周期约 10 fs。若要求每个周期至少取 20 个积分步，$\\Delta t$ 上限为多少？若取常用 $\\Delta t=0.5$ fs，每个周期有多少步？",
+    "options": [],
+    "answer": "$\\Delta t\\le10/20=0.5$ fs；取 0.5 fs 时每周期 $10/0.5=20$ 步。",
+    "hint": "步数 $=T/\\Delta t$，也可理解为每个周期至少要多少个时间点。",
+    "explanation": "要求 $T/\\Delta t\\ge20$，所以 $\\Delta t\\le T/20=0.5$ fs；取 0.5 fs 恰为每周期 20 步。含氢振动是最高频模式，常限制 AIMD 时间步在 0.25–0.5 fs；约束或重氢质量重排后可放宽，但会改变动力学。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ab-initio-md#4",
+    "node": "chemistry/quantum-chemistry/ab-initio-md",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么 NVE 中总能量守恒可作为轨迹正确性的检验，而 NVT 中总能量守恒不再成立？",
+    "options": [],
+    "answer": "NVE 是孤立体系，梯度和积分误差会让总能量漂移，因此守恒可作为检验；NVT 恒温器会与体系交换能量（摩擦/随机力或控温变量），总能量本就不守恒，应检查温度分布或恒温器对应的守恒量。",
+    "hint": "区分“无外部能量交换”与“恒温器作为外部自由度”。",
+    "explanation": "NVE 系综中总能量应是运动常数；Verlet 积分能量误差随 $\\Delta t^2$ 增长，若能量漂移明显说明时间步过大、力不一致或 SCF 不收敛。NVT 中恒温器通过温度耦合与体系交换能量，总动能/势能之和会波动，因此不能要求总能量守恒；应检查温度平均值与涨落、恒温器守恒量（如 Nosé–Hoover 扩展哈密顿量）及系综一致性。"
+  },
+  {
+    "id": "chemistry/quantum-chemistry/ab-initio-md#5",
+    "node": "chemistry/quantum-chemistry/ab-initio-md",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么一条短 AIMD 轨迹不能直接给出可靠自由能？需要哪些增强采样与收敛检验？",
+    "options": [],
+    "answer": "自由能是系综平均，短轨迹受初值、遍历性与稀有事件限制，无法充分覆盖构象空间；可用伞形采样、蓝月亮约束、元动力学、副本交换等增强采样，并检查多窗口重叠、滞后、分块/独立重复误差与收敛。",
+    "hint": "从相空间覆盖、能垒与稀有事件、有限采样长度考虑。",
+    "explanation": "自由能面需要按玻尔兹曼权重覆盖构象，而短 AIMD 轨迹可能长时间困在局部极小，无法越过能垒，且高温/高压下构象空间更大。单条轨迹的平均样本相关性强，误差不能用帧数直接估计。应使用增强采样（伞形采样/约束热力学积分、元动力学、副本交换）沿反应坐标覆盖，并用重叠矩阵、直方图重叠、前向/后向估计、块平均与多次独立重复检验收敛；同时检查电子结构方法、模拟尺寸与时间步的系统误差。"
+  }
+]

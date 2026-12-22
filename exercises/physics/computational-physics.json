@@ -1,0 +1,307 @@
+[
+  {
+    "id": "physics/computational-physics/numerical-methods#1",
+    "node": "physics/computational-physics/numerical-methods",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "双精度下计算 $1-\\cos x$，取 $x=10^{-4}$。下列判断正确的是：",
+    "options": [
+      "A. 没有舍入问题，因为 $\\cos x$ 在双精度下是精确的",
+      "B. 发生相减抵消，约损失 8 位有效数字；改写成 $2\\sin^2(x/2)$ 可避免相减",
+      "C. 发生上溢，应改用 $\\cosh x$",
+      "D. 误差约为 $50\\%$，只要多保留几位小数、仍按原式计算即可恢复全部有效数字"
+    ],
+    "answer": "B",
+    "hint": "先估计 $\\cos x\\approx1-x^2/2$ 中 $x^2/2$ 的大小，再与双精度单位舍入误差 $\\varepsilon\\approx2.2\\times10^{-16}$ 比较。",
+    "explanation": "$x^2/2=5\\times10^{-9}$，所以 $1-\\cos x$ 是 $1$ 与 $1-5\\times10^{-9}$ 两个几乎相等的数之差，发生相减抵消。$\\cos x$ 的舍入绝对误差约为 $10^{-16}$，相减后结果 $5\\times10^{-9}$ 的相对误差约为 $\\frac{10^{-16}}{5\\times10^{-9}}=2\\times10^{-8}$，即损失约 8 位十进制有效数字。恒等式 $1-\\cos x=2\\sin^2(x/2)$ 只含乘法与 $\\sin$ 在零点附近的计算，避免了大数相减。这里既没有上溢，误差也远非 $50\\%$；多保留小数无法补回已被舍入掉的低位信息，故 A、C、D 错。"
+  },
+  {
+    "id": "physics/computational-physics/numerical-methods#2",
+    "node": "physics/computational-physics/numerical-methods",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用中心差分 $D_hf(x)=\\frac{f(x+h)-f(x-h)}{2h}$ 近似 $f'(x)$。设 $|f'''|\\le M$，每次函数值计算的绝对舍入误差不超过 $\\varepsilon|f|$（$\\varepsilon$ 为机器精度）。写出截断误差与舍入误差的阶，求使总误差最小的步长 $h^*$；并对 $f(x)=e^x$、$x=0$、$M=1$、$\\varepsilon=2.2\\times10^{-16}$ 估算 $h^*$ 与最小误差的量级。",
+    "options": [],
+    "answer": "截断误差 $\\frac{M}{6}h^2+O(h^4)$；舍入误差约 $\\frac{\\varepsilon|f|}{h}$。总界 $E(h)\\approx\\frac{M}{6}h^2+\\frac{\\varepsilon|f|}{h}$，令 $E'(h)=0$ 得 $h^*=\\left(\\frac{3\\varepsilon|f|}{M}\\right)^{1/3}$，最小误差约 $\\frac{M}{2}(h^*)^2=O(\\varepsilon^{2/3})$。代入 $M=1,|f|=1,\\varepsilon=2.2\\times10^{-16}$：$h^*\\approx(6.6\\times10^{-16})^{1/3}\\approx8.7\\times10^{-6}$，$E_{\\min}\\approx\\frac12(8.7\\times10^{-6})^2\\approx3.8\\times10^{-11}$。",
+    "hint": "截断误差由 Taylor 展开到 $h^3$ 项得到；舍入误差来自两个几乎相等的函数值相减后再除以 $2h$。两项对 $h$ 的单调性相反，故存在最优步长。",
+    "explanation": "Taylor 展开 $f(x\\pm h)=f\\pm hf'+\\frac{h^2}{2}f''\\pm\\frac{h^3}{6}f'''+\\cdots$，两式相减得 $D_hf-f'=\\frac{h^2}{6}f'''+O(h^4)$，故截断误差不超过 $Mh^2/6$。两个函数值各有不超过 $\\varepsilon|f|$ 的绝对误差，相减后误差最多相加为 $2\\varepsilon|f|$，除以 $2h$ 得 $\\varepsilon|f|/h$。于是总误差界为 $E(h)\\approx\\frac{M}{6}h^2+\\frac{\\varepsilon|f|}{h}$。求导 $E'(h)=\\frac{Mh}{3}-\\frac{\\varepsilon|f|}{h^2}=0$，得 $h^*=(3\\varepsilon|f|/M)^{1/3}$。在最优步长处 $\\frac{\\varepsilon|f|}{h^*}=\\frac{M(h^*)^2}{3}$，所以 $E_{\\min}\\approx\\frac{M(h^*)^2}{6}+\\frac{M(h^*)^2}{3}=\\frac{M(h^*)^2}{2}=O(\\varepsilon^{2/3})$。代入数值：$h^*=(3\\times2.2\\times10^{-16})^{1/3}\\approx8.7\\times10^{-6}$，$E_{\\min}\\approx\\frac12(8.7\\times10^{-6})^2\\approx3.8\\times10^{-11}$。步长过大则截断误差占优（$O(h^2)$），步长过小则舍入误差占优（$O(\\varepsilon/h)$），这就是数值微分必须权衡的“最优步长”来源。"
+  },
+  {
+    "id": "physics/computational-physics/numerical-methods#3",
+    "node": "physics/computational-physics/numerical-methods",
+    "difficulty": 4,
+    "type": "short",
+    "question": "定义 $I_n=\\int_0^1 x^ne^{-x}\\,dx$。由分部积分得递推 $I_n=nI_{n-1}-e^{-1}$，$I_0=1-e^{-1}$。说明为什么从 $I_0$ 正向递推到 $n=20$ 会严重失真；给出一种稳定算法，并分析该算法的误差传播。",
+    "options": [],
+    "answer": "正向误差满足 $\\delta_n\\approx n\\delta_{n-1}\\approx n!\\,\\delta_0$；$20!\\approx2.4\\times10^{18}$，$|\\delta_0|\\sim10^{-16}$ 会放大到 $O(10^2)$，而 $0<I_n<1$，结果失真。改用反向递推：取足够大的 $N$（如 $30$），令 $\\tilde I_N=0$，对 $n=N,N-1,\\dots,1$ 计算 $\\tilde I_{n-1}=(\\tilde I_n+e^{-1})/n$；误差每步缩小 $n$ 倍，初始截断误差传回 $I_0$ 时乘以 $1/N!$，稳定且准确。",
+    "hint": "考察误差 $\\delta I_n$ 服从的递推关系；反向递推时误差是被 $n$ 除还是乘 $n$？",
+    "explanation": "分部积分：$I_n=[-x^ne^{-x}]_0^1+n\\int_0^1x^{n-1}e^{-x}dx=nI_{n-1}-e^{-1}$。若 $\\tilde I_{n-1}=I_{n-1}+\\delta_{n-1}$，则 $\\tilde I_n=n\\tilde I_{n-1}-e^{-1}=I_n+n\\delta_{n-1}$，故 $|\\delta_n|\\approx n|\\delta_{n-1}|$，从 $\\delta_0$ 传到 $\\delta_n$ 放大 $n!$ 倍。$20!\\approx2.4\\times10^{18}$，即使 $|\\delta_0|\\sim10^{-16}$，传到 $I_{20}$ 也约为 $2.4\\times10^2$，而 $0<x^ne^{-x}<1$ 蕴含 $0<I_n<1$，所以结果已无意义，而且这种失真不是计算器精度不够，而是递推本身把误差指数放大了。反向递推把关系写成 $I_{n-1}=(I_n+e^{-1})/n$：误差 $\\delta_{n-1}=\\delta_n/n$，从 $N$ 传回到 $n$ 只放大 $n!/N!<1$，是压缩而不是放大。取 $\\tilde I_N=0$ 的截断误差不超过真值 $I_N<1/(N+1)$，传回 $I_0$ 又要除以 $N!$，影响可忽略。取 $N=30$ 即得 $\\tilde I_0,\\dots,\\tilde I_{29}$ 的高精度结果。"
+  },
+  {
+    "id": "physics/computational-physics/numerical-methods#4",
+    "node": "physics/computational-physics/numerical-methods",
+    "difficulty": 3,
+    "type": "short",
+    "question": "条件数和算法稳定性是两个不同的概念。请说明它们的定义，并用两个例子辨析：（a）$f(x)=x-1$ 在 $x=1+10^{-10}$ 处的计算对输入扰动很敏感；（b）用 Taylor 级数 $\\sum_{k=0}^\\infty x^k/k!$ 在 $x=-10$ 处直接计算 $e^x$，问题本身良态，但求和会严重损失精度。",
+    "options": [],
+    "answer": "条件数是问题本身的敏感性：标量情形 $\\kappa(f,x)=|xf'(x)/f(x)|$。算法稳定性是舍入误差在计算中是否受控（向后稳定指计算结果是某个略微扰动问题的精确解）。条件数对两例分别给出 $\\kappa\\approx10^{10}$ 与 $\\kappa=10$；前者任何数值方法都受限于问题的病态，后者的问题良态，但直接求和的抵消使算法不稳定。",
+    "hint": "条件数不含“用什么算法”；稳定性讨论的是舍入误差的累积方式（向前/向后误差）。再看两种情形中“输入扰动放大倍数”与“中间项量级/最后结果”的比值。",
+    "explanation": "（a）标量相对条件数 $\\kappa(f,x)=\\left|\\frac{xf'(x)}{f(x)}\\right|$。$f(x)=x-1$，$f'(x)=1$，在 $x=1+10^{-10}$ 处 $|f(x)|=10^{-10}$，故 $\\kappa\\approx10^{10}$。$x$ 的 $10^{-16}$ 量级绝对扰动（相对于 $x$ 约为 $10^{-16}$）使 $f$ 产生同量级绝对误差 $10^{-16}$，而 $f$ 本身只有 $10^{-10}$，相对误差放大到约 $10^{-6}$，丢失约 10 位精度。这是问题对输入的固有敏感性（相近数相减时结果的相对误差被放大），不是某个算法的过错；稳健的算法至多保证不额外放大，不能消除 $\\kappa$。（b）$e^x$ 在 $x=-10$ 处 $\\kappa=|x|=10$，是良态的。但 Taylor 级数在 $x=-10$ 处正负项交替，各项绝对值之和为 $e^{10}\\approx2.2\\times10^4$，而结果是 $e^{-10}\\approx4.5\\times10^{-5}$。中间出现大数相消，量级比约 $e^{10}/e^{-10}=e^{20}\\approx4.9\\times10^8$，损失约 9 位有效数字；这是一个数值上不稳定的求值方式。若先算 $e^{10}$ 再取倒数，或作区间缩减，就没有这种抵消。总结：向后稳定的算法给出的是某个小扰动问题的精确解，但若原问题病态（$\\kappa$ 大），向前误差仍可按 $\\kappa\\times$向后误差估计；而一个不稳定算法可使良态问题（$\\kappa$ 小）产生大误差。两者必须分开评价。"
+  },
+  {
+    "id": "physics/computational-physics/numerical-methods#5",
+    "node": "physics/computational-physics/numerical-methods",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "考虑单步法解线性常微分方程，或适定线性偏微分方程的有限差分解。关于相容性、稳定性与收敛性，下列说法正确的是：",
+    "options": [
+      "A. 只要格式相容（局部截断误差随网格细化趋于零），数值解就一定收敛",
+      "B. 对相容的格式，稳定性是收敛的充分条件；在典型适定框架下，收敛也蕴含稳定性（如 Lax 等价定理）",
+      "C. 稳定性与相容性无关，也不影响整体误差的累积",
+      "D. 数值解收敛的格式必然不需要相容性"
+    ],
+    "answer": "B",
+    "hint": "相容只说明一步的局部误差小；还要看 $N=T/\\Delta t$ 步累积时误差传播矩阵是否一致有界。",
+    "explanation": "对适定的线性初值问题，Lax–Richtmyer 等价定理指出：相容的有限差分格式是收敛的，当且仅当它是稳定的（稳定指传播算子幂在 $n\\Delta t\\le T$ 上一致有界）。对常微分方程单步法也有：相容且零稳定（对线性问题即稳定）可推出收敛。仅相容不够：若每一步的局部误差为 $O(\\Delta t^{p+1})$，但误差传播因子大于 $1$，则 $N\\sim T/\\Delta t$ 步后误差可指数增长。例如 FTCS 解热方程当 $r>1/2$ 时 von Neumann 因子模大于 $1$，格式相容但数值解发散。反之，若收敛而传播不稳定，取特别挑选的初值/扰动即可使误差无界，与收敛矛盾，故在适定性前提下收敛也蕴含稳定。C、D 显然错误。"
+  },
+  {
+    "id": "physics/computational-physics/root-eigenvalue#1",
+    "node": "physics/computational-physics/root-eigenvalue",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于一元非线性方程求根方法，下列哪项正确？",
+    "options": [
+      "A. 二分法只要求 $f$ 在 $[a,b]$ 连续且 $f(a)f(b)<0$，保证收敛、区间每步减半；牛顿法在单根附近、$f$ 充分光滑且 $f'(r)\\ne0$ 时二阶收敛",
+      "B. 二分法要求 $f'(x)\\ne0$，否则失效",
+      "C. 牛顿法对任意可导函数和任意初值都全局二阶收敛",
+      "D. 重根处牛顿法仍保持二阶收敛，不需要任何修正"
+    ],
+    "answer": "A",
+    "hint": "二分法依赖介值定理（连续+端点异号）；牛顿法的误差递推是 $e_{n+1}=\\frac{f''(r)}{2f'(r)}e_n^2+O(e_n^3)$。",
+    "explanation": "二分法只用到 $f$ 的连续性与端点异号，由介值定理知区间内必有根；每次取中点并保留有根的一半，长度变为 $h/2^n$，是线性收敛（收敛阶 1，误差每步减半），不需要可导，故 B 错。牛顿迭代 $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$ 在 $f(r)=0$、$f'(r)\\ne0$、$f$ 二阶连续可导时，展开得 $e_{n+1}=\\frac{f''(r)}{2f'(r)}e_n^2+O(e_n^3)$，这是局部二阶收敛：只有初值足够接近单根时才成立；$f'(r)=0$ 或初值远离时可能发散、循环或跳到别的根，故 C 错。若 $r$ 是 $m$ 重根（$f=(x-r)^mg$，$g(r)\\ne0$），则 $e_{n+1}\\approx\\frac{m-1}{m}e_n$，仅有线性收敛（$m=2$ 时误差约每步减半），必须用重根修正，故 D 错。"
+  },
+  {
+    "id": "physics/computational-physics/root-eigenvalue#2",
+    "node": "physics/computational-physics/root-eigenvalue",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用牛顿法求 $\\sqrt2$（即解 $f(x)=x^2-2=0$），取 $x_0=1$。写出迭代公式，计算 $x_1,x_2,x_3$（用分数或小数），并说明误差如何变化。",
+    "options": [],
+    "answer": "$x_{n+1}=\\frac12\\left(x_n+\\frac{2}{x_n}\\right)$；$x_1=\\frac32=1.5$，$x_2=\\frac{17}{12}\\approx1.416\\,667$，$x_3=\\frac{577}{408}\\approx1.414\\,215\\,686$。误差 $e_n=x_n-\\sqrt2$ 约为 $0.0858,\\ 2.45\\times10^{-3},\\ 2.12\\times10^{-6}$，近似满足 $e_{n+1}\\approx\\frac{1}{2\\sqrt2}e_n^2$，呈二次收敛。",
+    "hint": "$x_{n+1}=x_n-\\frac{x_n^2-2}{2x_n}$，化简后是“算术平均与 $2/x_n$ 的平均”。",
+    "explanation": "牛顿迭代为 $x_{n+1}=x_n-\\frac{x_n^2-2}{2x_n}=\\frac12\\left(x_n+\\frac{2}{x_n}\\right)$。从 $x_0=1$ 出发：$x_1=\\frac12(1+2)=\\frac32$；$x_2=\\frac12\\left(\\frac32+\\frac43\\right)=\\frac{17}{12}\\approx1.4166667$；$x_3=\\frac12\\left(\\frac{17}{12}+\\frac{24}{17}\\right)=\\frac{577}{408}\\approx1.4142156863$。$\\sqrt2\\approx1.4142135624$，误差依次为 $e_0\\approx-0.4142$、$e_1\\approx0.08579$、$e_2\\approx2.453\\times10^{-3}$、$e_3\\approx2.12\\times10^{-6}$。因为 $f''(2^{-1/2})/(2f'(2^{-1/2}))=\\frac{1}{2\\sqrt2}\\approx0.3536$，所以 $e_{n+1}\\approx0.3536e_n^2$，有效数字位数大约每一步翻倍。这正是牛顿法在单根且 $f'(r)\\ne0$ 时局部二阶收敛的体现。"
+  },
+  {
+    "id": "physics/computational-physics/root-eigenvalue#3",
+    "node": "physics/computational-physics/root-eigenvalue",
+    "difficulty": 4,
+    "type": "short",
+    "question": "对重根，牛顿法为何退化为线性收敛？设 $r$ 是 $f(x)=0$ 的 $m$ 重根（$m\\ge2$，$f=(x-r)^mg(x)$，$g(r)\\ne0$），推导牛顿法误差递推的主要项，并给出至少两种恢复快速收敛的修正方法。",
+    "options": [],
+    "answer": "由 $f'/f=\\frac{m}{x-r}+\\frac{g'}{g}$ 得 $e_{n+1}=e_n-\\frac{f}{f'}\\approx e_n-\\frac{e_n}{m}=\\frac{m-1}{m}e_n$，故仅线性收敛，因子 $(m-1)/m$。修正：若 $m$ 已知，用 $x_{n+1}=x_n-mf(x_n)/f'(x_n)$；或对 $F(x)=f(x)/f'(x)$ 用牛顿法（$r$ 此时是 $F$ 的单零点），得 $x_{n+1}=x_n-\\frac{f(x_n)f'(x_n)}{f'(x_n)^2-f(x_n)f''(x_n)}$，恢复二阶收敛。",
+    "hint": "在根附近把 $f(x)$ 展成 $(x-r)^m$ 乘一个系数：$f$ 的一次项、常数项都为零，因此 $f/f'\\sim (x-r)/m$，不是 $O((x-r)^2)$。",
+    "explanation": "记 $e_n=x_n-r$。在 $r$ 附近，$f=(x-r)^mg(x)$，$f'=(x-r)^{m-1}[mg(x)+(x-r)g'(x)]$，所以 $\\frac{f(x)}{f'(x)}=\\frac{(x-r)g(x)}{mg(x)+(x-r)g'(x)}=\\frac{e}{m}+O(e^2)$。代入牛顿迭代 $e_{n+1}=e_n-\\frac{f(x_n)}{f'(x_n)}$ 得 $e_{n+1}=\\left(1-\\frac1m\\right)e_n+O(e_n^2)=\\frac{m-1}{m}e_n+O(e_n^2)$。$m=2$ 时因子 $1/2$，$m=3$ 时因子 $2/3$，都小于 1 但非零，所以只是线性收敛：有效数字每步大致增加一个常数位，而不是翻倍。修正方法一：若已知重数 $m$，把步长乘以 $m$，$x_{n+1}=x_n-m\\frac{f(x_n)}{f'(x_n)}$，代入可得 $e_{n+1}=O(e_n^2)$。修正方法二：对 $F(x)=f(x)/f'(x)$ 用牛顿法，因为 $F\\sim e/m$ 是单零点；算出 $F'=(f'^2-ff'')/f'^2$，故 $x_{n+1}=x_n-\\frac{F}{F'}=x_n-\\frac{f(x_n)f'(x_n)}{f'(x_n)^2-f(x_n)f''(x_n)}$，这就是 Halley 型迭代的一个形式。两点都必须注意除数：第一种需 $f'\\ne0$；第二种需分母不为零（在根附近 $f'^2-ff''\\approx m g^2 (x-r)^{2m-2}\\neq0$）。"
+  },
+  {
+    "id": "physics/computational-physics/root-eigenvalue#4",
+    "node": "physics/computational-physics/root-eigenvalue",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $A=\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}$。求 $A$ 的本征值；从 $x_0=(1,0)^T$ 出发作幂法迭代，问收敛因子是多少？写出一步后的归一化向量与 Rayleigh 商（并给出初始的 Rayleigh 商作比较）。",
+    "options": [],
+    "answer": "本征值 $\\lambda_1=3$（本征向量 $(1,1)^T$）、$\\lambda_2=1$（本征向量 $(1,-1)^T$）。幂法收敛因子 $|\\lambda_2/\\lambda_1|=1/3$。$x_0=(1,0)^T$ 的 Rayleigh 商 $R(x_0)=x_0^TAx_0=2$。迭代并归一化：$Ax_0=(2,1)^T$，$\\hat x_1=(2,1)^T/\\sqrt5$，$R(\\hat x_1)=\\frac{(2,1)A(2,1)^T}{5}=\\frac{14}{5}=2.8$。",
+    "hint": "$A$ 的特征多项式 $\\lambda^2-4\\lambda+3=0$。Rayleigh 商 $R(x)=\\frac{x^TAx}{x^Tx}$；幂法一步把 $x_0$ 变成 $Ax_0$，再除以它的长度。",
+    "explanation": "$\\det(A-\\lambda I)=(2-\\lambda)^2-1=\\lambda^2-4\\lambda+3=(\\lambda-3)(\\lambda-1)$，所以 $\\lambda_1=3$、$\\lambda_2=1$。对称矩阵 $A=2I+\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，对应本征向量 $(1,1)^T$、$(1,-1)^T$，二者正交。把 $x_0=(1,0)^T=\\frac12(1,1)^T+\\frac12(1,-1)^T$ 展开，则 $A^kx_0=\\frac12 3^k(1,1)^T+\\frac12 1^k(1,-1)^T$，第一项相对第二项的比值为 $(1/3)^k$，所以幂法按 $|\\lambda_2/\\lambda_1|=1/3$ 的因子线性收敛到最大本征值对应的方向。$Ax_0=(2,1)^T$，归一化得 $\\hat x_1=(2,1)^T/\\sqrt5$。$R(x_0)=x_0^TAx_0=2$；$R(\\hat x_1)=\\frac{\\hat x_1^TA\\hat x_1}{\\hat x_1^T\\hat x_1}$。直接算：$A(2,1)^T=(5,4)^T$，所以 $R(\\hat x_1)=\\frac{(2,1)\\cdot(5,4)}{5}=\\frac{14}{5}=2.8$，比初始更接近 $3$。由对称矩阵的 Rayleigh 商误差为 $O(\\theta^2)$（$\\theta$ 为与主特征向量夹角），比向量本身的线性收敛更快。"
+  },
+  {
+    "id": "physics/computational-physics/root-eigenvalue#5",
+    "node": "physics/computational-physics/root-eigenvalue",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $A$ 为 $n\\times n$ Hermitian 矩阵，$E$ 为 Hermitian 扰动矩阵。说明（可只证较弱形式）Hermitian 矩阵本征值在 Hermitian 扰动下是 Lipschitz 稳定的：按升序排列后 $|\\lambda_i(A+E)-\\lambda_i(A)|\\le\\|E\\|_2$。再与亏损矩阵 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ 对比：取 $E=\\varepsilon\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，求 $A+E$ 的本征值并说明为何 Hermitian 情形的线性扰动界对这种非正规矩阵不再成立。",
+    "options": [],
+    "answer": "Hermitian 情形：用谱分解与 Courant–Fischer（或 Rayleigh 商）可得 Weyl 不等式 $\\lambda_i(A)+\\lambda_{\\min}(E)\\le\\lambda_i(A+E)\\le\\lambda_i(A)+\\lambda_{\\max}(E)$，而 $\\lambda_{\\max}(E)=-\\lambda_{\\min}(E)=\\|E\\|_2$，于是 $|\\lambda_i(A+E)-\\lambda_i(A)|\\le\\|E\\|_2$。非正规例：$A+E=\\begin{pmatrix}0&1+\\varepsilon\\\\\\varepsilon&0\\end{pmatrix}$，本征值满足 $\\lambda^2=\\varepsilon(1+\\varepsilon)$，即 $\\lambda_\\pm=\\pm\\sqrt{\\varepsilon(1+\\varepsilon)}\\sim\\pm\\sqrt\\varepsilon$，扰动为 $O(\\sqrt\\varepsilon)$ 而非 $O(\\varepsilon)$。",
+    "hint": "Hermitian 矩阵可酉对角化，本征向量正交；其 Rayleigh 商是本征值的加权平均。对 $2\\times2$ 的 $A+E$ 直接写特征方程。",
+    "explanation": "先证 Hermitian 情形。$A$ 的特征值为实数 $\\lambda_1\\le\\cdots\\le\\lambda_n$。由 Courant–Fischer 极小极大原理，对任意 Hermitian $H$ 有谱单调性：若 $H_1\\le H_2$（即 $H_1-H_2$ 半负定），则 $\\lambda_i(H_1)\\le\\lambda_i(H_2)$。令 $H_1=A+\\lambda_{\\min}(E)I$，$H_2=A+E$，$H_3=A+\\lambda_{\\max}(E)I$，利用 $\\lambda_{\\min}(E)I\\le E\\le\\lambda_{\\max}(E)I$ 及单调性得 $\\lambda_i(A)+\\lambda_{\\min}(E)\\le\\lambda_i(A+E)\\le\\lambda_i(A)+\\lambda_{\\max}(E)$。又 Hermitian 的谱范数 $\\|E\\|_2=\\max(|\\lambda_{\\min}(E)|,|\\lambda_{\\max}(E)|)$，故 $|\\lambda_i(A+E)-\\lambda_i(A)|\\le\\|E\\|_2$。这也可由 Rayleigh 商直观理解：Hermitian 矩阵的本征向量互相正交，各特征值的条件数为 1，扰动不会因特征向量“几乎平行”而被放大。反例：$A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ 特征值 $0$（代数重数 2，但只有一个本征向量，是亏损矩阵；$\\|A\\|_2=1$，$A$ 非正规）。取 Hermitian 的 $E=\\varepsilon\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$，$\\|E\\|_2=\\varepsilon$。$A+E=\\begin{pmatrix}0&1+\\varepsilon\\\\\\varepsilon&0\\end{pmatrix}$，特征方程 $\\lambda^2-\\varepsilon(1+\\varepsilon)=0$，所以本征值为 $\\pm\\sqrt{\\varepsilon(1+\\varepsilon)}=\\pm\\sqrt\\varepsilon+O(\\varepsilon^{3/2})$。当 $\\varepsilon\\to0^+$ 时扰动本征值是 $O(\\sqrt\\varepsilon)$，大于 $O(\\varepsilon)$；这说明非正规矩阵本征值对扰动可能非常敏感（本征向量基条件数大，亏损点附近甚至按 $\\varepsilon^{1/m}$ 变化）。Hermitian 矩阵没有这种病态：$E$ 为 Hermitian 时只要 $\\|E\\|_2$ 小，本征值就一致地只移动同样小。"
+  },
+  {
+    "id": "physics/computational-physics/ode-pde-numerical#1",
+    "node": "physics/computational-physics/ode-pde-numerical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对初值问题 $y'=f(t,y)$ 使用显式 Euler 法 $y_{n+1}=y_n+hf(t_n,y_n)$。下列说法正确的是：",
+    "options": [
+      "A. 单步局部截断误差为 $O(h^2)$，$T/h$ 步累积后全局误差为 $O(h)$；稳定性要求 $h$ 足够小（如测试方程下 $|1+h\\lambda|\\le1$），否则可能发散",
+      "B. 局部误差为 $O(h)$，全局误差为 $O(h^2)$",
+      "C. 局部误差与全局误差都是 $O(h^2)$",
+      "D. 方法无条件稳定，步长只受精度限制"
+    ],
+    "answer": "A",
+    "hint": "把精确解 $y(t_{n+1})$ 在 $t_n$ 处作 Taylor 展开并与 $y_n+hf$ 比较，得到单步局部误差的阶；再数一数共有多少步。",
+    "explanation": "精确解 $y(t_{n+1})=y(t_n)+hy'(t_n)+\\frac{h^2}{2}y''(\\xi)=y(t_n)+hf(t_n,y(t_n))+O(h^2)$，所以每一步的局部截断误差是 $O(h^2)$。若每步误差近似累积，共 $N=T/h$ 步，全局误差为 $N\\cdot O(h^2)=O(h)$（严格地在 $f$ 对 $y$ Lipschitz、局部误差可控且格式稳定时用离散 Gronwall 引理）。线性测试方程 $y'=\\lambda y$（$\\lambda$ 为复常数）给出 $y_n=(1+h\\lambda)^ny_0$，稳定要求 $|1+h\\lambda|\\le1$；对 $\\operatorname{Re}\\lambda<0$，须 $h\\le-2\\operatorname{Re}\\lambda/|\\lambda|^2$ 量级，因此显式 Euler 不是无条件稳定的，步长同时受稳定性和精度限制。所以 A 对，B、C、D 错。"
+  },
+  {
+    "id": "physics/computational-physics/ode-pde-numerical#2",
+    "node": "physics/computational-physics/ode-pde-numerical",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一维热方程 $u_t=\\alpha u_{xx}$ 用显式 FTCS 格式 $u_j^{n+1}=u_j^n+r\\left(u_{j+1}^n-2u_j^n+u_{j-1}^n\\right)$，其中 $r=\\alpha\\Delta t/(\\Delta x)^2$。由 von Neumann 分析求稳定性条件。若 $\\alpha=10^{-4}\\,\\mathrm{m^2/s}$、$\\Delta x=1\\,\\mathrm{mm}$，求最大允许的 $\\Delta t$。",
+    "options": [],
+    "answer": "稳定性条件为 $r\\le\\frac12$，即 $\\Delta t\\le\\frac{(\\Delta x)^2}{2\\alpha}$。代入 $\\Delta x=10^{-3}\\,\\mathrm m$：$\\Delta t\\le\\frac{10^{-6}}{2\\times10^{-4}}=5\\times10^{-3}\\,\\mathrm s$。",
+    "hint": "代 $u_j^n=g^n e^{ikj\\Delta x}$ 入格式（或直接用离散 Fourier 模），得到放大因子 $g=1-2r+2r\\cos(k\\Delta x)$；要求所有 $k$ 都有 $|g|\\le1$。",
+    "explanation": "取 Fourier 模 $u_j^n=\\hat u^n e^{ikj\\Delta x}$，代入得 $\\hat u^{n+1}=g(k)\\hat u^n$，$g(k)=1+r(e^{ik\\Delta x}-2+e^{-ik\\Delta x})=1-2r+2r\\cos(k\\Delta x)=1-4r\\sin^2\\frac{k\\Delta x}{2}$。$g$ 为实数且随 $\\sin^2$ 从 $1$ 降到 $1-4r$。稳定要求对一切 $k$ 有 $|g|\\le1$：上界 $g\\le1$ 自动满足；下界需 $1-4r\\ge-1$，即 $r\\le\\frac12$。对 $\\alpha=10^{-4}\\,\\mathrm{m^2/s}$、$\\Delta x=10^{-3}\\,\\mathrm m$，$\\Delta t\\le\\frac{(\\Delta x)^2}{2\\alpha}=\\frac{10^{-6}}{2\\times10^{-4}}=5\\times10^{-3}\\,\\mathrm s$。取到边界 $r=1/2$ 时高频模的 $g=-1$，虽不增长但会振荡（弱不稳定）；实际计算通常取更小的 $\\Delta t$ 以同时满足精度要求。"
+  },
+  {
+    "id": "physics/computational-physics/ode-pde-numerical#3",
+    "node": "physics/computational-physics/ode-pde-numerical",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "什么是刚性（stiffness）？以 $y'=-1000(y-\\cos t)-\\sin t$，$y(0)=1$ 为例（精确解为 $y=\\cos t$），说明显式 Euler 与隐式 Euler 各受什么限制。",
+    "options": [],
+    "answer": "刚性指线性化系统（Jacobian $\\partial f/\\partial y$）的本征值实部为负且模长相差很大：快模要求显式方法取 $\\Delta t\\lesssim C/|\\lambda_{\\max}|$ 才能稳定，而解的慢变部分只需 $\\Delta t\\sim1/|\\lambda_{\\min}|$ 即可分辨精度。本例 $f_y=-1000$：显式 Euler 需 $|1-1000\\Delta t|\\le1$，即 $\\Delta t\\le0.002$；隐式 Euler 的放大因子为 $1/(1+1000\\Delta t)$，对所有 $\\Delta t>0$ 稳定（A-稳定），步长只受精度限制（如 $\\Delta t$ 要小到能分辨 $\\cos t$）。",
+    "hint": "把方程写成 $y'=f(t,y)$，求出 $f_y$（沿解及邻近点的 Jacobian）；显式 Euler 的放大因子是 $1+hf_y$，隐式 Euler 的是 $1/(1-hf_y)$。",
+    "explanation": "刚性是微分方程数值解中的概念：若系统 $y'=f(t,y)$ 的 Jacobian 本征值 $\\lambda_i$ 的实部为负，且最大与最小非零模的模长相差很大（$|\\lambda_{\\max}|\\gg|\\lambda_{\\min}|$，具有快弛豫模与慢变模，时间尺度差很多），则称刚性的。此时稳定性的限制取决于最大的 $|\\lambda_i|$，而精度只要求跟踪最慢的时间尺度，这就使显式方法在并不需要那么小的 $\\Delta t$ 时被迫取小步长，效率很低。对给定方程 $f=-1000(y-\\cos t)-\\sin t$，$f_y=-1000$；精确解 $y=\\cos t$ 是慢变的（在 $t$ 上 O(1) 尺度），但齐次解 $e^{-1000t}$ 是快模。显式 Euler：$y_{n+1}=y_n+h f\\approx(1-1000h)y_n+\\cdots$，扰动放大因子 $1-1000h$，稳定要求 $|1-1000h|\\le1$，即 $h\\le0.002$。隐式 Euler：$y_{n+1}=y_n+hf(t_{n+1},y_{n+1})$，扰动因子为 $\\frac{1}{1+1000h}$，对任意 $h>0$ 其模小于 1，故无条件稳定（A-稳定）。但隐式步长也不能任意大：要准确跟随 $\\cos t$，还须 $h$ 小到分辨率足够，且误差常数随 $h$ 增大；隐式 Euler 只有一阶精度，所以“稳定”不等于“准确”。此外，不是所有隐式方法都 A-稳定（如 Crank–Nicolson 并非 L-稳定，刚性快模可能以 $\\pm1$ 振荡衰减很慢）；隐式方法每步还要解非线性方程，代价较大。综上：刚性问题的显式方法受 $|\\lambda_{\\max}|$ 的稳定限制，隐式 A-稳定方法解除了这一限制，但步长仍需满足精度，且每个隐式步的计算成本更高。"
+  },
+  {
+    "id": "physics/computational-physics/ode-pde-numerical#4",
+    "node": "physics/computational-physics/ode-pde-numerical",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用中心差分求解 $-u''=1$，$0<x<1$，$u(0)=u(1)=0$。取均匀网格 $h=1/N$，$x_j=jh$，写出关于内点 $u_j\\approx u(x_j)$ 的三对角方程组，并求 $N=4$ 时的数值解。再写出一般 $N$ 下的解并说明它为何与精确解在节点上完全一致。",
+    "options": [],
+    "answer": "方程为 $-\\dfrac{u_{j-1}-2u_j+u_{j+1}}{h^2}=1$，即 $-\\!u_{j-1}+2u_j-\\!u_{j+1}=h^2$，$j=1,\\dots,N-1$，$u_0=u_N=0$。$N=4$、$h=1/4$ 时：$2u_1-u_2=\\frac1{16}$，$-u_1+2u_2-u_3=\\frac1{16}$，$-u_2+2u_3=\\frac1{16}$，解为 $u_1=u_3=\\frac3{32}$，$u_2=\\frac18$。一般 $u_j=\\frac{h^2}{2}j(N-j)=\\frac12x_j(1-x_j)$，恰等于精确解 $u=\\frac12x(1-x)$ 的节点值。",
+    "hint": "精确解是二次函数；先算精确解，然后看中心差分对二次函数的误差是否为零（或者把 $u_j=\\frac12x_j(1-x_j)$ 代入三对角方程验证）。",
+    "explanation": "精确解：积分两次 $u''=-1$，$u=-\\frac{x^2}{2}+Ax+B$；$u(0)=0$ 给 $B=0$，$u(1)=0$ 给 $A=\\frac12$，故 $u(x)=\\frac{x(1-x)}{2}$。差分：$u''(x_j)\\approx\\frac{u_{j-1}-2u_j+u_{j+1}}{h^2}$，代入方程并在两边乘 $h^2$ 得 $-\\!u_{j-1}+2u_j-\\!u_{j+1}=h^2$（$j=1,\\dots,N-1$），边值 $u_0=u_N=0$。系数矩阵是 $(N-1)\\times(N-1)$ 三对角矩阵，对角元 $2$，次对角元 $-1$，严格对角占优的三对角矩阵可稳定地用 Thomas 算法求解。$N=4$ 时 $h=\\frac14$，$h^2=\\frac1{16}$，三个方程：$2u_1-u_2=\\frac1{16}$，$-u_1+2u_2-u_3=\\frac1{16}$，$-u_2+2u_3=\\frac1{16}$。由对称性 $u_1=u_3$，第一式给 $u_2=2u_1-\\frac1{16}$，代入第二式：$-u_1+2(2u_1-\\frac1{16})-u_1=\\frac1{16}$，即 $2u_1-\\frac18=\\frac1{16}$，$2u_1=\\frac3{16}$，$u_1=\\frac3{32}$，$u_2=\\frac{3}{16}-\\frac1{16}=\\frac18$，$u_3=\\frac3{32}$。一般情形：令 $u_j=\\frac{h^2}{2}j(N-j)=\\frac12x_j(1-x_j)$，则 $2u_j-u_{j-1}-u_{j+1}=\\frac{h^2}{2}\\left[2j(N-j)-(j-1)(N-j+1)-(j+1)(N-j-1)\\right]$，括号内是 $j(N-j)$ 的二阶差分的相反数，等于 $2$，所以左边为 $h^2$，边界 $u_0=u_N=0$ 也满足。由三对角方程组的唯一可解性，这就是差分解。它与精确解在节点上完全相同，是因为中心差分对不超过二次的多项式是精确的（截断误差含 $u^{(4)}h^4$ 项，而 $u^{(4)}=0$）；这不是一般现象，对 $e^x$ 或 $\\sin$ 等非二次函数节点解会与精确解有 $O(h^2)$ 的误差。"
+  },
+  {
+    "id": "physics/computational-physics/ode-pde-numerical#5",
+    "node": "physics/computational-physics/ode-pde-numerical",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出 Lax 等价定理（Lax–Richtmyer）的内容：对适定的线性初值问题和相容的有限差分格式，它断言什么？为什么仅相容不足以保证收敛？请用 FTCS 格式解热方程在 $r>1/2$ 时的情况说明。",
+    "options": [],
+    "answer": "定理：对适定的线性初值问题，相容的有限差分格式收敛当且仅当它是稳定的（稳定指传播算子的幂在 $0\\le n\\Delta t\\le T$ 上一致有界，常数与网格大小无关）；等价地，相容 + 稳定 $\\Rightarrow$ 收敛，收敛 $\\Rightarrow$ 稳定。相容只给出局部截断误差 $\\tau=o(1)$，若不稳定，$N=T/\\Delta t$ 步后误差可被放大到无界。FTCS 解热方程：$r=\\alpha\\Delta t/(\\Delta x)^2>1/2$ 时存在 Fourier 模增益 $|g|>1$，局部截断误差 $O(\\Delta t^2+\\Delta x^2)$ 仍趋于零，但误差按 $|g|^N$ 增长，数值解发散，故相容而不收敛。",
+    "hint": "稳定性的含义是“所有 Fourier 模/扰动在固定时间区间内一致有界”，而不是每一步的局部误差小；再看 FTCS 的放大因子 $g=1-4r\\sin^2\\frac{k\\Delta x}{2}$ 何时越出 $[-1,1]$。",
+    "explanation": "Lax–Richtmyer 等价定理：设线性初值问题适定，差分格式与它相容，则格式在网格比 $\\Delta t/\\Delta x$ 受某种约束的族内收敛（对固定 $T$，$\\max_n\\|u^n-u(t_n)\\|\\to0$）的充要条件是格式稳定。稳定性常表述为：对某个 $C$ 和 $\\tau_0$，对一切满足 $n\\Delta t\\le T$ 的 $n$、$\\Delta t$ 有 $\\|B(\\Delta t)^n\\|\\le C$（$B$ 是单步传播算子）；对常系数格式用 von Neumann 条件 $|g(k)|\\le1$ 检验，但变系数情形需要能量方法等更强的稳定性证明。为什么相容不够：相容只保证 $\\|B(\\Delta t)u_{\\text{exact}}(t_n)-u_{\\text{exact}}(t_{n+1})\\|\\le C\\Delta t^{p+1}$（单步局部误差小），但总误差还乘以传播算子幂。若谱半径大于 1，局部误差会随步数指数增长；$N\\sim T/\\Delta t$ 趋于无穷时，$C\\Delta t^{p+1}\\sum_{k=0}^{N-1}|g|^k$ 可发散。FTCS 格式：$u_j^{n+1}=u_j^n+r(u_{j+1}^n-2u_j^n+u_{j-1}^n)$，$g=1-4r\\sin^2\\frac{k\\Delta x}{2}$。截断误差 $O(\\Delta t+\\Delta x^2)$ 或 $O(\\Delta t^2+\\Delta x^2)$（取决于时间离散化写法），始终随网格细化趋于零；但当 $r>1/2$ 时，对 $k\\Delta x=\\pi$ 的模 $g=1-4r<-1$，任何初值中的该频率分量都被交替放大，$N$ 步后按 $|g|^N$ 增长，因此相容而发散。注意定理适用于线性适定问题；非线性问题需其他稳定性/收敛性理论（如能量法、补偿法）。"
+  },
+  {
+    "id": "physics/computational-physics/monte-carlo#1",
+    "node": "physics/computational-physics/monte-carlo",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "估计积分 $I=\\int_0^1g(x)\\,dx$（$g\\in L^2[0,1]$，$\\sigma^2=\\operatorname{Var}(g(U))<\\infty$，$U\\sim\\mathrm{Unif}[0,1]$），用 $N$ 个独立样本的样本均值 $\\hat I_N=\\frac1N\\sum_{i=1}^Ng(U_i)$。下列说法正确的是：",
+    "options": [
+      "A. 均方根误差为 $\\sigma/\\sqrt N$，阶与维数无关；把误差缩小为原来的 $1/10$ 约需 $100$ 倍的样本数",
+      "B. 误差为 $O(1/N)$，所以总比梯形公式快",
+      "C. 误差为 $\\sigma/\\sqrt N$，但 $\\sigma$ 会随 $N$ 增大而减小",
+      "D. 样本均值有偏，需要偏差修正"
+    ],
+    "answer": "A",
+    "hint": "先求 $\\operatorname{Var}(\\hat I_N)$；中心极限定理说明 $\\hat I_N$ 的分布以什么速度集中在 $I$ 附近。",
+    "explanation": "$\\hat I_N$ 无偏：$\\mathbb E\\hat I_N=\\mathbb E\\,g(U)=I$。独立同分布给出 $\\operatorname{Var}(\\hat I_N)=\\sigma^2/N$，所以标准误（均方根误差）为 $\\sigma/\\sqrt N$，由 Chebyshev/大数律以概率收敛，由中心极限定理 $\\sqrt N(\\hat I_N-I)\\Rightarrow N(0,\\sigma^2)$。阶 $N^{-1/2}$ 与积分维数无关（这是 Monte Carlo 相对网格求积的主要优势；后者的误差阶随维数变差），但 $\\sigma$ 只由 $g$ 决定，不随 $N$ 变化，故 C 错。要使误差为原来的 $1/10$，需 $\\sqrt N$ 变为 $10$ 倍，即 $N$ 变为 $100$ 倍。一般情形误差不是 $O(1/N)$（B 错；对低维光滑函数确定性求积可能达到更高阶，但不能说“总比梯形公式快”）。样本均值无偏，D 错。"
+  },
+  {
+    "id": "physics/computational-physics/monte-carlo#2",
+    "node": "physics/computational-physics/monte-carlo",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "（a）设 $U\\sim\\mathrm{Unif}[0,1]$，说明如何由 $U$ 生成参数为 $\\lambda>0$ 的指数分布随机变量。若取 $X=-\\ln(1-U)/\\lambda$，$U=0.2$、$\\lambda=0.5$ 时 $X$ 是多少？用 $-\\ln U/\\lambda$ 生成的是否同分布？（b）用投点法估计 $\\pi$：在 $[0,1]^2$ 中独立均匀取 $N$ 点，数出落入四分之一单位圆内的点数 $K$，用 $\\hat\\pi=4K/N$。求 $\\hat\\pi$ 的标准误与 $N=10^6$ 时的数值，并说明误差随 $N$ 的阶。",
+    "options": [],
+    "answer": "（a）令 $U=F(X)=1-e^{-\\lambda X}$，反解 $X=-\\ln(1-U)/\\lambda$；或由 $1-U$ 仍为 $\\mathrm{Unif}[0,1]$，用 $-\\ln U/\\lambda$ 也可。$U=0.2,\\lambda=0.5$：$X=-\\ln0.8/0.5\\approx0.4463$。（b）$K\\sim\\mathrm{Bin}(N,\\pi/4)$，$\\operatorname{Var}(\\hat\\pi)=\\frac{16p(1-p)}N=\\frac{4\\pi-\\pi^2}{N}\\approx\\frac{2.6968}{N}$，故 $\\mathrm{SE}(\\hat\\pi)=\\sqrt{\\frac{4\\pi-\\pi^2}{N}}\\approx\\frac{1.642}{\\sqrt N}$；$N=10^6$ 时 $\\approx1.64\\times10^{-3}$。误差阶为 $N^{-1/2}$。",
+    "hint": "（a）指数分布的分布函数是 $F(x)=1-e^{-\\lambda x}$；若 $U=F(X)$ 则 $U$ 均匀，反解即得。（b）先算 $p=P(X^2+Y^2\\le1)$，注意 $K$ 是二项分布；再算 $4K/N$ 的方差。",
+    "explanation": "（a）对 $X\\sim\\mathrm{Exp}(\\lambda)$，$F_X(x)=1-e^{-\\lambda x}$（$x\\ge0$）。若 $U\\sim\\mathrm{Unif}[0,1]$，则 $F_X^{-1}(U)=-\\frac{1}{\\lambda}\\ln(1-U)$ 服从 $\\mathrm{Exp}(\\lambda)$。这是逆分布函数变换法。$U=0.2,\\lambda=0.5$：$X=-\\frac{1}{0.5}\\ln0.8=-2\\times(-0.22314355)\\approx0.4462871$。因为 $1-U$ 与 $U$ 同分布，$-\\frac1\\lambda\\ln U$ 也服从 $\\mathrm{Exp}(\\lambda)$，它对同一个 $U=0.2$ 给出 $-\\ln0.2/0.5=3.2189$，只是与前者不是同一个样本值，但分布相同。这提醒：抽样公式中的均匀变量本身怎么缩放/取补不影响分布，只要不改变其均匀性。（b）在单位正方形内，四分之一单位圆面积为 $\\pi/4$，所以 $K\\sim\\mathrm{Bin}(N,p)$，$p=\\pi/4$。$\\hat\\pi=4K/N$ 是 $4p=\\pi$ 的无偏估计，$\\operatorname{Var}(\\hat\\pi)=16\\operatorname{Var}(K/N)=\\frac{16p(1-p)}{N}=\\frac{16\\cdot\\frac\\pi4(1-\\frac\\pi4)}{N}=\\frac{4\\pi-\\pi^2}{N}\\approx\\frac{2.6968}{N}$。标准误为 $\\sqrt{(4\\pi-\\pi^2)/N}\\approx1.642/\\sqrt N$；$N=10^6$ 时约 $1.642\\times10^{-3}$，约 $\\pm0.0016$ 的 $1\\sigma$ 量级。误差按 $N^{-1/2}$ 缩小，要精确一位小数（约 $5\\times10^{-3}$ 误差）需要约 $10^5$ 个样本量级，符合 Monte Carlo 的慢收敛；方差中 $\\pi$ 出现是因为 $p$ 本身与 $\\pi$ 有关，这是自引用但不影响计算：估计时用 $K/N$ 代替 $p$ 即可得到标准误的样本估计。"
+  },
+  {
+    "id": "physics/computational-physics/monte-carlo#3",
+    "node": "physics/computational-physics/monte-carlo",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "（控制变量法）要估计 $\\mu=\\mathbb E[g(X)]$，另有一个均值已知的函数 $h(X)$（$\\mathbb E[h(X)]=\\mu_h$ 已知）。用\n$$\\hat\\mu_c=\\frac1N\\sum_{i=1}^N\\left[g(X_i)-c\\left(h(X_i)-\\mu_h\\right)\\right].$$\n证明它对任意常数 $c$ 无偏，求使方差最小的 $c^*$，并求最小方差。若 $\\operatorname{Var}(g)=4$、$\\operatorname{Var}(h)=1$、$\\operatorname{Cov}(g,h)=1.5$，求 $c^*$、最小方差及相对于普通样本均值的方差缩减比例。",
+    "options": [],
+    "answer": "无偏性：$\\mathbb E\\hat\\mu_c=\\mu-c(\\mu_h-\\mu_h)=\\mu$。方差：$\\operatorname{Var}(\\hat\\mu_c)=\\frac1N\\left[\\operatorname{Var}(g)+c^2\\operatorname{Var}(h)-2c\\operatorname{Cov}(g,h)\\right]$，它是 $c$ 的二次函数，最小值点为 $c^*=\\frac{\\operatorname{Cov}(g,h)}{\\operatorname{Var}(h)}$。最小方差 $=\\frac1N\\left[\\operatorname{Var}(g)-\\frac{\\operatorname{Cov}(g,h)^2}{\\operatorname{Var}(h)}\\right]=\\frac{\\operatorname{Var}(g)(1-\\rho^2)}N$。代入数值：$c^*=1.5$，最小方差 $=\\frac{4-2.25}{N}=\\frac{1.75}{N}$，普通样本均值方差 $4/N$，为原来的 $7/16=43.75\\%$，缩减 $31.25\\%$。",
+    "hint": "先求 $\\hat\\mu_c$ 的期望；再写出 $\\operatorname{Var}(g-c(h-\\mu_h))$，把它看成 $c$ 的二次式配方（或求导）；数值代入时注意 $c$ 的最优值是协方差除以控制变量的方差。",
+    "explanation": "无偏性：$\\mathbb E\\hat\\mu_c=\\mathbb E[g(X)]-c(\\mathbb E[h(X)]-\\mu_h)=\\mu$，与 $c$ 无关，所以任何常数 $c$ 都不引入偏差；$c$ 是利用已知均值信息来降低方差的“杠杆”。记 $\\operatorname{Var}(g)=\\sigma_g^2$，$\\operatorname{Var}(h)=\\sigma_h^2$，$\\operatorname{Cov}(g,h)=\\sigma_{gh}$。对每一项求方差：$\\operatorname{Var}(g-c(h-\\mu_h))=\\sigma_g^2+c^2\\sigma_h^2-2c\\sigma_{gh}$。因为样本独立，$\\operatorname{Var}(\\hat\\mu_c)=\\frac1N[\\sigma_g^2+c^2\\sigma_h^2-2c\\sigma_{gh}]$。这是 $c$ 的开口向上的二次函数，求导 $2c\\sigma_h^2-2\\sigma_{gh}=0$ 得 $c^*=\\sigma_{gh}/\\sigma_h^2$（若 $\\sigma_h^2=0$ 则控制变量无效，无需优化）。配方得最小方差 $\\frac1N\\left[\\sigma_g^2-\\frac{\\sigma_{gh}^2}{\\sigma_h^2}\\right]=\\frac{\\sigma_g^2(1-\\rho^2)}N$，其中 $\\rho=\\sigma_{gh}/(\\sigma_g\\sigma_h)$。最优控制变量要求 $h$ 与 $g$ 相关，且均值已知（或可用高精度/解析方法求得，否则控制变量的均值误差会引入偏差）。代入数据：$c^*=1.5/1=1.5$，最小方差 $=\\frac1N(4-1.5^2)=\\frac1N(4-2.25)=\\frac{1.75}{N}$。相对于不用控制变量的 $\\frac{4}{N}$，方差比 $1.75/4=0.4375$，即缩减 $56.25\\%$。因为最优时 $\\operatorname{Cov}(g-c h,h)=0$，残差 $g-c^*(h-\\mu_h)$ 与 $h$ 不相关。"
+  },
+  {
+    "id": "physics/computational-physics/monte-carlo#4",
+    "node": "physics/computational-physics/monte-carlo",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "写出 Metropolis–Hastings 算法的接受概率，并从细致平衡（detailed balance）推导它。说明提议分布对称 $q(x'|x)=q(x|x')$ 时如何简化；为什么接受率过高或过低都不利于抽样（调步长的权衡）？",
+    "options": [],
+    "answer": "样本 $x$ 处提议 $x'\\sim q(\\cdot|x)$，以 $\\alpha(x\\to x')=\\min\\left\\{1,\\frac{\\pi(x')q(x|x')}{\\pi(x)q(x'|x)}\\right\\}$ 接受。对称提议时 $\\alpha=\\min\\left\\{1,\\frac{\\pi(x')}{\\pi(x)}\\right\\}$（Metropolis 选择）。它由对 $x\\ne x'$ 满足细致平衡 $\\pi(x)q(x\\to x')=\\pi(x')q(x'\\to x)$ 解出（$q$ 对称时只需 $\\pi(x)\\alpha(x\\to x')=\\pi(x')\\alpha(x'\\to x)$）。提议步长过大：$\\pi(x')/\\pi(x)$ 通常很小、几乎全拒绝，链停住，有效独立样本少；步长过小：接受率接近 1，但 $x'$ 与 $x$ 高度相关、游走慢，同样降低有效样本量。接受率过高或过低都会使 mixing 变差，需要调节提议分布。",
+    "hint": "把转移核写成 $T(x\\to x')=q(x'|x)\\alpha(x\\to x')$（$x'\\ne x$）；细致平衡要求 $\\pi(x)T(x\\to x')=\\pi(x')T(x'\\to x)$。先固定 $x,x'$ 解出 $\\alpha$ 的比值，再用 $\\min(1,\\cdot)$ 保证概率不超过 1，并补上 $x'=x$ 的拒绝项。",
+    "explanation": "Metropolis–Hastings：给定当前 $x$，从提议分布 $x'\\sim q(\\cdot|x)$ 抽样，以\n$\\alpha(x,x')=\\min\\left(1,\\frac{\\pi(x')q(x|x')}{\\pi(x)q(x'|x)}\\right)$\n接受 $x'$，否则以 $1-\\alpha$ 留在 $x$。下面由细致平衡看它的来源。令转移核 $T(x,x')=q(x'|x)\\alpha(x,x')$（$x'\\ne x$），并令 $T(x,x)=1-\\int_{x'\\ne x}q(x'|x)\\alpha(x,x')\\). 细致平衡要求 $\\pi(x)T(x,x')=\\pi(x')T(x',x)$ 对一切 $x\\ne x'$ 成立。把 $T$ 代入，需要 $\\pi(x)q(x'|x)\\alpha(x,x')=\\pi(x')q(x|x')\\alpha(x',x)$；若取 $\\alpha(x,x')=\\min\\left(1,\\frac{\\pi(x')q(x|x')}{\\pi(x)q(x'|x)}\\right)$，则不妨先设 $\\pi(x)q(x'|x)\\ge\\pi(x')q(x|x')$，于是 $\\alpha(x,x')=1$、$\\alpha(x',x)=\\frac{\\pi(x)q(x'|x)}{\\pi(x')q(x|x')}$，两边都等于 $\\pi(x)q(x'|x)$，满足；反过来情形同理。对 $x'=x$ 项自动相等。若把接受概率整体乘以一个小于 $1$ 的常数，细致平衡仍成立，但接受率降低、自相关增大；所以在满足细致平衡的前提下，取尽可能大的接受概率（上限 $1$）最优。$x'=x$ 的情形由拒绝项补足行和为 $1$，保证了 $T$ 是随机矩阵。细致平衡加上不可约性/非周期性给 π 为平稳分布，再在适当条件下遍历定理保证样本均值收敛到 $\\pi$-期望。对称提议 $q(x'|x)=q(x|x')$ 时分子分母的提议密度约去，得 Metropolis 选择 $\\alpha=\\min(1,\\pi(x')/\\pi(x))$；常见的高斯随机游走提议就是对称的。调参：提议步长 $\\sigma$ 很大时，$x'$ 常落在 $\\pi$ 很小的区域，接受率极低，链几乎不动；$\\sigma$ 太小时，接受率高但每步移动很小，自相关时间 $\\tau_{\\text{int}}$ 大，$N_{\\rm eff}=N/\\tau_{\\rm int}$ 小。最优步长使“能接受的提议”与“移动距离”取得平衡；高维随机游走 Metropolis 的最优平均接受率通常随维数 $d$ 按 $d^{-1}$ 量级下降（如著名结果约 $0.234$），实际中通过方案调整自适应等手段调步长。接受率本身不是目的，目标是有效样本量和混合速度。"
+  },
+  {
+    "id": "physics/computational-physics/monte-carlo#5",
+    "node": "physics/computational-physics/monte-carlo",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "MCMC 链的样本均值 $\\bar g=\\frac1N\\sum_{t=1}^Ng(X_t)$，总体方差 $\\operatorname{Var}(g(X))=\\sigma^2$，样本自相关函数 $\\rho_k=\\operatorname{Corr}(g(X_t),g(X_{t+k}))$。写出 $\\operatorname{Var}(\\bar g)$ 的渐近公式、积分自相关时间 $\\tau_{\\rm int}$ 和有效样本数 $N_{\\rm eff}$。若 $\\rho_k=0.8^k$（$k\\ge1$）且 $N=10^4$，求 $\\tau_{\\rm int}$、$N_{\\rm eff}$ 及 $\\bar g$ 的标准误（用 $\\sigma$ 表示）。",
+    "options": [],
+    "answer": "渐近地 $\\operatorname{Var}(\\bar g)\\approx\\frac{\\sigma^2}{N}\\left(1+2\\sum_{k=1}^\\infty\\rho_k\\right)=\\frac{\\sigma^2\\tau_{\\rm int}}{N}$，其中 $\\tau_{\\rm int}=1+2\\sum_{k\\ge1}\\rho_k$，$N_{\\rm eff}=N/\\tau_{\\rm int}$，标准误 $\\approx\\sigma/\\sqrt{N_{\\rm eff}}$。$\\rho_k=0.8^k$ 时级数和为 $\\frac{0.8}{1-0.8}=4$，故 $\\tau_{\\rm int}=1+2\\times4=9$，$N_{\\rm eff}=10^4/9\\approx1.11\\times10^3$，$\\mathrm{SE}\\approx\\sigma/\\sqrt{1111}\\approx0.03\\sigma$（精确：$\\sqrt{9/10^4}\\,\\sigma=0.03\\sigma$）。",
+    "hint": "把 $\\bar g$ 的方差写成双重和 $\\frac1{N^2}\\sum_{t,s}\\operatorname{Cov}(g_t,g_s)$，按滞后 $k=|t-s|$ 分组；自相关为正时同向波动叠加，方差大于独立样本情形，故有效样本数小于 $N$。",
+    "explanation": "将 $\\operatorname{Var}(\\bar g)=\\frac1{N^2}\\sum_{t=1}^N\\sum_{s=1}^N\\operatorname{Cov}(g(X_t),g(X_s))$ 按 $k=|t-s|$ 分组：共有 $N-k$ 对相距 $k$ 的样本（$k<N$），故 $\\operatorname{Var}(\\bar g)=\\frac1{N^2}\\left[N\\sigma^2+2\\sum_{k=1}^{N-1}(N-k)\\sigma^2\\rho_k\\right]=\\frac{\\sigma^2}{N}\\left[1+2\\sum_{k=1}^{N-1}\\left(1-\\frac kN\\right)\\rho_k\\right]$。当混合足够快、$\\sum|\\rho_k|<\\infty$ 且 $N$ 大时，忽略 $1-k/N$ 与尾部，得 $\\operatorname{Var}(\\bar g)\\approx\\frac{\\sigma^2}{N}\\left(1+2\\sum_{k=1}^\\infty\\rho_k\\right)$。定义 $\\tau_{\\rm int}=1+2\\sum_{k=1}^\\infty\\rho_k$（有些文献定义 $\\tau_{\\rm int}/2$，注意约定差异；不管怎样有效样本数都是 $N_{\\rm eff}=N/\\tau$），则 $\\operatorname{Var}(\\bar g)\\approx\\sigma^2\\tau_{\\rm int}/N$，$N_{\\rm eff}=N/\\tau_{\\rm int}$。$\\tau_{\\rm int}=9$ 意味着：要得到与 $N$ 个独立样本相同的方差，需约 $9N$ 个相关样本。对 $\\rho_k=0.8^k$，$\\operatorname{Var}$ 约放大 9 倍；$N=10^4$ 时 $N_{\\rm eff}\\approx1111$，$\\mathrm{SE}\\approx\\sqrt{9/10^4}\\,\\sigma=0.03\\sigma$，而若误按独立样本计算会得到 $0.01\\sigma$，低估误差 3 倍、过度自信。实际估计 $\\tau_{\\rm int}$ 可用样本自相关截断法（如初始正序列、Geyer 初始单调序列）、批均值法或谱密度法；注意截断过短会低估自相关、过长增加方差。并应报告 $N_{\\rm eff}$ 或 $\\tau_{\\rm int}$，而不是只给 $N$。"
+  },
+  {
+    "id": "physics/computational-physics/molecular-dynamics#1",
+    "node": "physics/computational-physics/molecular-dynamics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "与经典四阶 Runge–Kutta（RK4）相比，为什么 Velocity Verlet 更适合长时间的分子动力学（MD）模拟？",
+    "options": [
+      "A. Verlet 是辛的、时间可逆的，且对分离型 Hamilton 量保相空间体积，长期能量误差有界（振荡）；RK4 非辛，长期会造成系统性能量漂移",
+      "B. Verlet 的局部精度阶数高于 RK4，因此更准",
+      "C. RK4 不能处理分子间力，只能用于线性方程",
+      "D. Velocity Verlet 每步只算一次力，而 RK4 每步要算四次力，所以 Verlet 的精度也更高"
+    ],
+    "answer": "A",
+    "hint": "MD 的时间步长远小于振动周期，需要 $10^5$–$10^9$ 步；此时精度阶不是唯一标准，还要看误差是“有界振荡”还是“长期单调漂移”。回忆辛积分器等时网格上的性质。",
+    "explanation": "Velocity Verlet：$v_{1/2}=v_n+\\frac{\\Delta t}{2}m^{-1}F(r_n)$，$r_{n+1}=r_n+\\Delta tv_{1/2}$，$v_{n+1}=v_{1/2}+\\frac{\\Delta t}{2}m^{-1}F(r_{n+1})$。它是二阶精度、时间可逆、辛的拼接（kick–drift–kick），每步只需在 $r_n$（可用上一步存下）和 $r_{n+1}$ 处计算力各一次，总力计算量为每步一次新位置。对分离型 Hamilton 量 $H=T(p)+U(q)$，辛积分器保持相空间体积，并存在一个修正的“影子 Hamilton 量”使数值轨道在其等能面上运动，因此总能量只在初值附近有界振荡，没有长期漂移；RK4 虽然单步局部截断误差是 $O(\\Delta t^5)$，但不是辛的（也不时间可逆），长时间积分时数值耗散/反耗散导致能量单调漂移或轨道漂移，不适合微正则（NVE）长时间 MD。D 中“力计算次数”叙述基本对（RK4 需要四次 f 计算，Verlet 每步一次新的力），但这解释的是效率，不是“精度更高”；所以 D 的因果关系错误。"
+  },
+  {
+    "id": "physics/computational-physics/molecular-dynamics#2",
+    "node": "physics/computational-physics/molecular-dynamics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "Lennard-Jones 势 $U(r)=4\\varepsilon\\left[\\left(\\frac{\\sigma}{r}\\right)^{12}-\\left(\\frac{\\sigma}{r}\\right)^6\\right]$。求势能最小点 $r_m$、阱深 $U(r_m)$ 和阱底曲率 $U''(r_m)$；若约化质量为 $\\mu$（例如两个质量均为 $m$ 的原子 $\\mu=m/2$），求在阱底附近小振动的角频率。",
+    "options": [],
+    "answer": "令 $x=r/\\sigma$，$U=4\\varepsilon(x^{-12}-x^{-6})$。极小条件 $U'=0$ 给出 $x^6=2$，即 $r_m=2^{1/6}\\sigma$，$U(r_m)=-\\varepsilon$。$U''(r_m)=\\frac{72\\varepsilon}{2^{1/3}\\sigma^2}\\approx57.15\\,\\varepsilon/\\sigma^2$，$\\omega=\\sqrt{U''(r_m)/\\mu}$；两个等质量原子时 $\\mu=m/2$，$\\omega=\\sqrt{\\frac{144\\varepsilon}{2^{1/3}m\\sigma^2}}\\approx10.69\\sqrt{\\frac{\\varepsilon}{m\\sigma^2}}$。",
+    "hint": "先对 $U$ 求导，解 $U'=0$；再用二阶导数判断极小并得曲率。小振动频率由 $\\omega=\\sqrt{U''(r_m)/\\mu}$（谐振子角频率）；对双原子，$\\mu=m_1m_2/(m_1+m_2)$，不是单个原子质量。",
+    "explanation": "记 $x=r/\\sigma$，$U=4\\varepsilon(x^{-12}-x^{-6})$。$\\frac{dU}{dr}=\\frac{4\\varepsilon}{\\sigma}\\left[-12x^{-13}+6x^{-7}\\right]=\\frac{24\\varepsilon}{\\sigma}x^{-7}\\left(1-2x^{-6}\\right)$。令其为 0（$x>0$）得 $x^6=2$，$r_m=2^{1/6}\\sigma$。此时 $x^{-6}=\\frac12$、$x^{-12}=\\frac14$，$U(r_m)=4\\varepsilon(\\frac14-\\frac12)=-\\varepsilon$。二阶导数：$U''=\\frac{4\\varepsilon}{\\sigma^2}\\left[156x^{-14}-42x^{-8}\\right]$。在 $x^6=2$ 处 $x^{-8}=x^{-14}x^6=2x^{-14}$，所以括号 $=156x^{-14}-84x^{-14}=72x^{-14}$，$U''(r_m)=\\frac{288\\varepsilon}{\\sigma^2}x^{-14}$。又 $x^{14}=x^{12}x^2=(x^6)^2x^2=4\\cdot2^{1/3}$，故 $U''(r_m)=\\frac{288}{4\\cdot2^{1/3}}\\frac{\\varepsilon}{\\sigma^2}=\\frac{72}{2^{1/3}}\\frac{\\varepsilon}{\\sigma^2}\\approx57.15\\frac{\\varepsilon}{\\sigma^2}>0$，确为极小（阱底）。阱底近似谐振子势 $U\\approx-\\varepsilon+\\frac12U''(r_m)(r-r_m)^2$，角频率 $\\omega=\\sqrt{U''(r_m)/\\mu}$。对两个相同原子 $m_1=m_2=m$，约化质量 $\\mu=\\frac{m}{2}$，于是 $\\omega=\\sqrt{\\frac{72\\cdot2}{2^{1/3}}\\frac{\\varepsilon}{m\\sigma^2}}=\\sqrt{\\frac{144}{2^{1/3}}}\\sqrt{\\frac{\\varepsilon}{m\\sigma^2}}\\approx10.69\\sqrt{\\frac{\\varepsilon}{m\\sigma^2}}$。若只考虑一个粒子固定在势阱中心（或外力固定其中一个），则 $\\mu=m$，$\\omega\\approx7.56\\sqrt{\\varepsilon/(m\\sigma^2)}$。使用约化单位 $\\varepsilon=1,\\sigma=1,m=1$ 时 $\\omega\\approx10.69$。注意 $U''$ 的曲率大，意味着 LJ 阱底振动频率高；若体系还含真实化学键的高频振动，这正是全原子 MD 常需飞秒级步长的原因。"
+  },
+  {
+    "id": "physics/computational-physics/molecular-dynamics#3",
+    "node": "physics/computational-physics/molecular-dynamics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "$N=1000$ 个原子的体系，总动量为零（质心静止）。在 Lennard-Jones 单位制（$\\varepsilon=1$）下，约化温度定义为 $T^*=k_BT/\\varepsilon$。由总动能 $K$ 估计 $T^*$ 时，应该用多少个动能自由度？写出公式；若误按 $3N$ 个自由度，把估计式写成 $T^*=2K/(3N\\varepsilon)$，相对误差是多少？",
+    "options": [],
+    "answer": "总动量 $\\sum_i m_i\\mathbf v_i=0$ 给出 3 个约束（质心速度的三个分量固定为零），独立速度自由度为 $3N-3=2997$。能均分定理给 $\\langle K\\rangle=\\frac{3N-3}{2}k_BT$，故 $T^*=\\frac{2\\langle K\\rangle}{3(N-1)\\varepsilon}$。若误用 $2\\langle K\\rangle/(3N\\varepsilon)$，误估值比正确值小 $\\frac{1}{N-1}\\approx0.1001\\%$（正确值是误估值的 $\\frac{N}{N-1}$ 倍）。",
+    "hint": "每个原子的速度有 3 个分量，共 $3N$ 个；但总动量为零固定了质心的三个速度分量（3 个约束）。均匀分布的二次型动能对应独立二次自由度数目 $D$，每个自由度平均动能 $\\frac12k_BT$。",
+    "explanation": "在经典统计中，动能为 $K=\\frac12\\sum_{i=1}^N\\frac{\\mathbf p_i^2}{m_i}$。$3N$ 个速度分量中，总动量为零（质心静止，等价于 $\\sum_i m_i\\mathbf v_i=0$ 的 3 个线性约束）使独立速度变量减少到 $3N-3$。对微正则/正则系综，每个独立二次自由度贡献平均动能 $\\frac12k_BT$，故 $\\langle K\\rangle=\\frac{3N-3}{2}k_BT$，即 $T=\\frac{2\\langle K\\rangle}{3(N-1)k_B}$。改用约化单位，$T^*=\\frac{k_BT}{\\varepsilon}=\\frac{2\\langle K\\rangle}{3(N-1)\\varepsilon}$。$N=1000$ 时 $3(N-1)=2997$，$T^*=2\\langle K\\rangle/(2997\\varepsilon)$。若按 $3N$ 计，$T^*_{\\rm wrong}=\\frac{2\\langle K\\rangle}{3N\\varepsilon}$，正确值是它的 $\\frac{N}{N-1}$ 倍，因此误估值的相对误差为 $\\frac1{N-1}\\approx0.1001\\%$，即 $T^*_{\\rm wrong}$ 偏小约 $0.1\\%$。对 $N\\sim10^3$，实际 MD 中常见定义 $T^*=\\frac{2\\langle K\\rangle}{3Nk_B}$（很多软件按 $3N$ 或按 $3N-3$ 略有不同）差异只影响 $O(1/N)$；但在能量/温度守恒的精度分析、以及把温度作为热力学量共轭到能量时，应注意所用自由度约定。注意此处用 $\\langle K\\rangle$ 是作为系综平均的估计，单个瞬时 $K$ 的涨落会使瞬时温度涨落（相对涨落 $\\sim\\sqrt{2/(3N-3)}$），这是有限尺寸效应。"
+  },
+  {
+    "id": "physics/computational-physics/molecular-dynamics#4",
+    "node": "physics/computational-physics/molecular-dynamics",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "NVT 系综的恒温器有哪些常见类型？Berendsen 速度缩放热浴与真正的正则系综采样（如 Nosé–Hoover、Langevin）有何本质区别？为什么 Berendsen 热浴通常只适合预平衡？",
+    "options": [],
+    "answer": "Berendsen 热浴：每步按 $\\mathbf v_i\\leftarrow\\alpha\\mathbf v_i$，$\\alpha=\\sqrt{1+\\frac{\\Delta t}{\\tau_T}\\left(\\frac{T_0}{T_{\\rm inst}}-1\\right)}$（$T_{\\rm inst}$ 由当前动能算得），将瞬时温度指数式拉向目标 $T_0$；它确定性、弱耦合、不满足正则分布，只把平均温度控住，不能重现正确的能量/温度涨落，且不满足时间反演对称（不是由 Hamiltonian 或严格细致平衡导出的系综抽样）。Nosé–Hoover：引入热浴变量 $\\eta$ 及其共轭动量 $p_\\eta$，摩擦系数 $\\xi=p_\\eta/Q$，满足 $\\dot{\\mathbf p}_i=\\mathbf F_i-\\xi\\mathbf p_i$、$\\dot\\xi=(2K-gk_BT_0)/Q$；是确定性的、时间可逆的，可在适当条件下采样正则系综，但可能非遍历/振荡。Langevin：$\\dot{\\mathbf r}_i=\\mathbf p_i/m$，$\\dot{\\mathbf p}_i=\\mathbf F_i-\\gamma\\mathbf p_i+\\sqrt{2\\gamma k_BT}\\,\\boldsymbol\\eta_i$，其中 $\\eta$ 为白噪声（涨落–耗散定理保证正则平稳分布）；随机、马尔可夫，采样正则系综。Andersen 随机碰撞也抽样正则。Berendsen 的缩放只是把总动能乘一个因子，每一步重新分配速度；它使动能的分布偏离正则的 $\\chi^2$（Gamma）分布、温度涨落被压制，且动力学不是正则系综的生成器。故 Berendsen 适合从非平衡初态快速“拉温”到目标温度附近用于预平衡，不适合用来采样依赖涨落的热力学量（如热容 $C_V=\\mathrm{Var}(E)/(k_BT^2)$、压力涨落等）或计算正则系综平均。若要正确 NVT 采样，应使用 Nosé–Hoover（链式更好，如 Martyna–Klein–Tuckerman）、Langevin、Andersen 或 Bussi–Donadio–Parrinello 随机速度重置（后者能保持正确的动能分布）。",
+    "hint": [],
+    "explanation": "Berendsen 热浴的缩放因子是 $\\alpha=\\sqrt{1+\\frac{\\Delta t}{\\tau_T}(T_0/T-1)}$，它只控制瞬时温度；NVT 要求的是 Boltzmann 分布 $P\\propto e^{-H/(k_BT)}$，包括正确的涨落。"
+  },
+  {
+    "id": "physics/computational-physics/molecular-dynamics#5",
+    "node": "physics/computational-physics/molecular-dynamics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "三维扩散区中粒子的均方位移满足 $\\mathrm{MSD}(t)=\\langle|\\mathbf r(t)-\\mathbf r(0)|^2\\rangle\\simeq6Dt$。若模拟测得 $t=10\\,\\mathrm{ps}$ 时 MSD $=1.2\\,\\mathrm{nm^2}$（取此点为线性扩散区），求 $D$（分别以 $\\mathrm{nm^2/ps}$ 和 $\\mathrm{m^2/s}$ 表示），并写出 Green–Kubo 关系；说明由 MSD 求 $D$ 与由速度自相关求 $D$ 为何等价。",
+    "options": [],
+    "answer": "$D=\\frac{\\mathrm{MSD}}{6t}=\\frac{1.2}{6\\times10}=0.02\\,\\mathrm{nm^2/ps}=2.0\\times10^{-8}\\,\\mathrm{m^2/s}$。Green–Kubo：$D=\\frac13\\int_0^\\infty\\langle\\mathbf v(0)\\cdot\\mathbf v(t)\\rangle\\,dt$。由 $\\mathrm{MSD}(t)=\\int_0^t\\!\\!\\int_0^t\\langle\\mathbf v(s)\\cdot\\mathbf v(s')\\rangle\\,ds\\,ds'=2\\int_0^t(t-s)C(s)\\,ds$（$C(s)=\\langle\\mathbf v(0)\\cdot\\mathbf v(s)\\rangle$），求导 $\\frac{d}{dt}\\mathrm{MSD}=2\\int_0^tC(s)ds$，令 $t\\to\\infty$（$C$ 可积）得 $6D=2\\int_0^\\infty C(s)ds$，即 $D=\\frac13\\int_0^\\infty C(s)ds$；反之 $\\mathrm{MSD}=6Dt$ 是同一恒等式在长时间扩散极限下的形式。",
+    "hint": "三维均方位移与 $D$ 的系数是 $6$（每个方向 $2Dt$）；换算单位：$1\\,\\mathrm{nm^2/ps}=10^{-18}\\,\\mathrm{m^2}/10^{-12}\\,\\mathrm{s}=10^{-6}\\,\\mathrm{m^2/s}$。速度自相关积分的系数：$D=\\frac{1}{d}\\int_0^\\infty\\langle\\mathbf v(0)\\cdot\\mathbf v(t)\\rangle dt$，$d=3$。",
+    "explanation": "$\\mathrm{MSD}=6Dt$ 仅在扩散（长时间、超过弹道区和速度关联时间）成立。在 $t=10\\,\\mathrm{ps}$ 的线性扩散区，$D=\\frac{\\mathrm{MSD}}{6t}=\\frac{1.2\\,\\mathrm{nm^2}}{6\\times10\\,\\mathrm{ps}}=0.02\\,\\mathrm{nm^2/ps}$。单位换算：$1\\,\\mathrm{nm^2/ps}=10^{-18}\\,\\mathrm{m^2}/(10^{-12}\\,\\mathrm s)=10^{-6}\\,\\mathrm{m^2/s}$，所以 $D=2.0\\times10^{-8}\\,\\mathrm{m^2/s}$。Green–Kubo 关系：$D=\\frac13\\int_0^\\infty\\langle\\mathbf v(0)\\cdot\\mathbf v(t)\\rangle\\,dt$。推导：从 $\\mathbf r(t)-\\mathbf r(0)=\\int_0^t\\mathbf v(s)\\,ds$ 出发，$\\mathrm{MSD}(t)=\\int_0^t\\int_0^t\\langle\\mathbf v(s)\\cdot\\mathbf v(s')\\rangle ds\\,ds'$。定态下相关函数只依赖 $s'-s$，记 $C(u)=\\langle\\mathbf v(0)\\cdot\\mathbf v(u)\\rangle$。若 $C$ 偶，计算二重积分得 $\\mathrm{MSD}(t)=2\\int_0^t(t-u)C(u)du$。于是 $\\frac{d}{dt}\\mathrm{MSD}=2\\int_0^tC(u)du$。在大的 $t$，若 $C(u)$ 足够快衰减使积分收敛到 $\\int_0^\\infty C(u)du$，则 $\\frac{d}{dt}\\mathrm{MSD}\\to2\\int_0^\\infty C(u)du$；与 $\\frac{d}{dt}(6Dt)=6D$ 比较得 $D=\\frac13\\int_0^\\infty C(u)du$。反过来对 $\\mathrm{MSD}=6Dt$ 直接套用定义就得到 Einstein 关系。两种方法在理论上等价；实际模拟中，MSD 方法在长时用线性斜率更稳健，但受统计噪声和有限尺寸/长时漂移影响，速度自相关法对短时间数据质量敏感且需正确处理截断/尾部噪声。计算时需在扩散区拟合且检查是否各向同性、有限尺寸等。横截面积/界面的扩散问题要改换维数因子。"
+  }
+]

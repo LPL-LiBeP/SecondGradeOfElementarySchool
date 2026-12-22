@@ -1,0 +1,302 @@
+[
+  {
+    "id": "physics/modern-physics-experiment/quantum-effects#1",
+    "node": "physics/modern-physics-experiment/quantum-effects",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在光电效应实验中，测遏止电压 $U_s$ 与入射光频率 $\\nu$ 的关系得到一条直线。该直线的斜率与纵截距分别代表什么？",
+    "options": [
+      "A. 斜率 $h/e$，纵截距 $-W/e$",
+      "B. 斜率 $e/h$，纵截距 $W/e$",
+      "C. 斜率 $h$，纵截距 $-W$",
+      "D. 斜率 $e$，纵截距 $-h/e$"
+    ],
+    "answer": "A",
+    "hint": "由 $eU_s=h\\nu-W$ 改写成 $U_s=(h/e)\\nu-W/e$，再与直线 $y=kx+b$ 比较。",
+    "explanation": "由 Einstein 方程 $eU_s=h\\nu-W$ 得\n$$U_s=\\frac{h}{e}\\nu-\\frac{W}{e}.$$\n以 $U_s$ 为纵轴、$\\nu$ 为横轴作图，直线斜率 $k=h/e$，纵截距 $b=-W/e=-U_0$（$U_0=W/e$ 为逸出电势）。换用不同金属只改变截距，斜率仍是 $h/e$，因此可用该实验测普朗克常量。注意若横轴用波长 $\\lambda$，图线不再是直线。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/quantum-effects#2",
+    "node": "physics/modern-physics-experiment/quantum-effects",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "用波长 400 nm 的单色光照射逸出功 $W=2.0$ eV 的光电管。取 $hc=1240\\ \\mathrm{eV\\cdot nm}$，求遏止电压 $U_s$。",
+    "options": [],
+    "answer": "$U_s\\approx1.1\\ \\mathrm{V}$",
+    "hint": "先算光子能量 $hc/\\lambda$，再由 $eU_s=hc/\\lambda-W$ 求 $U_s$。",
+    "explanation": "光子能量 $h\\nu=hc/\\lambda=1240/400\\ \\mathrm{eV}=3.10$ eV。由 $eU_s=E_{k,\\max}=h\\nu-W$ 得 $E_{k,\\max}=3.10-2.0=1.10$ eV，于是 $U_s=1.10$ V。遏止电压的数值等于以 eV 为单位表示的最大初动能；若增大光强，$U_s$ 不变而饱和光电流增大。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/quantum-effects#3",
+    "node": "physics/modern-physics-experiment/quantum-effects",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在汞的 Franck–Hertz 实验中，相邻电流谷值对应的加速电压差约为 4.9 V。求汞原子的第一激发能，以及原子退激发时发出光子的波长和频率。",
+    "options": [],
+    "answer": "$E_1\\approx4.9\\ \\mathrm{eV}$，$\\lambda\\approx253\\ \\mathrm{nm}$，$\\nu\\approx1.18\\times10^{15}\\ \\mathrm{Hz}$",
+    "hint": "$E_1=e\\Delta U$；再用 $\\lambda=hc/E$ 与 $\\nu=c/\\lambda$。",
+    "explanation": "电子每经历一次非弹性碰撞损失的能量约为 $e\\Delta U$，故汞原子第一激发能 $E_1\\approx e\\times4.9\\ \\mathrm{V}=4.9$ eV。原子由第一激发态回到基态发出的光子\n$$\\lambda=\\frac{hc}{E_1}=\\frac{1240\\ \\mathrm{eV\\cdot nm}}{4.9\\ \\mathrm{eV}}\\approx253\\ \\mathrm{nm},$$\n$$\\nu=\\frac{c}{\\lambda}\\approx\\frac{2.998\\times10^8}{2.53\\times10^{-7}}\\ \\mathrm{Hz}\\approx1.18\\times10^{15}\\ \\mathrm{Hz}.$$\n实际汞的 $6^{3}P_1\\to6^{1}S_0$ 跃迁给出 253.7 nm 紫外光。实验中应取相邻峰的电压差而不是第一峰位置来求激发能，因为接触电势会使峰位整体平移，而峰间距不变。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/quantum-effects#4",
+    "node": "physics/modern-physics-experiment/quantum-effects",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "电子经电压 $U=100$ V 加速后，计算其 de Broglie 波长（非相对论近似，$h=6.626\\times10^{-34}$ J·s，$m_e=9.11\\times10^{-31}$ kg，$e=1.602\\times10^{-19}$ C），并说明这样的电子能否被晶体衍射。",
+    "options": [],
+    "answer": "$\\lambda\\approx1.23\\times10^{-10}\\ \\mathrm{m}=0.123\\ \\mathrm{nm}$，与晶体原子间距同量级，可以观察到电子衍射。",
+    "hint": "$p=\\sqrt{2m_eeU}$，$\\lambda=h/p$；也可用 $\\lambda\\approx1.226/\\sqrt{U/\\mathrm{V}}$ nm。",
+    "explanation": "加速后动能 $E_k=eU$，非相对论下 $p=\\sqrt{2m_eeU}$：\n$$p=\\sqrt{2\\times9.11\\times10^{-31}\\times1.602\\times10^{-19}\\times100}\\ \\mathrm{kg\\cdot m/s}\\approx5.40\\times10^{-24}\\ \\mathrm{kg\\cdot m/s},$$\n$$\\lambda=\\frac{h}{p}=\\frac{6.626\\times10^{-34}}{5.40\\times10^{-24}}\\ \\mathrm{m}\\approx1.23\\times10^{-10}\\ \\mathrm{m}=0.123\\ \\mathrm{nm}.$$\n相当于 $\\lambda\\approx1.226/\\sqrt{100}$ nm $=0.1226$ nm。晶体原子间距约 $0.1$–$0.5$ nm，与波长同量级，因此电子束照射多晶薄膜会出现同心衍射环，如 Davisson–Germer 类实验所观察到的。若加速电压增至 4 倍，$\\lambda\\propto U^{-1/2}$ 减半，衍射环半径减小。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/quantum-effects#5",
+    "node": "physics/modern-physics-experiment/quantum-effects",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "描述 Stern–Gerlach 实验的主要装置、现象与结论。为什么经典理论中的磁矩取向会给出连续分布，而实验结果支持空间量子化？",
+    "options": [],
+    "answer": "银原子束经过非均匀磁场后分裂成两束，屏上出现两个分离的斑，而不是连续带。基态银 $5s\\,^{2}S_{1/2}$ 的 $L=0$、$S=1/2$，磁矩由自旋贡献，$\\mu_z\\approx\\pm\\mu_B$（$g_s\\approx2$），受力 $F_z=\\mu_z\\,\\partial B_z/\\partial z$ 只有两个值；经典磁矩取向连续，会给出连续分布。结果证明了空间量子化与电子自旋。",
+    "hint": "从 $F_z=\\mu_z\\,\\partial B_z/\\partial z$ 与银基态 $L=0,S=1/2$ 出发；比较经典连续取向与量子化的两个投影。",
+    "explanation": "装置：银原子炉产生银原子束，经准直狭缝进入由特殊形状磁极产生的非均匀磁场，最后沉积在屏或探测器上。现象：原子束在非均匀磁场中受力\n$$F_z=\\mu_z\\frac{\\partial B_z}{\\partial z},$$\n偏转后分裂成上下两束，屏上出现两个分离的斑，而不是连续的带状分布。结论：银基态 $5s\\,^{2}S_{1/2}$ 的 $L=0$，没有轨道磁矩，只有自旋磁矩；$S=1/2$ 使 $\\mu_z$ 只有两个量子化取值 $\\pm\\mu_B$（$g_s\\approx2$），所以原子束分为两束。这直接证明了角动量的空间量子化（此处是自旋），并验证了电子自旋 $1/2$ 与 $g_s\\approx2$。\n若按经典理论，原子磁矩可在空间中取任意方向，$\\mu_z$ 连续分布，偏转量也应连续，屏上应是连续的一条带，与实验矛盾。量子力学的空间量子化给出 $2J+1$ 个离散投影，是实验结果的原因。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/atomic-spectroscopy#1",
+    "node": "physics/modern-physics-experiment/atomic-spectroscopy",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在光栅光谱仪中，下列哪种做法能提高分辨本领 $R=\\lambda/\\Delta\\lambda$？",
+    "options": [
+      "A. 增大入射狭缝宽度",
+      "B. 提高衍射级次 $m$ 并使用总刻线数 $N$ 更多的光栅",
+      "C. 增大光源亮度",
+      "D. 保持总刻线数不变，换用光栅常数更大的光栅并把衍射级次降为 1"
+    ],
+    "answer": "B",
+    "hint": "光栅的理论分辨本领为 $R=mN$；狭缝宽度、光源亮度影响的是别的量。",
+    "explanation": "光栅的理论分辨本领 $R=\\dfrac{\\lambda}{\\Delta\\lambda}=mN$，$N$ 为有效照明刻线总数，$m$ 为衍射级次。提高 $m$ 或 $N$ 都能提高 $R$，故 B 正确。增大入射狭缝宽度会增加光通量但降低实际分辨；光源亮度只影响信噪比与曝光时间；光栅常数 $d$ 主要影响角色散与工作波段，在 $N$ 固定时并不改变 $mN$，而且增大 $d$ 会减小角色散。因此选 B。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/atomic-spectroscopy#2",
+    "node": "physics/modern-physics-experiment/atomic-spectroscopy",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一光栅的有效刻线总数 $N=12000$，在第二级 $m=2$ 使用，波长 589.0 nm 附近的理论最小可分辨波长差 $\\Delta\\lambda$ 是多少？",
+    "options": [],
+    "answer": "$\\Delta\\lambda\\approx0.0245\\ \\mathrm{nm}$",
+    "hint": "用 $R=mN$ 求分辨本领，再由 $\\Delta\\lambda=\\lambda/R$ 求最小可分辨波长差。",
+    "explanation": "$R=mN=2\\times12000=24000$。故在 $\\lambda=589.0$ nm 处\n$$\\Delta\\lambda=\\frac{\\lambda}{R}=\\frac{589.0}{24000}\\ \\mathrm{nm}\\approx0.0245\\ \\mathrm{nm}.$$\nNa 双线间隔约 0.6 nm，远大于此，可被该光栅分辨；但氢的 $2p$ 精细结构在 H$\\alpha$ 附近约 $0.016$ nm，需 $R\\sim4\\times10^4$ 以上才能分辨，更精细的 Lamb 位移与超精细结构则需更高级次或 Fabry–Perot 标准具。理论分辨本领是理想条件（完全相干照明、无像差）下的上限，实际还受狭缝宽度、像元尺寸与线宽限制。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/atomic-spectroscopy#3",
+    "node": "physics/modern-physics-experiment/atomic-spectroscopy",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "取 $R_\\infty=1.097373\\times10^7\\ \\mathrm{m^{-1}}$，计算氢原子 H$\\beta$ 线（$n=4\\to2$）的真空波长。",
+    "options": [],
+    "answer": "$\\lambda\\approx4.86\\times10^{-7}\\ \\mathrm{m}=486\\ \\mathrm{nm}$",
+    "hint": "应用 $1/\\lambda=R_\\infty(1/4-1/16)$。",
+    "explanation": "$1/\\lambda=R_\\infty(1/2^2-1/4^2)=R_\\infty(1/4-1/16)=R_\\infty\\cdot3/16$。代入 $R_\\infty=1.097373\\times10^7\\ \\mathrm{m^{-1}}$：\n$$\\frac1\\lambda=2.0576\\times10^6\\ \\mathrm{m^{-1}},\\qquad \\lambda=4.860\\times10^{-7}\\ \\mathrm{m}=486.0\\ \\mathrm{nm}.$$\nH$\\beta$ 是 Balmer 系第二条线（$n=4\\to2$），实验真空波长约 486.1 nm。若测得的是空气中的波长，须先除以空气折射率 $n_{\\rm air}\\approx1.00028$ 换算为真空波长，再与公式比较。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/atomic-spectroscopy#4",
+    "node": "physics/modern-physics-experiment/atomic-spectroscopy",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么钠黄双线的分裂（约 0.6 nm，对应约 2.1 meV）比氢原子 $2p$ 的精细分裂（约 $4.5\\times10^{-5}$ eV）大得多？",
+    "options": [],
+    "answer": "Na 的 $3p$ 是屏蔽后的价电子，有效核电荷较大、主量子数小、轨道较紧，$\\langle r^{-3}\\rangle$ 大，自旋–轨道耦合更强；氢 $Z=1$、$n=2$ 时精细结构被 $\\alpha^2$ 压低且含相对论修正的抵消，故小得多。",
+    "hint": "自旋–轨道能量正比于 $\\langle r^{-3}\\rangle$；比较 Na 价电子与氢 $2p$ 的有效核电荷、主量子数和轨道尺度。",
+    "explanation": "自旋–轨道相互作用可写成\n$$H_{so}=\\frac{1}{2m_e^2c^2}\\left(\\frac1r\\frac{dV}{dr}\\right)\\mathbf L\\cdot\\mathbf S,$$\n其能量正比于 $\\langle r^{-3}\\rangle$。Na 的价电子虽有内层屏蔽，仍感受到约 $+2e$ 的有效电荷，$n=3$、$l=1$，轨道较紧，$\\langle r^{-3}\\rangle$ 比氢 $2p$ 大得多；同时 Na 的 $3p$ 只有价电子自旋–轨道耦合主导，故 D 双线分裂约 2.1 meV，对应波长差约 0.6 nm。\n氢的 $2p$ 精细结构是相对论修正（相对论动能、自旋–轨道、Darwin 项合并）的结果，量级为 $\\alpha^2E_n$，对 $n=2$ 约 $4.5\\times10^{-5}$ eV，远小于 Na 的双线分裂。两者数量级的差异来自 $Z_{\\mathrm{eff}}$、主量子数和 $\\langle r^{-3}\\rangle$ 的不同，而不是公式形式不同。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/atomic-spectroscopy#5",
+    "node": "physics/modern-physics-experiment/atomic-spectroscopy",
+    "difficulty": 5,
+    "type": "short",
+    "question": "在用 CCD 光栅光谱仪测量氢 Balmer 线时，如何用已知谱线进行波长定标？请说明步骤，并列出至少三种波长不确定度来源。",
+    "options": [],
+    "answer": "用汞灯等标准源记录已知谱线（如 404.7、435.8、546.1、577.0 nm）的像元位置，拟合出 $\\lambda(x)$ 定标曲线；再测未知谱线峰位并代入。误差来自定标残差、像元宽度与仪器线宽、狭缝宽度、光栅常数误差、机械与温度漂移、空气折射率、峰位拟合噪声等。",
+    "hint": "定标曲线 $\\lambda(x)$ 的拟合；误差从仪器、定标、环境、数据处理四方面考虑。",
+    "explanation": "步骤：① 用汞（或氩）灯等标准源照明光谱仪，调焦使谱线清晰且不过曝；② 识别若干条已知波长的谱线（汞的 404.7、435.8、546.1、577.0 nm 等），用高斯或洛伦兹函数拟合确定各线中心的像元位置 $x_i$；③ 以已知 $\\lambda_i$ 对 $x_i$ 拟合定标曲线 $\\lambda(x)$（仪器近似线性时用一次式 $\\lambda=a+bx$，要求高时用二次并检查残差，避免过拟合）；④ 测量未知谱线，拟合其峰位 $x$，代入 $\\lambda(x)$ 得波长；⑤ 用定标残差与拟合参数协方差估计定标不确定度，并与理论值比对。\n波长不确定度来源：定标谱线自身波长值的不确定度；定标曲线残差（非线性和拟合误差）；CCD 像元尺寸与仪器线宽；入射狭缝有限宽度与衍射极限造成的仪器展宽；光栅常数、衍射级次与角度读数误差；温度漂移、机械振动使谱线移动；未把空气波长换算为真空波长（或换算用折射率不准）；峰位拟合受噪声、基线、重叠谱线影响；探测器非线性响应等。A 类（重复测量分散）与 B 类（定标、仪器）应分别估计后合成，并说明包含因子。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/nuclear-magnetic#1",
+    "node": "physics/modern-physics-experiment/nuclear-magnetic",
+    "difficulty": 1,
+    "type": "calc",
+    "question": "取 $\\gamma_p/2\\pi=42.577$ MHz/T，求质子（$^{1}\\mathrm{H}$）在 $B_0=1.5$ T 磁场中的 NMR 共振频率。",
+    "options": [],
+    "answer": "$\\nu_0\\approx63.9\\ \\mathrm{MHz}$",
+    "hint": "Larmor 共振条件 $\\nu_0=(\\gamma/2\\pi)B_0$。",
+    "explanation": "$\\nu_0=\\dfrac{\\gamma_p}{2\\pi}B_0=42.577\\ \\mathrm{MHz/T}\\times1.5\\ \\mathrm{T}\\approx63.87$ MHz。这就是临床 1.5 T 磁共振常用的质子共振频率（约 64 MHz）。共振频率正比于磁场，若换用更高场，频率按比例升高。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/nuclear-magnetic#2",
+    "node": "physics/modern-physics-experiment/nuclear-magnetic",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在 $B_0=1.5$ T 的同一磁场中，$^{13}\\mathrm{C}$ 的 NMR 共振频率是多少？已知 $^{13}\\mathrm{C}$ 的 $\\gamma/2\\pi=10.705$ MHz/T。",
+    "options": [],
+    "answer": "$\\nu_0\\approx16.06\\ \\mathrm{MHz}$",
+    "hint": "同样用 $\\nu_0=(\\gamma/2\\pi)B_0$；也可用与质子的频率比 $10.705/42.577$ 换算。",
+    "explanation": "$\\nu_0=\\dfrac{\\gamma}{2\\pi}B_0=10.705\\ \\mathrm{MHz/T}\\times1.5\\ \\mathrm{T}\\approx16.06$ MHz。与质子共振频率之比为 $10.705/42.577\\approx0.2514$；因为 $^{13}$C 的旋磁比较小，相同磁场下共振频率较低。化学位移以相对频率与 ppm 表示，可以消除这种对磁场强度的依赖。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/nuclear-magnetic#3",
+    "node": "physics/modern-physics-experiment/nuclear-magnetic",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 NMR 的弛豫时间 $T_1$ 与 $T_2$，下列说法正确的是：",
+    "options": [
+      "A. $T_1$ 是横向弛豫时间，$T_2$ 是纵向弛豫时间",
+      "B. 对所有样品总有 $T_2>T_1$",
+      "C. $T_1$ 是纵向（自旋–晶格）弛豫时间，$T_2$ 是横向（自旋–自旋）弛豫时间；通常 $T_1\\ge T_2$，实测的 $T_2^*$ 还受磁场不均匀性影响",
+      "D. $T_1$、$T_2$ 只由外加磁场决定，与样品无关"
+    ],
+    "answer": "C",
+    "hint": "区分纵向/横向磁化的恢复与衰减；考虑静磁场不均匀性对 FID 的影响。",
+    "explanation": "$T_1$ 描述纵向磁化恢复平衡的时标，来自自旋体系与晶格（周围环境）的能量交换，称自旋–晶格弛豫；$T_2$ 描述横向磁化相干衰减，来自自旋–自旋相互作用，称自旋–自旋弛豫。一般 $T_1\\ge T_2$（液体中二者可接近）。实际自由感应衰减（FID）还叠加静磁场不均匀性造成的散相，实测包络为 $T_2^*$，通常 $T_2^*<T_2$；用自旋回波可消除静态不均匀性，测得本征 $T_2$。$T_1,T_2$ 依赖样品、温度、运动状态（如小分子液体中较长，固体或黏性液体中较短），不只由磁场决定。故选 C。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/nuclear-magnetic#4",
+    "node": "physics/modern-physics-experiment/nuclear-magnetic",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对于 $^{137}$Cs 的 662 keV γ 射线，求 Compton 散射中反冲电子的最大能量（即 Compton 边的能量）。取 $m_ec^2=511$ keV。",
+    "options": [],
+    "answer": "$E_e^{\\max}\\approx478\\ \\mathrm{keV}$",
+    "hint": "散射角 $\\theta=180^\\circ$ 时电子获得最大动能；用 $E_e^{\\max}=\\dfrac{2E_\\gamma^2}{m_ec^2+2E_\\gamma}$。",
+    "explanation": "当散射角 $\\theta=180^\\circ$ 时光子损失能量最多，电子获得最大动能：\n$$E_e^{\\max}=E_\\gamma-\\frac{E_\\gamma}{1+2E_\\gamma/(m_ec^2)}=\\frac{2E_\\gamma^2}{m_ec^2+2E_\\gamma}.$$\n代入 $E_\\gamma=662$ keV：\n$$E_e^{\\max}=\\frac{2\\times662^2}{511+2\\times662}\\ \\mathrm{keV}=\\frac{876488}{1835}\\ \\mathrm{keV}\\approx477.6\\ \\mathrm{keV}.$$\n这就是 $^{137}$Cs γ 能谱中 Compton 连续谱的上沿（Compton 边）；谱中 662 keV 的全能峰来自 γ 在探测晶体内经过多次相互作用后能量全部沉积。Compton 边不是高峰而是连续谱的上边界，其位置可用于检验探测器能量刻度与相对论 Compton 公式。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/nuclear-magnetic#5",
+    "node": "physics/modern-physics-experiment/nuclear-magnetic",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "某放射源在 100 s 内测得 10000 个计数，无源时同时间测得本底 400 个计数。只考虑计数统计，求净计数率及其标准不确定度。",
+    "options": [],
+    "answer": "净计数率 $(96.0\\pm1.0)\\ \\mathrm{s^{-1}}$（净计数 $9600\\pm102$）",
+    "hint": "净计数 $N_{\\rm net}=N_{\\rm tot}-N_b$，两项独立时 $\\sigma_{N_{\\rm net}}=\\sqrt{N_{\\rm tot}+N_b}$；计数率再除以测量时间。",
+    "explanation": "净计数 $N_{\\rm net}=N_{\\rm tot}-N_b=10000-400=9600$，其方差为两独立 Poisson 量方差之和：\n$$\\sigma_{N_{\\rm net}}=\\sqrt{N_{\\rm tot}+N_b}=\\sqrt{10000+400}\\approx102.$$\n净计数率为\n$$\\frac{N_{\\rm net}}{t}=\\frac{9600\\pm102}{100}\\ \\mathrm{s^{-1}}=(96.0\\pm1.02)\\ \\mathrm{s^{-1}},$$\n相对不确定度约 1.1%。注意：若本底是在不同时间或不同条件下测得，需按各自时间换算计数率后再合成，并确认本底测量已足够精确；高计数率时还应修正死时间 $n=m/(1-m\\tau)$，否则会低估真实计数率。此处只计计数统计，未包含探测效率、本底时间与死时间等系统分量。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/modern-methods#1",
+    "node": "physics/modern-physics-experiment/modern-methods",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "锁相放大器输入信号与参考信号同频，但相位差为 $90^\\circ$。若只观察同相输出 $X$（即 $V_s\\cos\\Delta\\phi$），输出应为：",
+    "options": [
+      "A. 最大",
+      "B. 最小（约为零）",
+      "C. 负的最大",
+      "D. 与相位差无关"
+    ],
+    "answer": "B",
+    "hint": "相敏检波的同相输出正比于 $\\cos\\Delta\\phi$，参考相位差为 $90^\\circ$ 时余弦为零。",
+    "explanation": "锁相放大器把输入与参考相乘后低通，同相输出 $X\\propto V_s\\cos\\Delta\\phi$，正交输出 $Y\\propto V_s\\sin\\Delta\\phi$。当 $\\Delta\\phi=90^\\circ$ 时 $\\cos\\Delta\\phi=0$，$X$ 最小（为零）；此时 $Y$ 最大。因此测量时应调节参考相位使 $X$ 最大，或同时记录 $X,Y$ 并取幅度 $R=\\sqrt{X^2+Y^2}$，以消除相位漂移对结果的影响。输出与相位有关，故 D 错误。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/modern-methods#2",
+    "node": "physics/modern-physics-experiment/modern-methods",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "迈克耳孙干涉仪中，动镜沿光轴移动 $\\Delta d=0.3164$ mm，观察到条纹移动 $N=1000$ 条。求所用激光波长。",
+    "options": [],
+    "answer": "$\\lambda\\approx632.8\\ \\mathrm{nm}$",
+    "hint": "光往返两臂，动镜移动 $\\Delta d$ 使光程差改变 $2\\Delta d$；条纹移动 $N$ 条意味着光程差改变 $N\\lambda$。",
+    "explanation": "动镜移动 $\\Delta d$ 时，光线往返两臂，光程差改变 $2\\Delta d$。每移动一条条纹对应光程差改变一个波长，因此\n$$N\\lambda=2\\Delta d,$$\n$$\\lambda=\\frac{2\\Delta d}{N}=\\frac{2\\times0.3164\\times10^{-3}\\ \\mathrm{m}}{1000}=6.328\\times10^{-7}\\ \\mathrm{m}=632.8\\ \\mathrm{nm},$$\n正是 He–Ne 激光的波长。注意动镜移动 $\\lambda/2\\approx316.4$ nm 对应一条条纹；若数了 1000 条，动镜共移动 $N\\lambda/2$。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/modern-methods#3",
+    "node": "physics/modern-physics-experiment/modern-methods",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一真空系统容积 $V=10$ L，有效抽速 $S_{\\rm eff}=1$ L/s。忽略放气与漏气，从 $p_0=1.0\\times10^5$ Pa 抽到 $p_1=10$ Pa 需要多长时间？",
+    "options": [],
+    "answer": "$t\\approx92\\ \\mathrm{s}$",
+    "hint": "由 $V\\,dp/dt=-S_{\\rm eff}p$ 积分得 $t=(V/S_{\\rm eff})\\ln(p_0/p_1)$。",
+    "explanation": "忽略放气与漏气时 $V\\dfrac{dp}{dt}=-S_{\\rm eff}p$，积分得\n$$t=\\frac{V}{S_{\\rm eff}}\\ln\\frac{p_0}{p_1}=\\frac{10}{1}\\ln\\frac{1.0\\times10^5}{10}\\ \\mathrm{s}=10\\ln10^4\\ \\mathrm{s}=10\\times9.210\\ \\mathrm{s}\\approx92.1\\ \\mathrm{s}.$$\n这是理想估计：实际后半段泵的抽速随压强下降而降低，器壁放气与漏气使极限压强不为零，管路流导也会使 $S_{\\rm eff}$ 小于泵的标称抽速，所以真实时间通常更长。若要更快抽空，应增大管路直径（提高流导）或在允许时升高温度加速放气。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/modern-methods#4",
+    "node": "physics/modern-physics-experiment/modern-methods",
+    "difficulty": 4,
+    "type": "short",
+    "question": "测量中常遇到 50 Hz 工频干扰。请从屏蔽、接地、放大器与滤波几个方面说明如何抑制；并解释差分放大器的共模抑制比（CMRR）为何有用。",
+    "options": [],
+    "answer": "信号线用屏蔽电缆并单点接地、整体置于金属屏蔽箱，避免地环路；前放靠近探测器并采用差分输入，使同相工频成为共模而被高 CMRR 抑制；电源去耦、稳压或用电池；必要时用 50 Hz 陷波或在锁相中选择远离 50 Hz 及其谐波的调制频率；辅以机械隔振、远离电机与变压器。CMRR 大表示差模增益远大于共模增益，因此两端同时拾取的工频干扰被压低。",
+    "hint": "干扰通过空间耦合、传导和地环路进入；差分放大器只放大两输入之差，共模信号被抑制。",
+    "explanation": "50 Hz 干扰的主要耦合途径与抑制措施：\n1. 空间耦合：信号线用屏蔽电缆、缩短走线，整体置于金属屏蔽罩内并远离电机、变压器等干扰源；\n2. 传导耦合：电源加去耦、滤波与稳压，必要时用电池供电，信号线与电源线分开；\n3. 接地：屏蔽层单点接地，避免形成地环路，采用公共接地点或星形接地；\n4. 放大器：前置放大器尽量靠近探测器并采用差分输入。差分放大器对差模电压 $V_1-V_2$ 放大 $A_d$，对共模电压 $(V_1+V_2)/2$ 的增益为 $A_{cm}$，共模抑制比\n$$\\mathrm{CMRR}=\\left|\\frac{A_d}{A_{cm}}\\right|$$\n（常以 dB 表示）。两端同时拾取的 50 Hz 干扰近似共模，被高 CMRR 大幅抑制；\n5. 滤波与调制：可用 50 Hz 陷波器，或使用锁相放大把信号调制到远离 50 Hz 及其谐波的频率（并让参考频率避开干扰）；\n6. 机械：适当隔振，避免振动调制出的附加干扰。\n若屏蔽或接地不当使工频以差模形式进入两输入端，CMRR 就无济于事，因此屏蔽、接地与差分放大需配合使用。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/modern-methods#5",
+    "node": "physics/modern-physics-experiment/modern-methods",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "锁相放大器采用一阶 RC 低通滤波，时间常数 $\\tau=1.0$ s。求其等效噪声带宽。若输入信号幅度为 $1.0\\ \\mu$V，白噪声谱密度为 $10\\ \\mathrm{nV/\\sqrt{Hz}}$，求输出端信噪比（幅度比，只考虑该噪声）。",
+    "options": [],
+    "answer": "$\\Delta f_{\\rm ENBW}=0.25$ Hz；输出噪声 $5.0$ nV，信噪比约 $200$",
+    "hint": "一阶低通的等效噪声带宽 $\\Delta f=1/(4\\tau)$；输出噪声有效值 $=e_n\\sqrt{\\Delta f}$。",
+    "explanation": "一阶 RC 低通的等效噪声带宽为\n$$\\Delta f_{\\rm ENBW}=\\frac{1}{4\\tau}=\\frac{1}{4\\times1.0\\ \\mathrm{s}}=0.25\\ \\mathrm{Hz}.$$\n输出噪声有效值\n$$V_n=e_n\\sqrt{\\Delta f_{\\rm ENBW}}=10\\ \\mathrm{nV/\\sqrt{Hz}}\\times\\sqrt{0.25\\ \\mathrm{Hz}}=5.0\\ \\mathrm{nV}.$$\n信号幅度 $V_s=1.0\\ \\mu\\mathrm{V}=1000$ nV，故输出信噪比（幅度比）\n$$\\mathrm{SNR}=\\frac{V_s}{V_n}=\\frac{1000\\ \\mathrm{nV}}{5.0\\ \\mathrm{nV}}=200.$$\n注意 $\\tau$ 越大，等效噪声带宽越窄、信噪比越高，但系统响应越慢（响应时间约 $\\tau$）；不能超过信号变化速度所允许的积分时间。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/data-simulation#1",
+    "node": "physics/modern-physics-experiment/data-simulation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在最小二乘拟合中，若模型正确且各数据点的方差 $\\sigma_i^2$ 估计正确，约化 $\\chi^2_\\nu$ 的期望值约为多少？",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. $n$",
+      "D. 2"
+    ],
+    "answer": "B",
+    "hint": "$\\chi^2=\\sum(y_i-\\mu_i)^2/\\sigma_i^2$ 服从自由度 $\\nu=n-p$ 的 $\\chi^2$ 分布，其期望为 $\\nu$。",
+    "explanation": "当 $y_i$ 是均值为模型值、方差为 $\\sigma_i^2$ 的独立高斯测量时，$\\chi^2=\\sum_i(y_i-\\mu_i)^2/\\sigma_i^2$ 服从自由度为 $\\nu=n-p$ 的 $\\chi^2$ 分布（$p$ 为拟合参数个数）。$\\chi^2$ 的期望为 $\\nu$，所以约化量 $\\chi^2_\\nu=\\chi^2/\\nu$ 的期望为 1。若 $\\chi^2_\\nu$ 远大于 1，可能是模型不合适或误差棒低估；远小于 1，则可能是 $\\sigma_i$ 高估、残差相关，或自由度与误差估计有误。故选 B。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/data-simulation#2",
+    "node": "physics/modern-physics-experiment/data-simulation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "对某量等精度独立测量 5 次，结果为 10.1、10.3、10.2、10.4、10.0（单位略）。求平均值、单次测量标准差 $s$ 以及平均值的标准误差 $s_{\\bar x}$。",
+    "options": [],
+    "answer": "$\\bar x=10.2$，$s\\approx0.158$，$s_{\\bar x}\\approx0.0707$",
+    "hint": "先求均值，再用 $s=\\sqrt{\\sum(x_i-\\bar x)^2/(n-1)}$，最后 $s_{\\bar x}=s/\\sqrt n$。",
+    "explanation": "均值\n$$\\bar x=\\frac{10.1+10.3+10.2+10.4+10.0}{5}=10.2.$$\n偏差依次为 $-0.1,\\ 0.1,\\ 0,\\ 0.2,\\ -0.2$，平方和 $0.01+0.01+0+0.04+0.04=0.10$。因此\n$$s=\\sqrt{\\frac{0.10}{5-1}}=\\sqrt{0.025}\\approx0.158,$$\n$$s_{\\bar x}=\\frac{s}{\\sqrt5}\\approx\\frac{0.158}{2.236}\\approx0.0707.$$\n这里 $s$ 描述单次测量的分散，均值的标准误差比它小 $\\sqrt5$ 倍；若还要计入仪器分辨力等 B 类分量，应再与 $s_{\\bar x}$ 平方和合成。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/data-simulation#3",
+    "node": "physics/modern-physics-experiment/data-simulation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "实验测得 5 组数据 $(x,y)$：$(0,1.0),(1,3.1),(2,4.9),(3,7.1),(4,8.9)$。按 $y=a+bx$ 作等权最小二乘拟合，求 $b$、$a$ 及它们各自的标准不确定度 $s_b$、$s_a$。",
+    "options": [],
+    "answer": "$b\\approx1.98$，$a\\approx1.04$，$s_b\\approx0.0346$，$s_a\\approx0.0849$",
+    "hint": "$\\bar x=2$，$\\bar y=5.0$，$\\sum(x-\\bar x)^2=10$，$\\sum(x-\\bar x)(y-\\bar y)=19.8$；$s_y^2=\\sum r_i^2/(n-2)$。",
+    "explanation": "$n=5$，$\\bar x=2$，$\\bar y=5.0$。\n$$\\sum(x_i-\\bar x)^2=(-2)^2+(-1)^2+0^2+1^2+2^2=10,$$\n$$\\sum(x_i-\\bar x)(y_i-\\bar y)=(-2)(-4)+(-1)(-1.9)+0+1(2.1)+2(3.9)=8+1.9+2.1+7.8=19.8.$$\n故\n$$b=\\frac{19.8}{10}=1.98,\\qquad a=\\bar y-b\\bar x=5.0-1.98\\times2=1.04.$$\n拟合值 $\\hat y_i=(1.04,\\ 3.02,\\ 5.00,\\ 6.98,\\ 8.96)$，残差 $r_i=y_i-\\hat y_i=(-0.04,\\ 0.08,\\ -0.10,\\ 0.12,\\ -0.06)$，平方和 $0.036$。因估计了两个参数，\n$$s_y^2=\\frac{\\sum r_i^2}{n-2}=\\frac{0.036}{3}=0.012.$$\n于是\n$$s_b=\\sqrt{\\frac{s_y^2}{\\sum(x_i-\\bar x)^2}}=\\sqrt{\\frac{0.012}{10}}\\approx0.0346,$$\n$$s_a=s_y\\sqrt{\\frac1n+\\frac{\\bar x^2}{\\sum(x_i-\\bar x)^2}}=\\sqrt{0.012\\times\\left(0.2+0.4\\right)}\\approx0.0849.$$\n这是只计随机残差的统计不确定度；若 $x$ 的测量误差不可忽略或存在系统误差，还需另行计入。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/data-simulation#4",
+    "node": "physics/modern-physics-experiment/data-simulation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某次拟合得到约化 $\\chi^2_\\nu=3.2$（$\\nu=20$）。这可能说明什么？请列出至少三种可能原因和应做的检查，不要直接断言\"模型错误\"。",
+    "options": [],
+    "answer": "可能原因：模型不适用或缺少物理项；$\\sigma_i$ 低估（漏计系统误差）；自由度或 $\\chi^2$ 计算错误；少数离群点；数据存在系统漂移。应检查残差图与标准化残差、核对误差估计与自由度、复核离群点与仪器稳定性，比较扩展模型，必要时重复实验；不能只凭一个数字断定模型错误。",
+    "hint": "$\\chi^2_\\nu$ 的期望为 1，标准差约 $\\sqrt{2/\\nu}$；偏大既可来自模型，也可来自误差棒或个别数据。",
+    "explanation": "自由度 $\\nu=20$ 时，$\\chi^2_\\nu$ 的期望为 1、标准差约 $\\sqrt{2/\\nu}\\approx0.32$。观测到 3.2 远大于典型统计涨落（偏差约 7 个标准差），说明数据与模型的偏差平均约为所用 $\\sigma_i$ 的 $\\sqrt{3.2}\\approx1.8$ 倍，值得认真排查，但不能单独据此断定模型错误。\n可能原因：① 模型不适用或缺少物理项（如本底、非线性、仪器展宽、系统效应）；② 不确定度 $\\sigma_i$ 给得太小（只算了读数误差，漏计定标或系统误差）；③ 自由度或 $\\chi^2$ 计算有误（权重、$\\sigma_i$ 单位、参数个数）；④ 少数离群点或数据录入错误；⑤ 数据随 $x$ 有系统漂移（残差呈弯曲或趋势）；⑥ 偶然统计涨落（概率很小但非零）。\n应做检查：作残差 $r_i$ 对 $x$ 的图与标准化残差 $r_i/\\sigma_i$；核对每个 $\\sigma_i$ 的来源与数值、自由度 $n-p$；检查离群点并用稳健方法；尝试合理的扩展模型并比较参数与 $\\chi^2$；重复测量或更换仪器；注意 $\\chi^2$ 对 $\\sigma_i$ 的正确性非常敏感。不可为了把 $\\chi^2_\\nu$ 调成 1 而随意删点或夸大误差；应报告所采用的处理与判断依据。"
+  },
+  {
+    "id": "physics/modern-physics-experiment/data-simulation#5",
+    "node": "physics/modern-physics-experiment/data-simulation",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "用 Monte Carlo 方法估计某事件的概率 $p=0.20$。若做 $N=10000$ 次独立模拟，事件计数的期望和标准差是多少？概率估计 $\\hat p$ 的标准不确定度是多少？若把模拟次数增至 $N'=40000$，$\\hat p$ 的标准不确定度又为多少？",
+    "options": [],
+    "answer": "计数期望 $2000$，标准差 $40$；$\\hat p=0.20\\pm0.004$；$N'=40000$ 时 $\\hat p=0.20\\pm0.002$。",
+    "hint": "计数 $C\\sim\\mathrm{Bin}(N,p)$，均值 $Np$，标准差 $\\sqrt{Np(1-p)}$；$\\hat p=C/N$ 的标准不确定度为 $\\sqrt{p(1-p)/N}$。",
+    "explanation": "事件计数 $C$ 服从二项分布 $\\mathrm{Bin}(N,p)$，$N=10000$、$p=0.20$：\n$$E[C]=Np=10000\\times0.20=2000,$$\n$$\\sigma_C=\\sqrt{Np(1-p)}=\\sqrt{10000\\times0.20\\times0.80}=\\sqrt{1600}=40.$$\n概率估计 $\\hat p=C/N$ 的期望为 0.20，标准不确定度\n$$\\sigma_{\\hat p}=\\sqrt{\\frac{p(1-p)}{N}}=\\sqrt{\\frac{0.16}{10000}}=0.004,$$\n即 $\\hat p=0.20\\pm0.004$（相对不确定度 2%）。当 $N'=40000$ 时，\n$$\\sigma_{\\hat p'}=\\sqrt{\\frac{0.16}{40000}}=0.002,$$\n不确定度减半（相对不确定度降至 1%）。一般地，模拟统计不确定度按 $1/\\sqrt N$ 减小；但模拟不能消除模型假设、系统效应与随机数质量带来的偏差，因此每次模拟都应做收敛性检查并用解析解或已知情形验证代码。若 $N'=40000$，计数的标准差变为 $\\sqrt{6400}=80$（计数随 $N$ 增大），但相对计数误差 $\\sigma_C/(Np)$ 随 $\\sqrt N$ 减小。"
+  }
+]

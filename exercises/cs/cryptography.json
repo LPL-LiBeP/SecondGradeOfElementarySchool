@@ -1,0 +1,342 @@
+[
+  {
+    "id": "cs/cryptography/classical-security#1",
+    "node": "cs/cryptography/classical-security",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于古典密码与 Kerckhoffs 原则，下列说法正确的是：",
+    "options": [
+      "A. 单表代换保留字母频率，频率分析可破译；密码系统的安全应依赖密钥保密，而不是算法保密",
+      "B. 多表代换中每个明文字母始终映射到同一个密文字母",
+      "C. Kerckhoffs 原则要求加密算法必须保密，只有如此才能安全",
+      "D. 置换密码改变了字母本身的频率分布，所以频率分析完全无效"
+    ],
+    "answer": "A",
+    "hint": "想想单表代换下字母频度与英语通常频度的对应关系；再回忆 Kerckhoffs 原则对算法和密钥各自的要求。",
+    "explanation": "单表代换只是对字母表作固定重排，明文中 e 的出现频率最高，密文中对应字母也会最高；统计密文字母频率并结合常见字母、双字母组即可恢复映射。多表代换才可能把同一明文字母在不同位置映射为不同密文字母（B 错）。置换（换位）只重排字母顺序，不改变字母出现次数，频率分析仍可发挥作用（D 错）。Kerckhoffs 原则要求除密钥外的系统细节都应可公开，安全应只依赖密钥（C 错）。"
+  },
+  {
+    "id": "cs/cryptography/classical-security#2",
+    "node": "cs/cryptography/classical-security",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出完美保密（perfect secrecy）的定义，并说明它与“看到密文后消息后验分布不变”为什么等价。",
+    "options": [],
+    "answer": "对任意消息分布、任意满足 μ(m)>0 的消息 m 和任意 Pr[C=c]>0 的密文 c，有 Pr[M=m | C=c]=Pr[M=m]；等价地，对任意 m,m' 和每个 c，Pr[E_K(m)=c]=Pr[E_K(m')=c]。由贝叶斯公式 Pr[M=m|C=c]=Pr[C=c|M=m]μ(m)/Pr[C=c]，后验等于先验当且仅当似然 Pr[C=c|M=m] 对 m 与 μ(m) 无关，即密文分布不随明文改变。",
+    "hint": "从贝叶斯公式出发；注意定义要对所有先验分布成立，因此最终条件不应依赖具体的 μ(m)。",
+    "explanation": "完美 secrecy 的最初定义是：观察到密文 c 后，消息的后验概率与先验概率完全相同。贝叶斯公式给出 Pr[M=m|C=c]=Pr[C=c|M=m]Pr[M=m]/Pr[C=c]。若对每个 m,c（在 c 有正概率时）后验等于先验，则 Pr[C=c|M=m]=Pr[C=c]，与 m 无关；对任意 m,m' 便有 Pr[E_K(m)=c]=Pr[E_K(m')=c]。反向，若每个 c 的似然对 m 都相同（或每个 E_K(m) 与 m' 的分布相同），代入贝叶斯即得后验不变。注意必须对所有消息分布成立；仅在某个先验（例如均匀分布）下成立不够。定义中还要处理 c 的概率为零的情形，通常只对 Pr[C=c]>0 的条件概率提出要求。"
+  },
+  {
+    "id": "cs/cryptography/classical-security#3",
+    "node": "cs/cryptography/classical-security",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明一次一密（OTP）$C=M\\oplus K$（$K$ 在 $\\{0,1\\}^n$ 上均匀、与 $M$ 独立）满足完美保密；若同一密钥加密两条消息，会泄露什么？",
+    "options": [],
+    "answer": "对任意 m,c，Pr[C=c|M=m]=Pr[K=c⊕m]=2^{−n}，与 m 无关；由完美保密的等价条件得证（后验等于先验）。重用密钥时 C₁⊕C₂=M₁⊕M₂，攻击者不需要密钥就得到两消息的异或；若知其中一条消息即可恢复另一条；若两消息相同则密文相同，暴露相等性；自然语言冗余还可被统计/填字攻击利用。因此密钥必须随机均匀、与消息等长且只使用一次。",
+    "hint": "写条件概率时固定 m,c，钥匙必须恰好等于 c⊕m；再看这个概率是否依赖 m。重用密钥则把两个密文异或，密钥抵消。",
+    "explanation": "正确性：K 均匀独立，Pr[K=k]=2^{−n}。对任意 m 和 c，Pr[C=c|M=m]=Pr[M⊕K=c|M=m]=Pr[K=m⊕c]=2^{−n}。因此对 m,m' 都有 Pr[C=c|M=m]=Pr[C=c|M=m']=2^{−n}，满足完美保密，且观察到 c 后 Pr[M=m|C=c]=Pr[M=m]。若 K 被复用，C₁=M₁⊕K，C₂=M₂⊕K，于是 C₁⊕C₂=M₁⊕M₂，密钥完全抵消。知道 M₁ 可求 M₂=C₁⊕C₂⊕M₁；若 M₁=M₂ 则 C₁=C₂；英语等低熵消息可猜出部分明文。若使用伪随机或重复密钥流，也会失去完美保密。注意 OTP 的完美保密要求密钥长度不短于消息、均匀随机且绝不复用；它不是计算安全意义下的“难以破解”，而是信息论意义上的无条件保密。"
+  },
+  {
+    "id": "cs/cryptography/classical-security#4",
+    "node": "cs/cryptography/classical-security",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：任何完美保密的对称加密方案都必须满足 $|\\mathcal K|\\ge|\\mathcal M|$。一次一密是否达到这个下界？",
+    "options": [],
+    "answer": "取消息上的均匀先验。对任意在密文支持中出现的 c，完美保密使每个 m 在该先验下后验概率仍为正，因此对每个 m 至少存在一个密钥 k 使 E_k(m) 能以正概率输出 c（随机加密也允许）。若同一个 (k,c) 能由两个不同消息 m 以正概率产生，则持有 k 的解密者收到 c 时无法以零错误同时输出 m 和 m'，与正确性矛盾。故对固定 c，不同 m 所对应的可用密钥集合两两不交且均非空；总共至少 |M| 个密钥，即 |K|≥|M|。一次一密对 |K|=|M|=2^n 取到等号。",
+    "hint": "固定一个可能出现的密文 c，要让每个明文 m 都能产生它；不同明文不能共用同一个密钥（否则同一密钥和同一密文要解出两个不同明文）。再数密钥个数。",
+    "explanation": "在消息上取均匀分布。对 c 满足 Pr[C=c]>0：完美保密定义要求对所有 m，Pr[M=m|C=c]=Pr[M=m]=1/|M|>0。因此对每个 m 都存在某条路径（某个密钥 k 与加密随机性 r）使 Enc_k(m;r)=c。若存在 m≠m' 与同一 k 都能以正概率产生 c，则 Dec_k(c) 必须以概率 1 输出 m，又必须以概率 1 输出 m'，不可能；这利用了正确性。于是对固定 c，可用的密钥集合 S_m(c) 对不同的 m 两两不交且非空。全集至多 |K| 个元素，故 |K|≥Σ_m |S_m(c)|≥|M|。对确定性方案可更直观：对每个 m 至少一个 k，而同一 k 不能把两个不同 m 都加密成同一 c；对随机方案上述集合论证仍成立。一次一密 |K|=|M|=2^n、每次均匀选密钥，达到下界，说明界是紧的。"
+  },
+  {
+    "id": "cs/cryptography/classical-security#5",
+    "node": "cs/cryptography/classical-security",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "比较信息论安全与计算安全：敌手能力、密钥长度要求与可证明性各有什么不同？",
+    "options": [],
+    "answer": "信息论安全（完美保密）对计算能力无界的敌手成立，要求即使有无穷计算也无法从密文获得更多信息；通常需要 |K|≥|M|（如 OTP），密钥长且一般只能用一次，安全由概率/信息论直接证明，不依赖困难性假设。计算安全只要求敌手是 PPT，允许以可忽略概率失败；密钥可远短于消息（通过伪随机性/困难问题），可重复使用并支持公钥密码、数字签名等丰富功能，但其证明依赖于计算困难性假设（如 OWF、CDH、DDH）和归约，不是无条件安全。",
+    "hint": "信息论安全问“即使有无穷算力能否破解”；计算安全问“所有多项式时间敌手是否都只有可忽略优势”。再想 OTP 与公钥加密的密钥长度与功能差异。",
+    "explanation": "信息论安全的典型是完美保密：密文的分布不随明文改变，贝叶斯后验不变；敌手可拥有无限计算能力，所以不能靠难度假设。Shannon 定理给出 |K|≥|M|，OTP 恰好达到，代价是长密钥与一次性使用。计算安全则把敌手限制为概率多项式时间（或相应高效资源），允许 |Pr[成功]−理想值|≤negl(n)；密钥只需 O(n) 位即可加密多项式长消息，由伪随机生成器/计算假设支撑。计算安全并不等于“实际不能破解”的含糊说法，而是有形式化的游戏与归约；它一般依赖未被证明的假设（大整数分解、离散对数、OWF、PRG）。信息论安全的功能也较受限（认证、密钥协商的丰富性有限），公钥密码和签名只能建立在计算假设之上。两者不是绝对强弱：信息论安全对敌手更强，但对原语功能与密钥效率的代价更大。"
+  },
+  {
+    "id": "cs/cryptography/computational-security#1",
+    "node": "cs/cryptography/computational-security",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出可忽略函数的定义；为什么计算安全中要把敌手限制为 PPT，而不是允许任意计算能力？",
+    "options": [],
+    "answer": "函数 f 可忽略，若对每个常数 c>0 存在 n₀，使所有 n>n₀ 有 f(n)<n^{−c}；等价地 f(n)=n^{−ω(1)}。计算安全中敌手限制为 PPT（随机化、多项式时间）。若无此限制，敌手可枚举所有密钥、暴力求逆或解任意可判定问题，绝大多数基于计算困难性的安全目标都会失效；同时可忽略误差与 PPT 的封闭性相配，使概率多项式次的重复仍是多项式时间并保持可忽略总误差。",
+    "hint": "可忽略比任何多项式倒数都小，但不是零。没有时间约束的“敌手”可以穷举 O(2^n) 个密钥；有限时间模型才让“足够小”的错误和“足够难”的问题有意义。",
+    "explanation": "定义可忽略函数时，对每个多项式倒数 n^{−c}，充分大 n 后错误率都小于它；常见例子 n^{−log n}、2^{−n}。这不是某个固定的小常数。计算安全定义中的概率通常对算法随机性、密钥和挑战取平均，敌手 A 的“优势”必须对所有 PPT A 可忽略；否则称存在多项式时间攻击。若允许任意（无界）计算，A 可立刻穷举密钥空间（如 2^n 个）或直接检查所有候选明文；甚至对于 OWF，无界搜索总能找到原像。因此信息论安全与计算安全对应两种不同敌手模型。PPT 也保证归约、混合论证中多项式次调用敌手、多项式次重复试验等运算仍是多项式时间；可忽略函数对多项式因子乘积封闭（poly·negl 仍 negl），这使安全参数选择/误差放缩自洽。"
+  },
+  {
+    "id": "cs/cryptography/computational-security#2",
+    "node": "cs/cryptography/computational-security",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "写出计算不可区分性的定义，并解释混合论证（hybrid argument）与归约（reduction）在安全证明中各自扮演的角色。",
+    "options": [],
+    "answer": "两个分布族 {X_n}、{Y_n} 计算不可区分，若对所有 PPT 区分器 D，|Pr[D(X_n)=1]−Pr[D(Y_n)=1]|≤negl(n)。混合论证：构造多项式长的中间分布序列 H₀=X,…,H_t=Y，证明每对相邻 H_i,H_{i+1} 不可区分；用三角不等式，总优势≤Σ 相邻优势≤t·negl=negl，把“两个复杂分布”的比较拆成“许多易证的一步”的比较。归约：假设存在 PPT 敌手 A 以不可忽略优势攻破方案，构造一个 PPT 算法 B 利用 A 作为子程序来求解已知困难问题（或区分某个假设分布）；若 B 成功则矛盾，故方案安全。归约负责把计算假设转成安全性，混合负责处理多步/多实例。",
+    "hint": "不可区分是“任何高效区分器都分不出来”。归约把攻破方案变成攻破假设；混合则常把一长串依赖随机性的游戏逐步替换，每一步只差一个可证明的小改动。",
+    "explanation": "计算不可区分是渐近的：对每个 PPT D，优势可忽略。混合论证利用优势的三角不等式：若 H₀ 与 H_t 之间插入 t=poly(n) 个混合分布，则 adv(D,H₀,H_t)≤Σ_{i=0}^{t−1} adv(D,Hᵢ,H_{i+1})；每项 negl 时 t 项仍是 negl（多项式个可忽略之和可忽略）。典型用法是在 PRG/PRF 证明中逐位替换随机串，或在安全性游戏中逐步改变游戏规则。归约则通常是一个假设：若存在针对方案的 PPT 敌手 A，则构造 PPT B（调用 A，可能还要模拟其视图）在多项式时间以非可忽略概率解决困难问题，与假设矛盾。归约要保证模拟精确（或与真实分布不可区分），并且时间和成功概率损失可接受。混合与归约常一起出现：先用混合论证把游戏替换到容易分析的游戏，再把最后一步归约到困难问题。注意两者都不是“概率小所以每个样本都错不了”；它们处理的是对所有高效敌手的不可区分/可忽略优势。"
+  },
+  {
+    "id": "cs/cryptography/computational-security#3",
+    "node": "cs/cryptography/computational-security",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "写出单向函数（OWF）的定义；证明 OWF 存在蕴含 P≠NP，并说明为什么反向蕴含尚未成立。",
+    "options": [],
+    "answer": "OWF：f:{0,1}^*→{0,1}^* 可在多项式时间计算，且对每个 PPT 算法 A，Pr_{x←{0,1}^n}[A(f(x))∈f^{−1}(f(x))]≤negl(n)。若 P=NP：给定 y=f(x)，判定是否存在原像、并逐位自归约搜索一个原像都是 NP 搜索问题，可在多项式时间完成；与 OWF 不可求逆矛盾，故 OWF⇒P≠NP。反向未知：P≠NP 只是最坏情形判定困难，OWF 要求对随机选 x 的 f(x) 平均情形不可求逆（且是搜索问题），比 P≠NP 更强的平均情形假设；现有理论不能证明 P≠NP 就存在 OWF。",
+    "hint": "求逆是一个 NP 搜索问题：验证候选 x 只需算 f(x)。如果 P=NP，可用多项式时间判定原像存在并用自归约求出一个。反向要注意 OWF 是“平均情形、搜索型”的困难，不是“存在一个难判定实例”。",
+    "explanation": "OWF 的定义要强调：f 可有效计算；对所有概率多项式时间 A，随机输入的原像恢复成功概率可忽略；找到任意一个原像即可，不要求等于原来的 x。若 P=NP，则关系 R={(y,x):f(x)=y} 是多项式时间可验证的 NP 关系；对给定 y，可先判定是否存在 x，再逐位询问“是否存在原像以当前前缀开头”，每次调用 P 的判定器，得到完整原像。于是 y 总能被有效求逆，违背 OWF。故 OWF⇒P≠NP。反向不成立是一个未证明的命题：P≠NP 不直接推出 OWF；最坏情形的 NP 困难可能不存在平均情形困难，也可能困难问题结构不适合构造单向映射。IMPAGLIAZZO 的五世界等直觉说明，密码学需要的“平均情形困难/单向性”比 P≠NP 更强；此外 OWF 还必须有可有效计算的验证关系和搜索特性。当前无证据把 P≠NP 当充分条件。"
+  },
+  {
+    "id": "cs/cryptography/computational-security#4",
+    "node": "cs/cryptography/computational-security",
+    "difficulty": 4,
+    "type": "short",
+    "question": "什么是硬核谓词？陈述 Goldreich–Levin 定理并解释它如何把“整体难求逆”变成“某个可用的不可预测位”。",
+    "options": [],
+    "answer": "硬核谓词 B 是多项式时间可计算谓词；对每个 PPT 预测器 A，Pr[A(f(x))=B(x)]≤1/2+negl(n)。Goldreich–Levin：若 f 单向，定义 g(x,r)=(f(x),r)，|r|=|x|，则 b(x,r)=〈x,r〉 mod 2（内积奇偶）是 g 的硬核谓词。若存在 A 以不可忽略优势预测 b(x,r)，则可通过随机自归约/Goldreich–Levin 算法，用 A 作为子程序从 f(x) 有效恢复 x；与 f 单向矛盾。于是“求完整原像”的难问题可用来得到“随机线性泛函的一位”的不可预测性。",
+    "hint": "硬核谓词的预测成功率只能比瞎猜 1/2 多可忽略。内积只泄露 x 的一个随机线性位；若这一位也明显优于猜测，就可通过改变随机 r 和组合多次预测来恢复 x 的全部位。",
+    "explanation": "硬核谓词不是“难计算的位”（它要多项式时间可算），而是“知道 f(x) 后仍不能比随机猜测好多少的位”。Goldreich–Levin 定理（通常先设 f 保持长度）定义 g(x,r)=(f(x),r)，b(x,r)=Σ_i x_i r_i mod 2。若存在 PPT 预测器 P 使 Pr[P(g(x,r))=b(x,r)]≥1/2+δ 且 δ 不可忽略，则可以利用 P 对随机选择的 r 查询；对随机 r 的内积做多数/估值，并结合自归约和随机线性代数恢复 x 的每一位（或列出候选），从而以不可忽略概率求逆 f，矛盾。技术证明较细（需处理小优势、多个随机 r、重构的误差），但直觉是：预测随机线性奇偶性看似只泄露一比特，然而一个对随机 r 明显优于 1/2 的预测器同时提供了 x 的全局线性信息，足以反推 x。该定理说明 OWF 可转化为一个带硬核位的 OWF（也是构造 PRG、零知识等的基础）。"
+  },
+  {
+    "id": "cs/cryptography/computational-security#5",
+    "node": "cs/cryptography/computational-security",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "比较 PRG、PRF、PRP 的定义；GGM 如何从 PRG 构造 PRF？为什么 PRP 在块长足够大时可以当作 PRF？",
+    "options": [],
+    "answer": "PRG：G:{0,1}^n→{0,1}^{l(n)}（l>n）为 PPT，G(U_n) 与 U_{l(n)} 计算不可区分。PRF：密钥 k 的随机函数 F_k:{0,1}^{in}→{0,1}^{out} 与随机函数对 PPT oracle 区分器不可区分。PRP：密钥置换 E_k:{0,1}^n→{0,1}^n，与随机置换（及其逆）对 PPT oracle 区分器不可区分。GGM：从长度加倍 PRG 出发，把密钥作根；每层用 G 扩展当前节点为左右子标签，输入的第 i 位决定走左或右，走 d 层后取叶标签；安全性由逐层混合论证归约到 PRG。PRP 当 PRF：PRP/PRF switching lemma 给出 q 次查询时优势至多约 q(q−1)/(2·2^n) 量级；块长 n 足够大（例如 2^n≫q^2）时不可区分，且 PRP 的逆查询能力不影响其作为 PRF 的安全性（无逆查询时差别由该界控制）。",
+    "hint": "PRP 有逆且是双射；随机函数一般不是双射，但若非正式地说“随机函数几乎也是置换”，则碰撞概率约 q²/2^n，块长够大时几乎不碰撞。GGM 把 PRG 的一步“扩展”重复成树。",
+    "explanation": "PRG 用短随机种子生成更长伪随机串；PRF 用密钥生成函数值，敌手可自适应查询；PRP 是带逆的 keyed permutation，敌手可查询正向和逆向。GGM 构造：令 G 为长度加倍 PRG；根标签为 k；对节点标签 x 定义其左、右孩子为 G(x) 的前一半/后一半；输入 w=w₁…w_d 时依次按 w_i 走左右，输出叶标签。对 GGM 的任意自适应查询，可逐层把树中未查询节点的 G 输出换成随机值，每步是 PRG 安全性的归约；最终各叶值接近独立随机，得到 PRF。PRP/PRF switching lemma：对访问次数≤q 的 oracle 算法，随机函数与随机置换的区分优势 ≤ q(q−1)/(2·2^n) 量级（具体常数与是否含逆查询有关）；因为 q 次查询下，随机函数发生任何碰撞的概率约 q²/2^n。当块长 n 满足 q²≪2^n 时，混淆 PRF 与 PRP 的优势可忽略。PRP 有逆这一点本身也通常不破坏 PRF 安全，前提是块长足够大且查询次数受多项式限制。"
+  },
+  {
+    "id": "cs/cryptography/block-ciphers#1",
+    "node": "cs/cryptography/block-ciphers",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出分组密码的 PRP 定义，说明为什么 PRP 可在适当参数下当作 PRF，并比较 ECB 与 CBC 对相同明文块的处理。",
+    "options": [],
+    "answer": "PRP：密钥 k 的加密 E_k:{0,1}^n→{0,1}^n 是置换，且有高效逆；对任意 PPT oracle 区分器 D，|Pr[D^{E_k,E_k^{−1}}=1]−Pr[D^{π,π^{−1}}=1]|≤negl(n)，π 为随机置换。PRP/PRF switching lemma：q 次查询时，随机置换与随机函数（有逆查询需区分）的优势至多约 q(q−1)/(2·2^n)，块长 n 足够大且 q 多项式时不可区分，因此可用 PRP 当 PRF。ECB 逐块独立且确定性，相同明文块在同一密钥下总得相同密文块，暴露相等性；CBC 加密时 C_i=E_K(P_i⊕C_{i−1})，随机 IV 与链式依赖使相同明文块在不同位置/消息中（以高概率）产生不同密文块，且加密不能任意并行。",
+    "hint": "PRP 与 PRF 只差“是否置换”，碰撞概率给出分界。ECB 没有位置/历史依赖；CBC 把前一块密文混入下一块明文。",
+    "explanation": "PRP（pseudorandom permutation）是 keyed bijection，安全性要求敌手在有正逆查询 oracle 下无法区分真实置换与均匀随机置换。PRF（pseudorandom function）则没有逆要求，输出不一定是置换。PRP/PRF switching lemma 说明对最多 q 次查询的区分器，随机函数与随机置换的统计距离约 q(q−1)/(2·2^n)（若查询包含逆，界的形式类似）；当 q=1 时两者完全相同，当 q≪2^{n/2} 时碰撞概率小。因此 AES 等块长 128 位的安全 PRP 在 q 远小于 2^64 时通常被当作 PRF 使用。ECB：C_i=E_K(P_i)，各块独立；同一明文块重复出现产生相同密文块（也可并行），因此不能隐藏数据模式，不是语义安全。CBC：C_0=IV 随机独立，C_i=E_K(P_i⊕C_{i−1})；相同明文块是否产生相同密文取决于前一块状态，随机 IV 使不同消息的加密随机化；链式依赖使加密串行，但解密可并行。需注意 CBC 本身只提供机密性，必须配合 MAC 才能防篡改；ECB 有时与确定性/随机化有关，但直接用于加密消息不安全。"
+  },
+  {
+    "id": "cs/cryptography/block-ciphers#2",
+    "node": "cs/cryptography/block-ciphers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 CBC 的加解密公式，解释随机 IV、填充与 padding oracle 的关系；如何避免这类攻击？",
+    "options": [],
+    "answer": "CBC：C_0=IV（每次均匀随机），C_i=E_K(P_i⊕C_{i−1})；解密 P_i=D_K(C_i)⊕C_{i−1}。明文需填充到块长整数倍（如 PKCS#7）。若解密实现把“填充是否合法”通过错误消息/时序/连接关闭等区分出来，就是 padding oracle：攻击者篡改前一块 C_{i−1}（从而改变 P_i），观察服务器是否报告填充错误，可逐字节恢复 D_K(C_i) 并进而解密/伪造明文。防范：使用 AEAD（如 AES-GCM）或 Encrypt-then-MAC 并先验 MAC；对解密失败返回统一、恒时的错误，绝不暴露填充/解密细节；填充校验与解密在认证通过后进行；随机 IV 只防确定性泄漏，不能替代完整性认证。",
+    "hint": "把 P_i=D_K(C_i)⊕C_{i−1} 改写：篡改 C_{i−1} 的某个字节会直接翻转 P_i 对应字节；若实现再告诉你填充对不对，就把不可见明文变成了可查询 oracle。",
+    "explanation": "加密：随机选 IV（常写作 C_0），对 i≥1 计算 C_i=E_K(P_i⊕C_{i−1})。解密：P_i=D_K(C_i)⊕C_{i−1}。随机 IV 让同一明文每次加密得到不同密文，避免泄露前缀/相等模式；IV 不必秘密但应不可预测且每次新消息随机。Padding 把非整块明文（或 PKCS#7 的 k 个值 k）补到块长倍数。Padding oracle 的根源：CBC 只保证机密性，不保证完整性；密文可被按位修改，解密后修改会传播到对应明文块。攻击者把 C_{i−1} 的第 j 字节改为 g，则 P_i 的第 j 字节变为原值⊕g；向服务器提交修改后的密文，若服务器明确回答“padding 错”或行为/时间不同，攻击者便可用至多 256 次左右的查询猜出 D_K(C_i) 相应字节，进而构造有效明文或伪造前缀。即便只返回统一的“解密失败”，也要小心长度/时序侧信道。最佳做法是认证加密（AEAD），或在 CBC 上做 Encrypt-then-MAC：先验证外层 MAC 再用密钥解密，任何篡改直接拒绝，且错误信息/执行时间统一；不要用 MAC-then-Encrypt 的简单形式或对未经认证的密文先做填充检查。"
+  },
+  {
+    "id": "cs/cryptography/block-ciphers#3",
+    "node": "cs/cryptography/block-ciphers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 CTR 模式，分析 nonce 重用的后果；GCM 中为什么同样不能重用 nonce？",
+    "options": [],
+    "answer": "CTR：选唯一 nonce N，第 i 个计数器块为 N∥i（或 N+i 的适当编码），计算 C_i=P_i⊕E_K(N∥i)，解密相同异或操作；可并行。nonce 重用（同一 K 与 N 用于两条消息）会重复相同密钥流，故 C₁⊕C₂=P₁⊕P₂；已知一条明文即可恢复另一条，且相等性泄漏。GCM 用 CTR 加密并以 GHASH 认证；nonce 重用也使认证侧失去安全（可泄露认证子密钥/构造伪造），所以 GCM 的 (K,N) 必须唯一，违反即灾难性失效。",
+    "hint": "CTR 把分组密码当流密码：nonce 决定整条密钥流。两条消息同一 nonce 相当于两次使用同一 OTP 密钥流。GCM 的标签还依赖同一 nonce 下的 masking，重用同样致命。",
+    "explanation": "CTR 加密：C_i=P_i⊕E_K(T_i)，其中 T_i 是由随机/唯一 nonce N 与块计数 i 构造的计数器块，E_K(T_i) 是密钥流块；解密为 P_i=C_i⊕E_K(T_i)。优点是可并行、只需分组密码加密方向、无需填充。要求：对每个固定密钥，每个 nonce 只会用一次，且计数器不溢出回绕。若两消息同 nonce，密钥流完全相同：C₁_i⊕C₂_i=P₁_i⊕P₂_i；若其中一条消息已知或可猜，另一条被恢复；若两条明文相同对应位置相同，密文相等。若消息很长导致计数器回绕并重用 keystream，也同样泄露。GCM 是 CTR 加密 + GHASH 认证标签，标签计算为 GHASH_H(A,C)⊕E_K(J_0)，其中 J_0 由 nonce 推出、H 为与密钥相关的认证子密钥。nonce 重用使 E_K(J_0) 相同，且两密文/标签的异或可给出关于 H 的方程，从而可能恢复 H 并伪造任意消息；因此 GCM 的 nonce 必须严格唯一，不只是“最好随机”。工程上通常用计数器 nonce 管理或 96 位随机 nonce 并限定使用次数。"
+  },
+  {
+    "id": "cs/cryptography/block-ciphers#4",
+    "node": "cs/cryptography/block-ciphers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "定义 Hash 的抗原像、抗第二原像和抗碰撞，并用生日界说明：为什么 $n$ 位摘要的碰撞安全约为 $2^{n/2}$，而原像安全约为 $2^n$？",
+    "options": [],
+    "answer": "抗原像：给定 y=H(x)，对随机 x（或任意 y 在像中）找 x' 使 H(x')=y 困难。抗第二原像：给定一个具体 x，找 x'≠x 且 H(x')=H(x) 困难。抗碰撞：找任意 x≠x' 使 H(x)=H(x') 困难。若随机选 q 个值，碰撞概率由生日近似 ≈1−exp(−q(q−1)/(2·2^n))≈q²/(2·2^n)；取 q≈2^{n/2} 使碰撞概率为常数，故抗碰撞安全最多约 2^{n/2} 次哈希查询。固定 y 的原像空间为 2^n 个可能值，暴力搜索约 2^n 次；抗第二原像对固定 x 的穷举也约 2^n 次。",
+    "hint": "生日悖论：q 个随机输出两两比较，共有约 q²/2 对，每对碰撞概率 1/2^n。原像则是固定一个目标，逐个猜对的概率 1/2^n，需要约 2^n 次。",
+    "explanation": "设 H:{0,1}^*→{0,1}^n 为理想随机函数。抗原像（preimage resistance）：给定 y（由某个随机 x 产生），找到 x' 使 H(x')=y；每次随机猜测命中概率约 2^{−n}，穷举约 2^n。抗第二原像（second-preimage resistance）：给定具体 x 及 y=H(x)，找不同的 x' 碰撞 y；理想情况下仍需约 2^n 次（虽然整个值域中可能有很多原像，但求一个仍靠随机搜索）。抗碰撞（collision resistance）：寻找任意 x≠x' 使 H(x)=H(x')；生日效应下，q 次独立查询出现碰撞的概率约 1−e^{−q(q−1)/(2·2^n)}；令 q≈2^{n/2} 时约 1−e^{−1/2}≈0.39。因此 n 位摘要最多提供约 n/2 比特的碰撞安全，不能把 256 位摘要说成“256 比特抗碰撞”；要得到 128 位碰撞安全应使用约 256 位摘要。原像与第二原像一般约 2^n。关系上：碰撞敌手若找到任意碰撞，当然也违反了“不存在碰撞”，所以通常抗碰撞强于抗第二原像；但抗碰撞并不意味着难找指定 y 的原像（例如截断/某些构造反例），三者不应混为一谈。"
+  },
+  {
+    "id": "cs/cryptography/block-ciphers#5",
+    "node": "cs/cryptography/block-ciphers",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "描述 Merkle–Damgård 构造和长度扩展攻击，解释 HMAC 为何能避免简单前缀 MAC 的缺陷。",
+    "options": [],
+    "answer": "Merkle–Damgård：把消息填充到块长整数倍（含 1 位、若干 0 和长度编码），初始值为 IV；逐块 h_i=f(h_{i−1},M_i)，输出最后链值。长度扩展：已知 H(M) 和 len(M) 时，无需知道 M 的内容，就能以 H(M) 为链值继续处理 pad(M)∥X，算出 H(M∥pad(M)∥X)。因此若用 H(K∥M) 作前缀 MAC，攻击者可能扩展出未授权消息的合法 MAC。HMAC：H((K⊕opad)∥H((K⊕ipad)∥M))，内层先对密钥与消息做一次 Hash，外层再用另一把派生密钥对结果做 Hash；嵌套和密钥双重设置阻断了直接长度扩展，并在标准假设下可作为 PRF。",
+    "hint": "长度扩展的关键：最终摘要本身就是最后一个链值，不知道消息也能把它当作中间状态继续压下一块。普通前缀 MAC 的密钥只在最开始，扩展后仍然成立。HMAC 的内层摘要作为外层输入的一部分，外层密钥并没有被绕过。",
+    "explanation": "Merkle–Damgård 压缩函数 f:{0,1}^n×{0,1}^b→{0,1}^n；对消息 M 先做 MD 填充（追加 1、0 到适当长度、再写消息长度），分为 b 位块 M₁,…,M_t，令 h_0=IV，h_i=f(h_{i−1},M_i)，输出 H(M)=h_t。正确的填充保证不同长度消息不会在块边界混叠。长度扩展：由于 H(M)=h_t 且攻击者知道 len(M)，可自己构造 pad(M) 的块，计算 h_{t+1}=f(h_t,pad(M)块)，再继续压 X，得到 H(M∥pad(M)∥X)。若 MAC 是 H(K∥M) 且攻击者知道 len(K) 与 H(K∥M)，则同样能算出伪造消息 K∥M∥pad(M)∥X 的 MAC（K 长度可通过常见密钥长度猜测）。HMAC 用 K⁺（长度归一到块长）分别与 ipad/opad 异或，令 inner=H(K⁺⊕ipad∥M)，outer=H(K⁺⊕opad∥inner)。内层已经把消息做了一次压缩；外层输入不是“可继续扩展的公开链值”，攻击者不知道 K⁺，无法直接构造新的内层/外层正确链值。HMAC 安全性可在底层压缩函数为 PRF 等假设下证明，是实际标准；但不应把它与“简单 H(K∥M)”混同。"
+  },
+  {
+    "id": "cs/cryptography/public-key#1",
+    "node": "cs/cryptography/public-key",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出公钥加密的 IND-CPA 游戏；为什么确定性的公钥加密不可能 IND-CPA？",
+    "options": [],
+    "answer": "游戏：KeyGen 给 (pk,sk)；敌手 A 得 pk，选择等长 m₀,m₁；挑战者随机 b←{0,1}，给出 c=Enc(pk,m_b)；A 输出 b'。优势 Adv=|Pr[b'=b]−1/2| 可忽略则 IND-CPA（可允许加密 oracle 查询，公钥下可自行加密）。确定性 PKE 不可能 IND-CPA：A 用 pk 计算 Enc(pk,m₀)、Enc(pk,m₁)，与挑战 c 比较，即可判断 b；因为正确性保证 m₀≠m₁ 的密文不同。",
+    "hint": "公钥是公开的，A 可自己加密任意消息。若加密确定，挑战密文必等于两个候选密文中的一个，直接对比即可。",
+    "explanation": "IND-CPA 是选择明文攻击下的不可区分性：挑战者生成密钥，敌手获得 pk；敌手提交两个等长消息 m₀,m₁；挑战者随机选一位 b 加密 m_b 返回 c；敌手继续可访问加密 oracle（PKE 中可由 pk 模拟），最后猜 b。安全要求任何 PPT A 的优势 ≤negl(n)。若 Enc 是确定性函数，A 只需在收到 c 前或后用 pk 计算 c₀=Enc(pk,m₀), c₁=Enc(pk,m₁)；正确性意味着 m₀≠m₁ 时 c₀≠c₁，拿 c 与它们比较即可猜中。更一般地，相同明文总得相同密文，泄露相等性，是确定性加密的通病。因此 IND-CPA 安全 PKE 的加密必须是随机化的（或至少引入对手不可预测的随机性/新鲜性），如 RSA-OAEP、ElGamal 随机数 r。注意“确定性加密”与“确定性签名”不同：加密需要隐藏消息，签名在可验证性下通常也需随机化/Hash，但目的不同。"
+  },
+  {
+    "id": "cs/cryptography/public-key#2",
+    "node": "cs/cryptography/public-key",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 RSA 的密钥生成、加密、解密；证明其正确性，并区分“分解困难”假设与“RSA 问题困难”假设。",
+    "options": [],
+    "answer": "KeyGen：选大素数 p,q，n=pq，φ(n)=(p−1)(q−1)；选 1<e<φ(n) 且 gcd(e,φ(n))=1；d=e^{−1} mod φ(n)。pk=(n,e)，sk=(n,d)（也可含 p,q）。加密 c=m^e mod n，解密 m=c^d mod n。正确性：ed≡1 mod φ(n)，对 gcd(m,n)=1，由欧拉定理 (m^e)^d=m^{ed}≡m mod n；对 m 被 p 或 q 整除的情形用 CRT/Fermat 同样可证，故对所有 m∈Z_n 成立。分解假设：给定 n 难以求出 p,q；若可分解 n，则算出 φ(n) 和 d，故容易解 RSA。RSA 假设：给定 (n,e) 和随机密文 c=m^e mod n，难以恢复 m；没有已知归约表明破解 RSA 就能分解 n，故它是独立（可能更强）的假设。",
+    "hint": "正确性分 m 与 n 互素/不互素两种情况，用欧拉定理与 CRT 检查模 p、模 q。分解 n 可直接得私钥；但 RSA 反演难未必等价于分解难。",
+    "explanation": "RSA 密钥生成中 e 与 φ(n) 互素，故 d=ed mod φ。加密/解密正确性：ed=1+kφ(n)。若 gcd(m,n)=1，欧拉定理给 m^{φ(n)}≡1 mod n，故 (m^e)^d=m^{1+kφ(n)}≡m mod n。若 p|m，则 m^{ed}≡0≡m mod p；模 q 若 q∤m，则由费马 m^{q−1}≡1，ed≡1 mod (q−1)（因 q−1|φ(n)），得 m^{ed}≡m mod q；若 q|m 则两边 0。对所有 m 取 CRT，得 mod n 同余。分解假设（Factoring）是给定合数 n=pq 难分解；RSA 反演假设（RSA problem）是给定 (n,e) 与 y=x^e mod n 难求 x。分解容易 ⇒ RSA 容易：因 p,q→φ→d→解密/求逆。但目前没有反过来“RSA 容易 ⇒ 分解容易”的已知归约，因此 RSA 假设可能比分解假设更强（RSA 可能被不分解 n 的算法破解）。此外，RSA 反演假设本身并不足以让“教科书 RSA”成为安全加密（它确定性、可乘），需要 OAEP 等变换与额外证明。"
+  },
+  {
+    "id": "cs/cryptography/public-key#3",
+    "node": "cs/cryptography/public-key",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "解释教科书 RSA 的可乘性如何破坏安全性；OAEP 的随机化为何必要？",
+    "options": [],
+    "answer": "教科书 RSA：E(m)=m^e mod n，满足 E(m₁)E(m₂) mod n=(m₁m₂)^e=E(m₁m₂)，是乘法同态。攻击者可由 c=E(m) 构造 c'=c·r^e=E(mr) 让解密 oracle 解密得 mr，再乘 r^{−1} 得 m（选择密文攻击）；签名中也可由 m₁、m₂ 的签名伪造 m₁m₂ 的签名；且加密确定性，IND-CPA 下可重加密比较。OAEP 用随机种子+Hash 对消息编码（OAEP 编码包含消息与随机数，经 MGF 掩码），每次加密以高概率产生不同编码，打破确定性/可比较性，并让解密可检查编码冗余；RSA-OAEP 在随机 oracle 模型下（相对 RSA 假设）可达 IND-CCA2。随机化是让相同明文产生不同密文、抵抗重加密/乘法攻击的必要非充分条件；还需恰当编码和整体安全性证明。",
+    "hint": "在 RSA 中，密文相乘对应明文相乘；若攻击者能让解密器解一个相关密文，就能反推原消息。OAEP 先随机化并散布消息，让密文不再保持简单乘积关系。",
+    "explanation": "RSA 的可乘性是代数结构：c₁c₂=(m₁m₂)^e mod n。若解密服务对攻击者选定的密文返回明文，攻击者先得挑战密文 c=m^e，随机取 r，计算 c'=c·r^e；解密 oracle 返回 m'=mr mod n；计算 m=m'·r^{−1} mod n。这不需要分解 n，直接违反 CCA 安全。类似地，若签名是 σ=m^d，则 σ₁σ₂=(m₁m₂)^d 是 m₁m₂ 的合法签名，攻击者由两条消息的签名伪造其乘积；甚至对随机选择的 σ，令 m=σ^e 即可得到某个 m 的合法“存在性”伪造（不需要密钥）。确定性也使 IND-CPA 失败：A 用 pk 重加密候选 m₀,m₁ 与挑战比较。OAEP 是带随机种子的编码：先用 Hash 对消息做变换，再用 mask generation function 通过两个 Hash 产生掩码，把消息和随机种子混合；加密是对编码后的整数做 RSA。随机种子只在加密时生成，使每次密文不同，且编码结构使解密方能验证格式；在 ROM 中证明 RSA-OAEP 的 IND-CCA2 安全性。必须注意：仅“随机填充几个 bit”并不自动安全，OAEP 的具体构造与归约必要；其他方案如 PKCS#1 v1.5 加密已有 padding oracle 攻击历史，应使用现代标准。"
+  },
+  {
+    "id": "cs/cryptography/public-key#4",
+    "node": "cs/cryptography/public-key",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 Diffie–Hellman 与 ElGamal；说明 CDH、DDH 与 DL 的关系，以及 ElGamal 为何需要新鲜随机数。",
+    "options": [],
+    "answer": "DH：群 G 阶 q、生成元 g；Alice 选 a，发 g^a；Bob 选 b，发 g^b；共享 g^{ab}。DL：由 g^x 求 x；CDH：由 g^a,g^b 求 g^{ab}；DDH：区分 (g^a,g^b,g^{ab}) 与 (g^a,g^b,g^c)（c 随机）。若 DL 易解则 CDH 易解（求出 a 后算 (g^b)^a）；若 CDH 易解则 DDH 易解（算出候选比较）。取逆否：DDH 难 ⇒ CDH 难 ⇒ DL 难，即 DDH 是最强假设。ElGamal：pk 含 h=g^x，加密选 r←Z_q，c₁=g^r，c₂=m·h^r；解密 m=c₂·(c₁^x)^{−1}。若 r 重用，c₁ 相同且 c₂/c₂'=m/m'，直接泄露消息比值；故每条消息必须新鲜均匀 r（并可用 DDH 归纳 IND-CPA）。",
+    "hint": "把问题按“求解”与“区分”排序：能求离散对数就能算 CDH；能算 CDH 就能识别 DDH 元组。ElGamal 的密文 c₂ 用 h^r 掩码，若 r 不变掩码关系就被消去。",
+    "explanation": "DL（discrete log）问题：给定 g,g^x 求 x；CDH（computational DH）：给定 g^a,g^b 求 g^{ab}；DDH（decisional DH）：区分 (g^a,g^b,g^{ab}) 与 (g^a,g^b,g^c)，其中 a,b,c 随机。求解 DL 可求 a 再算 (g^b)^a，所以 DL 容易 ⇒ CDH 容易；CDH 容易则对 DDH 挑战算出 g^{ab} 并比较，故 CDH 容易 ⇒ DDH 容易。因此难度层级：DL 假设最弱（最易成立/最保守），CDH 居中，DDH 最强，即 DDH 难 ⇒ CDH 难 ⇒ DL 难。DH 被动安全可归约到 CDH（不能算出共享密钥）或 DDH（共享密钥与随机不可区分）；它本身不认证双方，存在中间人攻击（MITM），需签名/认证密钥交换。ElGamal 用 pk=(G,q,g,h=g^x)：Enc 选随机 r，C=(g^r, m·h^r)，Dec 计算 m=C₂·(C₁^x)^{−1}=m·g^{rx}·g^{−rx}。正确性显然。若同一 r 用于两条消息，C₁ 相同，C₂/C₂'=m/m'；攻击者可恢复明文比，若其一可猜则另一泄露；若 m=m' 也暴露相等性。ElGamal 的 IND-CPA 安全性通常在 DDH 假设下证明（消息需编码为群元素且随机 r 每次新鲜）。"
+  },
+  {
+    "id": "cs/cryptography/public-key#5",
+    "node": "cs/cryptography/public-key",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "写出 EUF-CMA 定义，并说明 RSA 签名为什么要“哈希后再签名”且不能直接用 RSA 乘法伪造；混合加密如何解决公钥加密的效率问题？",
+    "options": [],
+    "answer": "EUF-CMA（强不可伪造，选择消息攻击）：敌手获得 pk 和签名 oracle，可查询多项式个消息 m_i 得签名 σ_i；若输出 (m*,σ*) 满足 Verify(pk,m*,σ*)=1 且 m* 未被查询过，则获胜；不可忽略优势即伪造成功。教科书 RSA 签名 σ=m^d 是乘法可塑的：σ₁σ₂ 是 m₁m₂ 的合法签名（若 m₁m₂ 未被查询则伪造成功）；甚至随机选 σ、令 m=σ^e 就得到某个新消息的合法存在性伪造。因此实际用 Hash-then-sign，如 RSA-PSS：先对消息 Hash/加随机盐，再用 RSA 私钥运算；Hash 破坏乘法关系，PSS 的随机盐与编码在 ROM 下可归约到 RSA 假设（EUF-CMA）。混合加密：用 PKE（如 RSA-OAEP 或 DH/ElGamal KEM）只加密一个随机对称密钥 K，再用 AEAD（如 AES-GCM）加密长消息；公钥部分处理短密钥，对称部分高速处理数据，二者结合被形式化为 KEM+DEM，安全性可组合（CCA/真实攻击下认证）。",
+    "hint": "回忆 RSA 的乘法同态：m₁^d·m₂^d=(m₁m₂)^d。若没有 Hash，签名 oracle 给的两条签名就能组合出新消息的签名。混合加密利用公钥算法分发短密钥、对称算法加密长数据。",
+    "explanation": "EUF-CMA：除了挑战公钥，敌手还可在选择消息攻击下查询签名；最后必须对某个未曾查询的消息给出有效签名。它比“固定消息不可伪造”更强，符合实际消息由敌手选择的情形。裸 RSA 签名 σ=m^d mod n（或填充不当）：签名是乘法同态的，σ₁σ₂ mod n=(m₁m₂)^d，故从已查询消息 m₁,m₂ 可伪造其乘积的签名（需注意消息编码/是否未查询）；更简单，任取 σ，令 m=σ^e mod n，则 σ 是 m 的合法签名，m 随 σ 选择，构成存在性伪造（若 m 未查询）。故必须 Hash 或使用带盐编码；RSA-PSS 将消息哈希与随机盐编码后作 RSA 私有指数运算，并在 ROM 下证明 EUF-CMA 归约到 RSA 困难性。仅 Hash-then-sign 的简单形式在标准模型下也需小心（如对哈希做域分离、避免碰撞/长度扩展），工程应使用标准化的 PSS/PKCS#1 v2。混合加密：长消息直接 RSA/ElGamal 慢且受消息长度限制（ElGamal 只能加密群元素）；用 KEM 封装 O(n) 对称密钥，再用 DEM（AEAD）加密数据。安全性上若 KEM 在适当模型下安全、DEM 是认证加密，可证明混合方案 CCA 安全；注意必须认证整个密文、使用唯一 nonce，不能把不安全的教科书 RSA 当 KEM。"
+  },
+  {
+    "id": "cs/cryptography/zero-knowledge#1",
+    "node": "cs/cryptography/zero-knowledge",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "写出零知识的模拟器定义，并解释完美、统计、计算零知识的区别；为什么要求对任意 PPT 验证者成立？",
+    "options": [],
+    "answer": "对语言 L 的交互式证明 (P,V)，对每个 PPT 验证者 V* 和每个 x∈L,witness w，存在 PPT（或期望多项式时间）模拟器 S，使 View^{P(x,w)}_{V*}(x) 与 S(x) 不可区分。View 包含 x、V* 的随机带与所收全部消息。若两分布完全相同为完美零知识；统计距离 negl 为统计零知识；对所有 PPT 区分器不可区分为计算零知识。必须对所有 PPT V* 成立，因为恶意验证者可偏离协议、改变随机性/消息顺序、结合辅助信息来套取 witness；只对诚实验证者（HVZK）不足以保证真实场景的隐私。",
+    "hint": "模拟器不拿 witness，只凭公开输入 x 伪造验证者所见的一切。三种“零知识”按距离度量区分：完全相同、统计接近、计算不可区分。",
+    "explanation": "零知识是“除命题为真外不泄露额外信息”的形式化：对每个验证者策略 V*，真实证明者（有 witness）与 V* 交互后，V* 的完整视图（包括它自己的随机性和内部状态/收到的消息）都可以由不接触 witness 的模拟器 S(x) 生成，且不可区分。若用分布恒等则完美，若统计距离可忽略则统计，若对每个 PPT 区分器优势可忽略则计算。概率类型越弱（计算）能覆盖的协议越多，但安全性也依赖计算假设。要求任意 PPT V* 而不是仅诚实 V：零知识定义中的“验证者”本来就是可能恶意的一方；若只证 HVZK，恶意 V 可能在承诺后选择特制挑战、从多个可能消息中选一个泄露 witness 的，或与外部信息关联。完整证明通常用重绕模拟 V* 的随机性，故模拟器可能是期望多项式时间；某些定义要求严格 PPT。"
+  },
+  {
+    "id": "cs/cryptography/zero-knowledge#2",
+    "node": "cs/cryptography/zero-knowledge",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "描述 GMW 图同构协议，证明其完备性与可靠性，并解释为什么挑战必须在证明者承诺之后发送。",
+    "options": [],
+    "answer": "公共输入 G₀,G₁，证明者知同构 φ:G₀→G₁。每轮：P 选随机置换 π，发 H=π(G₀)；V 随机选 b∈{0,1}；P 若 b=0 发 π，若 b=1 发 π∘φ^{−1}（G₁→H 的同构）；V 检查回复是否为从 G_b 到 H 的同构。完备性：φ 是同构时两种回答都有效，V 总接受。可靠性：若 G₀≄G₁，则对任意 H 不可能同时与 G₀、G₁ 同构（否则由传递性得 G₀≅G₁）；故固定 H 后 P 最多能正确回答两个挑战之一，随机 b 下接受概率≤1/2；独立 t 轮可靠性≤2^{−t}。挑战必须在承诺 H 之后：若 V 先给 b，作弊者可直接取 H=π(G_b) 而无需知道同构；承诺后才不能根据挑战选择 H。",
+    "hint": "可靠性用“同构类”的传递性：H 不能同时属于两个不同类。零知识直觉：模拟器可先猜 b，按 G_b 构造 H；若 V* 的挑战与猜测不符就重来（重绕）。",
+    "explanation": "协议一轮的完备性：b=0 时 V 收到 π，确实把 G₀ 映到 H=π(G₀)；b=1 时 φ^{−1}:G₁→G₀，再经 π 得 G₁→H，正确。可靠性：若 G₀,G₁ 不同构，一个 dishonest P 提交 H 后，若 H≅G₀ 则 b=1 时它无法展示 H≅G₁；若 H≅G₁ 则 b=0 时失败；若 H 与两者都不同构则都失败。诚实验证者均匀选 b，接受概率≤1/2。重复 t 次独立协议（注意：每次用新随机 H 与新挑战）可靠错误≤2^{−t}。零知识：对诚实验证者，模拟器选随机 b，若 b=0 取随机 π 令 H=π(G₀) 并给出 π；若 b=1 取随机同构 ψ:G₁→H 并给 ψ；H 在两个选择下均匀分布在同一同构类，故模拟视图同分布。对任意 V*，可先用猜测 b 生成 H，运行 V* 得到挑战，若不匹配则重绕（由于 H 分布与 b 无关，成功概率 1/2 且成功后视图同分布），期望多项式时间得到模拟器（完整证明需处理每次尝试的统计距离）。挑战必须后置是因为 H 是承诺；若挑战先给，证明者不需要 witness 就能选与 b 对应的图作为 H，从而使假命题也被接受。"
+  },
+  {
+    "id": "cs/cryptography/zero-knowledge#3",
+    "node": "cs/cryptography/zero-knowledge",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 Schnorr 协议并验证其完备性；如何用两个不同挑战的响应提取 witness？这说明了什么？",
+    "options": [],
+    "answer": "群 G 阶素数 q，生成元 g；证明者知 x∈Z_q，X=g^x。协议：P 选 r←Z_q，发 A=g^r；V 发随机 c∈Z_q；P 发 z=r+cx mod q；V 检查 g^z=A X^c。完备性：g^{r+cx}=g^r(g^x)^c=A X^c。若同一 A 有两个不同挑战 c₁≠c₂ 的有效响应 z₁,z₂，则 g^{z₁−z₂}=A X^{c₁}/A X^{c₂}=X^{c₁−c₂}=g^{x(c₁−c₂)}，故 x=(z₁−z₂)(c₁−c₂)^{−1} mod q。说明协议满足特殊可靠性，并可通过重绕证明者提取 witness，是证明知识。",
+    "hint": "验证式两式相除，消去 A；指数上的差给出 x 的线性方程。挑战必须不同，否则分母为零。",
+    "explanation": "完备性直接代入：A X^c=g^r (g^x)^c=g^{r+cx}=g^z。HVZK：模拟器随机取 c,z，令 A=g^z X^{−c}，则 A X^c=g^z，且 (A,c,z) 与真实协议在随机 c 下同分布；说明诚实验证者看不到 witness。特殊可靠性/知识提取：一个作弊证明者若能在同一承诺 A 下正确回答两个不同挑战，则两个验证式都成立，相除得 g^{z₁−z₂}=X^{c₁−c₂}=g^{x(c₁−c₂)}；因 q 为素数、c₁≠c₂ 可逆，算出 x。现实中不知道 x 的证明者无法对随机挑战同时准备两个有效响应；若其成功概率不可忽略，重绕到同一 A 并给不同挑战即可提取。注意 r 必须每次新鲜均匀，不能复用（否则可由 z 反推 x）；挑战也需真正随机。"
+  },
+  {
+    "id": "cs/cryptography/zero-knowledge#4",
+    "node": "cs/cryptography/zero-knowledge",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "区分可靠性与证明知识；Fiat–Shamir 如何把交互式协议变成非交互式，随机 oracle 模型在其中起什么作用？",
+    "options": [],
+    "answer": "可靠性：假命题的证明者被接受的 prob≤negl（或常数）。证明知识：对任何使 V 以不可忽略概率接受的证明者 P*，存在提取器 E（可重绕/访问 P*）输出有效 witness。前者只谈语言成员，后者还谈“证明者掌握 witness”；Schnorr 的特殊可靠性给提取器，故是知识证明。Fiat–Shamir：对公开硬币/Σ 协议，把验证者的随机挑战 c 改为 c=H(x,A)（Hash 整个 transcript 前缀），证明者自己计算并一次性发送 (A,c,z)（或签名），验证者重算 H 检查。在随机 oracle 模型把 H 当真正随机函数，可用 ROM 中归约证明 ZK/可靠性（签名时 Fiat–Shamir with hash）；真实 Hash 不是信息论随机 oracle，标准模型中一般需 CRS/其他假设或只作启发式。",
+    "hint": "可靠性不能保证从成功证明者里抽出 witness；抽取需要重绕同一承诺到不同挑战。Fiat–Shamir 用哈希取代验证者的随机位，因此把交互折叠成一条消息，但哈希的“随机性”成了安全假设。",
+    "explanation": "Soundness 与 proof of knowledge 的差别在量化对象：可靠性只要求不存在能说服 V 接受假命题的高效/任意证明者；证明知识要求能从一个成功证明者的内部行为中提取 witness（知识紧致性）。例如 Schnorr：任何成功证明者若有非可忽略优势，借助特殊可靠性重绕可得离散对数 x，所以是知识证明；单纯“验证式通过”不等于证明者知道 x。Fiat–Shamir 变换：对公开硬币交互证明（先承诺 A，再随机挑战 c，再回答 z），把挑战换成 c=H(x,A)（或 H(A,msg)），把 (A,c,z) 作为非交互证明发送；验证者重算 c 并验证。这样证明者不需要与验证者交互；在 ROM 中 H 的输出是独立均匀的随机串，模拟器可编程 H，安全性证明沿用公开硬币协议的论证。注意 ROM 是理想化模型：真实 SHA 等哈希不是随机 oracle；Fiat–Shamir 的“安全”在标准模型中并不自动成立（存在反例/需要额外假设），实际使用时需明确标准与参数。NIZK 的严格构造通常用 CRS 和陷门模拟。"
+  },
+  {
+    "id": "cs/cryptography/zero-knowledge#5",
+    "node": "cs/cryptography/zero-knowledge",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么单向函数存在时 NP 有零知识证明系统？NIZK、CRS 与随机 oracle 模型各解决什么问题？",
+    "options": [],
+    "answer": "若 OWF 存在，可由其构造计算隐藏、计算绑定的承诺；GMW 用承诺为 NP 完全问题 3-着色构造 ZK：证明者随机置换三种颜色，对每个顶点颜色承诺；验证者挑战一条边；证明者打开两端承诺，验证者检查颜色不同。完备性显然；若图不可 3-着色，每轮必有一条边同色，随机挑战成功率≤1−1/|E|，重复可降。ZK：模拟器猜挑战边，先按可应答的颜色分配生成承诺；若实际挑战不匹配则重绕。承诺隐藏性保证不泄露着色，绑定性保证不能事后改变。故 OWF⇒NP 有（交互式）零知识证明。NIZK：无需交互、公开可验证；一般不能无设置地在标准模型对一般 NP 实现，需要 CRS（公共参考串/陷门）或 ROM。CRS 提供让模拟器可编程的公共参数；ROM 把 Hash 理想化为随机函数（Fiat–Shamir 将公开硬币 Σ 协议变 NIZK）。",
+    "hint": "把 NP 归约到 3-着色；承诺隐藏颜色，验证者每次只看一条边。模拟器没有着色，但可先猜被问的边并安排那一对颜色；猜错就重绕。NIZK 是“不用来回对话”，CRS/ROM 是获得模拟能力的设置。",
+    "explanation": "OWF 提供承诺方案（如 Naor 承诺），从而能把 witness 隐藏地提交。3-着色是 NP 完全：给定图 G，witness 为合法 3-着色。协议每轮：P 随机取颜色置换 π，对每个顶点 v 发送承诺 c_v=Commit(π(color(v)))；V 随机选一条边 (u,v)；P 打开 c_u,c_v，V 检查颜色不同。完整性：合法着色下所有边两端颜色不同。可靠性：若 G 不可 3-着色，则每轮任意承诺必存在至少一条同色边；V 的随机边命中它的概率≥1/|E|，独立重复 O(|E|·λ) 轮可使错误降至 2^{−λ}（每轮新承诺/新置换）。零知识（对诚实 V；恶意 V 用重绕）：模拟器先随机猜一条挑战边 e，只在 u,v 上承诺两种不同颜色（其余任意），若 V 挑战 e 则打开通过；若不匹配则重复。由于承诺隐藏，V 看不出模拟器事先不知道完整着色；更一般要对任意 V* 重绕。由此 OWF ⇒ NP⊆ZKIP（GMW 定理）。NIZK 要求无交互且公开可验证；Goldreich–Micali–Wigderson 的交互式 ZK 不是 NIZK。标准模型中的一般 NIZK 通常需 CRS，模拟器可用 CRS 陷门/编程能力；在 CRS 中构造 NIZK 对 NP 已有基于陷门置换等假设的方案。ROM 中 Fiat–Shamir 把 Σ-协议变成非交互（挑战=H(x,A)），模拟器可编程随机 oracle；它给出高效实用的 NIZK/签名，但 ROM 是理想模型，真实 Hash 不能自动提供该证明。"
+  },
+  {
+    "id": "cs/cryptography/post-quantum#1",
+    "node": "cs/cryptography/post-quantum",
+    "difficulty": 2,
+    "type": "short",
+    "question": "说明 Shor 算法与 Grover 算法分别对哪些密码原语构成什么程度的威胁；为什么说“把 RSA 密钥加长”不能解决量子威胁？",
+    "options": [],
+    "answer": "Shor 在量子计算机上多项式时间求整数分解与离散对数，故 RSA、DH、ElGamal、ECDSA/ECDH 等公钥密码在足够大容错量子计算机前被完全破解（不是慢慢穷举）；签名与密钥交换同时失效。Grover 对无结构搜索给平方加速：n 位密钥的穷举约 2^n → 2^{n/2}（理想模型）；所以 AES-128 安全边际降至约 64 位，AES-256 约 128 位，Hash 原像搜索也减半。把 RSA 密钥加长只提高分解/离散对数实例规模，但 Shor 对该类问题仍是多项式时间，必须换问题（PQC）；加长不能改变算法复杂度结构。",
+    "hint": "Shor 是“找到群结构”的多项式算法，不是搜索；Grover 才是平方加速搜索。加长密钥对指数困难有效，对多项式算法无效。",
+    "explanation": "Shor：利用量子傅里叶变换/相位估计，将因式分解归约为求乘法阶，在多项式时间内完成；可解有限交换群离散对数（包括椭圆曲线）。因此所有基于大整数分解、有限域/椭圆曲线离散对数的公钥加密、密钥交换与签名，在足够大容错量子计算机面前不安全。Grover：无结构搜索的查询复杂度从 O(N) 降到 O(√N)；用于密钥搜索，理想情况下 n 位对称密钥的量子穷举约 2^{n/2}。因此 128 位密钥若只用 Grover 理想分析只剩约 64 位安全，AES-256 仍较稳健；Hash 的（第一）原像安全也类似减半，碰撞问题还受量子碰撞算法影响。对 RSA 而言，RSA-2048 的安全依赖于分解 2048 位合数在经典或理想量子计算下都难；Shor 却能在多项式时间内分解任意大小，所以把模数从 2048 位加到 4096 位只是让多项式中的常数变大，不能阻止足够大的量子计算机。解决之道是迁移到被认为对 Shor/Grover 分别具有抗性的 PQC 公钥/对称参数。"
+  },
+  {
+    "id": "cs/cryptography/post-quantum#2",
+    "node": "cs/cryptography/post-quantum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 LWE 的搜索版与判定版，解释误差项在安全性中的作用；描述基于 LWE 的公钥加密如何加密单比特 μ，并验证解密正确性所需条件。",
+    "options": [],
+    "answer": "LWE：均匀 A∈Z_q^{m×n}, s∈Z_q^n, e←χ^m；搜索版给 (A,b=As+e) 求 s；判定版区分 (A,As+e) 与 (A,u)（u 均匀）。无误差时 m≥n 可用高斯消元求 s；小误差使精确线性结构隐藏，信息论上 s 往往仍唯一，但计算上难（支撑归约到格问题）。加密：pk=(A,b=As+e)；明文 μ∈{0,1} 编码为 μ·⌊q/2⌋；选短随机 r，密文 (u=A^T r, v=b^T r+μ⌊q/2⌋ mod q)。解密：v−u^T s=μ⌊q/2⌋+e^T r mod q。若 q 大且误差足够小（|e^T r|<q/4 等），最接近的 0 或 ⌊q/2⌋ 即为 μ。",
+    "hint": "展开 u^T s=(A^T r)^T s=r^T A s，和 b^T r=r^T(As+e) 抵消，只剩 e^T r。注意所有运算模 q，误差要小到不会跨过判定阈值。",
+    "explanation": "LWE 分布：A←Z_q^{m×n} 均匀，s←Z_q^n 均匀，误差向量 e 的各坐标独立取自小的离散高斯/二项分布 χ；b=A s+e mod q。搜索-LWE 要求由 (A,b) 恢复 s；判定-LWE 要求区分 b 是 As+e 还是均匀随机 u。误差项是关键：e=0 时这是普通线性方程组，高斯消元立刻得 s；e 小但非零时，b 在格点 As 附近“抖动”，想找到隐藏的短误差/短向量需要解高维格问题（SIS/LWE 的困难性），且 Regev 等给出与近似最坏情形格问题的归约（含量子部分）。在参数合适时 s 仍信息论唯一，困难是计算性的。加密（教学版）：明文 μ∈{0,1} 先变成 ⌊q/2⌋μ；加密者选短随机向量 r（各坐标小/∈{0,1} 等），C=(A^T r mod q, b^T r+⌊q/2⌋μ mod q)。解密者计算 v−u^T s = (As+e)^T r+⌊q/2⌋μ−(A^T r)^T s = e^T r+⌊q/2⌋μ mod q（这里 s^T A^T r = r^T A s）。若 |e^T r| 足够小于 q/4（实际方案还要处理舍入），则值落在 0 或 q/2 附近，四舍五入/取最近即可恢复 μ。注意 r 必须小且新随机；实际 ML-KEM 对上述 Basic 方案做压缩、FO 变换、模块化等，安全性/正确性参数更精细。"
+  },
+  {
+    "id": "cs/cryptography/post-quantum#3",
+    "node": "cs/cryptography/post-quantum",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 NIST 后量子标准 ML-KEM、ML-DSA、SLH-DSA，下列对应正确的是：",
+    "options": [
+      "A. ML-KEM 基于 Module-LWE，是密钥封装；ML-DSA 基于 Module-LWE/Module-SIS，是签名；SLH-DSA 基于 Hash，是无状态签名",
+      "B. ML-KEM 基于 Hash 的 KEM；ML-DSA 是基于纠错码的加密；SLH-DSA 是格密码签名",
+      "C. 三者都基于 RSA 的整数分解问题，只是填充不同",
+      "D. ML-KEM 是基于格的签名；ML-DSA 是基于码的密钥封装；SLH-DSA 是量子密钥分发"
+    ],
+    "answer": "A",
+    "hint": "回忆标准号：FIPS 203 是 ML-KEM（源自 Kyber），FIPS 204 是 ML-DSA（源自 Dilithium），FIPS 205 是 SLH-DSA（源自 SPHINCS+）。抓住各自的数学基础与原语类型。",
+    "explanation": "ML-KEM（FIPS 203，源自 CRYSTALS-Kyber）是 Module-LWE 的密钥封装机制，公钥/密文通常约数百到一千多字节，适合 TLS 等密钥交换。ML-DSA（FIPS 204，源自 CRYSTALS-Dilithium）是基于模格的签名，安全性依赖 Module-LWE 与 Module-SIS 类问题，用 Fiat–Shamir with aborts/拒绝采样；签名比 Hash 签名短得多。SLH-DSA（FIPS 205，源自 SPHINCS+）是仅依赖 Hash 安全性的无状态签名，优点是假设保守、算法多样，缺点是签名几十 KB 级、慢。因此 A 对。B 把 ML-KEM 错说成 Hash 的 KEM、ML-DSA 错说成纠错码加密、SLH-DSA 错说成格签名；C 错，三者都不是 RSA；D 错，ML-KEM 不是签名、SLH-DSA 不是 QKD。"
+  },
+  {
+    "id": "cs/cryptography/post-quantum#4",
+    "node": "cs/cryptography/post-quantum",
+    "difficulty": 3,
+    "type": "short",
+    "question": "解释“混合密钥交换”为何能同时抵御量子攻击和某一个 PQC 方案被攻破的风险；什么是 HNDL 攻击，对迁移时间表有什么含义？",
+    "options": [],
+    "answer": "混合密钥交换同时运行经典算法（如 X25519/ECDH）与 PQC KEM（如 ML-KEM），得到 K_classical、K_PQC，再经 KDF/组合器得到会话密钥 K。在理想 KDF 模型下，只要两者中至少一个安全，K 就不可预测：量子计算机破经典部分但 PQC 未破，仍安全；若 PQC 候选被密码分析攻破但经典仍安全，也仍安全。HNDL（harvest now, decrypt later）：攻击者现在录制密文/握手，等未来量子计算机可用再解密。长期保密数据必须在今天就开始迁移，不能等量子计算机成熟；同时用混合和密码敏捷性防止过渡期单点失败。",
+    "hint": "混合像“双保险”：两个独立共享密钥一起喂给 KDF，攻破任意一个都不足以恢复最终密钥。HNDL 的关键是数据寿命长于“量子计算机出现”的等待时间。",
+    "explanation": "混合模式：例如 TLS 中同时协商椭圆曲线共享秘密 S_EC 和 PQC KEM 共享秘密 S_PQ，再用 HKDF 等提取密钥 K=KDF(S_EC,S_PQ,transcript)。安全性可形式化为：若 KDF 是 PRF/随机 oracle，则 K 与随机不可区分只要 S_EC 或 S_PQ 至少一个不可预测。于是即使未来 Shor 破解 ECDH，ML-KEM 仍保护；即使 ML-KEM 未来被攻破（概率低但需计划），ECDH 在量子计算机未出现时仍保护。混合还能缓解对新算法/实现的信任风险，代价是握手消息更大。HNDL：攻击者无需今天解密，只需存储现在密文；若数据敏感期超过量子计算机可用时间，未来即可读取。因此“等到量子计算机成熟再迁移”对长期机密数据是错误的。需要密码敏捷性（算法/参数可替换、不写死）、库存加密资产、优先保护长期数据与根信任/签名（签名需要长期不可伪造），并关注迁移带来的包大小、性能与 PKI 兼容问题。"
+  },
+  {
+    "id": "cs/cryptography/post-quantum#5",
+    "node": "cs/cryptography/post-quantum",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "比较 PQC 与 QKD：它们解决什么问题、依赖什么资源、能否相互替代？为什么说密码敏捷性比选定单一算法更重要？",
+    "options": [],
+    "answer": "PQC 是用经典计算机实现的、基于相信量子计算机也难解的数学问题的公钥/对称密码（格、Hash、码等），能提供密钥交换、公钥加密、数字签名等完整功能，依赖数学困难假设与软件/协议实现，不需量子硬件。QKD（如 BB84）用量子态（单光子偏振/相位等）和不可克隆原理分发密钥，提供信息论安全的密钥分发，但需要专用量子信道/硬件、点到点，且经典信道必须认证；它不能直接提供数字签名/公钥密码/存储加密等功能。两者不能相互替代：QKD 只解决“分发随机密钥”，PQC 解决“可认证、可签名、可软件部署的密码原语”；实际系统可组合使用。密码敏捷性（算法、密钥格式、协议协商可替换）使组织能在某个 PQC 算法被攻破或标准更新时快速切换，并支持混合过渡；只押注单一算法/单一假设会在密码分析进展或实现缺陷时造成系统性风险。",
+    "hint": "QKD 是物理层密钥分发，不是加密全部通信的“万能量子密码”；PQC 是数学密码，跑在普通电脑上，也能做签名。想一想“如果 QKD 只能分发钥匙，谁来签名/认证？”",
+    "explanation": "PQC（post-quantum cryptography）：在经典硬件上运行，安全性基于格（LWE/MLWE/SIS）、Hash、纠错码等被认为量子计算机也难以在多项式时间内打破的问题；功能包括 KEM、公钥加密、签名、Hash，适用于 TLS、PKI、固件签名、长期数据保护。安全性是计算性的（依赖未证明的困难假设），需要密码分析与标准化。QKD：利用量子态不可克隆和测量扰动，使窃听可被发现，从而在两端生成/分发信息论安全的共享随机密钥；安全性来自物理定律，但只解决密钥分发，且需要认证的经典信道（PKI/预共享密钥）防中间人、专用量子设备与光纤/自由空间链路，成本高。QKD 本身不提供数字签名，不能认证身份，也不适合作为通用公钥基础设施。二者不是“谁取代谁”：QKD 可作为链路层密钥分发方式，PQC 提供密钥协商与签名；QKD 甚至可能需要 PQC/经典签名来认证。密码敏捷性：把算法协商、密钥/证书编码、参数选择设计成可升级，采用混合模式；因为 PQC 候选仍可能被攻破（历史上 SIKE、Rainbow 等），标准也可能迭代。组织不应把全部信任押在一个新数学假设上；多样性（如格+Hash 签名）、敏捷迁移和持续密码分析比“现在选定唯一算法”更稳健。"
+  }
+]

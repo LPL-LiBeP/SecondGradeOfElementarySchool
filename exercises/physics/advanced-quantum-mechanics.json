@@ -1,0 +1,397 @@
+[
+  {
+    "id": "physics/advanced-quantum-mechanics/dirac-equation#1",
+    "node": "physics/advanced-quantum-mechanics/dirac-equation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于单粒子 Dirac 方程的负能解，下列表述最恰当的是：",
+    "options": [
+      "A. 负能解必须完全丢弃，因为它们不满足 Dirac 方程；只要保留正能解，理论就自洽。",
+      "B. 在二次量子化的 Dirac 场论中，正频解伴随粒子湮灭算符，负频解伴随反粒子产生算符；“Dirac 海”中的空穴图像把反粒子描述为同质量、反电荷的粒子，但它只是启发式图像。",
+      "C. 负能解描述的是质量为负的粒子，因此它们会向势能更低处运动。",
+      "D. 负能解只是正能解在 $E\\to-E$ 下的数学重复，不代表任何新的自由度或粒子。"
+    ],
+    "answer": "B",
+    "hint": "想一想二次量子化后 $a$ 与 $b^\\dagger$ 分别乘哪个频率的平面波。",
+    "explanation": "Dirac 方程 $(\\mathrm i\\gamma^\\mu\\partial_\\mu-m)\\psi=0$ 的正频解 $u(p)e^{-\\mathrm ip\\cdot x}$ 与负频解 $v(p)e^{+\\mathrm ip\\cdot x}$ 都要保留。把 $\\psi$ 升为场算符后，正频项的系数是粒子湮灭算符 $a$，负频项的系数在取共轭后是反粒子产生算符 $b^\\dagger$，其色散关系仍是 $E=+\\sqrt{\\mathbf p^2+m^2}$，所以没有负能量激发。Dirac 海图像把真空看成负能海填满，空穴表现为带正电、质量与电子相同的反粒子；它能给出正确量子数，但在多体表述下并不必要，且不能把负能解释成“负质量粒子”。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/dirac-equation#2",
+    "node": "physics/advanced-quantum-mechanics/dirac-equation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\{\\gamma^\\mu,\\gamma^\\nu\\}=2\\eta^{\\mu\\nu}$，且 $\\operatorname{tr}\\mathbf 1=4$。计算 $\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu)$ 与 $\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)$。",
+    "options": [],
+    "answer": "$\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu)=4\\eta^{\\mu\\nu}$，$\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)=0$。",
+    "hint": "利用 $\\{\\gamma^\\mu,\\gamma^\\nu\\}=2\\eta^{\\mu\\nu}$ 与迹的循环性。",
+    "explanation": "由 $\\gamma^\\mu\\gamma^\\nu+\\gamma^\\nu\\gamma^\\mu=2\\eta^{\\mu\\nu}$ 取迹，得 $2\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu)=2\\eta^{\\mu\\nu}\\operatorname{tr}\\mathbf 1=8\\eta^{\\mu\\nu}$。对三个矩阵，用 $\\gamma^\\mu\\gamma^\\nu=2\\eta^{\\mu\\nu}-\\gamma^\\nu\\gamma^\\mu$ 得 $\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)=2\\eta^{\\mu\\nu}\\operatorname{tr}\\gamma^\\rho-\\operatorname{tr}(\\gamma^\\nu\\gamma^\\mu\\gamma^\\rho)=-\\operatorname{tr}(\\gamma^\\nu\\gamma^\\mu\\gamma^\\rho)$，因为 $\\operatorname{tr}\\gamma^\\rho=0$。而 $\\operatorname{tr}(\\gamma^\\nu\\gamma^\\mu\\gamma^\\rho)=2\\eta^{\\nu\\mu}\\operatorname{tr}\\gamma^\\rho-\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)=-\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)$。两式合起来给出 $\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)=-\\operatorname{tr}(\\gamma^\\mu\\gamma^\\nu\\gamma^\\rho)$，故它等于零。一般地，奇数个 $\\gamma$ 矩阵的迹全为零。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/dirac-equation#3",
+    "node": "physics/advanced-quantum-mechanics/dirac-equation",
+    "difficulty": 3,
+    "type": "short",
+    "question": "从 Dirac 方程的非相对论极限出发，说明电子为什么会有自旋 $1/2$ 并且树级 $g=2$。",
+    "options": [],
+    "answer": "Dirac 方程是一阶矩阵方程，旋量的大分量给出自旋 $1/2$；消去小分量后，交叉项自动给出 $-\\frac{q}{m}\\mathbf S\\cdot\\mathbf B$ 型耦合，对应 $g=2$。",
+    "hint": "写 $\\psi=e^{-\\mathrm imc^2t/\\hbar}\\begin{pmatrix}\\phi\\\\\\chi\\end{pmatrix}$，在 $E-mc^2\\ll mc^2$ 下用大分量方程消去 $\\chi$。",
+    "explanation": "取静止质量能移后，Dirac 方程为 $(E-q\\phi-mc^2)\\phi=c\\boldsymbol\\sigma\\cdot(\\mathbf p-q\\mathbf A)\\chi$ 与 $(E-q\\phi+mc^2)\\chi=c\\boldsymbol\\sigma\\cdot(\\mathbf p-q\\mathbf A)\\phi$。非相对论极限下第二式的左边约为 $2mc^2$，故 $\\chi\\simeq\\frac{\\boldsymbol\\sigma\\cdot(\\mathbf p-q\\mathbf A)}{2mc}\\phi$。代回第一式，$\\boldsymbol\\sigma\\cdot\\boldsymbol\\pi$ 的平方给出 $\\frac{\\boldsymbol\\pi^2}{2m}-\\frac{q\\hbar}{2m}\\boldsymbol\\sigma\\cdot\\mathbf B$（$\\boldsymbol\\pi=\\mathbf p-q\\mathbf A$，且 $\\boldsymbol\\sigma\\cdot\\boldsymbol\\pi\\,\\boldsymbol\\sigma\\cdot\\boldsymbol\\pi=\\boldsymbol\\pi^2-q\\hbar\\boldsymbol\\sigma\\cdot\\mathbf B$，用 $[\\pi_i,\\pi_j]=\\mathrm iq\\hbar\\epsilon_{ijk}B_k$）。于是自旋磁耦合为 $-\\frac{q}{m}\\mathbf S\\cdot\\mathbf B$（$\\mathbf S=\\frac\\hbar2\\boldsymbol\\sigma$）。与 $-\\frac{qg}{2m}\\mathbf S\\cdot\\mathbf B$ 比较得 $g=2$。这里“2”并非额外假设：Dirac 一阶方程的结构把自旋 $1/2$ 与磁矩同时固定下来，$\\boldsymbol\\sigma$ 的出现也说明自旋是相对论量子力学的内禀自由度。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/dirac-equation#4",
+    "node": "physics/advanced-quantum-mechanics/dirac-equation",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "从 Dirac 方程 $(\\mathrm i\\gamma^\\mu\\partial_\\mu-m)\\psi=0$（$\\hbar=c=1$）出发，证明流 $j^\\mu=\\bar\\psi\\gamma^\\mu\\psi$ 守恒，并说明为什么 $j^0=\\psi^\\dagger\\psi\\ge0$ 可以解释为概率密度。",
+    "options": [],
+    "answer": "对 Dirac 方程左乘 $\\bar\\psi$、对共轭方程右乘 $\\psi$ 后相加，得到 $\\partial_\\mu(\\bar\\psi\\gamma^\\mu\\psi)=0$；又 $\\bar\\psi\\gamma^0\\psi=\\psi^\\dagger\\psi\\ge0$。",
+    "hint": "共轭方程为 $\\mathrm i\\partial_\\mu\\bar\\psi\\,\\gamma^\\mu+m\\bar\\psi=0$，其中 $\\bar\\psi=\\psi^\\dagger\\gamma^0$。",
+    "explanation": "取 $\\bar\\psi=\\psi^\\dagger\\gamma^0$。Dirac 方程左乘 $\\bar\\psi$ 得 $\\mathrm i\\bar\\psi\\gamma^\\mu\\partial_\\mu\\psi-m\\bar\\psi\\psi=0$。对 Dirac 方程取厄米共轭并右乘 $\\gamma^0$，利用 $\\gamma^{0}\\gamma^{\\mu\\dagger}\\gamma^{0}=\\gamma^\\mu$，得 $\\mathrm i\\partial_\\mu\\bar\\psi\\,\\gamma^\\mu+m\\bar\\psi=0$；再左乘 $\\psi$ 得 $\\mathrm i\\partial_\\mu\\bar\\psi\\,\\gamma^\\mu\\psi+m\\bar\\psi\\psi=0$。两式相加，质量项相消，$\\mathrm i\\partial_\\mu(\\bar\\psi\\gamma^\\mu\\psi)=0$，即 $\\partial_\\mu j^\\mu=0$，其中 $j^\\mu=\\bar\\psi\\gamma^\\mu\\psi$。这是四维流守恒的局域形式，其时间分量 $j^0=\\bar\\psi\\gamma^0\\psi=\\psi^\\dagger\\gamma^0\\gamma^0\\psi=\\psi^\\dagger\\psi\\ge0$ 逐点非负；对全空间积分得守恒的总概率 $\\int\\mathrm d^3x\\,\\psi^\\dagger\\psi$。$j^0$ 是正定的，这一点比 Klein–Gordon 方程的 $\\mathrm i(\\phi^*\\partial_t\\phi-\\phi\\partial_t\\phi^*)$ 更重要，后者不能解释为带电标量的概率密度，只能解释为电荷密度。Dirac 方程是一阶方程，其四分量结构正好保证流的时间分量正定，这也是它一开始能满足正能量要求的原因之一（尽管当时留下了负能解的反粒子疑难）。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/dirac-equation#5",
+    "node": "physics/advanced-quantum-mechanics/dirac-equation",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于氢原子的 Dirac 能级与精细结构，下列哪项正确？",
+    "options": [
+      "A. Dirac 理论中给定 $n$ 与 $j$ 的能级只依赖 $n$ 与 $j$，与 $l$ 无关，因此 $2S_{1/2}$ 与 $2P_{1/2}$ 严格简并；Lamb 位移（约 $1058\\,\\mathrm{MHz}$）等 QED 效应打破它。",
+      "B. Dirac 理论已精确包含 Lamb 位移，因此 $2S_{1/2}$ 与 $2P_{1/2}$ 的简并不会被打破。",
+      "C. Dirac 氢原子能级只依赖 $n$，因此 $2S_{1/2}$ 与 $2P_{3/2}$ 也简并。",
+      "D. 精细结构完全来自电子自旋，与相对论动能修正无关。"
+    ],
+    "answer": "A",
+    "hint": "回顾 Dirac 氢原子能级 $E_{nj}$ 只依赖 $n$ 与 $j$；再想 Lamb 位移是关于哪两个能级的。",
+    "explanation": "Dirac 方程给出 $E_{nj}=mc^2\\left[1+\\frac{\\alpha^2}{\\left(n-\\delta_{jl}\\right)^2}\\right]^{-1/2}$（$\\delta_{jl}$ 为包含 $j$ 与 $l$ 的小量），同一 $n$、$j$ 的不同 $l$ 态仍简并，所以 $2S_{1/2}$ 与 $2P_{1/2}$ 在 Dirac 理论中严格同能。QED 辐射修正（自能、真空极化）使 $2S_{1/2}$ 比 $2P_{1/2}$ 高约 $1058\\,\\mathrm{MHz}$，即 Lamb 位移；这既说明 Dirac 方程不等于完整 QED，也说明“偶然简并”可被更精细的相互作用解除。精细结构项来自 $p^4$ 相对论动能修正、自旋–轨道耦合与 Darwin 项，Dirac 方程把这些一并包含；所以说它“只来自自旋”不对。$2S_{1/2}$ 与 $2P_{3/2}$ 由不同的 $j$ 标记，Dirac 能级并不简并（$2P_{3/2}$ 的 $j=3/2$ 偏移使它的能量与 $2S_{1/2}$ 不同）。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/open-quantum#1",
+    "node": "physics/advanced-quantum-mechanics/open-quantum",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于密度矩阵与纯态、混态的判别，下列哪项正确？",
+    "options": [
+      "A. 只要 $\\operatorname{tr}\\rho^2=1$，无论 $\\rho$ 的本征值是什么，都既可能是纯态也可能是混态。",
+      "B. 在 $\\rho=\\rho^\\dagger$、$\\rho\\succeq0$、$\\operatorname{tr}\\rho=1$ 的前提下，$\\operatorname{tr}\\rho^2=1$ 当且仅当 $\\rho$ 为纯态，此时 $\\rho=|\\psi\\rangle\\langle\\psi|$；混态满足 $\\operatorname{tr}\\rho^2<1$，Bloch 矢量长度 $r<1$。",
+      "C. 混态的密度矩阵总可在某个正交基下对角，因此纯态叠加与统计混合没有区别。",
+      "D. 只要密度矩阵有非对角元，它就一定是混态。"
+    ],
+    "answer": "B",
+    "hint": "纯态是秩一投影算符；把 $\\rho$ 对角化，算 $\\operatorname{tr}\\rho^2=\\sum_i p_i^2$。",
+    "explanation": "归一化与半正定使 $\\rho$ 的本征值构成概率分布 $\\{p_i\\}$，$\\operatorname{tr}\\rho^2=\\sum_i p_i^2\\le\\left(\\sum_i p_i\\right)^2=1$，等号只在某一个 $p_i=1$ 时成立，此时 $\\rho$ 为秩一投影，即纯态；对二能级系统等价于 Bloch 矢量长度 $r=1$，而混态 $r<1$。注意“可对角化”只是说存在正交本征基，并不意味着没有相干性：在 $S_z$ 表象，$|+\\rangle\\langle+|$ 是非对角元不为零的纯态；而 $I/2$ 是最大混态，完全没有确定的相对相位。纯叠加有确定的相对相位、可产生干涉；统计混合则不是某个相干叠加，去相干后的 $\\rho$ 与统计平均看起来一样。同一个 $\\rho$ 可由不同系综制备，正说明 $\\rho$ 是统计描述，不能反推出唯一的“纯态来源”。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/open-quantum#2",
+    "node": "physics/advanced-quantum-mechanics/open-quantum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "二能级原子在真空中的自发辐射用 Lindblad 跳跃算符 $L=\\sqrt\\Gamma\\,\\sigma_-$（$\\sigma_-=|g\\rangle\\langle e|$，$\\hbar=1$）描述，$\\rho(0)$ 一般。求 $\\rho_{ee}(t)$ 与 $\\rho_{eg}(t)$，并读出 $T_1$、$T_2$。",
+    "options": [],
+    "answer": "$\\rho_{ee}(t)=e^{-\\Gamma t}\\rho_{ee}(0)$，$\\rho_{eg}(t)=e^{-\\Gamma t/2}\\rho_{eg}(0)$，故 $T_1=1/\\Gamma$，$T_2=2/\\Gamma=2T_1$（无额外纯退相时）。",
+    "hint": "用 Lindblad 方程 $\\dot\\rho=-\\mathrm i[H,\\rho]+\\Gamma\\left(\\sigma_-\\rho\\sigma_+-\\frac12\\{\\sigma_+\\sigma_-,\\rho\\}\\right)$，取 $H=0$。",
+    "explanation": "取 $H=0$。跳跃项 $\\Gamma\\sigma_-\\rho\\sigma_+$ 只把 $\\rho_{ee}$ 送入 $\\rho_{gg}$，而 $-\\frac\\Gamma2\\{\\sigma_+\\sigma_-,\\rho\\}$ 使 $\\rho_{ee}$ 以速率 $\\Gamma$ 衰减；于是 $\\dot\\rho_{ee}=-\\Gamma\\rho_{ee}$，$\\rho_{gg}=1-\\rho_{ee}$。相干元由 $\\sigma_-\\rho\\sigma_+$ 对 $|e\\rangle\\langle g|$ 无贡献，而 $\\{\\sigma_+\\sigma_-,\\rho\\}=|e\\rangle\\langle e|\\rho+\\rho|e\\rangle\\langle e|$ 给出 $\\dot\\rho_{eg}=-\\frac\\Gamma2\\rho_{eg}$，故 $\\rho_{eg}$ 按 $e^{-\\Gamma t/2}$ 衰减。布居的衰减时间 $T_1=1/\\Gamma$，相干时间 $T_2=2/\\Gamma$；前者来自能量弛豫，后者是能量弛豫与相位损失共同作用的结果，所以纯自发辐射时 $T_2=2T_1$。若另有纯退相，则 $T_2^{-1}$ 还要加 $T_\\phi^{-1}$，变为 $T_2\\le2T_1$。这里 $\\rho_{ee}$ 的衰减率是 $\\Gamma$，而 $\\rho_{eg}$ 的衰减率是 $\\Gamma/2$，所以相干时间恰为 $2T_1$。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/open-quantum#3",
+    "node": "physics/advanced-quantum-mechanics/open-quantum",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "为什么量子信道要求“完全正”（CP），而不仅仅是“保正”（positive）？",
+    "options": [
+      "A. 因为保正已经足够，完全正可由线性自动推出，二者等价。",
+      "B. 系统可能与任意维度的辅助系统纠缠；要求 $\\mathcal E\\otimes\\mathbb I$ 对任意辅助态也保正，才能保证复合系统概率非负。仅保正的映射（如转置）作用于纠缠态时会出现负本征值；Kraus 表示或 Choi 矩阵半正定是 CP 的等价刻画。",
+      "C. 完全正是比保正更弱的条件，只对幺正信道成立。",
+      "D. 任何 CPTP 映射都是幺正的，因此不会丢失信息。"
+    ],
+    "answer": "B",
+    "hint": "考虑 $\\mathcal E$ 与恒等信道张量积作用于最大纠缠态，即 Choi 矩阵；再想“转置”这个经典反例。",
+    "explanation": "保正只保证 $\\rho\\succeq0\\Rightarrow\\mathcal E(\\rho)\\succeq0$；但开放系统会与辅助系统 $R$ 纠缠，必须要求 $(\\mathcal E\\otimes\\mathbb I_R)(\\rho_{AR})\\succeq0$ 对任意 $R$ 和任意纠缠态成立，这才是完全正。转置映射 $\\mathcal E(\\rho)=\\rho^{\\mathrm T}$ 在单一密度矩阵上保正，但 $(\\mathcal E\\otimes\\mathbb I)(|\\Omega\\rangle\\langle\\Omega|)$ 正比于交换算符，本征值为 $\\pm1/d$，出现负值，因此不是 CP。Kraus 形式 $\\mathcal E(\\rho)=\\sum_iK_i\\rho K_i^\\dagger$（$\\sum_iK_i^\\dagger K_i=\\mathbb I$）由“与环境保护幺正的联合演化再取迹”导出，自动 CPTP；Choi 矩阵 $J_{\\mathcal E}=(\\mathcal E\\otimes\\mathbb I)(|\\Omega\\rangle\\langle\\Omega|)$ 半正定等价于存在 Kraus 表示。CPTP 映射一般不是幺正的：非幺正部分正代表系统与环境纠缠造成的信息流向环境，但总联合系统的信息仍守恒。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/open-quantum#4",
+    "node": "physics/advanced-quantum-mechanics/open-quantum",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出 Lindblad 主方程的一般形式，说明各项含义和推导所依赖的近似；为什么它给出 CPTP 演化？",
+    "options": [],
+    "answer": "$\\dot\\rho=-\\mathrm i[H,\\rho]+\\sum_k\\gamma_k\\left(L_k\\rho L_k^\\dagger-\\frac12\\{L_k^\\dagger L_k,\\rho\\}\\right)$，$\\gamma_k\\ge0$；由 Born–Markov–RWA 在弱耦合、环境关联时间远短于系统弛豫时间下得到；非负 $\\gamma_k$ 使 Kossakowski 矩阵半正定，从而保持完全正与迹保持。",
+    "hint": "这是 GKLS 形式：幺正演化 + 跳跃项 + 反对易项，系数矩阵必须半正定。",
+    "explanation": "方程第一项是系统自身的幺正演化，$L_k$ 是 Lindblad（跳跃）算符，$\\gamma_k\\ge0$ 是非负耗散率。跳跃项 $L_k\\rho L_k^\\dagger$ 表示通过某条通道把态送到另一态，而 $-\\frac12\\{L_k^\\dagger L_k,\\rho\\}$ 保证迹不变（$\\operatorname{tr}\\dot\\rho=0$），并带来相干衰减。推导时对系统–环境总 Hamiltonian 作 Born（弱耦合，环境近似不受影响）、Markov（环境记忆时间 $\\tau_E$ 远小于系统弛豫时间，可取时间局域生成元）与 RWA（丢掉快速振荡项，只留慢变项）近似，再取环境迹。GKLS 定理指出：生成元具有上述形式且系数矩阵（Kossakowski 矩阵）半正定，当且仅当半群演化保持 CPTP。强耦合、非 Markov 或低温环境需要 Redfield、HEOM、NEGF 等更一般的工具，因此 Lindblad 方程是有效的 Markov 近似而不是普适精确结论。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/open-quantum#5",
+    "node": "physics/advanced-quantum-mechanics/open-quantum",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某二能级体系的能量弛豫时间为 $T_1=20\\,\\mu\\mathrm s$，额外的纯退相时间为 $T_\\phi=10\\,\\mu\\mathrm s$（除纯退相外，能量弛豫是唯一的退相干来源）。求 $T_2$，并与“无纯退相时”的 $T_2$ 比较。",
+    "options": [],
+    "answer": "$T_2^{-1}=\\frac{1}{2T_1}+\\frac{1}{T_\\phi}=0.025+0.100=0.125\\,\\mu\\mathrm s^{-1}$，故 $T_2=8\\,\\mu\\mathrm s$；无纯退相时为 $2T_1=40\\,\\mu\\mathrm s$。",
+    "hint": "用 $\\frac1{T_2}=\\frac{1}{2T_1}+\\frac1{T_\\phi}$。",
+    "explanation": "能量弛豫（布居衰减）对相干元的贡献是 $\\Gamma/2$，即 $T_2^{-1}$ 中的 $1/(2T_1)$ 项；纯退相只压相干、不改变布居，额外贡献 $T_\\phi^{-1}$。代入 $T_1=20\\,\\mu\\mathrm s$ 得 $\\frac1{2T_1}=0.025\\,\\mu\\mathrm s^{-1}$，加上 $0.1\\,\\mu\\mathrm s^{-1}$ 得 $0.125\\,\\mu\\mathrm s^{-1}$，所以 $T_2=8\\,\\mu\\mathrm s$。若只有自发辐射，$T_2=2T_1=40\\,\\mu\\mathrm s$；纯退相使它大幅缩短。可见一般只有 $T_2\\le2T_1$，实验中 $T_2\\ll T_1$ 很常见。这里 $\\rho_{eg}(t)\\propto e^{-t/T_2}$，而 $\\rho_{ee}(t)-\\rho_{ee}(\\infty)\\propto e^{-t/T_1}$，所以两者的时间常数由相同的 $\\Gamma$ 与额外的 $\\gamma_\\phi$ 组合而成。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/path-integral#1",
+    "node": "physics/advanced-quantum-mechanics/path-integral",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于传播子的路径积分表示 $K=\\int\\mathcal Dx\\,e^{\\mathrm iS[x]/\\hbar}$，下列哪项正确？",
+    "options": [
+      "A. 每条路径以非负概率计入，因此路径积分就是经典随机游走。",
+      "B. 每条路径贡献相位因子 $e^{\\mathrm iS/\\hbar}$，是相干叠加；$\\hbar\\to0$ 时相位振荡使贡献集中在满足 $\\delta S=0$ 的经典路径附近；作 Wick 转动后权重变为正的 $e^{-S_E/\\hbar}$。",
+      "C. 只有经典路径的 $S$ 非零，其余路径的贡献严格为零。",
+      "D. 因为路径积分是所有路径之和，所以量子路径和经典轨迹一样光滑。"
+    ],
+    "answer": "B",
+    "hint": "路径积分的权重是相位，不是概率；经典极限来自稳相近似。",
+    "explanation": "路径积分不是对非负概率求和，而是对 $e^{\\mathrm iS/\\hbar}$ 求和，不同路径之间会相消或相长，这正是干涉。当 $\\hbar$ 很小或作用量远大于 $\\hbar$ 时，相位迅速振荡，只有 $\\delta S=0$ 的经典轨道附近有稳定的相干贡献，由此恢复最小作用量原理；并非其它路径严格为零，只是相干相消。Wick 转动 $t=-\\mathrm i\\tau$ 使 $e^{\\mathrm iS/\\hbar}\\to e^{-S_E/\\hbar}$，欧氏作用量有下界，权重正定，可用统计物理或数值方法计算。典型的量子路径是连续但处处不可微的（Hölder 指数约 $1/2$），路径积分的测度也不是通常的 Lebesgue 测度，而是由时间切片极限定义。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/path-integral#2",
+    "node": "physics/advanced-quantum-mechanics/path-integral",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "自由粒子 $H=p^2/(2m)$。用路径积分的高斯结果写出传播子 $K_0(x_f,t;x_i,0)$，说明经典作用量 $S_{\\rm cl}$ 是什么，并简要验证 $t\\to0^+$ 时 $K_0\\to\\delta(x_f-x_i)$。",
+    "options": [],
+    "answer": "$K_0=\\left(\\frac{m}{2\\pi\\mathrm i\\hbar t}\\right)^{1/2}\\exp\\left[\\frac{\\mathrm im(x_f-x_i)^2}{2\\hbar t}\\right]$，其中 $S_{\\rm cl}=\\frac{m(x_f-x_i)^2}{2t}$。",
+    "hint": "用高斯积分 $\\int_{-\\infty}^{\\infty}e^{\\mathrm iax^2}\\mathrm dx=\\sqrt{\\mathrm i\\pi/a}$；时间切片后对中间坐标逐一积分。",
+    "explanation": "作用量是路径的二次型，$x_{\\rm cl}(t)=x_i+\\frac tT(x_f-x_i)$，一次变分为零，$S_{\\rm cl}=m(x_f-x_i)^2/(2T)$。把 $[0,T]$ 切成 $N$ 段，每段动能相位 $e^{\\mathrm im(x_{j+1}-x_j)^2/(2\\hbar\\varepsilon)}$，对 $N-1$ 个中间坐标逐一作复高斯积分，得到 $K_N=\\left(\\frac{m}{2\\pi\\mathrm i\\hbar\\varepsilon}\\right)^{N/2}\\exp\\left[\\mathrm i\\varepsilon\\sum_j L\\right]$，取 $N\\to\\infty$ 即得上述 $K_0$。$K_0$ 的模平方为 $m/(2\\pi\\hbar t)$，相位是 $S_{\\rm cl}/\\hbar$，与经典自由粒子的作用量一致。当 $t\\to0^+$ 时，相位 $\\sim\\mathrm im(x_f-x_i)^2/(2\\hbar t)$ 剧烈振荡，只有 $|x_f-x_i|=O(\\sqrt{\\hbar t/m})$ 的区域有非零贡献；用分布恒等式 $\\lim_{a\\to0^+}\\frac{1}{\\sqrt{\\mathrm i\\pi a}}e^{\\mathrm ix^2/a}=\\delta(x)$（取 $a=2\\hbar t/m$）可得 $K_0\\to\\delta(x_f-x_i)$。归一化因子正是由这个正交完备条件 $t\\to0$ 确定的。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/path-integral#3",
+    "node": "physics/advanced-quantum-mechanics/path-integral",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于欧氏路径积分与配分函数，下列哪项正确？",
+    "options": [
+      "A. Wick 转动 $\\tau=\\mathrm it$ 只是记号变化，路径权重仍是 $e^{\\mathrm iS/\\hbar}$，因此欧氏路径积分也需要振荡积分。",
+      "B. 取 $\\tau=\\mathrm it$，传播子成为 $\\int\\mathcal Dx\\,e^{-S_E/\\hbar}$；配分函数 $Z=\\operatorname{tr}e^{-\\beta H}$ 对应虚时间周期为 $\\hbar\\beta$ 的路径积分（费米子为反周期），$T=0$ 时大虚时间极限由基态指数主导，$\\ln K_E\\sim-E_0\\tau/\\hbar$。",
+      "C. 配分函数对应虚时间周期为 $\\beta$（而不是 $\\hbar\\beta$）的路径积分，玻色与费米边界条件相同。",
+      "D. 大虚时间极限下激发态衰减得比基态慢，因此可以提取最高能级。"
+    ],
+    "answer": "B",
+    "hint": "$Z=\\operatorname{tr}e^{-\\beta H}$ 中 $\\beta\\hbar$ 具有时间的量纲；再想 $e^{-H\\tau/\\hbar}$ 的谱分解。",
+    "explanation": "实时传播子是 $\\langle x_f|e^{-\\mathrm iHt/\\hbar}|x_i\\rangle$。令 $t=-\\mathrm i\\tau$（即 $\\tau=\\mathrm it$），得到欧氏传播子 $\\langle x_f|e^{-H\\tau/\\hbar}|x_i\\rangle$，路径权重为 $e^{-S_E/\\hbar}$，指数有界，因此是正权重求和。取迹并对 $x$ 积分，等价于要求虚时间上 $x$ 周期，周期为 $\\hbar\\beta$（因为 $e^{-\\beta H}$ 正是虚时间演化 $\\hbar\\beta$）；费米子因反对易关系，取迹时出现负号，对应反周期边界条件。插入能量本征态 $\\sum_n e^{-E_n\\tau/\\hbar}\\langle x|\\phi_n\\rangle\\langle\\phi_n|x\\rangle$，$\\tau\\to\\infty$ 时 $E_0$ 项衰减最慢，故 $\\ln K_E\\to-E_0\\tau/\\hbar$（指数前因子只贡献对数），这是格点或扩散蒙特卡罗提取基态能量的原理。实时动力学对应 Minkowski 路径积分，非平衡问题需要 Keldysh 闭合时间轮廓，不能简单地把欧氏结果解析延拓回去。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/path-integral#4",
+    "node": "physics/advanced-quantum-mechanics/path-integral",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出半经典（Van Vleck–Gutzwiller）传播子的形式，并说明振幅前因子与 Maslov 相位各来自哪里。",
+    "options": [],
+    "answer": "$K\\simeq(2\\pi\\mathrm i\\hbar)^{-d/2}\\left|\\det\\left(-\\frac{\\partial^2S_{\\rm cl}}{\\partial x_f^i\\partial x_i^j}\\right)\\right|^{1/2}e^{\\mathrm iS_{\\rm cl}/\\hbar-\\mathrm i\\pi\\nu/2}$；前因子来自对经典轨道附近二次涨落的高斯积分（Van Vleck 行列式），Maslov 相位来自轨道经过共轭点（焦散）时行列式变号，每处给一个 $-\\mathrm i$。",
+    "hint": "把路径写成 $x=x_{\\rm cl}+\\eta$，展开到二次项；$\\nu$ 数共轭点个数。",
+    "explanation": "在经典轨道附近展开 $x=x_{\\rm cl}+\\eta$，一次变分为零，作用量至二次：$S=S_{\\rm cl}+\\frac12\\int\\eta\\,\\delta^2S\\,\\eta$。对满足固定端点条件的涨落 $\\eta$ 作（无限维）高斯积分，结果正比于涨落算符行列式的 $(-1/2)$ 次幂，化简后得到 Van Vleck 行列式 $\\det(-\\partial^2S_{\\rm cl}/\\partial x_f\\partial x_i)$ 的平方根；它描述经典轨道附近的一束相邻轨道的会聚或发散，对自由粒子正好给 $(m/(2\\pi\\mathrm i\\hbar T))^{1/2}$。当轨道经过共轭点（两相邻轨道重新相交，焦散）时，该行列式过零并变号，振幅前因子的解析延拓每次带来 $-\\mathrm i$，累计为 $e^{-\\mathrm i\\pi\\nu/2}$。Maslov 相位对焦散后的干涉条纹位置至关重要。把驻相条件 $\\delta S=0$ 的解求出后，若有多条经典路径，需把各自贡献相干相加，这正是半经典干涉图像。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/path-integral#5",
+    "node": "physics/advanced-quantum-mechanics/path-integral",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "带电粒子 $q$、质量 $m$ 被约束在半径 $R$ 的圆环上，环中心穿过磁通 $\\Phi$（粒子所在处 $\\mathbf B=0$）。拉氏量为 $L=\\frac12mR^2\\dot\\theta^2+\\frac{q\\Phi}{2\\pi}\\dot\\theta$。说明第二项为何不影响经典运动方程却改变能谱，并求能谱；验证 $\\Phi\\to\\Phi+\\Phi_0$（$\\Phi_0=2\\pi\\hbar/q$）时物理不变。",
+    "options": [],
+    "answer": "第二项是全导数 $\\frac{q\\Phi}{2\\pi}\\dot\\theta$，不影响 Euler–Lagrange 方程，但沿闭合路径积分给出 $q\\Phi n$（$n$ 为绕数），改变路径之间的相对相位；正则角动量 $p_\\theta=mR^2\\dot\\theta+\\frac{q\\Phi}{2\\pi}=n\\hbar$，故 $E_n=\\frac{\\hbar^2}{2mR^2}\\left(n-\\frac{q\\Phi}{2\\pi\\hbar}\\right)^2$，$n\\in\\mathbb Z$。",
+    "hint": "由 $p_\\theta=\\partial L/\\partial\\dot\\theta$ 作正则量子化；比较 $E_n$ 在 $\\Phi\\to\\Phi+\\Phi_0$ 时 $n$ 的平移。",
+    "explanation": "第二项是 $\\frac{q\\Phi}{2\\pi}\\dot\\theta$，对 $\\theta$ 是总导数，变分为零，所以不改变经典运动方程；但路径积分中 $e^{\\mathrm iS/\\hbar}$ 的相位确实改变：沿环走一圈多出 $q\\Phi n/\\hbar$，不同绕数的路径获得相对相位，这就是 Aharonov–Bohm 效应。正则角动量 $p_\\theta=\\frac{\\partial L}{\\partial\\dot\\theta}=mR^2\\dot\\theta+\\frac{q\\Phi}{2\\pi}$，量子化后 $p_\\theta=n\\hbar$（$n\\in\\mathbb Z$，因波函数在环上单值），于是 $\\dot\\theta=\\frac{\\hbar}{mR^2}\\left(n-\\frac{q\\Phi}{2\\pi\\hbar}\\right)$，动能 $E=\\frac12mR^2\\dot\\theta^2=\\frac{\\hbar^2}{2mR^2}\\left(n-\\frac{q\\Phi}{2\\pi\\hbar}\\right)^2$。这与自由转子的谱一致，只是 $n$ 被平移；$\\Phi\\to\\Phi+\\Phi_0$ 时 $n-\\frac{q\\Phi}{2\\pi\\hbar}\\to n-1-\\frac{q\\Phi}{2\\pi\\hbar}$，只是将求和指标平移，能谱及全部物理不变，体现了周期为 $\\Phi_0$ 的 AB 效应。经典上粒子所在处 $\\mathbf B=0$，但正则动量含 $A$，所以拓扑效应来自规范势的非平凡联络而非局域磁力。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/scattering-theory#1",
+    "node": "physics/advanced-quantum-mechanics/scattering-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于量子散射的 $S$ 矩阵、$T$ 矩阵与光学定理，下列哪项正确？（三维，$\\hbar=1$ 时 $f=-\\frac{m}{2\\pi}T$。）",
+    "options": [
+      "A. $S=\\Omega_-^\\dagger\\Omega_+$ 是幺正的；写 $S=1+\\mathrm iT$，光学定理为 $\\sigma_{\\rm tot}=\\frac{4\\pi}{k}\\operatorname{Im}f(0)$。",
+      "B. $S=\\Omega_+^\\dagger\\Omega_-$；光学定理为 $\\sigma_{\\rm tot}=\\frac{4\\pi}{k}\\operatorname{Re}f(0)$。",
+      "C. $S$ 矩阵在存在相互作用时不保持幺正，因此总截面不必有限。",
+      "D. 光学定理只在 Born 近似下成立，不能用于强相互作用。"
+    ],
+    "answer": "A",
+    "hint": "$\\Omega_\\pm=\\lim_{t\\to\\pm\\infty}e^{\\mathrm iHt}e^{-\\mathrm iH_0t}$，$S=\\Omega_-^\\dagger\\Omega_+$；幺正性 $S^\\dagger S=1$ 的虚部给出光学定理。",
+    "explanation": "由 Møller 算符定义 $\\Omega_\\pm=\\lim_{t\\to\\pm\\infty}e^{\\mathrm iHt}e^{-\\mathrm iH_0t}$，$S=\\Omega_-^\\dagger\\Omega_+$ 把 $t\\to-\\infty$ 的入态映到 $t\\to+\\infty$ 的出态，其概率守恒保证 $S^\\dagger S=1$。在 $\\hbar=1$ 时 $f=-\\frac{m}{2\\pi}T$，向前散射振幅的虚部来自 $S$ 幺正性中 $T^\\dagger T$ 项，即 $\\operatorname{Im}T(0)=\\frac{k}{4\\pi}\\sigma_{\\rm tot}$，从而 $\\sigma_{\\rm tot}=\\frac{4\\pi}{k}\\operatorname{Im}f(0)$（$k=|\\mathbf k|$）。这不是微扰结论，而是概率守恒对任意能量、任意势的精确要求；Born 近似只是给出 $f$ 的近似值。$S$ 的幺正性也意味着 $\\operatorname{Im}f(0)>0$，这是因果性/概率守恒对向前散射振幅的约束；分波情形下对每个 $l$ 有 $\\sigma_l^{({\\rm el})}\\le\\sigma_l^{\\rm inelastic+elastic}$ 的幺正极限。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/scattering-theory#2",
+    "node": "physics/advanced-quantum-mechanics/scattering-theory",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对中心势只保留 $s$ 波。写出分波展开中 $f(\\theta)$ 的 $l=0$ 项与总截面；若低能 $ka\\ll1$ 时 $\\delta_0\\simeq-ka$，求 $\\sigma$ 的极限。",
+    "options": [],
+    "answer": "$f(\\theta)\\simeq\\frac1k e^{\\mathrm i\\delta_0}\\sin\\delta_0$，$\\sigma_0=\\frac{4\\pi}{k^2}\\sin^2\\delta_0\\to4\\pi a^2$。",
+    "hint": "$f(\\theta)=\\frac1k\\sum_l(2l+1)e^{\\mathrm i\\delta_l}\\sin\\delta_l P_l(\\cos\\theta)$，不同 $l$ 在总截面上正交，$\\int\\mathrm d\\Omega\\,P_lP_{l'}=\\frac{4\\pi}{2l+1}\\delta_{ll'}$。",
+    "explanation": "一般分波公式为 $f(\\theta)=\\frac1k\\sum_l(2l+1)e^{\\mathrm i\\delta_l}\\sin\\delta_l P_l(\\cos\\theta)$，$l=0$ 时 $P_0=1$，故 $f\\simeq\\frac1k e^{\\mathrm i\\delta_0}\\sin\\delta_0$，与角度无关。总截面 $\\sigma=\\int\\mathrm d\\Omega\\,|f|^2=\\frac{4\\pi}{k^2}\\sum_l(2l+1)\\sin^2\\delta_l$，$s$ 波部分为 $\\frac{4\\pi}{k^2}\\sin^2\\delta_0$。低能时离心势 $\\frac{\\hbar^2l(l+1)}{2mr^2}$ 抑制高 $l$，只有 $s$ 波起作用；对有限力程势，大致 $\\delta_0\\simeq-ka$，于是 $\\sigma\\simeq\\frac{4\\pi}{k^2}(ka)^2=4\\pi a^2$。这就是低能散射的“面积”行为。若两粒子全同或带自旋等内部自由度，还需乘相应的简并因子；这里只讨论单一分波。光学定理在 $s$ 波下给出 $\\sigma_{\\rm tot}=\\frac{4\\pi}{k}\\operatorname{Im}f(0)=\\frac{4\\pi}{k^2}\\sin^2\\delta_0$，与上式一致。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/scattering-theory#3",
+    "node": "physics/advanced-quantum-mechanics/scattering-theory",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一阶 Born 近似下，$f_{\\rm B}=-\\frac{m}{2\\pi\\hbar^2}\\int e^{\\mathrm i\\mathbf q\\cdot\\mathbf r}V(\\mathbf r)\\,\\mathrm d^3r$。对 Yukawa 势 $V(r)=g\\,e^{-\\mu r}/r$，求 $f_{\\rm B}(\\theta)$ 与 $\\mathrm d\\sigma/\\mathrm d\\Omega$，其中 $q=|\\mathbf k_f-\\mathbf k_i|=2k\\sin(\\theta/2)$。",
+    "options": [],
+    "answer": "$f_{\\rm B}=-\\frac{2mg}{\\hbar^2(q^2+\\mu^2)}$，$\\frac{\\mathrm d\\sigma}{\\mathrm d\\Omega}=\\frac{4m^2g^2}{\\hbar^4(q^2+\\mu^2)^2}$，$q=2k\\sin\\frac\\theta2$。",
+    "hint": "用 $\\int e^{\\mathrm i\\mathbf q\\cdot\\mathbf r}\\frac{e^{-\\mu r}}{r}\\mathrm d^3r=\\frac{4\\pi}{q^2+\\mu^2}$。",
+    "explanation": "Yukawa 势的 Fourier 变换为 $\\int e^{\\mathrm i\\mathbf q\\cdot\\mathbf r}\\frac{g e^{-\\mu r}}{r}\\mathrm d^3r=\\frac{4\\pi g}{q^2+\\mu^2}$；这可从 $1/r$ 的变换 $\\frac{4\\pi}{q^2}$ 作 $\\mu$ 替换（或直接球坐标积分）得到。代入 Born 公式，$f_{\\rm B}=-\\frac{m}{2\\pi\\hbar^2}\\cdot\\frac{4\\pi g}{q^2+\\mu^2}=-\\frac{2mg}{\\hbar^2(q^2+\\mu^2)}$。Born 散射的微分散射截面为 $|f_{\\rm B}|^2$，即 $\\frac{4m^2g^2}{\\hbar^4(q^2+\\mu^2)^2}$，这是被屏蔽的 Rutherford 型有限结果：$\\mu\\to0$ 时恢复 $g=q_1q_2/(4\\pi\\epsilon_0)$ 的 Rutherford 公式。$q=2k\\sin(\\theta/2)$ 是动量转移的大小。Born 近似成立的条件是势足够弱或散射能量足够高，使 $|f_{\\rm B}|\\ll$ 力程；对强库仑势不能直接使用一阶 Born，但 Rutherford 公式本身仍是精确的（Coulomb 精确解）。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/scattering-theory#4",
+    "node": "physics/advanced-quantum-mechanics/scattering-theory",
+    "difficulty": 3,
+    "type": "short",
+    "question": "共振在分波相移、$S$ 矩阵极点和截面中各如何表现？为什么寿命与宽度满足 $\\tau=\\hbar/\\Gamma$？",
+    "options": [],
+    "answer": "在共振能附近相移 $\\delta_l$ 迅速增大并经过 $\\pi/2$（$\\tan\\delta_l\\simeq\\frac{\\Gamma/2}{E_R-E}$）；$S_l=e^{2\\mathrm i\\delta_l}$ 在复能量平面有极点 $E_R-\\mathrm i\\Gamma/2$；分波截面出现 Breit–Wigner 峰 $\\sigma_l=\\frac{4\\pi(2l+1)}{k^2}\\frac{(\\Gamma/2)^2}{(E-E_R)^2+(\\Gamma/2)^2}$，最大 $4\\pi(2l+1)/k^2$；振幅随时间按 $e^{-\\Gamma t/(2\\hbar)}$ 衰减，概率按 $e^{-\\Gamma t/\\hbar}$，故 $\\tau=\\hbar/\\Gamma$。",
+    "hint": "$|e^{-\\mathrm i(E_R-\\mathrm i\\Gamma/2)t/\\hbar}|^2=e^{-\\Gamma t/\\hbar}$。",
+    "explanation": "单能级共振的相移可写成 $\\tan\\delta_l=\\frac{\\Gamma/2}{E_R-E}$，共振时 $\\delta_l$ 快速从约 $0$ 变到 $\\pi$，在 $E=E_R$ 处通过 $\\pi/2$。此时 $\\sin^2\\delta_l$ 取极大值 $1$，分波总截面达到幺正性极限 $\\sigma_l^{\\max}=\\frac{4\\pi(2l+1)}{k^2}$；偏离共振时是 Breit–Wigner 线形 $\\sigma_l=\\frac{4\\pi(2l+1)}{k^2}\\frac{(\\Gamma/2)^2}{(E-E_R)^2+(\\Gamma/2)^2}$。把 $S_l=e^{2\\mathrm i\\delta_l}$ 解析延拓到复能量，在 $E=E_R-\\mathrm i\\Gamma/2$ 处有极点，对应准束缚态振幅的衰减 $e^{-\\mathrm iE_{\\rm pole}t/\\hbar}=e^{-\\mathrm iE_Rt/\\hbar}e^{-\\Gamma t/(2\\hbar)}$；其模平方（存活概率）为 $e^{-\\Gamma t/\\hbar}$，按 $P\\sim e^{-t/\\tau}$ 定义即得 $\\tau=\\hbar/\\Gamma$。$\\Gamma$ 称为共振宽度，代表与衰变道耦合的强度；截面峰高由弹性和非弹性道共同满足的幺正性限制。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/scattering-theory#5",
+    "node": "physics/advanced-quantum-mechanics/scattering-theory",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 Lippmann–Schwinger 方程 $|\\psi^{(\\pm)}\\rangle=|\\varphi\\rangle+(E-H_0\\pm\\mathrm i\\varepsilon)^{-1}V|\\psi^{(\\pm)}\\rangle$，下列哪项正确？",
+    "options": [
+      "A. $+\\mathrm i\\varepsilon$ 的选择使自由格林函数给出出射球面波边界条件（$\\psi^{(+)}$ 对应入射平面波加出射球面波）；$-\\mathrm i\\varepsilon$ 给出入射球面波，等价于时间反演边界条件。$\\varepsilon$ 是取边界条件的手段，不进入物理振幅的有限部分。",
+      "B. $\\pm\\mathrm i\\varepsilon$ 完全是为了让动量积分在紫外收敛，与无穷远处的边界条件无关。",
+      "C. $+\\mathrm i\\varepsilon$ 与 $-\\mathrm i\\varepsilon$ 给出的两个解完全相同。",
+      "D. $T$ 矩阵满足 $T=V+VG_0^+T$，其中 $G_0^+=(E-H_0+\\mathrm i\\varepsilon)^{-1}$，且 $T$ 就是 Born 项 $V$。"
+    ],
+    "answer": "A",
+    "hint": "回忆 $G_0^+$ 在坐标空间是出射格林函数 $-\\frac{m}{2\\pi\\hbar^2}\\frac{e^{\\mathrm ikr}}{r}$。",
+    "explanation": "把 LS 方程写成 $|\\psi^{(+)}\\rangle=|\\varphi\\rangle+G_0^+(E)V|\\psi^{(+)}\\rangle$，其中 $G_0^+=(E-H_0+\\mathrm i\\varepsilon)^{-1}$。在坐标空间 $G_0^+(\\mathbf r,\\mathbf r')=-\\frac{m}{2\\pi\\hbar^2}\\frac{e^{\\mathrm ik|\\mathbf r-\\mathbf r'|}}{|\\mathbf r-\\mathbf r'|}$，故 $|\\psi^{(+)}\\rangle$ 的渐近形式是入射平面波 $e^{\\mathrm i\\mathbf k\\cdot\\mathbf r}$ 加出射球面波 $f(\\theta)e^{\\mathrm ikr}/r$；$-\\mathrm i\\varepsilon$ 则得到入射球面波并对应时间反演下的 $\\psi^{(-)}$。$\\varepsilon\\to0^+$ 的取法给出 $G_0$ 的主值部分加上 $-\\mathrm i\\pi\\delta(E-E')$ 的壳上项，真正装入的是辐射边界条件，不是紫外正规化；在 $T$ 矩阵的壳上元中，$\\varepsilon$ 的依赖消失，留下有限的散射振幅。$T$ 矩阵由 $T=V+VG_0^+T$ 非微扰定义，$V$ 只是它的一阶 Born 近似。弹性散射时 $\\langle\\varphi|T|\\varphi\\rangle$ 与 $f$ 的关系为 $f=-\\frac{m}{2\\pi\\hbar^2}T$，加上光学定理即可把 $T$ 的虚部与总截面联系起来。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/second-quantization#1",
+    "node": "physics/advanced-quantum-mechanics/second-quantization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于二次量子化的基本思想，下列哪项正确？",
+    "options": [
+      "A. 二次量子化就是把单粒子波函数平方，得到多体概率密度。",
+      "B. 把单粒子波函数升格为场算符，允许粒子数变化，态空间成为 Fock 空间；费米子产生/湮灭算符满足反对易关系（同一模式最多占一个粒子），玻色子满足对易关系（可任意占据同一模式）。",
+      "C. 费米子的反对易关系只是一种符号约定，改用对易关系会得到完全等价的物理。",
+      "D. 二次量子化只适用于相对论性量子场论，在非相对论多体系统里没有用。"
+    ],
+    "answer": "B",
+    "hint": "回忆 $[a_i,a_j^\\dagger]_\\mp=\\delta_{ij}$ 与 Fock 空间的占据数解释。",
+    "explanation": "二次量子化不是“把波函数平方”。它把单粒子波函数 $\\varphi_i(\\mathbf x)$ 提升为场算符 $\\hat\\psi(\\mathbf x)=\\sum_i\\varphi_i(\\mathbf x)a_i$，其中 $a_i^\\dagger$ 在模式 $i$ 产生一个粒子，$a_i$ 湮灭一个粒子；真空与各粒子数态张成 Fock 空间。由多体波函数的交换对称性：费米子交换反对称，要求 $\\{a_i,a_j^\\dagger\\}=\\delta_{ij}$、$\\{a_i,a_j\\}=0$，于是 $(a_i^\\dagger)^2=0$，每个模式占据数只能为 $0,1$（Pauli 不相容）；玻色子对称，要求对易关系，占据数可为任意非负整数。统计不是外加选择，而是 Fock 空间结构。该框架对非相对论多体物理（电子气、原子核、冷原子）同样常用且最自然；相对论场论只是额外要求协变、正能与反粒子。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/second-quantization#2",
+    "node": "physics/advanced-quantum-mechanics/second-quantization",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "对单一玻色模式，相互作用取 $\\hat H_{\\rm int}=\\frac U2\\,\\hat a^\\dagger\\hat a^\\dagger\\hat a\\hat a$。求在 $N$ 个玻色子的态 $|N\\rangle$ 上的期望值；若把同样形式用于同一模式的费米子会发生什么？",
+    "options": [],
+    "answer": "$\\langle N|\\hat H_{\\rm int}|N\\rangle=\\frac U2 N(N-1)$；费米子因 $(\\hat a^\\dagger)^2=0$，同一模式不能有两个粒子，二粒子态为零，故该接触相互作用对同一模式的相同费米子不作用。",
+    "hint": "用 $\\hat a|N\\rangle=\\sqrt N|N-1\\rangle$、$\\hat a^\\dagger|N\\rangle=\\sqrt{N+1}|N+1\\rangle$。",
+    "explanation": "记 $\\hat N=\\hat a^\\dagger\\hat a$。对玻色子，$\\hat a\\hat a|N\\rangle=\\sqrt{N(N-1)}|N-2\\rangle$，随后 $\\hat a^\\dagger\\hat a^\\dagger|N-2\\rangle=\\sqrt{N(N-1)}|N\\rangle$，所以 $\\hat a^\\dagger\\hat a^\\dagger\\hat a\\hat a|N\\rangle=N(N-1)|N\\rangle$，$\\langle H_{\\rm int}\\rangle=U N(N-1)/2$（注意算符从右向左作用）。这体现了玻色子的“聚束”增强：$N$ 个玻色子两两成对的对数为 $N(N-1)/2$，每对强度 $U$。费米子则 $\\{\\hat a^\\dagger,\\hat a^\\dagger\\}=0\\Rightarrow(\\hat a^\\dagger)^2=0$，故同一模式的二粒子态为零，接触作用对全同费米子不作用；费米子只能通过不同自旋或不同动量的配对发生 $s$ 波相互作用（如 Hubbard 模型的 $U n_\\uparrow n_\\downarrow$），这与 Pauli 排斥一致。若忽略反对易关系的符号，会得到非零的自相互作用，与 Pauli 原理矛盾。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/second-quantization#3",
+    "node": "physics/advanced-quantum-mechanics/second-quantization",
+    "difficulty": 3,
+    "type": "short",
+    "question": "把两体相互作用 $\\hat V=\\frac12\\sum_{i\\ne j}v(\\mathbf x_i-\\mathbf x_j)$ 二次量子化：写出 $V_{ijkl}$ 的定义与 $\\hat V_{\\rm int}=\\frac12\\sum V_{ijkl}a_i^\\dagger a_j^\\dagger a_la_k$ 中 $\\frac12$ 和算符次序的来源；写出接触势 $v=g\\delta^3(\\mathbf x-\\mathbf y)$ 的坐标空间形式。",
+    "options": [],
+    "answer": "$V_{ijkl}=\\int\\mathrm d^3x\\,\\mathrm d^3y\\,\\varphi_i^*(\\mathbf x)\\varphi_j^*(\\mathbf y)v(\\mathbf x-\\mathbf y)\\varphi_k(\\mathbf x)\\varphi_l(\\mathbf y)$；$\\frac12$ 来自对不可区分粒子对 $(i,j)$ 与 $(j,i)$ 的重复计数；产生算符在左、湮灭在右保证先湮灭后产生，费米子的交换负号已被算符次序包含。接触势为 $\\hat V_{\\rm int}=\\frac g2\\int\\mathrm d^3x\\,\\hat\\psi^\\dagger(\\mathbf x)\\hat\\psi^\\dagger(\\mathbf x)\\hat\\psi(\\mathbf x)\\hat\\psi(\\mathbf x)$。",
+    "hint": "从两粒子矩阵元出发，把场算符代入并比较系数：$\\hat\\psi(\\mathbf x)=\\sum_i\\varphi_i(\\mathbf x)a_i$。",
+    "explanation": "单粒子基为 $\\varphi_i$。用场算符代入 $\\hat V=\\frac12\\sum_{i\\ne j}v(\\mathbf x_i-\\mathbf x_j)$ 的二次量子化形式，等价于在坐标表象写 $\\frac12\\int\\mathrm d^3x\\,\\mathrm d^3y\\,\\hat\\psi^\\dagger(\\mathbf x)\\hat\\psi^\\dagger(\\mathbf y)v(\\mathbf x-\\mathbf y)\\hat\\psi(\\mathbf y)\\hat\\psi(\\mathbf x)$，再把 $\\hat\\psi=\\sum_i\\varphi_i a_i$ 展开，得到 $\\frac12\\sum V_{ijkl}a_i^\\dagger a_j^\\dagger a_la_k$，其中 $V_{ijkl}$ 就是上式（指标配对：$a_k,a_l$ 湮灭 $\\mathbf x,\\mathbf y$ 处的粒子，$a_i^\\dagger,a_j^\\dagger$ 产生到新的单粒子态）。$\\frac12$ 是两粒子对计数：$i\\ne j$ 时 $(i,j)$ 与 $(j,i)$ 是同一对，求和给出两次；算符次序 $a_i^\\dagger a_j^\\dagger a_la_k$ 中湮灭算符在右边，先作用的是 $a_k,a_l$，再产生 $i,j$，与 $V_{ijkl}$ 的指标配对一致；费米子换位产生的负号自动包含在反对易代数中，不需另加。对接触势 $v=g\\delta^3(\\mathbf x-\\mathbf y)$，坐标表象中 $\\hat V_{\\rm int}=\\frac g2\\int\\mathrm d^3x\\,\\hat\\psi^\\dagger(\\mathbf x)\\hat\\psi^\\dagger(\\mathbf x)\\hat\\psi(\\mathbf x)\\hat\\psi(\\mathbf x)$；对全同费米子 $\\hat\\psi^\\dagger(\\mathbf x)\\hat\\psi^\\dagger(\\mathbf x)=0$，故只有不同自旋分量之间才有这种接触相互作用。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/second-quantization#4",
+    "node": "physics/advanced-quantum-mechanics/second-quantization",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设费米子产生/湮灭算符满足 $\\{a_i,a_j^\\dagger\\}=\\delta_{ij}$、$\\{a_i,a_j\\}=\\{a_i^\\dagger,a_j^\\dagger\\}=0$。证明 $(a_i^\\dagger)^2=0$ 且 $n_i=a_i^\\dagger a_i$ 的本征值只能为 $0$ 或 $1$；并说明这与多体波函数交换反对称性的关系。",
+    "options": [],
+    "answer": "$(a_i^\\dagger)^2=\\frac12\\{a_i^\\dagger,a_i^\\dagger\\}=0$；由 $n_i^2=a_i^\\dagger a_ia_i^\\dagger a_i=a_i^\\dagger(1-a_i^\\dagger a_i)a_i=n_i$，本征值 $\\lambda$ 满足 $\\lambda^2=\\lambda$，即 $\\lambda\\in\\{0,1\\}$。交换反对称性要求交换任意两粒子态变号，故同一模式最多一个粒子，与上述一致。",
+    "hint": "先证 $(a_i^\\dagger)^2=0$，再用 $a_ia_i^\\dagger=1-a_i^\\dagger a_i$ 计算 $n_i^2$。",
+    "explanation": "反对易关系 $(a_i^\\dagger)^2=0$ 直接来自 $\\{a_i^\\dagger,a_i^\\dagger\\}=2(a_i^\\dagger)^2=0$。于是 $n_i^2=a_i^\\dagger a_ia_i^\\dagger a_i=a_i^\\dagger(1-a_i^\\dagger a_i)a_i=a_i^\\dagger a_i-(a_i^\\dagger)^2a_i^2=n_i$；若 $n_i|\\lambda\\rangle=\\lambda|\\lambda\\rangle$ 且 $\\lambda$ 为 $n_i$ 的本征值，则 $\\lambda^2=\\lambda$，而 $n_i$ 是厄米的故本征值为实数，得 $\\lambda=0$ 或 $1$。另外，$(a_i^\\dagger)^2|0\\rangle=0$ 表明同模式不能产生两个相同费米子，所以 $n_i$ 最大为 $1$。这些代数关系正是“交换两个费米子态得到负号”的算符化：若两粒子占据不同模式 $i\\ne j$，$a_j^\\dagger a_i^\\dagger|0\\rangle=-a_i^\\dagger a_j^\\dagger|0\\rangle$，与反对称波函数的要求一致。一般多体态的交换对称性（对称化/反对称化投影）也由这些关系自动实现。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/second-quantization#5",
+    "node": "physics/advanced-quantum-mechanics/second-quantization",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于正规序与 Wick 定理，下列哪项正确？",
+    "options": [
+      "A. 正规序只是重新排列算符，真空期望与原来相同，因此没有物理作用。",
+      "B. 正规序把所有产生算符移到湮灭算符左边（费米子交换带负号），其真空期望为零；Wick 定理把自由场的时间排序乘积写成所有完全收缩与正规序项之和，真空期望只剩完全配对，正好对应费曼图。",
+      "C. Wick 定理只对自由玻色场成立，费米场没有收缩。",
+      "D. 收缩就是两个算符的对易子，恒等于 $1$。"
+    ],
+    "answer": "B",
+    "hint": "收缩 $C(x-y)=\\langle0|\\psi(x)\\psi^\\dagger(y)|0\\rangle$ 是自由传播子的非正规序部分。",
+    "explanation": "正规序 $:\\cdots:$ 规定产生算符全部位于湮灭算符左边（费米子每交换一次加负号），于是正规序乘积的真空期望为零；它移除算符乘积中的真空零点收缩，使 $H$、$T$ 乘积等只保留物理的激发部分。对自由场，$\\langle0|\\hat\\psi(\\mathbf x)\\hat\\psi^\\dagger(\\mathbf y)|0\\rangle$ 一般不为零，拆成 $C(\\mathbf x-\\mathbf y)+:\\hat\\psi(\\mathbf x)\\hat\\psi^\\dagger(\\mathbf y):$。Wick 定理断言时间排序乘积等于所有可能完全收缩的乘积之和（再加正规序项），对真空期望就只有完全收缩的项。例如四阶 $\\langle0|T\\hat\\phi_1\\hat\\phi_2\\hat\\phi_3\\hat\\phi_4|0\\rangle=D_F(12)D_F(34)+D_F(13)D_F(24)+D_F(14)D_F(23)$；费米子同样有三项，但每一项要按配对置换的奇偶性带符号。收缩是两点函数而非对易子，对易子 $\\langle0|a a^\\dagger\\mp a^\\dagger a|0\\rangle=1$ 只是它的一部分。微扰展开中正是这一配对规则把算符乘积组织成 Feynman 图，闭合费米环的 $-1$ 也是费米子收缩换序的结果。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/symmetry-angular#1",
+    "node": "physics/advanced-quantum-mechanics/symmetry-angular",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于空间旋转群与自旋，下列哪项正确？",
+    "options": [
+      "A. $SO(3)$ 与 $SU(2)$ 的不可约表示相同，因此半整数自旋也能用 $SO(3)$ 的普通表示描述。",
+      "B. $SU(2)$ 是 $SO(3)$ 的双覆盖；绕轴转 $2\\pi$ 在自旋 $1/2$ 态上给出 $-1$，需转 $4\\pi$ 才回到 $+1$；$SO(3)$ 只允许整数 $j$，半整数 $j$ 是 $SU(2)$ 的表示（在 $SO(3)$ 上是投影表示）。",
+      "C. 自旋 $1/2$ 绕 $2\\pi$ 旋转严格回到自身，因此没有可观测的 $-1$ 相位。",
+      "D. 时间反演是幺正算符，且对任意自旋都有 $\\Theta^2=+1$。"
+    ],
+    "answer": "B",
+    "hint": "$U(\\theta,\\mathbf n)=e^{-\\mathrm i\\theta\\mathbf n\\cdot\\mathbf J}$，取 $j=1/2$ 时 $J_i=\\sigma_i/2$。",
+    "explanation": "三维转动由 $SO(3)$ 描述，但 $SO(3)$ 的不可约表示只有整数自旋。$SU(2)$ 以 $2:1$ 映到 $SO(3)$，是它的双覆盖；$SU(2)$ 的表示允许半整数 $j$。对自旋 $1/2$，绕单位轴 $\\mathbf n$ 转 $\\theta$ 的算符为 $U=\\cos\\frac\\theta2-\\mathrm i\\mathbf n\\cdot\\boldsymbol\\sigma\\sin\\frac\\theta2$，$\\theta=2\\pi$ 时为 $-I$，$4\\pi$ 时才回到 $+I$。单条射线只用相差相位的波函数描述，所以 $-1$ 对单态不改变物理；但两分量间的相对相位在干涉中可测，故半整数自旋确实对应 $SU(2)$ 的表示。时间反演必须是反幺正的，$\\Theta=-\\mathrm i\\sigma_yK$ 且 $\\Theta^2=-1$（半整数自旋），不是幺正。$SO(3)$ 的表示论中半整数 $j$ 只能作为射影表示出现，物理上可接受的正是这种“多值”实现。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/symmetry-angular#2",
+    "node": "physics/advanced-quantum-mechanics/symmetry-angular",
+    "difficulty": 2,
+    "type": "short",
+    "question": "两个自旋 $1/2$ 耦合。写出总角动量 $J=1$ 的三个态与 $J=0$ 的态（用 $|\\uparrow\\uparrow\\rangle$、$|\\uparrow\\downarrow\\rangle$、$|\\downarrow\\uparrow\\rangle$、$|\\downarrow\\downarrow\\rangle$ 表示），并指出哪些态交换两粒子时对称、哪些反对称。",
+    "options": [],
+    "answer": "$|1,1\\rangle=|\\uparrow\\uparrow\\rangle$，$|1,0\\rangle=\\frac{1}{\\sqrt2}(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)$，$|1,-1\\rangle=|\\downarrow\\downarrow\\rangle$；$|0,0\\rangle=\\frac{1}{\\sqrt2}(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)$。三重态对交换对称，单态反对称。",
+    "hint": "用 $J_-=J_{1-}+J_{2-}$ 作用于 $|1,1\\rangle$ 并正交归一化。",
+    "explanation": "$J=1,M=1$ 只能是 $|\\uparrow\\uparrow\\rangle$。用 $J_-=J_{1-}+J_{2-}$ 作用：$J_-|\\uparrow\\uparrow\\rangle=|\\downarrow\\uparrow\\rangle+|\\uparrow\\downarrow\\rangle$；而 $J_-|1,1\\rangle=\\sqrt2|1,0\\rangle$，故 $|1,0\\rangle=\\frac{1}{\\sqrt2}(|\\uparrow\\downarrow\\rangle+|\\downarrow\\uparrow\\rangle)$；再作用一次得 $|1,-1\\rangle=|\\downarrow\\downarrow\\rangle$。与 $|1,0\\rangle$ 正交的 $M=0$ 态只有一个，即 $|0,0\\rangle=\\frac{1}{\\sqrt2}(|\\uparrow\\downarrow\\rangle-|\\downarrow\\uparrow\\rangle)$。总维数 $3+1=2\\times2$，与 $1/2\\otimes1/2=0\\oplus1$ 相符。交换两粒子时，三重态的三个组合保持不变（对称），单态改变符号（反对称）。对全同费米子（如两电子），总态（含空间部分）必须反对称，故自旋三重态要配反对称轨道，单态配对称轨道；例如氦的两电子空间基态是对称的 $s$ 波，自旋就必须是单态，这是正氦/仲氦能级结构的群论根源。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/symmetry-angular#3",
+    "node": "physics/advanced-quantum-mechanics/symmetry-angular",
+    "difficulty": 3,
+    "type": "short",
+    "question": "利用 Wigner–Eckart 定理说明电偶极跃迁的选择定则：偶极算符 $\\mathbf d$ 是秩 $k=1$ 的极矢量，初态为 $|j\\,m\\rangle$。",
+    "options": [],
+    "answer": "$\\langle j'm'|d^{(1)}_q|jm\\rangle\\propto\\langle j\\,m,1\\,q|j'm'\\rangle$，故 $\\Delta m=q\\in\\{0,\\pm1\\}$、$\\Delta j=j'-j\\in\\{0,\\pm1\\}$ 但 $0\\to0$ 禁戒；又电偶极算符为奇宇称，单电子原子中给出 $\\Delta l=\\pm1$。",
+    "hint": "Wigner–Eckart：$\\langle j'm'|T^{(k)}_q|jm\\rangle=\\frac{\\langle j'\\|T^{(k)}\\|j\\rangle}{\\sqrt{2j'+1}}\\langle j\\,m,k\\,q|j'm'\\rangle$，再结合三角不等式与宇称。",
+    "explanation": "球张量分量 $q=0,\\pm1$ 对应 $d_z$ 与 $d_\\pm=\\mp(d_x\\pm\\mathrm id_y)/\\sqrt2$，所以 $m'=m+q$ 必须是 CG 系数非零的必要条件，这来自转动下 $|jm\\rangle$ 与 $T^{(k)}_q$ 的变换性质，是角动量守恒的体现。其次 CG 系数 $\\langle j\\,m,1\\,q|j'm'\\rangle$ 只在三角不等式 $|j-1|\\le j'\\le j+1$ 内非零；当 $j=j'=0$ 时耦合 $0\\otimes1$ 不能含 $0$，因此 $0\\to0$ 严格禁戒。对宇称本征态，极矢量 $d$ 有奇宇称，矩阵元 $\\langle j'm'|\\mathbf d|jm\\rangle$ 非零还要求两态宇称相反；在单电子原子中 $|\\psi_{nlm}\\rangle$ 的宇称 $(-1)^l$，于是 $\\Delta l=\\pm1$（$l=0\\to l=0$ 禁戒，$\\Delta l=0$ 不存在于电偶极跃迁）。需要强调 Wigner–Eckart 只给出几何因子和选择定则，具体强度取决于约化矩阵元，后者需动力学计算（如氢原子径向积分）。例如 $2p\\to1s$ 的 $\\Delta m=0,\\pm1$ 依赖偏振，正是上述规则的体现。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/symmetry-angular#4",
+    "node": "physics/advanced-quantum-mechanics/symmetry-angular",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于时间反演与 Kramers 简并，下列哪项正确？",
+    "options": [
+      "A. 时间反演是幺正的，且对任何总自旋 $j$ 都有 $\\Theta^2=-1$，故所有能级都至少二重简并。",
+      "B. $\\Theta$ 必为反幺正；对半整数总角动量系统 $\\Theta^2=-1$。当 $[H,\\Theta]=0$ 时，每个本征值至少二重简并（$|\\psi\\rangle$ 与 $\\Theta|\\psi\\rangle$ 正交且同能），外磁场破坏时间反演后可解除简并。",
+      "C. Kramers 简并由旋转对称性 $SU(2)$ 保证，因此任何外场下都不会劈裂。",
+      "D. $\\Theta^2=+1$ 时也强制二重简并。"
+    ],
+    "answer": "B",
+    "hint": "反幺正性使 $\\langle\\Theta\\psi|\\Theta\\phi\\rangle=\\langle\\phi|\\psi\\rangle$；结合 $\\Theta^2=-1$ 可证 $\\langle\\psi|\\Theta\\psi\\rangle=0$。",
+    "explanation": "时间反演把 $\\mathbf p\\to-\\mathbf p$、$\\mathbf J\\to-\\mathbf J$，并把 $t\\to-t$；它不能是幺正算符，必须写成 $\\Theta=UK$（$K$ 为复共轭，$U$ 幺正）。对所有自旋，$\\Theta$ 反幺正；对单粒子自旋 $1/2$，$\\Theta=-\\mathrm i\\sigma_yK$，$\\Theta^2=-1$；自旋整数时为 $+1$；总自旋或粒子数为奇数（半整数总角动量）时 $\\Theta^2=-1$。设 $[H,\\Theta]=0$、$H|\\psi\\rangle=E|\\psi\\rangle$，则 $\\Theta|\\psi\\rangle$ 也是本征态。由反幺正性 $\\langle\\Theta^2\\psi|\\Theta\\psi\\rangle=\\langle\\psi|\\Theta\\psi\\rangle$，而 $\\Theta^2=-1$ 时左边为 $-\\langle\\psi|\\Theta\\psi\\rangle$，故该内积为零，$|\\psi\\rangle$ 与 $\\Theta|\\psi\\rangle$ 正交，形成 Kramers 对。外加磁场 $\\mathbf B$ 使 $H$ 含 $\\mathbf S\\cdot\\mathbf B$，$\\Theta H\\Theta^{-1}\\ne H$，不再强制简并；但无磁场时即使没有旋转对称性，半整数自旋系统仍保持 Kramers 简并。$\\Theta^2=+1$ 不强制正交伙伴，故不保证二重简并。"
+  },
+  {
+    "id": "physics/advanced-quantum-mechanics/symmetry-angular#5",
+    "node": "physics/advanced-quantum-mechanics/symmetry-angular",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于氢原子能级只依赖主量子数 $n$（$l$ 简并）的来源，下列说法正确的是：",
+    "options": [
+      "A. 这是任何中心势都具有的旋转不变性的必然结果。",
+      "B. 它来自库仑势隐藏的 $SO(4)$ 动力学对称性（Runge–Lenz 矢量守恒）；一般中心势只有 $SO(3)$ 导致的 $m$ 简并，$l$ 简并会被解除；氢的 $l$ 简并也会被相对论修正、Lamb 位移等破坏（如 $2S_{1/2}$ 与 $2P_{1/2}$ 的 Lamb 位移）。",
+      "C. 它来自 $SU(2)$ 自旋对称性；没有自旋就不可能在任何中心势中有简并。",
+      "D. 氢的所有简并都是几何对称性造成的，因此对任意微扰都稳定。"
+    ],
+    "answer": "B",
+    "hint": "中心势只保证 $[H,\\mathbf L]=0$，即 $m$ 简并；额外的 $l$ 简并需要更大的对称性。",
+    "explanation": "对任意中心势 $V(r)$，$H$ 与 $\\mathbf L^2,L_z$ 对易，因此能级至少对 $m=-l,\\dots,l$ 简并；但不同 $l$ 的能级一般不同（三维各向同性谐振子的 $l$ 简并来自 $SU(3)$ 型更高对称性，而一般势没有）。库仑势 $V=-e^2/(4\\pi\\epsilon_0r)$ 额外存在守恒的 Runge–Lenz 矢量，与角动量一起生成 $SO(4)$ 对称性，使 $E_n$ 只依赖 $n$、与 $l$ 无关。这是动力学对称性，不是普通几何 $SO(3)$。它很容易被破坏：Dirac 相对论修正仍保留 $n,j$ 简并，但 Lamb 位移等 QED 效应使 $2S_{1/2}$ 与 $2P_{1/2}$ 分裂约 $1058\\,\\mathrm{MHz}$；在外场下 $m$ 简并也被 Zeeman 效应解除。注意 $m$ 简并来自旋转不变性，是任何中心势都有的；$l$ 简并来自库仑势的特殊性，并不是“所有对称性简并都稳定”。"
+  }
+]

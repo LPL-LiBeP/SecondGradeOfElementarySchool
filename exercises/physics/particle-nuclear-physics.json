@@ -1,0 +1,322 @@
+[
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-structure#1",
+    "node": "physics/particle-nuclear-physics/nuclear-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设原子核半径的经验公式为 $R=r_0A^{1/3}$，其中 $r_0\\approx1.2\\,\\mathrm{fm}$。下列关于核半径与核物质密度的说法正确的是：",
+    "options": [
+      "A. $R\\propto A$，因此核密度随 $A$ 增大而增大",
+      "B. $R\\propto A^{1/3}$，因此核物质密度近似与 $A$ 无关",
+      "C. $R\\propto A^{1/3}$，因此核物质密度随 $A$ 增大而减小",
+      "D. $R\\propto A$，且核物质密度与 $A$ 无关"
+    ],
+    "answer": "B",
+    "hint": "用 $V\\propto R^3$ 看 $A/V$。",
+    "explanation": "由 $R=r_0A^{1/3}$ 得 $V=\\frac{4\\pi}{3}r_0^3A$，即每个核子平均占据体积近似为常数，密度 $\\rho\\approx A/V=3/(4\\pi r_0^3)\\approx2.3\\times10^{17}\\,\\mathrm{kg/m^3}$，与 $A$ 基本无关。这就是核物质密度饱和；它不表示核半径与 $A$ 无关，$R$ 仍随 $A^{1/3}$ 增大。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-structure#2",
+    "node": "physics/particle-nuclear-physics/nuclear-structure",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么每核子结合能 $B/A$ 在中等质量核（如 $^{56}\\mathrm{Fe}$ 附近）达到约 $8.8\\,\\mathrm{MeV}$ 的峰值，而在轻核与重核两端都较小？请从半经验质量公式的各项说明。",
+    "options": [],
+    "answer": "轻核的表面项与 $A^{-1/3}$ 压低结合能；重核的库仑项与不对称项压低结合能。",
+    "hint": "半经验质量公式：体积项饱和、表面项、库仑项与对称能项。",
+    "explanation": "半经验质量公式给出 $B=a_VA-a_SA^{2/3}-a_CZ(Z-1)A^{-1/3}-a_A(A-2Z)^2/A+\\cdots$，故单位核子结合能 $B/A=a_V-a_SA^{-1/3}-a_CZ^2A^{-4/3}-a_A((A-2Z)/A)^2+\\cdots$。轻核 $A^{-1/3}$ 大，表面项相对重要，使 $B/A$ 偏低；重核库仑项按 $Z^2A^{-4/3}\\sim A^{2/3}$ 增大，且 $N>Z$ 使不对称项增大，二者压低 $B/A$。中等质量核处于表面效应与库仑效应的折中位置，故 $B/A$ 最大；配对项影响奇偶性，但不改变总趋势。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-structure#3",
+    "node": "physics/particle-nuclear-physics/nuclear-structure",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "取 $r_0=1.2\\,\\mathrm{fm}$，对 $^{208}\\mathrm{Pb}$ 估算：(1) 核半径 $R$；(2) 平均每核子占据体积 $V/A$；(3) 质量密度 $\\rho$（取核子平均质量 $1.67\\times10^{-27}\\,\\mathrm{kg}$）。将结果与经验饱和密度 $n_0\\approx0.16\\,\\mathrm{fm^{-3}}$ 比较，并指出差异的一个原因。",
+    "options": [],
+    "answer": "$R\\approx7.1\\,\\mathrm{fm}$；$V/A\\approx7.2\\,\\mathrm{fm^3}$；$\\rho\\approx2.3\\times10^{17}\\,\\mathrm{kg/m^3}$；数密度约 $0.138\\,\\mathrm{fm^{-3}}$。",
+    "hint": "$208^{1/3}\\approx5.92$，$V=\\frac43\\pi R^3$，$1\\,\\mathrm{fm^3}=10^{-45}\\,\\mathrm{m^3}$。",
+    "explanation": "$R=1.2\\times208^{1/3}\\,\\mathrm{fm}\\approx1.2\\times5.925=7.11\\,\\mathrm{fm}$。$V=(4\\pi/3)R^3\\approx4.18879\\times359.5\\approx1506\\,\\mathrm{fm^3}$，$V/A\\approx7.24\\,\\mathrm{fm^3}$，数密度 $1/(V/A)\\approx0.138\\,\\mathrm{fm^{-3}}$。质量密度 $=0.138\\times10^{45}\\,\\mathrm{m^{-3}}\\times1.67\\times10^{-27}\\,\\mathrm{kg}\\approx2.3\\times10^{17}\\,\\mathrm{kg/m^3}$。这一数密度低于 $0.16\\,\\mathrm{fm^{-3}}$：一方面 $r_0=1.2\\,\\mathrm{fm}$ 只是平均拟合值（常用 $1.2$–$1.25\\,\\mathrm{fm}$），另一方面真实原子核的密度分布有弥散表面，重核还存在中子皮，$^{208}\\mathrm{Pb}$ 的中子数多于质子数；饱和密度 $n_0$ 是无限对称核物质的参数，不等同于有限核的 $A/V$。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-structure#4",
+    "node": "physics/particle-nuclear-physics/nuclear-structure",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "$^{17}\\mathrm{O}$ 有 8 个质子、9 个中子。按单粒子壳模型（闭壳层 $N=8$ 加一个中子），其基态自旋宇称 $J^\\pi$ 最可能为：",
+    "options": [
+      "A. $1/2^+$",
+      "B. $3/2^-$",
+      "C. $5/2^+$",
+      "D. $7/2^-$"
+    ],
+    "answer": "C",
+    "hint": "8 以内的壳层依次填满 $1s_{1/2}$、$1p_{3/2}$、$1p_{1/2}$；下一个能级是 $1d_{5/2}$。",
+    "explanation": "质子数 $Z=8$ 与中子数 $N=8$ 构成闭壳，额外的一个中子占据 $1d_{5/2}$，故 $J^\\pi=5/2^+$（$l=2$，宇称 $(-1)^2=+$）。$^{17}\\mathrm{O}$ 的磁矩实验值约 $-1.89\\,\\mu_N$，接近 $d_{5/2}$ 中子的 Schmidt 值约 $-1.91\\,\\mu_N$，支持这一单粒子图像。A 对应 $s_{1/2}$ 粒子/空穴，B、D 不对应第 9 个中子的壳层。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-structure#5",
+    "node": "physics/particle-nuclear-physics/nuclear-structure",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "原子核内有强相互作用，为什么独立粒子壳模型仍能给出壳层与幻数？请说明平均场、Pauli 阻断与剩余相互作用各自的作用。",
+    "options": [],
+    "answer": "短程饱和核力使平均场近似可行；Pauli 阻断使核子在小动量范围运动；剩余相互作用（配对、四极等）给出修正。",
+    "hint": "“强相互作用”并不等于所有核子都处于强关联；闭壳层是平均场势阱中的单粒子能级。",
+    "explanation": "核力短程、强且饱和，核内核子平均自由程较长；Pauli 原理阻断低能两体散射，使许多核子可近似在自洽平均场中独立运动，单粒子势给出壳层与强自旋-轨道劈裂，从而解释 $2,8,20,28,50,82,126$ 等幻数；$^{208}\\mathrm{Pb}$（$Z=82,N=126$）就是双幻核。平均场不能解释所有现象：核子配对产生能隙，低激发可用核子对（准粒子）描述；形变核的单粒子能级随形变重排，需 Nilsson 模型加集体转动/振动；弱束缚奇异核的晕与连续谱需专门处理。壳模型的成功在于把强相互作用分解为平均场与较弱的剩余相互作用，而非否定残余关联。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-reactions#1",
+    "node": "physics/particle-nuclear-physics/nuclear-reactions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对核反应 $a+A\\to b+B$，其 Q 值定义为 $Q=(m_a+m_A-m_b-m_B)c^2$。下列说法正确的是：",
+    "options": [
+      "A. $Q>0$ 为吸能反应，$Q<0$ 为放能反应。",
+      "B. $Q>0$ 为放能反应，末态总动能比初态大 $Q$。",
+      "C. $Q$ 只由入射粒子动能决定，与静质量无关。",
+      "D. 反应能否发生只取决于 $Q>0$，与库仑势垒和角动量无关。"
+    ],
+    "answer": "B",
+    "hint": "质量亏损与能量守恒。",
+    "explanation": "$Q$ 是初态静质量之和减末态静质量之和再乘 $c^2$；$Q>0$ 放能，$Q<0$ 吸能。根据能量守恒，若初态总动能为 $K_i$，则 $K_f=K_i+Q$（包括反冲核）。$Q$ 是反应本身的属性，与入射动能无关；$Q>0$ 也不保证反应截面大，因为还有库仑势垒、角动量、选择定则与相空间。运动学上 $Q<0$ 反应要求入射实验室能量高于阈能。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-reactions#2",
+    "node": "physics/particle-nuclear-physics/nuclear-reactions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "反应 $^{7}\\mathrm{Li}(p,n)^{7}\\mathrm{Be}$ 的 $Q=-1.644\\,\\mathrm{MeV}$。非相对论近似下，求实验室系中质子入射的阈能。已知 $m_p\\approx938.3\\,\\mathrm{MeV}/c^2$、$m(^{7}\\mathrm{Li})\\approx7\\times931.5\\,\\mathrm{MeV}/c^2=6520.5\\,\\mathrm{MeV}/c^2$。",
+    "options": [],
+    "answer": "$E_{\\rm th}\\approx1.644\\times(1+938.3/6520.5)\\,\\mathrm{MeV}\\approx1.88\\,\\mathrm{MeV}$。",
+    "hint": "阈值时末态两粒子在质心系中相对静止；非相对论下有 $E_{\\rm th}\\approx|Q|(1+m_p/m_{\\rm Li})$。",
+    "explanation": "实验室系中靶静止，$s=m_p^2+m_{\\rm Li}^2+2m_{\\rm Li}T_p$（$c=1$）。阈值时末态在质心系中静止，$\\sqrt{s_{\\rm th}}=m_n+m_{\\rm Be}$，因此 $T_{\\rm th}=[(m_n+m_{\\rm Be})^2-(m_p+m_{\\rm Li})^2]/(2m_{\\rm Li})$。非相对论近似 $T_{\\rm th}\\approx|Q|(1+m_p/m_{\\rm Li})=1.644\\times(1+938.3/6520.5)=1.644\\times1.1439\\approx1.88\\,\\mathrm{MeV}$。这仅是运动学阈能；实际截面在更高能量才显著，因质子与 $^{7}\\mathrm{Li}$ 之间有库仑势垒。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-reactions#3",
+    "node": "physics/particle-nuclear-physics/nuclear-reactions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "$D+T\\to\\alpha+n$，质量分别为 $m_D=2.014102\\,u$、$m_T=3.016049\\,u$、$m_\\alpha=4.002603\\,u$、$m_n=1.008665\\,u$，$1u=931.5\\,\\mathrm{MeV}/c^2$。求该反应的 Q 值。",
+    "options": [],
+    "answer": "$Q\\approx17.59\\,\\mathrm{MeV}$。",
+    "hint": "先求初态总质量与末态总质量之差，再乘 $931.5\\,\\mathrm{MeV}/u$。",
+    "explanation": "初态总质量 $2.014102+3.016049=5.030151\\,u$；末态总质量 $4.002603+1.008665=5.011268\\,u$；差值 $\\Delta m=0.018883\\,u$，$Q=\\Delta m\\times931.5\\,\\mathrm{MeV}/u\\approx17.59\\,\\mathrm{MeV}$。用结合能粗略验证：$^4\\mathrm{He}$ 的 $B/A\\approx7.07\\,\\mathrm{MeV}$，$D$、$T$ 的 $B/A$ 分别约 $1.11$、$2.83\\,\\mathrm{MeV}$，则 $Q\\approx4\\times7.07-(2\\times1.11+3\\times2.83)\\approx17.6\\,\\mathrm{MeV}$。能量来自强相互作用束缚能的增加。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-reactions#4",
+    "node": "physics/particle-nuclear-physics/nuclear-reactions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于复合核反应（如中子俘获形成复合核后蒸发），下列说法正确的是：",
+    "options": [
+      "A. 复合核寿命与直接反应同为约 $10^{-22}\\,\\mathrm s$，二者无本质区别。",
+      "B. 复合核通过多次两体碰撞把能量分配给各核子，寿命通常远长于直接反应；其衰变道竞争可用统计模型描述。",
+      "C. 复合核出射粒子必须与入射粒子相同。",
+      "D. 复合核截面随能量光滑变化，没有共振。"
+    ],
+    "answer": "B",
+    "hint": "玻尔独立假设：复合核的衰变方式与形成方式无关。",
+    "explanation": "直接反应约在 $10^{-22}\\,\\mathrm s$ 内完成（弹核只与少数核子作用）；复合核对能量混合后的寿命约 $10^{-18}$–$10^{-16}\\,\\mathrm s$ 或更长，随后按相空间与穿透概率竞争蒸发、裂变、辐射等通道，出射道不限于入射道。复合核的准束缚态是离散的，入射能量匹配时出现 Breit–Wigner 共振，宽度 $\\Gamma=\\hbar/\\tau$ 与寿命成反比；能级密集时平滑为统计涨落。因此截面可以出现共振峰而不总是光滑单调。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/nuclear-reactions#5",
+    "node": "physics/particle-nuclear-physics/nuclear-reactions",
+    "difficulty": 4,
+    "type": "short",
+    "question": "恒星等离子体中，非共振带电粒子热核反应率为什么由 Gamow 峰决定？写出能量指数抑制的两个来源，并说明温度或电荷数改变时峰位如何移动。",
+    "options": [],
+    "answer": "低能端被库仑穿透因子 $e^{-b/\\sqrt E}$ 抑制，高能端被 Maxwell 因子 $e^{-E/kT}$ 抑制；$E_G\\approx(bkT/2)^{2/3}$。",
+    "hint": "把 Gamow 因子与 Maxwell–Boltzmann 因子相乘，对 $E$ 求极大。",
+    "explanation": "非共振截面写成 $\\sigma(E)\\approx S(E)E^{-1}e^{-2\\pi\\eta}$，$\\eta=Z_1Z_2\\alpha\\sqrt{\\mu c^2/(2E)}$，故 $2\\pi\\eta=b/\\sqrt E$，$b=\\pi Z_1Z_2\\alpha\\sqrt{2\\mu c^2}$。反应率对能量的积分含因子 $\\exp[-E/kT-b/\\sqrt E]$。令导数 $1/kT-(b/2)E^{-3/2}=0$ 得 $E_G=(bkT/2)^{2/3}$。温度升高，Maxwell 尾更硬，峰向高能移动；$Z_1Z_2$ 增大，库仑抑制更强，峰也向高能移动且峰更窄。低能区的隧穿概率与高能区的粒子数各自指数压低，只有峰附近对积分贡献最大。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/standard-model#1",
+    "node": "physics/particle-nuclear-physics/standard-model",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "粒子物理标准模型（最小版本）的规范群与希格斯场表示为：",
+    "options": [
+      "A. $SU(3)_C\\times SU(2)_L\\times U(1)_Y$，希格斯场为 $(1,2,1/2)$。",
+      "B. $SU(3)_C\\times U(1)_{em}$，希格斯场为 $(1,1,0)$。",
+      "C. $SU(5)$，希格斯场为 $(5,2)$。",
+      "D. $SU(2)_L\\times U(1)_Y$，没有希格斯场。"
+    ],
+    "answer": "A",
+    "hint": "强作用对应 $SU(3)_C$，弱电对应 $SU(2)_L\\times U(1)_Y$；最小希格斯是色单态弱双态。",
+    "explanation": "标准模型规范群为 $SU(3)_C\\times SU(2)_L\\times U(1)_Y$，电弱对称性破缺后留下 $SU(3)_C\\times U(1)_{em}$。最小 SM 含一个复希格斯二重态，色单态、弱超荷 $Y=1/2$（在 $Q=T_3+Y$ 的约定下），量子数 $(1,2,1/2)$。右手中微子、引力等不在最小 SM 中；夸克与轻子各有三个手征代。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/standard-model#2",
+    "node": "physics/particle-nuclear-physics/standard-model",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在标准模型树级，$M_W=M_Z\\cos\\theta_W$。取 $M_W\\approx80.4\\,\\mathrm{GeV}$、$\\sin^2\\theta_W\\approx0.223$，求 $M_Z$ 的树级值，并说明该关系依赖何种对称性。",
+    "options": [],
+    "answer": "$M_Z=M_W/\\cos\\theta_W\\approx80.4/\\sqrt{0.777}\\,\\mathrm{GeV}\\approx91.2\\,\\mathrm{GeV}$。",
+    "hint": "$\\cos^2\\theta_W=1-\\sin^2\\theta_W$。",
+    "explanation": "$M_Z=80.4/\\sqrt{1-0.223}=80.4/0.8815\\approx91.2\\,\\mathrm{GeV}$。树级的 $M_W=M_Z\\cos\\theta_W$ 等价于 $\\rho\\equiv M_W^2/(M_Z^2\\cos^2\\theta_W)=1$，源于希格斯二重态的弱同位旋结构（树级 custodial symmetry，破缺后仍保留一个 $SU(2)$ 对称性）。量子修正会移动精确关系，实验 $M_Z\\approx91.19\\,\\mathrm{GeV}$。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/standard-model#3",
+    "node": "physics/particle-nuclear-physics/standard-model",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "为什么 QCD 中高能短距离的夸克近似自由（渐近自由），而低能却只能观测到强子（色禁闭）？请从非阿贝尔规范场的耦合跑动与色通量管角度解释。",
+    "options": [],
+    "answer": "QCD 渐近自由：胶子自相互作用使 $\\alpha_s(Q^2)$ 随 $Q^2$ 增大而减小；低能耦合变大，色场形成通量管，能量随距离线性增长。",
+    "hint": "QCD 的 $\\beta$ 函数在 $N_c=3$、$N_f\\le6$ 时为负；胶子带色荷，与 QED 不同。",
+    "explanation": "QCD 中胶子自身带色荷并自相互作用，其 $\\beta$ 函数在 $N_c=3$、$N_f\\le6$ 时为负，因此跑动耦合 $\\alpha_s(\\mu)$ 随能标 $\\mu$ 升高而减小。高 $Q^2$（短距离）时 $\\alpha_s\\ll1$，夸克在硬过程中表现为准自由的部分子，这是深度非弹性散射与 $e^+e^-\\to\\mathrm{hadrons}$ 中 $R\\approx N_c\\sum_qe_q^2$ 的物理基础。低能时 $\\alpha_s$ 增大，色电场压缩成通量管（弦），势能随夸克–反夸克距离近似线性增长，弦张力约 $\\mathrm{GeV/fm}$ 量级；拉断弦会产生新的夸克–反夸克对，所以只能观测无色强子。格点 QCD 与弦模型支持这一图像；色禁闭的严格解析证明仍是未解问题。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/standard-model#4",
+    "node": "physics/particle-nuclear-physics/standard-model",
+    "difficulty": 4,
+    "type": "short",
+    "question": "在最小标准模型中，一个复希格斯二重态有四个实自由度。电弱对称性破缺后，这些自由度如何分配？写出树级 $W^\\pm$、$Z$、光子质量关系，并说明为什么光子保持无质量。",
+    "options": [],
+    "answer": "三个 Goldstone 模式成为 $W^\\pm,Z$ 的纵向极化，一个成为物理希格斯 $h$；$M_W=gv/2$，$M_Z=\\sqrt{g^2+g'^2}\\,v/2$，$M_\\gamma=0$。",
+    "hint": "自由度计数 $4=3+1$；残留 $U(1)_{em}$ 的生成元为 $Q=T_3+Y$。",
+    "explanation": "希格斯场取真空期望值 $\\langle\\Phi\\rangle=(0,v/\\sqrt2)^T$，$v\\approx246\\,\\mathrm{GeV}$。$SU(2)_L\\times U(1)_Y$ 破缺到 $U(1)_{em}$：三个生成元对应的 Goldstone 玻色子被规范场吸收，成为 $W^\\pm$、$Z$ 的纵向极化；第四个实自由度是物理希格斯 $h$（其质量由自耦合决定，实验约 $125\\,\\mathrm{GeV}$）。由动能项 $(D_\\mu\\Phi)^\\dagger(D^\\mu\\Phi)$ 与 $g,g',v$ 得 $M_W=gv/2$，$M_Z=\\sqrt{g^2+g'^2}\\,v/2$，故树级 $M_W/M_Z=\\cos\\theta_W$。电磁生成元 $Q=T_3+Y$ 对应的规范场方向没有被破缺，光子质量为零。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/standard-model#5",
+    "node": "physics/particle-nuclear-physics/standard-model",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在足够高的 $e^+e^-$ 质心能量下，$R=\\sigma(e^+e^-\\to\\mathrm{hadrons})/\\sigma(e^+e^-\\to\\mu^+\\mu^-)\\approx N_c\\sum_q e_q^2$。取 $N_c=3$，在超过 $b\\bar b$ 阈值但低于 $t\\bar t$ 阈值的能区，求 $R$ 的近似值，并说明为什么可以把夸克当准自由粒子。",
+    "options": [],
+    "answer": "$R=3\\times(2\\times\\frac49+3\\times\\frac19)=11/3\\approx3.67$。",
+    "hint": "参与的五种夸克为 $u,d,s,c,b$；电荷平方和为 $11/9$。",
+    "explanation": "$u,c$ 电荷 $+2/3$，$d,s,b$ 电荷 $-1/3$，故 $\\sum_qe_q^2=2\\times(4/9)+3\\times(1/9)=11/9$，乘色数 $N_c=3$ 得 $R=11/3\\approx3.67$。高 $Q^2$ 下由于渐近自由 $\\alpha_s$ 较小，硬过程可看作准自由夸克–反夸克对的产生；强子化是随后软过程，不改变总截面的主导阶。实验观测到约 $3.7$ 的平台支持三种色，也支持部分子模型与渐近自由。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/accelerators-detectors#1",
+    "node": "physics/particle-nuclear-physics/accelerators-detectors",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在相同能量与相同弯转半径下，环形加速器中的同步辐射能量损失 $\\Delta E$ 近似满足：",
+    "options": [
+      "A. $\\Delta E\\propto E^4/(Rm^4)$，同能量下电子远大于质子。",
+      "B. $\\Delta E\\propto E^2/R$，电子与质子相同。",
+      "C. $\\Delta E\\propto E^4R/m^4$，随半径增大而增大。",
+      "D. $\\Delta E$ 与粒子质量无关，仅随 $R$ 线性增大。"
+    ],
+    "answer": "A",
+    "hint": "Larmor 公式：$P\\propto e^2a^2$ 且 $\\gamma=E/(mc^2)$；每圈损失 $U_0\\propto\\gamma^4/R$。",
+    "explanation": "沿圆形轨道的同步辐射每圈能量损失 $U_0=\\frac{4\\pi}{3}\\frac{e^2}{4\\pi\\varepsilon_0}\\frac{\\gamma^4\\beta^3}{R}\\propto\\frac{E^4}{Rm^4}$（$m$ 为粒子质量）。相同 $E$、$R$ 时电子 $\\gamma$ 大得多，损失比质子高 $(m_p/m_e)^4\\sim10^{13}$ 倍量级。这解释了为什么高能轻子环要做得很大（LEP）或改用直线对撞机，而 LHC 用质子可达到更高能量：质子同步辐射损失小得多。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/accelerators-detectors#2",
+    "node": "physics/particle-nuclear-physics/accelerators-detectors",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个动量为 $p=3\\,\\mathrm{GeV}/c$ 的相对论性质子在 $B=1.0\\,\\mathrm T$ 的均匀磁场中运动。用 $p\\,[\\mathrm{GeV}/c]\\approx0.3\\,B[\\mathrm T]\\,R[\\mathrm m]$ 估算回旋半径，并说明回旋周期随能量如何变化。",
+    "options": [],
+    "answer": "$R\\approx10\\,\\mathrm m$；回旋周期 $T=2\\pi\\gamma m/(qB)\\propto\\gamma$，随能量增大。",
+    "hint": "$p=0.3BR$（$p$ 以 $\\mathrm{GeV}/c$、$B$ 以 $\\mathrm T$、$R$ 以 $\\mathrm m$）；$\\omega_c=qB/(\\gamma m)$。",
+    "explanation": "$R=p/(0.3B)=3/(0.3\\times1.0)\\,\\mathrm m=10\\,\\mathrm m$。回旋角频率 $\\omega_c=qB/(\\gamma m)$，周期 $T=2\\pi\\gamma m/(qB)$；因此同步加速器保持 $R$ 不变时，$B$ 必须随 $p$ 增大而增大，射频频率须随 $\\gamma$ 调节以保持同步。$R=10\\,\\mathrm m$ 的估算对应同步加速器轨道弯转段磁场主导的情形。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/accelerators-detectors#3",
+    "node": "physics/particle-nuclear-physics/accelerators-detectors",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在典型的高能对撞机通用探测器中，下列哪项关于子探测器功能的陈述最恰当？",
+    "options": [
+      "A. 内层径迹室通过磁场中的径迹曲率测带电粒子动量；电磁量能器测电子/光子能量；强子量能器测强子；外层缪子谱仪探测穿透的缪子；中微子通过横动量缺失推断。",
+      "B. 量能器只测动量而不测能量；缪子探测器吸收强子。",
+      "C. 中微子可直接在径迹室中产生电信号径迹，因而不需要缺失能量。",
+      "D. 径迹室对中性粒子同样灵敏，不需要量能器。"
+    ],
+    "answer": "A",
+    "hint": "按粒子与物质的相互作用：带电粒子电离/轫致辐射，中性粒子在量能器中簇射。",
+    "explanation": "通用探测器分层：硅径迹/漂移室在磁场中由径迹曲率求动量 $p$；晶体或液氩电磁量能器（ECAL）测电子与光子的电磁簇射能量；强子量能器（HCAL）测强子簇射；最外层缪子谱仪利用缪子穿透力强、电离弱的特点；中微子作用极弱，只表现为丢失的横向动量。光子和中性强子在径迹室不留迹，只在量能器产生簇射；仅靠径迹室无法测量能量。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/accelerators-detectors#4",
+    "node": "physics/particle-nuclear-physics/accelerators-detectors",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某对撞机设计亮度 $L=1.0\\times10^{34}\\,\\mathrm{cm^{-2}s^{-1}}$，$pp$ 非弹性截面 $\\sigma_{\\mathrm{inel}}=1.0\\times10^{-25}\\,\\mathrm{cm^2}$，束团交叉频率 $f_{\\mathrm{bc}}=40\\,\\mathrm{MHz}$。求：(1) 非弹性事例率；(2) 每个束团交叉平均发生的非弹性相互作用数 $\\mu$。",
+    "options": [],
+    "answer": "$R=1.0\\times10^9\\,\\mathrm{s^{-1}}$；$\\mu=25$。",
+    "hint": "$R=L\\sigma$；$\\mu=R/f_{\\mathrm{bc}}$。",
+    "explanation": "$R=L\\sigma=10^{34}\\times10^{-25}=10^9\\,\\mathrm{s^{-1}}=1\\,\\mathrm{GHz}$。$\\mu=R/f_{\\mathrm{bc}}=10^9/(4\\times10^7)=25$。$\\mu$ 是堆积（pileup）的度量：每个束团交叉约有 $25$ 个软非弹性碰撞叠加在硬散射事例上，增加重建复杂度与探测器占用；触发器须在极高总事例率下筛选有用的硬过程。亮度与截面的乘积给出事例率，积分亮度 $L_{\\mathrm{int}}=\\int L\\,dt$ 与事例数 $N=\\sigma L_{\\mathrm{int}}$ 相联系。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/accelerators-detectors#5",
+    "node": "physics/particle-nuclear-physics/accelerators-detectors",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么高能对撞机的质心能量远高于用相同束流动能打固定靶？以 $E=100\\,\\mathrm{GeV}$ 的质子为例，比较固定靶与 $100+100\\,\\mathrm{GeV}$ 对撞机的 $\\sqrt s$。",
+    "options": [],
+    "answer": "固定靶 $\\sqrt s\\approx\\sqrt{2m_pE}\\approx13.7\\,\\mathrm{GeV}$；对撞机 $\\sqrt s\\approx200\\,\\mathrm{GeV}$。",
+    "hint": "$s=m_p^2+m_p^2+2m_pE$（固定靶）；对撞机两束反向时 $s=(E_1+E_2)^2$（忽略质量）。",
+    "explanation": "固定靶：$s=m_p^2+m_p^2+2m_pE$，$E\\gg m_p$ 时 $\\sqrt s\\approx\\sqrt{2m_pE}$。取 $E=100\\,\\mathrm{GeV}$、$m_pc^2\\approx0.938\\,\\mathrm{GeV}$，得 $\\sqrt s\\approx\\sqrt{2\\times0.938\\times100}\\,\\mathrm{GeV}\\approx13.7\\,\\mathrm{GeV}$。相反方向的两束 $100\\,\\mathrm{GeV}$ 质子总动量近零，$\\sqrt s\\approx E_1+E_2=200\\,\\mathrm{GeV}$。固定靶中大部分入射能量变成质心整体运动的动能，可用于产生新粒子的质心能量受 $\\sqrt{2m_pE}$ 限制；对撞机通过反向束流消除这一限制，这也是高能前沿采用对撞机路线的原因。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/neutrino-dark#1",
+    "node": "physics/particle-nuclear-physics/neutrino-dark",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "太阳中微子与大气中微子实验表明中微子存在振荡。下列关于中微子的说法正确的是：",
+    "options": [
+      "A. 振荡只需非零的质量之和，与混合角无关。",
+      "B. 味本征态是质量本征态的叠加；振荡要求至少两个质量本征值不同且混合非零，真空中振荡概率依赖 $L/E$。",
+      "C. 最小标准模型（没有右手中微子、中微子质量为零）已能精确描述振荡。",
+      "D. 振荡要求中微子是 Majorana 粒子，Dirac 中微子不能振荡。"
+    ],
+    "answer": "B",
+    "hint": "两味近似：$P_{\\alpha\\to\\beta}=\\sin^22\\theta\\sin^2(\\Delta m^2L/4E)$（出现道）。",
+    "explanation": "味本征态 $\\nu_\\alpha=\\sum_iU_{\\alpha i}^*\\nu_i$（$U$ 为 PMNS 矩阵）。两味振荡为例：$P_{\\alpha\\to\\beta}=\\sin^22\\theta\\sin^2(\\Delta m^2L/4E)$（$\\beta\\neq\\alpha$）；若为存活概率则 $P_{\\alpha\\to\\alpha}=1-\\sin^22\\theta\\sin^2(\\Delta m^2L/4E)$。它要求 $\\Delta m^2\\neq0$ 且混合角非零。最小标准模型无右手中微子、无质量项，无法解释振荡；需 Dirac 或 Majorana 质量项以及超出 SM 的自由度。振荡在真空中敏感的是 $\\Delta m^2$ 与 $L/E$，不是绝对质量之和；常用 $1.27\\,\\Delta m^2[\\mathrm{eV^2}]L[\\mathrm{km}]/E[\\mathrm{GeV}]$ 的形式。Majorana 性质并非振荡的必要条件。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/neutrino-dark#2",
+    "node": "physics/particle-nuclear-physics/neutrino-dark",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某反应堆中微子实验 $L=1.8\\,\\mathrm{km}$，中微子能量 $E=4.0\\,\\mathrm{MeV}$，有效质量平方差 $\\Delta m^2_{ee}\\approx2.5\\times10^{-3}\\,\\mathrm{eV^2}$，$\\sin^22\\theta_{13}\\approx0.09$。用两味真空近似 $P_{\\rm surv}=1-\\sin^22\\theta\\sin^2(1.27\\Delta m^2L/E)$ 估算存活概率（$L$ 以 $\\mathrm{km}$、$E$ 以 $\\mathrm{GeV}$、$\\Delta m^2$ 以 $\\mathrm{eV^2}$）。",
+    "options": [],
+    "answer": "$P_{\\rm surv}\\approx0.91$。",
+    "hint": "$4.0\\,\\mathrm{MeV}=4.0\\times10^{-3}\\,\\mathrm{GeV}$；相位约 $1.43\\,\\mathrm{rad}$。",
+    "explanation": "相位 $\\phi=1.27\\Delta m^2L/E=1.27\\times2.5\\times10^{-3}\\times1.8/(4.0\\times10^{-3})\\approx1.43\\,\\mathrm{rad}$，$\\sin^2\\phi\\approx0.98$，于是 $P_{\\rm surv}\\approx1-0.09\\times0.98\\approx0.91$。更精确分析需考虑三味混合、物质效应、能量分辨率与探测器系统误差；此处小的消失深度由小混合角 $\\theta_{13}$ 控制。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/neutrino-dark#3",
+    "node": "physics/particle-nuclear-physics/neutrino-dark",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么测量中微子绝对质量常用氚 $\\beta$ 衰变的电子端点谱？$0\\nu\\beta\\beta$ 衰变与双中微子双 $\\beta$ 衰变有何区别，为什么 $0\\nu\\beta\\beta$ 需要中微子是 Majorana 粒子？",
+    "options": [],
+    "answer": "$\\beta$ 谱端点附近 $dN/dE\\propto pE(Q-T)\\sqrt{(Q-T)^2-m_\\beta^2}$ 对质量敏感；$0\\nu\\beta\\beta$ 无中微子发射且改变轻子数 2，需要 Majorana 质量。",
+    "hint": "端点附近相空间压低；两中微子末态是允许的，$0\\nu$ 末态只有两个电子。",
+    "explanation": "氚 $\\beta$ 衰变 $^3\\mathrm H\\to{}^3\\mathrm{He}+e^-+\\bar\\nu_e$ 的电子能谱在端点 $E_0$ 附近因相空间压低而对电子反中微子质量敏感：$d\\Gamma/dE\\propto pE(Q-T)\\sqrt{(Q-T)^2-m_\\beta^2}$（$T$ 为电子动能），$m_\\beta^2=\\sum_i|U_{ei}|^2m_i^2$。质量表现为端点处截断谱，需极高能量分辨率与低本底。$2\\nu\\beta\\beta$ 放出两个电子与两个反中微子，是轻子数守恒的二阶过程；$0\\nu\\beta\\beta$ 无中微子发射，轻子数改变 2，只在假定中微子为 Majorana 费米子（$\\nu=\\nu^c$）时由交换虚 Majorana 中微子的图给出，衰变率正比于有效 Majorana 质量 $|m_{\\beta\\beta}|^2$。若中微子纯 Dirac，轻子数守恒，$0\\nu\\beta\\beta$ 在标准轻子数守恒下被禁。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/neutrino-dark#4",
+    "node": "physics/particle-nuclear-physics/neutrino-dark",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "宇宙学观测给出 $\\Omega_ch^2\\approx0.12$。若三种活跃中微子质量之和 $\\sum m_\\nu=0.10\\,\\mathrm{eV}$，用 $\\Omega_\\nu h^2\\approx\\sum m_\\nu/(93\\,\\mathrm{eV})$ 估算 $\\Omega_\\nu h^2$，并说明为什么活跃中微子不能构成全部冷暗物质。",
+    "options": [],
+    "answer": "$\\Omega_\\nu h^2\\approx1.1\\times10^{-3}$，约为 $\\Omega_ch^2$ 的 $1\\%$；且中微子自由流抑制小尺度结构。",
+    "hint": "把 $0.1/93$ 与 $0.12$ 相比；再用热遗迹中微子的自由流与 Tremaine–Gunn 相空间论证。",
+    "explanation": "$\\Omega_\\nu h^2\\approx0.1/93=1.1\\times10^{-3}$，仅约为 $\\Omega_ch^2=0.12$ 的 $1\\%$，远不足以提供全部暗物质。并且热遗迹中微子自由流长度大，会抹平小尺度密度涨落，与观测的小尺度结构及卫星星系数量冲突；对简并费米子，若中微子构成全部暗物质，相空间上限（Tremaine–Gunn）要求 $m_\\nu\\gtrsim$ 数百 $\\mathrm{eV}$ 量级，远高于振荡与宇宙学限制。因此暗物质主体必须是冷的、几乎不自由流的粒子（允许少量温暗物质），活跃中微子只占很小一部分。"
+  },
+  {
+    "id": "physics/particle-nuclear-physics/neutrino-dark#5",
+    "node": "physics/particle-nuclear-physics/neutrino-dark",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下哪项不是暗物质存在的观测证据？",
+    "options": [
+      "A. 星系旋转曲线在外区保持近似平坦。",
+      "B. 子弹星团并合中引力质量中心与碰撞气体的分离。",
+      "C. CMB 功率谱要求存在近似无压、非相对论的暗物质组分。",
+      "D. 氚 $\\beta$ 端点谱中未辨认出的微小畸变。"
+    ],
+    "answer": "D",
+    "hint": "暗物质证据来自引力与宇宙学大尺度；氚 $\\beta$ 端点用于测中微子质量。",
+    "explanation": "星系旋转曲线平坦需要额外引力质量；弱引力透镜与 X 射线气体可给出无碰撞成分；CMB 声学峰与结构增长确定 $\\Omega_ch^2\\approx0.12$；子弹星团中碰撞气体滞后而引力质量（暗物质）几乎无碰撞地穿过。氚 $\\beta$ 端点畸变用于测量中微子质量（KATRIN 等），不是暗物质证据；且中微子质量本身只占暗物质的一小部分。"
+  }
+]

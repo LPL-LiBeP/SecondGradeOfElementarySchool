@@ -1,0 +1,402 @@
+[
+  {
+    "id": "physics/mathematical-physics-methods/complex-variable#1",
+    "node": "physics/mathematical-physics-methods/complex-variable",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $f(z)=u(z)+iv(z)$ 在区域 $D$ 内解析。下列说法正确的是：",
+    "options": [
+      "A. $u$ 与 $v$ 必为常数",
+      "B. 在 $D$ 内成立 Cauchy–Riemann 方程 $u_x=v_y$、$u_y=-v_x$，且 $u,v$ 都是调和函数",
+      "C. 只要在某一点有 $u_x=v_y$、$u_y=-v_x$，$f$ 就在该点解析",
+      "D. 只有 $u$ 是调和函数，$v$ 不一定"
+    ],
+    "answer": "B",
+    "hint": "解析（holomorphic）意味着在区域内每点复可微；写出 $f'(z)$ 的两个实表达即可得到 Cauchy–Riemann 方程，再结合混合偏导即可得调和性。",
+    "explanation": "解析的定义是在区域内每点复可微，它等价于 $u,v$ 实可微且在区域内每点满足 Cauchy–Riemann 方程 $u_x=v_y$、$u_y=-v_x$。对解析函数，$u,v$ 有任意阶连续偏导，并且 $u_{xx}+u_{yy}=v_{xx}+v_{yy}=0$，所以 $u,v$ 都是调和函数——B 正确。\n\nA 错：$f(z)=z$ 的 $u=x$、$v=y$ 不是常数。C 错：只在一点满足 C-R 并不能保证复可微；需要 $u,v$ 在该点实可微，并且 C-R 在邻域中成立（复可微的充分条件之一是偏导连续）。D 错：$v$ 同样满足 Laplace 方程；此外由 C-R，若 $u$ 调和，其共轭调和函数 $v$ 也调和。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/complex-variable#2",
+    "node": "physics/mathematical-physics-methods/complex-variable",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用留数定理计算 $I=\\int_{-\\infty}^{\\infty}\\frac{\\cos x}{x^2+1}\\,dx$。要求说明辅助函数的选择、极点与留数，以及大圆弧积分为何趋于 $0$。",
+    "options": [],
+    "answer": "$I=\\pi/e$。",
+    "hint": "把 $\\cos x$ 看成 $\\operatorname{Re}e^{ix}$，在上半平面取闭合围道；被积函数在 $z=\\pm i$ 有二阶极点吗？先判断阶数。",
+    "explanation": "取 $f(z)=\\frac{e^{iz}}{z^2+1}$，沿实轴 $[-R,R]$ 加上半圆 $C_R$：$z=Re^{i\\theta}$，$0\\le\\theta\\le\\pi$，逆时针闭合。$f$ 在 $z=\\pm i$ 有简单极点，$R>1$ 时只有 $z=i$ 在围道内。留数：\n$$\\operatorname{Res}_{z=i}\\frac{e^{iz}}{z^2+1}=\\lim_{z\\to i}\\frac{e^{iz}}{z+i}=\\frac{e^{-1}}{2i}.$$\n留数定理给\n$$\\int_{-R}^{R}\\frac{e^{ix}}{x^2+1}\\,dx+\\int_{C_R}\\frac{e^{iz}}{z^2+1}\\,dz=2\\pi i\\cdot\\frac{e^{-1}}{2i}=\\frac{\\pi}{e}.$$\n在上半平面 $y=\\operatorname{Im}z\\ge0$，$|e^{iz}|=e^{-y}\\le1$；且在 $C_R$ 上 $|z^2+1|\\ge R^2-1$。故圆弧积分绝对值不超过 $\\frac{\\pi R}{R^2-1}\\to0$（$R\\to\\infty$）。令 $R\\to\\infty$ 得\n$$\\operatorname{PV}\\int_{-\\infty}^{\\infty}\\frac{e^{ix}}{x^2+1}\\,dx=\\frac{\\pi}{e}.$$\n取实部即得 $I=\\pi/e$（虚部 $\\int \\sin x/(x^2+1)\\,dx=0$，因为被积函数为奇函数）。注意直接把 $\\cos z$ 放在上半圆不行——$|\\cos(x+iy)|$ 含 $e^{y}$ 会指数增长；所以必须用 $e^{iz}$ 再取实部。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/complex-variable#3",
+    "node": "physics/mathematical-physics-methods/complex-variable",
+    "difficulty": 3,
+    "type": "short",
+    "question": "计算下列留数并说明奇点类型：(a) $\\dfrac{e^{iz}}{z^2+1}$ 在 $z=i$；(b) $\\dfrac{1}{z^2(z-1)}$ 在 $z=0$；(c) $e^{1/z}$ 在 $z=0$ 的留数（并指出奇点类型）。",
+    "options": [],
+    "answer": "(a) $\\dfrac{e^{-1}}{2i}$（一阶极点）；(b) $-1$（二阶极点）；(c) $1$（本性奇点）。",
+    "hint": "简单极点用 $\\lim_{z\\to z_0}(z-z_0)f(z)$；$m$ 阶极点用 $\\frac{1}{(m-1)!}\\frac{d^{m-1}}{dz^{m-1}}[(z-z_0)^m f(z)]_{z=z_0}$；$e^{1/z}$ 展开 Laurent 级数看 $z^{-1}$ 的系数。",
+    "explanation": "(a) $z=i$ 是简单极点（$z^2+1=(z-i)(z+i)$）：\n$$\\operatorname{Res}_{z=i}\\frac{e^{iz}}{z^2+1}=\\lim_{z\\to i}\\frac{e^{iz}}{z+i}=\\frac{e^{-1}}{2i}.$$\n(b) $z=0$ 是二阶极点（注意 $z=1$ 也有一阶极点，但这里只问 $z=0$）：\n$$\\operatorname{Res}_{z=0}\\frac{1}{z^2(z-1)}=\\lim_{z\\to0}\\frac{d}{dz}\\frac{1}{z-1}=\\lim_{z\\to0}\\left(-\\frac{1}{(z-1)^2}\\right)=-1.$$\n也可用 Laurent 展开：$\\frac{1}{z^2(z-1)}=-\\frac{1}{z^2(1-z)}=-\\frac{1}{z^2}-\\frac{1}{z}-1-\\cdots$，$z^{-1}$ 的系数也是 $-1$。\n(c) $e^{1/z}=\\sum_{n=0}^{\\infty}\\frac{1}{n!\\,z^n}=1+\\frac1z+\\frac{1}{2z^2}+\\cdots$（$0<|z|<\\infty$）。负幂项无限多，所以 $z=0$ 是本性奇点；$z^{-1}$ 的系数为 $1/1!=1$，故 $\\operatorname{Res}_{z=0}e^{1/z}=1$。对高阶极点不要忘记除以 $(m-1)!$，否则 (b) 会算成 $-1$ 的导数形式错误。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/complex-variable#4",
+    "node": "physics/mathematical-physics-methods/complex-variable",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $0<a<1$。用沿正实轴支割的钥匙孔围道（keyhole contour）计算\n$$I(a)=\\int_0^\\infty \\frac{x^{a-1}}{1+x}\\,dx,$$\n说明小圆与大圆的贡献为何消失，并给出 $a=\\frac12$ 时的值。",
+    "options": [],
+    "answer": "$I(a)=\\dfrac{\\pi}{\\sin\\pi a}$；$a=\\frac12$ 时 $I=\\pi$。",
+    "hint": "在 $\\mathbb C\\setminus[0,\\infty)$ 上取 $\\arg z\\in(0,2\\pi)$ 的分支。注意下岸贡献的相位和 $z=-1$ 处 $z^{a-1}$ 的取值。",
+    "explanation": "取 $f(z)=\\dfrac{z^{a-1}}{1+z}$，单值分支取 $\\arg z\\in(0,2\\pi)$（支割线沿正实轴）。围道由上半岸 $[\\varepsilon,R]$、大半圆 $C_R$、下半岸 $[R,\\varepsilon]$（反向）与小半圆 $C_\\varepsilon$（反向绕行）组成。$f$ 在围道内只有 $z=-1$ 这个简单极点，$\\arg(-1)=\\pi$，留数为\n$$\\operatorname{Res}_{z=-1}f=(-1)^{a-1}=e^{i\\pi(a-1)}=-e^{i\\pi a}.$$\n上岸 $z=x>0$ 时 $z^{a-1}=x^{a-1}$，贡献为 $I$。下岸从 $R$ 回到 $\\varepsilon$，极角为 $2\\pi$，$z^{a-1}=x^{a-1}e^{2\\pi i(a-1)}=x^{a-1}e^{2\\pi ia}$；方向相反，故贡献为 $-e^{2\\pi ia}I$。于是\n$$(1-e^{2\\pi ia})I=2\\pi i\\,(-e^{i\\pi a}).$$\n利用 $1-e^{2\\pi ia}=-2i e^{i\\pi a}\\sin(\\pi a)$，得\n$$I=\\frac{-2\\pi i e^{i\\pi a}}{-2i e^{i\\pi a}\\sin(\\pi a)}=\\frac{\\pi}{\\sin\\pi a}.$$\n小半圆上 $|f|\\lesssim \\varepsilon^{a-1}$，弧长 $2\\pi\\varepsilon$，积分大小 $O(\\varepsilon^a)\\to0$（因为 $a>0$）；大半圆上 $|f|\\lesssim R^{a-1}$，弧长 $2\\pi R$，积分大小 $O(R^a)\\to0$（因为 $a<1$）。这正是条件 $0<a<1$ 的用途。$a=1/2$ 时 $\\sin(\\pi/2)=1$，$I=\\pi$。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/complex-variable#5",
+    "node": "physics/mathematical-physics-methods/complex-variable",
+    "difficulty": 4,
+    "type": "short",
+    "question": "从因果性出发说明 Kramers–Kronig 关系的来源与适用条件，并写出 $\\operatorname{Re}\\chi(\\omega)$ 与 $\\operatorname{Im}\\chi(\\omega)$ 互推的一对色散关系（用主值积分）。",
+    "options": [],
+    "answer": "若响应是线性的、时不变的且因果（$\\chi(t)=0$ 对 $t<0$），在使 $e^{-i\\omega t}$ 约定下的上半 $\\omega$ 平面解析、在无穷远衰减足够快的 $\\chi(\\omega)$ 满足\n$$\\operatorname{Re}\\chi(\\omega)=\\frac1\\pi\\mathcal P\\int_{-\\infty}^{\\infty}\\frac{\\operatorname{Im}\\chi(\\omega')}{\\omega'-\\omega}\\,d\\omega',\\qquad\n\\operatorname{Im}\\chi(\\omega)=-\\frac1\\pi\\mathcal P\\int_{-\\infty}^{\\infty}\\frac{\\operatorname{Re}\\chi(\\omega')}{\\omega'-\\omega}\\,d\\omega'.$$",
+    "hint": "对因果响应函数做 Fourier 变换，把 $\\chi(\\omega)$ 延拓到复 $\\omega$ 上半平面；再用解析函数 $\\chi(z)/(z-\\omega)$ 在上半平面大围道上积分，用 Sokhotski–Plemelj 公式取边值。",
+    "explanation": "对因果线性时不变系统，响应函数（冲激响应）满足 $\\chi(t)=0$（$t<0$）。取 Fourier 约定 $\\chi(\\omega)=\\int_{-\\infty}^{\\infty}\\chi(t)e^{i\\omega t}dt=\\int_0^\\infty\\chi(t)e^{i\\omega t}dt$，把 $\\omega$ 换成复变量 $z=\\omega+i\\eta$：$e^{izt}=e^{i\\omega t}e^{-\\eta t}$，当 $\\chi(t)$ 有界/可积时，因子 $e^{-\\eta t}$ 使积分在上半平面 $\\eta>0$ 收敛且解析。所以因果性+足够的衰减（或增长阶）意味着 $\\chi(z)$ 在上半平面解析。\n\n在上半平面取大围道积分 $\\oint\\frac{\\chi(z)}{z-\\omega}dz$，若大圆弧积分为零（需 $\\chi(z)\\to0$ 足够快；若 $\\chi(\\infty)\\neq0$ 先减去常数并作一次减法），则\n$$\\mathcal P\\int_{-\\infty}^{\\infty}\\frac{\\chi(\\omega')}{\\omega'-\\omega}d\\omega'=i\\pi\\chi(\\omega).$$\n取实部与虚部：\n$$\\operatorname{Re}\\chi(\\omega)=\\frac{1}{\\pi}\\mathcal P\\int_{-\\infty}^{\\infty}\\frac{\\operatorname{Im}\\chi(\\omega')}{\\omega'-\\omega}d\\omega',\\qquad\n\\operatorname{Im}\\chi(\\omega)=-\\frac{1}{\\pi}\\mathcal P\\int_{-\\infty}^{\\infty}\\frac{\\operatorname{Re}\\chi(\\omega')}{\\omega'-\\omega}d\\omega'.$$\n物理含义：色散（实部）与吸收（虚部）不是独立的，知道一个就能重构另一个。适用条件：线性、时不变、因果、响应足够衰减（或做 $\\chi(\\infty)$ 减除）；若系统能量耗散非负（无源/被动性），在 $e^{-i\\omega t}$ 约定下对 $\\omega>0$ 有 $-\\operatorname{Im}\\chi(\\omega)\\ge0$（或按定义取相应符号）。若含支割线或存在非寻常增长，则需修正围道/减除，不能直接用上面这对公式。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/green-functions#1",
+    "node": "physics/mathematical-physics-methods/green-functions",
+    "difficulty": 3,
+    "type": "short",
+    "question": "设 $L=-\\frac{d^2}{dx^2}$（可配齐次 Dirichlet/Neumann 边界条件），$G(x,\\xi)$ 满足 $LG=\\delta(x-\\xi)$。说明为什么 $G$ 对 $x$ 连续而 $G'_x$ 在 $x=\\xi$ 有跳跃，并求跳跃值；解释它的物理意义。",
+    "options": [],
+    "answer": "$G$ 连续；$G'(\\xi^+)-G'(\\xi^-)=-1$。物理上：如 $-\\varphi''=\\delta/\\varepsilon_0$，则 $-\\varphi'=E$ 的跳跃为 $1/\\varepsilon_0$（高斯定律的面电荷源）；弦平衡 $-Tu''=\\delta$ 时斜率跳跃为 $-1/T$，对应单位点力。跳跃幅度等于源的强度（除以系数）。",
+    "hint": "把方程在 $[ξ−ε,ξ+ε]$ 上积分，再令 $ε→0$。若 $G$ 本身跳变，$G''$ 会出现 $δ'$，而右端只有 $δ$，所以 $G$ 不能跳。",
+    "explanation": "若 $G$ 在 $x=\\xi$ 有跳跃，则广义导数 $G''$ 会出现 $\\delta'$ 项，而方程右端只有 $\\delta(x-\\xi)$，故 $G$ 必连续。将 $LG=\\delta$ 在 $[\\xi-\\epsilon,\\xi+\\epsilon]$ 上积分：\n$$-\\int_{\\xi-\\epsilon}^{\\xi+\\epsilon}G''\\,dx=-[G'(\\xi+\\epsilon)-G'(\\xi-\\epsilon)]=1,$$\n令 $\\epsilon\\to0$ 得\n$$G'(\\xi^+)-G'(\\xi^-)=-1.$$\n换言之 $G$ 在源点斜率下降 $1$（若 $L=-d^2/dx^2$）。\n\n物理例子：静电一维 Poisson 方程 $-\\varphi''=\\rho/\\varepsilon_0$。若在 $x=\\xi$ 有一层电荷面密度 $\\sigma$，则 $\\rho=\\sigma\\delta(x-\\xi)$，于是 $E=-\\varphi'$ 满足 $E(\\xi^+)-E(\\xi^-)=\\sigma/\\varepsilon_0$——这正是 Gauss 定律的局部形式；势 $\\varphi$ 本身连续。弦的横向平衡 $-Tu''=f$ 中，$u$ 是位移（连续），$Tu'$ 是张力竖直分量，源为点力时张力分量跳跃 $-1$（或 $+1$，视符号约定）。因此跳跃条件不是数学技巧，而是“单位源强”的积分体现；Green 函数就是把这一单位源的结果在源点上叠加。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/green-functions#2",
+    "node": "physics/mathematical-physics-methods/green-functions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求 $L=-\\frac{d^2}{dx^2}$ 在 $[0,1]$ 上 Dirichlet 边界 $G(0,\\xi)=G(1,\\xi)=0$ 的 Green 函数：写出本征函数级数，求闭式，并计算 $G\\left(\\frac12,\\frac12\\right)$。",
+    "options": [],
+    "answer": "$G(x,\\xi)=\\frac{2}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{\\sin(n\\pi x)\\sin(n\\pi\\xi)}{n^2}$；闭式\n$$G(x,\\xi)=\\begin{cases}x(1-\\xi),&x\\le\\xi,\\\\(1-x)\\xi,&x\\ge\\xi;\\end{cases}$$\n$G\\left(\\frac12,\\frac12\\right)=\\frac14$。",
+    "hint": "归一化本征函数是 $\\sqrt2\\sin(n\\pi x)$，本征值是 $n^2\\pi^2$，故 $G=\\sum e_n(x)e_n(\\xi)/\\lambda_n$。闭式可在 $x<ξ$ 和 $x>ξ$ 分别解 $G''=0$，用连续性 $\\times$ 和导数跳跃匹配。",
+    "explanation": "归一化本征函数 $e_n(x)=\\sqrt2\\sin(n\\pi x)$，本征值 $\\lambda_n=n^2\\pi^2$，所以\n$$G(x,\\xi)=\\sum_{n=1}^{\\infty}\\frac{e_n(x)e_n(\\xi)}{\\lambda_n}\n=\\frac{2}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{\\sin(n\\pi x)\\sin(n\\pi\\xi)}{n^2}.$$\n闭式：当 $0<x<\\xi$ 时 $G$ 满足 $G''=0$ 且 $G(0,\\xi)=0$，故 $G=A x$；当 $\\xi<x<1$ 时 $G''=0$ 且 $G(1,\\xi)=0$，故 $G=C(1-x)$。连续性 $A\\xi=C(1-\\xi)$ 与跳跃 $G'(\\xi^+)-G'(\\xi^-)=-C-A=-1$ 联立得 $A=1-\\xi$、$C=\\xi$，于是\n$$G(x,\\xi)=\\begin{cases}x(1-\\xi),&x\\le\\xi,\\\\(1-x)\\xi,&x\\ge\\xi.\\end{cases}$$\n在 $x=\\xi$ 时两式都等于 $\\xi(1-\\xi)$，无歧义。取 $x=\\xi=\\frac12$，$G=\\frac12\\cdot\\frac12=\\frac14$。用级数验证：$G(\\frac12,\\frac12)=\\frac{2}{\\pi^2}\\sum_{n\\text{ odd}}\\frac{1}{n^2}=\\frac{2}{\\pi^2}\\cdot\\frac{\\pi^2}{8}=\\frac14$。闭式在 $x\\ne\\xi$ 满足齐次方程，在 $\\xi$ 处具有正确的连续性与跳跃，故由对称性 $G(x,\\xi)=G(\\xi,x)$ 及唯一性即为所求。算子在这个区间上正定（无零本征值），Green 函数为 Green 正函数（$G>0$）。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/green-functions#3",
+    "node": "physics/mathematical-physics-methods/green-functions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一个接地无限大导体平面位于 $z=0$，点电荷 $q$ 位于 $(0,0,d)$（$d>0$）。用镜像法求：(1) 像电荷的大小与位置；(2) 导体表面 $z=0$ 的感应电荷面密度 $\\sigma(\\rho)$（$\\rho=\\sqrt{x^2+y^2}$）；(3) 点电荷所受的力。",
+    "options": [],
+    "answer": "(1) $q'=-q$，位于 $(0,0,-d)$。(2) $\\sigma(\\rho)=-\\dfrac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}$，总感应电荷为 $-q$。(3) 吸引力 $F=\\dfrac{q^2}{16\\pi\\varepsilon_0d^2}$，沿 $-\\hat z$ 方向（指向平面）。",
+    "hint": "上半空间 $z>0$ 中的势等于真实电荷 $q$ 与像电荷 $q'$（放在 $z=-d$）之和；在 $z=0$ 上令势为零。再用 $\\sigma=-\\varepsilon_0\\,\\partial_z\\varphi|_{z=0^+}$。",
+    "explanation": "(1) 在 $z>0$ 取 $\\varphi=\\dfrac{q}{4\\pi\\varepsilon_0}\\left(\\dfrac{1}{|\\mathbf r-d\\hat z|}+\\dfrac{q'/q}{|\\mathbf r+d\\hat z|}\\right)$。在 $z=0$ 上两点到 $(x,y,0)$ 的距离相等，要求 $\\varphi=0$，得 $1+q'/q=0$，即 $q'=-q$，位置 $(0,0,-d)$。\n(2)\n$$\\varphi(x,y,0^+)=\\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac{1}{\\sqrt{\\rho^2+(z-d)^2}}-\\frac{1}{\\sqrt{\\rho^2+(z+d)^2}}\\right).$$\n对 $z$ 求导并在 $z=0^+$ 取值：\n$$\\partial_z\\varphi\\big|_{0^+}=\\frac{qd}{2\\pi\\varepsilon_0(\\rho^2+d^2)^{3/2}},$$\n故\n$$\\sigma(\\rho)=-\\varepsilon_0\\partial_z\\varphi\\big|_{0^+}=-\\frac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}.$$\n检验总感应电荷：\n$$Q_{\\text{ind}}=\\int_0^\\infty \\sigma(\\rho)\\,2\\pi\\rho\\,d\\rho=-qd\\int_0^\\infty\\frac{\\rho\\,d\\rho}{(\\rho^2+d^2)^{3/2}}=-q.$$\n(3) 点电荷 $q$ 处只有像电荷产生的场（真实感应面电荷在球外的场与像电荷相同）：像电荷在 $z=-d$，到 $q$ 的距离 $2d$，故\n$$\\mathbf F=q\\,\\mathbf E_{\\text{image}}=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q\\,q'}{(2d)^2}\\hat z=-\\frac{q^2}{16\\pi\\varepsilon_0d^2}\\hat z,$$\n大小为 $\\frac{q^2}{16\\pi\\varepsilon_0d^2}$，指向平面。注意这类“接地平面 + 像电荷”问题也可直接用 Green 函数（用镜像构造满足边界条件的 Green 函数），但求力时只算像电荷对真实电荷的力，不能再把像电荷当成真实电荷重复计入自作用。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/green-functions#4",
+    "node": "physics/mathematical-physics-methods/green-functions",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "写出三维热方程 $\\partial_t u-D\\nabla^2u=0$ 与三维波动方程 $\\partial_t^2u-c^2\\nabla^2u=0$ 的（因果/推迟）Green 函数，说明它们关于时间的支集与传播速度的差别；为什么三维波动方程满足 Huygens 原理（无拖尾），而热方程没有？",
+    "options": [],
+    "answer": "热：$G_H(\\mathbf r,t)=\\dfrac{1}{(4\\pi Dt)^{3/2}}\\exp\\!\\left(-\\dfrac{r^2}{4Dt}\\right)\\Theta(t)$，$t>0$ 时处处为正（$r\\ge0$），支集充满全空间，扰动以无穷大速度传播（指数小）。推迟波：$G_R(\\mathbf r,t)=\\dfrac{\\delta(t-r/c)}{4\\pi c^2r}\\Theta(t)$，支集仅在光锥 $r=ct$ 上，传播速度有限为 $c$，严格因果（$r>ct$ 处为零）。三维波动满足强 Huygens 原理：对紧支初值，波前经过后场精确恢复为零（依赖球面平均，无拖尾）；热方程是扩散型，高斯核瞬时处处非零，有无限传播速度，无有限波前。",
+    "hint": "热核从 Fourier 变换 $e^{-Dk^2t}$ 得高斯；波动方程的推迟解由球面平均（Kirchhoff 公式）或 Fourier 变换得到 $\\delta(t-r/c)$。比较初值数据影响的是球面还是整个球体。",
+    "explanation": "热方程的因果基本解（取 $G=0$ 当 $t<0$）：\n$$G_H(\\mathbf r,t)=\\frac{1}{(4\\pi Dt)^{3/2}}e^{-r^2/(4Dt)}\\Theta(t),\\qquad r=|\\mathbf r|.$$\n它满足 $(\\partial_t-D\\nabla^2)G_H=\\delta(t)\\delta^3(\\mathbf r)$，任意有理 $t>0$ 对一切 $r$ 为正，所以热扰动的传播速度为无穷大（只是远处指数压低）；解为 $u(\\mathbf r,t)=\\int G_H(\\mathbf r-\\mathbf r',t)u_0(\\mathbf r')d^3r'$。\n\n三维波动方程的推迟 Green 函数：\n$$G_R(\\mathbf r,t)=\\frac{\\delta(t-r/c)}{4\\pi c^2r}\\Theta(t),$$\n满足 $(\\partial_t^2-c^2\\nabla^2)G_R=\\delta(t)\\delta^3(\\mathbf r)$。它只支撑在光锥 $r=ct$ 上；$t<r/c$ 时为零，体现有限传播速度 $c$。对初值 $(\\varphi,\\psi)$，Kirchhoff 公式把解写成 $t$ 乘以半径为 $ct$ 的球面上的初值平均，故解只依赖球面 $|\\mathbf r-\\mathbf r'|=ct$ 上的数据；当 $t$ 超过初值支集的传播时间后，球面扫过全部支集，解严格回到零——强 Huygens 原理，无尾波。二维（偶数维空间）时球面平均之外还有球内平均，出现尾波。热方程由于高斯核对任何 $t>0$ 全域非零，不存在有限速度的清晰波前，也没有 Huygens 原理。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/green-functions#5",
+    "node": "physics/mathematical-physics-methods/green-functions",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $L$ 是自伴微分算子（配齐次边界条件），存在非零 $\\varphi$ 满足 $L\\varphi=0$。证明方程 $Lu=f$ 有解的必要条件是 $\\int f\\varphi\\,dx=0$；并说明当此条件满足时解的自由度与如何选唯一解。若 $f$ 不满足该条件会怎样？",
+    "options": [],
+    "answer": "必要性：由 $L$ 自伴且 $\\varphi$ 满足齐次边界条件，$\\int\\varphi Lu\\,dx=\\int uL\\varphi\\,dx=0$，有解时 $Lu=f$ 给 $\\int f\\varphi\\,dx=0$。条件满足时（Fredholm 择一定理，自伴情形）：解不唯一，可加任意 $c\\varphi$；若零空间为一维，加规范条件 $\\int u\\varphi\\,dx=0$ 可得唯一解。若 $\\int f\\varphi\\,dx\\ne0$，则无解（相容性条件被破坏）。",
+    "hint": "把方程乘以零模 $\\varphi$ 积分，用 Green 恒等式把 $L$ 从 $u$ 移到 $\\varphi$；边界项因二者满足同一齐次边界条件而消失。",
+    "explanation": "设 $u$ 是 $Lu=f$ 的解，且 $u$ 与 $\\varphi$ 满足相同的齐次边界条件。$L$ 自伴意味着对任意满足该边界条件的函数 $u,\\varphi$，\n$$\\int \\varphi Lu\\,dx=\\int uL\\varphi\\,dx.$$\n又 $L\\varphi=0$，故 $\\int \\varphi f\\,dx=\\int \\varphi Lu\\,dx=0$。这是必要条件。\n\n当 $\\int f\\varphi\\,dx=0$ 时，自伴 Fredholm 择一定理保证解存在（在适当的函数空间中，且对零空间的每个基函数都要满足正交条件；若零空间多维，则需 $\\int f\\psi_j=0$ 对所有零模成立）。若 $u_0$ 是一个解，则 $u_0+c\\varphi$ 也是解，故解不唯一，自由度等于零空间维数（这里假设为一维）。选唯一解的办法是加规范条件，例如 $\\int u\\varphi\\,dx=0$（与零空间正交），这相当于取 Moore–Penrose 广义逆解；相应的广义 Green 函数应满足 $\\int G(x,\\xi)\\varphi(\\xi)d\\xi=0$ 或对 $x$ 的同类条件。若 $\\int f\\varphi\\,dx\\ne0$，算子方程无解；这时可把右端投影掉零模分量，或修改方程（例如加 $\\varphi$ 项并确定系数）。\n\n例子：$L=-\\frac{d^2}{dx^2}$ 在 $[0,1]$ 上 Neumann 边界，零模是常数 $\\varphi=1$；$Lu=f$ 有解当且仅当 $\\int_0^1 f\\,dx=0$，解唯一到加常数，附加 $\\int_0^1 u\\,dx=0$ 可唯一化。这就是“零本征值导致可解性条件”的典型表现。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/integral-transforms#1",
+    "node": "physics/mathematical-physics-methods/integral-transforms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "取 Fourier 变换约定 $\\hat f(k)=\\int_{-\\infty}^{\\infty}f(x)e^{-ikx}\\,dx$（逆变换带 $1/(2\\pi)$）。关于 $f'$ 与卷积 $(f*g)(x)=\\int f(y)g(x-y)\\,dy$ 的变换，正确的是：",
+    "options": [
+      "A. $\\widehat{f'}(k)=ik\\hat f(k)$，$\\widehat{f*g}(k)=\\hat f(k)\\hat g(k)$",
+      "B. $\\widehat{f'}(k)=-ik\\hat f(k)$，$\\widehat{f*g}(k)=\\hat f(k)\\hat g(k)$",
+      "C. $\\widehat{f'}(k)=ik\\hat f(k)$，$\\widehat{f*g}(k)=\\frac{1}{2\\pi}\\hat f(k)\\hat g(k)$",
+      "D. $\\widehat{f'}(k)=-ik\\hat f(k)$，$\\widehat{f*g}(k)=\\frac{1}{2\\pi}\\hat f(k)\\hat g(k)$"
+    ],
+    "answer": "A",
+    "hint": "分部积分：$\\int f'(x)e^{-ikx}dx=[fe^{-ikx}]_{-\\infty}^{\\infty}+ik\\int f(x)e^{-ikx}dx$。卷积则令 $z=x-y$ 做变量代换。",
+    "explanation": "对导数，分部积分（边界项在衰减/周期条件下为零）给\n$$\\widehat{f'}(k)=\\int f'(x)e^{-ikx}dx=ik\\hat f(k).$$\n对卷积，令 $z=x-y$：\n$$\\widehat{f*g}(k)=\\iint f(y)g(x-y)e^{-ikx}\\,dy\\,dx\n=\\iint f(y)g(z)e^{-ik(y+z)}\\,dy\\,dz=\\hat f(k)\\hat g(k).$$\n所以 A 正确。B、D 把导数的符号弄反（若定义里是 $e^{+ikx}$ 才会得到反号）；C、D 多出的 $1/(2\\pi)$ 属于逆变换的约定，在本题的卷积定理中不应出现（若用实空间卷积则无此因子；如果选用别的归一化约定，应同时检查正、逆变换）。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/integral-transforms#2",
+    "node": "physics/mathematical-physics-methods/integral-transforms",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用 Fourier 变换求解一维热方程 $u_t=Du_{xx}$，$u(x,0)=g(x)$（$x\\in\\mathbb R$，$D>0$），推导热核并写出解的卷积形式。",
+    "options": [],
+    "answer": "$\\hat u(k,t)=\\hat g(k)e^{-Dk^2t}$；热核\n$$G(x,t)=\\frac{1}{\\sqrt{4\\pi Dt}}\\exp\\!\\left(-\\frac{x^2}{4Dt}\\right)\\quad(t>0),$$\n$u(x,t)=\\int_{\\mathbb R}G(x-y,t)g(y)\\,dy$。",
+    "hint": "先对 $x$ 作 Fourier 变换，时间是参量；解关于 $t$ 的常微分方程，再用配方求 $e^{-Dk^2t}$ 的逆变换。",
+    "explanation": "对 $x$ 作 Fourier 变换（记 $\\hat u(k,t)=\\int u(x,t)e^{-ikx}dx$），$u_{xx}$ 变成 $(ik)^2\\hat u=-k^2\\hat u$，于是\n$$\\partial_t\\hat u(k,t)=-Dk^2\\hat u(k,t),\\qquad \\hat u(k,0)=\\hat g(k),$$\n解为 $\\hat u(k,t)=\\hat g(k)e^{-Dk^2t}$。令 $\\hat G(k,t)=e^{-Dk^2t}$，则 $G$ 是乘积的逆变换（卷积核）：\n$$G(x,t)=\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty}e^{ikx-Dk^2t}\\,dk.$$\n配方：\n$$-Dtk^2+ikx=-Dt\\left(k-\\frac{ix}{2Dt}\\right)^2-\\frac{x^2}{4Dt},$$\n沿实轴平移（被积函数在复平面的解析且大圆衰减，可用围道积分验证）给出高斯积分\n$$\\int_{-\\infty}^{\\infty}e^{-Dt(k-\\frac{ix}{2Dt})^2}dk=\\sqrt{\\frac{\\pi}{Dt}},$$\n所以\n$$G(x,t)=\\frac{1}{2\\pi}\\sqrt{\\frac{\\pi}{Dt}}e^{-x^2/(4Dt)}=\\frac{1}{\\sqrt{4\\pi Dt}}e^{-x^2/(4Dt)}.$$\n乘积的逆变换为卷积：\n$$u(x,t)=\\int_{-\\infty}^{\\infty}G(x-y,t)g(y)\\,dy.$$\n检验：$G>0$、$\\int G(x,t)dx=1$，热核满足 $G_t=DG_{xx}$，且 $G(x,t)\\to\\delta(x)$（$t\\to0^+$），故 $u(x,0^+)=g(x)$（在连续点）。热核族构成半群 $G(\\cdot,t)*G(\\cdot,s)=G(\\cdot,t+s)$，体现时间平移和扩散的 Markov 意义。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/integral-transforms#3",
+    "node": "physics/mathematical-physics-methods/integral-transforms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Laplace 变换求解 $y'(t)+ay(t)=\\delta(t)$，$y(0^-)=0$，其中 $a$ 为常数（可讨论 $\\operatorname{Re}a$）。分别讨论 $a>0$、$a<0$ 与 $a=0$ 时解的长时间行为与稳定性。",
+    "options": [],
+    "answer": "$Y(s)=\\dfrac{1}{s+a}$，$y(t)=e^{-at}\\Theta(t)$。$a>0$ 时指数衰减、稳定；$a<0$ 时 $e^{|a|t}$ 指数增长、不稳定；$a=0$ 时 $y=\\Theta(t)$（有界但不是渐近稳定到零）。对复数 $a$，条件为 $\\operatorname{Re}a>0$ 时稳定。",
+    "hint": "$\\mathcal L\\{\\delta\\}=1$，$\\mathcal L\\{y'\\}=sY(s)-y(0^-)$；解出 $Y$ 后看极点在左/右半平面。",
+    "explanation": "对 $t\\ge0^-$ 作单边 Laplace 变换。由 $y(0^-)=0$，\n$$\\mathcal L\\{y'\\}=sY(s)-y(0^-)=sY(s),\\qquad \\mathcal L\\{\\delta\\}=1.$$\n方程变换为 $(s+a)Y(s)=1$，所以\n$$Y(s)=\\frac{1}{s+a},\\qquad y(t)=\\mathcal L^{-1}\\left\\{\\frac{1}{s+a}\\right\\}=e^{-at}\\Theta(t).$$\n（$\\Theta$ 为 Heaviside 阶跃；在 $t=0$ 的取值按具体约定不重要。）检验：$t>0$ 时 $y'=-ae^{-at}$，$y'+ay=0$；$t=0$ 的跳变 $y(0^+)-y(0^-)=1$ 给出冲激 $\\delta(t)$。\n\n极点位置 $s=-a$：$a>0$ 时极点位于左半平面 $\\operatorname{Re}s<0$，脉冲响应 $|y|=e^{-(\\operatorname{Re}a)t}\\to0$，系统（渐近）稳定；$a<0$ 时极点位于右半平面，$y$ 按 $e^{|a|t}$ 指数增长，不稳定；$a=0$ 时极点在虚轴原点，$y(t)=\\Theta(t)$ 是有界但不衰减的临界情形（Lyapunov 稳定而非渐近稳定）。对复数 $a$，稳定性由 $\\operatorname{Re}a>0$ 决定，$|e^{-at}|=e^{-(\\operatorname{Re}a)t}$。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/integral-transforms#4",
+    "node": "physics/mathematical-physics-methods/integral-transforms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "半无限长细棒 $x\\ge0$，初始温度 $T_i$（常数），$t>0$ 时 $x=0$ 端突然保持温度 $T_s$（$T_s\\ne T_i$），$T(x,0)=T_i$，$T(\\infty,t)=T_i$，热扩散系数为 $\\alpha$。求温度分布，并说明为什么是 $\\operatorname{erfc}$；讨论 $t\\to\\infty$ 时固定 $x$ 的极限以及热穿透深度。",
+    "options": [],
+    "answer": "$\\dfrac{T(x,t)-T_i}{T_s-T_i}=\\operatorname{erfc}\\!\\left(\\dfrac{x}{2\\sqrt{\\alpha t}}\\right)$。固定 $x>0$ 令 $t\\to\\infty$，$\\eta\\to0$，$T\\to T_s$；热影响区（穿透）深度 $\\delta\\sim2\\sqrt{\\alpha t}$。",
+    "hint": "用相似变量 $\\eta=x/(2\\sqrt{\\alpha t})$ 把 PDE 化为 ODE，或用 Laplace 变换：$\\hat u(x,s)=\\frac{\\Delta T}{s}e^{-x\\sqrt{s/\\alpha}}$，再查逆变换 $\\mathcal L^{-1}\\{e^{-a\\sqrt s}/s\\}=\\operatorname{erfc}(a/(2\\sqrt t))$。",
+    "explanation": "令 $u=(T-T_i)/(T_s-T_i)$。则 $u_t=\\alpha u_{xx}$，$u(x>0,0)=0$，$u(0,t)=1$，$u(\\infty,t)=0$。取相似变量 $\\eta=\\frac{x}{2\\sqrt{\\alpha t}}$，设 $u=U(\\eta)$，则 $u_t=-\\frac{\\eta}{2t}U'$，$u_{xx}=\\frac{1}{4\\alpha t}U''$，代入得 ODE\n$$U''+2\\eta U'=0.$$\n积分一次 $U'=C_1e^{-\\eta^2}$，故 $U=C_1\\int_0^\\eta e^{-s^2}ds+C_2$。由 $U(0)=1$、$U(\\infty)=0$ 得 $C_2=1$、$C_1=-2/\\sqrt\\pi$，即 $U=1-\\frac{2}{\\sqrt\\pi}\\int_0^\\eta e^{-s^2}ds=\\operatorname{erfc}(\\eta)$。所以\n$$T(x,t)=T_i+(T_s-T_i)\\operatorname{erfc}\\!\\left(\\frac{x}{2\\sqrt{\\alpha t}}\\right).$$\n用 Laplace 变换同样可得：令 $u=T-T_i$，得 $\\hat u(x,s)=\\frac{\\Delta T}{s}e^{-x\\sqrt{s/\\alpha}}$，查表 $\\mathcal L^{-1}\\{e^{-a\\sqrt s}/s\\}=\\operatorname{erfc}(a/(2\\sqrt t))$（$a>0$），即上式。$\\operatorname{erfc}$ 出现的原因正是：半无限域上没有特征长度，方程和边界条件只允许 $x/\\sqrt{\\alpha t}$ 这个无量纲变量，误差函数是相应二阶 ODE 的自然解。\n\n长时间行为：对固定 $x>0$，$t\\to\\infty$ 时 $\\eta\\to0$，$\\operatorname{erfc}(\\eta)\\to1$，$T\\to T_s$。但不存在有限的“热传播速度”：热场以 $\\sqrt{\\alpha t}$ 的尺度向远处扩展，任意固定位置只是等待足够长时间都会被加热；通常把 $\\delta\\sim2\\sqrt{\\alpha t}$ 称为穿透深度（或热扩散长度），代表温度变化明显的区域。$t$ 很小时 $\\delta$ 小，半无限解适用于远端边界尚未被影响的时间段。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/integral-transforms#5",
+    "node": "physics/mathematical-physics-methods/integral-transforms",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "Laplace 变换的收敛域（ROC）与 Bromwich 反演围道的位置由什么决定？极点与支点分别会给出怎样的时间行为？请各举一例。",
+    "options": [],
+    "answer": "对因果函数（$f(t)=0$ 对 $t<0$），$F(s)=\\int_0^\\infty f(t)e^{-st}dt$ 的 ROC 是形如 $\\operatorname{Re}s>\\sigma$ 的右半平面，$\\sigma$ 由 $f(t)$ 的增长阶决定；Bromwich 围道 $\\frac1{2\\pi i}\\int_{c-i\\infty}^{c+i\\infty}F(s)e^{st}ds$ 的 $c$ 取在 ROC 内、对所有奇点右侧（因果情形）。一阶极点 $s=s_0$ 给 $e^{s_0t}$（$m$ 阶极点给 $t^{m-1}e^{s_0t}$ 乘系数）；支点给较慢的代数型行为，例如 $s^{-1/2}$ 给 $1/\\sqrt{\\pi t}$，$e^{-a\\sqrt s}/s$ 给 $\\operatorname{erfc}(a/(2\\sqrt t))$。",
+    "hint": "ROC 是积分绝对收敛的 $s$ 区域；沿右半平面增长的方向用 $\\operatorname{Re}s$ 控制 $e^{-st}$。反演线必须落在 ROC 内，才能在左边闭合围道并只抓围道内的奇点。",
+    "explanation": "$F(s)=\\int_0^\\infty f(t)e^{-st}dt$ 的积分在 $\\operatorname{Re}s$ 足够大时收敛。若 $|f(t)|$ 至多按 $e^{\\sigma_0t}$ 增长，则对 $\\operatorname{Re}s>\\sigma_0$ 有 $|e^{-st}f(t)|$ 可积；对因果函数，收敛域是右半平面 $\\operatorname{Re}s>\\sigma$（具体 $\\sigma$ 是使积分收敛的下确界，称收敛横坐标）。例：$e^{2t}\\Theta(t)$ 的 ROC 为 $\\operatorname{Re}s>2$，$e^{-3t}\\Theta(t)$ 的 ROC 为 $\\operatorname{Re}s>-3$。$\\Theta(t)$ 本身对应 $1/s$，ROC 为 $\\operatorname{Re}s>0$。ROC 是 Laplace 变换不可分割的一部分：同一个 $F(s)$ 在不同的 ROC 下可能对应不同的时间函数（例如 $F(s)$ 同时有左、右两边时）。\n\nBromwich 反演公式\n$$f(t)=\\frac{1}{2\\pi i}\\int_{c-i\\infty}^{c+i\\infty}F(s)e^{st}\\,ds,$$\n$c$ 必须取在 ROC 内（对因果函数即取在右半平面且位于所有奇点右侧，才能向左闭合）。Bromwich 线向上延伸，向左闭合的半圆方向是逆时针；若大圆弧积分为零，留数定理直接给出 $f(t)=\\sum_{\\operatorname{Re}s_j<c}\\operatorname{Res}[e^{st}F(s);s_j]$（只取左侧奇点，无负号）。大圆弧贡献由 Jordan 引理/增长条件压制。\n\n极点：一阶极点 $s_0$ 给留数 $e^{s_0t}$；$m$ 阶极点给 $t^{m-1}e^{s_0t}$ 的多项式乘指数。若极点在右半平面 $\\operatorname{Re}s_0>0$ 则指数增长（不稳定），左半平面则指数衰减。例子：$F(s)=\\frac{1}{(s+a)^2}$ 的反演是 $t e^{-at}\\Theta(t)$（二阶极点）；$F(s)=\\frac{1}{s+a}$ 给 $e^{-at}$。\n\n支点/支割线：如 $F(s)=s^{-1/2}$ 在 $s=0$ 有支点，ROC 为 $\\operatorname{Re}s>0$，反演得 $f(t)=1/\\sqrt{\\pi t}$（代数衰减，不是指数）；$e^{-a\\sqrt{s}}/s$（分支同样沿负实轴）给 $\\operatorname{erfc}(a/(2\\sqrt t))$，对应扩散型（热传导）的长时间/短时间行为。支点不能用留数直接取，必须绕支割线积分（Hankel 围道）。因此判断奇点类型（极点 vs 支点）就能预判时间域中是“指数（+多项式）”还是“代数/高斯型”行为。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/odes-pdes#1",
+    "node": "physics/mathematical-physics-methods/odes-pdes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $p,q$ 在区间 $I$ 上连续，$y''+p(x)y'+q(x)y=0$。关于它的解空间与 Wronskian $W=y_1y_2'-y_1'y_2$，下列说法正确的是：",
+    "options": [
+      "A. 若 $y_1,y_2$ 是解，则它们必线性相关",
+      "B. 若 $y_1,y_2$ 是解且在某点 $x_0\\in I$ 有 $W(x_0)\\ne0$，则 $W$ 在 $I$ 上处处不为零，$y_1,y_2$ 线性无关，且 $c_1y_1+c_2y_2$ 是该方程的通解",
+      "C. $W$ 恒为零",
+      "D. 知道方程的一个非零解，再加上一个任意常数就可得到通解"
+    ],
+    "answer": "B",
+    "hint": "二阶线性齐次方程的解空间是二维的；Wronskian 满足 Abel 恒等式 $W'=-pW$，所以 $W$ 要么恒为零，要么处处不为零。",
+    "explanation": "二阶线性齐次 ODE 在 $p,q$ 连续的区间上，初值 $y(x_0)=u$、$y'(x_0)=v$ 给定后解局部唯一（存在唯一性定理），因此解空间是 2 维的：需两个线性无关解构成基本解组。若 $y_1,y_2$ 是解，Abel 恒等式为\n$$W'=y_1y_2''-y_1''y_2=y_1(-py_2'-qy_2)-(-py_1'-qy_1)y_2=-pW,$$\n故 $W(x)=W(x_0)\\exp\\!\\left(-\\int_{x_0}^x p(t)dt\\right)$。若 $W(x_0)\\ne0$，则 $W$ 处处非零，$y_1,y_2$ 线性无关，通解是它们的线性组合——B 正确。\n\nA 错：$y''=0$ 的 $1,x$ 就是线性无关的两个解。C 错：同一例 $W=1$。D 错：一个非零解只给一维子空间，$c_1 y_1$ 只有一个独立常数；还需求一个与 $y_1$ 线性无关的解（可用降阶法/常数变易法求得），才能构成通解。注意 Wronskian 恒为零与线性相关在足够光滑（解析）的函数类中等价；本题的解自动 $C^2$ 及以上，适用。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/odes-pdes#2",
+    "node": "physics/mathematical-physics-methods/odes-pdes",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "判断二阶线性 PDE $u_{xx}+2u_{xy}+5u_{yy}=0$ 的类型；求一个可逆线性坐标变换把它化为标准形（写出变换与所得方程）。",
+    "options": [],
+    "answer": "椭圆型。例如令 $\\xi=x,\\ \\eta=\\frac{y-x}{2}$，可化为 $u_{\\xi\\xi}+u_{\\eta\\eta}=0$；也可从主部矩阵 $\\begin{pmatrix}1&1\\\\1&5\\end{pmatrix}$ 的特征值 $3\\pm\\sqrt5>0$ 看出。",
+    "hint": "按 $Au_{xx}+2Bu_{xy}+Cu_{yy}$ 读取 $(A,B,C)=(1,1,5)$，判别式 $B^2-AC=-4<0$ 为椭圆型。把主部算子配成平方：$\\partial_x^2+2\\partial_x\\partial_y+5\\partial_y^2=(\\partial_x+\\partial_y)^2+4\\partial_y^2$。",
+    "explanation": "把方程写成 $A u_{xx}+2B u_{xy}+Cu_{yy}=0$，这里 $(A,B,C)=(1,1,5)$（注意 $u_{xy}$ 前的系数是 $2B=2$）。判别式\n$$\\Delta=B^2-AC=1-5=-4<0,$$\n故为椭圆型。（若把主部矩阵写成 $M=\\begin{pmatrix}1&1\\\\1&5\\end{pmatrix}$，其特征值为 $3\\pm\\sqrt5>0$，同样表明椭圆型。）\n\n配平方：主部算子\n$$\\partial_x^2+2\\partial_x\\partial_y+5\\partial_y^2=(\\partial_x+\\partial_y)^2+(2\\partial_y)^2.$$\n令\n$$\\xi=x,\\qquad \\eta=\\frac{y-x}{2}.$$\n则（由链式法则）$\\partial_\\xi=\\partial_x+\\partial_y$、$\\partial_\\eta=2\\partial_y$，直接代入得主部 $=u_{\\xi\\xi}+u_{\\eta\\eta}$；原方程化为\n$$u_{\\xi\\xi}+u_{\\eta\\eta}=0.$$\n这是 Laplace 方程的标准形。变换的 Jacobian 为 $\\frac{\\partial(\\xi,\\eta)}{\\partial(x,y)}=\\begin{vmatrix}1&0\\\\-\\frac12&\\frac12\\end{vmatrix}=\\frac12\\ne0$，故可逆（反解 $x=\\xi,\\ y=\\xi+2\\eta$）。验证：由 $\\partial_x=\\partial_\\xi-\\frac12\\partial_\\eta$、$\\partial_y=\\frac12\\partial_\\eta$，代入 $u_{xx}+2u_{xy}+5u_{yy}$ 得 $(1)u_{\\xi\\xi}+0\\,u_{\\xi\\eta}+(\\frac14-\\frac12+\\frac54)u_{\\eta\\eta}=u_{\\xi\\xi}+u_{\\eta\\eta}$。原方程没有一阶项，所以变换后就是标准的 Laplace 方程；唯一性/边值条件随坐标变换一并改写。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/odes-pdes#3",
+    "node": "physics/mathematical-physics-methods/odes-pdes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "分别说明热方程 $u_t=Du_{xx}$ 与波动方程 $u_{tt}=c^2u_{xx}$ 的定解问题需要哪些初始条件和边界条件，并从“对时间是一阶还是二阶”“传播速度有限还是无限”的角度解释原因；为什么热方程不能像波动方程那样同时任意给定 $u(x,0)$ 与 $u_t(x,0)$？",
+    "options": [],
+    "answer": "热方程（抛物型，对 $t$ 一阶）：一个时间初值 $u(x,0)$（通常再加空间边界上的一个边界条件，如 Dirichlet、Neumann 或 Robin 之一；无限域则用衰减/有界条件）。波动方程（双曲型，对 $t$ 二阶）：两个时间初值 $u(x,0)$ 与 $u_t(x,0)$，再加空间边界条件。热方程的解立刻光滑化且扰动以无限速度传播（不可逆）；波动方程有限传播速度 $c$、时间可逆、能量守恒。热方程中 $u_t(x,0)=D u_{xx}(x,0)$ 被方程本身决定，不能再任意独立指定；同时给定 $u(x,0)$ 与 $u_t(x,0)$ 一般会给方程加额外约束，只有在满足相容性时才有解，定解问题通常超定。",
+    "hint": "数一数每个初值条件对应的时间导数的最高阶数；热方程是扩散（耗散）的，波动方程是保守（可逆）的；热方程的能量 $\\int u^2 dx$ 单调下降并立即光滑化，波动方程能量守恒。",
+    "explanation": "热方程 $u_t=Du_{xx}$：对时间只出现一阶导数，因此给定 $u(x,0)$ 就够了；在有限区间 $0<x<L$ 上还需边界条件（如 $u(0,t)=g_0(t)$、$u(L,t)=g_L(t)$；或 Neumann 条件给热流 $u_x$，或 Robin 混合条件），因为空间二阶导需要边界信息。边界条件与初值在角点 $t=0$ 处需相容（如 $g_0(0)=u(0,0)$）。抛物型方程有瞬时平滑性和无限传播速度：热核 $G(x,t)>0$ 对所有 $x$ 和 $t>0$，初值扰动瞬间影响到任意远（虽指数小），解不可逆，时间反问题不适定。\n\n波动方程 $u_{tt}=c^2u_{xx}$：关于时间二阶，需两个初值——位移 $u(x,0)=\\varphi(x)$ 与速度 $u_t(x,0)=\\psi(x)$——以及空间边界条件（固定端 $u=0$、自由端 $u_x=0$ 等，或无限域上的有限能量/辐射条件）。双曲型方程有有限传播速度 $c$：$(x,t)$ 处的解只依赖初值的区间 $[x-ct,x+ct]$（依赖域），能量\n$$E(t)=\\frac12\\int(u_t^2+c^2u_x^2)\\,dx$$\n守恒，因而时间可逆。给定相反的“终值”可逆推初值；而热方程能量耗散，反向演化放大高频扰动，不适定。\n\n热方程不能像波方程那样同时任意给定 $u(x,0)$ 与 $u_t(x,0)$：因为 $u_t$ 在 $t=0$ 已由 PDE 决定为 $D u_{xx}(x,0)$，它不是独立数据；同时指定二者必须满足 $u_t(x,0)=D\\partial_x^2u(x,0)$ 的无穷多相容性条件，一般不相容。把方程升为二阶时间反而会引入“记忆变量”，需要额外本构关系并破坏扩散方程的一阶 Markov 性。这也解释了为什么热方程向前演化只需一个初值且解唯一、向后演化却不稳定。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/odes-pdes#4",
+    "node": "physics/mathematical-physics-methods/odes-pdes",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "无限长弦满足 $u_{tt}=c^2u_{xx}$（$x\\in\\mathbb R$），$u(x,0)=\\sin x$，$u_t(x,0)=0$。用 d'Alembert 公式求 $u(x,t)$；并写出一般初值 $u(x,0)=\\varphi(x)$、$u_t(x,0)=\\psi(x)$ 时的解及点 $(x,t)$ 的依赖区间。",
+    "options": [],
+    "answer": "$u(x,t)=\\frac12[\\sin(x-ct)+\\sin(x+ct)]=\\sin x\\cos(ct)$。一般解\n$$u(x,t)=\\frac12[\\varphi(x-ct)+\\varphi(x+ct)]+\\frac{1}{2c}\\int_{x-ct}^{x+ct}\\psi(s)\\,ds,$$\n点 $(x,t)$ 的依赖区间是 $[x-ct,x+ct]$（依赖域在时空图中是顶点 $(x,t)$、底边该区间的特征三角形）。",
+    "hint": "作特征变量 $\\xi=x-ct$、$\\eta=x+ct$ 化为 $u_{\\xi\\eta}=0$，通解为 $F(\\xi)+G(\\eta)$；再用两个初值确定 $F,G$。",
+    "explanation": "令 $\\xi=x-ct$、$\\eta=x+ct$，则\n$$\\partial_t^2-c^2\\partial_x^2=\\partial_{\\xi\\eta}\\cdot(\\text{常数})$$\n更具体地 $u_{tt}-c^2u_{xx}=-4c^2u_{\\xi\\eta}$，故方程等价于 $u_{\\xi\\eta}=0$，其通解为\n$$u(x,t)=F(x-ct)+G(x+ct)$$\n（$F,G$ 任意 $C^2$ 函数，分别表示右行波与左行波）。由初始条件：\n$$F(x)+G(x)=\\varphi(x),\\qquad -cF'(x)+cG'(x)=\\psi(x).$$\n第二式积分得 $G(x)-F(x)=\\frac{1}{c}\\int_{x_0}^{x}\\psi(s)ds+C_0$（$x_0$ 任意，$C_0$ 并入常数），与第一式联立：\n$$F(x)=\\frac12\\varphi(x)-\\frac{1}{2c}\\int_{x_0}^{x}\\psi(s)ds-\\frac{C_0}{2},\\qquad G(x)=\\frac12\\varphi(x)+\\frac{1}{2c}\\int_{x_0}^{x}\\psi(s)ds+\\frac{C_0}{2}.$$\n代回 $x\\mp ct$，整理（$C_0$ 抵消）即得 d'Alembert 公式\n$$u(x,t)=\\frac12[\\varphi(x-ct)+\\varphi(x+ct)]+\\frac{1}{2c}\\int_{x-ct}^{x+ct}\\psi(s)ds.$$\n对 $\\varphi(x)=\\sin x$、$\\psi=0$：\n$$u(x,t)=\\frac12[\\sin(x-ct)+\\sin(x+ct)]=\\sin x\\cos(ct),$$\n与直接代入验证一致（$u_{tt}=-c^2\\sin x\\cos ct=c^2u_{xx}$，初值满足）。公式显示 $u(x,t)$ 只依赖于初值在区间 $[x-ct,x+ct]$ 内的值：这就是依赖区间；扰动以速度 $c$ 传播，区间外的初值不能影响 $(x,t)$。特征线 $x\\mp ct=\\text{const}$ 是该信息的传播路径。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/odes-pdes#5",
+    "node": "physics/mathematical-physics-methods/odes-pdes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "什么是 Hadamard 意义下的适定性？为什么 Laplace 方程的 Cauchy 问题不适定？请用一族初值说明解对初值不连续依赖。",
+    "options": [],
+    "answer": "适定性（Hadamard）：对给定的数据，解存在、唯一，并且解连续依赖于数据（即在适当的 Banach 空间与范数下，数据的小扰动只引起解的小扰动；有时把连续依赖/稳定性单列）。Laplace 方程 $u_{xx}+u_{yy}=0$（$y>0$）的 Cauchy 问题取 $u(x,0)=0$，$u_y(x,0)=n^{-2}\\sin(nx)$。数据在 $C^1$ 范数下 $\\to0$（$\\|u_y\\|_\\infty\\le n^{-2}$、$\\|u_{yx}\\|_\\infty\\le n^{-1}$），但解\n$$u_n(x,y)=n^{-3}\\sin(nx)\\sinh(ny)$$\n在任意固定 $y>0$ 有 $\\sup_x|u_n|\\sim \\frac{e^{ny}}{2n^3}\\to\\infty$，故解不连续依赖数据，Cauchy 问题不适定（elliptic 的典型表现）。",
+    "hint": "注意 $u(x,0)=0$，$u_y(x,0)=\\varepsilon\\sin(nx)$ 的解是 $(\\varepsilon/n)\\sin(nx)\\sinh(ny)$；取 $\\varepsilon$ 随 $n$ 变小使数据趋于零。Laplace 是椭圆型方程，它的 Cauchy 问题（给法向导数）在非特征曲线上也不适定。",
+    "explanation": "Hadamard 意义下的适定性要求三件事：(1) 解存在；(2) 解唯一；(3) 解连续依赖于数据（在选定的函数空间与范数下）。如果数据可以有任意小的扰动而使解在给定点/范数下变化任意大，则问题不适定。\n\nLaplace 方程 $u_{xx}+u_{yy}=0$（椭圆型）在半平面 $y>0$ 上的 Cauchy 问题：给\n$$u(x,0)=0,\\qquad u_y(x,0)=\\frac{1}{n^2}\\sin(nx),\\quad n=1,2,\\ldots$$\n直接验证\n$$u_n(x,y)=\\frac{1}{n^3}\\sin(nx)\\sinh(ny)$$\n满足方程：$u_{n,xx}=-n^{-1}\\sin(nx)\\sinh(ny)$，$u_{n,yy}=n^{-1}\\sin(nx)\\sinh(ny)$，和为 $0$；$u_n(x,0)=0$；$u_{n,y}(x,0)=n^{-2}\\sin(nx)$。数据在 $C^1$ 范数下趋于零：$\\|u_y\\|_\\infty=n^{-2}\\to0$，$\\|\\partial_x u_y\\|_\\infty=n^{-1}\\to0$。但对任意固定 $y>0$，\n$$\\sup_x|u_n(x,y)|=\\frac{1}{n^3}\\sinh(ny)\\sim\\frac{e^{ny}}{2n^3}\\to\\infty.$$\n所以可以找到数据任意小、但在任意小的 $y>0$ 处解却任意大的例子——解不连续依赖数据，问题不适定。\n\n根源：Laplace 是椭圆型，没有实特征线；给 Cauchy 数据（$u$ 与法向导数）等价于在非特征边界上同时指定边值，这不会像双曲型那样给出能量估计，反而会激发高频模态以 $e^{ny}$ 增长。Hadamard 的经典例子是 $u(x,0)=e^{-n}\\sin(nx)$、$u_y(x,0)=0$ 或上面这族（细节不同但要点相同）：数据在 $C^k$ 任意阶趋于零，而固定 $y>1$（或任意 $y>0$，取决于归一化）解爆炸。Laplace 方程的 Dirichlet 边值问题（在整个边界上给 $u$）才是适定的（能量方法/最大值原理 + 唯一性）。这说明“给多少边界数据”和“在什么方程上给”必须匹配：椭圆型配边值，双曲/抛物型配初值+适当边界条件。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/separation#1",
+    "node": "physics/mathematical-physics-methods/separation",
+    "difficulty": 2,
+    "type": "short",
+    "question": "对 $u_{tt}=c^2u_{xx}$，$0<x<L$，$u(0,t)=u(L,t)=0$，用分离变量 $u=X(x)T(t)$ 导出本征值问题，求 $\\lambda_n$，并解释为什么取 $X''=-\\lambda X$（$\\lambda>0$）而不是正的分离常数。",
+    "options": [],
+    "answer": "$\\dfrac{T''}{c^2T}=\\dfrac{X''}{X}=-\\lambda$；$X(0)=X(L)=0$ 给 $X_n=\\sin(n\\pi x/L)$、$\\lambda_n=(n\\pi/L)^2$（$n=1,2,\\dots$）；$T_n=A_n\\cos\\omega_nt+B_n\\sin\\omega_nt$，$\\omega_n=n\\pi c/L$。若 $\\lambda<0$，$X$ 是双曲函数/指数函数，两个齐次边界条件只允许零解；$\\lambda=0$ 给线性函数也仅零解，故非平凡解必须 $\\lambda>0$。",
+    "hint": "先令 $X''=\\mu X$，讨论 $\\mu<0,=0,>0$ 三种情况是否满足 $X(0)=X(L)=0$。写成 $X''=-\\lambda X$ 时，$\\lambda>0$ 对应 $\\mu=-\\lambda<0$，解是三角函数。",
+    "explanation": "设 $u(x,t)=X(x)T(t)$ 代入 $u_{tt}=c^2u_{xx}$，得\n$$\\frac{T''(t)}{c^2T(t)}=\\frac{X''(x)}{X(x)}=:-\\lambda,$$\n其中 $\\lambda$ 为分离常数（左边只是 $t$ 的函数，右边只是 $x$ 的函数，故同为常数）。于是\n$$X''+\\lambda X=0,\\quad X(0)=X(L)=0;\\qquad T''+c^2\\lambda T=0.$$\n为什么 $\\lambda>0$：若 $\\lambda<0$，记 $\\lambda=-k^2$（$k>0$），则 $X=Ae^{kx}+Be^{-kx}$；$X(0)=A+B=0$、$X(L)=Ae^{kL}+Be^{-kL}=0$ 给出 $A(e^{kL}-e^{-kL})=0$，故 $A=B=0$，只有零解。若 $\\lambda=0$，$X=Ax+B$，$X(0)=X(L)=0$ 也给出 $A=B=0$。只有 $\\lambda>0$ 时 $X=A\\cos(\\sqrt\\lambda x)+B\\sin(\\sqrt\\lambda x)$ 才能满足 $X(0)=0$（$A=0$）与 $X(L)=0$（$B\\sin(\\sqrt\\lambda L)=0$）：非平凡解要求 $\\sqrt\\lambda L=n\\pi$，$n=1,2,\\ldots$，所以\n$$\\lambda_n=\\left(\\frac{n\\pi}{L}\\right)^2,\\qquad X_n(x)=\\sin\\frac{n\\pi x}{L}.$$\n时间方程 $T''+c^2\\lambda_nT=0$ 给出\n$$T_n(t)=A_n\\cos\\omega_nt+B_n\\sin\\omega_nt,\\qquad \\omega_n=\\frac{n\\pi c}{L}.$$\n一般解由叠加得到 $u(x,t)=\\sum_{n\\ge1}(A_n\\cos\\omega_nt+B_n\\sin\\omega_nt)\\sin(n\\pi x/L)$；$A_n,B_n$ 由 $u(x,0)$ 与 $u_t(x,0)$ 的 Fourier 正弦展开系数确定。负的分离常数（$X''=-\\lambda X$，$\\lambda>0$）不是随意选的：它与“两个 Dirichlet 端点”共同选出振荡解，对应弦的驻波；若换成两端 Neumann，$\\lambda=0$ 才成为允许的常数模，那对应弦的整体平移/零频。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/separation#2",
+    "node": "physics/mathematical-physics-methods/separation",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "考虑 Sturm–Liouville 问题 $-\\frac{d}{dx}\\left(p(x)\\frac{dy}{dx}\\right)+q(x)y=\\lambda w(x)y$，$a<x<b$，配齐次边界条件（如 Dirichlet、Neumann；边界项因此为零），$p>0$、$w>0$。证明不同本征值的本征函数带权 $w$ 正交，并写出 Rayleigh 商与第一本征值的变分刻画。",
+    "options": [],
+    "answer": "若 $y_m,y_n$ 对应不同本征值 $\\lambda_m\\ne\\lambda_n$，则 $\\int_a^b w\\,y_my_n\\,dx=0$。Rayleigh 商\n$$R[y]=\\frac{\\int_a^b\\left[p(y')^2+qy^2\\right]dx}{\\int_a^b w y^2\\,dx},$$\n在满足边界条件的函数中 $\\lambda_1=\\min R[y]$（对 Dirichlet/Neumann 等使边界项消失的情形），更一般 $\\lambda_k=\\min\\{R[y]: y\\perp_w y_1,\\dots,y_{k-1}\\}$。",
+    "hint": "写出 $w\\,y_m(Ly_n)$，对 $x$ 积分并分部积分；Boundary term 因齐次边界条件消失，剩下的对称项相消，得到 $(\\lambda_n-\\lambda_m)\\int wy_my_n=0$。Rayleigh 商则把方程乘以 $y$ 后积分再分部积分。",
+    "explanation": "记 $Ly=-\\frac1w\\frac{d}{dx}\\left(p\\,y'\\right)+\\frac{q}{w}y$，则本征方程为 $Ly=\\lambda y$（在 $L^2(w\\,dx)$ 内积下自伴）。设 $y_m,y_n$ 分别对应 $\\lambda_m,\\lambda_n$。计算\n$$w\\left(y_m Ly_n-y_n Ly_m\\right)\n=-y_m\\left(p y_n'\\right)'+y_n\\left(p y_m'\\right)'\n=-\\frac{d}{dx}\\left[p\\left(y_m y_n'-y_n y_m'\\right)\\right].$$\n在 $[a,b]$ 上积分：\n$$\\int_a^b w\\left(y_m Ly_n-y_nLy_m\\right)dx\n=-\\left[p\\left(y_m y_n'-y_n y_m'\\right)\\right]_a^b.$$\n对 Dirichlet（$y=0$）或 Neumann（$p y'=0$）或两端同一 Robin 条件（$p y'+\\kappa y=0$），端点项为零（Robin 情形的端点项成对抵消，因为 $\\kappa$ 相同）。另一方面 $Ly_n=\\lambda_n y_n$、$Ly_m=\\lambda_m y_m$，所以\n$$(\\lambda_n-\\lambda_m)\\int_a^b w\\,y_my_n\\,dx=0.$$\n若 $\\lambda_m\\ne\\lambda_n$，则 $\\int w\\,y_my_n=0$，即带权 $w$ 正交；相同本征值的本征函数之间可通过 Gram–Schmidt 正交化（若简并）。自伴性保证了所有本征值为实数、本征函数在适当正则性下完备（标准 SL 理论，要求 $p,q,w$ 满足相应可积性），从而任意（充分光滑、满足边界条件的）函数可按 $\\{y_n\\}$ 展开。\n\nRayleigh 商：将本征方程乘以 $y$ 并积分，对第一项分部积分：\n$$\\int_a^b\\left[p(y')^2+qy^2\\right]dx-\\left[p\\,y y'\\right]_a^b=\\lambda\\int_a^b w y^2\\,dx.$$\n边界项消失时\n$$\\lambda=R[y]:=\\frac{\\int_a^b\\left[p(y')^2+qy^2\\right]dx}{\\int_a^b w y^2\\,dx}.$$\n把 $y$ 按归一化正交本征函数展开 $y=\\sum c_n\\phi_n$，则\n$$R[y]=\\frac{\\sum_n\\lambda_n|c_n|^2}{\\sum_n|c_n|^2}\\ge\\lambda_1,$$\n等号当且仅当只有 $\\lambda_1$ 对应的本征函数出现（或所有出现的本征值都等于 $\\lambda_1$）。因此\n$$\\lambda_1=\\min_{y\\ne0}R[y]$$\n（在满足边界条件、具有所需正则性的函数类中，对 Dirichlet/Neumann 等边界项为零的情形；若 $q$ 有下界，谱离散且下方有界）。更强的变分刻画是 $\\lambda_k=\\min\\{R[y]:\\int wy\\phi_j=0,\\ j=1,\\ldots,k-1\\}$（按特征值重数计数），这就是 Courant–Fischer 极小极大原理在 SL 问题中的形式。Rayleigh 商的意义：第一本征值是最低能量/最小耗散率的变分表达，也提供了 Rayleigh–Ritz 数值方法的基础。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/separation#3",
+    "node": "physics/mathematical-physics-methods/separation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "半径为 $a$ 的圆形膜，固定边界（Dirichlet）和自由边界（Neumann）两种情况下的本征频率由哪个 Bessel 零点决定？哪种情况有零频模？分别给出 $m=0$ 的最低频率（Dirichlet）和第一个非零频率（Neumann）的表达式和数值近似（设膜上波速为 $c$）。",
+    "options": [],
+    "answer": "Dirichlet：$J_m(ka)=0$，$\\omega_{mn}=cj_{m,n}/a$；Neumann：$J_m'(ka)=0$，$\\omega_{mn}=cj'_{m,n}/a$。Neumann 有 $k=0$ 的常数零频模（$m=0$）。$m=0$ 时：Dirichlet 最低 $j_{0,1}\\approx2.4048$，$\\omega\\approx2.4048\\,c/a$；Neumann 第一个非零零点 $j'_{0,1}\\approx3.8317$（即 $J_1$ 的第一个正零点），$\\omega\\approx3.8317\\,c/a$。",
+    "hint": "极坐标下 $\\nabla^2=\\partial_r^2+\\frac1r\\partial_r+\\frac1{r^2}\\partial_\\theta^2$。设 $u=R(r)\\Theta(\\theta)T(t)$，角向给 $e^{im\\theta}$（$m\\in\\mathbb Z$），径向方程为 $r^2R''+rR'+(k^2r^2-m^2)R=0$，解是 $J_m(kr)$（原点正则舍去 $Y_m$）。",
+    "explanation": "圆膜上的波方程 $u_{tt}=c^2\\nabla^2u$。分离变量 $u=R(r)\\Theta(\\theta)T(t)$，角向 $\\Theta''+m^2\\Theta=0$（单值性要求 $m=0,\\pm1,\\pm2,\\dots$），径向方程\n$$r^2R''+rR'+(k^2r^2-m^2)R=0,$$\n令 $x=kr$ 化为 Bessel 方程 $x^2R''+xR'+(x^2-m^2)R=0$，其通解为 $J_m(kr)$ 与 $Y_m(kr)$。$r=0$ 是正则奇点，$Y_m$ 在原点发散，物理上温度/位移有界要求舍去 $Y_m$，故 $R(r)=J_m(kr)$。时间部分给出 $T''+c^2k^2T=0$，即 $\\omega=ck$。\n\nDirichlet 边界 $R(a)=0$：$J_m(ka)=0$，故 $ka=j_{m,n}$（$J_m$ 的第 $n$ 个正零点），\n$$\\omega_{mn}=\\frac{c\\,j_{m,n}}{a}.$$\n$m=0$ 时 $j_{0,1}\\approx2.4048$，故最低频率 $\\omega_{0,1}\\approx2.4048\\,c/a$（$n=1$ 最小；$m=0$ 非简并）。\n\nNeumann 边界 $R'(a)=0$：$J_m'(ka)=0$，故 $ka=j'_{m,n}$（$J_m'$ 的第 $n$ 个正零点），$\\omega_{mn}=cj'_{m,n}/a$。$m=0$ 时 $J_0'(x)=-J_1(x)$，$k=0$ 对应常函数 $R\\equiv1$，给出零频模（整块膜均匀平移，不耗能）；其第一个正零点为 $J_1$ 的第一个正零点 $j'_{0,1}=j_{1,1}\\approx3.8317$。所以 $m=0$ 的 Neumann 第一个非零固有频率约为 $3.8317\\,c/a$。注意 $m\\ne0$ 时角向还有 $\\cos m\\theta$ 和 $\\sin m\\theta$ 两支，除 $m=0$ 外一般二重简并（$j_{m,n}$ 与 $j'_{m,n}$ 的零点数值可查 Bessel 函数表）；Neumann 的零模只出现在 $m=0$，且属于 $k=0$ 的常数解。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/separation#4",
+    "node": "physics/mathematical-physics-methods/separation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "解热方程 $u_t=Du_{xx}$（$0<x<L$），$u(0,t)=1$，$u(L,t)=0$，$u(x,0)=0$。求稳态 $u_s(x)$ 和 $v=u-u_s$ 满足的齐次边值问题；写出 $u$ 的本征函数展开并求系数 $b_n$。",
+    "options": [],
+    "answer": "$u_s(x)=1-x/L$；$v_t=Dv_{xx}$，$v(0,t)=v(L,t)=0$，$v(x,0)=-(1-x/L)$；\n$$u(x,t)=1-\\frac{x}{L}-\\sum_{n=1}^{\\infty}\\frac{2}{n\\pi}\\,e^{-D(n\\pi/L)^2t}\\sin\\frac{n\\pi x}{L}.$$",
+    "hint": "非齐次边界先减去一个稳态解，把边界化齐次；$1-x/L$ 的正弦展开系数是 $\\frac{2}{L}\\int_0^L(1-x/L)\\sin(n\\pi x/L)dx=\\frac{2}{n\\pi}$，注意初值带负号。",
+    "explanation": "稳态满足 $D u_s''=0$、$u_s(0)=1$、$u_s(L)=0$，故 $u_s(x)=1-x/L$。令 $v=u-u_s$，则 $v_t=Dv_{xx}$，$v(0,t)=v(L,t)=0$，$v(x,0)=0-u_s(x)=-(1-x/L)$。\n\n齐次边界的本征函数为 $\\sin(n\\pi x/L)$，本征值 $\\lambda_n=(n\\pi/L)^2$。于是\n$$v(x,t)=\\sum_{n=1}^{\\infty}b_n e^{-D(n\\pi/L)^2t}\\sin\\frac{n\\pi x}{L},$$\n由初值及正交性\n$$b_n=\\frac{2}{L}\\int_0^L\\left[-\\left(1-\\frac{x}{L}\\right)\\right]\\sin\\frac{n\\pi x}{L}\\,dx.$$\n计算积分：\n$$\\int_0^L\\left(1-\\frac{x}{L}\\right)\\sin\\frac{n\\pi x}{L}dx=\\frac{L}{n\\pi},$$\n（令 $s=x/L$：$L\\int_0^1(1-s)\\sin(n\\pi s)ds=L/(n\\pi)$）。因此 $b_n=-\\dfrac{2}{n\\pi}$，从而\n$$u(x,t)=1-\\frac{x}{L}-\\sum_{n=1}^{\\infty}\\frac{2}{n\\pi}e^{-D(n\\pi/L)^2t}\\sin\\frac{n\\pi x}{L},\\qquad t>0.$$\n验证：$x=0$ 时 $u=1$，$x=L$ 时 $u=0$（正弦项为零）；$t\\to0^+$ 时 $u\\to1-x/L-(1-x/L)=0$（正弦级数 $1-x/L=\\sum \\frac{2}{n\\pi}\\sin(n\\pi x/L)$，在 $0<x<L$ 内收敛）；每个模态按 $e^{-D(n\\pi/L)^2t}$ 衰减，$n=1$ 最慢。另一种方法是对 $w=u-u_s$ 直接用本征展开并匹配初值，本质相同；也可用热核/Green 函数叠加得到同一结果。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/separation#5",
+    "node": "physics/mathematical-physics-methods/separation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一维热方程 $u_t=Du_{xx}$，$0<x<L$，$u(0,t)=u(L,t)=0$，初始 $u(x,0)=f(x)$，且 $b_1=\\frac{2}{L}\\int_0^L f(x)\\sin(\\pi x/L)\\,dx\\ne0$。用本征展开求 $t\\to\\infty$ 时 $u$ 的主导行为、衰减率与弛豫时间；说明为什么第一本征模主导。若 $b_1=0$，应如何修改结论？",
+    "options": [],
+    "answer": "$u(x,t)=\\sum_{n\\ge1}b_n e^{-D(n\\pi/L)^2t}\\sin(n\\pi x/L)$，$b_n=\\frac{2}{L}\\int_0^L f(x)\\sin(n\\pi x/L)\\,dx$。$b_1\\ne0$ 时\n$$u(x,t)\\sim b_1 e^{-D\\pi^2t/L^2}\\sin\\frac{\\pi x}{L},$$\n衰减率 $\\gamma=D\\pi^2/L^2$，弛豫时间 $\\tau=1/\\gamma=L^2/(D\\pi^2)$；第 $n$ 模相对第 $1$ 模多衰减 $e^{-D(n^2-1)\\pi^2t/L^2}$，高阶模更快消失。若 $b_1=0$，则由最低的 $b_{n_0}\\ne0$ 的模主导，$\\gamma=D n_0^2\\pi^2/L^2$、$\\tau=L^2/(Dn_0^2\\pi^2)$；若所有 $b_n=0$（$f\\equiv0$），$u\\equiv0$。",
+    "hint": "分离变量得 $\\sin(n\\pi x/L)$ 与本征值 $D(n\\pi/L)^2$；系数由初值的正弦投影给出。长时间看衰减最慢的项，即本征值最小的非零模态。",
+    "explanation": "分离变量 $u=X(x)T(t)$，边界 $X(0)=X(L)=0$ 给\n$$X_n(x)=\\sin\\frac{n\\pi x}{L},\\qquad \\lambda_n=D\\left(\\frac{n\\pi}{L}\\right)^2,\\quad n=1,2,\\ldots$$\n（这里直接把扩散系数并进时间衰减率，$T_n=e^{-D(n\\pi/L)^2t}$）。由初值 $f$ 的正交展开\n$$u(x,t)=\\sum_{n=1}^{\\infty}b_n e^{-D(n\\pi/L)^2t}\\sin\\frac{n\\pi x}{L},\\qquad\nb_n=\\frac{2}{L}\\int_0^L f(x)\\sin\\frac{n\\pi x}{L}\\,dx.$$\n若 $b_1\\ne0$，把 $n=1$ 项提出：\n$$u(x,t)=e^{-D\\pi^2t/L^2}\\left[b_1\\sin\\frac{\\pi x}{L}+\\sum_{n=2}^{\\infty}b_n e^{-D(n^2-1)\\pi^2t/L^2}\\sin\\frac{n\\pi x}{L}\\right].$$\n方括号内第二项对每个 $x$ 指数趋于零，且其时间衰减率至少为 $3D\\pi^2/L^2>D\\pi^2/L^2$，所以\n$$u(x,t)\\sim b_1 e^{-D\\pi^2t/L^2}\\sin\\frac{\\pi x}{L}\\quad(t\\to\\infty),$$\n衰减率 $\\gamma=D\\pi^2/L^2$，弛豫时间 $\\tau=1/\\gamma=L^2/(D\\pi^2)$（$1/e$ 时间）。第一本征模主导的原因是它对应最小本征值 $\\lambda_1=D\\pi^2/L^2$（$n^2$ 随 $n$ 增大），而所有更高模的时间因子为 $e^{-\\lambda_nt}=e^{-n^2\\lambda_1t}=e^{-\\lambda_1 t}\\cdot e^{-(n^2-1)\\lambda_1t}$，相对衰减得更快。若 $b_1=0$，则找最小的 $n_0$ 使 $b_{n_0}\\ne0$，主导项变为 $b_{n_0}e^{-D n_0^2\\pi^2t/L^2}\\sin(n_0\\pi x/L)$，衰减率 $Dn_0^2\\pi^2/L^2$，弛豫时间 $L^2/(Dn_0^2\\pi^2)$；若 $f\\equiv0$，解恒零。若 $b_1\\ne0$ 但只有极小的系数，则在极长时间后才由第一模主导；中间时间尺度可能由较大的 $b_n$ 暂时决定，但最终指数衰减率总是谱隙 $\\lambda_1$。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/special-functions#1",
+    "node": "physics/mathematical-physics-methods/special-functions",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Legendre 方程 $\\frac{d}{dx}\\left[(1-x^2)\\frac{dP}{dx}\\right]+l(l+1)P=0$（$-1<x<1$）。为什么要求解在 $x=\\pm1$（即 $\\theta=0,\\pi$）有界会迫使 $l$ 为非负整数？请从级数解/Frobenius 方法与端点奇性说明。",
+    "options": [],
+    "answer": "$x=\\pm1$ 是正则奇点。把 $P=\\sum_{k=0}^{\\infty}a_kx^k$ 代入得递推\n$$a_{k+2}=\\frac{(k-l)(k+l+1)}{(k+1)(k+2)}a_k.$$\n若 $l(l+1)$ 不形如 $n(n+1)$（$n=0,1,2,\\ldots$），偶、奇两支级数都不终止，在 $|x|=1$ 端点发散（收敛半径 1）。只有当 $l(l+1)=n(n+1)$ 时，递推在 $k=n$ 处截断，得到 $n$ 次多项式并在 $x=\\pm1$ 有限。由于 $l\\mapsto l(l+1)$ 在 $l\\ge0$ 单调、且 $l=-n-1$ 与 $l=n$ 给同一谱参数，标准取 $l=n\\ge0$。另一独立解 $Q_l$ 在端点有 $\\log(1\\mp x)$ 型发散，故被舍去；$l$ 非负整数时两端有界的本征解就是 Legendre 多项式 $P_l$。",
+    "hint": "把 $P=\\sum a_kx^k$ 代入 $(1-x^2)P''-2xP'+l(l+1)P=0$；比较同次幂系数可得 $a_{k+2}$ 的递推。要使级数在 $x=\\pm1$ 有界，必须让某一支在 $k=n$ 处截断，这要求 $l(l+1)=n(n+1)$；标准取 $l=n\\ge0$。注意 $l=-n-1$ 给出同一 $P_n$，不是新的有界解。",
+    "explanation": "把方程写成 $(1-x^2)P''-2xP'+l(l+1)P=0$，令 $P=\\sum_{k=0}^{\\infty}a_kx^k$。比较 $x^k$ 的系数：\n$$(k+2)(k+1)a_{k+2}+\\left[l(l+1)-k(k+1)\\right]a_k=0,$$\n即\n$$a_{k+2}=\\frac{k(k+1)-l(l+1)}{(k+2)(k+1)}a_k\n=\\frac{(k-l)(k+l+1)}{(k+2)(k+1)}a_k.$$\n这是关于 $k$ 间隔 2 的递推，$a_0$ 给偶支、$a_1$ 给奇支。若 $l(l+1)$ 不是 $n(n+1)$ 型，则递推不终止，级数在 $|x|=1$ 对数或代数发散（$x=\\pm1$ 是正则奇点），不满足“在 $\\theta=0,\\pi$ 有界”。$l$ 为负整数 $-n-1$ 时与 $l=n$ 是同一 $P_n$，并不给出新的有界解；标准约定取 $l=n\\ge0$。\n\n若 $l=n$ 为非负整数：当 $k=n$ 时，因子 $(k-l)=0$，递推使 $a_{n+2}=0$，之后同奇偶性的系数全为零；对应偶/奇支在 $n$ 处截断成 $n$ 次多项式。另一支不截断，仍发散（对应第二解 $Q_n$ 在端点含 $\\log(1-x)$ 或 $\\log(1+x)$ 型奇性）。物理上要求 $\\theta=0,\\pi$ 处有限（$P$ 在 $x=\\pm1$ 有界），故只保留多项式 $P_n$（$l=n\\ge0$）。$l$ 取非负整数（本征值 $l(l+1)$ 对 $l\\ge0$ 单调递增，$l=0,1,2,\\dots$）就是从有界性得到的量子化条件；Legendre 多项式归一化为 $P_n(1)=1$。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/special-functions#2",
+    "node": "physics/mathematical-physics-methods/special-functions",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "计算 $P_2(x)$，验证 $\\int_{-1}^1P_2(x)P_0(x)\\,dx=0$ 与 $\\int_{-1}^1P_2(x)P_1(x)\\,dx=0$，并求 $\\int_{-1}^1P_2(x)^2\\,dx$。写出 $P_l$ 的 Rodrigues 公式与生成函数；用它们核对 $P_2$（可简算）。",
+    "options": [],
+    "answer": "$P_2(x)=\\frac12(3x^2-1)$。$\\int_{-1}^1P_2P_0\\,dx=\\frac12[x^3-x]_{-1}^{1}=0$；$P_1=x$ 为奇函数、$P_2$ 为偶函数，故 $\\int P_2P_1=0$。$\\int_{-1}^1P_2^2dx=\\frac25$。Rodrigues 公式 $P_l(x)=\\frac{1}{2^ll!}\\frac{d^l}{dx^l}(x^2-1)^l$；生成函数 $(1-2xt+t^2)^{-1/2}=\\sum_{l=0}^\\infty P_l(x)t^l$，$|t|<1$。",
+    "hint": "直接用 Rodrigues 公式取 $l=2$：$P_2=\\frac1{2^2 2!}\\frac{d^2}{dx^2}(x^2-1)^2=\\frac{3x^2-1}{2}$；或展开生成函数到 $t^2$ 得同一结果。",
+    "explanation": "$P_2(x)$ 可用 Rodrigues 公式 $l=2$：\n$$P_2(x)=\\frac{1}{2^2\\cdot2!}\\frac{d^2}{dx^2}(x^2-1)^2=\\frac18\\frac{d^2}{dx^2}(x^4-2x^2+1)=\\frac18(12x^2-4)=\\frac12(3x^2-1).$$\n验证 $P_2(1)=1$、$P_2(-1)=1$。\n\n正交性：\n$$\\int_{-1}^{1}P_2(x)P_0(x)\\,dx=\\frac12\\int_{-1}^1(3x^2-1)dx=\\frac12[x^3-x]_{-1}^{1}=\\frac12[(1-1)-(-1+1)]=0.$$\n$P_1(x)=x$，被积函数 $xP_2(x)$ 是奇函数，在对称区间上积分为零：\n$$\\int_{-1}^{1}P_2(x)P_1(x)\\,dx=0.$$\n范数：\n$$\\int_{-1}^1P_2(x)^2dx=\\frac14\\int_{-1}^1(9x^4-6x^2+1)dx=\\frac14\\left(9\\cdot\\frac25-6\\cdot\\frac23+2\\right)=\\frac14\\left(\\frac{18}{5}-4+2\\right)=\\frac14\\cdot\\frac85=\\frac25=\\frac{2}{2\\cdot2+1}.$$\n这与一般归一化 $\\int_{-1}^1P_lP_{l'}\\,dx=\\frac{2}{2l+1}\\delta_{ll'}$ 一致。\n\n生成函数 $(1-2xt+t^2)^{-1/2}=\\sum_{l=0}^{\\infty}P_l(x)t^l$（$|t|<1$）：展开到 $t^2$，左边 $=1+xt+\\frac12(3x^2-1)t^2+\\cdots$，故 $P_1=x$、$P_2=\\frac12(3x^2-1)$，与上面一致。生成函数来自把 $1/|\\mathbf r-\\mathbf r'|$ 的 Legendre 展开（多极展开）写成 $t=r'/r$，$x=\\cos\\gamma$ 的形式。Rodrigues 公式与生成函数是 Legendre 多项式的两种基本表示，可互相推导；并用它们可推出三项递推 $(l+1)P_{l+1}=(2l+1)xP_l-lP_{l-1}$。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/special-functions#3",
+    "node": "physics/mathematical-physics-methods/special-functions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "半径为 $a$ 的圆形膜，固定边界（Dirichlet）和自由边界（Neumann）两种情形下，本征频率由哪个 Bessel 零点决定？哪种情形有零频模？分别给出 $m=0$ 的最低频率（Dirichlet）和第一个非零频率（Neumann）的表达式与数值近似（设膜上波速为 $c$）。",
+    "options": [],
+    "answer": "Dirichlet：$J_m(ka)=0$，$\\omega_{mn}=cj_{m,n}/a$；Neumann：$J_m'(ka)=0$，$\\omega_{mn}=cj'_{m,n}/a$。Neumann 有 $k=0$ 的常数零频模。$m=0$ 时：Dirichlet 最低 $j_{0,1}\\approx2.4048$，$\\omega\\approx2.4048\\,c/a$；Neumann 第一个非零零点 $j'_{0,1}\\approx3.8317$（即 $J_1$ 的第一个正零点），$\\omega\\approx3.8317\\,c/a$。",
+    "hint": "圆膜径向方程化为 Bessel 方程，$r=0$ 有界只留 $J_m(kr)$。固定边界要求 $J_m(ka)=0$；自由边界要求 $\\partial_rR(a)=0$，即 $J_m'(ka)=0$。$m=0$、$k=0$ 的常函数是一个零频解。",
+    "explanation": "圆膜波方程 $u_{tt}=c^2\\nabla^2u$。极坐标分离变量得径向方程 $r^2R''+rR'+(k^2r^2-m^2)R=0$，其有界解为 $R(r)=J_m(kr)$（$Y_m$ 在 $r=0$ 发散，舍去），时间因子 $e^{\\pm i\\omega t}$，$\\omega=ck$。\n\nDirichlet（边界固定）：$J_m(ka)=0$，所以 $ka=j_{m,n}$（$J_m$ 的第 $n$ 个正零点），\n$$\\omega_{mn}=\\frac{c\\,j_{m,n}}{a}.$$\n$m=0$ 最低为 $j_{0,1}\\approx2.4048256$，$\\omega_{0,1}\\approx2.4048\\,c/a$。\n\nNeumann（边界自由，$\\partial_r u|_{r=a}=0$）：$J_m'(ka)=0$，所以 $ka=j'_{m,n}$（$J_m'$ 的第 $n$ 个正零点），$\\omega_{mn}=cj'_{m,n}/a$。$m=0$ 时 $k=0$ 对应 $R\\equiv$ 常数，是零频模（整块膜平移，不产生恢复力），故 Neumann 有零频模而 Dirichlet 没有。$m=0$ 的 $J_0'(x)=-J_1(x)$，其第一个正零点为 $J_1$ 的第一个正零点 $j_{1,1}\\approx3.83170597$，即 $j'_{0,1}\\approx3.8317$，$\\omega\\approx3.8317\\,c/a$。这比 Dirichlet 的 $2.4048\\,c/a$ 高（自由边界约束更弱但频谱向上移动且多出零模；此处的比较仅限 $m=0$ 分支）。\n\n角向 $e^{im\\theta}$，$m\\in\\mathbb Z$；$m\\ne0$ 时有 $\\cos m\\theta$、$\\sin m\\theta$ 两支，一般二重简并。Bessel 函数零点近似值可查表或用计算软件求得；更一般 $m,n$ 的根为 $j_{m,n}$ 或 $j'_{m,n}$。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/special-functions#4",
+    "node": "physics/mathematical-physics-methods/special-functions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在 $0\\le r<a$ 上把 $f(r)=1$ 展开为 $J_0(k_mr)$ 的 Fourier–Bessel 级数，其中 $k_m=j_{0,m}/a$（$j_{0,m}$ 为 $J_0$ 的第 $m$ 个正零点）。写出系数公式并求系数值；说明用到的正交关系与权重。",
+    "options": [],
+    "answer": "$1=\\displaystyle\\sum_{m=1}^{\\infty}\\frac{2}{j_{0,m}J_1(j_{0,m})}J_0\\!\\left(\\frac{j_{0,m}r}{a}\\right)$（$0\\le r<a$）；系数 $c_m=\\dfrac{2}{j_{0,m}J_1(j_{0,m})}$。权重为 $r$。",
+    "hint": "Fourier–Bessel 展开 $f(r)=\\sum c_mJ_0(k_mr)$，$c_m=\\frac{\\int_0^ar fJ_0(k_mr)dr}{\\int_0^arJ_0(k_mr)^2dr}$。用 $\\int_0^a rJ_0(k_mr)^2dr=\\frac{a^2}{2}J_1(j_{0,m})^2$ 和 $\\int_0^arJ_0(k_mr)dr=\\frac{aJ_1(k_ma)}{k_m}$。",
+    "explanation": "Bessel 方程是自伴的，带权 $r$ 的本征函数 $J_0(k_mr)$ 在 $[0,a]$ 上正交：\n$$\\int_0^a r\\,J_0(k_mr)J_0(k_{m'}r)\\,dr=0\\quad(m\\ne m'),$$\n取 $k_m=j_{0,m}/a$ 是让 $J_0(k_mr)$ 满足 $R(a)=0$ 的 Dirichlet 边界。归一化积分（Bessel 函数的 Lommel 积分公式）为\n$$\\int_0^a r\\,J_0(k_mr)^2dr=\\frac{a^2}{2}J_1(j_{0,m})^2,$$\n这里用到 $J_0'(x)=-J_1(x)$ 且 $k_ma=j_{0,m}$。把 $f=1$ 展开：\n$$1=\\sum_{m=1}^{\\infty}c_mJ_0(k_mr),\\qquad\nc_m=\\frac{\\int_0^a r\\cdot1\\cdot J_0(k_mr)\\,dr}{\\int_0^a r\\,J_0(k_mr)^2dr}.$$\n分子：令 $u=k_mr$，$dr=du/k_m$，$r\\,dr=u\\,du/k_m^2$：\n$$\\int_0^a rJ_0(k_mr)\\,dr=\\frac{1}{k_m^2}\\int_0^{k_ma}uJ_0(u)\\,du\n=\\frac{1}{k_m^2}\\left[uJ_1(u)\\right]_0^{j_{0,m}}\n=\\frac{j_{0,m}J_1(j_{0,m})}{k_m^2}=\\frac{a^2J_1(j_{0,m})}{j_{0,m}},$$\n最后一步用了 $k_m=j_{0,m}/a$。因此\n$$c_m=\\frac{a^2J_1(j_{0,m})/j_{0,m}}{a^2J_1(j_{0,m})^2/2}=\\frac{2}{j_{0,m}J_1(j_{0,m})},\n$$\n即\n$$1=\\sum_{m=1}^{\\infty}\\frac{2J_0(j_{0,m}r/a)}{j_{0,m}J_1(j_{0,m})},\\qquad 0\\le r<a.$$\n在 $r=a$ 处每项 $J_0(j_{0,m})=0$，而 $f(a)=1$，级数在端点不收敛到 1（按 $L^2_r$ 收敛到 1 并在 $0\\le r<a$ 的紧子区间上一致收敛；端点处取 0 是边界条件强制的，不改变 $L^2$ 极限）。这个展开常用于圆柱对称的定解问题（把径向函数或初值展开到 $J_0$ 模态）。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/special-functions#5",
+    "node": "physics/mathematical-physics-methods/special-functions",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "从 $1/|\\mathbf r-\\mathbf r'|$ 的多极展开说明：$r$ 与 $r'$ 的幂次如何由 $r_<$、$r_>$ 决定？对中心对称的电荷分布（$\\rho(-\\mathbf r')=\\rho(\\mathbf r')$），哪些 $l$ 项消失？如果总电荷为零但电荷中心不重合，哪个 $l$ 通常最先非零？请举例。",
+    "options": [],
+    "answer": "$$1/|\\mathbf r-\\mathbf r'|=\\sum_{l=0}^{\\infty}\\frac{r_<^l}{r_>^{l+1}}P_l(\\cos\\gamma),$$\n$r_>=\\max(r,r')$、$r_<=\\min(r,r')$：当 $r>r'$ 时为 $r'^l/r^{l+1}$，当 $r<r'$ 时为 $r^l/r'^{l+1}$（等价地用球谐与加法公式展开）。中心对称（偶宇称）分布使所有奇数 $l$ 的多极矩为零。总电荷为零时 $l=0$ 也消失；若偶极矩不为零（电荷“中心”不重合），最先非零的是 $l=1$（偶极）；若 $l=1$ 也因对称性消失，则 $l=2$（四极）领衔。",
+    "hint": "多极展开的 $l$ 阶项带 $r_<^l/r_>^{l+1}$ 与 $P_l(\\cos\\gamma)$；中心反演 $\\mathbf r'\\to-\\mathbf r'$ 时该项多出 $(-1)^l$。总电荷对应 $l=0$，偶极对应 $l=1$，四极对应 $l=2$。",
+    "explanation": "对 $r>r'$，由 Legendre 多项式生成函数或对 $1/|\\mathbf r-\\mathbf r'|$ 作 Taylor 展开可得\n$$\\frac{1}{|\\mathbf r-\\mathbf r'|}=\\frac1r\\sum_{l=0}^{\\infty}\\left(\\frac{r'}r\\right)^lP_l(\\cos\\gamma)\n=\\sum_{l=0}^{\\infty}\\frac{r'^l}{r^{l+1}}P_l(\\cos\\gamma),$$\n其中 $\\gamma$ 是 $\\mathbf r$ 与 $\\mathbf r'$ 的夹角。对 $r<r'$ 把 $r,r'$ 互换，合并写作\n$$\\frac{1}{|\\mathbf r-\\mathbf r'|}=\\sum_{l=0}^{\\infty}\\frac{r_<^l}{r_>^{l+1}}P_l(\\cos\\gamma),$$\n$r_>=\\max(r,r')$，$r_<=\\min(r,r')$。若用球谐，则用加法公式\n$P_l(\\cos\\gamma)=\\frac{4\\pi}{2l+1}\\sum_{m=-l}^lY_{lm}(\\Omega)Y_{lm}^*(\\Omega')$，从而得到双重球谐展开。\n\n$l$ 的意义（以场点在源外 $r>r'$ 为例）：总电荷 $Q=\\int\\rho\\,d^3r'$ 给 $l=0$ 项 $Q/r$（单极）；偶极矩 $\\mathbf p=\\int\\mathbf r'\\rho\\,d^3r'$ 给 $l=1$ 项 $\\frac{\\mathbf p\\cdot\\hat{\\mathbf r}}{r^2}$；$l=2$ 为四极项，依此类推。对称性对多极矩的限制：中心对称分布 $\\rho(-\\mathbf r')=\\rho(\\mathbf r')$ 时，$l$ 阶多极矩的积分中 $\\mathbf r'\\to-\\mathbf r'$ 产生因子 $(-1)^l$（$r'^l$ 不变，$P_l(\\cos\\gamma)$ 中角度余弦变号），故奇数 $l$ 的多极矩全部为零——电偶极、磁/电八极等奇 $l$ 项消失，只余偶数 $l$。\n\n若总电荷 $Q=0$，$l=0$ 单极项消失；通常 $l=1$ 偶极项非零（“正负电荷中心不重合”），这是中性分子有永久偶极矩的情形，如 HCl。若分布再有中心对称（偶宇称），偶极 $l=1$ 也为零，此时 $l=2$ 四极项最先非零，例如两个相等点电荷 $+q$ 位于 $\\pm a\\hat z$：$Q=2q$ 并不为零，但偶极矩 $q(a\\hat z)+q(-a\\hat z)=0$，故 $l=1$ 为零（单极仍在）。要让总电荷和偶极都为零而四极非零，可把 $+q$ 放在 $z=+a$ 与 $z=-a$ 各一个、再把 $-2q$ 放在原点：此时 $Q=0$、偶极矩为零，而 $Q_{zz}=\\sum_i q_i(3z_i^2-r_i^2)=4qa^2\\ne0$，故 $l=2$ 领衔。对 $+q$ 与 $-q$ 分别放在 $\\pm a\\hat z$：$Q=0$，偶极矩 $2qa\\hat z\\ne0$，$l=1$ 领衔且由奇宇称保证所有偶数 $l$ 为零。注意点电荷分布的展开在源点 $r=r'$ 处奇异；多极展开是源外（$r>r'$）的远场展开，$r_<,r_>$ 的写法自动区分了内、外区域。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/spherical-harmonics#1",
+    "node": "physics/mathematical-physics-methods/spherical-harmonics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "球谐函数 $Y_{lm}(\\theta,\\phi)$ 中为什么 $l\\ge0$ 为整数、$|m|\\le l$ 为整数？请分别说明 $m$ 的整数性、$l$ 的整数性以及 $|m|\\le l$ 的来源。",
+    "options": [],
+    "answer": "$m$：方位角部分 $e^{im\\phi}$ 必须在 $\\phi\\to\\phi+2\\pi$ 下单值，故 $m\\in\\mathbb Z$。$l$：极角部分（连带 Legendre 方程）在 $\\theta=0,\\pi$ 两端要求正则；级数/Frobenius 递推使 $l-|m|$ 必须是非负整数，即 $l=|m|,|m|+1,\\dots$，故 $l$ 为非负整数且 $|m|\\le l$。$|m|\\le l$ 来自两端有界（或等价地，阶梯算符 $L_\\pm$ 在有限维最高/最低权处终止）。",
+    "hint": "在球坐标中分离 Laplace 方程 $\\nabla^2u=0$ 或角向方程 $\\nabla^2_{\\Omega}Y=-l(l+1)Y$。设 $Y\\propto\\Theta(\\theta)\\Phi(\\phi)$，$\\Phi=e^{im\\phi}$；令 $x=\\cos\\theta$，$\\Theta$ 化为连带 Legendre 方程；端点 $x=\\pm1$ 的正则性给 $l,m$ 的量子化条件。",
+    "explanation": "球面角动量的本征方程\n$$\\hat{\\mathbf L}^2Y_{lm}=l(l+1)\\hbar^2Y_{lm},\\qquad \\hat L_zY_{lm}=m\\hbar Y_{lm},$$\n其中 $\\hat L_z=-i\\hbar\\partial_\\phi$、$\\hat{\\mathbf L}^2=-\\hbar^2\\left[\\frac{1}{\\sin\\theta}\\partial_\\theta(\\sin\\theta\\,\\partial_\\theta)+\\frac{1}{\\sin^2\\theta}\\partial_\\phi^2\\right]$。分离变量 $\\hat L_z$ 方程给 $\\Phi(\\phi)=e^{im\\phi}$；波函数在球面上单值要求 $\\Phi(\\phi+2\\pi)=\\Phi(\\phi)$，所以 $m\\in\\mathbb Z$。\n\n设 $Y(\\theta,\\phi)=\\Theta(\\theta)e^{im\\phi}$，代入 $\\hat{\\mathbf L}^2$ 本征方程并令 $x=\\cos\\theta$，得连带 Legendre 方程\n$$(1-x^2)P''-2xP'+\\left[l(l+1)-\\frac{m^2}{1-x^2}\\right]P=0.$$\n在 $x=\\pm1$（$\\theta=0,\\pi$ 两极）要求解有界。令 $P=(1-x^2)^{|m|/2}v(x)$，方程化为 $v$ 的方程，再用 $v=\\sum a_kx^k$ 得递推（相邻 $k$ 差 2）；两端正则要求级数必须在某个 $k=l-|m|$ 处截断，这等价于 $l-|m|$ 为非负整数。从而\n$$l=|m|,\\,|m|+1,\\,|m|+2,\\ldots$$\n即 $l$ 是非负整数（对每个 $m$），且 $|m|\\le l$。若 $l-|m|$ 不是非负整数，解在 $x=\\pm1$ 发散或出现对数奇性，不能描述球面上有界的波函数。$m$ 取 $-l,-l+1,\\ldots,l$，共 $2l+1$ 个值，对应每个 $l$ 的 $2l+1$ 重简并（若考虑磁量子数）；$l$ 由 $l(l+1)$ 标记的角动量平方本征值，$l\\ge0$ 且正整数步长。阶梯算符 $L_\\pm=L_x\\pm iL_y$ 的矩阵元要求 $L_+Y_{ll}=0$、$L_-Y_{l,-l}=0$，同样给出有限维 $2l+1$ 表示，这也是 $|m|\\le l$ 的代数来源。以上条件保证 $Y_{lm}$ 单值、$C^\\infty$ 且在全球面正交归一。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/spherical-harmonics#2",
+    "node": "physics/mathematical-physics-methods/spherical-harmonics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对球谐函数，写出 $P_l(\\cos\\gamma)$ 的加法公式，并由此给出 $1/|\\mathbf r-\\mathbf r'|$ 的双重球谐展开（$r>r'$ 的情形）。$l=0$ 项是什么？交换源点和场点（$r\\leftrightarrow r'$）后一般形式应如何写？",
+    "options": [],
+    "answer": "加法公式：\n$$P_l(\\cos\\gamma)=\\frac{4\\pi}{2l+1}\\sum_{m=-l}^lY_{lm}(\\Omega)Y_{lm}^*(\\Omega').$$\n$r>r'$ 时\n$$\\frac{1}{|\\mathbf r-\\mathbf r'|}=4\\pi\\sum_{l=0}^\\infty\\frac{1}{2l+1}\\frac{r'^l}{r^{l+1}}\\sum_{m=-l}^lY_{lm}(\\Omega)Y_{lm}^*(\\Omega').$$\n$l=0$ 项为 $1/r$。一般形式把 $r'^l/r^{l+1}$ 换成 $r_<^l/r_>^{l+1}$（$r_>=\\max(r,r')$，$r_<=\\min(r,r')$），或等价地交换源/场点并把系数改为 $r^l/r'^{l+1}$（$r<r'$ 情形），同时共轭/交换相应角变量以保持实核对称。",
+    "hint": "加法公式可由 $Y_{lm}$ 的完备性/旋转不变性证明；再代入 Legendre 生成函数展开 $1/|\\mathbf r-\\mathbf r'|=\\sum_l r_<^lP_l(\\cos\\gamma)/r_>^{l+1}$。检查 $Y_{00}=1/\\sqrt{4\\pi}$，$l=0$ 项为 $1/r$。",
+    "explanation": "球谐函数的加法公式（$\\gamma$ 为 $\\Omega$ 与 $\\Omega'$ 的夹角）为\n$$P_l(\\cos\\gamma)=\\frac{4\\pi}{2l+1}\\sum_{m=-l}^lY_{lm}(\\Omega)Y_{lm}^*(\\Omega'),$$\n其中 $Y_{lm}$ 按通常约定归一化为 $\\int Y_{lm}Y_{l'm'}^*d\\Omega=\\delta_{ll'}\\delta_{mm'}$，$Y_{00}=1/\\sqrt{4\\pi}$。它表达了 $P_l(\\cos\\gamma)$ 在旋转下的不变性及球谐函数的完备性。\n\n已知\n$$\\frac{1}{|\\mathbf r-\\mathbf r'|}=\\sum_{l=0}^{\\infty}\\frac{r_<^l}{r_>^{l+1}}P_l(\\cos\\gamma).$$\n当 $r>r'$（$r_<=r'$，$r_>=r$）时，代入加法公式：\n$$\\frac{1}{|\\mathbf r-\\mathbf r'|}\n=4\\pi\\sum_{l=0}^{\\infty}\\frac{1}{2l+1}\\frac{r'^l}{r^{l+1}}\\sum_{m=-l}^lY_{lm}(\\Omega)Y_{lm}^*(\\Omega').$$\n$l=0$ 项：$Y_{00}=1/\\sqrt{4\\pi}$，$4\\pi\\cdot\\frac{1}{1}\\cdot\\frac{1}{r}\\cdot\\frac{1}{4\\pi}=\\frac1r$——正是位于原点单位点源的库仑势；一般这时该项为 $\\frac{1}{r}$（与 $q$ 无关，若把源强度提出来就是 $1/r$）。\n\n若 $r<r'$，必须用 $r_<^l/r_>^{l+1}=r^l/r'^{l+1}$；不能把 $r>r'$ 的公式原样代入。统一写法：\n$$\\frac{1}{|\\mathbf r-\\mathbf r'|}=4\\pi\\sum_{l=0}^{\\infty}\\frac{1}{2l+1}\\frac{r_<^l}{r_>^{l+1}}\\sum_{m=-l}^lY_{lm}(\\Omega)Y_{lm}^*(\\Omega').$$\n这个式子对 $\\mathbf r\\leftrightarrow\\mathbf r'$ 对称（利用 $Y_{lm}^*(\\Omega')$ 与交换后取共轭可见），在 $r=r'$ 处不收敛（点源奇性）。由它可得球内/球外的多极展开：例如在电荷分布外（$r>r'$ 对所有源点），对源积分后 $l$ 阶系数是球多极矩 $\\int r'^lY_{lm}^*(\\Omega')\\rho(\\mathbf r')d^3r'$，$l=0$ 是总电荷，$l=1$ 是偶极，等等。若边界为球面，这一展开就是把 Green 函数按球谐分离变量、匹配径向解的基础。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/spherical-harmonics#3",
+    "node": "physics/mathematical-physics-methods/spherical-harmonics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一半径为 $a$ 的接地导体球，球心在原点。点电荷 $q$ 放在球外距球心 $d>a$ 处。用镜像法求像电荷的大小与位置、点电荷所受的静电力，并说明球面上总感应电荷是多少。",
+    "options": [],
+    "answer": "像电荷 $q'=-qa/d$，位于从球心指向 $q$ 的射线上、距球心 $a^2/d$ 处（在球内）。$q$ 受力大小\n$$F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2ad}{(d^2-a^2)^2},$$\n方向沿 $d$ 方向指向球心（吸引）；球面上总感应电荷 $Q_{\\text{ind}}=-qa/d=q'$。",
+    "hint": "在球内沿 $Oq$ 方向、距球心 $a^2/d$ 处放像电荷 $q'$。对球面上任一点 $\\mathbf r$（$|\\mathbf r|=a$），验证 $\\frac{q}{|\\mathbf r-d\\hat z|}+\\frac{q'}{|\\mathbf r-(a^2/d)\\hat z|}=0$，利用 $|\\mathbf r-(a^2/d)\\hat z|=(a/d)|\\mathbf r-d\\hat z|$。$q$ 受力等于像电荷对它的库仑力。",
+    "explanation": "设 $q$ 位于 $z=d$（$\\mathbf r_0=d\\hat z$）。接地球面 $r=a$ 上势为零。在球内 $z=a^2/d$ 处放像电荷 $q'$。对球面上任意点 $P$（$r=a$），记 $\\gamma$ 为 $OP$ 与 $Oz$ 的夹角，则由余弦定理\n$$|P-\\mathbf r_0|^2=a^2+d^2-2ad\\cos\\gamma.$$\n像电荷位置 $r'=a^2/d$：\n$$|P-\\mathbf r'|^2=a^2+\\frac{a^4}{d^2}-2a\\frac{a^2}{d}\\cos\\gamma\n=\\frac{a^2}{d^2}\\left(d^2+a^2-2ad\\cos\\gamma\\right)=\\frac{a^2}{d^2}|P-\\mathbf r_0|^2.$$\n故 $|P-\\mathbf r'|=\\frac{a}{d}|P-\\mathbf r_0|$。球外势取\n$$\\varphi(\\mathbf r)=\\frac{1}{4\\pi\\varepsilon_0}\\left(\\frac{q}{|\\mathbf r-\\mathbf r_0|}+\\frac{q'}{|\\mathbf r-\\mathbf r'|}\\right).$$\n在球面 $r=a$ 上：\n$$\\frac{q}{|\\mathbf r-\\mathbf r_0|}+\\frac{q'}{(a/d)|\\mathbf r-\\mathbf r_0|}=0\n\\Longrightarrow q'=-q\\frac{a}{d}.$$\n（也满足 $\\mathbf r\\to\\infty$ 时 $\\varphi\\to0$。）由唯一性定理，这就是球外正确的势。\n\n$q$ 所受的力：导体球上的感应电荷在球外的场等效于像电荷 $q'$ 的场，故\n$$F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q\\,|q'|}{(d-a^2/d)^2}\n=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2(a/d)}{\\left(\\frac{d^2-a^2}{d}\\right)^2}\n=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q^2ad}{(d^2-a^2)^2},$$\n方向沿连线指向球心（吸引力）。当 $d\\gg a$ 时 $F\\sim q^2a/(4\\pi\\varepsilon_0 d^3)$（像电荷 $q'\\sim-qa/d$ 距 $q$ 约 $d$，$q q'/d^2\\sim q^2a/d^3$）。\n\n总感应电荷：对包围球面的紧贴外的封闭曲面用 Gauss 定律（球内无真实电荷，球外场由像电荷给出），通过该面的电通量等于 $q'/\\varepsilon_0$，故 $Q_{\\text{ind}}=q'=-qa/d$；也可由 $\\sigma$ 积分验证。注意像电荷只是球外势的等效描述，不是真实电荷；当球接地时 $Q_{\\rm ind}$ 恰好等于像电荷。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/spherical-harmonics#4",
+    "node": "physics/mathematical-physics-methods/spherical-harmonics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "球内求解 Laplace 方程 $\\nabla^2u=0$（$r<a$），边界 $u(a,\\theta)=V_0\\cos\\theta$（与 $\\phi$ 无关），$u$ 在原点正则。求 $u(r,\\theta)$；并对一般边界 $u(a,\\theta,\\phi)=f(\\theta,\\phi)$ 写出球谐展开系数的投影公式。",
+    "options": [],
+    "answer": "$V_0\\cos\\theta=V_0\\sqrt{\\frac{4\\pi}{3}}\\,Y_{10}$，故只有 $(l,m)=(1,0)$ 一项：\n$$u(r,\\theta)=V_0\\frac{r}{a}\\cos\\theta=\\frac{V_0}{a}z.$$\n一般 $u(r,\\theta,\\phi)=\\sum_{l=0}^\\infty\\sum_{m=-l}^lA_{lm}r^lY_{lm}(\\theta,\\phi)$，\n$$A_{lm}=\\frac{1}{a^l}\\int_{S^2}f(\\Omega)Y_{lm}^*(\\Omega)\\,d\\Omega.$$",
+    "hint": "球坐标下 $\\nabla^2u=0$ 分离变量给半径部分 $r^l$（原点正则）和 $r^{-l-1}$（舍去），角度部分为 $Y_{lm}$。利用 $Y_{10}=\\sqrt{\\frac3{4\\pi}}\\cos\\theta$，把 $V_0\\cos\\theta$ 投影到 $Y_{10}$ 上即可。",
+    "explanation": "球坐标分离变量：$u=\\sum_{l,m}(A_{lm}r^l+B_{lm}r^{-l-1})Y_{lm}(\\theta,\\phi)$。$u$ 在原点 $r=0$ 正则，故所有 $B_{lm}=0$；于是\n$$u(r,\\theta,\\phi)=\\sum_{l=0}^{\\infty}\\sum_{m=-l}^lA_{lm}r^lY_{lm}(\\theta,\\phi).$$\n在边界 $r=a$ 上：$f(\\theta,\\phi)=\\sum A_{lm}a^lY_{lm}$，用球谐的（归一化）正交性 $\\int Y_{lm}Y_{l'm'}^*d\\Omega=\\delta_{ll'}\\delta_{mm'}$，两边乘 $Y_{lm}^*$ 积分：\n$$A_{lm}=\\frac{1}{a^l}\\int_{S^2}f(\\Omega)Y_{lm}^*(\\Omega)\\,d\\Omega.$$\n\n对 $f=V_0\\cos\\theta$：$Y_{10}=\\sqrt{\\frac{3}{4\\pi}}\\cos\\theta$，所以 $f=V_0\\sqrt{\\frac{4\\pi}{3}}Y_{10}$，即 $f$ 只有 $l=1,m=0$ 分量：\n$$aA_{10}=V_0\\sqrt{\\frac{4\\pi}{3}},\\qquad A_{10}=\\frac{V_0}{a}\\sqrt{\\frac{4\\pi}{3}}.$$\n代回：$u=A_{10}rY_{10}=\\frac{V_0}{a}r\\cos\\theta=\\frac{V_0}{a}z$。它确是调和函数（线性直角坐标 $z$），在 $r=a$ 取 $V_0\\cos\\theta$，且在原点有限。用直角坐标验证：$\\partial_x^2u=\\partial_y^2u=\\partial_z^2u=0$（只有 $z$ 的线性项）；故 $\\nabla^2u=0$。这是球内 Dirichlet 问题的唯一解。\n\n一般情形下同一公式给出所有系数；$l=0$ 项是常数（$Y_{00}=1/\\sqrt{4\\pi}$），$l=1$ 三项是偶极（与 $x,y,z$ 成正比），更高 $l$ 是球谐（多极）项。注意若边界数据改为 $f(\\theta,\\phi)=V_0\\cos\\theta$ 与 $\\phi$ 无关，则只有 $m=0$ 分量；若 $f$ 含有 $\\sin m\\phi$，需要相应组合，但投影公式不变。在 $a\\to$ 大或边界给定电荷分布时，系数就是多极矩的投影。"
+  },
+  {
+    "id": "physics/mathematical-physics-methods/spherical-harmonics#5",
+    "node": "physics/mathematical-physics-methods/spherical-harmonics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "半径 $a$ 的球内初始温度均匀为 $u_0$，$t>0$ 时球面温度保持为 $0$，热扩散系数为 $D$。分离变量求温度分布（写出级数与系数），并给出 $t\\to\\infty$ 的衰减率与弛豫时间；说明为什么最低的 $l=0$ 模的零点给出 $\\pi$。",
+    "options": [],
+    "answer": "$u(r,t)=u_0\\sum_{n=1}^{\\infty}2(-1)^{n+1}j_0\\!\\left(\\frac{n\\pi r}{a}\\right)e^{-Dn^2\\pi^2t/a^2}$，其中 $j_0(x)=\\frac{\\sin x}{x}$。$t$ 大时主导项\n$$u(r,t)\\sim 2u_0j_0\\!\\left(\\frac{\\pi r}{a}\\right)e^{-D\\pi^2t/a^2},$$\n衰减率 $\\gamma=D\\pi^2/a^2$，弛豫时间 $\\tau=a^2/(D\\pi^2)$。最低模来自 $j_0(ka)=0\\Rightarrow\\sin(ka)=0\\Rightarrow ka=n\\pi$，最小正根 $ka=\\pi$。",
+    "hint": "球对称 $l=0$ 径向解 $R(r)=j_0(kr)=\\sin(kr)/(kr)$；边界 $R(a)=0$ 给 $ka=n\\pi$。时间因子 $e^{-Dk^2t}$。系数用权 $r^2$ 的球 Bessel 正交关系求：$\\int_0^ar^2j_0(k_nr)^2dr=\\frac{a^3}{2}j_1(n\\pi)^2$，而 $j_1(n\\pi)=(-1)^{n+1}/(n\\pi)$。",
+    "explanation": "初值 $u_0$ 均匀，所以解球对称（只依赖 $r$）。令 $u=R(r)T(t)$，$\\nabla^2$ 只取径向部分：\n$$u_t=D\\left(R''+\\frac2rR'\\right)T,\\qquad R''+\\frac2rR'+\\ k^2R=0,\\quad k^2=\\frac{T'}{-DT}>0.$$\n第二个方程是球 Bessel 方程（$l=0$）：$j_0(x)=\\sin x/x$ 是其正则解（另一解 $y_0=-\\cos x/x$ 在 $r=0$ 发散，舍去）。故 $R(r)=j_0(kr)$，$T(t)=e^{-Dk^2t}$。边界 $R(a)=0$：\n$$j_0(ka)=\\frac{\\sin(ka)}{ka}=0\\Longrightarrow ka=n\\pi,\\quad n=1,2,\\ldots,\\qquad k_n=\\frac{n\\pi}{a}.$$\n于是\n$$u(r,t)=\\sum_{n=1}^{\\infty}b_nj_0(k_nr)e^{-Dk_n^2t},\\qquad\nb_n=\\frac{\\int_0^ar^2j_0(k_nr)\\,dr}{\\int_0^ar^2j_0(k_nr)^2\\,dr}.$$\n归一化：$j_0(x)=\\sin x/x$，\n$$\\int_0^ar^2j_0(k_nr)^2dr=\\frac{a^3}{2}j_1(n\\pi)^2=\\frac{a^3}{2}\\cdot\\frac{1}{n^2\\pi^2},$$\n因为 $j_1(x)=\\frac{\\sin x}{x^2}-\\frac{\\cos x}{x}$，$j_1(n\\pi)=-\\frac{(-1)^n}{n\\pi}=\\frac{(-1)^{n+1}}{n\\pi}$。分子：$u_0$ 为常数提出，\n$$\\int_0^ar^2j_0(k_nr)dr=\\int_0^ar^2\\frac{\\sin(k_nr)}{k_nr}dr=\\frac1{k_n}\\int_0^ar\\sin(k_nr)dr=\\frac{1}{k_n}\\left[\\frac{\\sin(k_nr)-k_nr\\cos(k_nr)}{k_n^2}\\right]_0^a\n=\\frac{-\\cos(n\\pi)a}{k_n^2}=\\frac{a^3(-1)^{n+1}}{n^2\\pi^2}.$$\n故 $b_n/u_0=\\frac{a^3(-1)^{n+1}/(n^2\\pi^2)}{a^3/(2n^2\\pi^2)}=2(-1)^{n+1}$，即\n$$u(r,t)=2u_0\\sum_{n=1}^{\\infty}(-1)^{n+1}j_0\\!\\left(\\frac{n\\pi r}{a}\\right)e^{-Dn^2\\pi^2t/a^2}.$$\n长时间行为：所有模态按指数衰减，$n=1$ 最慢：\n$$u(r,t)\\sim 2u_0j_0\\!\\left(\\frac{\\pi r}{a}\\right)e^{-D\\pi^2t/a^2},$$\n衰减率 $\\gamma=D\\pi^2/a^2$，弛豫时间 $\\tau=1/\\gamma=a^2/(D\\pi^2)$（$n\\ge2$ 相对多衰减 $e^{-D(n^2-1)\\pi^2t/a^2}$）。为什么最低的 $l=0$ 模的零点给 $\\pi$：$l=0$ 时 $j_0(x)=\\sin x/x$ 的零点就是 $\\sin x=0$ 的正根 $x=n\\pi$，最小正根为 $\\pi$；而 $l>0$ 的 $j_l$ 的首个正零点更大（如 $j_1$ 首个零点 $\\approx4.4934$；一般 $j_l$ 首个正零点随 $l$ 增大而增大），且 $l>0$ 的径向高阶零点也大于 $j_{l,1}$，时间衰减 $e^{-Dk^2t}$ 由 $k$ 最小的模态主导。由于初始温度球对称（$l=0$），$l>0$ 的模态系数本应为零（对称性选择定则）；即使有 $l>0$ 的扰动，其本征值 $k^2$ 也更大。因此 $\\pi$ 是“低阶 $l=0$、低阶径向 $n=1$”对应的最小 $ka$。注意初始条件均匀时级数在 $t=0$ 不绝对/一致收敛（高斯核光滑化），$t>0$ 才恢复正常；表面温度 $u(a,t)=0$ 由 $j_0(n\\pi)=0$ 保证。"
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "id": "chemistry/catalysis/homogeneous-catalysis#1",
+    "node": "chemistry/catalysis/homogeneous-catalysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于催化剂对反应热力学的影响，下列说法正确的是？",
+    "options": [
+      "A. 催化剂能提高反应的平衡常数",
+      "B. 催化剂能降低反应的标准摩尔吉布斯自由能变 $\\Delta_rG^\\circ$",
+      "C. 催化剂降低活化能，但不改变平衡常数",
+      "D. 催化剂使平衡组成向产物方向移动"
+    ],
+    "answer": "C",
+    "hint": "催化剂参与催化循环但不被净消耗；它同时改变正、逆反应的活化能。",
+    "explanation": "催化剂提供新的反应路径、降低活化能，从而加快达到平衡的速率；它对正、逆反应同等加速，不改变始态与终态的吉布斯自由能差 $\\Delta_rG^\\circ$，所以平衡常数 $K$ 和平衡组成都不变。A、B、D 都是把“速率改变”误当成“热力学改变”。在均相催化中，选择性、TOF 和稳定性可以因催化剂而异，但平衡转化率的上限由热力学决定。"
+  },
+  {
+    "id": "chemistry/catalysis/homogeneous-catalysis#2",
+    "node": "chemistry/catalysis/homogeneous-catalysis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某均相催化反应使用 0.1 mol% 的催化剂，4 h 后底物完全转化（按 1 mol 催化剂生成 1 mol 产物计）。求该反应的平均转化数 TON 与平均转化频率 TOF。",
+    "options": [],
+    "answer": "$\\mathrm{TON}=1000$，平均 $\\mathrm{TOF}=250\\ \\mathrm{h^{-1}}$。",
+    "hint": "0.1 mol% 即 $n_{\\rm cat}/n_{\\rm substrate}=0.001$；TON 是每摩尔催化剂的产物摩尔数，TOF 再除以时间。",
+    "explanation": "0.1 mol% 表示每 1 mol 底物使用 $0.001$ mol 催化剂。完全转化时每 1 mol 底物生成 1 mol 产物，因此每 mol 催化剂生成 $1/0.001=1000$ mol 产物，$\\mathrm{TON}=1000$。平均转化频率 $\\mathrm{TOF}=\\mathrm{TON}/t=1000/4=250\\ \\mathrm{h^{-1}}$。这是平均 TOF；实际初始 TOF 可能更高，且随底物消耗、产物抑制而变化。若把催化剂负载量改为 0.01 mol%，在同样完全转化时 TON 变成 $10^4$，但 TOF 是否更大还取决于反应快慢与失活，不能只由负载量判断。"
+  },
+  {
+    "id": "chemistry/catalysis/homogeneous-catalysis#3",
+    "node": "chemistry/catalysis/homogeneous-catalysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于均相催化循环中的 16e/18e 物种，下列说法正确的是？",
+    "options": [
+      "A. 所有稳定中间体都必须满足 18e",
+      "B. 18e 物种常是较稳定的休息态，16e 配位不饱和物种常是易结合底物的活性中间体，循环可在两者间往返",
+      "C. 16e 物种一定比 18e 物种稳定",
+      "D. 氧化加成前后金属的总价电子数保持不变"
+    ],
+    "answer": "B",
+    "hint": "空配位点既是催化活性的来源，也是不稳定性的来源；再回忆氧化加成的电子账。",
+    "explanation": "18e 配合物闭壳层稳定，常是催化剂的“休息态”；16e 物种配位不饱和，有空位接受底物，常是活性中间体，但寿命较短。催化循环正是在 16e/18e 之间往返（甚至出现 14e、17e 或 20e 过渡态），所以 A、C 都不对。氧化加成通常使氧化态 $+2$、$d$ 电子数 $-2$，而两个新配体共补入 4e，总价电子数净增 2（如 16e 的 $d^8$ 变为 18e 的 $d^6$），故 D 错。18e 规则是有用的经验指南，而非普适定律。"
+  },
+  {
+    "id": "chemistry/catalysis/homogeneous-catalysis#4",
+    "node": "chemistry/catalysis/homogeneous-catalysis",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某不对称催化反应在 298 K 下得到 90% ee。若 $k_R/k_S=\\exp(\\Delta\\Delta G^\\ddagger/RT)$ 且 $\\mathrm{ee}=\\tanh[\\Delta\\Delta G^\\ddagger/(2RT)]$，求竞争过渡态的自由能差 $\\Delta\\Delta G^\\ddagger$（$R=8.314\\ \\mathrm{J\\,mol^{-1}\\,K^{-1}}$）。",
+    "options": [],
+    "answer": "$\\Delta\\Delta G^\\ddagger\\approx7.3\\ \\mathrm{kJ\\,mol^{-1}}$。",
+    "hint": "由 $\\mathrm{ee}=0.90$ 得 $\\operatorname{arctanh}(0.90)\\approx1.472$，再乘 $2RT$。",
+    "explanation": "由 $\\mathrm{ee}=\\tanh(x)$，$x=\\Delta\\Delta G^\\ddagger/(2RT)$，故 $\\Delta\\Delta G^\\ddagger=2RT\\operatorname{arctanh}(0.90)$。$\\operatorname{arctanh}(0.90)=\\tfrac12\\ln(1.90/0.10)=\\tfrac12\\ln19\\approx1.472$。代入 $2\\times8.314\\times298\\times1.472\\approx7.30\\times10^3\\ \\mathrm{J\\,mol^{-1}}\\approx7.3\\ \\mathrm{kJ\\,mol^{-1}}$。这说明高对映选择性需要 kJ·mol⁻¹ 量级的过渡态能量差；温度升高时 $RT$ 增大，若 $\\Delta\\Delta G^\\ddagger$ 不变则 ee 下降。"
+  },
+  {
+    "id": "chemistry/catalysis/homogeneous-catalysis#5",
+    "node": "chemistry/catalysis/homogeneous-catalysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对简化催化循环 $\\mathrm{Cat}+A\\rightleftharpoons\\mathrm{CatA}$（快速预平衡，平衡常数 $K$）与 $\\mathrm{CatA}\\xrightarrow{k}\\mathrm{Cat}+P$，用稳态/预平衡近似和总催化剂守恒推导总速率 $v$ 与 $\\mathrm{TOF}$ 对 $[A]$ 的依赖，并给出 $[A]\\ll K^{-1}$、$[A]\\gg K^{-1}$ 两个极限以及 $[A]=K^{-1}$ 时的 TOF。",
+    "options": [],
+    "answer": "$v=\\dfrac{kK[\\mathrm{Cat}]_T[A]}{1+K[A]}$，$\\mathrm{TOF}=\\dfrac{kK[A]}{1+K[A]}$；低 $[A]$ 时一级、$\\mathrm{TOF}\\approx kK[A]$，高 $[A]$ 时零级、$\\mathrm{TOF}\\to k$；$[A]=K^{-1}$ 时 $\\mathrm{TOF}=k/2$。",
+    "hint": "先写 $[\\mathrm{CatA}]=K[\\mathrm{Cat}][A]$，再用 $[\\mathrm{Cat}]_T=[\\mathrm{Cat}]+[\\mathrm{CatA}]$ 消去游离催化剂浓度。",
+    "explanation": "快速预平衡给出 $[\\mathrm{CatA}]=K[\\mathrm{Cat}][A]$。总催化剂守恒 $[\\mathrm{Cat}]_T=[\\mathrm{Cat}]+[\\mathrm{CatA}]=[\\mathrm{Cat}](1+K[A])$，故 $[\\mathrm{CatA}]=\\dfrac{K[\\mathrm{Cat}]_T[A]}{1+K[A]}$。产物生成速率为 $v=k[\\mathrm{CatA}]$，即 $v=\\dfrac{kK[\\mathrm{Cat}]_T[A]}{1+K[A]}$。转化频率 $\\mathrm{TOF}=v/[\\mathrm{Cat}]_T=\\dfrac{kK[A]}{1+K[A]}$。当 $[A]\\ll K^{-1}$ 时 $K[A]\\ll1$，$\\mathrm{TOF}\\approx kK[A]$，对底物一级；当 $[A]\\gg K^{-1}$ 时催化剂被底物饱和，$\\mathrm{TOF}\\to k$，对底物零级，说明总速率随 $[A]$ 饱和。$[A]=K^{-1}$ 时 $\\mathrm{TOF}=k/2$。该式形式上与酶的单底物 Michaelis–Menten 方程相同，$K^{-1}$ 的角色类似 $K_M$。"
+  },
+  {
+    "id": "chemistry/catalysis/heterogeneous-catalysis#1",
+    "node": "chemistry/catalysis/heterogeneous-catalysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一项是 Langmuir 单层吸附模型的基本假设？",
+    "options": [
+      "A. 表面位点等能且独立，只发生单层吸附，吸附质之间无相互作用",
+      "B. 吸附可以在表面形成任意多层（这是 BET 模型的出发点）",
+      "C. 不同位点的吸附热差别很大，需用 Temkin 模型处理",
+      "D. 吸附不可逆，且脱附速率恒为零"
+    ],
+    "answer": "A",
+    "hint": "Langmuir 假设每个位点非空即被一个分子占据；它的四种假设恰好对应 B、C、D 的反面。",
+    "explanation": "Langmuir 模型的四项基本假设是：所有吸附位点等价；每个位点最多吸附一个分子（单层）；吸附分子间无相互作用；吸附与脱附达到动态平衡。由 $k_a p(1-\\theta)=k_d\\theta$ 得 $K=k_a/k_d$ 与 $\\theta=\\dfrac{Kp}{1+Kp}$。B 描述的是 BET 多层吸附；C 是 Temkin/Freundlich 等考虑位点不均匀或吸附质相互作用的修正；D 否定了可逆平衡，均不符合 Langmuir 模型。"
+  },
+  {
+    "id": "chemistry/catalysis/heterogeneous-catalysis#2",
+    "node": "chemistry/catalysis/heterogeneous-catalysis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某气体在固体表面服从 Langmuir 单层吸附。在 $p=10\\ \\mathrm{kPa}$ 时平衡覆盖度 $\\theta=0.8$，求吸附平衡常数 $K$（写出单位）。",
+    "options": [],
+    "answer": "$K=0.40\\ \\mathrm{kPa^{-1}}$。",
+    "hint": "由 $\\theta=\\dfrac{Kp}{1+Kp}$ 反解：$K=\\dfrac{\\theta}{p(1-\\theta)}$。",
+    "explanation": "将 $\\theta=Kp/(1+Kp)$ 变形为 $Kp=\\theta/(1-\\theta)$，所以 $K=\\dfrac{\\theta}{p(1-\\theta)}=\\dfrac{0.8}{10\\ \\mathrm{kPa}\\times(1-0.8)}=0.40\\ \\mathrm{kPa^{-1}}$。检验：$K=0.4\\ \\mathrm{kPa^{-1}}$、$p=10\\ \\mathrm{kPa}$ 时 $Kp=4$，$\\theta=4/(1+4)=0.8$，与题意一致。注意 $K$ 的单位是压强单位的倒数。"
+  },
+  {
+    "id": "chemistry/catalysis/heterogeneous-catalysis#3",
+    "node": "chemistry/catalysis/heterogeneous-catalysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "双原子分子 $A_2(g)$ 在金属表面解离吸附为 $2A*$：$A_2(g)+2*\\rightleftharpoons2A*$。按 Langmuir 模型，$A$ 的覆盖度 $\\theta_A$ 与 $p_{A_2}$ 的关系是？",
+    "options": [
+      "A. $\\theta_A=\\dfrac{Kp_{A_2}}{1+Kp_{A_2}}$",
+      "B. $\\theta_A=\\dfrac{\\sqrt{Kp_{A_2}}}{1+\\sqrt{Kp_{A_2}}}$",
+      "C. $\\theta_A=\\dfrac{Kp_{A_2}}{1+2Kp_{A_2}}$",
+      "D. $\\theta_A=\\dfrac{(Kp_{A_2})^2}{1+(Kp_{A_2})^2}$"
+    ],
+    "answer": "B",
+    "hint": "平衡式中每次吸附涉及 2 个位点、生成 2 个吸附 A，所以 $Kp_{A_2}=\\theta_A^2/\\theta_*^2$。",
+    "explanation": "对 $A_2(g)+2*\\rightleftharpoons2A*$，平衡关系为 $K=\\dfrac{\\theta_A^2}{p_{A_2}\\theta_*^2}$，故 $\\theta_A/\\theta_*=\\sqrt{Kp_{A_2}}$。结合位点守恒 $\\theta_A+\\theta_*=1$，得 $\\theta_A=\\dfrac{\\sqrt{Kp_{A_2}}}{1+\\sqrt{Kp_{A_2}}}$。低压时 $\\theta_A\\approx\\sqrt{Kp_{A_2}}$，对 $p_{A_2}$ 为 1/2 级；高压时 $\\theta_A\\to1$，对 $p_{A_2}$ 为零级。A 式对应未解离的分子吸附；C、D 的指数或分母不满足解离吸附的位点守恒。"
+  },
+  {
+    "id": "chemistry/catalysis/heterogeneous-catalysis#4",
+    "node": "chemistry/catalysis/heterogeneous-catalysis",
+    "difficulty": 4,
+    "type": "short",
+    "question": "比较 Langmuir–Hinshelwood（LH）、Eley–Rideal（ER）和 Mars–van Krevelen（MVK）三种表面反应机理，各举一例，并说明可用哪些证据区分 MVK 与 LH 机理。",
+    "options": [],
+    "answer": "LH：两种反应物都吸附后相邻反应（如 Pt 上 $\\mathrm{CO^*+O^*}$）；ER：气相分子直接与吸附物种反应（如 $\\mathrm{CO(g)+OH^*}$）；MVK：晶格氧参与、催化剂被还原后再被 $\\mathrm{O_2}$ 氧化（如可还原氧化物上的 CO 氧化/选择性氧化）。MVK 的证据包括 $^{18}\\mathrm{O}$ 同位素标记进入产物、无气相 $\\mathrm{O_2}$ 时仍可消耗晶格氧、催化剂还原—再氧化循环及氧空位/TPR 响应、反应速率随晶格氧活度变化等。",
+    "hint": "从“反应物是否预先吸附”和“氧来自气相还是晶格”两个判据区分；MVK 的关键是催化剂本身被还原。",
+    "explanation": "LH 机理要求两个反应物都吸附在同一表面并扩散到相邻位点后反应，速率常写成 $k\\theta_A\\theta_B$；ER 机理是一个气相分子直接撞击已吸附物种，如 $\\mathrm{CO(g)+OH^*\\to CO_2+H^*}$；MVK 机理中表面晶格氧直接进入产物，催化剂被还原产生氧空位，随后气相 $\\mathrm{O_2}$ 把催化剂再氧化，常见于 CeO₂、V₂O₅ 等可还原氧化物上的选择氧化。区分 MVK 与 LH 可看：用 $^{18}\\mathrm{O_2}$ 标记时产物中的氧是否先来自晶格；切断气相 $\\mathrm{O_2}$ 后是否还能按化学计量消耗晶格氧生成产物；TPR/TPO、氧空位谱学及催化剂还原度与活性的关联；以及动力学对 $p_{\\mathrm{O_2}}$ 的依赖。实际体系可能多机理并存，需结合覆盖度、同位素和原位谱学综合判断。"
+  },
+  {
+    "id": "chemistry/catalysis/heterogeneous-catalysis#5",
+    "node": "chemistry/catalysis/heterogeneous-catalysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "A、B 在同一类表面位点上竞争吸附（Langmuir 模型）并发生表面反应 $A*+B*\\xrightarrow{k}P$。推导反应速率 $r$ 的表达式，并讨论：(i) A、B 均弱吸附；(ii) A 强吸附而 B 弱吸附时，各自的表观反应级数。",
+    "options": [],
+    "answer": "$r=k\\theta_A\\theta_B=\\dfrac{kK_AK_Bp_Ap_B}{(1+K_Ap_A+K_Bp_B)^2}$。弱吸附时 $r\\propto p_Ap_B$（各一级）；A 强吸附且 $K_Ap_A\\gg1+K_Bp_B$ 时 $r\\approx\\dfrac{kK_Bp_B}{K_Ap_A}$，对 A 为 $-1$ 级、对 B 为 $+1$ 级。",
+    "hint": "先由竞争吸附的位点守恒求得 $\\theta_*=[1+K_Ap_A+K_Bp_B]^{-1}$，再把 $\\theta_A=K_Ap_A\\theta_*$、$\\theta_B=K_Bp_B\\theta_*$ 代入 $r=k\\theta_A\\theta_B$。",
+    "explanation": "竞争吸附时每个位点有三种状态：空位、吸附 A、吸附 B，满足 $\\theta_*+\\theta_A+\\theta_B=1$，且 $\\theta_A=K_Ap_A\\theta_*$、$\\theta_B=K_Bp_B\\theta_*$。解得 $\\theta_*=[1+K_Ap_A+K_Bp_B]^{-1}$，因此 $\\theta_A=\\dfrac{K_Ap_A}{1+K_Ap_A+K_Bp_B}$，$\\theta_B=\\dfrac{K_Bp_B}{1+K_Ap_A+K_Bp_B}$。表面反应速率 $r=k\\theta_A\\theta_B=\\dfrac{kK_AK_Bp_Ap_B}{(1+K_Ap_A+K_Bp_B)^2}$。i) 若 $K_Ap_A\\ll1$、$K_Bp_B\\ll1$，分母趋于 1，$r\\approx kK_AK_Bp_Ap_B$，对 A、B 各为一级。ii) 若 A 强吸附，$K_Ap_A\\gg1+K_Bp_B$，分母约 $(K_Ap_A)^2$，$r\\approx kK_Bp_B/(K_Ap_A)$，对 A 为 $-1$ 级、对 B 为 $+1$ 级；强吸附的 A 占据大部分位点，把 B 挤出表面，因此 A 分压升高反而抑制速率。这说明强吸附物种可能导致负级数或自中毒，也体现了 Sabatier 原则“吸附要适中”。"
+  },
+  {
+    "id": "chemistry/catalysis/electrocatalysis#1",
+    "node": "chemistry/catalysis/electrocatalysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于电极反应的平衡电位 $E_{\\mathrm{eq}}$ 与过电位 $\\eta$，下列说法正确的是？",
+    "options": [
+      "A. 过电位是热力学量，不能通过催化剂改变",
+      "B. $E_{\\mathrm{eq}}$ 由热力学决定，$\\eta$ 反映动力学能垒，催化剂可以降低 $\\eta$",
+      "C. 催化剂能改变反应的 $E_{\\mathrm{eq}}$",
+      "D. $\\eta=E-E_{\\mathrm{eq}}$ 与电流密度无关"
+    ],
+    "answer": "B",
+    "hint": "平衡电位由 $\\Delta G$ 决定；过电位是实际电势相对平衡电位的偏离，用于驱动净电流。",
+    "explanation": "平衡电位 $E_{\\mathrm{eq}}$ 由反应的吉布斯能变（Nernst 方程）决定，催化剂不改变它。过电位 $\\eta=E-E_{\\mathrm{eq}}$ 是动力学量，反映电极过程需要克服的活化能垒；优良的电催化剂提供更有利的反应路径、降低过电位。过电位通常随电流密度增大而增大（Tafel 关系），因此 D 错。实际分解电压还包括欧姆降等损失，催化剂不能改变热力学平衡。"
+  },
+  {
+    "id": "chemistry/catalysis/electrocatalysis#2",
+    "node": "chemistry/catalysis/electrocatalysis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "298 K 时某电极反应的 Tafel 斜率为 $60\\ \\mathrm{mV\\,dec^{-1}}$，交换电流密度 $j_0=10^{-3}\\ \\mathrm{A\\,cm^{-2}}$。求电流密度达到 $10\\ \\mathrm{mA\\,cm^{-2}}$ 所需的过电位绝对值。若 Tafel 斜率改为 $120\\ \\mathrm{mV\\,dec^{-1}}$，其余不变，结果又是多少？",
+    "options": [],
+    "answer": "约 $60\\ \\mathrm{mV}$；若 $b=120\\ \\mathrm{mV\\,dec^{-1}}$，约 $120\\ \\mathrm{mV}$。",
+    "hint": "$10\\ \\mathrm{mA\\,cm^{-2}}=10^{-2}\\ \\mathrm{A\\,cm^{-2}}$，比 $j_0$ 大 10 倍，即 $\\log_{10}(j/j_0)=1$；用 $|\\eta|=b\\log_{10}(j/j_0)$。",
+    "explanation": "Tafel 形式为 $|\\eta|=b\\log_{10}(j/j_0)$。这里 $j=10\\ \\mathrm{mA\\,cm^{-2}}=10^{-2}\\ \\mathrm{A\\,cm^{-2}}$，$j_0=10^{-3}\\ \\mathrm{A\\,cm^{-2}}$，所以 $j/j_0=10$，$\\log_{10}10=1$。当 $b=60\\ \\mathrm{mV\\,dec^{-1}}$ 时 $|\\eta|=60\\times1=60\\ \\mathrm{mV}$；当 $b=120\\ \\mathrm{mV\\,dec^{-1}}$ 时 $|\\eta|=120\\ \\mathrm{mV}$。可见在相同 $j_0$ 下，Tafel 斜率越小，达到给定电流密度所需过电位越小，催化性能越好。"
+  },
+  {
+    "id": "chemistry/catalysis/electrocatalysis#3",
+    "node": "chemistry/catalysis/electrocatalysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "析氢反应（HER）的火山关系以氢吸附自由能 $\\Delta G_{\\mathrm{H*}}\\approx0$ 为顶点，原因是？",
+    "options": [
+      "A. $\\Delta G_{\\mathrm{H*}}\\approx0$ 意味着 H* 吸附过弱，Volmer 步难以进行；吸附越强总是越好",
+      "B. $\\Delta G_{\\mathrm{H*}}$ 太正（吸附太弱）时生成 H* 困难，太负（吸附太强）时 H* 难以复合或电化学脱附生成 H₂；接近零时两步较平衡，活性最高",
+      "C. $\\Delta G_{\\mathrm{H*}}$ 只与电解质的电导率有关，与表面成键无关",
+      "D. 火山顶点说明所有催化剂在 $\\Delta G_{\\mathrm{H*}}=0$ 时过电位都为零"
+    ],
+    "answer": "B",
+    "hint": "HER 至少包含 H* 的生成和 H₂ 的脱附/复合两步；吸附自由能同时影响这两步。",
+    "explanation": "HER 在酸性中可经 Volmer（$\\mathrm{H^++e^-+*\\to H^*}$）后接 Heyrovsky 或 Tafel 复合。$\\Delta G_{\\mathrm{H*}}$ 太正表示 H* 吸附太弱、生成 H* 困难；太负表示 H* 吸附太强、占据表面且 H₂ 的脱附/复合受阻。因此速率在中间吸附强度最大，呈火山形；$\\Delta G_{\\mathrm{H*}}\\approx0$ 是理想描述符，Pt 附近即如此。火山顶点只表示相对最优，不表示过电位为零或动力学无垒；实际活性还依赖活性面积、覆盖度和传质。"
+  },
+  {
+    "id": "chemistry/catalysis/electrocatalysis#4",
+    "node": "chemistry/catalysis/electrocatalysis",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "恒电流电解还原 CO₂ 时通过的总电量 $Q=2.00\\ \\mathrm{C}$，产物中 CO 对应的电量为 $Q_{\\mathrm{CO}}=0.80\\ \\mathrm{C}$；若其余电量全部用于生成 H₂，求 CO 与 H₂ 的法拉第效率及各自的物质的量（$F=96485\\ \\mathrm{C\\,mol^{-1}}$）。",
+    "options": [],
+    "answer": "$\\mathrm{FE_{CO}}=40\\%$、$\\mathrm{FE_{H_2}}=60\\%$；$n_{\\mathrm{CO}}\\approx4.15\\ \\mu\\mathrm{mol}$、$n_{\\mathrm{H_2}}\\approx6.22\\ \\mu\\mathrm{mol}$。",
+    "hint": "CO₂ 到 CO 为 2e⁻ 过程，$2\\mathrm{H^+}+2e^-\\to\\mathrm{H_2}$ 也是 2e⁻ 过程；$\\mathrm{FE}_i=Q_i/Q$，$n_i=Q_i/(z_iF)$。",
+    "explanation": "CO 的法拉第效率 $\\mathrm{FE_{CO}}=Q_{\\mathrm{CO}}/Q=0.80/2.00=40\\%$；其余 $1.20\\ \\mathrm{C}$ 用于 HER，故 $\\mathrm{FE_{H_2}}=60\\%$，两者之和为 100%。CO₂ 还原为 CO 需 2e⁻，$n_{\\mathrm{CO}}=0.80/(2\\times96485)=4.15\\times10^{-6}\\ \\mathrm{mol}=4.15\\ \\mu\\mathrm{mol}$。H₂ 的生成也是 2e⁻ 过程，$n_{\\mathrm{H_2}}=1.20/(2\\times96485)=6.22\\times10^{-6}\\ \\mathrm{mol}=6.22\\ \\mu\\mathrm{mol}$。实际电解应做碳/氢物料平衡和所有产物的定量，否则漏计产物会使 FE 之和虚高。"
+  },
+  {
+    "id": "chemistry/catalysis/electrocatalysis#5",
+    "node": "chemistry/catalysis/electrocatalysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从 Butler–Volmer 方程 $j=j_0\\left[\\exp\\!\\left(\\dfrac{\\alpha_a nF\\eta}{RT}\\right)-\\exp\\!\\left(-\\dfrac{\\alpha_c nF\\eta}{RT}\\right)\\right]$ 出发，推导高过电位下的 Tafel 关系，写出 Tafel 斜率 $b$ 的表达式（298 K 时用 mV/dec 表示）。并说明交换电流密度 $j_0$ 的含义，以及为什么不能仅凭一个 Tafel 斜率确定唯一机理。",
+    "options": [],
+    "answer": "高阳极过电位时 $j\\approx j_0\\exp(\\alpha_a nF\\eta/RT)$，故 $\\eta=\\dfrac{2.303RT}{\\alpha_a nF}\\log\\dfrac{j}{j_0}$，$b=\\dfrac{2.303RT}{\\alpha nF}\\approx\\dfrac{59}{\\alpha n}\\ \\mathrm{mV\\,dec^{-1}}$（298 K）；阴极过程符号相反，取 $|\\eta|$。$j_0$ 是平衡时正、逆方向交换的电流密度，反映本征活性。多步机理、覆盖度、快速预平衡或吸附能随覆盖度变化都会改变表观 $\\alpha$ 与 $b$，故单一斜率不能唯一确定机理。",
+    "hint": "高阳极过电位 $\\eta\\gg RT/F$ 时阴极指数项可忽略；取常用对数时乘 $\\ln10=2.303$。",
+    "explanation": "当 $\\eta$ 足够正（通常 $|\\eta|\\gtrsim50\\ \\mathrm{mV}$）时，阴极指数项 $\\exp(-\\alpha_c nF\\eta/RT)$ 可忽略，$j\\approx j_0\\exp(\\alpha_a nF\\eta/RT)$。两边取自然对数得 $\\ln(j/j_0)=\\alpha_a nF\\eta/(RT)$，换成常用对数 $\\log_{10}$ 得 $\\eta=\\dfrac{2.303RT}{\\alpha_a nF}\\log_{10}(j/j_0)$，所以阳极 Tafel 斜率 $b=2.303RT/(\\alpha_a nF)$。298 K 时 $2.303RT/F\\approx0.059\\ \\mathrm{V}=59\\ \\mathrm{mV}$，故 $b\\approx59/(\\alpha_a n)\\ \\mathrm{mV\\,dec^{-1}}$；若 $n=1$、$\\alpha=0.5$，$b\\approx118\\ \\mathrm{mV\\,dec^{-1}}$。阴极过程对应负过电位，使用绝对值 $|\\eta|=b\\log_{10}(j/j_0)$。$j_0$ 是平衡电势下正向与反向分电流相等的电流密度（总净电流为零），$j_0$ 越大代表本征电子转移越快。对多步反应，若存在快速预平衡、表面覆盖度变化或 Frumkin/Temkin 相互作用，Tafel 斜率会给出生化步骤的复合信息，但单一斜率可能由不同路径或覆盖度效应产生，必须结合反应级数、同位素效应、原位谱学与机理建模判断，不能只看斜率。"
+  },
+  {
+    "id": "chemistry/catalysis/photocatalysis#1",
+    "node": "chemistry/catalysis/photocatalysis",
+    "difficulty": 1,
+    "type": "calc",
+    "question": "锐钛矿 TiO₂ 的带隙约为 3.2 eV。求其吸收边波长；若要利用约 500 nm 的可见光，材料的带隙最大约为多少？",
+    "options": [],
+    "answer": "吸收边约 $388\\ \\mathrm{nm}$；500 nm 对应带隙上限约 $2.48\\ \\mathrm{eV}$。",
+    "hint": "用 $\\lambda(\\mathrm{nm})=1240/E(\\mathrm{eV})$，两边互相换算。",
+    "explanation": "由 $E=hc/\\lambda$，用常用单位有 $\\lambda(\\mathrm{nm})=1240/E(\\mathrm{eV})$。对 $E_g=3.2\\ \\mathrm{eV}$，$\\lambda_{\\rm edge}=1240/3.2=387.5\\ \\mathrm{nm}\\approx388\\ \\mathrm{nm}$，落在紫外区，所以锐钛矿 TiO₂ 主要吸收紫外光。要吸收 500 nm 的光子，需 $E_g\\le1240/500=2.48\\ \\mathrm{eV}$。但带隙变窄只是增大了吸收范围，材料还必须满足目标氧化还原反应的带边位置要求，且窄带隙可能增加复合或引发光腐蚀。"
+  },
+  {
+    "id": "chemistry/catalysis/photocatalysis#2",
+    "node": "chemistry/catalysis/photocatalysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 pH=0、相对于标准氢电极（SHE）的标度下，光催化全分解水（$\\mathrm{H_2O\\to H_2+\\frac12O_2}$）对半导体带边的基本热力学要求是？",
+    "options": [
+      "A. 导带底电位比 $0\\ \\mathrm{V}$ 更负，且价带顶电位比 $1.23\\ \\mathrm{V}$ 更正",
+      "B. 导带底电位比 $0\\ \\mathrm{V}$ 更正，且价带顶电位比 $1.23\\ \\mathrm{V}$ 更负",
+      "C. 只要带隙 $E_g>1.23\\ \\mathrm{eV}$ 就一定能全分解水",
+      "D. 导带底和价带顶都必须高于 $1.23\\ \\mathrm{V}$"
+    ],
+    "answer": "A",
+    "hint": "光生电子在导带、空穴在价带；还原 H⁺ 需要电子能量足够高（电位足够负），氧化水需要空穴电位足够正。",
+    "explanation": "pH=0 时，$2\\mathrm{H^+}+2e^-\\to\\mathrm{H_2}$ 的平衡电位为 $0\\ \\mathrm{V}$ vs SHE，水氧化为 O₂ 的平衡电位为 $1.23\\ \\mathrm{V}$ vs SHE。光生电子从导带底出发，要有足够负的电位还原质子，故 $E_{\\rm CB}<0\\ \\mathrm{V}$；光生空穴从价带顶出发，要有足够正的电位氧化水，故 $E_{\\rm VB}>1.23\\ \\mathrm{V}$。这要求 $E_g=E_{\\rm VB}-E_{\\rm CB}>1.23\\ \\mathrm{eV}$，但 C 错在只看带隙大小、不考虑带边绝对位置和过电位；B、D 把能带位置说反或都设成高电位，无法同时驱动还原和氧化。实际还需考虑 HER/OER 过电位和界面损失。"
+  },
+  {
+    "id": "chemistry/catalysis/photocatalysis#3",
+    "node": "chemistry/catalysis/photocatalysis",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "说明 II 型异质结的电荷转移方向及其优缺点；Z 型（直接 Z-scheme）异质结如何克服 II 型的不足？",
+    "options": [],
+    "answer": "II 型中电子从导带底（CBM）较高的半导体转移到 CBM 较低的半导体，空穴从价带顶（VBM）较低的转移到 VBM 较高的半导体，实现空间分离；但转移后电子还原能力、空穴氧化能力都被削弱。Z 型让较弱的一对电子—空穴在界面复合（常经氧化还原介质/导体），保留强还原电子与强氧化空穴，兼顾分离与强氧化还原能力。",
+    "hint": "画两半导体的交错能带；比较转移前后电子、空穴所处能级，再看 Z 型“保留哪一对、复合哪一对”。",
+    "explanation": "II 型（staggered）异质结中，两半导体的 CBM 和 VBM 分别错开：电子从 CBM 较高的 A 转移到 CBM 较低的 B，空穴从 VBM 较低的 B（或相应侧）转移到 VBM 较高的 A，从而使电子和空穴分别富集在不同的半导体上，抑制复合。缺点是载流子转移到较低能量的能级后，电子的还原电位变正（还原能力减弱）、空穴的氧化电位变负（氧化能力减弱）。Z 型体系模拟光合作用，让两个光系统各自产生电子—空穴对，通过界面/氧化还原介质使较弱的一对（如 A 的导带电子与 B 的价带空穴）复合，保留 B 的强还原电子和 A 的强氧化空穴；因此在保持较宽光吸收的同时兼顾电荷分离与强氧化还原能力。其实现依赖紧密界面接触和电荷转移介质的能级匹配，实际效率还受复合损失影响。"
+  },
+  {
+    "id": "chemistry/catalysis/photocatalysis#4",
+    "node": "chemistry/catalysis/photocatalysis",
+    "difficulty": 4,
+    "type": "short",
+    "question": "某实验用亚甲基蓝（MB）降解评估光催化剂，30 min 内褪色 95%。要证明发生了真正的光催化矿化，至少还需哪些对照或补充表征？请说明理由。",
+    "options": [],
+    "answer": "至少包括：暗吸附对照（达到吸附平衡后取样）、无光/无催化剂空白、实际光反应与空白对照；用 TOC（或 COD）及离子色谱/GC-MS 验证 MB 是否矿化为 CO₂、H₂O 和无机离子，而不只是发色团被破坏；报告光源、滤光条件、光强、催化剂用量与循环稳定性/反应后表征。",
+    "hint": "脱色可能来自吸附或发色团断裂；“矿化”的判据是碳转化为 CO₂ 和无机离子，需要总有机碳或产物分析。",
+    "explanation": "95% 褪色只能说明 MB 的共轭发色体系被破坏或分子从溶液转移到催化剂表面，不能证明矿化。必须设置暗吸附对照（把催化剂与 MB 避光搅拌至吸附平衡，再开灯并扣除吸附量）、无光空白（排除热催化/暗反应）、无催化剂空白（排除 MB 自光解）以及必要的滤光对照（明确是紫外还是可见光驱动）。分析上应测总有机碳（TOC）的下降，或用电导/离子色谱测无机离子、用 GC-MS/LC-MS 鉴定中间体；若 TOC 基本不变，说明只是脱色或部分氧化。还应报告光源与光强、催化剂浓度、溶液 pH、温度、吸附平衡时间，并做循环实验和反应后 XRD/XPS/TEM/ICP 等以评估稳定性与金属溶出。"
+  },
+  {
+    "id": "chemistry/catalysis/photocatalysis#5",
+    "node": "chemistry/catalysis/photocatalysis",
+    "difficulty": 5,
+    "type": "short",
+    "question": "某半导体的带隙为 $E_g=1.8\\ \\mathrm{eV}$。它是否可能高效光催化全分解水？请从带边位置、过电位、复合与稳定性几方面说明理由。",
+    "options": [],
+    "answer": "不能仅凭 $1.8\\ \\mathrm{eV}>1.23\\ \\mathrm{eV}$ 断定可以。还必须有 $E_{\\rm CB}<0\\ \\mathrm{V}$ 且 $E_{\\rm VB}>1.23\\ \\mathrm{V}$（pH=0, vs SHE）；即使同时满足，$1.8-1.23=0.57\\ \\mathrm{eV}$ 的余量要同时承担 HER/OER 过电位和界面损失，往往不足。窄带隙还可能带来严重复合、光腐蚀和稳定性差；需要实际测带边并验证稳态产氢/产氧及稳定性。",
+    "hint": "热力学带隙条件只是必要非充分条件；把能带位置、反应过电位和载流子损失都算进去，0.57 eV 的余量意味着什么？",
+    "explanation": "全分解水需要导带底足够负以还原质子、价带顶足够正以氧化水；$1.8\\ \\mathrm{eV}$ 的带隙在数值上大于 $1.23\\ \\mathrm{eV}$，但只有当 $E_{\\rm CB}<0\\ \\mathrm{V}$、$E_{\\rm VB}>1.23\\ \\mathrm{V}$（pH=0, vs SHE）同时成立时热力学才可能。即使满足，可用于驱动反应的自由能余量只有约 $0.57\\ \\mathrm{eV}$，而 OER 多步四电子过程通常需要数百 mV 过电位，HER 和界面复合也会消耗驱动力，因此高效全分解水的可能性很低。窄带隙还常伴随较轻的有效质量/较小的带边态密度、更多缺陷复合、较差的抗光腐蚀能力，可能在水氧化前自身被氧化。要下结论必须测定平带电位/带边位置、在无牺牲剂条件下同时定量 H₂ 与 O₂（2:1 化学计量）、做同位素与空白对照，并考察长时间稳定性。"
+  },
+  {
+    "id": "chemistry/catalysis/enzyme-catalysis#1",
+    "node": "chemistry/catalysis/enzyme-catalysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于酶的催化作用，下列说法正确的是？",
+    "options": [
+      "A. 酶能提高反应的平衡常数",
+      "B. 酶能降低反应的标准吉布斯自由能变 $\\Delta G^\\circ$",
+      "C. 酶降低活化能，使正、逆反应同等加速，但不改变平衡位置",
+      "D. 酶只加速正反应，不加速逆反应"
+    ],
+    "answer": "C",
+    "hint": "催化剂不改变始末态热力学；酶通过稳定过渡态降低活化能，正逆路径都要经过同一个过渡态。",
+    "explanation": "酶与一般催化剂一样，只能降低反应到达过渡态的活化能，从而同时加速正、逆反应；它不改变反应的 $\\Delta G^\\circ$、平衡常数或平衡位置，故 A、B 错。D 也错：若酶只加速正反应，就会把平衡不断推向产物，违背微观可逆性与热力学。对于热力学不利的反应，生物体通常通过偶联 ATP 水解等放能过程来驱动，而不是靠酶改变平衡。"
+  },
+  {
+    "id": "chemistry/catalysis/enzyme-catalysis#2",
+    "node": "chemistry/catalysis/enzyme-catalysis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某单底物酶促反应 $K_m=2.0\\ \\mathrm{mmol\\,L^{-1}}$，$V_{\\max}=12\\ \\mu\\mathrm{mol\\,min^{-1}\\,mg^{-1}}$。求底物浓度 $[S]=6.0\\ \\mathrm{mmol\\,L^{-1}}$ 时的初速率 $v$。",
+    "options": [],
+    "answer": "$v=9.0\\ \\mu\\mathrm{mol\\,min^{-1}\\,mg^{-1}}$。",
+    "hint": "直接代入米氏方程 $v=V_{\\max}[S]/(K_m+[S])$；注意 $K_m$ 与 $[S]$ 单位相同。",
+    "explanation": "$v=\\dfrac{V_{\\max}[S]}{K_m+[S]}=\\dfrac{12\\times6.0}{2.0+6.0}=12\\times\\dfrac{6}{8}=9.0\\ \\mu\\mathrm{mol\\,min^{-1}\\,mg^{-1}}$。此时 $[S]=3K_m$，初速率为 $V_{\\max}$ 的 75%，尚未饱和；当 $[S]\\gg K_m$ 时 $v$ 才趋近 $V_{\\max}=12\\ \\mu\\mathrm{mol\\,min^{-1}\\,mg^{-1}}$。"
+  },
+  {
+    "id": "chemistry/catalysis/enzyme-catalysis#3",
+    "node": "chemistry/catalysis/enzyme-catalysis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "按本节点定义，竞争性抑制剂存在时，酶的表现动力学参数如何变化？",
+    "options": [
+      "A. 表观 $V_{\\max}$ 不变，表观 $K_m$ 增大为 $K_m^{\\rm app}=K_m(1+[I]/K_i)$；双倒数直线纵截距不变、斜率增大",
+      "B. $V_{\\max}$ 降低，$K_m$ 不变；纵截距增大、斜率增大",
+      "C. $V_{\\max}$ 和 $K_m$ 以相同比例降低；双倒数斜率不变",
+      "D. $V_{\\max}$ 增大，$K_m$ 减小；抑制剂使反应加速"
+    ],
+    "answer": "A",
+    "hint": "竞争性抑制剂只与游离酶 E 的活性中心结合，提高底物浓度可以把抑制剂竞争掉。",
+    "explanation": "竞争性抑制剂 I 与底物竞争同一活性位点，只结合游离酶 E，不结合 ES。总游离酶减少使表观结合变弱，$K_m^{\\rm app}=K_m(1+[I]/K_i)$ 增大；但无限提高底物浓度仍可把 ES 推到饱和，因此 $V_{\\max}$ 不变。Lineweaver–Burk 双倒数图 $1/v=(K_m^{\\rm app}/V_{\\max})(1/[S])+1/V_{\\max}$ 中纵截距 $1/V_{\\max}$ 不变、斜率 $K_m^{\\rm app}/V_{\\max}$ 增大，两条直线交于纵轴。B 是纯非竞争型；C 是反竞争型；D 与实际抑制相反。"
+  },
+  {
+    "id": "chemistry/catalysis/enzyme-catalysis#4",
+    "node": "chemistry/catalysis/enzyme-catalysis",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么过渡态类似物通常是强酶抑制剂？请从酶与基态、过渡态的相对结合自由能以及 $\\Delta G^\\ddagger$ 的解释。",
+    "options": [],
+    "answer": "酶催化的本质是相对基态更强地稳定过渡态（Pauling 原理）；过渡态类似物几何/电荷接近过渡态，能与酶形成强互补结合，占据活性中心且自身不易反应，因而 $K_i$ 很小，是强竞争性抑制剂，也是药物设计的模板。",
+    "hint": "催化加速取决于 $\\Delta G^\\ddagger=\\Delta G_{\\text{结合,过渡态}}-\\Delta G_{\\text{结合,基态}}$ 的相对大小，而不是单纯“结合越紧越好”。",
+    "explanation": "酶把反应物组织在活性中心，其降低活化能的核心是相对于基态更强烈地稳定过渡态；换言之，酶与过渡态的结合自由能比与基态底物的结合更负，使过渡态自由能相对降低，从而减小 $\\Delta G^\\ddagger$、提高 $k_{\\rm cat}$。过渡态类似物在结构、电荷分布和溶剂化上与过渡态相似，能“欺骗”酶产生很强的非共价结合；但它没有反应所需的键，不能被酶转化为产物，长期占据活性中心，因此是强抑制剂。若只是把基态结合得很紧而不同时稳定过渡态，反而会增加 $\\Delta G^\\ddagger$，这就是为什么并非任意底物类似物都是好抑制剂。"
+  },
+  {
+    "id": "chemistry/catalysis/enzyme-catalysis#5",
+    "node": "chemistry/catalysis/enzyme-catalysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从机理 $E+S\\underset{k_{-1}}{\\overset{k_1}{\\rightleftharpoons}}ES\\xrightarrow{k_2}E+P$ 出发，在稳态近似和初速率条件下推导米氏方程 $v=V_{\\max}[S]/(K_m+[S])$，写出 $V_{\\max}$、$K_m$ 的表达式，并说明 $K_m$ 近似等于解离常数 $K_d$ 的条件。",
+    "options": [],
+    "answer": "$v=\\dfrac{k_2[E]_T[S]}{(k_{-1}+k_2)/k_1+[S]}$，故 $V_{\\max}=k_2[E]_T$、$K_m=\\dfrac{k_{-1}+k_2}{k_1}$；仅当 $k_2\\ll k_{-1}$ 时 $K_m\\approx K_d=k_{-1}/k_1$。",
+    "hint": "稳态：$\\mathrm d[ES]/\\mathrm dt=k_1[E][S]-(k_{-1}+k_2)[ES]\\approx0$；再用 $[E]_T=[E]+[ES]$ 与 $v=k_2[ES]$。",
+    "explanation": "稳态近似给出 $\\mathrm d[ES]/\\mathrm dt=k_1[E][S]-k_{-1}[ES]-k_2[ES]\\approx0$，所以 $[ES]=\\dfrac{k_1[E][S]}{k_{-1}+k_2}=\\dfrac{[E][S]}{K_m}$，其中 $K_m=\\dfrac{k_{-1}+k_2}{k_1}$。酶守恒 $[E]_T=[E]+[ES]$，代入得 $[ES]=\\dfrac{[E]_T[S]}{K_m+[S]}$。初速率 $v=k_2[ES]$，于是 $v=\\dfrac{k_2[E]_T[S]}{K_m+[S]}$，即 $v=\\dfrac{V_{\\max}[S]}{K_m+[S]}$，$V_{\\max}=k_2[E]_T$。$K_m$ 是半饱和浓度（单位同 $[S]$）；$K_d=k_{-1}/k_1$ 是纯结合解离常数。由 $K_m=(k_{-1}+k_2)/k_1$ 可见，只有 $k_2\\ll k_{-1}$（催化步远慢于解离）时 $K_m\\approx K_d$；一般情况下 $K_m$ 混合了结合与催化，不能无条件当作亲和力指标。该推导还假设 $[S]\\gg[E]_T$、产物浓度低可忽略逆反应、酶未失活。"
+  },
+  {
+    "id": "chemistry/catalysis/catalyst-characterization#1",
+    "node": "chemistry/catalysis/catalyst-characterization",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "要定量测定负载型催化剂中金属的体相负载量（需将样品完全消解），首选下列哪一种方法？",
+    "options": [
+      "A. XPS",
+      "B. XRD",
+      "C. ICP-OES/MS",
+      "D. N₂ 物理吸附（BET）"
+    ],
+    "answer": "C",
+    "hint": "A 探测表面几纳米；B 反映晶相/结晶畴；D 测比表面积与孔结构；只有一种方法先消解样品再测溶液中元素浓度。",
+    "explanation": "ICP-OES/MS 先将固体样品完全消解成溶液，再通过等离子体激发测量元素特征发射/质谱，能定量体相金属负载量，是负载型催化剂体相元素分析的常用手段。XPS 只测表面约 2～10 nm 的元素组成与价态，表面富集或污染会使其不同于体相；XRD 用于晶相、晶格参数和晶粒尺寸，对无定形或高分散物种不敏感；BET 由 N₂ 物理吸附测比表面积/孔结构，不提供金属含量。若需表面与体相的差异，应联合 XPS、EDS 与 ICP/XRF 等方法。"
+  },
+  {
+    "id": "chemistry/catalysis/catalyst-characterization#2",
+    "node": "chemistry/catalysis/catalyst-characterization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 XRD 谱峰展宽与 Scherrer 公式 $D=K\\lambda/(\\beta\\cos\\theta)$，下列说法正确的是？",
+    "options": [
+      "A. 实测峰越宽就必然说明晶粒越小；无需考虑仪器展宽或微应变",
+      "B. $D$ 给出的是相干散射畴尺寸，$\\beta$ 必须扣除仪器展宽；微应变也会造成展宽，且 $D$ 不一定等于颗粒粒径",
+      "C. Scherrer 公式不适用于任何纳米材料，只能用于单晶",
+      "D. XRD 可以定量检测低至 0.1 wt% 的单原子 Pt"
+    ],
+    "answer": "B",
+    "hint": "峰形展宽来自尺寸效应与微应变；仪器本身也有展宽；Scherrer 的 $D$ 是相干散射畴，而非必然的颗粒尺寸。",
+    "explanation": "Scherrer 公式中 $\\beta$ 是样品自身引起的积分/半高展宽，需从实测宽度中扣除仪器展宽（常近似 $\\beta^2=\\beta_{\\rm obs}^2-\\beta_{\\rm inst}^2$ 或按峰形拟合校正）。峰展宽同时来自小晶粒（尺寸效应）和晶格微应变，二者需用 Williamson–Hall 等方法区分；$D$ 是相干散射畴尺寸，不一定等于 TEM 看到的颗粒粒径。高度无序/非晶材料、小于约 1～2 nm 的晶畴会使峰过宽，Scherrer 不再适用；XRD 对负载量很低（约 1～5 wt% 以下）或单原子分散的金属也常检测不到，D 错。因此“XRD 看不到金属峰”不能说明金属不存在。"
+  },
+  {
+    "id": "chemistry/catalysis/catalyst-characterization#3",
+    "node": "chemistry/catalysis/catalyst-characterization",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某 Pt/Al₂O₃ 催化剂含 Pt 1 wt%（即每 1 g 催化剂含 0.010 g Pt）。测得 H₂ 化学吸附量为 $2.5\\times10^{-5}\\ \\mathrm{mol\\,g^{-1}}$。假设 H₂ 解离吸附且每个表面 Pt 原子吸附 1 个 H 原子，求 Pt 的分散度及每克催化剂表面的 Pt 原子数（$M_{\\mathrm{Pt}}=195.08\\ \\mathrm{g\\,mol^{-1}}$，$N_A=6.022\\times10^{23}\\ \\mathrm{mol^{-1}}$）。",
+    "options": [],
+    "answer": "$D\\approx97.5\\%$；表面 Pt 原子数约 $3.01\\times10^{19}$ 个/（g 催化剂）。",
+    "hint": "1 mol H₂ 解离给出 2 mol H 原子，对应 2 mol 表面 Pt；先算每克催化剂表面 Pt 的物质的量，再除以总 Pt 的物质的量。",
+    "explanation": "H₂ 解离吸附时 1 个 H₂ 分子占据 2 个表面 Pt 位点并生成 2 个 Pt—H；按“每个表面 Pt 吸附 1 个 H”的假设，表面 Pt 的物质的量为 $n_{\\rm surf}=2\\times2.5\\times10^{-5}=5.0\\times10^{-5}\\ \\mathrm{mol\\,g^{-1}}$。总 Pt 的物质的量为 $n_{\\rm total}=0.010\\ \\mathrm{g}/195.08\\ \\mathrm{g\\,mol^{-1}}=5.126\\times10^{-5}\\ \\mathrm{mol\\,g^{-1}}$。故分散度 $D=n_{\\rm surf}/n_{\\rm total}=5.0\\times10^{-5}/5.126\\times10^{-5}\\approx0.975=97.5\\%$。表面 Pt 原子数为 $n_{\\rm surf}N_A=5.0\\times10^{-5}\\times6.022\\times10^{23}\\approx3.01\\times10^{19}$ 个/（g 催化剂）。若化学吸附计量比或解离假设不同，结果会系统偏移，报告时必须注明。"
+  },
+  {
+    "id": "chemistry/catalysis/catalyst-characterization#4",
+    "node": "chemistry/catalysis/catalyst-characterization",
+    "difficulty": 4,
+    "type": "short",
+    "question": "某负载型金属催化剂反应后失活。请设计一套表征与再生实验，区分失活是由金属颗粒烧结还是积碳/结焦造成。",
+    "options": [],
+    "answer": "反应前后做 TEM/STEM 粒径统计、XRD（Scherrer 晶畴尺寸）、H₂/CO 化学吸附测分散度或金属表面积，比较颗粒/分散度变化；用 TPO、TPD、Raman、CHN/元素分析或 TGA 定量积碳；在含 O₂ 气流中烧碳再生后复测活性。若烧碳后活性基本恢复且颗粒未明显长大，主要是积碳；若颗粒明显长大/分散度下降且再生后活性不能恢复，则是烧结。同时结合 BET 孔结构、XPS 价态和反应后 ICP 溶出排查其他失活机制。",
+    "hint": "关键判据是“可逆性”：积碳可通过氧化/再生去除，若活性恢复而颗粒未长大则支持积碳；烧结导致颗粒长大和不可逆的分散度下降。",
+    "explanation": "区分积碳与烧结需同时获得“活性变化—结构变化—再生可逆性”三方面证据。反应前后用 HRTEM/HAADF-STEM 统计足够多颗粒的粒径分布，XRD 用 Scherrer 公式看晶畴尺寸，化学吸附（H₂/CO）测分散度/金属表面积；若颗粒长大、分散度下降，提示烧结。TPO、Raman（D/G 带）、TGA、CHN、TPD 或元素分析可检测积碳的性质与量。再生实验：在控制温度下通 O₂（或 H₂/水蒸气）烧碳，冷却后复测活性与结构；若活性恢复且粒径基本不变，说明失活主要源于积碳；若即使除碳后活性仍低、颗粒仍大，则烧结（或相变、毒化）是主因。还需用新鲜催化剂和未反应样品做对照、重复测量，并检查载体坍塌、金属溶出、中毒（XPS/S）等竞争机制。"
+  },
+  {
+    "id": "chemistry/catalysis/catalyst-characterization#5",
+    "node": "chemistry/catalysis/catalyst-characterization",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么仅凭 BET 比表面积或仅凭一组 ex situ（离线）表征不能确定催化剂的活性位？说明 in situ 与 operando 表征的区别，并列出至少三项提高“结构—活性关联”可靠性的措施。",
+    "options": [],
+    "answer": "BET 只测可及的几何/物理吸附面积，不区分位点类型、计数或本征 TOF；离线表征可能反映已冷却/钝化/重构的表面，而非反应态。in situ 是在受控气氛/温度下测谱，但不一定有实际反应物和稳态活性；operando 是在真实工作条件（反应物流、温度、压力）下同时测谱与反应活性。措施：至少 3 个结构参数不同的样品做构效关联；测本征动力学（低转化、排除传质/热效应）；多技术交叉验证（XRD/STEM/XPS/化学吸附/谱学）；重复测定与反应后表征；控制或报告 beam damage、样品代表性与预处理。",
+    "hint": "从“测的是什么”“何时测”“测了多少样品”“是否同时测活性”四个角度组织答案；operando 的关键是同时满足工作条件和活性测量。",
+    "explanation": "BET 的 N₂ 物理吸附信号与所有可及表面相关，不区分金属、载体、氧化物界面或氧空位，也不给出位点数目；高比表面积样品可能因孔道阻塞、活性位被包埋或吸附过强而活性低。离线（ex situ）表征通常在反应后冷却、暴露空气甚至钝化后采集，表面可能发生重构、氧化或吸附物种脱附，不能代表工作态。in situ 指在受控温度、气氛（及压力）下原位测量，但未必通入真实反应物或达到稳态，因此不一定同时测活性；operando 则在真实反应稳态下同步采集谱学信号和产物（如原位 XRD/XAS/DRIFTS 联用在线 GC/MS），更能把所测结构与活性对应起来。提高可靠性的措施包括：合成至少 3 个系统改变结构参数（粒径、负载量、掺杂）的样品并用多变量分析；在低转化率、无内/外扩散限制下测本征 TOF，用 Mears/Weisz–Prater 判据或改变空速/粒径验证；用 BET/化学吸附/STEM/XPS/XAS 等多技术交叉验证活性位计数和价态；对谱学条件做空白对照、评估电子束/激光/X 射线损伤；重复测量并报告误差，结合反应后表征和稳定性循环。"
+  }
+]

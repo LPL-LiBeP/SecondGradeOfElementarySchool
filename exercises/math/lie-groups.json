@@ -1,0 +1,367 @@
+[
+  {
+    "id": "math/lie-groups/lie-groups#1",
+    "node": "math/lie-groups/lie-groups",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列集合中，按通常的群运算与子空间拓扑，哪一个是李群？",
+    "options": [
+      "A. $\\mathbb{Q}$，加法",
+      "B. $S^1=\\{z\\in\\mathbb{C}:|z|=1\\}$，复数乘法",
+      "C. $\\mathrm{SL}_2(\\mathbb{Q})$，矩阵乘法",
+      "D. $\\{(x,y)\\in\\mathbb{Q}^2:x^2+y^2=1\\}$，乘法"
+    ],
+    "answer": "B",
+    "hint": "李群必须首先是光滑流形；注意有理数在 $\\mathbb{R}$ 中的子空间拓扑并不离散。",
+    "explanation": "$S^1$ 是紧致连通的一维李群：用角参数 $\\theta\\mapsto e^{i\\theta}$ 可见乘法与取逆都光滑。$\\mathbb{Q}$ 作为 $\\mathbb{R}$ 的子空间不是离散空间，也没有孤立点，不是局部欧氏的，因而不是任何维数的拓扑流形（离散的零维李群必须是离散拓扑）。$\\mathrm{SL}_2(\\mathbb{Q})$ 和单位圆上的有理点都是可数集，且单位元附近不是离散的，同样不能成为光滑流形。故只有 B 正确。"
+  },
+  {
+    "id": "math/lie-groups/lie-groups#2",
+    "node": "math/lie-groups/lie-groups",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "设 $G=\\left\\{\\begin{pmatrix}a&b\\\\0&1\\end{pmatrix}:a>0,\\ b\\in\\mathbb{R}\\right\\}$，子空间拓扑来自 $M_2(\\mathbb{R})$，群运算为矩阵乘法（即 $x\\mapsto ax+b$ 的仿射变换群）。求李代数 $\\mathfrak{g}=T_IG$；取 $E=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$、$F=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，计算 $[E,F]$。",
+    "options": [],
+    "answer": "$\\mathfrak{g}=\\operatorname{span}\\{E,F\\}$，且 $[E,F]=F$。",
+    "hint": "考察过恒等矩阵的曲线 $I+tA$，检查它在 $G$ 中的条件；矩阵李群的括号是交换子 $[A,B]=AB-BA$。",
+    "explanation": "过 $I$ 的曲线 $\\gamma(t)=\\begin{pmatrix}1+t\\alpha&t\\beta\\\\0&1\\end{pmatrix}$ 对小 $t$ 属于 $G$，且 $\\gamma'(0)=\\alpha E+\\beta F$；反之 $\\exp(t(\\alpha E+\\beta F))=\\begin{pmatrix}e^{\\alpha t}&(\\beta/\\alpha)(e^{\\alpha t}-1)\\\\0&1\\end{pmatrix}$（$\\alpha\\neq0$；$\\alpha=0$ 时为 $\\begin{pmatrix}1&\\beta t\\\\0&1\\end{pmatrix}$）属于 $G$。故 $\\mathfrak{g}=\\operatorname{span}\\{E,F\\}$，维数 2。直接相乘得 $EF=F$、$FE=0$，所以 $[E,F]=F$。"
+  },
+  {
+    "id": "math/lie-groups/lie-groups#3",
+    "node": "math/lie-groups/lie-groups",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "说明为什么 $O(n)$ 与 $SO(n)$ 有相同的李代数却不同构（$n\\ge2$）；再举一个李代数同构但李群不同构的例子，并指出李代数还遗漏了哪些整体信息。",
+    "options": [],
+    "answer": "二者李代数都是 $T_IO(n)=\\{X\\in M_n(\\mathbb{R}):X^T+X=0\\}$，维数 $\\frac{n(n-1)}2$；但 $O(n)$ 有两个连通分支，$SO(n)$ 只有单位分支。另一个例子是 $SU(2)$ 与 $SO(3)$。李代数只看见单位元附近，丢失连通分支、基本群与中心等信息。",
+    "hint": "李代数只依赖单位元处的切空间；判断 $O(n)$ 的连通分支可看行列式；$SU(2)\\to SO(3)$ 是二重覆盖。",
+    "explanation": "令 $\\gamma(t)$ 为 $O(n)$ 中过 $I$ 的曲线，微分 $\\gamma^T\\gamma=I$ 得 $X^T+X=0$；反之 $\\exp(tX)$ 对反对称 $X$ 始终正交且行列式为 $1$（$\\det e^{tX}=e^{t\\operatorname{tr}X}=1$，因为反对称矩阵迹为 $0$），所以两群的李代数都是反对称矩阵空间，维数 $n(n-1)/2$。$O(n)$ 中 $\\det=-1$ 的元素与 $SO(n)$ 是不同的连通分支，故 $O(n)$（例如 $n=2$ 时的两个圆周）不连通，与连通的 $SO(n)$ 不同构（按李群同构理解：李群同构保持连通分支数，而 $n\\ge2$ 时 $O(n)$ 不连通、$SO(n)$ 连通）。第二个例子：$\\mathfrak{su}(2)\\cong\\mathfrak{so}(3)$（实李代数同构），但 $SU(2)$ 单连通、中心为 $\\{\\pm I\\}$，$SO(3)\\cong SU(2)/\\{\\pm I\\}$ 的基本群为 $\\mathbb{Z}/2$、中心平凡，二者不同构。因此李代数只决定单连通李群（Lie 第三定理的连通情形），一般会丢失连通分支、基本群与中心等整体数据。"
+  },
+  {
+    "id": "math/lie-groups/lie-groups#4",
+    "node": "math/lie-groups/lie-groups",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $G$ 是李群，$H\\subseteq G$ 是闭子群。定义 $\\mathfrak h=\\{X\\in\\mathfrak g:\\exp(tX)\\in H\\ \\forall t\\in\\mathbb R\\}$。利用闭子群定理证明 $\\mathfrak h$ 是 $\\mathfrak g$ 的李子代数，并且 $\\mathfrak h$ 等于 $H$ 的李代数。",
+    "options": [],
+    "answer": "由闭子群定理，$H$ 是嵌入李子群。于是 $\\mathfrak h=\\operatorname{Lie}(H)=T_IH$，特别是 $\\mathfrak g$ 的李子代数。",
+    "hint": "闭子群定理给出 $H$ 的流形结构；对 $X\\in T_IH$，$\\exp_H(tX)=\\exp_G(tX)$；反过来，若 $\\exp(tX)$ 恒落在 $H$ 中，这条曲线在 $t=0$ 的速度就是 $X$。",
+    "explanation": "因为 $H$ 是 $G$ 的闭子群，Cartan 闭子群定理说明 $H$ 可以赋予光滑流形结构，使其成为 $G$ 的嵌入李子群，且包含映射 $i:H\\hookrightarrow G$ 的微分在单位元处为 $\\mathfrak h_H\\to\\mathfrak g$ 的单射。对 $X\\in\\mathfrak h_H$，单参数子群 $\\exp_H(tX)$ 是 $H$ 中的光滑曲线，而 $i\\circ\\exp_H=\\exp_G\\circ\\,di$，故 $\\exp_G(tX)=\\exp_H(tX)\\in H$ 对所有 $t$ 成立，即 $X\\in\\mathfrak h$。反之，若 $X\\in\\mathfrak g$ 且 $\\exp_G(tX)\\in H$ 对所有 $t$ 成立，则曲线 $t\\mapsto\\exp_G(tX)$ 是 $H$ 中的光滑曲线（$H$ 使用其子流形结构），它在 $t=0$ 的速度是 $X$，因此 $X\\in T_IH=\\mathfrak h_H$。所以 $\\mathfrak h=\\mathfrak h_H$。作为 $H$ 的李代数，$\\mathfrak h_H$ 对括号与数乘封闭，故 $\\mathfrak h$ 是 $\\mathfrak g$ 的李子代数。这里闭性不可去掉：环面上的无理直线子群不闭，不是嵌入李子群。"
+  },
+  {
+    "id": "math/lie-groups/lie-groups#5",
+    "node": "math/lie-groups/lie-groups",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $G=\\mathrm{SL}_2(\\mathbb R)$ 中取 $X=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$、$Y=\\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}$、$H=[X,Y]$。计算 $e^{tX}Ye^{-tX}$，并验证 $\\left.\\frac{d}{dt}\\right|_{t=0}\\operatorname{Ad}(\\exp(tX))Y=[X,Y]=H$。",
+    "options": [],
+    "answer": "$H=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$，且 $e^{tX}Ye^{-tX}=Y+tH-t^2X$；在 $t=0$ 处求导恰得 $H=[X,Y]$。",
+    "hint": "$X^2=0$，所以 $e^{tX}=I+tX$、$e^{-tX}=I-tX$；$\\operatorname{Ad}(g)Y=gYg^{-1}$。",
+    "explanation": "由 $X^2=0$，$e^{tX}=I+tX$、$e^{-tX}=I-tX$。展开\n$e^{tX}Ye^{-tX}=(I+tX)Y(I-tX)=Y-tYX+tXY-t^2XYX$。\n直接计算 $XY=\\begin{pmatrix}1&0\\\\0&0\\end{pmatrix}$、$YX=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$，故 $H=XY-YX=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$；又 $XYX=X$，于是\n$e^{tX}Ye^{-tX}=Y+t(XY-YX)-t^2X=Y+tH-t^2X$。\n在 $t=0$ 处求导得 $H=[X,Y]$，这正是 $\\operatorname{Ad}$ 在该点的无穷小形式：$\\operatorname{Ad}(\\exp(tX))=\\exp(t\\,\\operatorname{ad}X)$，而 $\\frac{d}{dt}|_0\\operatorname{Ad}(\\exp(tX))Y=[X,Y]$。"
+  },
+  {
+    "id": "math/lie-groups/lie-algebras#1",
+    "node": "math/lie-groups/lie-algebras",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下关于有限维复李代数可解性与幂零性的断言，正确的是：",
+    "options": [
+      "A. 每个幂零李代数都是可解的。",
+      "B. 每个二维可解李代数都是幂零的。",
+      "C. 可解李代数的子代数不必可解。",
+      "D. 半单李代数的每个真理想都是交换的。"
+    ],
+    "answer": "A",
+    "hint": "比较导序列 $\\mathfrak g^{(k)}$ 与下中心序列 $\\mathfrak g_k$；二维非交换李代数在同构意义下只有一种。",
+    "explanation": "幂零必可解：归纳可得 $\\mathfrak g_k\\subseteq\\mathfrak g^{(k)}$，所以 $\\mathfrak g_n=0$ 推出 $\\mathfrak g^{(n)}=0$。B 错：取 $\\mathfrak g=\\operatorname{span}\\{x,y\\}$，$[x,y]=y$。则 $\\mathfrak g^{(1)}=\\operatorname{span}\\{y\\}$、$\\mathfrak g^{(2)}=0$，故可解；但 $\\mathfrak g_2=[\\mathfrak g,\\mathfrak g]=\\operatorname{span}\\{y\\}$，且对一切 $k\\ge2$ 有 $\\mathfrak g_k=\\operatorname{span}\\{y\\}$，永不为零，故不幂零。C 错：若 $\\mathfrak h\\subseteq\\mathfrak g$ 是子代数，则归纳可得 $\\mathfrak h^{(k)}\\subseteq\\mathfrak g^{(k)}$，故 $\\mathfrak h$ 可解。D 错：若 $\\mathfrak g=\\mathfrak g_1\\oplus\\mathfrak g_2$ 是半单代数的直和且 $\\mathfrak g_1$ 非交换单，则 $\\mathfrak g_1$ 是 $\\mathfrak g$ 的真理想但不交换（如 $\\mathfrak{sl}_2\\oplus\\mathfrak{sl}_2$ 中的第一个 $\\mathfrak{sl}_2$）。故选 A。"
+  },
+  {
+    "id": "math/lie-groups/lie-algebras#2",
+    "node": "math/lie-groups/lie-algebras",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $\\mathfrak g$ 是有限维复李代数，$K(X,Y)=\\operatorname{tr}(\\operatorname{ad}X\\operatorname{ad}Y)$ 为 Killing 型。以下断言正确的是：",
+    "options": [
+      "A. $K$ 非退化当且仅当 $\\mathfrak g$ 半单。",
+      "B. $K$ 对任意有限维李代数都非退化。",
+      "C. $K$ 非退化当且仅当 $\\mathfrak g$ 可解。",
+      "D. 若 $\\mathfrak g$ 可解，则 $K$ 恒为零。"
+    ],
+    "answer": "A",
+    "hint": "这是 Cartan 判据；用交换李代数检查 B，用一维或仿射李代数 $\\operatorname{aff}(1)$ 检查 C、D。",
+    "explanation": "Cartan 判据断言：有限维复李代数 $\\mathfrak g$ 半单当且仅当 $K$ 非退化，故 A 正确。B 错：取非零交换李代数，$\\operatorname{ad}=0$，故 $K=0$ 退化。C 错：一维交换李代数可解但 $K=0$ 退化；另一方面 $\\mathfrak{sl}_2$ 半单（$K$ 非退化）却不可解。D 错：取 $\\mathfrak g=\\operatorname{span}\\{x,y\\}$，$[x,y]=y$。在基 $\\{x,y\\}$ 下 $\\operatorname{ad}x=\\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$，故 $K(x,x)=\\operatorname{tr}(\\operatorname{ad}x)^2=1\\neq0$；所以“可解 $\\Rightarrow K\\equiv0$”错误。注意 $\\operatorname{aff}(1)$ 可解但 $K$ 不恒为零，恰说明可解性不能用“$K$ 恒零”刻画。"
+  },
+  {
+    "id": "math/lie-groups/lie-algebras#3",
+    "node": "math/lie-groups/lie-algebras",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\mathfrak g=\\operatorname{span}\\{x,y\\}$，$[x,y]=y$。分别计算导序列 $\\mathfrak g^{(k)}$ 与下中心序列 $\\mathfrak g_k$，判断 $\\mathfrak g$ 是否可解、是否幂零，并求其根基 $\\operatorname{rad}\\mathfrak g$ 与幂零根基 $\\operatorname{nil}\\mathfrak g$。",
+    "options": [],
+    "answer": "$\\mathfrak g^{(1)}=\\operatorname{span}\\{y\\}$，$\\mathfrak g^{(2)}=0$；$\\mathfrak g_1=\\mathfrak g$，$\\mathfrak g_k=\\operatorname{span}\\{y\\}$（$k\\ge2$）。故 $\\mathfrak g$ 可解但不幂零；$\\operatorname{rad}\\mathfrak g=\\mathfrak g$，$\\operatorname{nil}\\mathfrak g=\\operatorname{span}\\{y\\}$。",
+    "hint": "导代数 $\\mathfrak g^{(1)}=[\\mathfrak g,\\mathfrak g]$，下中心项 $\\mathfrak g_{k+1}=[\\mathfrak g,\\mathfrak g_k]$；幂零根基是最大的幂零理想。",
+    "explanation": "由 $[x,y]=y$、$[y,y]=0$，$[\\mathfrak g,\\mathfrak g]=\\operatorname{span}\\{[x,y]\\}=\\operatorname{span}\\{y\\}$；它是一维交换代数，故 $\\mathfrak g^{(2)}=[\\operatorname{span}\\{y\\},\\operatorname{span}\\{y\\}]=0$。因此 $\\mathfrak g$ 可解。另一方面 $\\mathfrak g_1=\\mathfrak g$，$\\mathfrak g_2=\\operatorname{span}\\{y\\}$；若 $\\mathfrak g_k=\\operatorname{span}\\{y\\}$，则 $\\mathfrak g_{k+1}=[\\mathfrak g,\\operatorname{span}\\{y\\}]=\\operatorname{span}\\{[x,y]\\}=\\operatorname{span}\\{y\\}$。归纳得对所有 $k\\ge2$ 有 $\\mathfrak g_k=\\operatorname{span}\\{y\\}\\neq0$，所以 $\\mathfrak g$ 不幂零。可解，故最大可解理想 $\\operatorname{rad}\\mathfrak g=\\mathfrak g$。$\\mathfrak g$ 的理想只有 $0$、$\\operatorname{span}\\{y\\}$、$\\mathfrak g$：前两个中 $\\operatorname{span}\\{y\\}$ 是最大的一维交换（从而幂零）理想，而 $\\mathfrak g$ 本身不幂零，故 $\\operatorname{nil}\\mathfrak g=\\operatorname{span}\\{y\\}$。另外 $\\operatorname{rad}\\mathfrak g/\\operatorname{nil}\\mathfrak g$ 交换，与 Levi 分解中可解部分的交换商相符。"
+  },
+  {
+    "id": "math/lie-groups/lie-algebras#4",
+    "node": "math/lie-groups/lie-algebras",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：若 $I$ 是有限维李代数 $\\mathfrak g$ 的理想，且 $I$ 与 $\\mathfrak g/I$ 都可解，则 $\\mathfrak g$ 可解。并由此说明可解性对取子代数与取同态像封闭。",
+    "options": [],
+    "answer": "设 $\\pi:\\mathfrak g\\to\\mathfrak g/I$。若 $(\\mathfrak g/I)^{(m)}=0$，则 $\\mathfrak g^{(m)}\\subseteq I$；再由 $\\mathfrak g^{(m+k)}\\subseteq I^{(k)}$ 可得 $\\mathfrak g$ 的某阶导代数为零。",
+    "hint": "先验证 $\\pi(\\mathfrak g^{(k)})=(\\mathfrak g/I)^{(k)}$ 与 $\\mathfrak g^{(m+k)}\\subseteq I^{(k)}$；可解性由导序列终止定义。",
+    "explanation": "对任一李代数同态 $\\pi$，归纳可得 $\\pi(\\mathfrak g^{(k)})=(\\pi\\mathfrak g)^{(k)}$：$k=1$ 时 $\\pi([\\mathfrak g,\\mathfrak g])=[\\pi\\mathfrak g,\\pi\\mathfrak g]$，一般步同理。设 $(\\mathfrak g/I)^{(m)}=0$，则 $\\pi(\\mathfrak g^{(m)})=0$，即 $\\mathfrak g^{(m)}\\subseteq\\ker\\pi=I$。再证 $\\mathfrak g^{(m+k)}\\subseteq I^{(k)}$：$k=0$ 显然；若 $\\mathfrak g^{(m+k)}\\subseteq I^{(k)}$，则 $\\mathfrak g^{(m+k+1)}=[\\mathfrak g^{(m+k)},\\mathfrak g^{(m+k)}]\\subseteq[I^{(k)},I^{(k)}]=I^{(k+1)}$。因 $I$ 可解，取 $n$ 使 $I^{(n)}=0$，于是 $\\mathfrak g^{(m+n)}=0$，故 $\\mathfrak g$ 可解。若 $\\mathfrak h\\subseteq\\mathfrak g$ 为子代数，归纳得 $\\mathfrak h^{(k)}\\subseteq\\mathfrak g^{(k)}$，故 $\\mathfrak h$ 可解。对同态 $\\pi:\\mathfrak g\\to\\mathfrak q$，若 $\\mathfrak g$ 可解，取 $N$ 使 $\\mathfrak g^{(N)}=0$，则 $\\mathfrak q^{(N)}=\\pi(\\mathfrak g^{(N)})=0$，所以同态像可解。"
+  },
+  {
+    "id": "math/lie-groups/lie-algebras#5",
+    "node": "math/lie-groups/lie-algebras",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\mathfrak g$ 是有限维复可解李代数，$K$ 为 Killing 型。利用 Lie 定理证明 $K(\\mathfrak g,[\\mathfrak g,\\mathfrak g])=0$。",
+    "options": [],
+    "answer": "对伴随表示 $\\operatorname{ad}:\\mathfrak g\\to\\mathfrak{gl}(\\mathfrak g)$ 应用 Lie 定理，取基使所有 $\\operatorname{ad}X$ 同时上三角；上三角矩阵的对角线给出一个在 $[\\mathfrak g,\\mathfrak g]$ 上为零的线性函数，而 $[\\mathfrak g,\\mathfrak g]$ 中元素的 $\\operatorname{ad}$ 严格上三角、幂零，故 $\\operatorname{ad}X\\operatorname{ad}Y$ 严格上三角，迹为零。",
+    "hint": "Lie 定理：可解李代数的有限维复表示可同时上三角化。若 $T_i$ 为上三角，$[T_1,T_2]$ 的对角元全为零，所以 $[\\mathfrak g,\\mathfrak g]$ 的像严格上三角。",
+    "explanation": "$\\operatorname{ad}(\\mathfrak g)$ 是 $\\mathfrak g$ 的同态像，因此可解。由 Lie 定理，存在 $\\mathfrak g$ 的一组基，使所有 $\\operatorname{ad}X$（$X\\in\\mathfrak g$）在这组基下的矩阵同时为上三角矩阵。记 $\\operatorname{ad}X$ 的对角元为 $\\lambda(X)$；这是线性函数，且对 $X,Y\\in\\mathfrak g$，\n$\\lambda([X,Y])=\\operatorname{tr}(\\operatorname{ad}[X,Y])=\\operatorname{tr}([\\operatorname{ad}X,\\operatorname{ad}Y])=0$，\n因为交换子的迹恒为零。故 $Y\\in[\\mathfrak g,\\mathfrak g]$ 时 $\\operatorname{ad}Y$ 的对角元全为零，即 $\\operatorname{ad}Y$ 严格上三角，从而是幂零矩阵。对任意 $X\\in\\mathfrak g$，$\\operatorname{ad}X$ 上三角而 $\\operatorname{ad}Y$ 严格上三角，乘积 $\\operatorname{ad}X\\operatorname{ad}Y$ 仍是严格上三角矩阵（严格上三角矩阵构成上三角矩阵代数的理想）。因此\n$$K(X,Y)=\\operatorname{tr}(\\operatorname{ad}X\\operatorname{ad}Y)=0.$$\n这就证明了 $K(\\mathfrak g,[\\mathfrak g,\\mathfrak g])=0$。这也与 Cartan 判据中“可解性由 $K(\\mathfrak g,[\\mathfrak g,\\mathfrak g])=0$ 刻画”的方向一致。"
+  },
+  {
+    "id": "math/lie-groups/exponential-map#1",
+    "node": "math/lie-groups/exponential-map",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于李群的指数映射 $\\exp:\\mathfrak g\\to G$，以下断言正确的是：",
+    "options": [
+      "A. $\\exp$ 在 $0$ 处的微分是 $\\mathfrak g$ 上的恒等映射；当 $G$ 连通时 $\\exp$ 不一定满射。",
+      "B. 连通李群的 $\\exp$ 一定满射。",
+      "C. 紧李群的 $\\exp$ 一定是单射。",
+      "D. $\\exp X$ 与 $\\exp Y$ 交换当且仅当 $[X,Y]=0$。"
+    ],
+    "answer": "A",
+    "hint": "用曲线 $\\exp(tX)$ 计算 $\\mathrm d\\exp_0$。反例：$\\mathrm{SL}_2(\\mathbb R)$ 说明不满射，$S^1$ 说明不单射，$SU(2)$ 中 $\\exp(i\\pi\\sigma_3)=\\exp(i\\pi\\sigma_1)=-I$ 说明 D 的反向不成立。",
+    "explanation": "沿 $t\\mapsto\\exp(tX)$ 在 $t=0$ 的速度是 $X$，故 $\\mathrm d\\exp_0=\\mathrm{id}$。满射性不成立：$\\mathrm{SL}_2(\\mathbb R)$ 连通，但 $\\operatorname{diag}(-2,-\\frac12)\\in\\mathrm{SL}_2(\\mathbb R)$ 不在像中（若 $X$ 有两个实特征值，则 $e^X$ 特征值为正；若 $X$ 的特征值为共轭复数 $a\\pm ib$，则 $e^X$ 的两个特征值模相同，均为 $e^a$，而 $|-2|\\neq|-\\frac12|$，矛盾）。单射性不成立：紧群 $S^1$ 的 $\\exp(t)=e^{it}$ 是 $2\\pi$ 周期的；$SU(2)$ 中 $\\exp(2\\pi i\\sigma_3)=I$。D 的反向不成立：在 $SU(2)$ 中取 $X=i\\pi\\sigma_3$、$Y=i\\pi\\sigma_1$，则 $\\exp X=\\exp Y=-I$ 交换，但 $[X,Y]=-2\\pi^2 i\\sigma_2\\neq0$。若 $[X,Y]=0$ 则 $\\exp X$、$\\exp Y$ 确实交换，故 D 的“当且仅当”不成立。答案 A。"
+  },
+  {
+    "id": "math/lie-groups/exponential-map#2",
+    "node": "math/lie-groups/exponential-map",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\mathfrak{so}(3)=\\{X\\in M_3(\\mathbb R):X^T=-X\\}$。每个 $X$ 可唯一写成 $X=\\widehat{\\omega}$，其中 $\\omega\\in\\mathbb R^3$，$\\widehat\\omega v=\\omega\\times v$。对 $X=\\theta\\widehat u$（$\\theta\\in\\mathbb R$，$\\|u\\|=1$）写出 $\\exp X$ 的 Rodrigues 公式，求 $\\exp X=I_3$ 的全部条件，并说明 $\\exp:\\mathfrak{so}(3)\\to SO(3)$ 不是单射。",
+    "options": [],
+    "answer": "$\\exp(\\theta\\widehat u)=I_3+\\sin\\theta\\,\\widehat u+(1-\\cos\\theta)\\,\\widehat u^{\\,2}$；$\\exp X=I_3$ 当且仅当 $\\theta\\in2\\pi\\mathbb Z$（包含 $\\theta=0$）。",
+    "hint": "在正交基 $\\{v,u\\times v,u\\}$（$v\\perp u$ 为单位向量）下 $\\widehat u$ 的矩阵为 $\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&0\\end{pmatrix}$，满足 $\\widehat u^3=-\\widehat u$，由此求和可得公式。",
+    "explanation": "由 $\\widehat u^3=-\\widehat u$，幂级数 $\\exp(\\theta\\widehat u)=\\sum_{k\\ge0}\\frac{\\theta^k}{k!}\\widehat u^{\\,k}$ 中 $k\\ge3$ 的项可用 $\\widehat u^3=-\\widehat u$ 降次，分奇偶求和得\n$$\\exp(\\theta\\widehat u)=I_3+\\left(\\theta-\\frac{\\theta^3}{3!}+\\cdots\\right)\\widehat u+\\left(\\frac{\\theta^2}{2!}-\\frac{\\theta^4}{4!}+\\cdots\\right)\\widehat u^{\\,2}=I_3+\\sin\\theta\\,\\widehat u+(1-\\cos\\theta)\\,\\widehat u^{\\,2}.$$\n在正交基 $\\{v,u\\times v,u\\}$ 下 $\\widehat u=\\begin{pmatrix}0&-1&0\\\\1&0&0\\\\0&0&0\\end{pmatrix}$，$\\widehat u^{\\,2}=\\operatorname{diag}(-1,-1,0)$，公式也可直接验证。令其等于 $I_3$：在 $u$ 方向上 $1+(1-\\cos\\theta)(-1)=0$ 要求 $\\cos\\theta=1$，在 $u\\times v$ 方向（即 $u$ 与 $v$ 的分量）给出 $\\sin\\theta=0$；两条件合起来等价于 $\\theta\\in2\\pi\\mathbb Z$。于是 $\\exp(2\\pi\\widehat u)=\\exp(0)=I_3$，但同时 $\\exp(\\theta\\widehat u)$ 对所有 $\\theta$ 给出绕轴 $u$ 的旋转（$\\theta\\notin2\\pi\\mathbb Z$ 时非恒等），故 $\\exp$ 不是单射。另一方面每个旋转都可写成轴角形式，所以 $\\exp$ 是满射；它不是覆盖映射，因为在 $\\theta=2\\pi$ 处微分奇异（参见 $\\mathrm d\\exp$ 的公式）。"
+  },
+  {
+    "id": "math/lie-groups/exponential-map#3",
+    "node": "math/lie-groups/exponential-map",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $\\mathfrak g$ 为李代数，且 $[\\mathfrak g,[\\mathfrak g,\\mathfrak g]]=0$（幂零指数至多 $2$）。用 BCH 公式计算 $\\log(e^Xe^Y)$，并验证 $e^Xe^Y=e^{X+Y+\\frac12[X,Y]}$ 对一切 $X,Y\\in\\mathfrak g$ 成立。",
+    "options": [],
+    "answer": "$\\log(e^Xe^Y)=X+Y+\\frac12[X,Y]$，高阶项全为零，因为 $[X,Y]$ 是中心元。",
+    "hint": "BCH 中三次及以上的项都含至少两个嵌套括号；由 $[\\mathfrak g,[\\mathfrak g,\\mathfrak g]]=0$，这些项全为零。",
+    "explanation": "BCH 公式为\n$$\\log(e^Xe^Y)=X+Y+\\frac12[X,Y]+\\frac1{12}[X,[X,Y]]-\\frac1{12}[Y,[X,Y]]+\\cdots.$$\n由假设 $[\\mathfrak g,[\\mathfrak g,\\mathfrak g]]=0$，所有形如 $[X,[X,Y]]$、$[Y,[X,Y]]$ 以及更高阶嵌套括号的项都为零；凡三次及以上项均含至少一个这样的二重括号，故全为零。于是 $Z:=\\log(e^Xe^Y)=X+Y+\\frac12[X,Y]$。还要检查 $e^Xe^Y=e^Z$：注意 $[X,Y]$ 是中心元，从而 $[Z,X]=[Y,X]=-[X,Y]$、$[Z,Y]=[X,Y]$ 均为中心元，所以 $[Z,[Z,X]]=[Z,[Z,Y]]=0$；BCH 从 $Z$ 与其他中心方向展开不再产生修正项，或直接由原来的 BCH（把 $X,Y$ 换成任意元素）可知 $e^Z=\\exp(\\log(e^Xe^Y))=e^Xe^Y$（BCH 的逆方向在收敛范围内成立）。等价地，在此情形 $\\operatorname{ad}_X,\\operatorname{ad}_Y$ 都把 $\\mathfrak g$ 映入中心且彼此交换，指数映射的乘法公式给出同样结果。"
+  },
+  {
+    "id": "math/lie-groups/exponential-map#4",
+    "node": "math/lie-groups/exponential-map",
+    "difficulty": 3,
+    "type": "short",
+    "question": "证明 $\\operatorname{diag}(-2,-\\tfrac12)\\in\\mathrm{SL}_2(\\mathbb R)$ 不属于 $\\exp(\\mathfrak{sl}_2(\\mathbb R))$，并据此说明连通李群的指数映射未必满射。",
+    "options": [],
+    "answer": "该矩阵行列式为 $1$，故属于 $\\mathrm{SL}_2(\\mathbb R)$。若 $X\\in\\mathfrak{sl}_2(\\mathbb R)$ 且 $e^X=\\operatorname{diag}(-2,-\\tfrac12)$，则 $X$ 的特征值只有两种情况：两个实数（推出 $e^X$ 特征值为正）或共轭复数 $a\\pm ib$（推出 $e^X$ 两特征值模相等），都与 $-2$、$-\\tfrac12$ 矛盾。故不在像中。",
+    "hint": "分类实 $2\\times2$ 矩阵的特征值：实矩阵的特征多项式判别式非负时两实根，否则为一对共轭复根；$e^X$ 的特征值由 $X$ 的特征值取指数得到。",
+    "explanation": "首先 $\\det\\begin{pmatrix}-2&0\\\\0&-\\frac12\\end{pmatrix}=1$，故该矩阵属于 $\\mathrm{SL}_2(\\mathbb R)$。反设 $e^X=\\operatorname{diag}(-2,-\\frac12)$，$X\\in\\mathfrak{sl}_2(\\mathbb R)$。实 $2\\times2$ 矩阵 $X$ 的特征值或为两个实数 $\\lambda_1,\\lambda_2$（可相同），或为一对共轭复数 $a\\pm ib$（$b\\neq0$）。在前一种情况，$e^X$ 相似于 $\\operatorname{diag}(e^{\\lambda_1},e^{\\lambda_2})$（若有 $2$ 阶 Jordan 块也不改变特征值），特征值 $e^{\\lambda_i}$ 都为正实数；但目标矩阵的特征值是 $-2,-\\frac12$，矛盾。在后一种情况，$e^X$ 的特征值为 $e^{a+ib}$ 与 $e^{a-ib}$，二者的模都等于 $e^a$；而 $|-2|\\neq|-\\frac12|$，矛盾。因此该矩阵不在 $\\exp(\\mathfrak{sl}_2(\\mathbb R))$ 中。虽然 $\\mathrm{SL}_2(\\mathbb R)$ 是连通李群，指数映射仍不满射；这说明“连通”只保证 $\\exp(\\mathfrak g)$ 生成群，并不保证每个元素都等于某个 $X$ 的指数。"
+  },
+  {
+    "id": "math/lie-groups/exponential-map#5",
+    "node": "math/lie-groups/exponential-map",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对 $X\\in\\mathfrak g$ 推导公式\n$$\\mathrm d\\exp_X=(L_{\\exp X})_*\\circ\\frac{1-e^{-\\operatorname{ad}X}}{\\operatorname{ad}X},$$\n并说明 $\\mathrm d\\exp_X$ 何时奇异。",
+    "options": [],
+    "answer": "对 $t\\mapsto\\exp(X+tY)$ 在 $t=0$ 求导，并把余项化为 $\\int_0^1e^{-s\\operatorname{ad}X}Y\\,ds$；其级数展开即 $\\frac{1-e^{-\\operatorname{ad}X}}{\\operatorname{ad}X}Y$。$\\mathrm d\\exp_X$ 奇异当且仅当 $\\operatorname{ad}X$ 有非零特征值 $2\\pi i k$（$k\\in\\mathbb Z\\setminus\\{0\\}$）。",
+    "hint": "把 $\\exp(X+tY)$ 的导数写成 $e^X\\int_0^1e^{-sX}Ye^{sX}ds$；再注意 $e^{-sX}Ye^{sX}=e^{-s\\operatorname{ad}X}Y$，并对 $s$ 积分。",
+    "explanation": "记 $\\delta(t)=\\exp(X+tY)$。由 $\\delta(t)\\delta(t)^{-1}=1$ 求导（或直接对指数级数逐项求导）可得\n$$\\delta'(t)=\\left.\\frac{d}{ds}\\right|_{s=0}\\exp\\bigl(Z(t)+sZ'(t)\\bigr)=e^{Z(t)}\\int_0^1e^{-sZ(t)}Z'(t)e^{sZ(t)}\\,ds,$$\n其中 $Z(t)=X+tY$。在 $t=0$ 取 $Z(0)=X$，并注意 $e^{-sX}Ye^{sX}=e^{-s\\operatorname{ad}X}Y$，便得\n$$\\mathrm d\\exp_X(Y)=\\delta'(0)=e^X\\int_0^1e^{-s\\operatorname{ad}X}Y\\,ds=e^X\\sum_{k\\ge0}\\frac{(-1)^k}{(k+1)!}(\\operatorname{ad}X)^kY=(L_{e^X})_*\\frac{1-e^{-\\operatorname{ad}X}}{\\operatorname{ad}X}Y.$$\n这里 $(1-e^{-\\operatorname{ad}X})/(\\operatorname{ad}X)$ 按幂级数 $\\sum_{k\\ge0}(-1)^k(\\operatorname{ad}X)^k/(k+1)!$ 理解，在 $\\operatorname{ad}X$ 的零特征子空间上就是恒等算子。由于 $L_{e^X}$ 可逆，$\\mathrm d\\exp_X$ 奇异当且仅当该幂级数算子有零特征值，即 $\\operatorname{ad}X$ 存在特征值 $\\lambda\\neq0$ 使 $e^{-\\lambda}=1$，也就是 $\\lambda\\in 2\\pi i\\,\\mathbb Z\\setminus\\{0\\}$。例如 $\\mathfrak{so}(3)$ 中 $X$ 的 $\\operatorname{ad}X$ 有特征值 $0,\\pm i\\theta$，在 $\\theta=2\\pi$（即 $\\exp X=I$）处 $\\mathrm d\\exp_X$ 奇异。"
+  },
+  {
+    "id": "math/lie-groups/representation-basics#1",
+    "node": "math/lie-groups/representation-basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $V_m$（$m\\in\\mathbb Z_{\\ge0}$）为 $\\mathfrak{sl}_2(\\mathbb C)$ 的最高权为 $m$ 的不可约表示。以下正确的是：",
+    "options": [
+      "A. $\\dim V_m=m+1$，$h$ 的特征值为 $m,m-2,\\dots,-m$。",
+      "B. $\\dim V_m=m$，且 $h$ 的全部特征值都等于 $m$。",
+      "C. $V_m\\otimes V_n\\cong V_{m+n}$。",
+      "D. $V_m\\otimes V_n$ 对一切 $m,n\\ge0$ 都不可约。"
+    ],
+    "answer": "A",
+    "hint": "最高权向量 $v$ 满足 $ev=0$、$hv=mv$；$f^kv$（$k=0,\\dots,m$）给出权 $m-2k$。张量积的分解用 Clebsch–Gordan 公式。",
+    "explanation": "对最高权向量 $v$ 有 $hv=mv$、$ev=0$。令 $v_k\\propto f^kv$，则 $hv_k=(m-2k)v_k$，且 $fv_k$ 正比于 $v_{k+1}$；由 $\\mathfrak{sl}_2$ 的有限维表示必可对角化 $h$ 且权关于 $0$ 对称，$v_k$ 在 $k=0,\\dots,m$ 时非零、$k>m$ 时为零，故 $\\dim V_m=m+1$，$h$ 的特征值为 $m,m-2,\\dots,-m$。A 对，B 错。Clebsch–Gordan 公式为\n$$V_m\\otimes V_n\\cong\\bigoplus_{k=0}^{\\min(m,n)}V_{m+n-2k},$$\n故当 $m,n\\ge1$ 时至少有两项，张量积可约，C、D 错。"
+  },
+  {
+    "id": "math/lie-groups/representation-basics#2",
+    "node": "math/lie-groups/representation-basics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $V_2$ 是 $\\mathfrak{sl}_2(\\mathbb C)$ 的三维不可约模，取基 $v_0,v_1,v_2$ 满足 $hv_k=(2-2k)v_k$。写出 $e,f$ 在这组基上的作用，计算 $fe\\,v_0$ 以及 Casimir 元 $C=h^2+2ef+2fe$ 在 $V_2$ 上的特征值。",
+    "options": [],
+    "answer": "$ev_0=0$，$ev_1=2v_0$，$ev_2=v_1$；$fv_0=v_1$，$fv_1=2v_2$，$fv_2=0$。$fe\\,v_0=0$，$C$ 在 $V_2$ 上为 $8I$。",
+    "hint": "最高权向量 $v_0$ 被 $e$ 杀死；用 $ev_k=(3-k)v_{k-1}$、$fv_k=(k+1)v_{k+1}$（越界取 $0$），并注意 $C$ 是中心元，只需在一个不可约模的最高权向量上计算。",
+    "explanation": "$v_0$ 是最高权向量，$ev_0=0$；由权降算子公式得 $ev_1=2v_0$、$ev_2=v_1$，$fv_0=v_1$、$fv_1=2v_2$、$fv_2=0$（这与 $[e,f]=h$ 在三个基向量上均相容）。于是 $fe\\,v_0=f(ev_0)=0$。计算\n$$Cv_0=(h^2+2ef+2fe)v_0=4v_0+2e(fv_0)+0=4v_0+2ev_1=4v_0+4v_0=8v_0.$$\n$C$ 是泛包络代数的中心元，而 $V_2$ 不可约，故 $C$ 在 $V_2$ 上按标量作用，这个标量就是 $8$，即 $C=8I$（与一般公式 $m(m+2)=2\\cdot4=8$ 一致）。"
+  },
+  {
+    "id": "math/lie-groups/representation-basics#3",
+    "node": "math/lie-groups/representation-basics",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "叙述并证明有限维复不可约表示版本的 Schur 引理：若 $\\rho:G\\to GL(V)$ 是有限维复不可约表示，$\\varphi\\in\\operatorname{End}(V)$ 与所有 $\\rho(g)$ 交换，则 $\\varphi=\\lambda I$。并由此说明 $\\operatorname{End}_G(V)=\\mathbb C I$。",
+    "options": [],
+    "answer": "$\\varphi$ 在 $\\mathbb C$ 上有特征值 $\\lambda$；$\\ker(\\varphi-\\lambda I)$ 是 $G$-不变子空间且非零，由不可约性等于 $V$。",
+    "hint": "在代数闭域上取特征值；注意 $G$-稳定子空间只有 $0$ 与 $V$。",
+    "explanation": "因为 $V$ 是有限维复向量空间且非零，线性算子 $\\varphi$ 必有一个特征值 $\\lambda\\in\\mathbb C$。令 $W=\\ker(\\varphi-\\lambda I)\\neq0$。对任意 $g\\in G$、$w\\in W$，由 $\\varphi\\rho(g)=\\rho(g)\\varphi$ 得 $\\varphi(\\rho(g)w)=\\rho(g)\\varphi(w)=\\lambda\\rho(g)w$，故 $\\rho(g)w\\in W$，即 $W$ 是 $G$-不变子空间。由 $V$ 不可约且 $W\\neq0$，得 $W=V$，于是 $\\varphi=\\lambda I$。反之，任何 $\\lambda I$ 显然与所有 $\\rho(g)$ 交换，故 $\\operatorname{End}_G(V)=\\{\\lambda I:\\lambda\\in\\mathbb C\\}=\\mathbb C I$。这里 $\\operatorname{End}_G(V)$ 指与所有 $\\rho(g)$ 交换的线性自同态全体。"
+  },
+  {
+    "id": "math/lie-groups/representation-basics#4",
+    "node": "math/lie-groups/representation-basics",
+    "difficulty": 4,
+    "type": "short",
+    "question": "对 $\\mathfrak{sl}_2(\\mathbb C)$，设 $M(\\lambda)=U(\\mathfrak{sl}_2)\\otimes_{U(\\mathfrak b)}\\mathbb C_\\lambda$ 为最高权为 $\\lambda\\in\\mathbb C$ 的 Verma 模（$\\mathfrak b=\\operatorname{span}\\{h,e\\}$，$e$ 作用为 $0$，$h$ 作用为 $\\lambda$）。判断 $M(\\lambda)$ 何时不可约；当 $\\lambda=m\\in\\mathbb Z_{\\ge0}$ 时，写出其极大真子模与商模，并说明 $M(\\lambda)$ 的一组基。",
+    "options": [],
+    "answer": "$M(\\lambda)$ 有基 $\\{f^kv_\\lambda:k\\ge0\\}$，对一切 $\\lambda$ 都无限维；它不可约当且仅当 $\\lambda\\notin\\mathbb Z_{\\ge0}$。当 $\\lambda=m\\in\\mathbb Z_{\\ge0}$ 时，$f^{m+1}v_m$ 张成的子模 $U(\\mathfrak{sl}_2)f^{m+1}v_m\\cong M(-m-2)$ 是唯一极大真子模，商模为 $L(m)=V_m$（维数 $m+1$）。",
+    "hint": "用 PBW 定理写出基；考察 $e$ 在 $f^kv_\\lambda$ 上的作用。$f^{m+1}v_m$ 的权为 $-m-2$，它被 $e$ 杀死，故生成一个最高权子模。",
+    "explanation": "由 PBW 定理，$M(\\lambda)$ 有基 $v_\\lambda,fv_\\lambda,f^2v_\\lambda,\\dots$（记 $v_k=f^kv_\\lambda$），故它是无限维的。由 $[e,f]=h$、$hv_k=(\\lambda-2k)v_k$ 可归纳得 $ev_k=k(\\lambda-k+1)v_{k-1}$（$k\\ge1$），$ev_0=0$。若 $\\lambda=m\\in\\mathbb Z_{\\ge0}$，则 $ev_{m+1}=(m+1)(m-(m+1)+1)v_m=0$，且 $hv_{m+1}=(m-2(m+1))v_{m+1}=(-m-2)v_{m+1}$，所以 $v_{m+1}$ 是最高权为 $-m-2$ 的最高权向量，生成子模 $U(\\mathfrak{sl}_2)v_{m+1}\\cong M(-m-2)$。这正是 $M(m)$ 的唯一极大真子模（$M(m)$ 的最高权向量唯一、子模都含某个 $v_k$，而 $ev_k=0$ 只可能 $k=0$ 或 $k=m+1$；含 $v_0$ 的子模是全体，故真子模都含 $v_{m+1}$）。$M(-m-2)$ 的商模由 $v_0$ 生成，$h$ 的特征值为 $m,m-2,\\dots,-m$，即 $L(m)=V_m$，维数 $m+1$。若 $\\lambda\\notin\\mathbb Z_{\\ge0}$，则对每个 $k\\ge1$，$\\lambda-k+1\\neq0$，所以 $ev_k\\neq0$：任一非零子模取最高权向量 $v_k$ 必满足 $ev_k=0$，只能 $k=0$，从而含 $v_0$、子模为 $M(\\lambda)$，故 $M(\\lambda)$ 不可约。"
+  },
+  {
+    "id": "math/lie-groups/representation-basics#5",
+    "node": "math/lie-groups/representation-basics",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $C=h^2+2ef+2fe\\in U(\\mathfrak{sl}_2)$。证明 $C$ 是 $U(\\mathfrak{sl}_2)$ 的中心元，并在有限维不可约模 $V_m$ 上求其作用标量。",
+    "options": [],
+    "answer": "$C$ 与 $h,e,f$ 均交换，故属于中心；在最高权向量 $v_m$ 上 $Cv_m=m(m+2)v_m$，故在 $V_m$ 上 $C=m(m+2)I$。",
+    "hint": "注意 $C=h^2+4ef-2h$；分别验证 $[h,C]=[e,C]=[f,C]=0$。取 $V_m$ 的最高权向量 $v$：$ev=0$、$hv=mv$、$efv=hv$，于是 $Cv=(m^2+2m)v$。",
+    "explanation": "由 $[e,f]=h$ 得 $fe=ef-h$，所以 $C=h^2+4ef-2h$。先看 $h$：$h$ 与 $h^2$、$h$、$ef$ 都交换（$[h,e]=2e$、$[h,f]=-2f$ 推出 $[h,ef]=0$），故 $[h,C]=0$。再看 $e$：由 $[e,h]=-2e$ 得 $[e,h^2]=-2(eh+he)$，且 $[e,ef]=e[e,f]=eh$，$[e,h]=-2e$，所以\n$$[e,C]=-2(eh+he)+4eh-2(-2e)=2eh-2he+4e=2[e,h]+4e=-4e+4e=0.$$\n对 $f$：由 $[f,h]=2f$ 得 $[f,h^2]=2(fh+hf)$，又 $[f,ef]=[f,e]f=-hf$，故\n$$[f,C]=2(fh+hf)-4hf-2(2f)=2fh-2hf-4f=2[f,h]-4f=4f-4f=0.$$\n因此 $C$ 与 $h,e,f$ 都交换，特别地 $C\\in Z(U(\\mathfrak{sl}_2))$。设 $v$ 为 $V_m$ 的最高权向量：$hv=mv$、$ev=0$。由 $[e,f]=h$ 得 $efv=(fe+h)v=h v=m v$（因 $fe\\,v=f(ev)=0$）。于是\n$$Cv=(h^2+2ef+2fe)v=(m^2+2m)v=m(m+2)v.$$\n$C$ 是中心元，故 $C$ 与 $\\mathfrak{sl}_2$ 的作用交换；$V_m$ 不可约，由 Schur 引理 $C$ 在 $V_m$ 上按标量作用，该标量就是它在 $v$ 上的特征值 $m(m+2)$。这就得到 $C|_{V_m}=m(m+2)I$。"
+  },
+  {
+    "id": "math/lie-groups/root-systems#1",
+    "node": "math/lie-groups/root-systems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于有限维复半单李代数的根系 $\\Phi$（取 $\\mathfrak h^*$ 上的内积），以下断言正确的是：",
+    "options": [
+      "A. 若 $\\alpha\\in\\Phi$，则 $\\Phi$ 中 $\\alpha$ 的倍数只有 $\\pm\\alpha$。",
+      "B. 若 $\\alpha,\\beta\\in\\Phi$ 且 $\\alpha+\\beta\\in\\Phi$，则必有 $\\langle\\alpha,\\beta^\\vee\\rangle=-1$。",
+      "C. 根系中任意两根不共线的根的夹角可以是任意实数。",
+      "D. 任意一组线性基 $\\{\\alpha_1,\\dots,\\alpha_r\\}\\subseteq\\Phi$ 都可以取作单根集。"
+    ],
+    "answer": "A",
+    "hint": "根系公理：$\\Phi\\cap\\mathbb R\\alpha=\\{\\pm\\alpha\\}$。B 可在 $B_2$ 中取 $\\alpha_1=\\varepsilon_1-\\varepsilon_2$（长根）、$\\alpha_2=\\varepsilon_2$（短根）验证。",
+    "explanation": "由根系公理，$\\Phi\\cap\\mathbb R\\alpha=\\{\\pm\\alpha\\}$，故 A 正确。B 错：在 $B_2$ 中 $\\alpha_1=\\varepsilon_1-\\varepsilon_2$、$\\alpha_2=\\varepsilon_2$，$\\alpha_1+\\alpha_2=\\varepsilon_1\\in\\Phi$，但 $\\langle\\alpha_1,\\alpha_2^\\vee\\rangle=\\langle\\varepsilon_1-\\varepsilon_2,2\\varepsilon_2\\rangle=-2\\neq-1$（根串的长度决定 $p-q$，不一定为 $1$）。C 错：两根的夹角只可能是 $0^\\circ,30^\\circ,45^\\circ,60^\\circ,90^\\circ,120^\\circ,135^\\circ,150^\\circ,180^\\circ$，由 $\\langle\\alpha,\\beta^\\vee\\rangle$ 与 $\\langle\\beta,\\alpha^\\vee\\rangle$ 的整数性及 $4\\cos^2\\theta$ 的取值决定，不可能是任意实数。D 错：单根集要求每个根是单根的非负整数组合、且单根之间满足特定的 Cartan 整数条件；例如 $A_2$ 中 $\\{\\alpha_1,\\alpha_1+\\alpha_2\\}$ 是一组基，却满足 $\\langle\\alpha_1,\\alpha_1+\\alpha_2\\rangle=1>0$，不是单根集。"
+  },
+  {
+    "id": "math/lie-groups/root-systems#2",
+    "node": "math/lie-groups/root-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathfrak{sl}_3(\\mathbb C)$ 中取标准内积 $\\langle\\varepsilon_i,\\varepsilon_j\\rangle=\\delta_{ij}$，根为 $\\pm(\\varepsilon_i-\\varepsilon_j)$。取单根 $\\alpha_1=\\varepsilon_1-\\varepsilon_2$、$\\alpha_2=\\varepsilon_2-\\varepsilon_3$。求 Cartan 矩阵 $A=(\\langle\\alpha_j,\\alpha_i^\\vee\\rangle)$、基本权 $\\omega_1,\\omega_2$（用 $\\alpha_1,\\alpha_2$ 表示）与 $\\rho$，并验证 $\\langle\\rho,\\alpha_i^\\vee\\rangle=1$。",
+    "options": [],
+    "answer": "$A=\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$；$\\omega_1=\\frac{2\\alpha_1+\\alpha_2}{3}$，$\\omega_2=\\frac{\\alpha_1+2\\alpha_2}{3}$；$\\rho=\\omega_1+\\omega_2=\\alpha_1+\\alpha_2=\\varepsilon_1-\\varepsilon_3$，且 $\\langle\\rho,\\alpha_1^\\vee\\rangle=\\langle\\rho,\\alpha_2^\\vee\\rangle=1$。",
+    "hint": "$\\alpha_1,\\alpha_2$ 长度平方都是 $2$，故 $\\alpha_i^\\vee=\\alpha_i$。用 $\\langle\\omega_i,\\alpha_j^\\vee\\rangle=\\delta_{ij}$ 解方程；$\\rho=\\omega_1+\\omega_2$。",
+    "explanation": "$\\langle\\alpha_1,\\alpha_1\\rangle=\\langle\\alpha_2,\\alpha_2\\rangle=2$，故 $\\alpha_1^\\vee=\\alpha_1$、$\\alpha_2^\\vee=\\alpha_2$。直接算 $\\langle\\alpha_2,\\alpha_1\\rangle=\\langle\\varepsilon_2-\\varepsilon_3,\\varepsilon_1-\\varepsilon_2\\rangle=-1$，$\\langle\\alpha_1,\\alpha_2\\rangle=\\langle\\varepsilon_1-\\varepsilon_2,\\varepsilon_2-\\varepsilon_3\\rangle=-1$，所以 $A=\\begin{pmatrix}\\langle\\alpha_1,\\alpha_1^\\vee\\rangle&\\langle\\alpha_2,\\alpha_1^\\vee\\rangle\\\\\\langle\\alpha_1,\\alpha_2^\\vee\\rangle&\\langle\\alpha_2,\\alpha_2^\\vee\\rangle\\end{pmatrix}=\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$。设 $\\omega_1=x\\alpha_1+y\\alpha_2$，由 $\\langle\\omega_1,\\alpha_1\\rangle=1$、$\\langle\\omega_1,\\alpha_2\\rangle=0$ 得 $2x-y=1$、$-x+2y=0$，解得 $x=\\frac23,y=\\frac13$，故 $\\omega_1=\\frac{2\\alpha_1+\\alpha_2}{3}$；交换 $1,2$ 得 $\\omega_2=\\frac{\\alpha_1+2\\alpha_2}{3}$。于是 $\\rho=\\omega_1+\\omega_2=\\alpha_1+\\alpha_2=\\varepsilon_1-\\varepsilon_3$。验证：$\\langle\\rho,\\alpha_1^\\vee\\rangle=\\langle\\varepsilon_1-\\varepsilon_3,\\varepsilon_1-\\varepsilon_2\\rangle=1$，$\\langle\\rho,\\alpha_2^\\vee\\rangle=\\langle\\varepsilon_1-\\varepsilon_3,\\varepsilon_2-\\varepsilon_3\\rangle=1$。"
+  },
+  {
+    "id": "math/lie-groups/root-systems#3",
+    "node": "math/lie-groups/root-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "在 $\\mathbb R^2$ 中取标准内积，考虑 $B_2$ 型根系 $\\Phi=\\{\\pm\\varepsilon_1,\\pm\\varepsilon_2,\\pm\\varepsilon_1\\pm\\varepsilon_2\\}$。取单根 $\\alpha_1=\\varepsilon_1-\\varepsilon_2$、$\\alpha_2=\\varepsilon_2$。写出正根集、Cartan 矩阵、$\\Phi$ 的根数、$\\dim\\mathfrak{so}_5$，以及 $2\\rho=\\sum_{\\alpha>0}\\alpha$（用 $\\alpha_1,\\alpha_2$ 表示）。",
+    "options": [],
+    "answer": "$\\Phi^+=\\{\\alpha_1,\\alpha_2,\\alpha_1+\\alpha_2,\\alpha_1+2\\alpha_2\\}=\\{\\varepsilon_1-\\varepsilon_2,\\varepsilon_2,\\varepsilon_1,\\varepsilon_1+\\varepsilon_2\\}$，即正根数 $4$、总根数 $8$；$A=\\begin{pmatrix}2&-1\\\\-2&2\\end{pmatrix}$；$\\dim\\mathfrak{so}_5=2+2\\cdot4=10$；$2\\rho=3\\alpha_1+4\\alpha_2=3\\varepsilon_1+\\varepsilon_2$。",
+    "hint": "$\\alpha_1$ 是长根（长平方 $2$），$\\alpha_2$ 是短根（长平方 $1$），故 $\\alpha_1^\\vee=\\alpha_1$、$\\alpha_2^\\vee=2\\alpha_2$。正根由单根的非负组合出发写出；$\\dim\\mathfrak g=r+2|\\Phi^+|$。",
+    "explanation": "正根是最高根 $\\theta=\\varepsilon_1+\\varepsilon_2=\\alpha_1+2\\alpha_2$ 以下的组合：$\\alpha_1=\\varepsilon_1-\\varepsilon_2$、$\\alpha_2=\\varepsilon_2$、$\\alpha_1+\\alpha_2=\\varepsilon_1$、$\\alpha_1+2\\alpha_2=\\varepsilon_1+\\varepsilon_2$，共 $4$ 个正根，故 $|\\Phi|=8$。$\\langle\\alpha_1,\\alpha_1\\rangle=2$、$\\langle\\alpha_2,\\alpha_2\\rangle=1$，故 $\\alpha_1^\\vee=\\alpha_1$、$\\alpha_2^\\vee=2\\alpha_2$。于是\n$A_{11}=2$，$A_{12}=\\langle\\alpha_2,\\alpha_1\\rangle=\\langle\\varepsilon_2,\\varepsilon_1-\\varepsilon_2\\rangle=-1$，$A_{21}=\\langle\\alpha_1,\\alpha_2^\\vee\\rangle=2\\langle\\varepsilon_1-\\varepsilon_2,\\varepsilon_2\\rangle=-2$，$A_{22}=2$，即\n$$A=\\begin{pmatrix}2&-1\\\\-2&2\\end{pmatrix}.$$\n$B_2$ 对应单李代数 $\\mathfrak{so}_5$，秩 $2$，故 $\\dim\\mathfrak{so}_5=\\dim\\mathfrak h+|\\Phi|=2+8=10$（也等于 $r+2|\\Phi^+|=2+8$）。最后由正根求和：$\\alpha_1+\\alpha_2+(\\alpha_1+\\alpha_2)+(\\alpha_1+2\\alpha_2)=3\\alpha_1+4\\alpha_2$，用 $\\varepsilon$ 表示为 $3(\\varepsilon_1-\\varepsilon_2)+4\\varepsilon_2=3\\varepsilon_1+\\varepsilon_2$。这与 $\\rho=\\omega_1+\\omega_2=\\varepsilon_1+\\frac12(\\varepsilon_1+\\varepsilon_2)$ 的 $2$ 倍一致。"
+  },
+  {
+    "id": "math/lie-groups/root-systems#4",
+    "node": "math/lie-groups/root-systems",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\alpha,\\beta\\in\\Phi$ 线性无关，$\\beta+k\\alpha$（$k\\in\\mathbb Z$）中属于 $\\Phi$ 的指标组成整数区间 $[-p,q]$（$p,q\\ge0$）。证明 $\\langle\\beta,\\alpha^\\vee\\rangle=p-q$，并由此说明 $s_\\alpha(\\beta)=\\beta-\\langle\\beta,\\alpha^\\vee\\rangle\\alpha\\in\\Phi$。",
+    "options": [],
+    "answer": "$s_\\alpha(\\beta+k\\alpha)=\\beta-(k+\\langle\\beta,\\alpha^\\vee\\rangle)\\alpha$；$s_\\alpha$ 把该根串双射到自身，比较区间端点得 $p-\\langle\\beta,\\alpha^\\vee\\rangle=q$，即 $\\langle\\beta,\\alpha^\\vee\\rangle=p-q$，进而 $s_\\alpha(\\beta)$ 落在根串中。",
+    "hint": "反射 $s_\\alpha$ 保持根系，故把 $\\alpha$-根串 $\\{\\beta+k\\alpha\\}\\cap\\Phi$ 置换成自身；映射 $k\\mapsto -k-\\langle\\beta,\\alpha^\\vee\\rangle$ 也保持区间 $[-p,q]$。",
+    "explanation": "记 $S=\\{k\\in\\mathbb Z:\\beta+k\\alpha\\in\\Phi\\}$，按题意 $S=[-p,q]\\cap\\mathbb Z$。Weyl 反射 $s_\\alpha$ 保持根系，且 $s_\\alpha(\\alpha)=-\\alpha$、$s_\\alpha(\\beta)=\\beta-\\langle\\beta,\\alpha^\\vee\\rangle\\alpha$，所以\n$$s_\\alpha(\\beta+k\\alpha)=s_\\alpha(\\beta)+k s_\\alpha(\\alpha)=\\beta-(\\langle\\beta,\\alpha^\\vee\\rangle+k)\\alpha.$$\n因此 $s_\\alpha$ 给出 $S$ 到自身的双射，其指标变换为 $k\\mapsto -k-\\langle\\beta,\\alpha^\\vee\\rangle$。该双射把区间 $[-p,q]$ 映到自身，故端点对应端点：$k=-p$ 的像 $p-\\langle\\beta,\\alpha^\\vee\\rangle$ 应等于上端点 $q$，解得 $\\langle\\beta,\\alpha^\\vee\\rangle=p-q$（用 $k=q$ 的像 $-\\langle\\beta,\\alpha^\\vee\\rangle-q=-p$ 也得到同一等式）。于是\n$$s_\\alpha(\\beta)=\\beta-(p-q)\\alpha=\\beta+(q-p)\\alpha\\in\\Phi,$$\n因为 $q-p\\in[-p,q]$：由 $p\\ge0$ 得 $q-p\\le q$，由 $q\\ge0$ 得 $q-p\\ge -p$，故 $\\beta+(q-p)\\alpha$ 确在根串中。这也给出根串长度与 Cartan 整数的基本关系 $\\langle\\beta,\\alpha^\\vee\\rangle=p-q$。"
+  },
+  {
+    "id": "math/lie-groups/root-systems#5",
+    "node": "math/lie-groups/root-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求下列不可约根系的 Weyl 群阶：$A_3$、$B_3$、$D_4$、$G_2$。并说明 $A_3$ 与 $D_3$ 的 Weyl 群为何同构。",
+    "options": [],
+    "answer": "$|W(A_3)|=4!=24$，$|W(B_3)|=2^3\\cdot3!=48$，$|W(D_4)|=2^{3}\\cdot4!=192$，$|W(G_2)|=12$。$D_3\\cong A_3$ 作为根系同构，故 Weyl 群同构（都同构于 $S_4$）。",
+    "hint": "记住 $W(A_n)\\cong S_{n+1}$，$W(B_n)\\cong(\\mathbb Z/2)^n\\rtimes S_n$，$W(D_n)\\cong(\\mathbb Z/2)^{n-1}\\rtimes S_n$，$W(G_2)$ 是阶 $12$ 的二面体群；$D_3\\cong A_3$ 是低秩例外同构。",
+    "explanation": "$A_n$ 的 Weyl 群是置换根 $\\varepsilon_i-\\varepsilon_j$ 的对称群 $S_{n+1}$，故 $|W(A_3)|=4!=24$。$B_n$ 的 Weyl 群是符号变化与置换的半直积 $(\\mathbb Z/2)^n\\rtimes S_n$，故 $|W(B_3)|=2^3\\cdot3!=8\\cdot6=48$。$D_n$ 只允许偶数个符号变化，故 $|W(D_n)|=2^{n-1}\\cdot n!$，特别 $|W(D_4)|=2^3\\cdot4!=8\\cdot24=192$。$G_2$ 的 Weyl 群是正六边形的对称群（二面体群 $D_{12}$，阶 $12$）。最后 $D_3\\cong A_3$ 作为根系同构：二者的 Dynkin 图都是三个顶点的链（$D_3$ 的图是 $A_3$ 的图），故根系的 Cartan 矩阵相同。于是它们的 Weyl 群同构；直接计数也给出 $|W(D_3)|=2^2\\cdot3!=24=|W(A_3)|$，二者都同构于 $S_4$。"
+  },
+  {
+    "id": "math/lie-groups/compact-groups#1",
+    "node": "math/lie-groups/compact-groups",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于紧李群的表示，以下断言正确的是：",
+    "options": [
+      "A. 紧群的每个不可约连续复表示都有限维；且不可约酉表示 $\\pi$ 在 $L^2(G)$ 的正则表示中出现的重数为 $\\dim\\pi$。",
+      "B. 紧群的每个不可约表示都是一维的。",
+      "C. 紧群的所有不可约酉表示在正则表示中出现的重数都相同。",
+      "D. Peter–Weyl 定理断言 $L^2(G)$ 是有限个不可约表示的代数和。"
+    ],
+    "answer": "A",
+    "hint": "Peter–Weyl：$L^2(G)\\cong\\widehat\\bigoplus_\\pi\\operatorname{End}(V_\\pi)$，每个不可约 $\\pi$ 出现 $\\dim V_\\pi$ 次；取 $G=SU(2)$ 可排除 B、C，无限直和排除 D。",
+    "explanation": "紧群的不可约连续表示有限维（由 Peter–Weyl 或紧性），且 Peter–Weyl 给出 $L^2(G)$ 的 Hilbert 空间正交分解 $L^2(G)\\cong\\widehat\\bigoplus_{\\pi\\in\\widehat G}\\operatorname{End}(V_\\pi)$，而 $\\operatorname{End}(V_\\pi)\\cong V_\\pi\\otimes V_\\pi^*\\cong(\\dim V_\\pi)\\,V_\\pi$ 在右正则作用下。因此 $\\pi$ 的重数正是 $\\dim V_\\pi$，A 正确。B 错：$SU(2)$ 有任意维数的不可约表示 $V_m$（$\\dim=m+1$）。C 错：重数等于 $\\dim\\pi$，随 $\\pi$ 变化，例如 $SU(2)$ 中重数分别为 $1,2,3,\\dots$。D 错：分解是无限正交直和的 Hilbert 空间完备化，不是有限代数和。"
+  },
+  {
+    "id": "math/lie-groups/compact-groups#2",
+    "node": "math/lie-groups/compact-groups",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Weyl 维数公式计算 $\\mathfrak{sl}_3$ 的有限维不可约表示 $L(a\\omega_1+b\\omega_2)$（$a,b\\in\\mathbb Z_{\\ge0}$）的维数，并验证 $a=b=1$ 时维数为 $8$。",
+    "options": [],
+    "answer": "$\\dim L(a\\omega_1+b\\omega_2)=\\frac12(a+1)(b+1)(a+b+2)$；$a=b=1$ 时为 $\\frac12\\cdot2\\cdot2\\cdot4=8$。",
+    "hint": "正根为 $\\alpha_1,\\alpha_2,\\alpha_1+\\alpha_2$，$\\rho=\\omega_1+\\omega_2$；用 $\\langle\\omega_i,\\alpha_j^\\vee\\rangle=\\delta_{ij}$，三个因子分别为 $a+1$、$b+1$、$\\frac{a+b+2}{2}$。",
+    "explanation": "$\\mathfrak{sl}_3$ 的正根为 $\\alpha_1,\\alpha_2,\\theta=\\alpha_1+\\alpha_2$，$\\rho=\\omega_1+\\omega_2$，且 $\\langle\\rho,\\alpha_i^\\vee\\rangle=1$。Weyl 维数公式为\n$$\\dim L(\\lambda)=\\prod_{\\alpha>0}\\frac{\\langle\\lambda+\\rho,\\alpha^\\vee\\rangle}{\\langle\\rho,\\alpha^\\vee\\rangle}.$$\n对 $\\lambda=a\\omega_1+b\\omega_2$：对 $\\alpha_1$，分子为 $a+1$、分母为 $1$，因子 $a+1$；对 $\\alpha_2$，因子 $b+1$；对 $\\theta$，分子为 $\\langle\\lambda+\\rho,\\alpha_1^\\vee+\\alpha_2^\\vee\\rangle=(a+1)+(b+1)=a+b+2$，分母为 $2$，因子 $\\frac{a+b+2}{2}$。三者相乘得\n$$\\dim L(a\\omega_1+b\\omega_2)=\\frac{(a+1)(b+1)(a+b+2)}{2}.$$\n取 $a=b=1$ 得 $8$，即伴随表示 $\\mathfrak{sl}_3$（维数 $8$）；$a=1,b=0$ 给出标准表示维数 $3$，均与公式相符。"
+  },
+  {
+    "id": "math/lie-groups/compact-groups#3",
+    "node": "math/lie-groups/compact-groups",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对 $G=SU(2)$，取极大环面 $T=\\{\\operatorname{diag}(e^{i\\theta},e^{-i\\theta})\\}$。写出 Weyl 积分公式，并利用 $\\chi_m(\\theta)=\\frac{\\sin((m+1)\\theta)}{\\sin\\theta}$ 验证 $\\int_{SU(2)}|\\chi_m|^2\\,dg=1$。",
+    "options": [],
+    "answer": "$\\int_G f\\,dg=\\frac1{|W|}\\int_T f(t)|\\Delta(t)|^2\\,dt$，这里 $|W|=2$，$T$ 上概率 Haar 测度 $dt=\\frac{d\\theta}{2\\pi}$，且 $|\\Delta|^2=4\\sin^2\\theta$。代入得\n$\\int_G|\\chi_m|^2dg=\\frac1{2}\\cdot\\frac1{2\\pi}\\int_0^{2\\pi}|\\chi_m|^2\\,4\\sin^2\\theta\\,d\\theta=\\frac1{2\\pi}\\int_0^{2\\pi}2\\sin^2((m+1)\\theta)\\,d\\theta=1$。",
+    "hint": "$SU(2)$ 的根为 $\\pm\\alpha$，$\\alpha(\\operatorname{diag}(e^{i\\theta},e^{-i\\theta}))=e^{2i\\theta}$，故 $\\Delta=t^{\\alpha/2}-t^{-\\alpha/2}=2i\\sin\\theta$；Weyl 群阶为 $2$，正值函数取模平方。",
+    "explanation": "$SU(2)$ 的极大环面 $T=\\{\\operatorname{diag}(e^{i\\theta},e^{-i\\theta}):\\theta\\in\\mathbb R\\}$，Weyl 群 $W=N(T)/T$ 阶为 $2$（对应 $\\theta\\mapsto-\\theta$），$T$ 上的概率 Haar 测度为 $dt=\\frac{d\\theta}{2\\pi}$。根为 $\\pm\\alpha$，其中 $\\alpha(\\operatorname{diag}(e^{i\\theta},e^{-i\\theta}))=e^{2i\\theta}$，于是 Weyl 分母\n$$\\Delta(t)=t^{\\alpha/2}-t^{-\\alpha/2}=e^{i\\theta}-e^{-i\\theta}=2i\\sin\\theta,\\qquad |\\Delta(t)|^2=4\\sin^2\\theta.$$\nWeyl 积分公式为（归一化 Haar 测度）\n$$\\int_G f\\,dg=\\frac1{|W|}\\int_T f(t)|\\Delta(t)|^2\\,dt=\\frac12\\cdot\\frac1{2\\pi}\\int_0^{2\\pi}f(\\theta)\\,4\\sin^2\\theta\\,d\\theta.$$\n代入类函数 $f=|\\chi_m|^2$，注意 $\\chi_m(\\theta)\\sin\\theta=\\sin((m+1)\\theta)$：\n$$\\int_{SU(2)}|\\chi_m|^2\\,dg=\\frac1{2\\pi}\\int_0^{2\\pi}2\\sin^2((m+1)\\theta)\\,d\\theta=1,$$\n因为 $m+1$ 是正整数，$\\int_0^{2\\pi}\\sin^2(k\\theta)\\,d\\theta=\\pi$。对 $m=0$ 余项同样成立（$\\chi_0=1$，公式给出 $\\frac1{2\\pi}\\int_0^{2\\pi}2\\sin^2\\theta\\,d\\theta=1$）。这验证了不可约特征标 $\\chi_m$ 的 $L^2(G)$ 范数为 $1$。"
+  },
+  {
+    "id": "math/lie-groups/compact-groups#4",
+    "node": "math/lie-groups/compact-groups",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $G$ 为紧群，$\\pi:G\\to U(d)$ 是不可约酉表示。证明矩阵系数满足 Schur 正交关系\n$$\\int_G\\pi_{ij}(g)\\overline{\\pi_{kl}(g)}\\,dg=\\frac1d\\,\\delta_{ik}\\delta_{jl}.$$",
+    "options": [],
+    "answer": "对任意矩阵 $A$ 定义 $T_A=\\int_G\\pi(g)A\\pi(g)^*\\,dg$。$T_A$ 与所有 $\\pi(h)$ 交换，由 Schur 引理 $T_A=(\\operatorname{tr}A/d)I$；取 $A=E_{lk}$ 并比较矩阵元。",
+    "hint": "$T_A$ 的 $G$-等变性来自 Haar 测度不变性；$\\operatorname{tr}T_A=\\operatorname{tr}A$ 给出标量 $\\frac{\\operatorname{tr}A}{d}$。取矩阵单位 $A=E_{lk}$，则 $\\pi(g)E_{lk}\\pi(g)^*$ 的 $(i,j)$ 元为 $\\pi_{il}(g)\\overline{\\pi_{jk}(g)}$。",
+    "explanation": "对 $A\\in M_d(\\mathbb C)$ 定义\n$$T_A=\\int_G\\pi(g)A\\pi(g)^*\\,dg.$$\n对任意 $h\\in G$，由 Haar 测度右不变，\n$$\\pi(h)T_A\\pi(h)^*=\\int_G\\pi(hg)A\\pi(hg)^*\\,dg=T_A,$$\n故 $T_A$ 与 $\\pi(h)$ 交换。由 Schur 引理 $T_A=\\lambda I_d$。两边取迹：$d\\lambda=\\operatorname{tr}T_A=\\int_G\\operatorname{tr}(\\pi(g)A\\pi(g)^*)\\,dg=\\operatorname{tr}A$，所以 $\\lambda=\\frac{\\operatorname{tr}A}{d}$，即 $T_A=\\frac{\\operatorname{tr}A}{d}I_d$。取矩阵单位 $A=E_{lk}$，$\\operatorname{tr}E_{lk}=\\delta_{lk}$，而\n$$(T_{E_{lk}})_{ij}=\\sum_{a,b=1}^d(E_{lk})_{ab}\\int_G\\pi_{ia}(g)\\overline{\\pi_{jb}(g)}\\,dg=\\int_G\\pi_{il}(g)\\overline{\\pi_{jk}(g)}\\,dg,$$\n与 $\\frac{\\operatorname{tr}E_{lk}}{d}\\delta_{ij}=\\frac{\\delta_{lk}}d\\delta_{ij}$ 比较，得\n$$\\int_G\\pi_{il}(g)\\overline{\\pi_{jk}(g)}\\,dg=\\frac1d\\,\\delta_{ij}\\delta_{lk}.$$\n把指标 $l$ 改记为 $j$、$k$ 改记为 $l$ 即得所证等式 $\\int_G\\pi_{ij}\\overline{\\pi_{kl}}=\\frac1d\\delta_{ik}\\delta_{jl}$。"
+  },
+  {
+    "id": "math/lie-groups/compact-groups#5",
+    "node": "math/lie-groups/compact-groups",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "说明 Weyl 积分公式\n$$\\int_G f\\,dg=\\frac1{|W|}\\int_T f(t)|\\Delta(t)|^2\\,dt$$\n（$f$ 为类函数，$G$ 为紧连通李群，$T$ 为极大环面）中因子 $1/|W|$ 与 $|\\Delta(t)|^2$ 的来源。可讨论映射 $\\Psi:G/T\\times T\\to G$，$(gT,t)\\mapsto gtg^{-1}$ 的纤维与线性化。",
+    "options": [],
+    "answer": "$G$ 中每个元素都共轭到 $T$ 中某个元素，故 $\\Psi$ 满；对正则点（中心化子等于 $T$）纤维大小为 $|N_G(T)/T|=|W|$，这给出 $1/|W|$。将 $\\Psi$ 在 $(T,t)$ 附近线性化，法向方向上的微分是 $1-\\operatorname{Ad}(t^{-1})$ 在 $\\mathfrak g/\\mathfrak t$ 上的作用，其行列式的绝对值等于 $|\\Delta(t)|^2=\\prod_{\\alpha>0}|t^\\alpha-1|^2$；乘以 $T$ 方向（无因子）后即得 $|\\Delta(t)|^2$。",
+    "hint": "先认可 $\\Psi$ 的满射性与一般点的纤维；用 $\\operatorname{Ad}(t)$ 在 $\\mathfrak g/\\mathfrak t$ 上的特征值分解（根空间）来算 Jacobian。注意奇异点集是低维的、对积分无贡献。",
+    "explanation": "(1) 满射性：用 $G/T$ 上的 Morse 理论或“每个元素都落在某个极大环面中”的共轭定理，知 $\\Psi$ 是满射；在 $G$ 中，中心化子含 $T$ 的元素的集合是满测度的（中心化子维数大于 $r$ 的元素形成真代数子簇、测度为零）。 (2) 纤维：若 $gtg^{-1}=g't'g'^{-1}$，对正则点有 $t,t'$ 处于 $T$ 的同一共轭轨道，适当取 $g'$ 后可设 $t'=t$；于是 $g^{-1}g'\\in N_G(T)$，不同的 $g'$ 只差 $N_G(T)$ 中的元素，而 $N_G(T)/T=W$，故一般纤维恰有 $|W|$ 个点。由于 $\\Psi$ 是 $|W|$-重覆盖（在正则点处），对类函数有换元公式\n$$\\int_{G/T\\times T}(f\\circ\\Psi)\\,\\lvert J_\\Psi\\rvert\\,d(gT)\\,dt=|W|\\int_G f\\,dg,\\qquad\\text{即}\\qquad\\int_G f\\,dg=\\frac1{|W|}\\int_{G/T\\times T}(f\\circ\\Psi)\\,\\lvert J_\\Psi\\rvert\\,d(gT)\\,dt.$$\n(3) 线性化与 Jacobian：在单位元附近，将 $G/T$ 的切空间与 $\\mathfrak g/\\mathfrak t$ 等同。映射 $(X\\bmod\\mathfrak t,t')\\mapsto e^X t'e^{-X}$ 对 $t'=t$ 的微分在 $X$ 方向为 $X-\\operatorname{Ad}(t^{-1})X$，在 $T$ 方向上是恒等（$T$ 上取 Haar 测度，平移不变）；$\\operatorname{Ad}(t)$ 在 $\\mathfrak g/\\mathfrak t$ 上复化为根空间 $\\mathfrak g_\\alpha$ 的直和，$\\operatorname{Ad}(t)$ 在 $\\mathfrak g_\\alpha$ 上的特征值为 $t^\\alpha$。于是\n$$\\det\\bigl(1-\\operatorname{Ad}(t^{-1})|_{\\mathfrak g/\\mathfrak t}\\bigr)=\\prod_{\\alpha\\in\\Phi}(1-t^{-\\alpha})=\\prod_{\\alpha>0}(1-t^\\alpha)(1-t^{-\\alpha}).$$\n而 $\\Delta(t)=\\prod_{\\alpha>0}(t^{\\alpha/2}-t^{-\\alpha/2})$，故 $|\\Delta(t)|^2=\\prod_{\\alpha>0}(2-t^\\alpha-t^{-\\alpha})=\\prod_{\\alpha>0}(1-t^\\alpha)(1-t^{-\\alpha})$。因此体积元恰为 $|\\Delta(t)|^2\\,d(gT)\\,dt$，结合 $|W|$ 因子即得 Weyl 积分公式。对 $g\\in G$ 用 $t\\mapsto gtg^{-1}$ 把积分化为对 $G/T\\times T$ 的积分，维数匹配；奇异点（有额外中心化子的点、$t$ 落在根超平面上）是零测集，不影响结果。"
+  }
+]

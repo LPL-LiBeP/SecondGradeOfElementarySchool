@@ -1,0 +1,272 @@
+[
+  {
+    "id": "chemistry/environmental-chemistry/atmosphere#1",
+    "node": "chemistry/environmental-chemistry/atmosphere",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "光化学烟雾中，VOCs 使臭氧净积累的关键原因是：",
+    "options": [
+      "A. VOCs 直接光解产生氧原子",
+      "B. VOCs 氧化产生的过氧自由基把 NO 氧化为 $\\mathrm{NO_2}$，从而供应 $\\mathrm{NO_2}$ 光解并减少 $\\mathrm{NO}$ 对臭氧的消耗",
+      "C. VOCs 吸收紫外线使大气升温",
+      "D. VOCs 与臭氧反应直接生成 $\\mathrm{NO_2}$"
+    ],
+    "answer": "B",
+    "hint": "先把 NOx–O3 光稳态写出来，再看过氧自由基如何介入。",
+    "explanation": "仅有 NOx 时，$\\mathrm{NO_2}$ 光解产生 $\\mathrm{O_3}$ 与 NO，而 $\\mathrm{O_3}$ 又与 NO 反应再生 $\\mathrm{NO_2}$，形成光稳态，臭氧不能净积累。VOCs 被 OH 氧化生成 $\\mathrm{RO_2}$、$\\mathrm{HO_2}$ 等过氧自由基，它们把 NO 氧化为 $\\mathrm{NO_2}$，但不消耗臭氧，相当于为 $\\mathrm{NO_2}$ 光解补充原料，从而打破平衡、使臭氧净生成。这是 VOCs 与 NOx 控制非线性的化学根源。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/atmosphere#2",
+    "node": "chemistry/environmental-chemistry/atmosphere",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "温室效应与平流层臭氧损耗的机制有何不同？为什么 CFCs 同时与这两个问题有关？",
+    "options": [],
+    "answer": "温室效应是温室气体吸收地表长波红外辐射并使低层大气增温；臭氧损耗是平流层臭氧被 Cl、Br 等自由基催化分解。CFCs 在对流层稳定、可上升到平流层并在紫外下释放氯，消耗臭氧；同时 CFCs 是强红外吸收气体，也是温室气体。",
+    "hint": "一个涉及长波红外吸收，一个涉及紫外光解与催化循环。",
+    "explanation": "温室效应的物理机制是 $\\mathrm{CO_2}$、$\\mathrm{CH_4}$、水汽等温室气体吸收地表向上发射的红外辐射并再辐射，使地表温度高于无温室气体时的辐射平衡温度。平流层臭氧损耗则是臭氧在催化循环中被分解：CFCs 光解释放氯，氯原子循环参与 $\\mathrm{O_3}$ 的破坏；极地云与极涡进一步放大这一过程。CFCs 在对流层稳定，能扩散至平流层；同时其 C–F、C–Cl 键的红外吸收很强，全球变暖潜能（GWP）远高于 $\\mathrm{CO_2}$，所以既破坏臭氧又贡献温室效应。两者的化学机制不同，不能混为一谈。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/atmosphere#3",
+    "node": "chemistry/environmental-chemistry/atmosphere",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "查普曼循环可以解释平流层臭氧层的存在，但不能完全解释实际臭氧浓度。主要原因是：",
+    "options": [
+      "A. 查普曼循环忽略了 $\\mathrm{HO_x}$、$\\mathrm{NO_x}$、氯和溴自由基对臭氧的催化损耗",
+      "B. 查普曼循环没有包含氧分子的光解",
+      "C. 氧分子不能吸收紫外辐射",
+      "D. 平流层中没有臭氧生成"
+    ],
+    "answer": "A",
+    "hint": "查普曼循环只包含纯氧物种的生成与光解，低估了额外损耗。",
+    "explanation": "查普曼循环包含 $\\mathrm{O_2}$ 光解生成 O、O 与 $\\mathrm{O_2}$ 结合生成 $\\mathrm{O_3}$、$\\mathrm{O_3}$ 光解及 O 与 $\\mathrm{O_3}$ 反应等步骤，可说明臭氧层存在，但单独计算会高估臭氧浓度。实际平流层还需计入 $\\mathrm{HO_x}$、$\\mathrm{NO_x}$、$\\mathrm{ClO_x}$、$\\mathrm{BrO_x}$ 等催化损耗循环，这些循环以自由基为催化剂，将 O 和 $\\mathrm{O_3}$ 转化为 $\\mathrm{O_2}$，因此臭氧浓度低于纯查普曼循环预测。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/atmosphere#4",
+    "node": "chemistry/environmental-chemistry/atmosphere",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么南极臭氧洞在春季最严重？极地平流层云（PSC）与极涡在其中起什么作用？",
+    "options": [],
+    "answer": "冬季极涡隔离极地空气、气温极低，形成 PSC；在 PSC 表面，HCl 与 $\\mathrm{ClONO_2}$ 等储库物种发生异相反应生成 $\\mathrm{Cl_2}$ 等；春季光照恢复后 $\\mathrm{Cl_2}$ 光解释放大量氯，催化臭氧分解，因此臭氧洞在春季最严重。极涡阻止空气交换，使损耗持续累积。",
+    "hint": "从“储库物种 → 活性氯”的活化过程与光照条件考虑。",
+    "explanation": "南极冬季出现强极涡，内部空气与中纬度隔离、温度极低，形成含硝酸与硫酸的极地平流层云。云滴表面发生异相反应，把相对惰性的储库物种 HCl、$\\mathrm{ClONO_2}$ 等转化为 $\\mathrm{Cl_2}$、$\\mathrm{ClONO_2}$ 等易光解物种；冬季没有阳光，氯不释放，臭氧损耗较小。春季阳光返回后，$\\mathrm{Cl_2}$ 光解产生氯原子，氯催化循环大量消耗臭氧；极涡的隔离作用使低臭氧空气留在极地，直至极涡瓦解才与外界混合。因此臭氧洞具有显著季节性与区域特征。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/atmosphere#5",
+    "node": "chemistry/environmental-chemistry/atmosphere",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "某湖泊因酸沉降而酸化，最可能导致水生生物受损的直接化学机制是：",
+    "options": [
+      "A. 湖水中的碳酸氢盐增加，使钙离子沉淀",
+      "B. 酸输入淋溶土壤释放 $\\mathrm{Al^{3+}}$ 并消耗交换性盐基，游离铝损伤鱼鳃、降低钙等营养元素的可用性",
+      "C. 酸沉降使细菌固氮作用增强，导致溶解氧升高",
+      "D. 酸性水体使溶解氧溶解度显著增大，促进鱼类生长"
+    ],
+    "answer": "B",
+    "hint": "考虑酸沉降对土壤阳离子交换与铝活化的影响。",
+    "explanation": "酸沉降消耗土壤中的交换性盐基（如 $\\mathrm{Ca^{2+}}$、$\\mathrm{Mg^{2+}}$），并释放吸附态铝，使 $\\mathrm{Al^{3+}}$ 进入水体。游离铝对鱼类鳃组织有直接毒性，还会干扰钙代谢；同时钙、镁等营养元素被淋失，降低水生生物耐受性。选项 A 方向相反（酸化通常消耗碳酸氢盐而非增加）；酸沉降不必然增强固氮，也不改善溶解氧；酸性水体不会显著提高氧溶解度。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/water-soil#1",
+    "node": "chemistry/environmental-chemistry/water-soil",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "碱度与 pH 有何区别？为什么高碱度的水体通常对酸沉降有更强的缓冲能力？",
+    "options": [],
+    "answer": "pH 是氢离子活度的强度指标，碱度是能与强酸反应的碱性物质总量（如 $\\mathrm{HCO_3^-}$、$\\mathrm{CO_3^{2-}}$、$\\mathrm{OH^-}$）的容量指标；高碱度意味着更多质子可被中和，因此加酸时 pH 变化较小、缓冲能力强。",
+    "hint": "区分“强度”与“容量”。",
+    "explanation": "pH 反映瞬时 $[\\mathrm{H^+}]$ 活度，是强度量；碱度反映水体中和强酸的总能力，是容量量。碳酸体系中碱度近似为 $[\\mathrm{HCO_3^-}]+2[\\mathrm{CO_3^{2-}}]+[\\mathrm{OH^-}]-[\\mathrm{H^+}]$。向高碱度水体加少量酸，$\\mathrm{HCO_3^-}$ 等消耗质子，pH 变化较小；当碱性物质耗尽后，pH 才会急剧下降。因此不能只凭 pH 判断水体是否容易酸化，还应知道其碱度与缓冲容量。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/water-soil#2",
+    "node": "chemistry/environmental-chemistry/water-soil",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于生化需氧量（BOD）与化学需氧量（COD），下列说法正确的是：",
+    "options": [
+      "A. COD 只氧化可生物降解的有机物",
+      "B. BOD₅ 通常指 20 ℃、避光条件下培养 5 天，微生物氧化有机物所消耗的溶解氧",
+      "C. COD 不会氧化水中的亚硝酸盐、硫化物等无机还原性物质",
+      "D. BOD/COD 比值越高，说明废水的可生化性越差"
+    ],
+    "answer": "B",
+    "hint": "注意 BOD 依赖微生物培养条件，COD 用强氧化剂。",
+    "explanation": "BOD₅ 是在 20 ℃、避光条件下培养 5 天，由微生物分解有机物所消耗的溶解氧，反映可生物降解部分的需氧量。COD 用重铬酸钾或高锰酸钾等强氧化剂在酸性条件下氧化水样，测定耗氧量，测定快、范围广，但会氧化部分无机还原性物质（如亚硝酸盐、硫化物、亚铁），因此并不专一对应“可生物降解有机物”。BOD/COD 比值越高，通常说明可生化性越好，而非越差。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/water-soil#3",
+    "node": "chemistry/environmental-chemistry/water-soil",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "淡水湖泊富营养化治理中，常优先控制磷。下列解释最合理的是：",
+    "options": [
+      "A. 磷在淡水水体中常为限制因子，且没有像氮那样的气态循环回到大气，削减外源磷较直接",
+      "B. 蓝藻完全不能利用硝酸盐",
+      "C. 磷对所有水生生物的毒性都高于氮",
+      "D. 氮从不参与富营养化"
+    ],
+    "answer": "A",
+    "hint": "从限制因子与元素的生物地球化学循环考虑。",
+    "explanation": "藻类生长需要氮、磷等营养盐。淡水中磷的浓度通常较低，且磷没有气态形式回到大气，主要随水与颗粒输入，削减外源磷可直接降低藻类生长上限；部分蓝藻还能固定大气 $\\mathrm{N_2}$，当磷充足时氮可能不是限制因子。因此控磷常是淡水富营养化的优先策略。但蓝藻并非完全不能利用硝酸盐；磷的毒性并不必然高于氮；氮同样参与富营养化，只是当氮磷比或群落结构不同时，控氮也可能是必要的。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/water-soil#4",
+    "node": "chemistry/environmental-chemistry/water-soil",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么 Cr(VI) 与 Cr(III)、甲基汞与无机汞的毒性差异巨大？氧化还原条件如何改变它们的形态与生物有效性？",
+    "options": [],
+    "answer": "Cr(VI) 以铬酸根等阴离子形式存在，溶解性与迁移性强、可进入细胞并具强氧化性/致癌性；Cr(III) 易水解沉淀、生物膜透过性低，毒性较低。甲基汞脂溶性强、易透过生物膜并沿食物链放大，毒性远高于无机汞。氧化条件促进 Cr(III)→Cr(VI)，厌氧沉积物中微生物甲基化使 Hg 转为甲基汞，改变形态、迁移与毒性。",
+    "hint": "分别从价态、电荷、溶解性、脂溶性与生物膜透过性分析。",
+    "explanation": "$\\mathrm{Cr(VI)}$ 主要以 $\\mathrm{CrO_4^{2-}}$、$\\mathrm{HCrO_4^-}$ 存在，与 $\\mathrm{SO_4^{2-}}$ 结构类似，可通过阴离子转运进入细胞，并在细胞内还原产生活性氧、造成 DNA 损伤；$\\mathrm{Cr(III)}$ 易形成氢氧化物沉淀、被颗粒物吸附，膜透过性低，因此毒性小得多。氧化条件（高 Eh）有利于 Cr(III) 氧化为 Cr(VI)，提高迁移性。汞在厌氧沉积物中可被硫酸盐还原菌、产甲烷菌等甲基化生成甲基汞；甲基汞脂溶性强、与巯基结合，易通过生物膜并生物放大，造成中枢神经毒性。因此评价重金属风险必须做形态分析，不能只看总量。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/water-soil#5",
+    "node": "chemistry/environmental-chemistry/water-soil",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某土壤容重 $\\rho_b=1.5\\ \\mathrm{g\\,cm^{-3}}$，含水率 $\\theta=0.30$，污染物分配系数 $K_d=2.0\\ \\mathrm{cm^3\\,g^{-1}}$。求迟滞因子 $R=1+(\\rho_b/\\theta)K_d$，并说明其环境含义。",
+    "options": [],
+    "answer": "$R=11$；污染物在土壤中的迁移速度约为水流的 $1/11$，明显滞后并易在表层积累。",
+    "hint": "直接代入 $R=1+(\\rho_b/\\theta)K_d$。",
+    "explanation": "$R=1+(1.5/0.30)\\times2.0=1+5\\times2=11$。迟滞因子描述污染物迁移相对于水流的减速倍数：$R=11$ 表示污染物平均以约水流速度的 $1/11$ 迁移。$K_d$ 越大、容重越高或含水率越低，$R$ 越大，污染物越倾向被土壤颗粒吸附、滞留在表层；因此 $K_d$ 高的疏水有机物与强吸附重金属不易进入地下水，但可能在表层长期累积并形成污染库。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/pollutants#1",
+    "node": "chemistry/environmental-chemistry/pollutants",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "持久性有机污染物（POPs）通常同时具备下列哪一组特征？",
+    "options": [
+      "A. 持久性、生物富集性、长距离迁移能力、高毒性",
+      "B. 易挥发、易水解、易光解、低毒性",
+      "C. 高水溶性、易生物降解、短半衰期、低富集",
+      "D. 只发生一次排放、不转化、不迁移、无毒"
+    ],
+    "answer": "A",
+    "hint": "回忆《斯德哥尔摩公约》对 POPs 的定义要素。",
+    "explanation": "POPs 通常具有持久性（难降解、环境半衰期长）、生物富集性（亲脂、易在脂肪中蓄积）、长距离迁移能力（可随大气或水流到达远离排放源的地区）与高毒性（致癌、内分泌干扰、免疫毒性等）。易挥发/易降解、高水溶性/低富集等性质恰恰与 POPs 特征相反。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/pollutants#2",
+    "node": "chemistry/environmental-chemistry/pollutants",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于辛醇–水分配系数 $\\log K_{ow}$ 与生物富集的关系，下列说法正确的是：",
+    "options": [
+      "A. $\\log K_{ow}$ 越大，生物富集因子一定单调增大",
+      "B. 生物富集与 $\\log K_{ow}$ 大致呈倒 U 形：中等疏水性（约 3–6）最强，过高则因水相浓度极低、膜透过受限而下降",
+      "C. $\\log K_{ow}$ 只适用于无机金属",
+      "D. $\\log K_{ow}$ 与生物富集完全无关"
+    ],
+    "answer": "B",
+    "hint": "亲脂性既促进分配进入生物，也降低水相自由浓度与膜透过。",
+    "explanation": "中等疏水性的有机物（$\\log K_{ow}$ 约 3–6）既易从水相分配到生物脂质，又不会因过度疏水而被沉积物或颗粒物牢牢吸附；$\\log K_{ow}$ 太高时，水相自由浓度极低，从水到生物的传质受限，且大分子难透过膜，生物富集反而下降。因此 BCF 与 $\\log K_{ow}$ 常呈倒 U 形，并受生物代谢、食物链结构与摄取途径影响。$K_{ow}$ 常用于有机污染物，不用于描述无机金属。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/pollutants#3",
+    "node": "chemistry/environmental-chemistry/pollutants",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某污染物亨利常数很大而 $K_{oc}$ 较小，下列哪项最符合其环境归趋？",
+    "options": [
+      "A. 易从水相挥发进入大气，且不易被沉积物有机质吸附",
+      "B. 强烈吸附在沉积物上，几乎不挥发",
+      "C. 主要蓄积在生物脂肪中，不进入大气",
+      "D. 易被土壤矿物永久固定，不迁移"
+    ],
+    "answer": "A",
+    "hint": "亨利常数控制气–液分配，$K_{oc}$ 控制有机质–水分配。",
+    "explanation": "亨利常数大表示相同水浓度下气相分压高，污染物易从水相挥发到大气；$K_{oc}$ 小表示在土壤/沉积物有机质上的吸附弱，$K_d$ 小，污染物更倾向于随水迁移而不是留在固相。两者结合，该物质易挥发、易随水迁移，而非强吸附或主要蓄积于脂肪。需要注意的是，亨利常数有不同定义，比较时应统一量纲与温度。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/pollutants#4",
+    "node": "chemistry/environmental-chemistry/pollutants",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么“污染物降解快”不等于“环境风险降低”？请举例说明。",
+    "options": [],
+    "answer": "降解只是母体浓度下降，若生成毒性更强、更持久或更易迁移的代谢产物，综合风险可能上升。例如 DDT 降解为 DDE 仍持久且具生物富集性，四氯化碳还原脱氯可生成氯仿等毒性产物；评价应同时考虑母体与转化产物的归趋和毒性。",
+    "hint": "关注“母体消失”与“毒性/迁移性变化”是否同步。",
+    "explanation": "降解速率常以母体半衰期衡量，但环境风险由母体及所有转化产物的浓度、毒性、持久性与生物富集性共同决定。DDT 在环境中转化为 DDE，DDE 仍难降解、亲脂并可在食物链富集，且与鸟类蛋壳变薄相关；四氯化碳在厌氧条件下还原脱氯可生成氯仿，毒性仍高；某些多环芳烃的氧化产物可能比母体更活泼。因此评价修复效果不能只看母体去除率，还要做产物鉴定、毒性测试与归趋分析。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/pollutants#5",
+    "node": "chemistry/environmental-chemistry/pollutants",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某沉积物中检出两种二噁英类同类物：X 浓度 $1.0\\ \\mathrm{ng\\,g^{-1}}$，TEF 为 $0.10$；Y 浓度 $2.0\\ \\mathrm{ng\\,g^{-1}}$，TEF 为 $0.05$。求总毒性当量 TEQ（以 2,3,7,8-TCDD 计）。",
+    "options": [],
+    "answer": "$0.20\\ \\mathrm{ng\\,g^{-1}}$（TCDD 当量）",
+    "hint": "$\\mathrm{TEQ}=\\sum_i C_i\\times\\mathrm{TEF}_i$。",
+    "explanation": "TEQ 把各同类物的浓度按其相对 2,3,7,8-TCDD 的毒性当量因子加权求和：$\\mathrm{TEQ}=1.0\\times0.10+2.0\\times0.05=0.10+0.10=0.20\\ \\mathrm{ng\\,g^{-1}}$（TCDD 当量）。TEF 基于同系物与 TCDD 相对毒性的共识值；该指标只反映二噁英类毒性，不等于总毒性风险，仍需结合其他污染物与暴露途径评价。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/green-chemistry#1",
+    "node": "chemistry/environmental-chemistry/green-chemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于原子经济性，下列说法正确的是：",
+    "options": [
+      "A. 原子经济性同时考虑产率、溶剂与分离过程",
+      "B. 原子经济性 = 目标产物摩尔质量 / 反应物摩尔质量总和 × 100%，只由化学计量式决定，与产率无关",
+      "C. 原子经济性高一定意味着 E 因子低",
+      "D. 原子经济性只适用于催化反应"
+    ],
+    "answer": "B",
+    "hint": "回忆 Trost 的定义：只算反应物中的原子有多少进入目标产物。",
+    "explanation": "原子经济性由目标产物摩尔质量除以按化学计量参与的反应物摩尔质量总和得到，只由反应式决定，是理论上的上限指标。它不考虑产率、过量试剂、溶剂、催化剂与后处理，因此原子经济性高并不必然 E 因子低；它适用于任何化学反应，不限于催化。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/green-chemistry#2",
+    "node": "chemistry/environmental-chemistry/green-chemistry",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某工艺生产 $10\\ \\mathrm{kg}$ 产品，同时产生 $40\\ \\mathrm{kg}$ 废物。求 E 因子。若通过溶剂回收把废物降至 $15\\ \\mathrm{kg}$，E 因子变为多少？",
+    "options": [],
+    "answer": "原 E 因子为 4；回收后为 1.5（均以 kg 废物/kg 产品计）",
+    "hint": "$E=$ 废物质量/产品质量。",
+    "explanation": "原 $E=40/10=4$，即每生产 1 kg 产品产生 4 kg 废物；溶剂回收后 $E=15/10=1.5$。E 因子越接近 0 越好，能直观反映实际工艺的废物强度。但 E 因子不区分废物的毒性、是否危险或是否可资源化，因此还需与原子经济性、PMI、毒性与生命周期评价结合。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/green-chemistry#3",
+    "node": "chemistry/environmental-chemistry/green-chemistry",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列做法最符合绿色化学“催化优于化学计量试剂”原则的是：",
+    "options": [
+      "A. 使用过量重铬酸钾将醇氧化为酮",
+      "B. 用 $\\mathrm{O_2}$ 或 $\\mathrm{H_2O_2}$ 作氧源，配合可回收的催化剂氧化醇",
+      "C. 为保护官能团额外增加保护基步骤",
+      "D. 使用二氯甲烷作反应溶剂并直接排放"
+    ],
+    "answer": "B",
+    "hint": "化学计量试剂在使用后变成副产物，催化则只需少量且可回收。",
+    "explanation": "重铬酸钾是化学计量氧化剂，铬被还原后成为含铬废物，原子经济性低且毒性高；用 $\\mathrm{O_2}$ 或 $\\mathrm{H_2O_2}$ 作氧源并配合可回收催化剂，可大幅减少试剂用量与金属废物，同时提高选择性。增加保护基违反“减少衍生化”原则；二氯甲烷是卤代溶剂，直接排放不符合绿色溶剂与废物管理原则。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/green-chemistry#4",
+    "node": "chemistry/environmental-chemistry/green-chemistry",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么“使用催化剂”不自动等于绿色工艺？评价催化工艺的绿色性应关注哪些因素？",
+    "options": [],
+    "answer": "催化剂可能含贵金属或有毒金属，存在浸出、失活与回收能耗问题；还需关注溶剂、能耗、选择性、副产物、催化剂制备与生命周期影响。绿色性应综合原子经济性、E 因子、PMI、催化剂毒性与可回收性、能耗与 LCA 评价。",
+    "hint": "催化只是降低活化能与试剂用量，但催化剂本身的制备、回收与毒性也计入环境负荷。",
+    "explanation": "催化能降低活化能、提高选择性并替代化学计量试剂，但绿色性取决于全流程：催化剂若含 Pd、Pt、Rh 等贵金属，其开采、精炼与回收能耗高；均相催化剂难分离，多相催化剂可能浸出金属；催化剂失活会增加补充量与废物；反应仍需溶剂、加热与后处理。因此不能只看“有催化”一个标签。评价时应报告原子经济性、E 因子或 PMI、催化剂用量与回收率、金属残留、溶剂毒性、能耗与 LCA 结果；同时注意安全性与经济可行性。"
+  },
+  {
+    "id": "chemistry/environmental-chemistry/green-chemistry#5",
+    "node": "chemistry/environmental-chemistry/green-chemistry",
+    "difficulty": 4,
+    "type": "short",
+    "question": "比较源头减量与末端治理在污染控制中的地位，并举例说明末端治理可能带来的二次环境问题。",
+    "options": [],
+    "answer": "源头减量在污染物生成前减少其产生，处于废物管理层级最高位，能同时降低处理负荷与资源消耗；末端治理是在污染物产生后去除或转化，是必要保障但优先级较低。末端治理可能产生二次污染，例如烟气脱硫产生石膏/废水，废水生化处理产生污泥，垃圾焚烧产生飞灰与二噁英，除尘收集的粉尘仍需处置。",
+    "hint": "从物质守恒与废物层级出发：处理只能转移或转化，不能消除质量。",
+    "explanation": "源头减量通过绿色化学设计、催化替代化学计量试剂、溶剂回收与过程强化，在污染物生成前减少其数量与危害，是预防原则的体现；末端治理则在污染物产生后采用除尘、脱硫脱硝、吸附、生化处理、焚烧等手段，虽能在排放口降低浓度，但不减少工艺产生的废物总量。末端治理可能带来二次问题：湿法脱硫产生大量石膏与废水；活性污泥法产生剩余污泥，需进一步稳定化与处置；焚烧可回收能量但产生飞灰（含重金属、二噁英）与烟气，需要专门处理；吸附饱和后的吸附剂成为危险废物。因此应优先源头减量与过程集成，末端治理作为最后保障，并对其二次废物做全流程管理。"
+  }
+]

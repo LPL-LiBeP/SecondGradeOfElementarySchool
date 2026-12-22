@@ -1,0 +1,417 @@
+[
+  {
+    "id": "chemistry/instrumental-analysis/spectroscopy-intro#1",
+    "node": "chemistry/instrumental-analysis/spectroscopy-intro",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于电磁辐射的能量，下列说法正确的是：",
+    "options": [
+      "A. 波长越长，光子能量越大",
+      "B. 波数越大，光子能量越大",
+      "C. 频率越低，光子能量越大",
+      "D. 光子能量与波长成正比"
+    ],
+    "answer": "B",
+    "hint": "利用 $E=h\\nu=hc/\\lambda=hc\\tilde\\nu$ 比较各量与能量的关系。",
+    "explanation": "由 $E=h\\nu=hc/\\lambda=hc\\tilde\\nu$ 可知，光子能量与频率、波数成正比，与波长成反比。A、D 把反比关系说反了；C 与 $E=h\\nu$ 矛盾；B 正确，波数越大能量越高。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/spectroscopy-intro#2",
+    "node": "chemistry/instrumental-analysis/spectroscopy-intro",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "分子的电子吸收光谱通常呈带状，而原子发射光谱呈线状，主要原因是：",
+    "options": [
+      "A. 分子光谱仪的狭缝总是比原子光谱仪宽",
+      "B. 电子跃迁的能量总是低于振动跃迁",
+      "C. 电子跃迁常伴随振动、转动能级的变化，且分子间作用使密集谱线进一步展宽",
+      "D. 分子比原子重，所以谱带必然更宽"
+    ],
+    "answer": "C",
+    "hint": "比较电子、振动、转动能级的间隔以及分子中叠加的子能级结构。",
+    "explanation": "分子电子能级间隔远大于振动、转动能级，每个电子态上叠加许多振动、转动子能级。电子跃迁同时改变振转状态，产生密集的跃迁线；气相中表现为带，溶液中碰撞、溶剂化及分子间作用使带进一步展宽。原子只有电子能级，所以谱线窄而分立。A 是仪器因素而非根本原因；B 把能级高低说反；D 与谱带成因无关。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/spectroscopy-intro#3",
+    "node": "chemistry/instrumental-analysis/spectroscopy-intro",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某单色光的波长为 $500\\ \\mathrm{nm}$。求其波数（$\\mathrm{cm^{-1}}$）和每摩尔光子的能量（$\\mathrm{kJ\\,mol^{-1}}$，结果保留三位有效数字）。",
+    "options": [],
+    "answer": "波数 $2.00\\times10^{4}\\ \\mathrm{cm^{-1}}$；每摩尔光子能量约 $239\\ \\mathrm{kJ\\,mol^{-1}}$。",
+    "hint": "先换算波长：$500\\ \\mathrm{nm}=5.00\\times10^{-5}\\ \\mathrm{cm}$，再用 $\\tilde\\nu=1/\\lambda$；每摩尔能量可用 $E\\approx1.196\\times10^{5}/\\lambda(\\mathrm{nm})\\ \\mathrm{kJ\\,mol^{-1}}$。",
+    "explanation": "$\\lambda=500\\ \\mathrm{nm}=5.00\\times10^{-5}\\ \\mathrm{cm}$，故 $\\tilde\\nu=1/(5.00\\times10^{-5})=2.00\\times10^{4}\\ \\mathrm{cm^{-1}}$。每摩尔光子能量 $E=N_Ac/\\lambda$ 换算得约 $239\\ \\mathrm{kJ\\,mol^{-1}}$（更精确约 239.2）。注意能量与波长成反比，而波数与能量成正比。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/spectroscopy-intro#4",
+    "node": "chemistry/instrumental-analysis/spectroscopy-intro",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在紫外–可见分光光度计中适当增大狭缝宽度，最直接的影响是：",
+    "options": [
+      "A. 光谱带宽变窄，分辨率提高",
+      "B. 光通量增大，信噪比可能改善，但光谱带宽变宽、分辨率下降",
+      "C. 检测器灵敏度必然下降",
+      "D. 吸光度与浓度一定更符合比尔定律"
+    ],
+    "answer": "B",
+    "hint": "狭缝宽度同时影响进入系统的光通量和单色器出射的光谱带宽。",
+    "explanation": "狭缝加宽使更多光通过，光通量与信噪比可能提高；但出射光的光谱带宽变宽，分辨率下降。测量吸收时若带宽相对吸收带过宽，样品对不同波长吸收不同，更易偏离比尔定律。A、D 说反了；C 没有必然关系，检测器灵敏度由其自身性能决定。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/spectroscopy-intro#5",
+    "node": "chemistry/instrumental-analysis/spectroscopy-intro",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设入射光由两种波长组成，强度分别为 $I_1$、$I_2$（$I_1+I_2=I_0$），溶液对两波长均服从比尔定律，摩尔吸光系数分别为 $\\varepsilon_1\\ne\\varepsilon_2$。证明：用该混合光测得的表观吸光度 $$A=-\\lg\\left[f_1 10^{-\\varepsilon_1 b c}+f_2 10^{-\\varepsilon_2 b c}\\right]$$（其中 $f_1=I_1/I_0$，$f_2=I_2/I_0$）一般不再与浓度 $c$ 成正比，并说明在什么近似下才近似成正比。",
+    "options": [],
+    "answer": "证明见解析：混合光下两波长分别衰减后相加，$A$ 是两指数项加权和的对数，一般不是 $c$ 的一次函数；仅当 $\\varepsilon_1\\approx\\varepsilon_2$（单色性足够好）或某一波长占绝对优势时近似成立。",
+    "hint": "分别写出两波长的透射光强，相加后再取负对数；考察 $A$ 对 $c$ 的二阶导数是否为零。",
+    "explanation": "两波长分别衰减：$I_1'=I_1 10^{-\\varepsilon_1bc}$，$I_2'=I_2 10^{-\\varepsilon_2bc}$，总透射光强 $I=I_1'+I_2'$。令 $f_1=I_1/I_0$、$f_2=I_2/I_0$，则 $T=f_1 10^{-\\varepsilon_1bc}+f_2 10^{-\\varepsilon_2bc}$，$A=-\\lg T$。由于 $A$ 是 $c$ 的指数加权和的对数，其二阶导数一般不为零，所以不严格与 $c$ 成正比。仅当 $\\varepsilon_1=\\varepsilon_2$（即入射光足够单色、两波长吸收系数相同）时才有 $T=10^{-\\varepsilon bc}$、$A=\\varepsilon bc$；或当某一波长的强度占绝对优势、另一波长贡献可忽略时近似成立；低浓度时 $A$ 的偏离较小但不是严格线性。这说明测吸收必须使用单色光并控制光谱带宽。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/uv-vis#1",
+    "node": "chemistry/instrumental-analysis/uv-vis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列电子跃迁中，摩尔吸光系数 $\\varepsilon$ 通常最大的是：",
+    "options": [
+      "A. $\\sigma\\to\\sigma^*$",
+      "B. $n\\to\\sigma^*$",
+      "C. $\\pi\\to\\pi^*$",
+      "D. $n\\to\\pi^*$"
+    ],
+    "answer": "C",
+    "hint": "比较跃迁是否对称性允许及各类跃迁的典型 $\\varepsilon$ 数量级。",
+    "explanation": "$\\pi\\to\\pi^*$ 通常是对称性允许的跃迁，$\\varepsilon$ 常达 $10^3$–$10^4$，共轭体系更大；$n\\to\\sigma^*$ 约 $10^2$–$10^3$；$n\\to\\pi^*$ 对称性禁阻，$\\varepsilon$ 仅约 10–100；$\\sigma\\to\\sigma^*$ 多在远紫外，普通紫外仪难测且通常较弱。因此选 C。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/uv-vis#2",
+    "node": "chemistry/instrumental-analysis/uv-vis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "极性溶剂使羰基的 $n\\to\\pi^*$ 吸收带蓝移，主要原因是：",
+    "options": [
+      "A. 基态极性更强，极性溶剂对基态的稳定作用大于激发态",
+      "B. 激发态极性更强，极性溶剂对激发态的稳定作用大于基态",
+      "C. 极性溶剂增强了羰基的共轭",
+      "D. 极性溶剂使跃迁变为禁阻"
+    ],
+    "answer": "A",
+    "hint": "比较基态与 $n\\to\\pi^*$ 激发态的极性，判断溶剂稳定哪一种更多。",
+    "explanation": "$n\\to\\pi^*$ 激发时，局域在氧上的孤对电子跃迁到较弥散的 $\\pi^*$ 轨道，激发态极性通常小于基态。极性溶剂对极性更大的基态稳定更多，使基态能量降低得多、能级差增大，吸收蓝移。B 描述的是 $\\pi\\to\\pi^*$ 型跃迁（激发态极性更大，极性溶剂使之红移）的情形；C、D 不是该现象的原因，溶剂也不改变跃迁的对称性选择定则。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/uv-vis#3",
+    "node": "chemistry/instrumental-analysis/uv-vis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某溶液用 $1.00\\ \\mathrm{cm}$ 比色皿在最大吸收波长处测得 $A=0.600$，已知该物质的摩尔吸光系数 $\\varepsilon=1.20\\times10^{4}\\ \\mathrm{L\\,mol^{-1}\\,cm^{-1}}$。求透光率 $T$ 和溶液浓度 $c$。",
+    "options": [],
+    "answer": "$T=10^{-0.600}\\approx0.251$（25.1%）；$c=A/(\\varepsilon b)=5.00\\times10^{-5}\\ \\mathrm{mol\\,L^{-1}}$。",
+    "hint": "$A=-\\lg T$，所以 $T=10^{-A}$；再由 $A=\\varepsilon bc$ 解 $c$。",
+    "explanation": "由 $A=-\\lg T$ 得 $T=10^{-0.600}=0.251$，即透光率约 25.1%。再由 $A=\\varepsilon bc$ 得 $c=A/(\\varepsilon b)=0.600/(1.20\\times10^{4}\\times1.00)=5.00\\times10^{-5}\\ \\mathrm{mol\\,L^{-1}}$。注意吸光度具有加和性而透光率是相乘关系，不要把 $A$ 与 $T$ 混用。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/uv-vis#4",
+    "node": "chemistry/instrumental-analysis/uv-vis",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设强度为 $I$ 的单色平行光垂直通过含吸光物质的薄层 $\\mathrm{d}x$，薄层使光强减少的比例与 $I$、浓度 $c$、厚度 $\\mathrm{d}x$ 成正比：$\\mathrm{d}I=-kI c\\,\\mathrm{d}x$。证明 $A=\\lg(I_0/I)=\\varepsilon bc$，并指出该定律成立的条件及偏离原因。",
+    "options": [],
+    "answer": "积分得 $I=I_0e^{-kbc}$，于是 $A=\\lg(I_0/I)=kbc/\\ln10=\\varepsilon bc$（$\\varepsilon=k/\\ln10$）；成立条件包括单色平行光、均匀非散射的稀溶液、无化学平衡移动等，偏离原因见解析。",
+    "hint": "分离变量后从 $x=0$（$I=I_0$）积分到 $x=b$；再用 $\\lg x=\\ln x/\\ln10$ 换算。",
+    "explanation": "分离变量 $\\mathrm{d}I/I=-kc\\,\\mathrm{d}x$，积分得 $\\ln(I/I_0)=-kbc$，即 $I=I_0e^{-kbc}$。于是 $A=\\lg(I_0/I)=kbc/\\ln10=(k/\\ln10)bc=\\varepsilon bc$，其中 $\\varepsilon=k/\\ln10$。成立条件：入射光是平行单色光；吸光物质均匀、不散射；溶液足够稀，使 $k$ 与浓度无关；测量过程中无解离、缔合、质子化等平衡移动。偏离原因包括：多色光或过宽光谱带宽（不同波长按不同 $\\varepsilon$ 衰减）、杂散光、高浓度时的分子间作用与折射率变化、荧光发射、悬浊液散射等。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/uv-vis#5",
+    "node": "chemistry/instrumental-analysis/uv-vis",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某荧光配合物的荧光强度–浓度曲线在低浓度时呈线性、高浓度时向下弯曲。请给出两个可能的原因，并设计实验加以验证。",
+    "options": [],
+    "answer": "可能原因：内滤效应与自吸收、荧光分子聚集/基态二聚体或浓度猝灭、激发光被强烈吸收使有效激发体积减小。验证：稀释后重测曲线是否恢复线性；用短光程比色皿或前表面激发；比较吸收/激发光谱形状；除氧或除猝灭剂后复测。",
+    "hint": "从激发光的衰减、发射光的重吸收、分子间作用与猝灭三方面考虑；验证要能区分浓度效应与仪器因素。",
+    "explanation": "低浓度时 $F\\propto c$；高浓度时，激发光在进入溶液后的衰减与发射光被样品重吸收（内滤与自吸收）使检测到的荧光不再与浓度成正比；浓度升高还使荧光分子聚集、形成基态二聚体或发生浓度猝灭，以及激发光在浅层被完全吸收使有效激发体积减小，曲线向下弯曲。验证时可梯度稀释并在较短光程/前表面激发下重测，若线性范围拓宽支持内滤/自吸收；测吸收光谱或激发光谱观察是否有新的聚集峰；比较除氧、除猝灭剂前后；还要排除仪器漂移与光解。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ir-raman#1",
+    "node": "chemistry/instrumental-analysis/ir-raman",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列分子振动中，红外非活性的是：",
+    "options": [
+      "A. $\\mathrm{CO_2}$ 的对称伸缩振动",
+      "B. $\\mathrm{H_2O}$ 的对称伸缩振动",
+      "C. CO 的伸缩振动",
+      "D. C=O 的伸缩振动"
+    ],
+    "answer": "A",
+    "hint": "红外活性要求振动过程中分子偶极矩发生变化。",
+    "explanation": "$\\mathrm{CO_2}$ 为线性中心对称分子，其对称伸缩时两个 C=O 键的偶极变化大小相等、方向相反，总偶极矩不发生变化，因此红外非活性；但该振动使分子极化率周期变化，Raman 活性。$\\mathrm{H_2O}$ 的对称伸缩、CO 与 C=O 的伸缩均伴随偶极矩变化，属于红外活性。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ir-raman#2",
+    "node": "chemistry/instrumental-analysis/ir-raman",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "红外与 Raman 光谱的“互斥规则”适用于：",
+    "options": [
+      "A. 所有分子",
+      "B. 具有中心对称的分子",
+      "C. 只有极性分子",
+      "D. 只有线性分子"
+    ],
+    "answer": "B",
+    "hint": "互斥规则来自反演对称性对偶极矩与极化率变化的要求。",
+    "explanation": "具有反演中心（中心对称）的分子，其振动模式若保持反演对称性，偶极矩不变而极化率改变，只能 Raman 活性；若破坏反演对称性，偶极矩改变而极化率不变，只能 IR 活性，故 IR 与 Raman 活性互斥。非中心对称分子（如 $\\mathrm{H_2O}$）可以同时具有两类活性；极性与线性都不是互斥规则的适用条件。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ir-raman#3",
+    "node": "chemistry/instrumental-analysis/ir-raman",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知 C–H 伸缩振动波数约 $3000\\ \\mathrm{cm^{-1}}$。只考虑折合质量的变化（取 $m_{\\mathrm H}=1$、$m_{\\mathrm D}=2$、$m_{\\mathrm C}=12$，力常数近似不变），估算 C–D 伸缩振动的波数（保留三位有效数字）。",
+    "options": [],
+    "answer": "约 $2.20\\times10^{3}\\ \\mathrm{cm^{-1}}$。",
+    "hint": "$\\tilde\\nu\\propto1/\\sqrt{\\mu}$，其中 $\\mu=m_1m_2/(m_1+m_2)$；先求 $\\mu_{\\mathrm{CH}}$ 与 $\\mu_{\\mathrm{CD}}$，再取比值的平方根。",
+    "explanation": "$\\mu_{\\mathrm{CH}}=12\\times1/13\\approx0.923$，$\\mu_{\\mathrm{CD}}=12\\times2/14\\approx1.714$。由于 $\\tilde\\nu\\propto\\sqrt{k/\\mu}$，$\\tilde\\nu_{\\mathrm{CD}}/\\tilde\\nu_{\\mathrm{CH}}=\\sqrt{\\mu_{\\mathrm{CH}}/\\mu_{\\mathrm{CD}}}=\\sqrt{0.923/1.714}\\approx0.734$。故 $\\tilde\\nu_{\\mathrm{CD}}\\approx3000\\times0.734\\approx2200\\ \\mathrm{cm^{-1}}$。同位素取代增大了折合质量，频率下降，这是识别 X–H/X–D 的常用依据。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ir-raman#4",
+    "node": "chemistry/instrumental-analysis/ir-raman",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列因素中，会使环状酮的 C=O 伸缩振动频率升高（蓝移）的是：",
+    "options": [
+      "A. 与相邻 C=C 共轭",
+      "B. 与羟基形成氢键",
+      "C. 环张力增大（小环酮）",
+      "D. 与给电子基团共轭"
+    ],
+    "answer": "C",
+    "hint": "共轭与氢键通常削弱 C=O 的力常数；考虑环张力对环外双键键级的影响。",
+    "explanation": "小环酮中环张力使环外 C=O 的键级增大、力常数增大，伸缩频率蓝移（如环戊酮约 $1745\\ \\mathrm{cm^{-1}}$，高于丙酮约 $1715\\ \\mathrm{cm^{-1}}$）。与 C=C 或给电子基共轭会降低 C=O 键级而红移；与羟基形成氢键也削弱 C=O 键、使频率降低。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ir-raman#5",
+    "node": "chemistry/instrumental-analysis/ir-raman",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "从选择定则说明为什么 IR 与 Raman 光谱常互补，并以 $\\mathrm{CO_2}$ 的对称伸缩与反对称伸缩为例说明互斥规则。",
+    "options": [],
+    "answer": "IR 活性要求偶极矩随振动变化，Raman 活性要求极化率随振动变化；中心对称分子的振动满足互斥规则。$\\mathrm{CO_2}$ 对称伸缩时偶极变化抵消、极化率变化，故 IR 非活性而 Raman 活性；反对称伸缩时偶极矩变化，故 IR 活性而 Raman 非活性。",
+    "hint": "分别写出 IR 和 Raman 的选择定则，再判断 $\\mathrm{CO_2}$ 两种伸缩中偶极矩与极化率是否变化。",
+    "explanation": "IR 吸收的强度取决于振动过程中偶极矩的变化率（$\\partial\\mu/\\partial Q\\ne0$），Raman 散射取决于极化率的变化率（$\\partial\\alpha/\\partial Q\\ne0$）。二者探测的分子性质不同，因此信息互补。$\\mathrm{CO_2}$ 有反演中心：对称伸缩时两个 C=O 偶极变化方向相反、相互抵消，偶极矩不变，但键长同步变化引起极化率改变，故 IR 非活性、Raman 活性；反对称伸缩时两偶极变化同向叠加，偶极矩改变，而极化率几乎不变，故 IR 活性、Raman 非活性。无中心对称的分子（如 $\\mathrm{H_2O}$）可同时具有 IR 与 Raman 活性。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/nmr#1",
+    "node": "chemistry/instrumental-analysis/nmr",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一个质子与两个磁等价的邻近质子耦合，且满足一级谱条件，其信号裂分为：",
+    "options": [
+      "A. 单峰",
+      "B. 双重峰",
+      "C. 三重峰",
+      "D. 四重峰"
+    ],
+    "answer": "C",
+    "hint": "对 $I=1/2$ 的 $n$ 个等价的邻近核，一级谱按 $n+1$ 规则裂分。",
+    "explanation": "两个等价邻近质子各有 $\\pm1/2$ 两种自旋取向，组合后质子的有效磁场有三种情形，对应 $n+1=3$ 条谱线，强度比为 1:2:1，即三重峰。单峰对应 $n=0$，双重峰对应 $n=1$，四重峰对应 $n=3$。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/nmr#2",
+    "node": "chemistry/instrumental-analysis/nmr",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某质子信号的化学位移 $\\delta$ 比 TMS 的大（位于低场、谱图左侧），这说明该质子：",
+    "options": [
+      "A. 电子云密度大、屏蔽强",
+      "B. 电子云密度小、去屏蔽",
+      "C. 一定与其它质子发生耦合",
+      "D. 耦合常数 $J$ 更大"
+    ],
+    "answer": "B",
+    "hint": "化学位移反映的是原子核周围的屏蔽程度，$\\delta$ 越大表示越去屏蔽。",
+    "explanation": "$\\delta$ 以 TMS 为 0，向低场（左）增大表示原子核受到的去屏蔽作用更强，通常对应周围电子云密度降低（如与电负性原子相连、氧化态升高）。A 说反；C、D 把裂分与耦合常数和化学位移混为一谈，化学位移大小不说明是否耦合。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/nmr#3",
+    "node": "chemistry/instrumental-analysis/nmr",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在 400 MHz 谱仪上测得某质子信号与 TMS 相差 800 Hz。求其化学位移 $\\delta$（单位 ppm）；若改用 600 MHz 谱仪，该信号与 TMS 的频率差约为多少 Hz？",
+    "options": [],
+    "answer": "$\\delta=2.0\\ \\mathrm{ppm}$；在 600 MHz 谱仪上频率差约为 $1200\\ \\mathrm{Hz}$。",
+    "hint": "$\\delta=(\\Delta\\nu/\\nu_{\\text{仪器}})\\times10^{6}$；$\\delta$ 与仪器频率无关，而 $\\Delta\\nu=\\delta\\,\\nu_{\\text{仪器}}$。",
+    "explanation": "$\\delta=\\frac{800}{400\\times10^{6}}\\times10^{6}=2.0\\ \\mathrm{ppm}$。化学位移是屏蔽引起的相对位移，与仪器频率无关；在 600 MHz 上，同样的 2.0 ppm 对应 $\\Delta\\nu=2.0\\times10^{-6}\\times600\\times10^{6}=1200\\ \\mathrm{Hz}$。这说明高场仪器使化学位移差（以 Hz 计）增大，谱图更接近一级。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/nmr#4",
+    "node": "chemistry/instrumental-analysis/nmr",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于化学等价与磁等价，下列说法正确的是：",
+    "options": [
+      "A. 化学等价的两核一定磁等价",
+      "B. 磁等价的两核一定化学等价",
+      "C. 两者是完全相同的概念",
+      "D. 对二取代苯（取代基相同）的四个芳香氢化学位移彼此不同"
+    ],
+    "answer": "B",
+    "hint": "磁等价要求化学位移相同，且与分子中其它任意核的耦合常数都相同；比较两者的条件强弱。",
+    "explanation": "磁等价的条件更强：两核必须化学等价，且与分子中其它每个核的耦合常数相同，所以磁等价一定化学等价，B 正确。化学等价不一定磁等价：对二取代苯的四个芳香氢化学等价（通过对称操作互换），但邻位、间位耦合关系不同，构成 AA′BB′ 系统，谱图出现二级特征；因此 A、C、D 均错。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/nmr#5",
+    "node": "chemistry/instrumental-analysis/nmr",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么 $^{13}\\mathrm{C}$ NMR 中季碳信号常较弱甚至不出现？DEPT-90 与 DEPT-135 如何区分 CH、$\\mathrm{CH_2}$、$\\mathrm{CH_3}$ 与季碳？",
+    "options": [],
+    "answer": "季碳无直接相连质子，NOE 增强小、$T_1$ 长、弛豫慢，故信号弱或消失。DEPT-90 只显示 CH；DEPT-135 中 CH 与 $\\mathrm{CH_3}$ 为正峰、$\\mathrm{CH_2}$ 为负峰、季碳不出现；与常规 $^{13}\\mathrm{C}$ 谱对照可识别季碳。",
+    "hint": "从 NOE、纵向弛豫以及 DEPT 的极化转移（依赖直接相连的 H）出发；再记住两种 DEPT 的相位特征。",
+    "explanation": "$^{13}\\mathrm{C}$ 天然丰度仅约 1.1%，本身灵敏度低。常规宽带质子去偶谱中，季碳没有直接相连的质子，核 Overhauser 效应（NOE）增强很小；同时季碳的 $T_1$ 较长、弛豫慢，累加时容易饱和，所以信号弱甚至不出现。DEPT 利用质子到碳的极化转移，只有直接连氢的碳才出信号：DEPT-90 仅 CH 为正峰；DEPT-135 中 CH 与 $\\mathrm{CH_3}$ 为正峰、$\\mathrm{CH_2}$ 为负峰、季碳缺失。与常规 $^{13}\\mathrm{C}$ 谱比较，常规谱中出现而 DEPT 中消失的信号通常为季碳。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ms#1",
+    "node": "chemistry/instrumental-analysis/ms",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 EI 质谱中，带一个正电荷的离子，其 $m/z$ 数值：",
+    "options": [
+      "A. 等于该离子的质量数",
+      "B. 等于分子量乘以电荷数",
+      "C. 等于电子数",
+      "D. 与离子质量无关"
+    ],
+    "answer": "A",
+    "hint": "质荷比 $m/z$ 是质量除以电荷数；单电荷时 $z=1$。",
+    "explanation": "$m/z$ 中 $m$ 是离子质量、$z$ 是电荷数。单电荷离子 $z=1$，$m/z$ 数值等于其质量数（名义质量）。多电荷离子 $z>1$，$m/z$ 小于真实质量；B 把关系说反；C、D 明显错误。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ms#2",
+    "node": "chemistry/instrumental-analysis/ms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某含一个卤素原子的有机分子，其分子离子区出现 M 与 M+2 两个峰，强度比约为 3:1。该卤素最可能是：",
+    "options": [
+      "A. Cl",
+      "B. Br",
+      "C. I",
+      "D. F"
+    ],
+    "answer": "A",
+    "hint": "比较 $^{35}\\mathrm{Cl}/^{37}\\mathrm{Cl}$、$^{79}\\mathrm{Br}/^{81}\\mathrm{Br}$ 的天然丰度比，以及 I、F 的同位素情况。",
+    "explanation": "氯有 $^{35}\\mathrm{Cl}$ 与 $^{37}\\mathrm{Cl}$，丰度比约 3:1，含一个 Cl 时 M:M+2$\\approx$3:1；溴的 $^{79}\\mathrm{Br}/^{81}\\mathrm{Br}$ 约 1:1，给出等高的 M 与 M+2；碘基本上只有 $^{127}\\mathrm{I}$，氟只有 $^{19}\\mathrm{F}$，不会给出明显的 M+2。因此选 A。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ms#3",
+    "node": "chemistry/instrumental-analysis/ms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某只含 C、H、O、N 的有机化合物，其分子离子峰（单电荷）$m/z=121$。根据氮规则，下列判断正确的是：",
+    "options": [
+      "A. 分子含奇数个氮原子",
+      "B. 分子含偶数个氮原子",
+      "C. 分子一定不含氮",
+      "D. 分子一定含 2 个氮原子"
+    ],
+    "answer": "A",
+    "hint": "对只含 C、H、O、N 的分子，分子离子名义质量的奇偶性与氮原子数的奇偶性一致。",
+    "explanation": "氮规则：对 C、H、O、N、卤素组成的有机分子，分子离子名义质量与氮原子数同奇偶。$m/z=121$ 为奇数，故氮原子数为奇数（至少 1 个），A 正确。B、C 与规则矛盾；D 过度确定，奇数个氮也可以是 1、3 等，仅凭质谱不能断定具体数目。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ms#4",
+    "node": "chemistry/instrumental-analysis/ms",
+    "difficulty": 3,
+    "type": "short",
+    "question": "2-己酮（$\\mathrm{CH_3COCH_2CH_2CH_2CH_3}$）的 EI 质谱中出现 $m/z=58$ 的离子。说明其形成机理（写出重排名称），并指出同时失去的中性碎片。",
+    "options": [],
+    "answer": "麦氏重排（McLafferty 重排）：$\\gamma$-H 经六元环过渡态转移到羰基氧，$\\alpha$–$\\beta$ 键断裂，失去中性 $\\mathrm{C_3H_6}$（丙烯，42），生成 $[\\mathrm{CH_3C(OH)=CH_2}]^{+\\cdot}$（$m/z=58$）。",
+    "hint": "分子离子 $M=100$，58 与 100 相差 42；寻找 $\\gamma$-H 与羰基氧形成六元环过渡态的结构条件。",
+    "explanation": "2-己酮的分子离子 $M=100$。分子中羰基的 $\\gamma$ 位亚甲基上有氢，$\\gamma$-H 经六元环过渡态转移到羰基氧，同时 $\\alpha$–$\\beta$ 键断裂，失去一个中性烯烃 $\\mathrm{C_3H_6}$（丙烯，42），剩余离子为 $\\mathrm{C_3H_6O^{+\\cdot}}$，即 $[\\mathrm{CH_3C(OH)=CH_2}]^{+\\cdot}$，$m/z=58$。麦氏重排需要可转移的 $\\gamma$-H 和六元环几何；缺少 $\\gamma$-H 时该途径不能发生。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/ms#5",
+    "node": "chemistry/instrumental-analysis/ms",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：在飞行时间质谱中，经相同加速电压 $V$ 加速的离子，其飞行时间 $t$ 与 $\\sqrt{m/z}$ 成正比。",
+    "options": [],
+    "answer": "由动能定理 $qV=\\tfrac12 mv^2$ 得 $v=\\sqrt{2qV/m}$，再得 $t=L/v=L\\sqrt{m/(2qV)}\\propto\\sqrt{m/z}$。",
+    "hint": "先用电场做功等于动能求速度，再用时间等于路程除以速度；注意电荷 $q=ze$。",
+    "explanation": "离子经电压 $V$ 加速获得的动能等于电场做的功：$qV=\\frac12 mv^2$，其中 $q=ze$。解得 $v=\\sqrt{2qV/m}=\\sqrt{2zV/(m/e)}$。飞过长度 $L$ 的漂移管所需时间 $t=L/v=L\\sqrt{m/(2qV)}=L\\sqrt{(m/z)/(2eV)}$（以电子电荷 $e$ 为单位），因此 $t\\propto\\sqrt{m/z}$。质荷比大的离子速度小、到达晚，据此可按飞行时间分离离子；实际仪器用反射器补偿动能分散以提高分辨率。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/chromatography#1",
+    "node": "chemistry/instrumental-analysis/chromatography",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某组分的保留时间 $t_R=10.0\\ \\mathrm{min}$，死时间 $t_0=2.0\\ \\mathrm{min}$，其容量因子 $k$ 为：",
+    "options": [
+      "A. 0.20",
+      "B. 4.0",
+      "C. 5.0",
+      "D. 8.0"
+    ],
+    "answer": "B",
+    "hint": "$k=(t_R-t_0)/t_0$，注意减去的是死时间而不是保留时间的一半。",
+    "explanation": "$k=(10.0-2.0)/2.0=8.0/2.0=4.0$。容量因子反映组分在固定相中的保留程度；$t_R'=t_R-t_0=8.0\\ \\mathrm{min}$ 为调整保留时间。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/chromatography#2",
+    "node": "chemistry/instrumental-analysis/chromatography",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两组分的分离因子 $\\alpha$ 很接近 1，若只增加柱长，最可能的结果是：",
+    "options": [
+      "A. 分离度显著提高，因为 $N$ 与柱长成正比",
+      "B. 分离度提高有限，因为 $R_s\\propto\\sqrt N$ 且 $\\alpha-1$ 很小",
+      "C. 分离度完全不变",
+      "D. 两峰的保留时间差消失"
+    ],
+    "answer": "B",
+    "hint": "由 $R_s\\approx(\\sqrt N/4)\\cdot(\\alpha-1)/\\alpha\\cdot k/(1+k)$ 分析；柱长加倍使 $N$ 加倍，但 $\\sqrt N$ 只增至 $\\sqrt2$ 倍。",
+    "explanation": "分离度公式 $R_s\\approx\\frac{\\sqrt N}{4}\\frac{\\alpha-1}{\\alpha}\\frac{k}{1+k}$ 表明，柱效只以平方根方式贡献，而选择性因子 $\\alpha$ 接近 1 时 $(\\alpha-1)/\\alpha$ 非常小。把柱长加倍虽使 $N$ 加倍，但 $R_s$ 只增至约 1.41 倍，且分析时间和柱压都增加，因此提高有限。更有效的办法是改变固定相/流动相以增大 $\\alpha$。C 不对（仍有提高）；A 把 $N$ 与 $R_s$ 混为线性；D 无依据。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/chromatography#3",
+    "node": "chemistry/instrumental-analysis/chromatography",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某组分在色谱柱上的保留时间 $t_R=8.0\\ \\mathrm{min}$，峰底宽 $W=0.50\\ \\mathrm{min}$。求该柱对该组分的理论塔板数 $N$。",
+    "options": [],
+    "answer": "$N=16\\times(8.0/0.50)^2=4096$。",
+    "hint": "使用 $N=16(t_R/W)^2$，其中 $W$ 取峰底宽而不是半峰宽。",
+    "explanation": "$N=16(t_R/W)^2=16\\times(8.0/0.50)^2=16\\times16^2=16\\times256=4096$。若用半峰宽 $W_{1/2}$，则应使用 $N=5.54(t_R/W_{1/2})^2$。塔板数越大表示峰越窄、柱效越高，但塔板数本身不能保证相邻峰分开，还要看选择性和容量因子。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/chromatography#4",
+    "node": "chemistry/instrumental-analysis/chromatography",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列物质中，氢火焰离子化检测器（FID）响应最弱（几乎无响应）的是：",
+    "options": [
+      "A. 甲醇",
+      "B. 苯",
+      "C. 水",
+      "D. 丙酮"
+    ],
+    "answer": "C",
+    "hint": "FID 的响应来自含碳有机物在氢火焰中的离子化；考虑哪些物质不含碳或在该条件下不产生离子。",
+    "explanation": "FID 对含碳有机物灵敏度高、线性范围宽，甲醇、苯、丙酮均含碳并有响应；水不含碳，在氢火焰中几乎不产生离子，响应极弱，因此不能用 FID 检测水，测水需用 TCD 等通用检测器。类似地，$\\mathrm{CO_2}$、$\\mathrm{N_2}$、$\\mathrm{H_2}$、$\\mathrm{O_2}$ 等 FID 也基本无响应。"
+  },
+  {
+    "id": "chemistry/instrumental-analysis/chromatography#5",
+    "node": "chemistry/instrumental-analysis/chromatography",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "对 van Deemter 方程 $H=A+B/u+Cu$，证明最佳流速 $u_{\\mathrm{opt}}=\\sqrt{B/C}$，最小塔板高度 $H_{\\min}=A+2\\sqrt{BC}$，并说明三项的物理意义及曲线为什么呈 U 形。",
+    "options": [],
+    "answer": "令 $\\mathrm{d}H/\\mathrm{d}u=-B/u^2+C=0$ 得 $u_{\\mathrm{opt}}=\\sqrt{B/C}$，代入得 $H_{\\min}=A+2\\sqrt{BC}$。$A$ 为涡流扩散，$B/u$ 为纵向扩散，$Cu$ 为传质阻力；低流速纵向扩散主导、高流速传质阻力主导，故 $H$ 随 $u$ 先降后升。",
+    "hint": "对 $u$ 求导并令其为零；注意 $u>0$，且需验证二阶导数为正。",
+    "explanation": "$H(u)=A+B/u+Cu$，求导 $\\mathrm{d}H/\\mathrm{d}u=-B/u^2+C$。令其为零得 $u^2=B/C$，即 $u_{\\mathrm{opt}}=\\sqrt{B/C}$（取正根）；二阶导数 $2B/u^3>0$，确为极小值。代入得 $H_{\\min}=A+B/u_{\\mathrm{opt}}+Cu_{\\mathrm{opt}}=A+\\sqrt{BC}+\\sqrt{BC}=A+2\\sqrt{BC}$。物理意义：$A$ 为涡流扩散（填料路径不均，与流速无关）；$B/u$ 为纵向扩散（低流速时停留久、扩散影响大）；$Cu$ 为传质阻力（高流速时两相间来不及平衡）。低流速时 $B/u$ 主导使 $H$ 上升，高流速时 $Cu$ 主导使 $H$ 上升，中间存在最佳流速，曲线呈 U 形。"
+  }
+]

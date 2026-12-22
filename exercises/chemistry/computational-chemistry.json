@@ -1,0 +1,262 @@
+[
+  {
+    "id": "chemistry/computational-chemistry/quantum-chemistry#1",
+    "node": "chemistry/computational-chemistry/quantum-chemistry",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在给定基组与非相对论 Born–Oppenheimer 框架下，下列方法中哪一个不具有变分上界？",
+    "options": [
+      "A. Hartree–Fock",
+      "B. 全组态相互作用（FCI）",
+      "C. 截断到单双激发的 CI（CISD）",
+      "D. Møller–Plesset 二阶微扰（MP2）"
+    ],
+    "answer": "D",
+    "hint": "变分法要求能量是在某个波函数族内对精确能量的上界；微扰展开不是变分优化。",
+    "explanation": "HF、FCI、CISD 都是在相应行列式空间内对能量作变分极小（或直接对角化），因此能量不低于该空间内的精确值；MP2 以 HF 为参考做 Rayleigh–Schrödinger 微扰展开，不是变分方法，没有严格上界。注意 CISD 的变分上界只在其截断空间内成立，不代表它一定比 CCSD 更准确。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/quantum-chemistry#2",
+    "node": "chemistry/computational-chemistry/quantum-chemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 MP2 与 CCSD(T) 的比较，下列哪一项正确？",
+    "options": [
+      "A. MP2 是变分方法，CCSD(T) 不是",
+      "B. MP2 不是变分方法但尺寸一致，CCSD(T) 通常也不是变分方法且尺寸一致",
+      "C. 两者都只包含双激发",
+      "D. CCSD(T) 因为加入三激发，所以是变分方法"
+    ],
+    "answer": "B",
+    "hint": "看两件事：是否在波函数空间里变分极小；两个远离分子的能量是否等于各自能量之和。",
+    "explanation": "MP2 是微扰展开，非变分，但在 HF 参考下是尺寸广延的；CCSD(T) 用投影方程求解，通常也非变分，三激发以微扰方式加入（不是变分），同样尺寸广延。MP2 只含双激发；CCSD(T) 含单、双激发簇并微扰加三激发，因此 C、D 错误。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/quantum-chemistry#3",
+    "node": "chemistry/computational-chemistry/quantum-chemistry",
+    "difficulty": 2,
+    "type": "short",
+    "question": "相关能的绝对值通常只占总能量很小比例，为什么追求化学精度时不能忽略它？",
+    "options": [],
+    "answer": "因为化学关心能量差；键能、反应势垒、构象能与非共价作用本身就在几到几十 kcal/mol，与相关能同量级，相关误差在求差时不会消失。",
+    "hint": "从总能量与能量差的区别，以及“化学精度约 1 kcal/mol”入手。",
+    "explanation": "HF 总能量已经包含绝大部分电子能量，相关能占比小；但反应、构象与弱相互作用涉及的是能量差。HF 缺少瞬时 Coulomb 相关，相关能对每对电子可达数十 kcal/mol 量级，而键能、势垒往往只有几到几十 kcal/mol，因此不加相关处理会导致错误的排序或定量偏差。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/quantum-chemistry#4",
+    "node": "chemistry/computational-chemistry/quantum-chemistry",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "区分动态相关与静态相关，并各指出一个典型场景及应对方法。",
+    "options": [],
+    "answer": "动态相关是电子在平均场中瞬时相互避让的短程关联，多由 MP2/CC 等修正；静态相关来自近简并轨道使单行列式失效，如键解离、双自由基，需要 CASSCF/MRCI 等多参考方法。",
+    "hint": "一个来自电子瞬时避让，一个来自组态近简并；前者可用单参考相关方法，后者需多参考。",
+    "explanation": "动态相关对应电子对在短程内相互避让，是单参考相关方法（MP2、CCSD(T) 等）主要处理的部分。静态相关出现在两个或多个组态能量接近时，单一行列式权重不足；H2 解离、过渡金属多自旋态与双自由基是典型例子，需要多参考波函数或多组态方法。把强静态相关体系套用单参考 MP2/CCSD(T) 可能得到错误结论。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/quantum-chemistry#5",
+    "node": "chemistry/computational-chemistry/quantum-chemistry",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 HF、MP2、CCSD、CCSD(T) 的计算量分别按 $N^4$、$N^5$、$N^6$、$N^7$ 标度，$N$ 为基函数数目。若体系规模使 $N$ 变为原来的 2 倍，理论上这四种方法计算量分别是原来的多少倍？",
+    "options": [],
+    "answer": "HF 为 $2^4=16$ 倍，MP2 为 $2^5=32$ 倍，CCSD 为 $2^6=64$ 倍，CCSD(T) 为 $2^7=128$ 倍。",
+    "hint": "把 $N'=2N$ 代入各自的幂次即可。",
+    "explanation": "计算量按 $cN^k$ 标度时，$N\\to2N$ 使计算量乘以 $2^k$，所以依次为 16、32、64、128 倍。高阶标度会迅速放大体系规模差异；实际选型要同时看体系大小、精度需求与可用计算资源，而非只看绝对精度。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-mechanics#1",
+    "node": "chemistry/computational-chemistry/molecular-mechanics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Lennard-Jones 12-6 势 $U(r)=4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$ 的势能极小点位于哪个位置？",
+    "options": [
+      "A. $r=\\sigma$",
+      "B. $r=2^{1/6}\\sigma$",
+      "C. $r=2^{1/2}\\sigma$",
+      "D. $r=2^{1/12}\\sigma$"
+    ],
+    "answer": "B",
+    "hint": "对 $r$ 求导并令导数为零，注意 $(\\sigma/r)^{12}$ 与 $(\\sigma/r)^6$ 的幂次。",
+    "explanation": "令 $x=(\\sigma/r)^6$，则 $U=4\\varepsilon(x^2-x)$。极小要求 $\\mathrm dU/\\mathrm dr=0$，等价于 $\\mathrm dU/\\mathrm dx=4\\varepsilon(2x-1)=0$，故 $x=1/2$，即 $(\\sigma/r)^6=1/2$，$r=2^{1/6}\\sigma$。代回得 $U_{\\min}=-\\varepsilon$。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-mechanics#2",
+    "node": "chemistry/computational-chemistry/molecular-mechanics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列哪一项是固定电荷、非极化力场原则上不能描述的？",
+    "options": [
+      "A. 键伸缩",
+      "B. 二面角旋转",
+      "C. 电子云随环境改变而极化",
+      "D. 范德华作用"
+    ],
+    "answer": "C",
+    "hint": "固定电荷力场的电荷不随环境改变，因此缺少诱导偶极响应。",
+    "explanation": "固定电荷力场用预先给定的原子电荷与 LJ 参数，能描述键伸缩、角弯曲、二面角与非键范德华作用；但它不含电子极化自由度，无法描述电子云受环境改变而诱导的偶极响应。强极性、离子、界面与电子转移问题需可极化力场、QM/MM 或从头算方法。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-mechanics#3",
+    "node": "chemistry/computational-chemistry/molecular-mechanics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "Lennard-Jones 势 $U(r)=4\\varepsilon[(\\sigma/r)^{12}-(\\sigma/r)^6]$，若 $\\sigma=0.30\\ \\mathrm{nm}$，求势能极小点 $r_{\\min}$（保留三位有效数字）。",
+    "options": [],
+    "answer": "$r_{\\min}=2^{1/6}\\times0.30\\ \\mathrm{nm}\\approx0.337\\ \\mathrm{nm}$。",
+    "hint": "利用上一题结论 $r_{\\min}=2^{1/6}\\sigma$。",
+    "explanation": "令导数为零可得 $(\\sigma/r)^6=1/2$，所以 $r_{\\min}=2^{1/6}\\sigma$。代入 $\\sigma=0.30\\ \\mathrm{nm}$，$2^{1/6}\\approx1.122$，得 $r_{\\min}\\approx0.337\\ \\mathrm{nm}$，此时 $U=-\\varepsilon$。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-mechanics#4",
+    "node": "chemistry/computational-chemistry/molecular-mechanics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么力场参数按原子类型而不是按元素分配？",
+    "options": [],
+    "answer": "同一元素的电子环境不同（杂化、共轭、带电、环张力等），键参数、电荷与范德华参数也不同；按原子类型才能区分这些化学环境并保证参数可迁移性。",
+    "hint": "比较烷烃碳、芳香碳与羰基碳的键长、电荷和极化率。",
+    "explanation": "力场参数来自拟合的量子化学或实验数据；同一个碳在烷烃、芳香环、羰基中参与不同的成键与共轭，平衡键长、力常数、电荷分布和极化率均不同。用“原子类型”编码这种化学环境，才能使参数在同类环境中迁移；把元素当成唯一类型会丢失关键差别。把参数直接迁移到高能中间体、金属中心或张力环时，也必须检查类型覆盖与拟合基准。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-mechanics#5",
+    "node": "chemistry/computational-chemistry/molecular-mechanics",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "某构象搜索用力场能排序得到 A 最低、B 次之。能否据此断定 A 在溶液中的自由能也最低？说明理由并给出改进方案。",
+    "options": [],
+    "answer": "不能。力场能是势能，未包含溶剂化、温度与熵的贡献，且力场参数误差可能改变排序；需在显式或隐式溶剂中做采样并计算自由能，必要时用 QM/MM 或高水平方法校验。",
+    "hint": "区分势能排序与自由能排序，考虑溶剂、熵与构象布居。",
+    "explanation": "力场能是单一构象的势能，而溶液自由能包含溶质–溶剂相互作用、熵与温度效应，并取决于各构象的布居。若 A 与 B 能量接近，溶剂择优稳定、熵差异或力场误差都可能翻转排序。应做溶剂中的构象采样（MD 或 MC）、用自由能方法计算相对自由能并检查收敛；对化学环境超出力场覆盖的体系，用 QM/MM 或更高水平计算校验。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/dft-basis#1",
+    "node": "chemistry/computational-chemistry/dft-basis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "计算阴离子或里德堡激发态时，基组尤其需要包含哪类函数？",
+    "options": [
+      "A. 极化函数",
+      "B. 弥散函数",
+      "C. 有效核势",
+      "D. 紧束缚函数"
+    ],
+    "answer": "B",
+    "hint": "阴离子与里德堡电子远离核，空间分布很松散。",
+    "explanation": "弥散函数指数小、空间伸展，能描述远离核的电子密度，因此阴离子、里德堡态、弱相互作用和激发态常需加弥散函数（如 aug-、++）。极化函数描述角向形变，不能替代弥散；有效核势用于重元素内核。缺弥散函数时阴离子可能不被束缚、激发态能量偏高。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/dft-basis#2",
+    "node": "chemistry/computational-chemistry/dft-basis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于基组叠加误差（BSSE）与 counterpoise 校正，下列哪项正确？",
+    "options": [
+      "A. BSSE 来自基组过大，只会低估结合能",
+      "B. BSSE 是因为单体在二聚体基组中变分空间增大而被人为稳定，counterpoise 用二聚体基组下的单体能量作参考",
+      "C. counterpoise 通过把二聚体基组缩小来消除 BSSE",
+      "D. BSSE 与基组和结合强度无关"
+    ],
+    "answer": "B",
+    "hint": "在二聚体计算中，每个单体“借到”了对方基函数。",
+    "explanation": "二聚体计算里，单体的变分空间包含另一单体的基函数，使其能量低于自身基组下的能量，从而人为稳定二聚体、高估结合。Counterpoise 用“二聚体基组下的单体”能量做参考：$\\Delta E_{\\mathrm{CP}}=E_{AB}-E_A^{AB}-E_B^{AB}$，扣除基函数借用。BSSE 在小基组与弱结合时更明显，与基组大小、结合强度都有关。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/dft-basis#3",
+    "node": "chemistry/computational-chemistry/dft-basis",
+    "difficulty": 2,
+    "type": "short",
+    "question": "为什么 Kohn–Sham 方程必须自洽迭代求解？",
+    "options": [],
+    "answer": "因为 $v_{\\mathrm H}$ 与 $v_{\\mathrm{xc}}$ 依赖电子密度，而密度由 KS 轨道给出；给定猜测密度解出轨道后得到的新密度通常不等于原密度，必须反复更新直到自洽。",
+    "hint": "看 KS 有效势与密度的相互依赖关系。",
+    "explanation": "KS 方程中的有效势 $v_s=v_{\\mathrm{ext}}+v_{\\mathrm H}[\\rho]+v_{\\mathrm{xc}}[\\rho]$ 是密度的泛函，而 $\\rho=\\sum_i|\\varphi_i|^2$ 又由方程的解给出。任取初猜密度，解出轨道后更新密度，一般不会立刻回到同一密度，因此要迭代；DIIS、密度混合等用于加速收敛。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/dft-basis#4",
+    "node": "chemistry/computational-chemistry/dft-basis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某二聚体相互作用能用能量差计算：$E_{AB}=-19.8\\ \\mathrm{kcal/mol}$，$E_A=E_B=-10.0\\ \\mathrm{kcal/mol}$；在二聚体基组下分别计算单体得 $E_A^{AB}=E_B^{AB}=-10.2\\ \\mathrm{kcal/mol}$。求未校正的相互作用能、counterpoise 校正后的相互作用能，以及 BSSE 的大小。",
+    "options": [],
+    "answer": "未校正 $\\Delta E=-19.8-(-10.0-10.0)=+0.2\\ \\mathrm{kcal/mol}$；校正后 $\\Delta E_{\\mathrm{CP}}=-19.8-(-10.2-10.2)=+0.6\\ \\mathrm{kcal/mol}$；BSSE $=+0.2-0.6=-0.4\\ \\mathrm{kcal/mol}$，即未校正结果被多稳定了 0.4 kcal/mol。",
+    "hint": "未校正用各自基组下的单体；校正用二聚体基组下的单体。BSSE 是两者之差。",
+    "explanation": "未校正相互作用能 $E_{AB}-E_A-E_B=-19.8+20.0=+0.2$ kcal/mol。Counterpoise 把单体放在二聚体基组下计算，$E_A^{AB}=E_B^{AB}=-10.2$，故 $\\Delta E_{\\mathrm{CP}}=-19.8+20.4=+0.6$ kcal/mol。未校正与校正之差 $0.2-0.6=-0.4$ kcal/mol，说明未校正时因基函数借用而被高估了 0.4 kcal/mol 的结合。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/dft-basis#5",
+    "node": "chemistry/computational-chemistry/dft-basis",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "为什么“基组越大，DFT 结果一定越好”不成立？请从 DFT 能量是否变分、泛函误差与基组误差的关系说明。",
+    "options": [],
+    "answer": "只有精确泛函才保证变分；实际泛函是近似的，增大基组只改善轨道表示，不能消除泛函误差（如自相互作用、色散、带隙），且能量不保证单调降低。",
+    "hint": "先区分“基组完备极限”与“精确泛函”；再考虑误差抵消。",
+    "explanation": "对给定近似泛函，基组增大使 KS 轨道表示更完备，但得到的是该近似泛函的完备基极限，不等于精确能量；DFT 能量没有变分上界，也不保证基组越大能量越低。总误差可写为方法误差加基组误差，近似泛函可能在小基组下因误差抵消给出看似更好的结果，但这是性质依赖的。应同时做基组收敛测试和泛函基准验证。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-simulation#1",
+    "node": "chemistry/computational-chemistry/molecular-simulation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Metropolis 蒙特卡罗中，若提议移动使势能升高 $\\Delta U>0$，接受概率为？",
+    "options": [
+      "A. 1",
+      "B. $e^{-\\beta\\Delta U}$",
+      "C. $e^{+\\beta\\Delta U}$",
+      "D. 0"
+    ],
+    "answer": "B",
+    "hint": "越是升高能量的移动，越应小概率接受；接受概率要满足细致平衡。",
+    "explanation": "Metropolis 准则为 $P_{\\mathrm{acc}}=\\min(1,e^{-\\beta\\Delta U})$。当 $\\Delta U>0$ 时为 $e^{-\\beta\\Delta U}$，能量升高越多接受概率越小；当 $\\Delta U\\le0$ 时接受概率为 1。该规则使构型分布收敛到 $e^{-\\beta U}$。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-simulation#2",
+    "node": "chemistry/computational-chemistry/molecular-simulation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列恒温器中，通过引入随机力与摩擦来保证正则采样、但会改变体系动力学的是？",
+    "options": [
+      "A. Berendsen 恒温器",
+      "B. Nosé–Hoover 恒温器",
+      "C. Langevin 恒温器",
+      "D. 速度重标定（velocity rescaling）"
+    ],
+    "answer": "C",
+    "hint": "关键词：随机力、摩擦、以及 EOM 中的随机过程。",
+    "explanation": "Langevin 恒温器在运动方程中加入摩擦项与满足涨落–耗散关系的随机力，使体系按正则分布采样，但随机噪声改变速度相关函数与输运性质。Nosé–Hoover 用扩展变量和确定性的控温，Berendsen 与速度重标定虽能调整温度，但不保证严格正则分布或不改变动力学。研究扩散、黏度等动力学量时应比较不同耦合强度，必要时在 NVE 下验证。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-simulation#3",
+    "node": "chemistry/computational-chemistry/molecular-simulation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某模拟含 O–H 键，伸缩振动周期约 10 fs。若要求每个振动周期至少 20 个积分步，时间步长上限是多少？",
+    "options": [],
+    "answer": "$\\Delta t\\le 10/20=0.5\\ \\mathrm{fs}$。",
+    "hint": "步数乘时间步长等于周期。",
+    "explanation": "每周期步数为 $T/\\Delta t$，要求 $T/\\Delta t\\ge20$，故 $\\Delta t\\le T/20=10/20=0.5$ fs。实际含氢体系常用 0.25–0.5 fs（或 SHAKE 约束后放宽到 1–2 fs）以保持积分稳定；时间步过大造成能量漂移与错误动力学。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-simulation#4",
+    "node": "chemistry/computational-chemistry/molecular-simulation",
+    "difficulty": 3,
+    "type": "short",
+    "question": "为什么长程静电不能像范德华作用那样在有限截断处直接截断？PME 的基本思路是什么？",
+    "options": [],
+    "answer": "库仑作用按 $1/r$ 缓慢衰减，直接截断会引入大的能量与力误差；Ewald/PME 把长程静电分为实空间短程求和与倒空间长程求和，PME 再把倒空间部分放到网格上以降低计算量。",
+    "hint": "比较 $r^{-6}$ 与 $r^{-1}$ 的衰减；Ewald 把 $1/r$ 拆成短程与长程。",
+    "explanation": "范德华 $r^{-6}$ 衰减快，截断并加尾校正通常可接受；库仑 $r^{-1}$ 慢，截断会漏掉大量长程相互作用，导致能量、密度、界面取向与离子配对错误。Ewald 把 $1/r$ 分解成实空间短程项与倒空间长程项，两部分都快速收敛；PME 将倒空间项通过电荷网格与 FFT 计算，成本约 $O(N\\log N)$。"
+  },
+  {
+    "id": "chemistry/computational-chemistry/molecular-simulation#5",
+    "node": "chemistry/computational-chemistry/molecular-simulation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "用自由能扰动公式 $\\Delta G=-k_BT\\ln\\langle e^{-\\beta\\Delta U}\\rangle_0$ 计算两个状态间的自由能差。为什么两态相空间重叠差时结果收敛很慢？如何诊断和改进？",
+    "options": [],
+    "answer": "指数平均由高能尾部少数样本主导；若两态重叠差，这些样本极稀少且方差大，收敛慢。可检查重叠矩阵/直方图、用中间状态分步计算（多窗口）、增强采样，并比较正反方向与多次独立重复的误差。",
+    "hint": "从指数平均的采样方差、少数“稀有样本”主导，以及分步耦合路径考虑。",
+    "explanation": "自由能扰动要求起点系综能充分采样到终点态重要区域；重叠差时 $e^{-\\beta\\Delta U}$ 的大值只来自少数高能尾部构型，估计方差很大、出现滞后与方向依赖。诊断可用重叠矩阵、BAR/MBAR 分析、前向/后向估计差异与块平均误差；改进包括在 $\\lambda$ 上增加中间窗口、用热力学积分、伞形采样/metadynamics 等增强采样，并做多次独立重复。"
+  }
+]

@@ -1,0 +1,267 @@
+[
+  {
+    "id": "chemistry/materials-chemistry/material-structures#1",
+    "node": "chemistry/materials-chemistry/material-structures",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列典型金属晶体结构中，晶胞含 2 个原子、配位数为 8、致密度约为 0.68 的是哪一种？",
+    "options": [
+      "A. 面心立方（FCC）",
+      "B. 体心立方（BCC）",
+      "C. 密排六方（HCP）",
+      "D. 金刚石型结构"
+    ],
+    "answer": "B",
+    "hint": "比较三种金属密堆积结构的晶胞原子数：FCC 为 4、BCC 为 2、HCP 为 6。",
+    "explanation": "BCC（如 $\\alpha$-Fe、W、Cr）晶胞含 2 个原子，最近邻配位数为 8，致密度为 $\\pi\\sqrt3/8\\approx0.68$。FCC 晶胞含 4 个原子、配位数 12、致密度约 0.74；HCP 晶胞含 6 个原子、配位数 12、致密度也约 0.74。金刚石型结构是共价晶体，配位数 4，致密度仅约 0.34，不属于密堆积金属结构。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/material-structures#2",
+    "node": "chemistry/materials-chemistry/material-structures",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "已知 FCC 金属的晶格常数 $a=0.404\\ \\mathrm{nm}$。设原子为硬球，原子沿面对角线相切，求原子半径 $r$ 与致密度（APF），并说明该结果与配位数的关系。",
+    "options": [],
+    "answer": "$r=\\sqrt2a/4\\approx0.143\\ \\mathrm{nm}$，$\\mathrm{APF}=\\pi/(3\\sqrt2)\\approx0.74$；配位数 12 对应最密堆积。",
+    "hint": "FCC 每个晶胞含 4 个原子，面对角线上有 4 个原子半径。",
+    "explanation": "FCC 晶胞的面对角线长为 $\\sqrt2a=4r$，故 $r=\\sqrt2a/4=\\sqrt2\\times0.404/4\\approx0.143\\ \\mathrm{nm}$。晶胞含 4 个原子，$\\mathrm{APF}=\\dfrac{4\\times\\frac43\\pi r^3}{a^3}=\\dfrac{\\pi}{3\\sqrt2}\\approx0.74$。配位数 12 意味着每个原子有 12 个等距最近邻，是球形硬球的最密堆积方式之一；FCC 与 HCP 致密度相同，差别在堆垛顺序（ABCABC 与 ABAB）与滑移系数目。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/material-structures#3",
+    "node": "chemistry/materials-chemistry/material-structures",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "从有序性角度辨析非晶、准晶与晶体，并说明非晶为何“加热会结晶”、而准晶不是普通的非晶。",
+    "options": [],
+    "answer": "晶体有长程平移周期性与取向序；准晶有长程取向序但无平移周期性（可出现五次等对称）；非晶只有短程有序、无长程有序。非晶是热力学亚稳相，升温越过动力学势垒即晶化；准晶的有序性介于两者之间，不能用“完全无序”来概括。",
+    "hint": "区分“短程有序”“长程取向序”“平移周期性”三个层次，并从热力学亚稳与动力学势垒解释晶化。",
+    "explanation": "晶体在原子尺度上既有长程取向序，也有平移周期性，可用三维点阵描述。准晶具有长程取向序但失去平移周期性，因此能表现出五重、八重等传统晶体学禁戒的旋转对称；它是介于晶体与非晶之间的有序相。非晶只在近邻尺度保留键长、键角等短程有序，没有长程周期性，结构用径向分布函数描述。非晶不是平衡态：相对于晶相其自由能较高，但常温下重排的动力学势垒很大，所以能亚稳存在；升温提供能量、提高原子迁移率后，体系会向更稳定的晶相转变。因此“非晶加热结晶”正是其亚稳性的体现，并不意味着非晶中完全没有局域有序。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/material-structures#4",
+    "node": "chemistry/materials-chemistry/material-structures",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Hall–Petch 关系 $\\sigma_y=\\sigma_0+kd^{-1/2}$，下列哪项理解正确？",
+    "options": [
+      "A. 晶粒越细强度越高，因此晶粒细化没有下限，可无条件外推到任意小尺寸",
+      "B. 强度提高主要因为晶界阻碍位错运动、使位错塞积更难；该图像在纳米晶中可能失效",
+      "C. Hall–Petch 关系只适用于非晶材料，因为非晶没有晶界",
+      "D. 该式说明强度与晶粒尺寸成正比"
+    ],
+    "answer": "B",
+    "hint": "式中的指数是 $-1/2$，不是正比；再回忆晶界对位错运动的作用及纳米晶中的额外机制。",
+    "explanation": "Hall–Petch 强化来源于晶界：晶粒越细，晶界越多，位错运动受阻碍、位错源开动和塞积所需应力越高，因此 $\\sigma_y$ 随 $d^{-1/2}$ 增大。该关系依赖“位错主导塑性形变”的物理图像。进入纳米晶后，晶界滑移、晶界迁移、位错源耗尽、晶粒旋转及孔隙等作用增强，关系会偏离甚至出现反 Hall–Petch 效应，所以不能无限外推。C 错：该关系针对多晶体，非晶没有晶界；D 错：强度与 $d^{-1/2}$ 成正比，而非与 $d$ 成正比。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/material-structures#5",
+    "node": "chemistry/materials-chemistry/material-structures",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单向连续纤维增强复合材料中，纤维体积分数 $V_f=0.60$，纤维模量 $E_f=230\\ \\mathrm{GPa}$，基体模量 $E_m=3.0\\ \\mathrm{GPa}$。用混合法则估算沿纤维方向的模量 $E_c$，并说明为什么横向模量不能使用同一数值。",
+    "options": [],
+    "answer": "$E_c\\approx139\\ \\mathrm{GPa}$；横向时载荷主要由基体和界面传递，纤维不能充分发挥轴向高模量，故横向模量低得多。",
+    "hint": "$V_m=1-V_f$，沿纤维方向是等应变条件，可直接用混合法则。",
+    "explanation": "沿纤维方向（等应变）混合法则为 $E_c=E_fV_f+E_mV_m$。$V_m=1-0.60=0.40$，代入得 $E_c=230\\times0.60+3.0\\times0.40=138+1.2=139.2\\ \\mathrm{GPa}\\approx139\\ \\mathrm{GPa}$。该结果只适用于轴向拉伸。横向加载时纤维与基体串并联关系不同，载荷常由低模量基体与纤维–基体界面控制，容易出现界面脱粘，横向模量显著低于轴向，不能用同一个混合法则数值代替。这也是纤维增强材料显著各向异性的体现。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/synthesis#1",
+    "node": "chemistry/materials-chemistry/synthesis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于水热/溶剂热法，下列哪项说法正确？",
+    "options": [
+      "A. 水热法温度不高，所以完全可以在敞口烧杯中常压加热实现",
+      "B. 水热法在密闭高压釜中依靠自生压，使水的介电常数、离子积与溶解能力发生变化，从而促进溶解–重结晶",
+      "C. 水热法只适用于易挥发、易分解的有机物，不能用于氧化物或沸石",
+      "D. 水热体系不需要控制温度、填充度与时间，产物形貌与常压沉淀相同"
+    ],
+    "answer": "B",
+    "hint": "关键词是“密闭”“自生压”“溶解度与反应路径改变”。",
+    "explanation": "水热法在密闭高压釜中加热，水在 100–250 °C 以上产生自生压；温度与压力共同改变水的介电常数、离子积等性质，从而改变难溶物的溶解度与反应路径，实现溶解–重结晶与可控生长，常用于沸石、金属氧化物、硫化物纳米晶。敞口加热无法建立同样的高压环境，所以 A 错。C 错：水热广泛用于无机氧化物、沸石等；D 错：温度、填充度、时间与 pH 都显著影响成核与形貌，必须严格控制。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/synthesis#2",
+    "node": "chemistry/materials-chemistry/synthesis",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "经典成核理论中，界面自由能 $\\gamma=0.20\\ \\mathrm{J\\,m^{-2}}$，单位体积自由能变 $\\Delta G_v=2.0\\times10^{8}\\ \\mathrm{J\\,m^{-3}}$。求临界半径 $r^*$ 与临界成核功 $\\Delta G^*$；若过饱和度增大使 $\\Delta G_v$ 翻倍，二者如何变化？",
+    "options": [],
+    "answer": "$r^*=2.0\\ \\mathrm{nm}$，$\\Delta G^*\\approx3.4\\times10^{-18}\\ \\mathrm{J}$；$\\Delta G_v$ 翻倍时 $r^*$ 减半、$\\Delta G^*$ 变为原来的四分之一。",
+    "hint": "用 $r^*=2\\gamma/\\Delta G_v$ 与 $\\Delta G^*=16\\pi\\gamma^3/(3\\Delta G_v^2)$，注意 $r^*$ 的指数是 1、$\\Delta G^*$ 的是 2。",
+    "explanation": "$r^*=\\dfrac{2\\gamma}{\\Delta G_v}=\\dfrac{2\\times0.20}{2.0\\times10^{8}}=2.0\\times10^{-9}\\ \\mathrm{m}=2.0\\ \\mathrm{nm}$。$\\Delta G^*=\\dfrac{16\\pi\\gamma^3}{3\\Delta G_v^2}=\\dfrac{16\\pi\\times(0.20)^3}{3\\times(2.0\\times10^{8})^2}=\\dfrac{0.4021}{1.2\\times10^{17}}\\approx3.35\\times10^{-18}\\ \\mathrm{J}\\approx3.4\\times10^{-18}\\ \\mathrm{J}$。当过饱和度增大使 $\\Delta G_v$ 翻倍，$r^*\\propto1/\\Delta G_v$ 减半为 1.0 nm，$\\Delta G^*\\propto1/\\Delta G_v^2$ 变为原来的 1/4，表明成核势垒降低、成核速率显著增大。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/synthesis#3",
+    "node": "chemistry/materials-chemistry/synthesis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于金属醇盐的溶胶–凝胶法，下列哪项正确？",
+    "options": [
+      "A. 水解与缩聚直接得到高结晶度目标氧化物粉体，不需要干燥和煅烧",
+      "B. 通常先经水解、缩聚形成溶胶和凝胶网络，凝胶多为无定形或氢氧化物网络，需干燥、煅烧/晶化才能得到目标晶相",
+      "C. 酸性条件一定得到致密球形颗粒，碱性条件一定得到线性链状缩聚",
+      "D. 溶胶–凝胶法只能在高温高压下进行，无法制备薄膜或气凝胶"
+    ],
+    "answer": "B",
+    "hint": "凝胶是含溶剂的网络，不是已经成相的氧化物晶体；再回忆酸/碱催化对缩聚方式的影响。",
+    "explanation": "金属醇盐 $\\mathrm{M(OR)_n}$ 先水解生成 M–OH 与 ROH，再经羟基之间或羟基与烷氧基之间缩聚形成 M–O–M 键，胶体粒子交联成包含溶剂的三维凝胶网络。凝胶通常是 $\\mathrm{M(OH)_x}$ 或 $\\mathrm{MO_x}$ 的无定形网络，必须经干燥、煅烧或晶化才能获得目标晶相，且热处理条件决定晶粒尺寸与比表面积，故 A 错。酸性条件一般倾向线性链状缩聚，碱性条件倾向致密颗粒，C 把两者说反。溶胶–凝胶是温和的湿化学方法，可制薄膜、纳米粉、气凝胶，D 错。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/synthesis#4",
+    "node": "chemistry/materials-chemistry/synthesis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 PVD、CVD 与 ALD，下列哪项正确？",
+    "options": [
+      "A. PVD 靠物理蒸发/溅射输运，方向性强，通常在高真空下进行，在深宽比很大的沟槽中保形性有限",
+      "B. CVD 不需要发生化学反应，因此不存在副产物问题",
+      "C. ALD 每一步都不是自限制反应，所以无法做到原子级厚度控制",
+      "D. ALD 生长速度快、前驱体便宜，适合厚膜大批量制备"
+    ],
+    "answer": "A",
+    "hint": "抓住三种方法的成膜本质：物理输运、表面化学反应、交替自限制半反应。",
+    "explanation": "PVD 通过蒸发、溅射、分子束外延等物理过程把原子/分子输运到衬底，方向性强、常在高真空下沉积，可获得致密薄膜，但对高深宽比结构的保形性有限，A 正确。CVD 依靠气相前驱体在受热衬底表面发生化学反应成膜，必然后处理副产物，B 错。ALD 交替脉冲两种前驱体，每一步都是自限制表面反应，因此能逐层生长、达到原子级厚度精度和极佳保形性；但每个循环只生长不到一个单层，生长速率慢、前驱体成本较高，C、D 错。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/synthesis#5",
+    "node": "chemistry/materials-chemistry/synthesis",
+    "difficulty": 3,
+    "type": "short",
+    "question": "用 LaMer 模型解释“爆发成核、随后只生长”，并说明据此如何设计窄粒径分布的纳米颗粒。",
+    "options": [],
+    "answer": "前驱体浓度升高越过成核阈值时短时间内大量成核；成核消耗单体使其降到阈值以下，此后不再产生新核，只发生扩散生长。设计上应快速注入/热注入前驱体，使成核与生长在时间上分开，并控制过饱和度、配体和温度。",
+    "hint": "从“浓度越过成核阈值”和“成核与生长时间分离”两条主线回答。",
+    "explanation": "LaMer 模型中，前驱体逐步积累使浓度升高，超过临界成核浓度时爆发式成核；大量成核迅速消耗单体，浓度随即降到成核阈值以下，此时成核停止，剩余单体只扩散生长到已有晶核上。若成核持续发生，新生小核与已长大颗粒共存，粒径分布就宽。要得到单分散颗粒，关键是让成核阶段短暂而集中、生长阶段不再产生新核：可快速注入或热注入反应物以瞬间建立高过饱和度，随后降低温度或消耗单体，使浓度保持在成核阈值以下，并借助配体、适度生长时间与搅拌控制生长速率。粒径由晶核数目和单体总量共同决定。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/characterization#1",
+    "node": "chemistry/materials-chemistry/characterization",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某样品的 XRD 峰明显宽化，下列判断最准确的是哪一项？",
+    "options": [
+      "A. 可直接断定样品的一次颗粒直径就是按 Scherrer 公式算出的值",
+      "B. 峰宽化反映相干散射的微晶尺寸有限和/或存在微应变，须扣除仪器宽化；颗粒可能是多个晶粒的聚集体，还需 SEM/TEM 佐证",
+      "C. 峰宽化只可能由样品量太少造成，与晶粒尺寸无关",
+      "D. 用 Scherrer 公式求出的尺寸是团聚体的水力学直径"
+    ],
+    "answer": "B",
+    "hint": "回忆 Scherrer 公式中 $D$ 的物理含义，以及“晶粒”与“颗粒/团聚体”的区别。",
+    "explanation": "XRD 峰宽化来源于有限相干散射区和微应变等因素，Scherrer 公式 $D=K\\lambda/(\\beta\\cos\\theta)$ 中的 $D$ 是相干散射的微晶尺寸，并非一次颗粒的直径或 DLS 测得的水力学半径。一个颗粒可由多个微晶组成；此外必须扣除仪器宽化，不能把实测半高宽直接代入。峰宽还可能叠加以微应变和缺陷造成的宽化，因此要结合 SEM/TEM 形貌、DLS 等判断颗粒尺寸，B 正确，A、C、D 错。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/characterization#2",
+    "node": "chemistry/materials-chemistry/characterization",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Cu K$\\alpha$ 辐射 $\\lambda=0.15406\\ \\mathrm{nm}$ 测得某样品某衍射峰的 Bragg 角 $\\theta=20.0^\\circ$，扣除仪器宽化后的半高宽 $\\beta=0.0100\\ \\mathrm{rad}$。取 $K=0.9$，用 Scherrer 公式估算微晶尺寸 $D$（保留三位有效数字），并指出结果对应的物理尺寸。",
+    "options": [],
+    "answer": "$D\\approx14.8\\ \\mathrm{nm}$；这是相干散射微晶的尺寸，不是颗粒或团聚体直径。",
+    "hint": "先确认 $\\beta$ 用弧度、$\\theta=20.0^\\circ$ 的余弦，再代入 $D=K\\lambda/(\\beta\\cos\\theta)$。",
+    "explanation": "$\\cos20.0^\\circ\\approx0.9397$，于是 $D=\\dfrac{K\\lambda}{\\beta\\cos\\theta}=\\dfrac{0.9\\times0.15406}{0.0100\\times0.9397}\\ \\mathrm{nm}=\\dfrac{0.138654}{0.009397}\\ \\mathrm{nm}\\approx14.8\\ \\mathrm{nm}$。其中 $\\beta$ 必须以弧度计且已扣除仪器宽化；$D$ 是相干散射区（微晶）的尺寸，不是颗粒直径。样品若是多晶聚集体，颗粒尺寸通常大于 $D$；微应变也会贡献宽化，使该估算偏小。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/characterization#3",
+    "node": "chemistry/materials-chemistry/characterization",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "要区分样品表面几纳米内某元素的氧化态，最合适的技术及理由是？",
+    "options": [
+      "A. XRF，因为 XRF 表面敏感且可给出价态",
+      "B. ICP-OES，因为可直接测表面价态且无损",
+      "C. XPS，因为光电子平均自由程只有几纳米，结合能位移给出元素与化学态（价态）信息",
+      "D. SEM-EDS，因为 EDS 能直接定量氧化态且探测深度仅几纳米"
+    ],
+    "answer": "C",
+    "hint": "“表面几纳米”与“化学态/价态”两个条件同时满足的，只有光电子能谱。",
+    "explanation": "XPS 用 X 射线激发光电子，探测深度由光电子平均自由程决定，通常只有几纳米，并且光电子结合能的化学位移反映氧化态，是表面元素与化学态分析的首选，C 正确。XRF 是无损体相元素分析，一般不给价态，A 错；ICP-OES/MS 灵敏度高但需消解样品、属破坏性方法，且测的是体相溶液总含量，B 错；SEM-EDS 微区元素分析深度约微米量级，能给出元素种类与近似含量，但一般不直接给出价态，D 错。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/characterization#4",
+    "node": "chemistry/materials-chemistry/characterization",
+    "difficulty": 2,
+    "type": "short",
+    "question": "用 DSC 测定聚合物的玻璃化转变温度 $T_g$ 时，为什么必须报告升温速率与热历史？$T_g$ 在 DSC 曲线上通常表现为怎样的信号？TGA 又能提供什么信息？",
+    "options": [],
+    "answer": "$T_g$ 是松弛转变而非严格的热力学相变，其表现与取值受升温速率、热历史和取法影响；DSC 上通常为热容台阶（基线台阶），不是固定的尖锐峰。TGA 测质量随温度/时间变化，可给出分解、挥发、含水量、炭含量与热稳定性。",
+    "hint": "玻璃化是动力学松弛，升温和降温会改变链段冻结状态；区分热流台阶与熔融/结晶峰。",
+    "explanation": "玻璃化转变是链段运动的冻结与解冻过程，属于动力学松弛转变。升温越快，链段越来不及重排，测得 $T_g$ 往往越高；曾经的热历史（淬冷、退火、结晶）也改变初始状态。因此必须统一并报告升温速率、样品量与热历史，明确取起始、中点还是外推温度。DSC 测热流差，$T_g$ 处比热突变形成基线向吸热方向的台阶，往往没有潜热峰；熔融、结晶才出现明显吸/放热峰。TGA 测质量变化，可分析吸附水与溶剂挥发、分解温度、炭含量、灰分与热稳定性；其信息与 DSC 的热流信号互补。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/characterization#5",
+    "node": "chemistry/materials-chemistry/characterization",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "比较 SEM 与 TEM 的成像信号和样品要求，并解释为什么仅凭 TEM 统计的粒径与成分不能代表整个样品。",
+    "options": [],
+    "answer": "SEM 收集二次电子/背散射电子等，反映表面形貌与原子序数衬度，样品可较厚但需导电处理；TEM 让电子透过厚度常小于 100 nm 的薄样品，可成明场/暗场像、选区电子衍射与高分辨晶格像。TEM 视场小、统计代表性差，制样（离子减薄、FIB）可能损伤或改变样品，需结合 XRD/SEM/DLS 等大样本方法。",
+    "hint": "从信号来源（表面散射 vs 透射/衍射）、样品厚度、视场统计与制样损伤四个方面作答。",
+    "explanation": "SEM 用聚焦电子束扫描样品，接受二次电子（主要反映表面形貌）、背散射电子（对原子序数敏感，给出 Z 衬度）与特征 X 射线（EDS 元素分析）；景深大、制样相对简单，但绝缘样品需喷金/喷碳以防荷电，空间分辨率受束斑、像差、样品导电性限制。TEM 要求电子穿透样品，通常需减薄至约 100 nm 以下，可做明场/暗场、选区电子衍射（SAED）、高分辨晶格条纹与 STEM 原子序数成像，提供局域结构、缺陷、晶格间距和取向信息；但薄膜样品制备（离子减薄、FIB）可能损伤样品，视场很小，统计代表性差，因此不能用少量颗粒的测量代替整体粒径分布与成分，需与 XRD、SEM、DLS 等联用。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/functional-materials#1",
+    "node": "chemistry/materials-chemistry/functional-materials",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于燃料电池与电催化，下列哪项说法正确？",
+    "options": [
+      "A. 燃料电池的能量转换效率也受卡诺循环限制，最高不能超过 40%",
+      "B. 氢氧燃料电池中阴极氧还原（ORR）动力学较慢，是主要极化来源之一",
+      "C. 催化剂能降低活化能，同时也能改变反应的 $\\Delta G$ 和平衡常数",
+      "D. Tafel 斜率越大，说明同一过电位下电流密度越大、催化动力学越好"
+    ],
+    "answer": "B",
+    "hint": "燃料电池直接由化学能产电，不受卡诺限制；催化剂只改路径不改平衡。",
+    "explanation": "燃料电池把化学能直接转化为电能，理论效率约由 $\\Delta G/\\Delta H$ 决定，不受卡诺循环限制；实际效率受活化、欧姆和浓差极化影响。氢氧化（HOR）较快，而阴极氧还原 ORR 动力学迟缓、过电位较大，是氢氧燃料电池的主要瓶颈之一，B 正确。催化剂只能降低活化能、加快达到平衡的速率，不改变 $\\Delta G$、平衡常数或平衡转化率，C 错。Tafel 斜率 $b$ 越小，达到给定电流密度所需过电位越低、动力学越好；$\\eta=b\\log(j/j_0)$，斜率大反而不利，D 错。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/functional-materials#2",
+    "node": "chemistry/materials-chemistry/functional-materials",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "橄榄石型 $\\mathrm{LiFePO_4}$ 正极每摩尔转移 1 mol 电子，摩尔质量约 $157.8\\ \\mathrm{g\\,mol^{-1}}$，法拉第常数取 $96485\\ \\mathrm{C\\,mol^{-1}}$。求理论比容量（mAh/g）；若平均放电电压约 3.4 V，估算其理论比能量（Wh/kg）。",
+    "options": [],
+    "answer": "$Q\\approx170\\ \\mathrm{mAh/g}$；比能量约 $578\\ \\mathrm{Wh/kg}$。",
+    "hint": "用 $Q=nF/(3.6M)$，注意 $3.6$ 是把库仑换算成 mAh；比能量 = 比容量 × 平均电压。",
+    "explanation": "$Q=\\dfrac{nF}{3.6M}=\\dfrac{1\\times96485}{3.6\\times157.8}\\ \\mathrm{mAh/g}=\\dfrac{96485}{568.08}\\approx169.8\\approx170\\ \\mathrm{mAh/g}$。比能量 $=Q\\times U\\approx170\\ \\mathrm{mAh/g}\\times3.4\\ \\mathrm{V}=578\\ \\mathrm{mWh/g}=578\\ \\mathrm{Wh/kg}$。实际值因活性物质利用率、极化、副反应与循环衰减而低于理论值；并且真实电池能量密度还需计入电解液、隔膜、集流体等非活性物质质量，不能直接用正极材料的比能量代替。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/functional-materials#3",
+    "node": "chemistry/materials-chemistry/functional-materials",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "锂离子电池以石墨为负极、$\\mathrm{LiCoO_2}$ 为正极，充电时的离子与电子流向正确的是？",
+    "options": [
+      "A. $\\mathrm{Li^+}$ 由正极经电解液与隔膜迁移到负极并嵌入；电子经外电路由正极流向负极",
+      "B. $\\mathrm{Li^+}$ 由负极经电解液迁移到正极；电子经外电路由负极流向正极",
+      "C. $\\mathrm{Li^+}$ 与电子都通过电解液从正极迁移到负极",
+      "D. 充电时 $\\mathrm{Li^+}$ 脱出负极石墨、嵌入正极，电子经外电路从正极流向负极"
+    ],
+    "answer": "A",
+    "hint": "“摇椅式”电池：充电时锂离子离开正极、进入负极，电子走外电路且方向与离子相反。",
+    "explanation": "充电时正极 $\\mathrm{LiCoO_2}$ 脱锂，$\\mathrm{Li^+}$ 经电解液和隔膜迁移到负极并嵌入石墨层间；为保持电中性，电子经外电路从正极流向负极。放电时过程反向：锂离子从负极脱出、回到正极，电子经外电路由负极流向正极。电解液是离子导体、电子绝缘体，因此锂离子与电子走不同路径，不会都通过电解液。另外正极集流体用铝、负极用铜，不能互换，是因为低电位下铝会发生合金化/腐蚀。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/functional-materials#4",
+    "node": "chemistry/materials-chemistry/functional-materials",
+    "difficulty": 3,
+    "type": "short",
+    "question": "单结太阳电池的 Shockley–Queisser 效率极限约 33.7%，其来源的损失有哪些？为什么多结叠层电池能突破这一极限？",
+    "options": [],
+    "answer": "带隙以下光子不能吸收；带隙以上光子多余能量以热化损失；还叠加辐射复合、填充因子与电压损失。故存在最优带隙（约 1.3–1.4 eV）。叠层电池用不同带隙的子电池分段吸收不同波段，减少热化与透射损失，突破单结细致平衡极限。",
+    "hint": "从“吸收不足”和“热化”两类基本损失，以及叠层对太阳光谱的分段利用作答。",
+    "explanation": "半导体只吸收 $h\\nu>E_g$ 的光子。$E_g$ 以下的光子透过而不产电；$E_g$ 以上光子的多余能量以声子（热化）形式损失；此外还有辐射复合造成的细致平衡损失、非辐射复合、串联电阻与填充因子损失。带隙小吸收谱宽但输出电压低、热化损失大；带隙大则透射损失大，因而存在约 1.3–1.4 eV 的最优带隙，AM1.5G 下单结极限约 33.7%。多结叠层用带隙从大到小的子电池依次吸收高能和低能光子，使各子电池在自己合适的能区工作，既减少高能光子的热化，又吸收更多低能光子，因此可超过单结极限；但需要解决子电池间电流匹配、隧穿结与界面复合等问题。"
+  },
+  {
+    "id": "chemistry/materials-chemistry/functional-materials#5",
+    "node": "chemistry/materials-chemistry/functional-materials",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "写出热电优值 $ZT$ 的表达式并解释各量。为什么不能只靠提高电导率来增大 $ZT$？“声子玻璃–电子晶体”的设计思想如何提升热电性能？",
+    "options": [],
+    "answer": "$ZT=S^2\\sigma T/\\kappa$，$\\kappa=\\kappa_e+\\kappa_l$。$S$、$\\sigma$、$\\kappa$ 通过载流子浓度相互耦合：提高载流子浓度可增大 $\\sigma$，却降低 $S$ 并增大 $\\kappa_e$。降低晶格热导率 $\\kappa_l$ 而不显著牺牲电输运是有效途径：用点缺陷、晶界、纳米析出相散射声子，同时保持较好的电子输运通道。",
+    "hint": "先写公式，再指出 $S$、$\\sigma$、$\\kappa_e$ 的耦合；声子散射强、对电子散射弱是关键。",
+    "explanation": "热电优值定义为 $ZT=\\dfrac{S^2\\sigma T}{\\kappa}$，其中 $S$ 为 Seebeck 系数，$\\sigma$ 为电导率，$T$ 为绝对温度，$\\kappa=\\kappa_e+\\kappa_l$ 为总热导率（电子与晶格贡献）。要让 $ZT$ 高，希望 $S$ 与 $\\sigma$ 大、$\\kappa$ 小。但三者并非独立旋钮：载流子浓度升高时 $\\sigma$ 增大，$S$ 通常下降，同时 $\\kappa_e$ 随电导率按 Wiedemann–Franz 关系增大。因此单靠掺提高电导往往得不偿失。晶格热导率 $\\kappa_l$ 可利用多尺度缺陷（点缺陷、位错、晶界、纳米析出相）强烈散射声子来压低；若这些结构对电子的散射相对较弱，就能在保持 $S^2\\sigma$ 的同时降低 $\\kappa_l$，即“声子玻璃–电子晶体”，从而提升 $ZT$。"
+  }
+]

@@ -1,0 +1,397 @@
+[
+  {
+    "id": "chemistry/chemical-biology/biomolecular-structure#1",
+    "node": "chemistry/chemical-biology/biomolecular-structure",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "蛋白质在水溶液中折叠时，下列哪一项是折叠的主要驱动力？",
+    "options": [
+      "A. 主链酰胺之间形成氢键",
+      "B. 疏水效应使非极性侧链周围的有序水被释放",
+      "C. 所有蛋白质都形成二硫键",
+      "D. 肽键具有部分双键性质"
+    ],
+    "answer": "B",
+    "hint": "比较焓项与熵项各自贡献。",
+    "explanation": "疏水效应是球状蛋白折叠的主要驱动力：非极性侧链埋藏减少水分子形成有序笼状结构，释放的水使溶剂熵增加。主链氢键主要稳定二级结构，贡献焓项；二硫键仅存在于部分蛋白；肽键刚性只限制骨架构象，并不提供折叠的主导自由能。"
+  },
+  {
+    "id": "chemistry/chemical-biology/biomolecular-structure#2",
+    "node": "chemistry/chemical-biology/biomolecular-structure",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出结合自由能 $\\Delta G^\\circ$ 与解离常数 $K_d$ 的关系式，并解释为什么“给配体再多加几个氢键”不一定能提高亲和力。",
+    "options": [],
+    "answer": "$\\Delta G^\\circ=RT\\ln K_d$；亲和力由总自由能决定，埋藏未配对极性基团会损失去溶剂化能，且构象冻结带来熵罚，可能抵消氢键的焓收益。",
+    "hint": "从 $\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ$ 的焓–熵分解出发。",
+    "explanation": "对 $P+L\\rightleftharpoons PL$，$K_d=[P][L]/[PL]$，结合常数 $K_a=1/K_d$，故 $\\Delta G^\\circ=-RT\\ln K_a=RT\\ln K_d$。$K_d$ 越小、$\\Delta G^\\circ$ 越负。但亲和力不是一个“氢键计数”问题：把极性基团埋入疏水口袋若没有配对就会失去去溶剂化能，配体与蛋白的平动/转动熵及各残基构象熵也会损失，因此净收益可能为零甚至不利。"
+  },
+  {
+    "id": "chemistry/chemical-biology/biomolecular-structure#3",
+    "node": "chemistry/chemical-biology/biomolecular-structure",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于生物大分子结构测定方法，下列说法正确的是：",
+    "options": [
+      "A. X 射线晶体学需要晶体，得到的是晶格约束下的一个（或少数）构象",
+      "B. 核磁共振必须先把蛋白做成晶体",
+      "C. 冷冻电镜只能解析小肽，不适合大复合物",
+      "D. 结构预测可直接给出细胞内配体结合的全部构象及动态"
+    ],
+    "answer": "A",
+    "hint": "回忆各方法对样品状态的要求与分辨率范围。",
+    "explanation": "X 射线晶体学要求晶体，得到的是晶格中的一个低能构象，柔性区域常因无序而不可见；NMR 在溶液中进行，不需要晶体；cryo-EM 特别适合大分子复合物与膜蛋白；结构预测（如 AlphaFold）对单体结构预测较强，但配体结合、复合物装配与细胞内构象集合仍需实验验证。"
+  },
+  {
+    "id": "chemistry/chemical-biology/biomolecular-structure#4",
+    "node": "chemistry/chemical-biology/biomolecular-structure",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在 $25\\ ^\\circ\\mathrm{C}$ 下，某配体对蛋白的 $K_d$ 由 $1\\ \\mu\\mathrm{M}$ 优化到 $1\\ \\mathrm{nM}$。求结合自由能的变化 $\\Delta\\Delta G^\\circ$（取 $R=8.314\\ \\mathrm{J\\,mol^{-1}K^{-1}}$，结果保留三位有效数字）。",
+    "options": [],
+    "answer": "约 $-17.1\\ \\mathrm{kJ\\,mol^{-1}}$（亲和力提高 1000 倍，自由能变得更负）",
+    "hint": "$\\Delta G^\\circ=RT\\ln K_d$，用 $\\Delta\\Delta G^\\circ=RT\\ln(K_{d,2}/K_{d,1})$。",
+    "explanation": "$\\Delta\\Delta G^\\circ=RT\\ln(1\\times10^{-9}/1\\times10^{-6})=8.314\\times298.15\\times\\ln(10^{-3})\\approx2478.9\\times(-6.9078)\\approx-1.71\\times10^4\\ \\mathrm{J\\,mol^{-1}}=-17.1\\ \\mathrm{kJ\\,mol^{-1}}$。注意自由能是状态函数，这里只比较两个结合态，实际优化还受溶解度、选择性与熵罚制约。"
+  },
+  {
+    "id": "chemistry/chemical-biology/biomolecular-structure#5",
+    "node": "chemistry/chemical-biology/biomolecular-structure",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "比较“诱导契合”与“构象选择”两种分子识别模型，并说明为什么别构效应需要以构象集合来理解。",
+    "options": [],
+    "answer": "诱导契合认为配体结合后诱导蛋白构象调整；构象选择认为蛋白在溶液中已存在多种构象，配体选择性结合并富集其中一种。别构调节物通过稳定不同构象分布改变远端位点亲和力，本质是构象布居的重新分配。",
+    "hint": "先说明配体结合时“构象是先存在还是后产生”，再联系构象布居与别构。",
+    "explanation": "诱导契合强调配体与蛋白的相互适应，配体引起构象变化；构象选择强调构象异质性先于结合存在，配体只是从平衡集合中选择并结合一种构象，使平衡移动。两者的实验区分常依赖预稳态动力学、单分子或 NMR 观察结合前的构象分布。别构效应中，调节物结合在远端位点改变蛋白构象景观，使活性位点的构象布居与底物亲和力改变，因此不能用单一静态结构解释，而应以构象集合与自由能景观描述。"
+  },
+  {
+    "id": "chemistry/chemical-biology/enzyme-mechanisms#1",
+    "node": "chemistry/chemical-biology/enzyme-mechanisms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于酶催化，下列说法正确的是：",
+    "options": [
+      "A. 酶使反应的平衡常数向产物方向移动",
+      "B. 酶降低正、逆反应的活化能，但不改变平衡常数",
+      "C. 酶通过提高底物能量来降低活化能",
+      "D. 酶只加快正反应，不加快逆反应"
+    ],
+    "answer": "B",
+    "hint": "催化剂只改变活化能，不改变始态与终态的自由能差。",
+    "explanation": "酶是催化剂，通过稳定过渡态降低正、逆反应的活化能，使体系更快达到平衡，但始态与终态自由能差（平衡常数）不变。因此酶不改变平衡位置，也不会只加快正反应；若只加快正反应，就会违背热力学与微观可逆性。"
+  },
+  {
+    "id": "chemistry/chemical-biology/enzyme-mechanisms#2",
+    "node": "chemistry/chemical-biology/enzyme-mechanisms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某单底物酶 $[E]_T=2.0\\ \\mathrm{nM}$，$V_{\\max}=0.20\\ \\mu\\mathrm{M\\,s^{-1}}$，$K_M=0.50\\ \\mathrm{mM}$。在 $[S]=0.50\\ \\mathrm{mM}$ 时，求 $k_{cat}$、反应速率 $v$ 以及 $k_{cat}/K_M$。",
+    "options": [],
+    "answer": "$k_{cat}=100\\ \\mathrm{s^{-1}}$；$v=0.10\\ \\mu\\mathrm{M\\,s^{-1}}$；$k_{cat}/K_M=2.0\\times10^{5}\\ \\mathrm{M^{-1}s^{-1}}$",
+    "hint": "$k_{cat}=V_{\\max}/[E]_T$，$[S]=K_M$ 时 $v=V_{\\max}/2$。",
+    "explanation": "$k_{cat}=V_{\\max}/[E]_T=0.20\\ \\mu\\mathrm{M\\,s^{-1}}/(2.0\\times10^{-3}\\ \\mu\\mathrm{M})=100\\ \\mathrm{s^{-1}}$。由米氏方程，$[S]=K_M$ 时 $v=V_{\\max}/2=0.10\\ \\mu\\mathrm{M\\,s^{-1}}$。$k_{cat}/K_M=100/(0.50\\times10^{-3}\\ \\mathrm{M})=2.0\\times10^{5}\\ \\mathrm{M^{-1}s^{-1}}$，远低于扩散控制极限，说明催化效率还有提升空间。"
+  },
+  {
+    "id": "chemistry/chemical-biology/enzyme-mechanisms#3",
+    "node": "chemistry/chemical-biology/enzyme-mechanisms",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某抑制剂使 $K_M$ 由 $0.50\\ \\mathrm{mM}$ 增至 $1.50\\ \\mathrm{mM}$，而 $V_{\\max}$ 不变。该抑制剂最可能是：",
+    "options": [
+      "A. 竞争性抑制剂",
+      "B. 纯非竞争性抑制剂",
+      "C. 反竞争性抑制剂",
+      "D. 不可逆抑制剂"
+    ],
+    "answer": "A",
+    "hint": "看 $V_{\\max}$ 是否改变、改变的是哪一参数。",
+    "explanation": "竞争性抑制剂与底物竞争游离酶，使表观 $K_M$ 增大而 $V_{\\max}$ 不变；提高底物浓度可克服。纯非竞争性抑制使 $V_{\\max}$ 降低而 $K_M$ 不变；反竞争性抑制同时降低 $V_{\\max}$ 与 $K_M$；不可逆抑制剂表现为依赖预孵育时间与浓度的不可恢复失活，不能简单用 $K_M$ 改变描述。"
+  },
+  {
+    "id": "chemistry/chemical-biology/enzyme-mechanisms#4",
+    "node": "chemistry/chemical-biology/enzyme-mechanisms",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "在双倒数图（$1/v$ 对 $1/[S]$）上，哪一种可逆抑制表现为一组平行线？",
+    "options": [
+      "A. 竞争性抑制",
+      "B. 纯非竞争性抑制",
+      "C. 反竞争性抑制",
+      "D. 不可逆抑制"
+    ],
+    "answer": "C",
+    "hint": "写出反竞争性抑制的表观 $V_{\\max}$ 与 $K_M$ 变化，再看斜率与截距。",
+    "explanation": "双倒数方程为 $1/v=(K_M/V_{\\max})(1/[S])+1/V_{\\max}$。竞争性抑制斜率增大、纵截距不变；纯非竞争性抑制斜率与纵截距同比例增大、横截距不变；反竞争性抑制使表观 $V_{\\max}$ 与 $K_M$ 按同一因子降低，斜率与截距同比例增大，故直线平行。不可逆抑制不遵循简单的可逆平衡模型，不能用这组“平行/相交”分类。"
+  },
+  {
+    "id": "chemistry/chemical-biology/enzyme-mechanisms#5",
+    "node": "chemistry/chemical-biology/enzyme-mechanisms",
+    "difficulty": 5,
+    "type": "short",
+    "question": "为什么不可逆抑制剂不能用提高底物浓度来克服？请给出一种区分不可逆抑制与可逆抑制的实验思路。",
+    "options": [],
+    "answer": "不可逆抑制剂与酶形成稳定共价修饰，底物只能竞争可逆位点，无法把已失活的酶恢复；可通过预孵育后透析/稀释并测定残余活性，不可逆抑制在透析后活性不恢复、且失活程度依赖预孵育时间与抑制剂浓度。",
+    "hint": "从“酶是否被共价修饰”和“稀释后能否恢复”两方面考虑。",
+    "explanation": "可逆抑制剂与酶建立平衡，$EI$ 复合物可解离，提高底物浓度可把平衡拉向 $ES$；不可逆抑制剂（如有机磷、亲和标记物）与活性位点形成稳定共价键，底物无法把抑制剂“挤走”，只能等待新酶合成。实验中先让酶与抑制剂预孵育，再透析或大幅稀释以去除游离抑制剂，测残余活性：可逆抑制活性可恢复，不可逆抑制不能恢复；另外不可逆抑制的失活速率通常随时间与抑制剂浓度增加而增加。"
+  },
+  {
+    "id": "chemistry/chemical-biology/nucleic-acid-chemistry#1",
+    "node": "chemistry/chemical-biology/nucleic-acid-chemistry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "DNA 使用胸腺嘧啶（T）而不是尿嘧啶（U），从化学稳定性角度最主要的原因是：",
+    "options": [
+      "A. T 与 A 形成的氢键数比 U 多",
+      "B. 胞嘧啶自发脱氨生成 U，若 DNA 含 U 则无法区分原有 U 与损伤来源的 U",
+      "C. U 不能参与碱基堆积",
+      "D. T 的合成比 U 更简单"
+    ],
+    "answer": "B",
+    "hint": "考虑胞嘧啶自发脱氨的产物。",
+    "explanation": "胞嘧啶可自发脱氨生成尿嘧啶。若 DNA 正常含 U，修复系统就不能把脱氨产生的 U 当作异常损伤识别；DNA 用 T（5-甲基尿嘧啶）标记“合法”位点后，尿嘧啶-DNA 糖苷酶即可特异识别并切除损伤 U。U 与 A 的氢键数其实与 T 相同；U 也能参与堆积；T 的合成并不比 U 简单。"
+  },
+  {
+    "id": "chemistry/chemical-biology/nucleic-acid-chemistry#2",
+    "node": "chemistry/chemical-biology/nucleic-acid-chemistry",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "RNA 的 2'-OH 如何同时导致 RNA 易水解，又赋予 RNA 催化能力？",
+    "options": [],
+    "answer": "2'-OH 可在碱性条件下作为分子内亲核试剂攻击相邻的 3'-磷酸二酯键，经 2',3'-环磷酸中间体使主链断裂，故 RNA 易水解；同一亲核机制也使其能在活性口袋中催化磷酸二酯键的切割与连接，如核酶。",
+    "hint": "从分子内亲核取代与五元环中间体考虑。",
+    "explanation": "RNA 核糖的 2'-OH 在碱性或合适构象下可进攻自身的 3'-磷酸二酯键，形成 2',3'-环磷酸并释放相邻片段，因此 RNA 比 DNA 易降解；DNA 没有 2'-OH，无法发生这一分子内反应。在核酶中，活性中心的碱基通过广义酸碱催化促进 2'-OH 去质子化并稳定五元环过渡态，使同样的化学能力被用于催化 RNA 切割或剪接。储存 RNA 时常需低温、无 RNase、偏酸并螯合二价金属，以抑制该水解。"
+  },
+  {
+    "id": "chemistry/chemical-biology/nucleic-acid-chemistry#3",
+    "node": "chemistry/chemical-biology/nucleic-acid-chemistry",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "下列哪项变化会使一段双链 DNA 的 $T_m$ 升高？",
+    "options": [
+      "A. 提高缓冲液的离子强度",
+      "B. 降低 GC 含量",
+      "C. 加入甲酰胺",
+      "D. 引入更多碱基错配"
+    ],
+    "answer": "A",
+    "hint": "离子强度影响磷酸骨架的电荷屏蔽；变性剂与错配会削弱双链。",
+    "explanation": "提高离子强度（如增加 $\\mathrm{Na^+}$）可屏蔽磷酸骨架负电荷，减少链间斥力并稳定双链，$T_m$ 升高。降低 GC 含量、加入甲酰胺（降低碱基堆积与氢键的稳定性）以及引入错配都会削弱双链，使 $T_m$ 下降。此外 $T_m$ 还随长度增加而升高，但受盐浓度与序列影响，不能只按 GC 含量估算。"
+  },
+  {
+    "id": "chemistry/chemical-biology/nucleic-acid-chemistry#4",
+    "node": "chemistry/chemical-biology/nucleic-acid-chemistry",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某 20 nt 寡核苷酸的 GC 含量为 50%。用经验式 $T_m\\approx 69.98+0.41(\\%\\mathrm{GC})-650/L$ 估算其 $T_m$（单位：$^\\circ\\mathrm{C}$），并说明该式的适用限制。",
+    "options": [],
+    "answer": "约 $58.0\\ ^\\circ\\mathrm{C}$；该式来自短寡核苷酸的经验拟合，未显式包含盐浓度、序列排列与错配，不能当作精确公式。",
+    "hint": "直接代入 $\\%\\mathrm{GC}=50$、$L=20$。",
+    "explanation": "$T_m\\approx69.98+0.41\\times50-650/20=69.98+20.5-32.5=57.98\\ ^\\circ\\mathrm{C}$，约 $58.0\\ ^\\circ\\mathrm{C}$。这只是粗估：不同序列即使 GC 含量相同，碱基堆积参数不同，$T_m$ 也可能不同；盐浓度、探针浓度与错配都会显著影响 $T_m$。严谨计算需用最近邻热力学参数求 $\\Delta H^\\circ$、$\\Delta S^\\circ$，再由 $\\Delta G^\\circ(T_m)=0$ 求解。"
+  },
+  {
+    "id": "chemistry/chemical-biology/nucleic-acid-chemistry#5",
+    "node": "chemistry/chemical-biology/nucleic-acid-chemistry",
+    "difficulty": 5,
+    "type": "short",
+    "question": "简述亚磷酰胺固相合成寡核苷酸的合成方向与每个循环的主要步骤，并说明硫代磷酸酯修饰为何能提高核酸在体内的稳定性。",
+    "options": [],
+    "answer": "合成沿 3'→5' 方向进行，每循环包括脱保护（脱去 5'-DMT）、偶联、加帽与氧化（或硫化）四步；硫代磷酸酯把非桥氧替换为硫，降低核酸酶对磷酸二酯键的水解与识别，提升抗酶解稳定性。",
+    "hint": "回忆固相载体上 3'-端先接、逐位向 5'-端延伸的过程。",
+    "explanation": "固相合成从连接在载体上的 3'-端核苷开始，每轮先脱去 5'-DMT 保护基，再与活化的亚磷酰胺单体偶联，随后对未反应 5'-OH 加帽以减少缺失序列，最后氧化（或用硫化试剂将硫引入）形成磷酸三酯（或硫代磷酸酯）；循环结束后脱保护并从载体切下。硫代磷酸酯将非桥氧换成硫，改变磷酸骨架的电荷分布与立体化学，使金属依赖的核酸酶难以水解，同时常保留或增强与靶 RNA 的结合，因此被用于反义寡核苷酸与 siRNA 药物；但硫代修饰可能增加非特异蛋白结合与毒性，需要权衡。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-probes#1",
+    "node": "chemistry/chemical-biology/chemical-probes",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "化学生物学探针通常由哪三部分组成？",
+    "options": [
+      "A. 靶向基团、连接臂、报告/反应基团",
+      "B. 启动子、终止子、编码区",
+      "C. 亲电中心、离去基团、催化剂",
+      "D. 抗体、荧光素、细胞核"
+    ],
+    "answer": "A",
+    "hint": "探针要能识别靶点、连接信号、并被检测或富集。",
+    "explanation": "典型探针由靶向基团（识别靶蛋白口袋或形成共价键）、连接臂（调节长度、柔性与溶解度）与报告/反应基团（荧光团、生物素、点击手柄或光交联基团）组成。三者需协同，报告基团不能破坏靶向基团的结合模式。启动子/编码区是遗传元件，亲电中心/离去基团只是部分反应性探针的化学特征，均不能概括探针整体。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-probes#2",
+    "node": "chemistry/chemical-biology/chemical-probes",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "二氮嗪（diazirine）作为光亲和标记基团，光照后主要产生哪种活性物种？",
+    "options": [
+      "A. 卡宾（carbene）",
+      "B. 氮宾（nitrene）",
+      "C. 三线态双自由基",
+      "D. 碳正离子"
+    ],
+    "answer": "A",
+    "hint": "二氮嗪光解放出氮气，生成的高活性中间体与邻近 C–H 键反应。",
+    "explanation": "二氮嗪光解释放 $\\mathrm{N_2}$ 生成卡宾，可插入邻近 C–H 键，体积小、交联半径短、对配体结合影响较小，适于细胞内标记。芳基叠氮光解生成氮宾；二苯甲酮光解生成三线态双自由基；碳正离子通常不由这类光解产生。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-probes#3",
+    "node": "chemistry/chemical-biology/chemical-probes",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "比较 CuAAC 与 SPAAC，说明在活细胞标记中为何更常选择 SPAAC 或四嗪–TCO 反应，而不是铜催化的 CuAAC。",
+    "options": [],
+    "answer": "CuAAC 需要 Cu(I)，速率快、产率高，但铜离子有细胞毒性且易产生活性氧，多在裂解液或表面标记；SPAAC 用张力环辛炔与叠氮反应，无需铜、生物相容性好；四嗪–TCO 反应速率快，适合快速活细胞标记。",
+    "hint": "从生物相容性、反应速率与是否需要金属催化剂比较。",
+    "explanation": "CuAAC 依赖 Cu(I) 稳定末端炔并催化环加成，反应高效，但 Cu(I) 在水中易歧化、可诱导 ROS 生成并对细胞有毒，且铜可能残留于样品，因而多用于裂解液、细胞表面或固定样品。SPAAC 利用环辛炔（如 DBCO、BCN）的环张力降低活化能，与叠氮反应无需金属，适合活细胞，但环辛炔较疏水、可能有背景加成且成本高。四嗪–TCO 通过反电子需求 Diels–Alder 实现极快标记，适合短时间活细胞或活体追踪。选择时须同时考虑反应速率与体内清除/药代时间尺度的匹配，以及试剂稳定性与毒性。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-probes#4",
+    "node": "chemistry/chemical-biology/chemical-probes",
+    "difficulty": 5,
+    "type": "short",
+    "question": "竞争性活性基础蛋白质组学（competitive ABPP）如何用于鉴定化合物的靶点？为什么必须设置浓度梯度、过量未标记配体竞争与阴性探针对照？",
+    "options": [],
+    "answer": "先用候选化合物预孵育样品，再用活性探针标记；候选物结合靶点会保护相应活性位点，使该蛋白的探针标记信号随化合物浓度增加而下降，质谱中信号下降的蛋白即为候选靶点。浓度梯度显示竞争的特异性和效价，过量配体竞争验证位点特异性，阴性探针排除荧光/沉淀等非特异背景。",
+    "hint": "把“标记减少”视为“靶点被占据”的读出，并考虑如何排除假阳性。",
+    "explanation": "ABPP 使用带报告/点击手柄的活性探针与活性状态的酶共价反应。若候选化合物先占据靶点活性位点，探针标记被阻断，信号下降；在蛋白质组层面质谱鉴定信号下降的蛋白，形成候选靶点列表。只做单浓度易把非特异结合或细胞毒性导致的整体信号下降误判为靶点，因此需做浓度梯度得到竞争曲线并估计 $IC_{50}$；加入过量未标记配体竞争，若信号恢复则支持结合的特异性；用结构相近但不结合靶点的阴性探针对照，可排除探针本身的非特异吸附、荧光干扰与聚集。最终还需生物物理与遗传学验证。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-probes#5",
+    "node": "chemistry/chemical-biology/chemical-probes",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某 FRET 对的 Förster 距离 $R_0=5.0\\ \\mathrm{nm}$。当供体–受体距离为 $10.0\\ \\mathrm{nm}$ 时，能量转移效率 $E$ 是多少？",
+    "options": [],
+    "answer": "约 $1.5\\%$（$E=1/65\\approx0.0154$）",
+    "hint": "$E=1/[1+(R/R_0)^6]$。",
+    "explanation": "$R/R_0=2$，$(R/R_0)^6=64$，故 $E=1/(1+64)=1/65\\approx0.0154$，即约 $1.5\\%$。由于效率随距离的六次方衰减，距离超过 $R_0$ 后 FRET 信号迅速变弱；因此 FRET 适合 1–10 nm 范围内的构象变化与相互作用检测，不能用于远距离传递。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-genetics#1",
+    "node": "chemistry/chemical-biology/chemical-genetics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "从表型出发，用化合物库处理细胞后发现某种表型，再寻找产生该表型的靶点，这属于：",
+    "options": [
+      "A. 正向化学遗传学",
+      "B. 反向化学遗传学",
+      "C. 经典基因敲除",
+      "D. 结构生物学"
+    ],
+    "answer": "A",
+    "hint": "类比正向遗传学：先有突变/化合物，后有表型，再定位原因。",
+    "explanation": "正向化学遗传学从表型筛选出发，筛选到活性化合物后再做靶点去卷积；反向化学遗传学先确定靶点，再寻找或设计作用于该靶点的化合物并研究其表型。基因敲除属于遗传学操作，结构生物学是结构解析方法，均不属于化学遗传学的分类。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-genetics#2",
+    "node": "chemistry/chemical-biology/chemical-genetics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某高通量筛选体系中，阳性对照均值 $1.00$、标准差 $0.05$，阴性对照均值 $0.10$、标准差 $0.03$。计算 $Z'$ 因子（保留两位小数），并判断筛选窗口是否良好。",
+    "options": [],
+    "answer": "$Z'=0.73$，高于 0.5，筛选窗口良好。",
+    "hint": "$Z'=1-3(\\sigma_p+\\sigma_n)/|\\mu_p-\\mu_n|$。",
+    "explanation": "$Z'=1-3(0.05+0.03)/|1.00-0.10|=1-0.24/0.90\\approx0.733$。通常 $Z'\\ge0.5$ 视为筛选窗口良好，$0.5\\le Z'<1$ 表明阴阳对照分离且噪声可控。$Z'$ 只评价检测体系的稳健性，不说明化合物本身是否有效或特异。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-genetics#3",
+    "node": "chemistry/chemical-biology/chemical-genetics",
+    "difficulty": 4,
+    "type": "short",
+    "question": "类似物敏感激酶（analog-sensitive kinase）策略如何实现对单一激酶的快速、可逆抑制？这种正交策略有什么代价？",
+    "options": [],
+    "answer": "把激酶的看门残基（gatekeeper）突变为较大侧链，使该突变激酶能容纳经改造的 ATP 类似物，而野生型激酶不被抑制；加入类似物即可快速、可逆抑制突变激酶。代价是需要引入突变、突变可能改变激酶活性与底物偏好，且类似物可能影响其他蛋白。",
+    "hint": "从 ATP 口袋的看门残基及其空间位阻考虑。",
+    "explanation": "多数激酶 ATP 口袋的看门残基侧链较小，可结合天然 ATP。将其突变为较大侧链（如苯丙氨酸/蛋氨酸）后，该激酶对改造的 ATP 类似物具有“扩大的口袋”而可被结合，但天然激酶因空间位阻不能结合该类似物，而突变激酶仍保留对 ATP 的利用能力。这样加入类似物即可在不影响其他激酶的情况下快速、可逆地抑制突变激酶，适合研究急性功能。代价包括：必须对细胞或动物进行基因编辑/转基因改造；看门残基突变可能改变激酶活性、构象、定位与底物选择性；类似物在较高浓度下仍可能抑制其他激酶或产生脱靶效应；该策略不能直接用于无法遗传改造的样本。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-genetics#4",
+    "node": "chemistry/chemical-biology/chemical-genetics",
+    "difficulty": 5,
+    "type": "short",
+    "question": "PROTAC 的“事件驱动”机制与传统的“占位驱动”抑制有何本质区别？PROTAC 的主要挑战是什么？",
+    "options": [],
+    "answer": "占位驱动需要分子持续占据靶点活性位点以阻断功能；PROTAC 只需瞬时形成靶蛋白–PROTAC–E3 连接酶三元复合物，诱导靶蛋白泛素化后被蛋白酶体降解，PROTAC 可循环使用，因此低浓度即可实现催化式清除。挑战包括分子量大、膜通透性与口服利用度差、组织分布与脱靶降解、三元复合物协调性要求高。",
+    "hint": "从“抑制活性”与“清除蛋白”以及分子是否被消耗两个角度比较。",
+    "explanation": "传统抑制剂通过结合占据口袋发挥阻断作用，需要维持足够高的自由药物浓度以保持靶点占据，且对无活性位点或支架功能蛋白无效。PROTAC 是双功能分子，一端结合靶蛋白，另一端招募 E3 连接酶，形成三元复合物后促使靶蛋白泛素化并经 26S 蛋白酶体降解；PROTAC 在降解后解离并可再次参与循环，因此具有“催化”特征，作用持久且可清除整个蛋白。其挑战是双功能分子往往分子量大（常 >700 Da）、极性面积大，导致细胞膜通透性、口服生物利用度与药代较差；三元复合物的几何匹配与协同性要求高；E3 连接酶在不同组织表达差异导致选择性；还可能因泛素化邻近蛋白产生脱靶降解。"
+  },
+  {
+    "id": "chemistry/chemical-biology/chemical-genetics#5",
+    "node": "chemistry/chemical-biology/chemical-genetics",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "基因 A 与基因 B 分别位于两条功能冗余的平行通路中：单独敲除 A 或 B 细胞均存活，但同时敲除 A 和 B 时细胞死亡。用化合物抑制 A 通路蛋白并同时敲除 B 也导致死亡。这种现象称为：",
+    "options": [
+      "A. 化学–遗传拮抗",
+      "B. 合成致死",
+      "C. 脱靶效应",
+      "D. 化合物聚集"
+    ],
+    "answer": "B",
+    "hint": "两个单独不致命的扰动组合后导致死亡。",
+    "explanation": "合成致死指两个单独不致命的遗传或化学–遗传扰动组合后导致细胞死亡，通常因为两条平行或冗余通路同时失效。该原理可用于寻找选择性杀伤携带特定突变（如 BRCA 缺陷）细胞的药物。化学–遗传拮抗指组合效应弱于预期（如药物被遗传改变抵消）；脱靶效应是化合物与非预期靶点结合；化合物聚集是非特异物理现象。"
+  },
+  {
+    "id": "chemistry/chemical-biology/systems-chemical-biology#1",
+    "node": "chemistry/chemical-biology/systems-chemical-biology",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "系统化学生物学研究的典型范式是：",
+    "options": [
+      "A. 只研究单一蛋白与单一配体的结合常数",
+      "B. 用化学扰动（小分子、探针等）结合多组学测量，研究细胞网络的整体响应",
+      "C. 只用 X 射线晶体学解析单个蛋白结构",
+      "D. 只依赖计算机预测，不做实验扰动"
+    ],
+    "answer": "B",
+    "hint": "“系统”意味着全局测量与网络层面的扰动响应。",
+    "explanation": "系统化学生物学把经过设计的化学扰动（小分子、探针、CRISPR 等）作为输入，用转录组、蛋白质组、代谢组或成像等全局读出测量响应，并重建网络与功能模块。单分子结合研究属于传统化学生物学；仅用晶体学不做全局扰动不能体现系统层面；纯计算预测需要实验扰动验证。"
+  },
+  {
+    "id": "chemistry/chemical-biology/systems-chemical-biology#2",
+    "node": "chemistry/chemical-biology/systems-chemical-biology",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "在化合物处理后的 CRISPR 筛选中，某些 sgRNA 的丰度显著下降意味着什么？应如何排除脱靶和 DNA 损伤毒性造成的假阳性？",
+    "options": [],
+    "answer": "丰度下降说明携带该 sgRNA（靶向某基因）的细胞在化合物压力下生存或增殖受损，提示该基因可能为增敏基因或与化合物作用相关。排除假阳性需用多条独立 sgRNA、非靶向对照 sgRNA、设无化合物/溶剂对照、验证脱靶位点、检测 DNA 损伤与细胞状态，并在遗传学上敲除/过表达该基因复核表型。",
+    "hint": "区分“基因被敲除后对药物更敏感”与“sgRNA 本身有毒或脱靶”。",
+    "explanation": "CRISPR 筛选中，sgRNA 丰度下降表示靶向该基因的细胞在筛选压力下被耗竭；在化合物筛选中，这通常提示该基因缺失使细胞对化合物更敏感（合成致死/增敏），或该基因本身为生存必需基因。假阳性可能来自多条 sgRNA 的脱靶切割、Cas9 诱导的 DNA 损伤与凋亡、sgRNA 自身毒性、文库偏倚和细胞状态差异。控制策略包括：每条基因使用多条独立 sgRNA 并看一致性；加入非靶向与无处理对照；设置化合物剂量与时间；检测 $\\gamma$-H2AX 等 DNA 损伤标志；用独立遗传学扰动（RNAi、敲除、过表达）复现；必要时对候选脱靶位点测序验证。"
+  },
+  {
+    "id": "chemistry/chemical-biology/systems-chemical-biology#3",
+    "node": "chemistry/chemical-biology/systems-chemical-biology",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于高通量组学数据分析，下列说法错误的是：",
+    "options": [
+      "A. 批次效应可能使同一处理在不同日期之间的差异大于生物学差异",
+      "B. 多重检验需要控制错误发现率（FDR）",
+      "C. 实验设计应包含生物学重复与合适的对照",
+      "D. 只要样本量足够大，批次效应和多重检验造成的假阳性就不会影响结论"
+    ],
+    "answer": "D",
+    "hint": "样本量不能代替设计；系统误差随样本量同样存在。",
+    "explanation": "批次效应是不同日期、仪器、批次或操作产生的系统误差，可能主导或掩盖生物学信号；多重检验（一次检验成千上万个基因）会显著增加假阳性，需要 Bonferroni 或 FDR（如 Benjamini–Hochberg）控制；生物学重复与对照是估计噪声、区分批次与处理效应的前提。增加样本量可以降低随机噪声、提高统计功效，但不能消除批次效应，也不能代替多重检验校正；若批次与处理完全混杂，再大的样本量也无法区分二者。"
+  },
+  {
+    "id": "chemistry/chemical-biology/systems-chemical-biology#4",
+    "node": "chemistry/chemical-biology/systems-chemical-biology",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么共表达网络或蛋白互作网络中的“边”不能直接当作因果关系？如何用实验确定调控方向？",
+    "options": [],
+    "answer": "网络中的边多来自统计相关（共表达）或物理互作（PPI），相关可能由共同调控、细胞状态或间接效应产生，物理互作也不指明调控方向。确定方向需干预实验：敲除/抑制上游后观察下游随时间的变化，结合时间序列、启动子活性与遗传学验证，必要时用动态建模。",
+    "hint": "区分“同时变化”“相互接触”与“一个引起另一个”的区别。",
+    "explanation": "共表达只说明两个基因在样本间表达协同变化，可能是同一转录因子调控、细胞组成变化或共同响应引起；蛋白互作只能说明两个蛋白可结合，不说明谁调控谁，也不说明在特定条件下的功能相关性。确定因果方向需要扰动实验：例如敲除基因 A，在多个时间点测量 B 的表达与活性；若 B 随后变化，而敲除 B 不改变 A，则支持 A→B；还需排除间接通路，结合启动子结合实验、磷酸化动态与遗传学上位性分析。系统生物学方法产生的是可检验的假说，最终需干预验证。"
+  },
+  {
+    "id": "chemistry/chemical-biology/systems-chemical-biology#5",
+    "node": "chemistry/chemical-biology/systems-chemical-biology",
+    "difficulty": 5,
+    "type": "short",
+    "question": "为什么仅凭转录组数据不能断言“某信号通路被激活”？蛋白质组与代谢组能提供哪些补充信息？",
+    "options": [],
+    "answer": "转录组只测 mRNA 水平，不能反映翻译效率、蛋白降解、翻译后修饰与别构活性；信号通路激活常表现为磷酸化、蛋白复合物组装与代谢通量变化。蛋白质组补充蛋白丰度与修饰状态，代谢组补充代谢物浓度与通量信息，三者结合才能更可靠地判断通路状态。",
+    "hint": "信号通路活性往往由磷酸化、蛋白活性与代谢通量决定，而非仅 mRNA。",
+    "explanation": "mRNA 水平与蛋白丰度并不总是一致：翻译调控、蛋白半衰期与降解可大幅改变蛋白量；即使蛋白量不变，磷酸化、泛素化、别构与小分子结合也可改变活性。代谢组位于表型最末端，可直接反映通路通量与酶活性的综合结果，但受营养与细胞状态影响。因此“通路被激活”应有磷酸化蛋白组、转录组、蛋白组与功能/代谢读出相互印证；单靠转录组可能把代偿性转录变化误读为通路激活，或漏掉纯翻译后调控。"
+  }
+]

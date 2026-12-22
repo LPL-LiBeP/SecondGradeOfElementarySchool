@@ -1,0 +1,277 @@
+[
+  {
+    "id": "chemistry/chemical-experiments/lab-safety#1",
+    "node": "chemistry/chemical-experiments/lab-safety",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "实验室稀释浓硫酸时，正确的操作是：",
+    "options": [
+      "A. 将水沿器壁缓慢倒入浓硫酸中并搅拌",
+      "B. 将浓硫酸沿器壁缓慢倒入水中并不断搅拌",
+      "C. 将两者快速倒入同一烧杯",
+      "D. 在密闭容器中振荡混合"
+    ],
+    "answer": "B",
+    "hint": "浓硫酸密度大于水，大量溶解热集中在局部；要让酸分散到水中并及时散热。",
+    "explanation": "稀释浓硫酸必须“酸入水”：浓硫酸沿器壁缓缓倒入水中并不断搅拌，使热量迅速扩散。若将水倒入浓硫酸，水密度小浮在上层，局部剧烈放热可能沸腾飞溅；快速混合或密闭振荡会因急剧放热造成喷溅、炸裂，故 A、C、D 都危险。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/lab-safety#2",
+    "node": "chemistry/chemical-experiments/lab-safety",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "金属钠在实验室着火时，应选用：",
+    "options": [
+      "A. 水",
+      "B. 泡沫灭火器",
+      "C. 干砂或专用的 D 类灭火剂",
+      "D. 二氧化碳灭火器"
+    ],
+    "answer": "C",
+    "hint": "钠与水剧烈反应放氢，与二氧化碳也能继续反应。",
+    "explanation": "钠与水反应：$2\\mathrm{Na}+2\\mathrm{H_2O}=2\\mathrm{NaOH}+\\mathrm{H_2}\\uparrow$，放出的氢气会被引燃，甚至爆炸；高温下钠还能还原 $\\mathrm{CO_2}$（$4\\mathrm{Na}+3\\mathrm{CO_2}=2\\mathrm{Na_2CO_3}+\\mathrm{C}$）或与泡沫灭火剂中的水反应。因此只能使用干燥砂土或专用的 D 类（金属火灾）灭火剂，选 C。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/lab-safety#3",
+    "node": "chemistry/chemical-experiments/lab-safety",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "化学品溅入眼睛后，正确的应急处理是：",
+    "options": [
+      "A. 用毛巾擦干后观察",
+      "B. 立即翻开眼睑，用大量流动清水冲洗至少 15 min，随后就医",
+      "C. 用稀酸或稀碱中和",
+      "D. 滴眼药水后继续实验"
+    ],
+    "answer": "B",
+    "hint": "眼部冲洗要有足够水量与时间；不要试图用中和或擦拭处理角膜。",
+    "explanation": "溅入眼睛后应第一时间用洗眼器或大量流动清水冲洗，翻开眼睑使上下穹隆都能冲到，持续至少 15 min，同时尽快就医；冲洗能迅速降低化学品种类与浓度、带走热量。不可用毛巾擦拭（可能擦伤角膜），不要用酸碱中和（中和反应放热、局部浓度与作用时间不可控），也不能只滴眼药水或继续实验，故选 B。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/lab-safety#4",
+    "node": "chemistry/chemical-experiments/lab-safety",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "含氰废液为什么不能与酸性废液混合？实验中应如何收集这类废液？",
+    "options": [],
+    "answer": "酸性条件下 $\\mathrm{CN^-}$ 与 $\\mathrm{H^+}$ 生成剧毒且易挥发的 $\\mathrm{HCN}$；应单独密闭收集、贴标签，不与酸和氧化剂混合，按学校危废规定交专业单位处置。",
+    "hint": "回忆弱酸盐加酸生成弱酸：$\\mathrm{CN^-+H^+\\rightarrow HCN}$；从生成物的毒性与挥发性思考。",
+    "explanation": "氰化物是弱酸盐，遇酸生成氢氰酸：$\\mathrm{CN^-+H^+\\rightarrow HCN\\uparrow}$。$\\mathrm{HCN}$ 为剧毒、易挥发物质，可能造成中毒与污染。含氰废液应单独用密闭容器收集并明确标注“含氰废液”，不得与酸性废液、氧化性物质或含重金属废液混贮，以防生成 $\\mathrm{HCN}$ 或沉淀；由专业单位按危险废物规定处置。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/lab-safety#5",
+    "node": "chemistry/chemical-experiments/lab-safety",
+    "difficulty": 2,
+    "type": "short",
+    "question": "实验记录出错时应如何修改？为什么不能用铅笔或涂改液？",
+    "options": [],
+    "answer": "在错误处划一横线保留原值，旁边写正确值并签名（必要时注日期），不得涂改或撕页；铅笔可擦改、涂改液掩盖原始信息，都会破坏记录的可追溯性。",
+    "hint": "原始记录的核心要求是“可追溯、不可伪造”；修改应当留下修改痕迹与责任人。",
+    "explanation": "正规做法是：在原错误数据上划一横线（仍可辨认原值），在旁边写校正值，签名并注明日期（必要时写原因）；不得涂改、覆盖或撕毁页面，保证从原始数据能追溯到最终结果。铅笔易被擦改、涂改液使原值不可见，两者都让记录失去真实性与审计证据，也易引起数据可靠性争议。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/inorganic-analytical#1",
+    "node": "chemistry/chemical-experiments/inorganic-analytical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "滴定管装液前必须进行的操作是：",
+    "options": [
+      "A. 只用蒸馏水洗净即可",
+      "B. 检漏后用待装液润洗 2～3 次，并排除尖嘴气泡",
+      "C. 用待装液充满后不需排气泡",
+      "D. 用 NaOH 溶液润洗酸式滴定管"
+    ],
+    "answer": "B",
+    "hint": "未润洗会把内壁残留的水带入，稀释标准液；气泡会占据体积造成读数误差。",
+    "explanation": "滴定管使用前先检漏，再用蒸馏水洗净，然后用待装液润洗 2～3 次（避免残留水稀释溶液、改变浓度），装液后排除尖嘴气泡并调至零点。A 会稀释标准液；C 残留气泡会使流出体积偏大、读数失真；D 中 NaOH 会腐蚀酸式滴定管的玻璃活塞（生成硅酸盐），故 D 错。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/inorganic-analytical#2",
+    "node": "chemistry/chemical-experiments/inorganic-analytical",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用 $0.10\\ \\mathrm{mol/L}\\ \\mathrm{NaOH}$ 滴定 $0.10\\ \\mathrm{mol/L}\\ \\mathrm{HAc}$，最合适的指示剂是：",
+    "options": [
+      "A. 甲基橙（变色范围 3.1～4.4）",
+      "B. 酚酞（变色范围 8.2～10.0）",
+      "C. 石蕊（变色范围 5.0～8.0）",
+      "D. 甲基红（变色范围 4.4～6.2）"
+    ],
+    "answer": "B",
+    "hint": "强碱滴定弱酸，终点产物 NaAc 溶液显碱性；先判断滴定突跃落在哪个 pH 区域。",
+    "explanation": "等当点时溶液为 NaAc，$\\mathrm{Ac^-}$ 水解使溶液显碱性（$pH\\approx8.7$），滴定突跃主要在碱性区。酚酞变色范围 8.2～10.0 与突跃吻合，故选 B。若用甲基橙则在酸性区就变色，终点提前、误差很大；石蕊变色宽且颜色变化不敏锐；甲基红适用于较强酸滴定或弱碱滴定的近中性终点，不适用于此。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/inorganic-analytical#3",
+    "node": "chemistry/chemical-experiments/inorganic-analytical",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用 $\\mathrm{KMnO_4}$ 标准溶液滴定 $\\mathrm{Fe^{2+}}$ 时，应选用的酸性介质是：",
+    "options": [
+      "A. 盐酸",
+      "B. 稀硫酸",
+      "C. 硝酸",
+      "D. 醋酸"
+    ],
+    "answer": "B",
+    "hint": "酸性高锰酸钾氧化性强；考虑哪种酸根既不消耗标准液又不干扰滴定。",
+    "explanation": "$\\mathrm{MnO_4^-}$ 在酸性条件下被还原为 $\\mathrm{Mn^{2+}}$，用于氧化 $\\mathrm{Fe^{2+}}$。应选稀硫酸：$\\mathrm{Cl^-}$ 会被酸性高锰酸钾氧化为 $\\mathrm{Cl_2}$，消耗标准液（A 错）；硝酸本身有强氧化性且见光易分解，会干扰测定（C 错）；醋酸酸性弱、易被氧化，不适合（D 错）。滴定时还需控制适当酸度并加热以加快反应。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/inorganic-analytical#4",
+    "node": "chemistry/chemical-experiments/inorganic-analytical",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "称取 $0.5000\\ \\mathrm{g}$ 含醋酸（HAc）的试样，用 $0.1000\\ \\mathrm{mol/L}\\ \\mathrm{NaOH}$ 滴定至终点，消耗 $20.00\\ \\mathrm{mL}$。求试样中 HAc 的质量分数（$M(\\mathrm{HAc})=60.05\\ \\mathrm{g/mol}$）。",
+    "options": [],
+    "answer": "24.02%（约 24.0%）",
+    "hint": "HAc 与 NaOH 按 $1:1$ 反应：$n(\\mathrm{HAc})=cV$；再乘摩尔质量得质量，最后除以试样质量。",
+    "explanation": "终点时 $n(\\mathrm{NaAc})=n(\\mathrm{NaOH})=0.1000\\ \\mathrm{mol/L}\\times20.00\\times10^{-3}\\ \\mathrm{L}=2.000\\times10^{-3}\\ \\mathrm{mol}$，故 $n(\\mathrm{HAc})=2.000\\times10^{-3}\\ \\mathrm{mol}$。$m(\\mathrm{HAc})=2.000\\times10^{-3}\\times60.05=0.1201\\ \\mathrm{g}$，$w=\\dfrac{0.1201}{0.5000}\\times100\\%\\approx24.02\\%$。实际分析中还需考虑滴定管读数、指示剂终点与 HAc 挥发带来的不确定度。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/inorganic-analytical#5",
+    "node": "chemistry/chemical-experiments/inorganic-analytical",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "解释 EDTA 滴定为什么要控制 $pH$，并用条件稳定常数 $K'=K_f\\alpha_Y\\alpha_M$ 说明各因子的意义。",
+    "options": [],
+    "answer": "$pH$ 过低 EDTA 质子化使 $\\alpha_Y$ 很小、条件稳定常数不足；$pH$ 过高金属离子水解或沉淀。$K_f$ 为绝对稳定常数，$\\alpha_Y$ 为 EDTA 的酸效应副反应系数，$\\alpha_M$ 为金属离子的副反应系数（水解、与其他配体配位等），$K'$ 是在给定 $pH$ 与介质下的有效稳定常数。",
+    "hint": "EDTA 是多元弱酸（$\\mathrm{Y^{4-}}$ 是配位形态），$pH$ 决定其质子化程度；金属离子在碱性下会水解。",
+    "explanation": "$\\mathrm{EDTA}$ 为六元酸，只有 $\\mathrm{Y^{4-}}$ 型配位能力强；$pH$ 低时质子化使游离 $\\mathrm{Y^{4-}}$ 比例 $\\alpha_Y$ 很小，配合物解离、$K'$ 降低，终点不明显；$pH$ 过高则多数金属离子水解生成羟基配合物或氢氧化物沉淀，使 $\\alpha_M$ 变小（有效浓度降低）并干扰终点。$K'=K_f\\alpha_Y\\alpha_M$ 把副反应折合成有效稳定常数：$K_f$ 是 $\\mathrm{M^{n+}+Y^{4-}\\rightleftharpoons MY^{n-4}}$ 的绝对稳定常数，$\\alpha_Y$、$\\alpha_M$ 分别是 EDTA 与金属离子的副反应系数。实际滴定需选择既保证 $\\alpha_Y$ 又避免金属水解的缓冲 $pH$，并常加掩蔽剂辅助。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/organic#1",
+    "node": "chemistry/chemical-experiments/organic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "萃取分液时，关于有机层的位置，下列说法正确的是：",
+    "options": [
+      "A. 有机层一定在上层",
+      "B. 有机层一定在下层",
+      "C. 由两相密度决定，密度小于水的有机层在上层；二氯甲烷等密度大的有机层在下层",
+      "D. 无论哪一层都从分液漏斗下口放出"
+    ],
+    "answer": "C",
+    "hint": "分液漏斗中下层液体从下口放出，上层液体从上口倒出；先比较密度再判断上下层。",
+    "explanation": "两相分层由密度决定：多数醚、烷烃、乙酸乙酯等密度小于水，有机层在上；二氯甲烷（约 $1.33\\ \\mathrm{g/cm^3}$）、氯仿等密度大于水，有机层在下。操作时必须先确认哪层是目标产物，下层从下口放、上层从上口倒，避免上层被下口污染。因此 C 对，A、B、D 错。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/organic#2",
+    "node": "chemistry/chemical-experiments/organic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在硅胶薄层色谱（TLC）板上，某组分的 $R_f$ 值较小，说明该组分：",
+    "options": [
+      "A. 极性较小，与硅胶作用弱",
+      "B. 极性较大，与硅胶作用强",
+      "C. 相对分子质量一定较大",
+      "D. 一定是不纯物"
+    ],
+    "answer": "B",
+    "hint": "硅胶表面为极性固定相；展开剂为较弱的有机溶剂。吸附强则迁移慢、$R_f$ 小。",
+    "explanation": "$R_f=$ 组分迁移距离/溶剂前沿迁移距离。硅胶是强极性吸附剂，组分极性越大，与硅胶的氢键/偶极作用越强，被保留越牢，$R_f$ 越小，故 B 对、A 错。$R_f$ 反映的是该组分在给定展开剂与固定相中的相对极性，与相对分子质量无必然关系（C 错）；$R_f$ 小也可能是纯物质在该展开剂下极性大，不能据此判定不纯（D 错）。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/organic#3",
+    "node": "chemistry/chemical-experiments/organic",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某合成的理论产量为 $3.00\\ \\mathrm{g}$，实验经纯化后得到 $2.25\\ \\mathrm{g}$ 产物，产率为多少？",
+    "options": [],
+    "answer": "75.0%",
+    "hint": "产率 $=$ 实际产量/理论产量 $\\times100\\%$；先确认实际产量是经纯化后的质量。",
+    "explanation": "$\\eta=\\dfrac{m_{\\text{实际}}}{m_{\\text{理论}}}\\times100\\%=\\dfrac{2.25}{3.00}\\times100\\%=75.0\\%$。产率低于 100% 的原因可能包括副反应、反应可逆未完全、转移与洗涤损失、重结晶/蒸馏等纯化损失以及部分产物被氧化或聚合。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/organic#4",
+    "node": "chemistry/chemical-experiments/organic",
+    "difficulty": 3,
+    "type": "short",
+    "question": "选择重结晶溶剂时应遵循哪些原则？溶剂用量过多会带来什么问题？",
+    "options": [],
+    "answer": "相似相溶；目标物在热溶剂中溶解度大、在冷溶剂中溶解度小（温度系数大）；杂质在其中要么全溶（留在母液）要么不溶（热过滤除去）；溶剂不与被提纯物反应、易挥发回收、低毒廉价。用量过多会使目标物大量留在母液中，产率明显下降。",
+    "hint": "从“溶解度随温度变化”这一核心出发，分别考虑目标物与各类杂质在各温度下的去向。",
+    "explanation": "理想重结晶溶剂应使目标物在沸腾或近沸时溶解度大、冷却到室温或冰浴时溶解度小且析出良好；杂质在热时全溶（冷却后仍留在母液中）或全不溶（热过滤除去）；溶剂应惰性、易挥发便于回收，且低毒、价廉。若用量过多，虽然溶解完全，但冷却后目标物仍有相当一部分留在母液中，晶体产率下降；应通过试验确定接近饱和的热溶剂用量。此外，冷却速率、晶种与杂质存在也影响晶形与纯度。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/organic#5",
+    "node": "chemistry/chemical-experiments/organic",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用 $50\\ \\mathrm{mL}$ 水相含某溶质，以 $50\\ \\mathrm{mL}$ 有机溶剂萃取，分配系数 $K=c_{\\text{有}}/c_{\\text{水}}=3$。若一次用完全部溶剂，水相中剩余的溶质分数是多少？若分两次、每次用 $25\\ \\mathrm{mL}$ 萃取，总萃取率提高到多少？",
+    "options": [],
+    "answer": "一次剩余 25%；分两次总萃取率约 84%。",
+    "hint": "每次萃取后水相剩余分数为 $\\dfrac{V_{\\text{水}}}{V_{\\text{水}}+KV_{\\text{有}}}$；分次萃取时各步剩余分数相乘。",
+    "explanation": "一次用 50 mL：剩余分数 $=\\dfrac{50}{50+3\\times50}=\\dfrac14=25\\%$。分两次、每次 25 mL：每步剩余 $\\dfrac{50}{50+3\\times25}=\\dfrac{50}{125}=\\dfrac25$，两步共剩 $\\left(\\dfrac25\\right)^2=\\dfrac4{25}=16\\%$，总萃取率 $=1-16\\%=84\\%$，高于一次萃取的 75%。原因：一次萃取只能使水相浓度降至与有机相平衡的取值，分次则每次都以新鲜溶剂重新建立平衡，推动力更大。分次越多、单次用量越小，理论上萃取率越高，但操作与溶剂回收成本增加。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/physical-comprehensive#1",
+    "node": "chemistry/chemical-experiments/physical-comprehensive",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用氧弹量热计（恒容）测定有机物燃烧热，直接测得的是：",
+    "options": [
+      "A. 恒压燃烧热 $\\Delta H$",
+      "B. 恒容燃烧热 $\\Delta U$",
+      "C. 标准生成焓",
+      "D. 溶解热"
+    ],
+    "answer": "B",
+    "hint": "氧弹密闭、体积不变；量热计测得的热效应 $Q_V=\\Delta U$。",
+    "explanation": "氧弹为恒容容器，体系不做体积功，$Q_V=\\Delta U$，所以直接测得的是恒容燃烧热（内能变化）。要换算为常用的恒压燃烧热（焓变），需考虑气体摩尔数变化：$\\Delta H=\\Delta U+\\Delta n_g RT$。若只考虑凝聚相与气态产物的体积变化，准确换算还需校正水蒸气是否冷凝等。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/physical-comprehensive#2",
+    "node": "chemistry/chemical-experiments/physical-comprehensive",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "二元低共熔体系在低共熔温度下，两固相 A、B 与熔融液相共存，此时条件自由度为：",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. 2",
+      "D. 3"
+    ],
+    "answer": "A",
+    "hint": "凝聚体系恒压相律 $F=C-P+1$；低共熔时 $C=2$，$P=3$。",
+    "explanation": "低共熔混合物熔化时，纯固体 A、纯固体 B 与熔体三相共存，$C=2$、$P=3$。恒压凝聚体系相律 $F=C-P+1=2-3+1=0$，为无变量体系：恒压下三相共存的温度和熔体组成都固定（即低共熔温度与低共熔组成），故为不变量。加入第三组分才会出现自由度。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/physical-comprehensive#3",
+    "node": "chemistry/chemical-experiments/physical-comprehensive",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用对消法（补偿法）测原电池电动势时，要求回路电流尽可能小（近零），主要原因是：",
+    "options": [
+      "A. 避免溶液变色",
+      "B. 防止电极极化与内阻压降，使测得电压偏离可逆电动势",
+      "C. 提高溶液电导率",
+      "D. 使电池反应加速"
+    ],
+    "answer": "B",
+    "hint": "可逆电动势是电流趋于零时的极限值；电流通过电极会改变电极表面状态。",
+    "explanation": "电池电动势定义为电流趋于零时两极间的可逆电势差。若测量回路有明显电流，会发生电极极化（浓差极化与电化学极化）以及电池内阻上的 $IR$ 压降，使端电压低于可逆电动势。对消法用外加可调电压与电池电势抵消，使电流近零，从而测得可逆电动势；A、C、D 均非目的。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/physical-comprehensive#4",
+    "node": "chemistry/chemical-experiments/physical-comprehensive",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某一级反应在 $300\\ \\mathrm{K}$ 时 $k_1=0.010\\ \\mathrm{s^{-1}}$，在 $310\\ \\mathrm{K}$ 时 $k_2=0.020\\ \\mathrm{s^{-1}}$。由 Arrhenius 方程估算活化能 $E_a$（取 $R=8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$）。",
+    "options": [],
+    "answer": "约 53.6 kJ/mol",
+    "hint": "由 $\\ln\\dfrac{k_2}{k_1}=\\dfrac{E_a}{R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)$ 解 $E_a$。",
+    "explanation": "$\\ln\\dfrac{k_2}{k_1}=\\dfrac{E_a}{R}\\left(\\dfrac{1}{T_1}-\\dfrac{1}{T_2}\\right)$，即 $\\ln2=\\dfrac{E_a}{8.314}\\left(\\dfrac{1}{300}-\\dfrac{1}{310}\\right)$。$\\dfrac{1}{300}-\\dfrac{1}{310}=\\dfrac{10}{93000}\\approx1.075\\times10^{-4}\\ \\mathrm{K^{-1}}$，故 $E_a=\\dfrac{8.314\\times0.693}{1.075\\times10^{-4}}\\approx5.36\\times10^{4}\\ \\mathrm{J/mol}\\approx53.6\\ \\mathrm{kJ/mol}$。温度每升高 10 K，速率约增至原来的 2 倍，对应活化能在这个量级。"
+  },
+  {
+    "id": "chemistry/chemical-experiments/physical-comprehensive#5",
+    "node": "chemistry/chemical-experiments/physical-comprehensive",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "将 $\\mathrm{NH_4Cl(s)}$ 置入抽空的密闭容器中并加热，部分分解为 $\\mathrm{NH_3(g)}$ 和 $\\mathrm{HCl(g)}$，达到平衡。此时体系的组分数 $C$ 为多少？为什么不能直接把物种数当作组分数？",
+    "options": [],
+    "answer": "$C=1$。体系有 $\\mathrm{NH_4Cl}$、$\\mathrm{NH_3}$、$\\mathrm{HCl}$ 三种物种，但存在一个独立化学反应 $\\mathrm{NH_4Cl(s)\\rightleftharpoons NH_3(g)+HCl(g)}$，且分解产物按 $1:1$ 生成，构成一个浓度限制条件，故 $C=S-R-R'=3-1-1=1$。",
+    "hint": "组分数 $C=$ 物种数 $S$ $-$ 独立化学反应数 $R$ $-$ 浓度限制条件数 $R'$；注意“同一相中产物按计量比生成”构成浓度限制。",
+    "explanation": "体系中物种数 $S=3$（$\\mathrm{NH_4Cl}$、$\\mathrm{NH_3}$、$\\mathrm{HCl}$），独立反应数 $R=1$（$\\mathrm{NH_4Cl}$ 分解）；因 $\\mathrm{NH_3}$ 与 $\\mathrm{HCl}$ 由同一固相按 $1:1$ 生成，气相中两者浓度（分压）相等，构成一个浓度限制条件 $R'=1$。故 $C=S-R-R'=3-1-1=1$。这体现组分数是“能独立改变其量的最少独立组分数”，不同于物种数，也不同于平衡相数；由此按相律 $F=C-P+2$（$P=2$ 为固相与气相）可得 $F=1$，即温度确定后分解压随之确定，只有一个独立变量。"
+  }
+]

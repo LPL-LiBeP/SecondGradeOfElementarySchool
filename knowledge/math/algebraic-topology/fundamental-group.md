@@ -62,7 +62,7 @@ $$g_*=\gamma_*\circ f_*,$$
 
 对乘积：$p_1:X\times Y\to X$、$p_2:X\times Y\to Y$ 诱导
 $$\pi_1(X\times Y,(x_0,y_0))\xrightarrow{\ \cong\ }\pi_1(X,x_0)\times\pi_1(Y,y_0),$$
-其逆由 $(p_{1*},p_{2*})$ 与"把闭路拆成坐标闭路"的同伦给出。由此立即得到环面 $\pi_1(T^2)\cong\mathbb{Z}^2$、$\pi_1(\mathbb{R}^n\setminus\{0\})\cong\pi_1(S^1)\cong\mathbb{Z}$（因 $\mathbb{R}^n\setminus\{0\}\simeq S^{n-1}$）。
+其逆由 $(p_{1*},p_{2*})$ 与"把闭路拆成坐标闭路"的同伦给出。由此立即得到环面 $\pi_1(T^2)\cong\mathbb{Z}^2$、$\pi_1(\mathbb{R}^n\setminus\{0\})\cong\pi_1(S^{n-1})$（因 $\mathbb{R}^n\setminus\{0\}\simeq S^{n-1}$；$n=2$ 时为 $\mathbb{Z}$，$n\ge3$ 时平凡）。
 
 ### $S^1$ 与绕数
 

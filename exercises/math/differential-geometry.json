@@ -1,0 +1,327 @@
+[
+  {
+    "id": "math/differential-geometry/curves#1",
+    "node": "math/differential-geometry/curves",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一个量在正则参数变换下不变，并且不依赖空间定向的选取？",
+    "options": [
+      "A. 曲率 $\\kappa$",
+      "B. 挠率 $\\tau$（按 $B'=-\\tau N$ 定义）",
+      "C. 速率 $|\\gamma'(t)|$",
+      "D. 加速度大小 $|\\gamma''(t)|$"
+    ],
+    "answer": "A",
+    "hint": "先分清哪些量随参数的“快慢”改变，哪些量会在反射下反号。",
+    "explanation": "曲率 $\\kappa=|\\gamma'\\times\\gamma''|/|\\gamma'|^3\\ge0$ 在正则重参数化下不变，且反射不改变其符号。挠率 $\\tau=((\\gamma'\\times\\gamma'')\\cdot\\gamma''')/|\\gamma'\\times\\gamma''|^2$ 在保持定向的刚体运动下不变，但空间反射翻转定向，使 $\\tau$ 变号。$|\\gamma'|$ 显然依赖参数；$|\\gamma''|$ 还混有速率变化产生的切向分量，不是几何不变量。因此唯一正确的是 A。"
+  },
+  {
+    "id": "math/differential-geometry/curves#2",
+    "node": "math/differential-geometry/curves",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $\\gamma(t)=(t,t^2,t^3)$。在 $t=0$ 处用任意参数下的叉积公式计算曲率 $\\kappa$ 与挠率 $\\tau$。",
+    "options": [],
+    "answer": "$\\kappa(0)=2$，$\\tau(0)=3$。",
+    "hint": "先算 $\\gamma',\\gamma'',\\gamma'''$，再算叉积 $\\gamma'\\times\\gamma''$。",
+    "explanation": "有 $\\gamma'(t)=(1,2t,3t^2)$，$\\gamma''(t)=(0,2,6t)$，$\\gamma'''(t)=(0,0,6)$。在 $t=0$：$\\gamma'(0)=(1,0,0)$，$\\gamma''(0)=(0,2,0)$，故 $\\gamma'\\times\\gamma''=(0,0,2)$，$|\\gamma'\\times\\gamma''|=2$，$|\\gamma'|=1$。于是 $\\kappa=(2)/(1)^3=2$。又 $\\gamma'''(0)=(0,0,6)$，故 $\\tau=((\\gamma'\\times\\gamma'')\\cdot\\gamma''')/|\\gamma'\\times\\gamma''|^2=(2\\cdot6)/2^2=3$。这里 $t=0$ 处 $\\gamma'\\ne0$ 且 $\\kappa>0$，所以两式均适用。"
+  },
+  {
+    "id": "math/differential-geometry/curves#3",
+    "node": "math/differential-geometry/curves",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $\\gamma(s)$ 是以弧长 $s$ 参数化的空间曲线，$\\kappa>0$，Frenet 标架按 $T'=\\kappa N$、$B=T\\times N$、$B'=-\\tau N$ 定义。下列哪组 Frenet–Serret 方程正确？",
+    "options": [
+      "A. $T'=\\kappa N,\\quad N'=-\\kappa T+\\tau B,\\quad B'=-\\tau N$",
+      "B. $T'=\\kappa N,\\quad N'=-\\kappa T-\\tau B,\\quad B'=\\tau N$",
+      "C. $T'=\\kappa N,\\quad N'=\\kappa T+\\tau B,\\quad B'=\\tau N$",
+      "D. $T'=\\kappa N,\\quad N'=-\\kappa T+\\tau B,\\quad B'=\\tau N$"
+    ],
+    "answer": "A",
+    "hint": "对 $T\\cdot N=0$、$N\\cdot B=0$ 求导，并利用 $N\\cdot N=1$、$B\\cdot B=1$。",
+    "explanation": "由 $T'=\\kappa N$ 及 $|N|=1$ 得 $N'\\perp N$，故可写 $N'=aT+bB$。对 $T\\cdot N=0$ 求导：$0=T'\\cdot N+T\\cdot N'=\\kappa+a$，故 $a=-\\kappa$。对 $N\\cdot B=0$ 求导：$0=N'\\cdot B+N\\cdot B'=b-\\tau$，故 $b=\\tau$。因此 $N'=-\\kappa T+\\tau B$。又 $B'$ 与 $B$ 及其自身正交，且由定义 $B'=-\\tau N$。所以 A 正确；B 把 $\\tau$ 的符号同时写反，C、D 与 $T\\cdot N'=- \\kappa$ 或定义不符。"
+  },
+  {
+    "id": "math/differential-geometry/curves#4",
+    "node": "math/differential-geometry/curves",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\gamma(s)$ 是连通区间上的单位弧长参数曲线，处处 $\\kappa(s)>0$，且挠率 $\\tau\\equiv0$。证明 $\\gamma$ 落在某一张固定平面内。",
+    "options": [],
+    "answer": "充分必要地，令 $B(s)=T(s)\\times N(s)$。由 $B'=-\\tau N=0$ 得 $B$ 为常向量；再证明 $\\gamma$ 到一张与 $B$ 垂直的平面上。",
+    "hint": "把 $\\tau$ 的定义式 $B'=-\\tau N$ 与 $(\\gamma(s)-\\gamma(s_0))\\cdot B$ 的导数联系起来。",
+    "explanation": "由 Frenet 方程 $B'=-\\tau N$ 和 $\\tau\\equiv0$，在连通区间上 $B(s)=B_0$ 为常单位向量。取 $s_0$，定义 $f(s)=(\\gamma(s)-\\gamma(s_0))\\cdot B_0$。则 $f'(s)=\\gamma'(s)\\cdot B_0=T(s)\\cdot B_0=0$，因为 $T\\perp B$；又 $f(s_0)=0$。故 $f\\equiv0$，即 $\\gamma(s)$ 落在过 $\\gamma(s_0)$ 且法向量为 $B_0$ 的固定平面内。这里 $\\kappa>0$ 保证 $N,B$ 在整个区间有定义，$\\tau\\equiv0$ 是使 $B$ 常值的关键。"
+  },
+  {
+    "id": "math/differential-geometry/curves#5",
+    "node": "math/differential-geometry/curves",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "设 $\\kappa(s)>0$、$\\tau(s)$ 是区间上的光滑函数，$\\gamma,\\tilde\\gamma$ 都以弧长 $s$ 为参数并有相同的 $\\kappa,\\tau$。空间曲线基本定理给出怎样程度的存在唯一性？若允许空间反射，挠率会怎样变化？为什么定理必须假设 $\\kappa>0$？",
+    "options": [],
+    "answer": "存在唯一到相差一个保向刚体运动；若允许反射，反射后的曲线的挠率变为 $-\\tau$（曲率不变）。$\\kappa=0$ 时主法向量 $N$ 无定义，Frenet 方程组失去意义。",
+    "hint": "把 Frenet–Serret 方程看成关于正交标架的线性常微分方程组，再用解的唯一性。反射的行列式为 $-1$。",
+    "explanation": "给定光滑函数 $\\kappa>0$、$\\tau$，先解 Frenet 方程 $T'=\\kappa N$、$N'=-\\kappa T+\\tau B$、$B'=-\\tau N$（给定初始右手正交标架），解存在唯一且保持正交，再积分 $\\gamma'=T$ 即得曲线。因此 $\\kappa,\\tau$ 决定局部曲线；两条具有相同 $\\kappa,\\tau$ 的曲线的 Frenet 标架相差一个常正交矩阵，配上初始点的平移，至多相差一个保向刚体运动。若复合一个空间反射（定向反转的等距），$\\kappa$ 不变，但 $B=T\\times N$ 反号、$\\tau$ 变号。因此反射后的曲线一般具有 $(\\kappa,-\\tau)$，说“差一个反射”时必须同时反转挠率。若 $\\kappa=0$，则 $T'=0$，$N$ 不能由 $T'/\\kappa$ 定义，Frenet 标架和上述证明均失效。"
+  },
+  {
+    "id": "math/differential-geometry/surfaces#1",
+    "node": "math/differential-geometry/surfaces",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设曲面为图形 $\\mathbf r(x,y)=(x,y,f(x,y))$。记 $\\mathbf r_x,\\mathbf r_y$ 为坐标切向量，则第一基本形式的系数 $(E,F,G)$ 是下列哪一组？",
+    "options": [
+      "A. $E=1+f_x^2,\\quad F=f_xf_y,\\quad G=1+f_y^2$",
+      "B. $E=1,\\quad F=0,\\quad G=1$",
+      "C. $E=1+f_x^2,\\quad F=0,\\quad G=1+f_y^2$",
+      "D. $E=f_x^2,\\quad F=f_xf_y,\\quad G=f_y^2$"
+    ],
+    "answer": "A",
+    "hint": "写出 $\\mathbf r_x=(1,0,f_x)$、$\\mathbf r_y=(0,1,f_y)$，做三个点积。",
+    "explanation": "$\\mathbf r_x=(1,0,f_x)$，$\\mathbf r_y=(0,1,f_y)$，故 $E=\\mathbf r_x\\cdot\\mathbf r_x=1+f_x^2$，$F=\\mathbf r_x\\cdot\\mathbf r_y=f_xf_y$，$G=\\mathbf r_y\\cdot\\mathbf r_y=1+f_y^2$。一般 $f_xf_y\\ne0$，所以 $F$ 一般不为零，但 $EG-F^2=1+f_x^2+f_y^2>0$ 仍保证度量正定。A 正确；C 错在强行取了 $F=0$。"
+  },
+  {
+    "id": "math/differential-geometry/surfaces#2",
+    "node": "math/differential-geometry/surfaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "半径为 $R$ 的球面取外法向 $\\mathbf n$，并按 $S=-d\\mathbf n$ 定义形状算子。此时高斯曲率 $K$ 与平均曲率 $H$ 分别是？",
+    "options": [
+      "A. $K=R^{-2},\\quad H=R^{-1}$",
+      "B. $K=R^{-2},\\quad H=-R^{-1}$",
+      "C. $K=-R^{-2},\\quad H=-R^{-1}$",
+      "D. $K=R^{-2},\\quad H=0$"
+    ],
+    "answer": "B",
+    "hint": "沿球面的单位切方向，$d\\mathbf n$ 是恒等映射；不要漏掉形状算子定义中的负号。",
+    "explanation": "对球心在原点的半径 $R$ 的球面，$\\mathbf n(x)=x/R$，故对切向量 $X$ 有 $d\\mathbf n(X)=X/R$，于是 $SX=-X/R$。因此两个主曲率都是 $-1/R$，$K=\\kappa_1\\kappa_2=1/R^2$，$H=(\\kappa_1+\\kappa_2)/2=-1/R$。所以 B 正确，且此时 $H^2=K=R^{-2}$：两个主曲率相等，球面上每一点都是脐点。若翻为内法向，则 $H=+1/R$ 而 $K$ 不变。"
+  },
+  {
+    "id": "math/differential-geometry/surfaces#3",
+    "node": "math/differential-geometry/surfaces",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $S$ 是 $\\mathbb R^3$ 中的正则曲面，$\\mathbf n$ 为单位法向量，形状算子 $S=-d\\mathbf n$，第二基本形式 $II(X,Y)=\\langle -d\\mathbf n(X),Y\\rangle$。证明 $S$ 关于第一基本形式 $I$ 自伴，即 $I(SX,Y)=I(X,SY)$，并说明由此得到主曲率与主方向。",
+    "options": [],
+    "answer": "先说明 $I(SX,Y)=II(X,Y)=\\langle \\mathbf n,\\nabla_XY\\rangle$，再利用 $\\nabla_XY-\\nabla_YX=[X,Y]$ 切于曲面且与 $\\mathbf n$ 正交，得到 $II$ 对称。",
+    "hint": "把 $I(SX,Y)$ 写成 $-\\langle \\nabla_X\\mathbf n,Y\\rangle$，并对 $\\langle\\mathbf n,Y\\rangle=0$ 求导。",
+    "explanation": "记 $D$ 为 $\\mathbb R^3$ 的欧氏联络（方向导数），取曲面上的切向量场 $X,Y$。由 $\\langle\\mathbf n,Y\\rangle=0$ 得 $0=D_X\\langle\\mathbf n,Y\\rangle=\\langle D_X\\mathbf n,Y\\rangle+\\langle\\mathbf n,D_XY\\rangle$，所以 $I(SX,Y)=-\\langle D_X\\mathbf n,Y\\rangle=\\langle\\mathbf n,D_XY\\rangle$。交换 $X,Y$ 并相减，得 $\\langle\\mathbf n,D_XY-D_YX\\rangle=\\langle\\mathbf n,[X,Y]\\rangle=0$，因为 $[X,Y]$ 仍切于曲面；故 $II(X,Y)=II(Y,X)$。这说明 $S$ 在有限维内积空间 $(T_pS,I)$ 上自伴。由实内积空间的谱定理，$S$ 可在一组 $I$-正交基下对角化，两个实特征值就是主曲率，对应的特征方向就是主方向。"
+  },
+  {
+    "id": "math/differential-geometry/surfaces#4",
+    "node": "math/differential-geometry/surfaces",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对双曲抛物面 $z=x^2-y^2$，用图形曲面的曲率公式计算原点处的高斯曲率 $K$ 与平均曲率 $H$。",
+    "options": [],
+    "answer": "$K(0,0)=-4$，$H(0,0)=0$。",
+    "hint": "在原点 $f_x=f_y=0$，且 $f_{xx}=2$、$f_{yy}=-2$、$f_{xy}=0$；代入 $K=(f_{xx}f_{yy}-f_{xy}^2)/(1+|\\nabla f|^2)^2$ 与 $H$ 的公式。",
+    "explanation": "对 $f=x^2-y^2$，有 $f_x=2x$、$f_y=-2y$、$f_{xx}=2$、$f_{yy}=-2$、$f_{xy}=0$。在原点 $\\nabla f=0$，故 $K=(2\\cdot(-2)-0^2)/(1+0)^2=-4$，$H=((1+0)\\cdot2+(1+0)\\cdot(-2)-0)/(2\\cdot1^{3/2})=0$。因此原点是 $K<0,H=0$ 的鞍点；这也说明 $H=0$ 并不等于 $K=0$。"
+  },
+  {
+    "id": "math/differential-geometry/surfaces#5",
+    "node": "math/differential-geometry/surfaces",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "证明恒等式 $H^2-K=\\frac14(\\kappa_1-\\kappa_2)^2$。等号在某一点成立说明该点什么几何性质？若一张连通曲面在每一点都取等号，它的形状如何？",
+    "options": [],
+    "answer": "由 $K=\\kappa_1\\kappa_2$、$H=(\\kappa_1+\\kappa_2)/2$ 直接展开。一点等号即 $\\kappa_1=\\kappa_2$；若处处如此，结合 Codazzi 方程可知共同的曲率值在连通曲面片上为常数，从而局部是平面或球面的一部分。",
+    "hint": "代数上把 $(\\kappa_1-\\kappa_2)^2$ 展开。几何上“处处等号”意味着每一点都是脐点，再用 Codazzi 条件。",
+    "explanation": "由 $K=\\kappa_1\\kappa_2$、$H=(\\kappa_1+\\kappa_2)/2$，\n$H^2-K=\\frac{(\\kappa_1+\\kappa_2)^2}{4}-\\kappa_1\\kappa_2=\\frac{(\\kappa_1-\\kappa_2)^2}{4}\\ge0$。\n等号成立当且仅当 $\\kappa_1=\\kappa_2$，即该点是脐点，所有切方向都是主方向。若在连通区域上处处 $\\kappa_1=\\kappa_2=\\lambda$，Codazzi 方程迫使 $\\lambda$ 的切向导数为零，因而 $\\lambda$ 为常数。若 $\\lambda=0$，曲面局部为平面；若 $\\lambda\\ne0$，曲面局部为半径 $1/|\\lambda|$ 的球面的一部分（球心在 $p+\\mathbf n/\\lambda$ 沿法线的方向）。反之平面与球面每一点都是脐点。注意“某一点等号”只说明该点是脐点，不能据此断定整张曲面是球面。"
+  },
+  {
+    "id": "math/differential-geometry/curvature#1",
+    "node": "math/differential-geometry/curvature",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "将圆柱面 $S^1\\times\\mathbb R$ 按标准乘积度量放置。下列关于其测地线的说法哪一项正确？",
+    "options": [
+      "A. 只有竖直直母线是测地线",
+      "B. 只有水平圆周是测地线",
+      "C. 测地线恰为展开成平面后的直线在圆柱上的像，包括竖直直母线、水平圆周以及螺距恒定的螺旋线",
+      "D. 任意空间螺旋线都是测地线"
+    ],
+    "answer": "C",
+    "hint": "把圆柱沿直母线剪开、展开成平面。局部等距保持测地线。",
+    "explanation": "圆柱的展开映射是局部等距，平坦平面上测地线为直线；水平、竖直和斜直线分别投影为水平圆周、竖直直母线和恒定螺距的螺旋线。并非任意螺旋线在展开图中都是直线，所以 D 错。"
+  },
+  {
+    "id": "math/differential-geometry/curvature#2",
+    "node": "math/differential-geometry/curvature",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对旋转曲面上的度量 $ds^2=dr^2+f(r)^2d\\theta^2$，其中 $f>0$ 光滑。求非零 Christoffel 符号 $\\Gamma^k_{ij}$ 以及高斯曲率 $K$。",
+    "options": [],
+    "answer": "非零分量为 $\\Gamma^r_{\\theta\\theta}=-ff'$，$\\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=f'/f$；其余分量为零，且 $K=-f''/f$。",
+    "hint": "用 $\\Gamma^k_{ij}=\\frac12g^{kl}(\\partial_i g_{jl}+\\partial_j g_{il}-\\partial_l g_{ij})$，其中 $g_{rr}=1$、$g_{\\theta\\theta}=f^2$。",
+    "explanation": "这里 $g_{rr}=1$、$g_{\\theta\\theta}=f^2$，其余为零，逆度量为 $g^{rr}=1$、$g^{\\theta\\theta}=f^{-2}$。代入公式：\n$\\Gamma^r_{\\theta\\theta}=-\\frac12\\partial_r(f^2)=-ff'$，\n$\\Gamma^\\theta_{r\\theta}=\\Gamma^\\theta_{\\theta r}=\\frac12f^{-2}\\partial_r(f^2)=f'/f$，其余如 $\\Gamma^r_{rr},\\Gamma^\\theta_{rr},\\Gamma^r_{r\\theta}$ 均为零。由坐标曲率公式（或活动标架结构方程）\n$K=\\frac{R^r{}_{\\theta r\\theta}}{g_{\\theta\\theta}}=-\\frac{f''}{f}$。例如 $f(r)=\\sin r$ 给出 $K=1$，$f(r)=r$ 给出 $K=0$。"
+  },
+  {
+    "id": "math/differential-geometry/curvature#3",
+    "node": "math/differential-geometry/curvature",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一个量由第一基本形式及其导数完全决定（因而是内蕴的）？",
+    "options": [
+      "A. 高斯曲率 $K$",
+      "B. 平均曲率 $H$",
+      "C. 主曲率 $\\kappa_1,\\kappa_2$ 各自的值",
+      "D. 第二基本形式 $II$"
+    ],
+    "answer": "A",
+    "hint": "回想高斯绝妙定理，并比较平面与圆柱的局部等距。",
+    "explanation": "高斯绝妙定理说明 $K$ 只由第一基本形式及其一、二阶导数决定。$H$、$\\kappa_i$、$II$ 都依赖曲面在 $\\mathbb R^3$ 中的嵌入。平面与圆柱局部等距，$K$ 都为 $0$，但平面的 $H=0$，圆柱的 $H=\\pm1/(2R)$，所以 $H$ 不是内蕴量。应选 A。"
+  },
+  {
+    "id": "math/differential-geometry/curvature#4",
+    "node": "math/differential-geometry/curvature",
+    "difficulty": 4,
+    "type": "short",
+    "question": "对度量 $ds^2=dr^2+f(r)^2d\\theta^2$（$f>0$），从能量泛函或测地线方程出发推导 Clairaut 关系 $C=f(r)\\sin\\alpha$（$\\alpha$ 为测地线与经线的夹角），并说明转向点的条件以及何时纬圆 $r=r_0$ 本身是测地线。",
+    "options": [],
+    "answer": "$\\theta$ 是循环坐标，$C=f^2\\dot\\theta$ 守恒；对单位速度测地线，$f\\dot\\theta=\\sin\\alpha$，故 $C=f\\sin\\alpha$。转向点满足 $|C|=f(r)$；纬圆 $r=r_0$ 为测地线当且仅当 $f'(r_0)=0$。",
+    "hint": "写出单位速度条件 $1=\\dot r^2+f^2\\dot\\theta^2$，消去 $\\dot\\theta$；再注意沿纬圆需要有 $\\ddot r=0$。",
+    "explanation": "拉格朗日量 $L=\\frac12(\\dot r^2+f(r)^2\\dot\\theta^2)$ 不显含 $\\theta$，故 $C=\\partial L/\\partial\\dot\\theta=f(r)^2\\dot\\theta$ 为常数。单位速度时 $1=\\dot r^2+f^2\\dot\\theta^2=\\dot r^2+C^2/f^2$，于是 $f|\\dot\\theta|=|C|/f\\le1$。令 $\\alpha$ 为测地线与经线（$r$-线）的夹角，则单位经线的正交补由单位纬线 $e_\\theta=(1/f)\\partial_\\theta$ 给出，故 $\\sin\\alpha=\\langle T,e_\\theta\\rangle=f\\dot\\theta$，从而 $C=f\\sin\\alpha$。转向点是 $\\dot r=0$ 处，由上式得 $|C|=f(r)$（要求 $|C|\\le f$ 才有运动）。若整条曲线为 $r=r_0$ 的纬圆，则须 $\\dot r=\\ddot r=0$；由 $r$ 的测地线方程 $\\ddot r-ff'\\dot\\theta^2=0$，在 $\\dot r=0$ 时化为 $-ff'\\dot\\theta^2=0$，故必须有 $f'(r_0)=0$。反过来此时纬圆确实是测地线。"
+  },
+  {
+    "id": "math/differential-geometry/curvature#5",
+    "node": "math/differential-geometry/curvature",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $T$ 是单位球面上由三段测地线弧围成的三角形，三个内角为 $\\alpha_1,\\alpha_2,\\alpha_3$。用 Gauss–Bonnet 定理证明其面积 $A=\\alpha_1+\\alpha_2+\\alpha_3-\\pi$，并计算三内角均为 $\\pi/2$ 的八分之一球面三角形的面积。",
+    "options": [],
+    "answer": "测地边 $\\kappa_g=0$，每个顶点的外角为 $\\pi-\\alpha_i$，取 $K=1$；Gauss–Bonnet 给出 $A+\\sum(\\pi-\\alpha_i)=2\\pi$。",
+    "hint": "不要漏掉角点项；代入 $\\alpha_i=\\pi/2$ 后化简。",
+    "explanation": "对带边区域 $T$ 使用 Gauss–Bonnet：$\\iint_TK\\,dA+\\oint_{\\partial T}\\kappa_g\\,ds+\\sum_{i=1}^3(\\pi-\\alpha_i)=2\\pi$。三条边是测地线，故 $\\kappa_g=0$；单位球面 $K=1$，所以 $A+\\sum_{i=1}^3(\\pi-\\alpha_i)=2\\pi$，即 $A=2\\pi-3\\pi+(\\alpha_1+\\alpha_2+\\alpha_3)=\\alpha_1+\\alpha_2+\\alpha_3-\\pi$。若三个内角都为 $\\pi/2$，则 $A=3\\pi/2-\\pi=\\pi/2$，恰为单位球面面积 $4\\pi$ 的八分之一。反过来，该公式也说明测地三角形内角和大于 $\\pi$ 当且仅当面积为正，体现了正曲率产生的“角盈”。"
+  },
+  {
+    "id": "math/differential-geometry/frames#1",
+    "node": "math/differential-geometry/frames",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在曲面局部定向正交标架 $e_1,e_2$ 下，定义联络形式 $\\nabla_Xe_j=\\omega^i_j(X)e_i$，并记 $\\omega=\\omega^1_2$，即 $\\nabla_Xe_1=-\\omega(X)e_2$、$\\nabla_Xe_2=\\omega(X)e_1$。下列哪项同时正确描述了联络形式反对称性的来源及其在定向标架旋转 $\\varphi$ 后的变化？",
+    "options": [
+      "A. 反对称性来自对 $\\langle e_i,e_j\\rangle=\\delta_{ij}$ 求导；若 $e_1'=\\cos\\varphi e_1+\\sin\\varphi e_2$、$e_2'=-\\sin\\varphi e_1+\\cos\\varphi e_2$，则 $\\omega'=\\omega-d\\varphi$",
+      "B. 反对称性来自无挠性；且 $\\omega'=\\omega+d\\varphi$",
+      "C. 反对称性来自对 $\\langle e_i,e_j\\rangle=\\delta_{ij}$ 求导；且新联络形式仍为 $\\omega$",
+      "D. 对角元 $\\omega^1_1,\\omega^2_2$ 可以任意，非对角元满足 $\\omega^2_1=\\omega^1_2$"
+    ],
+    "answer": "A",
+    "hint": "对 $\\langle e_i,e_j\\rangle=\\delta_{ij}$ 求导得到 $\\omega_{ij}+\\omega_{ji}=0$；再对 $e_i'$ 用 Leibniz 律。",
+    "explanation": "由 $0=X\\langle e_i,e_j\\rangle=\\langle\\nabla_Xe_i,e_j\\rangle+\\langle e_i,\\nabla_Xe_j\\rangle$ 得 $\\omega^j_i(X)+\\omega^i_j(X)=0$，故在对角线上 $\\omega^i_i=0$、非对角元互为相反数。若 $e_i'=A_i^k e_k$ 且 $A=A(\\varphi)$ 为旋转，则 $\\nabla_Xe_i'=(dA_i^k(X))e_k+A_i^k\\nabla_Xe_k$；对本题的旋转方向代入可得 $\\omega'=\\omega-d\\varphi$。A 正确；B、C、D 均与反对称性或换标架公式冲突。"
+  },
+  {
+    "id": "math/differential-geometry/frames#2",
+    "node": "math/differential-geometry/frames",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在约定 $\\nabla_Xe_1=-\\omega(X)e_2$、$\\nabla_Xe_2=\\omega(X)e_1$ 下，单位球面取 $\\theta^1=d\\theta$、$\\theta^2=\\sin\\theta\\,d\\varphi$（$0<\\theta<\\pi$）。下列哪一个 $\\omega$ 满足结构方程 $d\\theta^1=-\\omega\\wedge\\theta^2$、$d\\theta^2=\\omega\\wedge\\theta^1$？",
+    "options": [
+      "A. $\\omega=\\cos\\theta\\,d\\varphi$",
+      "B. $\\omega=-\\cos\\theta\\,d\\varphi$",
+      "C. $\\omega=\\sin\\theta\\,d\\varphi$",
+      "D. $\\omega=-\\sin\\theta\\,d\\varphi$"
+    ],
+    "answer": "B",
+    "hint": "由 $d\\theta^1=0$ 知 $\\omega$ 与 $\\theta^2$ 的外积为零，可令 $\\omega=a(\\theta)d\\varphi$；再由 $d\\theta^2$ 定出 $a$。",
+    "explanation": "$d\\theta^1=0$，$d\\theta^2=\\cos\\theta\\,d\\theta\\wedge d\\varphi$。若 $\\omega=-\\cos\\theta\\,d\\varphi$，则 $-\\omega\\wedge\\theta^2=0$，且 $\\omega\\wedge\\theta^1=\\cos\\theta\\,d\\varphi\\wedge d\\theta=\\cos\\theta\\,d\\theta\\wedge d\\varphi=d\\theta^2$。又 $d\\omega=\\sin\\theta\\,d\\theta\\wedge d\\varphi=\\theta^1\\wedge\\theta^2$，故 $K=1$。答案是 B。整个计算只用到第一基本形式给出的余标架 $\\theta^1,\\theta^2$ 和结构方程，没有使用第二基本形式或形状算子。"
+  },
+  {
+    "id": "math/differential-geometry/frames#3",
+    "node": "math/differential-geometry/frames",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用单位球面的正交余标架 $\\theta^1=d\\theta$、$\\theta^2=\\sin\\theta\\,d\\varphi$ 及 $\\omega=-\\cos\\theta\\,d\\varphi$，考察固定余纬 $\\theta=\\theta_0$ 的纬圆。沿此圆取单位切向量 $T=\\frac1{\\sin\\theta}\\partial_\\varphi$、$e=\\mathbf n\\times T$。用 Darboux 方程计算其测地曲率 $\\kappa_g$，并指出它何时为零。",
+    "options": [],
+    "answer": "$\\omega(T)=-\\cot\\theta$，由 $\\omega(T)=-\\kappa_g$ 得 $\\kappa_g=\\cot\\theta$（按此定向）；它仅在赤道 $\\theta=\\pi/2$ 为零。若反向取 $T$，符号同时反号。",
+    "hint": "先用 $\\omega(T)$ 求值，记住 $T$ 与 $e=\\mathbf n\\times T$ 的定向关系；再用 $\\kappa_g=\\cot\\theta$ 或直接比较测地曲率公式。",
+    "explanation": "对单位球面，$T=(1/\\sin\\theta)\\partial_\\varphi$，故 $\\omega(T)=(-\\cos\\theta\\,d\\varphi)\\big((1/\\sin\\theta)\\partial_\\varphi\\big)=-\\cot\\theta$。Darboux 方程中 $\\omega(T)=-\\kappa_g$，故 $\\kappa_g=\\cot\\theta$。更直接地，$\\nabla_TT=-\\cot\\theta\\,e_1$，而 $e=\\mathbf n\\times T=-\\partial_\\theta$，所以 $\\kappa_g=\\langle\\nabla_TT,e\\rangle=\\cot\\theta$。因此仅当 $\\cot\\theta=0$，即 $\\theta=\\pi/2$（赤道）时，纬圆是测地线；这也与旋转曲面 $K$ 公式和 Clairaut 条件 $f'(\\pi/2)=0$ 一致。"
+  },
+  {
+    "id": "math/differential-geometry/frames#4",
+    "node": "math/differential-geometry/frames",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设沿曲面曲线 $\\gamma$ 取 Darboux 标架 $(T,e,\\mathbf n)$，方程为 $T'=\\kappa_g e+\\kappa_n\\mathbf n$、$e'=-\\kappa_gT+\\tau_g\\mathbf n$、$\\mathbf n'=-\\kappa_nT-\\tau_g e$。证明空间曲率满足 $\\kappa^2=\\kappa_g^2+\\kappa_n^2$，并说明 $\\gamma$（按弧长参数）为测地线当且仅当 $\\kappa_g\\equiv0$。",
+    "options": [],
+    "answer": "$T'$ 就是空间中的加速度；三个向量正交。对 $T'$ 取模，并辨认它的切向分量 $\\nabla_TT$。",
+    "hint": "$\\kappa=|T'|$，直接对第一式平方；测地线的定义是 $\\nabla_TT=0$。",
+    "explanation": "以弧长参数时空间曲率 $\\kappa=|T'|$。由 $T'=\\kappa_g e+\\kappa_n\\mathbf n$ 且 $e\\perp\\mathbf n$ 为单位向量，得 $|T'|^2=\\kappa_g^2+\\kappa_n^2$。曲面上 Levi-Civita 联络是环境方向导数在切平面的投影，而 $e$ 张成切平面中与 $T$ 垂直的一维空间、$\\mathbf n$ 是法向，故 $\\nabla^S_TT=\\kappa_g e$。因此 $\\nabla^S_TT=0\\iff\\kappa_g=0$。注意 $\\kappa_n$ 只贡献空间法向分量，即使 $\\kappa_n\\ne0$，只要 $\\kappa_g=0$ 仍是测地线；球面上的大圆就是例子。"
+  },
+  {
+    "id": "math/differential-geometry/frames#5",
+    "node": "math/differential-geometry/frames",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "对旋转型度量 $ds^2=dr^2+f(r)^2d\\varphi^2$（$f>0$），取 $\\theta^1=dr$、$\\theta^2=f(r)d\\varphi$。用结构方程求出 $\\omega$ 与 $K$，并说明这个计算为什么是内蕴的，以及它与 Clairaut 关系有什么联系。",
+    "options": [],
+    "answer": "$\\omega=-f'(r)d\\varphi$，$K=-f''(r)/f(r)$。整个计算只用第一基本形式给出的余标架与结构方程，不用第二基本形式。对单位速度测地线，Clairaut 常数 $C=f^2\\dot\\varphi=f\\sin\\alpha$，且 $\\dot r^2+C^2/f^2=1$；转向点满足 $|C|=f$。",
+    "hint": "设 $\\omega=a\\,dr+b\\,d\\varphi$，先用 $d\\theta^1=0$ 得 $a=0$，再由 $d\\theta^2=f'dr\\wedge d\\varphi=\\omega\\wedge dr$ 定出 $b$。",
+    "explanation": "由结构方程 $0=d\\theta^1=-\\omega\\wedge\\theta^2$ 得 $\\omega$ 不含 $dr$ 分量，设 $\\omega=b(r)d\\varphi$。又 $d\\theta^2=f'(r)dr\\wedge d\\varphi=\\omega\\wedge\\theta^1=b\\,d\\varphi\\wedge dr=-b\\,dr\\wedge d\\varphi$，所以 $b=-f'$，即 $\\omega=-f'd\\varphi$。于是 $d\\omega=-f''dr\\wedge d\\varphi$，而 $\\theta^1\\wedge\\theta^2=f\\,dr\\wedge d\\varphi$，由 $d\\omega=K\\theta^1\\wedge\\theta^2$ 得 $K=-f''/f$。余标架与 $\\omega$ 都只由 $g$ 决定，故为内蕴计算。另一方面，拉格朗日量不显含 $\\varphi$，得到 $C=f^2\\dot\\varphi$；单位速度下 $C=f\\sin\\alpha$ 且 $\\dot r^2=1-C^2/f^2$，转向点为 $|C|=f(r)$。这正与 $K=-f''/f$ 的测地线分析相配合。"
+  },
+  {
+    "id": "math/differential-geometry/intrinsic-geometry#1",
+    "node": "math/differential-geometry/intrinsic-geometry",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪两张曲面之间存在局部等距？",
+    "options": [
+      "A. 平面与单位球面",
+      "B. 平面与半径 $R$ 的圆柱面",
+      "C. 单位球面与双曲平面",
+      "D. 半径 $1$ 的球面与半径 $2$ 的球面"
+    ],
+    "answer": "B",
+    "hint": "局部等距必须保持高斯曲率。检查高斯曲率：平面与圆柱为 $0$，球面为 $R^{-2}$，双曲平面为负。",
+    "explanation": "平面到圆柱的映射 $(u,v)\\mapsto(\\cos u,\\sin u,v)$ 的拉回度量为 $du^2+dv^2$，所以是局部等距。平面与圆柱的 $K$ 都为 $0$（但圆柱的 $H\\ne0$），而单位球面 $K=1$、双曲平面 $K=-1$、半径 $1$ 和 $2$ 的球面高斯曲率分别为 $1$ 和 $1/4$。因此只有 B 正确。"
+  },
+  {
+    "id": "math/differential-geometry/intrinsic-geometry#2",
+    "node": "math/differential-geometry/intrinsic-geometry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下面哪一种说法最能说明高斯曲率 $K$ 的内蕴性？",
+    "options": [
+      "A. 因为 $K=\\kappa_1\\kappa_2$，而两个主曲率都是内蕴量",
+      "B. 因为对度量给出的定向正交余标架 $\\theta^1,\\theta^2$，结构方程决定联络形式 $\\omega$，且 $d\\omega=K\\theta^1\\wedge\\theta^2$；这些量只由第一基本形式决定",
+      "C. 因为 $\\omega$ 在每张曲面上都是整体定义且与标架无关的",
+      "D. 因为对任意 1-形式 $\\eta$，都有 $d\\eta=K\\theta^1\\wedge\\theta^2$"
+    ],
+    "answer": "B",
+    "hint": "从 $\\theta^i$ 只由度量得到、$\\omega$ 由 $d\\theta^i$ 的结构方程决定、$K$ 由 $d\\omega$ 读出这三步来想。",
+    "explanation": "主曲率不是内蕴量：平面和圆柱局部等距，二者 $K$ 都为 $0$，但圆柱的主曲率含 $1/R$。一般曲面不存在处处定义的整体正交标架或整体 $\\omega$，所以 A、C 错；D 对任意 $\\eta$ 显然不成立。B 正确：给定第一基本形式，局部正交余标架由度量构造，解 $d\\theta^1=-\\omega\\wedge\\theta^2$、$d\\theta^2=\\omega\\wedge\\theta^1$ 得 $\\omega$，再由 $d\\omega=K\\theta^1\\wedge\\theta^2$ 得到 $K$。所以 $K$ 只依赖 $g$，这就是内蕴性的活动标架解释。"
+  },
+  {
+    "id": "math/differential-geometry/intrinsic-geometry#3",
+    "node": "math/differential-geometry/intrinsic-geometry",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设第一基本形式为 $ds^2=\\lambda(x,y)^2(dx^2+dy^2)$，其中 $\\lambda>0$。由余标架与外微分推导 $K=-\\lambda^{-2}\\Delta\\log\\lambda$（$\\Delta=\\partial_x^2+\\partial_y^2$），并用它计算双曲上半平面 $\\lambda=1/y$ 和单位球面球极投影 $\\lambda=2/(1+x^2+y^2)$ 的高斯曲率。",
+    "options": [],
+    "answer": "取 $\\theta^1=\\lambda dx$、$\\theta^2=\\lambda dy$，求得 $\\omega=(\\lambda_y/\\lambda)dx-(\\lambda_x/\\lambda)dy$，再算 $d\\omega=K\\theta^1\\wedge\\theta^2$。双曲上半平面 $K=-1$；球极投影 $K=1$。",
+    "hint": "把 $d\\theta^1,d\\theta^2$ 与结构方程比对求出 $\\omega$；记住 $d\\omega=K\\theta^1\\wedge\\theta^2$ 和 $\\Delta\\log\\lambda$。",
+    "explanation": "取 $\\theta^1=\\lambda dx$、$\\theta^2=\\lambda dy$。由 $d\\theta^1=-\\omega\\wedge\\theta^2$、$d\\theta^2=\\omega\\wedge\\theta^1$ 解得 $\\omega=(\\lambda_y/\\lambda)dx-(\\lambda_x/\\lambda)dy$。设 $\\sigma=\\log\\lambda$，直接计算：\n$d\\omega=-(\\sigma_{xx}+\\sigma_{yy})\\,dx\\wedge dy=-\\Delta\\sigma\\,dx\\wedge dy$，\n而 $\\theta^1\\wedge\\theta^2=\\lambda^2dx\\wedge dy$，故 $K=-\\lambda^{-2}\\Delta\\sigma=-\\lambda^{-2}\\Delta\\log\\lambda$。对 $\\lambda=1/y$，$\\log\\lambda=-\\log y$，$\\Delta\\log\\lambda=1/y^2$，故 $K=-y^2\\cdot(1/y^2)=-1$。对 $\\lambda=2/(1+r^2)$，$r^2=x^2+y^2$，$\\log\\lambda=\\log2-\\log(1+r^2)$，$\\Delta\\log\\lambda=-4/(1+r^2)^2$，故 $K=-\\frac{(1+r^2)^2}{4}\\cdot\\left(-\\frac{4}{(1+r^2)^2}\\right)=1$。"
+  },
+  {
+    "id": "math/differential-geometry/intrinsic-geometry#4",
+    "node": "math/differential-geometry/intrinsic-geometry",
+    "difficulty": 4,
+    "type": "short",
+    "question": "在点 $p$ 的测地极坐标 $(r,\\theta)$ 中，为什么度量可写成 $dr^2+G(r,\\theta)^2d\\theta^2$？说明 $G$ 在 $r=0$ 附近的初值、它满足的 Jacobi 方程，以及常曲率 $K=k$ 时的表达式；据此比较球面与双曲平面中半径为 $r$ 的测地圆周长的增长。",
+    "options": [],
+    "answer": "Gauss 引理给出：从 $p$ 出发的径向测地线与测地球面正交，且径向弧长为 $r$；故 $I=dr^2+G^2d\\theta^2$。$G(0,\\theta)=0$、$G_r(0,\\theta)=1$，且 $G_{rr}+K G=0$。$k>0$ 时 $G=\\sin(\\sqrt{k}r)/\\sqrt{k}$，$k=0$ 时 $G=r$，$k<0$ 时 $G=\\sinh(\\sqrt{-k}r)/\\sqrt{-k}$。周长为 $2\\pi G$。",
+    "hint": "先由 Gauss 引理判断交叉项 $dr\\,d\\theta$ 是否出现、$dr$ 的系数是什么；再用 $G_{rr}+KG=0$ 与初值求解。",
+    "explanation": "在法邻域内以从 $p$ 出发的测地线距离 $r$ 为第一坐标，以初始方向 $\\theta$ 为第二坐标。Gauss 引理说明 $\\partial_r$ 与测地球面 $\\partial_\\theta$ 切向正交，且 $|\\partial_r|=1$，所以 $I=dr^2+G^2d\\theta^2$，其中 $G=|\\partial_\\theta|$。在 $p$ 附近空间近似欧氏，沿每条射线的变分场 $J=\\partial_\\theta$ 满足 $J(0)=0$、$|J'(0)|=1$，即 $G(0,\\theta)=0$、$G_r(0,\\theta)=1$。该旋转型度量的高斯曲率公式给出 $K=-G_{rr}/G$，即 $G_{rr}+KG=0$。当 $K\\equiv k$ 为常数时，由初值解得上述 $G$：$k>0$ 正弦、$k=0$ 线性、$k<0$ 双曲正弦。半径为 $r$ 的测地圆周长是 $\\int_0^{2\\pi}G\\,d\\theta=2\\pi G(r)$。这里 $K>0$ 时 $G<\\sin$ 使周长先增后减、$K<0$ 时 $G>r$ 使周长比欧氏圆增长更快，$K=0$ 时为 $2\\pi r$。"
+  },
+  {
+    "id": "math/differential-geometry/intrinsic-geometry#5",
+    "node": "math/differential-geometry/intrinsic-geometry",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "取单位球面上三内角均为 $\\pi/2$ 的球面三角形，沿其正向边界一周平行移动一个切向量。它的曲率积分（即和乐角）绝对值为多少？与八分之一球面的面积以及 Gauss–Bonnet 如何对应？",
+    "options": [],
+    "answer": "绝对值为 $\\pi/2$（模 $2\\pi$，方向依赖定向）。面积为 $4\\pi/8=\\pi/2$，$K=1$ 的面积积分也是 $\\pi/2$；Gauss–Bonnet 中三个外角均为 $\\pi/2$，$\\pi/2+3\\cdot\\pi/2=2\\pi$。",
+    "hint": "单位球面 $K=1$，所以和乐角模 $2\\pi$ 等于区域面积。再用三个角都是 $\\pi/2$ 的测地三角形核对 Gauss–Bonnet。",
+    "explanation": "单位球面 $K\\equiv1$，和乐公式给出沿区域边界平行移动一周的转角 $\\operatorname{Hol}=\\iint_D K\\,dA=A\\pmod{2\\pi}$（符号随边界定向；绝对值即 $A$）。三直角球面三角形面积由 $A=\\alpha_1+\\alpha_2+\\alpha_3-\\pi=3\\pi/2-\\pi=\\pi/2$，或直接由单位球面面积 $4\\pi$ 的八分之一得到。因此平行移动后的向量相对初始方向转过 $\\pi/2$（逆时针或顺时针依定向）。用 Gauss–Bonnet 核对：三条边测地，$\\kappa_g=0$，三个外角均为 $\\pi-\\pi/2=\\pi/2$，故 $\\int_D K\\,dA+\\sum(\\pi-\\alpha_i)=\\pi/2+3\\pi/2=2\\pi$，与“角盈等于曲率积分”一致。"
+  }
+]

@@ -1,0 +1,337 @@
+[
+  {
+    "id": "chemistry/chemical-engineering-basics/fluid-flow#1",
+    "node": "chemistry/chemical-engineering-basics/fluid-flow",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "不可压缩流体在等径直管中作稳定流动，下列说法正确的是：",
+    "options": [
+      "A. 沿程平均流速不断减小",
+      "B. 静压沿程保持不变",
+      "C. 总机械能因黏性摩擦阻力沿程降低",
+      "D. 流速沿程增大是因为压力升高"
+    ],
+    "answer": "C",
+    "hint": "等径直管、稳定、不可压缩：先用连续性方程判断流速，再看 Bernoulli 方程中哪一项解释机械能损失。",
+    "explanation": "由连续性方程 $u_1A_1=u_2A_2$，等径管截面积相同，故平均流速沿程不变，A、D 错。Bernoulli 方程表明，黏性摩擦阻力使总机械能 $p/\\rho+u^2/2+gz$ 沿程降低，因此 C 对；若管道水平且流速不变，静压沿程下降以补偿阻力损失，故 B 错。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/fluid-flow#2",
+    "node": "chemistry/chemical-engineering-basics/fluid-flow",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "不可压缩流体在圆形直管中作稳定流动，若流量不变而管径减为原来的 $1/2$，并假设摩擦系数近似不变，则直管阻力损失约变为原来的：",
+    "options": [
+      "A. 2 倍",
+      "B. 4 倍",
+      "C. 8 倍",
+      "D. 16 倍"
+    ],
+    "answer": "D",
+    "hint": "连续性方程给出 $u\\propto d^{-2}$，Darcy–Weisbach 公式给出 $h_f\\propto u^2$（$\u03bb$ 不变）。",
+    "explanation": "流量不变时 $uA=$ 常数，即 $u\\propto d^{-2}$；管径减半使 $u$ 变为原来的 4 倍。直管阻力 $h_f=\\lambda(l/d)u^2/2$，在 $\\lambda$ 近似不变时 $h_f\\propto u^2$，故变为 $4^2=16$ 倍，选 D。实际 $Re$ 增大后 $\\lambda$ 变化，严格计算需按新 $Re$ 查取 $\\lambda$；若流动处于层流区，$\\lambda\\propto1/Re\\propto1/u$，则 $h_f\\propto u$，结论不同。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/fluid-flow#3",
+    "node": "chemistry/chemical-engineering-basics/fluid-flow",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "水从一敞口高位槽（液面表压为 0）经管路流到出口并排入大气（出口表压为 0），出口比槽液面低 $5\\ \\mathrm{m}$。忽略流动阻力，水视为理想不可压缩流体作稳定流动，取 $g=9.8\\ \\mathrm{m/s^2}$，求出口流速。",
+    "options": [],
+    "answer": "约 9.9 m/s",
+    "hint": "在槽液面与出口两截面间列 Bernoulli 方程，两处表压均为 0，槽液面速度近似为 0。",
+    "explanation": "取槽液面为 1、出口为 2，Bernoulli 方程 $p_1/\\rho+u_1^2/2+gz_1=p_2/\\rho+u_2^2/2+gz_2$。$p_1=p_2=0$（表压），$u_1\\approx0$，于是 $g z_1=u_2^2/2+g z_2$，得 $u_2=\\sqrt{2g(z_1-z_2)}=\\sqrt{2\\times9.8\\times5}\\approx9.9\\ \\mathrm{m/s}$。这是理想流体情况；实际有阻力时出口速度会更小。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/fluid-flow#4",
+    "node": "chemistry/chemical-engineering-basics/fluid-flow",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "已知圆管层流的 Hagen–Poiseuille 定律 $q_V=\\dfrac{\\pi d^4 \\Delta p}{128\\mu l}$，试结合 Darcy–Weisbach 公式 $h_f=\\lambda\\dfrac{l}{d}\\dfrac{u^2}{2}$（且 $\\Delta p=\\rho h_f$）推出层流摩擦系数 $\\lambda=64/Re$。",
+    "options": [],
+    "answer": "$\\lambda=64/Re$",
+    "hint": "由 $q_V=u\\cdot\\pi d^2/4$ 求 $u$，再把 $\\Delta p$ 写成 $\\rho h_f$ 并对照 Darcy–Weisbach 公式。",
+    "explanation": "由 $q_V=uA=u\\pi d^2/4$ 得 $u=\\dfrac{4q_V}{\\pi d^2}=\\dfrac{4}{\\pi d^2}\\cdot\\dfrac{\\pi d^4\\Delta p}{128\\mu l}=\\dfrac{d^2\\Delta p}{32\\mu l}$，故 $\\Delta p=\\dfrac{32\\mu l u}{d^2}$，$h_f=\\dfrac{\\Delta p}{\\rho}=\\dfrac{32\\mu l u}{\\rho d^2}$。与 $h_f=\\lambda\\dfrac{l}{d}\\dfrac{u^2}{2}$ 比较，消去 $l$、$u$ 得 $\\dfrac{\\lambda u}{2d}=\\dfrac{32\\mu}{\\rho d^2}$，即 $\\lambda=\\dfrac{64\\mu}{\\rho u d}=\\dfrac{64}{Re}$。这一结果说明层流阻力完全由黏性耗散决定，与管壁粗糙度无关；$Re=\\rho u d/\\mu$。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/fluid-flow#5",
+    "node": "chemistry/chemical-engineering-basics/fluid-flow",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "用雷诺数的物理意义说明：为什么在黏度相同的情况下，管径增大使流动更容易变为湍流；并判断 $Re=1500$ 与 $Re=8000$ 时圆管内的流态。",
+    "options": [],
+    "answer": "$Re=\\rho u d/\\mu$ 反映惯性力与黏性力之比；管径增大使 $Re$ 增大、惯性作用增强，易失稳成湍流；$Re=1500$ 为层流，$Re=8000$ 为湍流。",
+    "hint": "把 $Re$ 看作惯性力项与黏性力项之比；圆管判据大致以 2000 与 4000 为界。",
+    "explanation": "$Re=\\rho u d/\\mu$：$\\rho u^2$ 是惯性应力量级，$\\mu u/d$ 是黏性应力量级，二者之比即 $Re$。管径 $d$ 越大，惯性力相对黏性力越强，扰动不易被黏性抑制，流动更容易转为湍流。对圆管，通常 $Re<2000$ 为层流，$2000<Re<4000$ 为过渡区，$Re>4000$ 为湍流，因此 $Re=1500$ 是层流，$Re=8000$ 是湍流。注意临界值受入口扰动与管壁粗糙度影响，并非绝对尖锐的阈值。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/heat-transfer#1",
+    "node": "chemistry/chemical-engineering-basics/heat-transfer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "两侧对流传热系数分别为 $h_1=10$ 和 $h_2=1000\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-1}}$，忽略壁面导热热阻与污垢热阻，总传热系数 $K$ 最接近：",
+    "options": [
+      "A. 10.1 W/(m²·K)",
+      "B. 9.9 W/(m²·K)",
+      "C. 1010 W/(m²·K)",
+      "D. 100 W/(m²·K)"
+    ],
+    "answer": "B",
+    "hint": "热阻串联：$1/K=1/h_1+1/h_2$，不是 $K=h_1+h_2$。",
+    "explanation": "串联热阻 $1/K=1/h_1+1/h_2=1/10+1/1000=0.101\\ \\mathrm{m^2\\cdot K/W}$，故 $K\\approx 9.9\\ \\mathrm{W\\cdot m^{-2}\\cdot K^{-1}}$，选 B。总传热系数小于任一单独的对流传热系数；本例小 $h$ 侧（$h_1=10$）几乎独占热阻，属于该侧控制，强化 $h_2$ 几乎无效。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/heat-transfer#2",
+    "node": "chemistry/chemical-engineering-basics/heat-transfer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "逆流换热器的热、冷流体在两端温差分别为 $80\\ \\mathrm{K}$ 和 $20\\ \\mathrm{K}$，其对数平均温差最接近：",
+    "options": [
+      "A. 50 K",
+      "B. 43 K",
+      "C. 60 K",
+      "D. 29 K"
+    ],
+    "answer": "B",
+    "hint": "$\\Delta T_{lm}=(\\Delta T_1-\\Delta T_2)/\\ln(\\Delta T_1/\\Delta T_2)$。",
+    "explanation": "$\\Delta T_{lm}=\\dfrac{80-20}{\\ln(80/20)}=\\dfrac{60}{\\ln4}\\approx\\dfrac{60}{1.386}\\approx43.3\\ \\mathrm{K}$，选 B。两端温差的算术平均为 50 K，它大于对数平均，直接用会高估传热速率；仅当两端温差之比接近 1（一般小于 2）时算术平均才近似可用。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/heat-transfer#3",
+    "node": "chemistry/chemical-engineering-basics/heat-transfer",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一平壁厚 $\\delta=50\\ \\mathrm{mm}$，导热系数 $\\lambda=0.50\\ \\mathrm{W/(m\\cdot K)}$，传热面积 $A=2.0\\ \\mathrm{m^2}$，两侧表面温度差为 $100\\ \\mathrm{K}$，求稳态导热热流量。",
+    "options": [],
+    "answer": "2000 W",
+    "hint": "单层平壁稳态导热：$\\Phi=\\lambda A\\Delta T/\\delta$。",
+    "explanation": "$\\Phi=\\lambda A\\dfrac{\\Delta T}{\\delta}=0.50\\times2.0\\times\\dfrac{100}{0.050}=2000\\ \\mathrm{W}$。若为多层平壁，各层热流量相同、热阻相加：$\\Phi=(T_1-T_2)/\\sum_i \\delta_i/(\\lambda_i A)$。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/heat-transfer#4",
+    "node": "chemistry/chemical-engineering-basics/heat-transfer",
+    "difficulty": 3,
+    "type": "short",
+    "question": "空气加热器的翅片为什么通常加在空气侧？请用热阻串联说明。",
+    "options": [],
+    "answer": "空气的对流传热系数远小于蒸汽或热水侧，气膜热阻占总热阻的绝大部分；在空气侧加翅片可增大换热面积、显著降低空气侧热阻，强化效果最大。",
+    "hint": "先比较两侧 $h$ 的数量级，再由 $1/K=\\sum(1/h)+\\sum R$ 判断控制热阻。",
+    "explanation": "总热阻为串联：$1/K=1/h_{空气}+\\delta/\\lambda+1/h_{水}$。空气自然或强制对流的 $h$ 通常比水或冷凝蒸汽小一到两个数量级，故 $1/h_{空气}$ 是控制热阻。强化传热应针对最大热阻：加翅片把空气侧的传热面积增大数倍，等效于大幅减小 $1/h_{空气}$；若在蒸汽侧加翅片，对总热阻影响很小。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/heat-transfer#5",
+    "node": "chemistry/chemical-engineering-basics/heat-transfer",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "解释 $Nu$、$Re$、$Pr$ 的物理意义，并说明为什么 $Nu$ 不是流体物性常数。",
+    "options": [],
+    "answer": "$Nu=hd/\\lambda$ 为对流换热强度与纯导热强度之比；$Re$ 为惯性力与黏性力之比；$Pr$ 为动量扩散与热扩散之比；$Nu$ 还依赖流动状态、几何形状与温差等，故不是物性常数。",
+    "hint": "从 $Nu=hd/\\lambda$ 的次数关系理解其对流换热的含义，再联系 Dittus–Boelter 关系 $Nu=f(Re,Pr)$。",
+    "explanation": "$Nu=\\dfrac{hd}{\\lambda}$ 不是物性，而是无量纲特征数，表示流体与壁面间对流换热相对于纯导热（相同特征长度与温差）的增强倍数；$Re=\\dfrac{\\rho ud}{\\mu}$ 反映惯性力与黏性力之比；$Pr=\\dfrac{c_p\\mu}{\\lambda}$ 反映动量扩散与热扩散之比。由于 $h$ 取决于流速、流态、壁面几何、物性及温差方向，所以必须写成 $Nu=f(Re,Pr,几何)$（如管内湍流 $Nu=0.023Re^{0.8}Pr^{0.4}$），$h$ 需由这类关联式求得，而非查物性表。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/mass-transfer#1",
+    "node": "chemistry/chemical-engineering-basics/mass-transfer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$\\mathrm{CO_2}$ 在水中的溶解度较小（Henry 系数大），用水吸收 $\\mathrm{CO_2}$ 时总传质过程通常属于：",
+    "options": [
+      "A. 气膜控制",
+      "B. 液膜控制",
+      "C. 气膜与液膜阻力相等",
+      "D. 无传质阻力"
+    ],
+    "answer": "B",
+    "hint": "难溶气体：Henry 系数大；液相阻力项 $H/k_L$ 在总阻力 $1/K_G=1/k_G+H/k_L$ 中不可忽略。",
+    "explanation": "总传质阻力 $1/K_G=1/k_G+H/k_L$。$\\mathrm{CO_2}$ 难溶于水，$H$ 很大，液膜阻力项 $H/k_L$ 占主导，故属液膜控制，选 B。此时提高液相湍动（搅拌、增大液气比）比增大气相流速更有效；易溶气体如 $\\mathrm{NH_3}$ 往往为气膜控制。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/mass-transfer#2",
+    "node": "chemistry/chemical-engineering-basics/mass-transfer",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "逆流吸收中，其他条件不变而增大液气比 $L/G$，下列说法正确的是：",
+    "options": [
+      "A. 操作线变平，推动力减小，所需 $N_{OG}$ 增大",
+      "B. 操作线变陡，推动力增大，所需 $N_{OG}$ 减小，但吸收剂再生负荷增大",
+      "C. 最小液气比随之减小",
+      "D. 所需塔高一定不变"
+    ],
+    "answer": "B",
+    "hint": "在 $y$–$x$ 图中操作线斜率是 $L/G$；最小液气比由平衡线与进出口条件决定，与操作液气比无关。",
+    "explanation": "操作线 $y=y_1-\\frac{L}{G}(x-x_1)$ 的斜率为 $L/G$。增大 $L/G$ 使操作线变陡、更远离平衡线，传质推动力增大，$N_{OG}=\\int \\mathrm{d}y/(y-y^*)$ 减小，所需塔高降低，但吸收剂用量与再生能耗增加。最小液气比由 $y_1$、$y_2$、$x_2$ 及平衡线决定，不随实际操作 $L/G$ 改变，故 A、C、D 错。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/mass-transfer#3",
+    "node": "chemistry/chemical-engineering-basics/mass-transfer",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于相对挥发度 $\\alpha$，下列说法正确的是：",
+    "options": [
+      "A. $\\alpha=1$ 时可通过无限增加理论板实现普通精馏完全分离",
+      "B. $\\alpha>1$ 表示组分 B 更易挥发",
+      "C. $\\alpha=1$ 的物系形成恒沸物，常规精馏无法继续分离",
+      "D. 只要 $\\alpha>1$，单级平衡即可得到纯组分"
+    ],
+    "answer": "C",
+    "hint": "$\\alpha_{AB}=\\dfrac{y_A/x_A}{y_B/x_B}$；$\\alpha=1$ 意味着气液两相组成相同。",
+    "explanation": "$\\alpha_{AB}=\\dfrac{y_A/x_A}{y_B/x_B}>1$ 时 A 比 B 更易挥发（B 错）；$\\alpha=1$ 表示平衡气液两相组成相同，即恒沸，塔板上不再产生富集，增加理论板也无济于事，除非改变压力、加夹带剂/萃取剂或改用膜、吸附等。普通精馏即便是 $\\alpha>1$，单级平衡也只能有限富集，需多级理论板，故 D 错。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/mass-transfer#4",
+    "node": "chemistry/chemical-engineering-basics/mass-transfer",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "逆流吸收塔用清水吸收气体中的溶质 A：进塔气相摩尔比 $y_1=0.05$，出塔 $y_2=0.005$，进塔液相 $x_2=0$，平衡关系 $y^*=2x$。求最小液气比 $(L/G)_{\\min}$。",
+    "options": [],
+    "answer": "1.8",
+    "hint": "最小液气比对应塔底操作线与平衡线相交，$x_1^*=y_1/m$，$(L/G)_{\\min}=(y_1-y_2)/(x_1^*-x_2)$（以摩尔比表示的近似）。",
+    "explanation": "最小液气比时塔底液相出口浓度达到与进塔气体平衡的最大值 $x_1^*=y_1/2=0.05/2=0.025$。由全塔物料衡算 $(y_1-y_2)/(x_1^*-x_2)=(L/G)_{\\min}$，即 $(0.05-0.005)/(0.025-0)=0.045/0.025=1.8$。实际操作液气比取该值的 1.1~2 倍，以保持足够推动力并避免塔高趋于无穷。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/mass-transfer#5",
+    "node": "chemistry/chemical-engineering-basics/mass-transfer",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "用双膜理论说明总传质阻力如何由气膜与液膜阻力串联组成，并据此解释强化 $\\mathrm{CO_2}$ 吸收应主要改善哪一侧的流动。",
+    "options": [],
+    "answer": "$1/K_G=1/k_G+H/k_L$，总阻力为气膜与液膜阻力之和；$\\mathrm{CO_2}$ 的 Henry 系数大，液膜阻力为主，应加强液相湍动、增大液气比以提高 $k_L$。",
+    "hint": "双膜理论假设界面两侧膜内只有分子扩散、界面处达到平衡；稳态时各段通量相同，推动力与阻力可相加。",
+    "explanation": "双膜理论把相间传质阻力归纳为界面两侧停滞膜：气膜阻力 $1/k_G$、液膜阻力 $H/k_L$（$H$ 大表示液相溶解度小、推动力以浓度计时的阻力大），稳态下通量相等，故 $1/K_G=1/k_G+H/k_L$。$\\mathrm{CO_2}$ 难溶于水，$H$ 大，$H/k_L$ 项占主导，强化时应提高液相湍动（搅拌、填料更新液膜、增大液气比），提高 $k_L$ 或降低 $H/k_L$ 的相对份额；单纯提高气相流速对总阻力影响很小。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/reactors#1",
+    "node": "chemistry/chemical-engineering-basics/reactors",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "恒温恒容一级反应，达到相同转化率 $x$（$0<x<1$），所需空间时间的关系为：",
+    "options": [
+      "A. $\\tau_{CSTR}=\\tau_{PFR}$",
+      "B. $\\tau_{CSTR}>\\tau_{PFR}$",
+      "C. $\\tau_{CSTR}<\\tau_{PFR}$",
+      "D. 与转化率无关，不能比较"
+    ],
+    "answer": "B",
+    "hint": "PFR：$\\tau=-\\ln(1-x)/k$；CSTR：$\\tau=x/[k(1-x)]$。比较 $x$ 与 $-\\ln(1-x)$。",
+    "explanation": "对恒容一级反应，PFR 设计方程 $\\tau_{PFR}=\\int_0^x \\frac{\\mathrm{d}x}{k(1-x)}=\\frac{-\\ln(1-x)}{k}$；CSTR 在出口浓度（等于釜内浓度）下反应：$\\tau_{CSTR}=\\frac{x}{k(1-x)}$。对 $0<x<1$ 有 $-\\ln(1-x)>x$，故 $\\tau_{CSTR}>\\tau_{PFR}$。原因是 CSTR 一进料就混合到出口低浓度，全程在较低速率下反应；PFR 沿程浓度较高。零级反应二者相同。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/reactors#2",
+    "node": "chemistry/chemical-engineering-basics/reactors",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$N$ 个等体积全混流反应器串联，若单釜无因次方差为 1，则 $N$ 釜串联总的无因次方差 $\\sigma_\\theta^2$ 为：",
+    "options": [
+      "A. $1/N$",
+      "B. $N$",
+      "C. $1/N^2$",
+      "D. 0"
+    ],
+    "answer": "A",
+    "hint": "串联釜的停留时间分布方差可加；总平均停留时间为 $N\\tau$，故无因次方差被 $N$ 除。",
+    "explanation": "单釜 $\\sigma_t^2=\\tau^2$；$N$ 个等体积釜串联总平均停留时间 $\\bar t=N\\tau$，总方差为 $N\\tau^2$，故 $\\sigma_\\theta^2=\\sigma_t^2/\\bar t^2=N\\tau^2/(N\\tau)^2=1/N$。$N\\to\\infty$ 时 $\\sigma_\\theta^2\\to0$，流动趋近平推流（$E(t)$ 趋于 $\\delta$ 函数）；$N=1$ 时为全混流，$\\sigma_\\theta^2=1$。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/reactors#3",
+    "node": "chemistry/chemical-engineering-basics/reactors",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一级反应 $k=0.10\\ \\mathrm{min^{-1}}$，要求转化率 $x=0.90$，在理想全混流反应器中操作，所需空间时间为多少分钟？",
+    "options": [],
+    "answer": "90 min",
+    "hint": "恒容 CSTR：$\\tau=\\dfrac{C_{A0}x}{(-r_A)}=\\dfrac{x}{k(1-x)}$；注意速率取出口（釜内）浓度。",
+    "explanation": "CSTR 稳态物料衡算 $\\tau=\\dfrac{x}{k(1-x)}\\cdot\\dfrac{1}{k}$ 的完整形式为 $\\tau=\\dfrac{C_{A0}x}{k C_{A0}(1-x)}=\\dfrac{x}{k(1-x)}$。代入 $x=0.90$、$k=0.10\\ \\mathrm{min^{-1}}$：$\\tau=\\dfrac{0.90}{0.10\\times0.10}=90\\ \\mathrm{min}$。若改在 PFR 中完成，$\\tau=-\\ln(0.10)/0.10\\approx23.0\\ \\mathrm{min}$，远小于 CSTR。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/reactors#4",
+    "node": "chemistry/chemical-engineering-basics/reactors",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "片状多孔催化剂内进行一级等温反应，Thiele 模数 $\\phi=2.0$，内扩散有效因子 $\\eta=(\\tanh\\phi)/\\phi$，求 $\\eta$（保留两位有效数字）。",
+    "options": [],
+    "answer": "0.48",
+    "hint": "先算 $\\tanh 2.0$（约为 0.964），再除以 2.0。",
+    "explanation": "$\\eta=\\dfrac{\\tanh\\phi}{\\phi}=\\dfrac{\\tanh 2.0}{2.0}\\approx\\dfrac{0.9640}{2.0}\\approx0.482$，保留两位有效数字为 0.48。物理意义：颗粒内的实际反应速率只有无内扩散阻力时的约 48%，约一半的催化剂内表面因扩散慢而未被有效利用；$\\phi$ 越大，$\\eta\\approx1/\\phi$ 越小，表观活化能趋于真实值的一半。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/reactors#5",
+    "node": "chemistry/chemical-engineering-basics/reactors",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "放热反应的 CSTR 为什么可能出现多重稳态？工程上如何避免飞温？",
+    "options": [],
+    "answer": "放热速率随温度近似指数增加，移热速率随温度近似线性增加，二者曲线可交于三个稳态；应保证足够的移热能力与稳定的冷却介质条件，控制进料温度与组成、设置温度联锁和紧急泄放，避免进入高温不稳定分支。",
+    "hint": "把物料衡算与能量衡算联立，在 $T$–$x$ 平面上画出放热速率曲线与移热直线；注意高温支的稳定性。",
+    "explanation": "CSTR 稳态需同时满足物料衡算与能量衡算：$v_0\\rho c_p(T-T_0)=(-\\Delta H_r)(-r_A)V_R-UA(T-T_c)$。放热项 $(-r_A)$ 通过 $k(T)=Ae^{-E_a/RT}$ 指数增长，移热项随 $T$ 近似线性增长，因此在某些参数下两条曲线可相交三次（低转化低温、不稳定中温、高转化高温三个稳态）。操作参数（进料温度、冷却温度、停留时间）小扰动可能使系统从低温支跳到高温支，造成飞温。工程上通过足够大的传热面积与冷却能力、温度/浓度联锁、紧急冷却与泄放、以及合理控制启动过程来保证安全。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/separation#1",
+    "node": "chemistry/chemical-engineering-basics/separation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$1\\ \\mathrm{mol}$ 等摩尔二元理想混合物在 $298\\ \\mathrm{K}$ 等温可逆分离为两种纯组分，所需最小功最接近（取 $R=8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$）：",
+    "options": [
+      "A. 0",
+      "B. 1.7 kJ",
+      "C. 17 kJ",
+      "D. 171 kJ"
+    ],
+    "answer": "B",
+    "hint": "$W_{\\min}=-nRT\\sum_i x_i\\ln x_i$，等摩尔二元时 $\\sum x_i\\ln x_i=-\\ln2$。",
+    "explanation": "$W_{\\min}=-nRT(x_1\\ln x_1+x_2\\ln x_2)=nRT\\ln2=1\\times8.314\\times298\\times0.693\\approx1.72\\times10^3\\ \\mathrm{J}\\approx1.7\\ \\mathrm{kJ}$。这是理想混合物分离为纯组分的热力学下限，实际精馏因有限传质推动力与温度差传热的不可逆性，能耗远高于此值。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/separation#2",
+    "node": "chemistry/chemical-engineering-basics/separation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于恒沸物，下列说法正确的是：",
+    "options": [
+      "A. 恒沸物是纯净化合物，性质与纯物质相同",
+      "B. 恒沸物气液两相组成相同，普通精馏无法继续分离",
+      "C. 恒沸物只能通过增加理论板数分离",
+      "D. 恒沸物的组成不随压力变化"
+    ],
+    "answer": "B",
+    "hint": "恒沸点处 $\\alpha=1$，但恒沸物组成随压力改变，且其行为随温度、压力而变。",
+    "explanation": "恒沸物是气液平衡时两相组成相同的混合物（$\\alpha=1$），在恒沸点继续精馏，塔板上气液组成不再变化，增加理论板数也无济于事，除非改变压力（不同压力下恒沸组成不同）、加入夹带剂（共沸精馏）或萃取剂（萃取精馏）、或改用膜/吸附等，故 B 对，A、C 错。恒沸物组成随压力变化（如乙醇–水恒沸组成随压力改变），故 D 错。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/separation#3",
+    "node": "chemistry/chemical-engineering-basics/separation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用反渗透进行海水淡化时，外加压力必须：",
+    "options": [
+      "A. 小于渗透压，靠浓度差自动透水",
+      "B. 大于渗透压差，使水由浓溶液侧向纯水侧迁移",
+      "C. 等于渗透压，此时通量为零",
+      "D. 与渗透压无关，只要有膜即可"
+    ],
+    "answer": "B",
+    "hint": "渗透是溶剂从稀侧向浓侧自发迁移；要使水反向从浓侧透过膜，必须施加大于渗透压差的外压。",
+    "explanation": "稀溶液的渗透压 $\\pi=cRT$（van't Hoff 公式）。自然渗透时水由稀侧（纯水）向浓侧（海水）迁移；反渗透要求水从海水侧向纯水侧迁移，必须施加 $\\Delta p>\\Delta\\pi$ 的压力，选 B。压力等于渗透压时净通量为零（C 描述的是平衡点而非操作条件）；所需压力随盐浓度与温度升高而增大，同时还要克服膜的流动阻力。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/separation#4",
+    "node": "chemistry/chemical-engineering-basics/separation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某二元理想物系的相对挥发度 $\\alpha=2.0$，某层塔板上升蒸气与液相平衡时液相的易挥发组分摩尔分数为 $x=0.40$。求与之平衡的气相组成 $y$（保留两位小数）。",
+    "options": [],
+    "answer": "0.57",
+    "hint": "由 $\\alpha=\\dfrac{y/(1-y)}{x/(1-x)}$ 解出 $y=\\dfrac{\\alpha x}{1+(\\alpha-1)x}$。",
+    "explanation": "由 $\\alpha=\\dfrac{y_A/x_A}{y_B/x_B}=\\dfrac{y/(1-y)}{x/(1-x)}$ 解得 $y=\\dfrac{\\alpha x}{1+(\\alpha-1)x}=\\dfrac{2.0\\times0.40}{1+1.0\\times0.40}=\\dfrac{0.80}{1.40}\\approx0.571$，保留两位小数为 0.57。$y>x$，说明易挥发组分在气相中富集；$\\alpha$ 越大于 1，同样 $x$ 下 $y$ 越大、单级富集越强，所需理论板越少。"
+  },
+  {
+    "id": "chemistry/chemical-engineering-basics/separation#5",
+    "node": "chemistry/chemical-engineering-basics/separation",
+    "difficulty": 3,
+    "type": "short",
+    "question": "选择萃取剂时应考虑哪些主要因素？请至少列出四点。",
+    "options": [],
+    "answer": "分配系数大、选择性高、与原溶剂互溶度小、两相密度差与界面张力合适、易回收（沸点/挥发性合适）、毒性小、腐蚀性小、稳定且价廉。",
+    "hint": "从热力学（分配系数、选择性、互溶度）、流体力学（密度差、界面张力）、过程经济与安全（回收、毒性、价格）分层次思考。",
+    "explanation": "萃取剂首先要有大的分配系数 $K=c_{\\text{有机}}/c_{\\text{水}}$ 和高的选择性（对目标物与杂质的分离系数大），才能使有限溶剂完成分离；其次与原溶剂互溶度要小，保证两相分层；还需两相密度差足够大、界面张力适中以便分相与传质；沸点与挥发性要便于蒸馏回收、不损失；此外应低毒、低腐蚀、稳定、价廉易得。实际选择常需在这些因素间妥协，并通过小试验证。"
+  }
+]

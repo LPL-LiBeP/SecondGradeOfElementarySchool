@@ -1,0 +1,257 @@
+[
+  {
+    "id": "math/dynamical-systems/flows-maps#1",
+    "node": "math/dynamical-systems/flows-maps",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于连续自治系统 $\\dot x=f(x)$ 的流 $\\varphi_t$，下列说法正确的是：",
+    "options": [
+      "A. 对任意 $C^1$ 向量场 $f$，流 $\\varphi_t$ 对所有 $t\\in\\mathbb R$ 都有定义",
+      "B. 群性质 $\\varphi_{t+s}=\\varphi_t\\circ\\varphi_s$、$\\varphi_0=\\mathrm{id}$ 本质上来自解的唯一性",
+      "C. 对每个固定 $t$，$\\varphi_t$ 一般只是连续映射，不一定可微",
+      "D. 非自治系统 $\\dot x=f(x,t)$ 的时间-$h$ 映射自动组成单参数群"
+    ],
+    "answer": "B",
+    "hint": "回顾解的存在唯一性、解对初值与参数的连续依赖性，以及非自治系统的“过程”性质。",
+    "explanation": "B 正确：由解的唯一性，先演化 $t$ 再演化 $s$ 与直接演化 $t+s$ 经过同一点，故 $\\varphi_{t+s}=\\varphi_t\\circ\\varphi_s$；$\\varphi_0=\\mathrm{id}$ 由初值条件得到。A 错：$C^1$ 只保证局部存在，例如 $\\dot x=x^2$ 的解 $x(t)=x_0/(1-x_0t)$ 会在有限时间爆破，流不能对所有 $t\\in\\mathbb R$ 定义；全局流需要额外条件（如 $f$ 全局 Lipschitz 或线性增长）。C 错：$f\\in C^r$ 时流对 $(t,x)$ 也是 $C^r$ 的。D 错：非自治系统只能得到两参数过程 $\\varphi_{t,s}$ 满足 $\\varphi_{t,s}=\\varphi_{t,u}\\circ\\varphi_{u,s}$，一般没有单参数群结构。"
+  },
+  {
+    "id": "math/dynamical-systems/flows-maps#2",
+    "node": "math/dynamical-systems/flows-maps",
+    "difficulty": 3,
+    "type": "short",
+    "question": "说明 Poincaré 回归映射的不动点与周期轨道的关系，并说明其导数与 Floquet 乘子的联系。",
+    "options": [],
+    "answer": "在横截面 $\\Sigma$ 上取局部回归映射 $P$：$P(p)=p$ 当且仅当经过 $p$ 的轨道是周期轨道（局部意义下）；$DP(p)$ 的特征值是非平凡 Floquet 乘子，$1$ 是相应于流方向的平凡乘子。",
+    "hint": "把 $n$ 维连续流沿横截方向“切一刀”，降到 $n-1$ 维映射；周期轨道对应映射的不动点。",
+    "explanation": "取一条周期轨道 $\\gamma$，在点 $p\\in\\gamma$ 取横截面 $\\Sigma$（$\\dim\\Sigma=n-1$，$f(p)$ 不在 $\\Sigma$ 的切空间内）。对小邻域 $U\\subset\\Sigma$ 定义首次回归映射 $P(q)=\\varphi_{\\tau(q)}(q)$，其中 $\\tau(q)$ 是首次回到 $\\Sigma$ 的时间。则 $P(p)=p$，反之若 $q$ 是 $P$ 的不动点，则 $\\tau(q)>0$ 且 $\\varphi_{\\tau(q)}(q)=q$，故过 $q$ 的轨道是周期轨道。周期轨道附近的长期行为由 $P$ 在 $p$ 处的线性化 $DP(p)$ 决定，而 $\\tau(q)$ 随 $q$ 变化不影响不动点与稳定性结论（与横截面内方向的微分只差一个非零因子）。对变分方程 $\\dot Y=Df(\\varphi_t(p))Y$ 的基本解矩阵 $\\Phi(t)$，有 $\\Phi(T)$ 的特征值为 Floquet 乘子；其中 $1$ 对应切向量 $f(p)$。其余 $n-1$ 个乘子正是 $DP(p)$ 的特征值。因此双曲周期轨道等价于无非平凡乘子在单位圆上；$|\\mu|<1$ 的模对应吸引的横截方向。"
+  },
+  {
+    "id": "math/dynamical-systems/flows-maps#3",
+    "node": "math/dynamical-systems/flows-maps",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "用显式 Euler 法 $x_{k+1}=x_k+h f(x_k)$ 求解 $\\dot x=-\\lambda x$（$\\lambda>0$，步长 $h>0$）。数值解对所有初值都收敛到 $0$ 的条件是：",
+    "options": [
+      "A. 任意 $h>0$",
+      "B. $0<h<1/\\lambda$",
+      "C. $0<h<2/\\lambda$",
+      "D. 条件取决于初值 $x_0$ 的符号"
+    ],
+    "answer": "C",
+    "hint": "迭代是 $x_{k+1}=(1-h\\lambda)x_k$，这是公比为 $G=1-h\\lambda$ 的等比数列。",
+    "explanation": "对线性方程，一步映射是 $x_{k+1}=(1-h\\lambda)x_k$，故 $x_k=(1-h\\lambda)^k x_0$。对任意初值收敛到 $0$ 要求放大因子满足 $|1-h\\lambda|<1$，即 $-1<1-h\\lambda<1$，解得 $0<h<2/\\lambda$。若只要求“不增长”（$|x_k|\\le|x_0|$），端点 $h=2/\\lambda$ 也满足 $|1-h\\lambda|=1$，但此时数值解等幅振荡，并不收敛。B 只保证 $1-h\\lambda>0$（单调不振荡），不是收敛的全部范围；事实上 $1/\\lambda<h<2/\\lambda$ 时 $1-h\\lambda\\in(-1,0)$，数值解符号交替但模长衰减。注意显式 Euler 的条件稳定区间有限，不能任意取大步长。"
+  },
+  {
+    "id": "math/dynamical-systems/flows-maps#4",
+    "node": "math/dynamical-systems/flows-maps",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设极坐标下的系统为 $\\dot r=r(1-r^2)$，$\\dot\\theta=1$，初值 $r(0)=r_0>0$。求其 $\\omega$-极限集，并描述相图。",
+    "options": [],
+    "answer": "$\\omega$-极限集为单位圆 $r=1$；此外 $(0,0)$ 是不稳定平衡点，每条 $r_0>0$ 的轨道正向趋于单位圆周上的周期轨道。",
+    "hint": "先处理径向方程（可分离变量或考察 $r^2$ 的导数），再注意 $\\theta$ 以常角速度增长。",
+    "explanation": "径向方程 $\\dot r=r(1-r^2)$ 的平衡点为 $r=0$（即原点）与 $r=1$。$0<r<1$ 时 $\\dot r>0$；$r>1$ 时 $\\dot r<0$；故 $r(t)$ 从正初值单调趋于 $1$。具体地，令 $u=r^2$，$\\dot u=2u(1-u)$，解得 $u(t)=1/(1+(1/u_0-1)e^{-2t})\\to1$，从而 $r(t)\\to1$。角度 $\\theta(t)=\\theta_0+t\\to\\infty$，轨道绕单位圆无限旋转（逆时针）。因此 $\\omega$-极限集是圆周 $r=1$，它是不变集且是一条周期轨道（周期 $2\\pi$）。$(0,0)$ 线性化为 $\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$，特征值 $1>0$，故不稳定。"
+  },
+  {
+    "id": "math/dynamical-systems/flows-maps#5",
+    "node": "math/dynamical-systems/flows-maps",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $f$ 在 $\\mathbb R^n$ 上 $C^1$，$\\dot x=f(x)$ 的轨道 $\\varphi_t(x)$ 正向有界。证明其 $\\omega$-极限集非空、紧、不变。",
+    "options": [],
+    "answer": "利用 $\\omega(x)=\\bigcap_{s\\ge0}\\overline{\\{\\varphi_t(x):t\\ge s\\}}$ 的嵌套紧集刻画；极限点可由有界轨道的收敛子列得到，再用流的连续性证明不变性。",
+    "hint": "取 $t_k\\to\\infty$，由有界性取子列 $\\varphi_{t_k}(x)\\to y$；对不变性，考察 $\\varphi_s(y)$ 与 $\\varphi_{t_k+s}(x)$。",
+    "explanation": "令 $\\omega(x)=\\{y:\\exists\\, t_k\\to\\infty,\\ \\varphi_{t_k}(x)\\to y\\}$。轨道正向有界，故对任意 $t_k\\to\\infty$，有界序列 $\\varphi_{t_k}(x)$ 有收敛子列（Bolzano–Weierstrass），其极限属于 $\\omega(x)$，故非空。它是有界集的闭子集，故有界且闭、紧。以下证不变性：若 $y\\in\\omega(x)$，$t_k\\to\\infty$，$\\varphi_{t_k}(x)\\to y$，则由 $f\\in C^1$ 的流对初值的连续依赖（在有限时间上）对任意 $s\\in\\mathbb R$ 有 $\\varphi_s(\\varphi_{t_k}(x))\\to\\varphi_s(y)$。左端为 $\\varphi_{t_k+s}(x)$，而 $t_k+s\\to\\infty$，故 $\\varphi_s(y)\\in\\omega(x)$。因此 $\\varphi_s(\\omega(x))\\subset\\omega(x)$ 对所有 $s$；同理对 $s<0$ 也成立，故 $\\varphi_s(\\omega(x))=\\omega(x)$，即 $\\omega(x)$ 是不变集。另一种等价写法是 $\\omega(x)=\\bigcap_{s\\ge0}\\overline{\\{\\varphi_t(x):t\\ge s\\}}$，它是对紧集的嵌套交，自动非空紧。"
+  },
+  {
+    "id": "math/dynamical-systems/linear-systems#1",
+    "node": "math/dynamical-systems/linear-systems",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对线性系统 $\\dot x=Ax$，原点 Lyapunov 稳定的充要条件是：",
+    "options": [
+      "A. $A$ 的所有特征值都是负实数",
+      "B. $A$ 的所有特征值满足 $\\operatorname{Re}\\lambda<0$",
+      "C. $A$ 的所有特征值满足 $\\operatorname{Re}\\lambda\\le0$，且实部为零的特征值都是半单的",
+      "D. $A$ 的所有特征值都是纯虚数"
+    ],
+    "answer": "C",
+    "hint": "想想 Jordan 块 $J=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$：它的特征值全为零，但解 $e^{Jt}=I+tN$ 会增长。",
+    "explanation": "C 是 Lyapunov 稳定的正确充要条件。若 $\\operatorname{Re}\\lambda<0$，解指数衰减，是渐近稳定（B 是充分但不必要，如 $A=0$ 时原点稳定）；若某特征值实部为正，解沿对应广义特征向量指数增长，不稳定；若实部为零的特征值有非平凡 Jordan 块（非半单），解中出现 $t^k$ 因子（如 $A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$ 的解含 $t$），从而无界，不稳定。实部为零的特征值半单（对应的最小多项式中因子 $x$ 只出现一次）时，解有界，故稳定；若还有负实部特征值则其余方向衰减，为渐近稳定，否则只是稳定（如 $A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$ 的解在单位圆上旋转）。A、D 都太特殊，不是必要条件。"
+  },
+  {
+    "id": "math/dynamical-systems/linear-systems#2",
+    "node": "math/dynamical-systems/linear-systems",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $A=\\begin{pmatrix}-1&2\\\\-2&-1\\end{pmatrix}$，则系统 $\\dot x=Ax$ 的原点是：",
+    "options": [
+      "A. 稳定结点",
+      "B. 稳定焦点",
+      "C. 稳定中心",
+      "D. 不稳定焦点"
+    ],
+    "answer": "B",
+    "hint": "先算 $\\operatorname{tr}A$ 与 $\\det A$，再用 $\\lambda^2-(\\operatorname{tr}A)\\lambda+\\det A=0$。",
+    "explanation": "$\\operatorname{tr}A=-2$，$\\det A=(-1)(-1)-2(-2)=1+4=5$，特征方程 $\\lambda^2+2\\lambda+5=0$，得 $\\lambda=-1\\pm2i$。实部为 $-1<0$，虚部非零，故是稳定焦点（耗散旋转的螺线汇）。若 $\\det A>(\\operatorname{tr}A)^2/4$ 则为焦点，此处 $5>1$；实部为负决定吸引性。"
+  },
+  {
+    "id": "math/dynamical-systems/linear-systems#3",
+    "node": "math/dynamical-systems/linear-systems",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $A=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$，$x(0)=\\begin{pmatrix}0\\\\1\\end{pmatrix}$。求 $e^{At}$ 并解初值问题。",
+    "options": [],
+    "answer": "$e^{At}=e^t\\begin{pmatrix}1&t\\\\0&1\\end{pmatrix}$，$x(t)=\\begin{pmatrix}t e^t\\\\ e^t\\end{pmatrix}$。",
+    "hint": "写成 $A=I+N$，其中 $N=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}$，$N^2=0$；$e^{At}=e^t(I+Nt)$。",
+    "explanation": "$A=I+N$，$N^2=0$，且 $I$ 与 $N$ 交换，故 $e^{At}=e^t e^{Nt}=e^t(I+Nt)=\\begin{pmatrix}e^t&te^t\\\\0&e^t\\end{pmatrix}$。乘以初值 $(0,1)^{\\mathsf T}$ 得 $x(t)=(te^t,e^t)^{\\mathsf T}$。也可直接解：$x_2'=x_2,\\ x_2(0)=1\\Rightarrow x_2=e^t$；$x_1'=x_1+e^t,\\ x_1(0)=0$，积分因子 $e^{-t}$ 给出 $(x_1e^{-t})'=1$，故 $x_1=te^t$。解的 $te^t$ 因子来自非平凡 Jordan 块（特征值 $1$ 非半单），是指数增长与多项式增长叠加。"
+  },
+  {
+    "id": "math/dynamical-systems/linear-systems#4",
+    "node": "math/dynamical-systems/linear-systems",
+    "difficulty": 4,
+    "type": "short",
+    "question": "分析系统 $\\dot x=y-x(x^2+y^2)$，$\\dot y=-x-y(x^2+y^2)$ 的原点稳定性，并说明线性化能给出什么结论。",
+    "options": [],
+    "answer": "原点全局渐近稳定。极坐标下 $\\dot r=-r^3$，$\\dot\\theta=-1$，故 $r(t)=r_0/\\sqrt{1+2r_0^2t}\\to0$；线性化特征值为 $\\pm i$，不能判定原点稳定性。",
+    "hint": "令 $x=r\\cos\\theta$，$y=r\\sin\\theta$，求 $\\dot r$；线性化矩阵为 $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$。",
+    "explanation": "令 $x=r\\cos\\theta$，$y=r\\sin\\theta$，则 $x\\dot x+y\\dot y=r\\dot r$。计算 $x\\dot x+y\\dot y=x(y-xr^2)+y(-x-yr^2)=-(x^2+y^2)r^2=-r^4$，故 $r\\dot r=-r^4$，即 $\\dot r=-r^3$。另一方面 $\\dot\\theta=(x\\dot y-y\\dot x)/r^2=-(x^2+y^2)/r^2=-1$。线性化 $A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$ 的特征值为 $\\pm i$，实部为零，按线性化判据无法判定。但取 $V=r^2/2=(x^2+y^2)/2$，则 $\\dot V=r\\dot r=-r^4<0$（$r>0$），且 $V$ 径向无界，由 Lyapunov 直接方法得全局渐近稳定。解为 $r(t)=r_0/\\sqrt{1+2r_0^2t}$（$r(t)\\sim (2t)^{-1/2}$），角度 $\\theta(t)=\\theta_0-t$，轨道顺时针螺旋趋于原点，衰减是代数的而非指数的。"
+  },
+  {
+    "id": "math/dynamical-systems/linear-systems#5",
+    "node": "math/dynamical-systems/linear-systems",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $A$ 是 Hurwitz 矩阵（所有特征值实部为负）。令 $P=\\int_0^\\infty e^{A^{\\mathsf T}t}e^{At}\\,\\mathrm dt$。证明积分收敛、$P$ 对称正定，并验证 $A^{\\mathsf T}P+PA=-I$。",
+    "options": [],
+    "answer": "由 $\\operatorname{Re}\\lambda(A)<0$ 得 $\\|e^{At}\\|\\le Ce^{-\\gamma t}$，故积分收敛；$P$ 对称、$x^{\\mathsf T}Px=\\int_0^\\infty\\|e^{At}x\\|^2dt>0$（$x\\ne0$）；对积分号内求导并积分得 $A^{\\mathsf T}P+PA=[e^{A^{\\mathsf T}t}e^{At}]_0^\\infty=-I$。",
+    "hint": "利用 $e^{A^{\\mathsf T}t}e^{At}$ 是正定对称矩阵，以及 $\\frac{\\mathrm d}{\\mathrm dt}(e^{A^{\\mathsf T}t}e^{At})=A^{\\mathsf T}e^{A^{\\mathsf T}t}e^{At}+e^{A^{\\mathsf T}t}e^{At}A$。",
+    "explanation": "由 Jordan 标准形，若所有 $\\operatorname{Re}\\lambda<0$，存在 $C\\ge1$、$\\gamma>0$ 使 $\\|e^{At}\\|\\le Ce^{-\\gamma t}$，故 $\\|e^{A^{\\mathsf T}t}e^{At}\\|\\le C^2e^{-2\\gamma t}$，积分在 $[0,\\infty)$ 绝对收敛。对称性：$(e^{A^{\\mathsf T}t}e^{At})^{\\mathsf T}=e^{A^{\\mathsf T}t}e^{At}$。正定性：对 $x\\ne0$，$x^{\\mathsf T}Px=\\int_0^\\infty\\|e^{At}x\\|^2dt$；被积函数非负连续，且在 $t=0$ 处等于 $\\|x\\|^2>0$，故积分严格为正。Lyapunov 方程：由于 $A$ 与 $e^{At}$ 交换，$\\frac{\\mathrm d}{\\mathrm dt}(e^{A^{\\mathsf T}t}e^{At})=A^{\\mathsf T}e^{A^{\\mathsf T}t}e^{At}+e^{A^{\\mathsf T}t}e^{At}A$。在 $[0,T]$ 上积分并令 $T\\to\\infty$，左端为 $e^{A^{\\mathsf T}T}e^{AT}-I\\to-I$，故 $A^{\\mathsf T}P+PA=-I$。于是 $V(x)=x^{\\mathsf T}Px$ 满足 $\\dot V=-x^{\\mathsf T}(A^{\\mathsf T}P+PA)x=-\\|x\\|^2<0$，这也从 Lyapunov 角度证明了 Hurwitz 系统的全局指数稳定。"
+  },
+  {
+    "id": "math/dynamical-systems/nonlinear-stability#1",
+    "node": "math/dynamical-systems/nonlinear-stability",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "若系统 $\\dot x=f(x)$ 在原点线性化后的特征值为 $\\pm i\\omega$（$\\omega\\ne0$），则下列说法正确的是：",
+    "options": [
+      "A. 原点必是中心",
+      "B. 原点必是 Lyapunov 稳定但非渐近稳定的",
+      "C. 仅凭线性化不能判定原点稳定性；原点可能渐近稳定、稳定但不吸引，也可能不稳定",
+      "D. 原点必不稳定"
+    ],
+    "answer": "C",
+    "hint": "考虑 $\\dot x=-x^3$ 型非线性阻尼、$\\dot x=x^3$ 型反阻尼，以及只保留线性项的谐振子。",
+    "explanation": "特征值实部为零时线性化失效。例：$\\dot x=-x^3$ 在原点线性化为 $0$（相当于 $\\omega=0$ 的退化情形），但原点全局渐近稳定；二维的例子 $\\dot r=-r^3,\\ \\dot\\theta=1$ 线性化为 $\\pm i$，原点仍渐近稳定；$\\dot r=0,\\ \\dot\\theta=1$ 是中心，稳定但不吸引；$\\dot r=r^3,\\ \\dot\\theta=1$ 原点不稳定。故 C 正确。A、B、D 都是把线性化特征值直接当成非线性结论，属于典型错误。"
+  },
+  {
+    "id": "math/dynamical-systems/nonlinear-stability#2",
+    "node": "math/dynamical-systems/nonlinear-stability",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对 $\\dot x=-x^3$：取 $V=x^2/2$ 讨论原点的全局渐近稳定性；求出解并比较衰减速度与线性化结论。",
+    "options": [],
+    "answer": "$V=x^2/2$ 径向无界、正定，$\\dot V=-x^4<0$（$x\\ne0$），故原点全局渐近稳定；解为 $x(t)=x_0/\\sqrt{1+2x_0^2t}$，按代数速度衰减，而线性化为 $\\lambda=0$ 无法给出任何衰减结论。",
+    "hint": "$V$ 正定且径向无界，沿轨道的导数只含 $x$；解方程时令 $u=x^{-2}$ 或用分离变量。",
+    "explanation": "$V=x^2/2$ 满足 $V(0)=0$、$x\\ne0$ 时 $V>0$、$|x|\\to\\infty$ 时 $V\\to\\infty$。沿轨道 $\\dot V=x\\dot x=-x^4<0$ 对所有 $x\\ne0$ 成立，故由 Lyapunov 直接方法原点全局渐近稳定；但 $\\dot V=-4V^2$ 不与 $V$ 成正比，衰减不是指数速度，它是“渐近稳定但非指数稳定”的例子。解方程：分离变量 $\\mathrm dx/x^3=-\\mathrm dt$，积分 $-1/(2x^2)=-t+C$，代入 $x(0)=x_0$ 得 $x(t)^{-2}=x_0^{-2}+2t$，即 $x(t)=x_0/\\sqrt{1+2x_0^2t}$。它是 $O(t^{-1/2})$ 的代数衰减，比任何指数 $e^{-\\alpha t}$ 都慢。线性化在原点给出 $A=0$，特征值 $0$，无法判定；这正说明非线性项的符号与阶数决定稳定性，不能只看线性部分。"
+  },
+  {
+    "id": "math/dynamical-systems/nonlinear-stability#3",
+    "node": "math/dynamical-systems/nonlinear-stability",
+    "difficulty": 3,
+    "type": "short",
+    "question": "对阻尼摆方程 $\\ddot x+\\dot x+\\sin x=0$，取 $V=\\frac12\\dot x^2+1-\\cos x$。计算 $\\dot V$，并用 LaSalle 原理说明原点的局部渐近稳定性。",
+    "options": [],
+    "answer": "令 $y=\\dot x$，方程为 $\\dot x=y,\\ \\dot y=-y-\\sin x$。沿轨道 $\\dot V=y\\dot y+\\sin x\\cdot\\dot x=y(-y-\\sin x)+y\\sin x=-y^2\\le0$。在 $E=\\{V'=0\\}=\\{y=0\\}$ 中，轨道若始终停留需 $y\\equiv0$，代入方程得 $\\sin x=0$；在原点小邻域内只有 $(0,0)$，故最大不变集为 $\\{(0,0)\\}$，原点是局部渐近稳定的。",
+    "hint": "$E=\\{y=0\\}$ 不是不变集：在 $E$ 上还需满足运动方程才能决定最大不变集 $M$。",
+    "explanation": "取状态 $(x,y)=(x,\\dot x)$，则 $\\dot x=y$，$\\dot y=-y-\\sin x$。$V=\\frac12y^2+1-\\cos x$ 在原点邻域内正定（$1-\\cos x\\ge0$ 且仅 $x=0$ 时为 $0$，加上 $\\frac12y^2$）。$\\dot V=y(-y-\\sin x)+\\sin x\\cdot y=-y^2\\le0$，故原点 Lyapunov 稳定。由 LaSalle 不变性原理，轨道趋于 $E=\\{y=0\\}$ 中的最大不变集 $M$。若轨道始终在 $E$ 中，则 $y(t)\\equiv0$，从而 $\\dot y(t)\\equiv0$；运动方程给出 $0=\\dot y=-y-\\sin x=-\\sin x$，即 $x=k\\pi$。在原点充分小的邻域内只有 $k=0$，即 $(0,0)$。因此 $M=\\{(0,0)\\}$，原点是局部渐近稳定的。注意 $V$ 不是径向无界的（$1-\\cos x$ 有界），且系统还有 $(k\\pi,0)$ 等其他平衡点，所以这只能推出局部结论，不能推出全局渐近稳定。"
+  },
+  {
+    "id": "math/dynamical-systems/nonlinear-stability#4",
+    "node": "math/dynamical-systems/nonlinear-stability",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "证明系统 $\\dot x=y-x^3$，$\\dot y=-x-y^3$ 的原点是全局渐近稳定的，并说明线性化为什么失败。",
+    "options": [],
+    "answer": "取 $V=\\frac12(x^2+y^2)$，则 $\\dot V=x(y-x^3)+y(-x-y^3)=-x^4-y^4<0$ 对 $(x,y)\\ne(0,0)$；$V$ 正定、径向无界，故原点全局渐近稳定。线性化矩阵为 $\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，特征值 $\\pm i$，无法判定。",
+    "hint": "先尝试二次型 $V=\\frac12(x^2+y^2)$；交叉项 $xy$ 会相消。",
+    "explanation": "$V=\\frac12(x^2+y^2)$ 正定、径向无界。沿轨道\n$\\dot V=x\\dot x+y\\dot y=x(y-x^3)+y(-x-y^3)=xy-x^4-xy-y^4=-x^4-y^4$。\n只有当 $x=y=0$ 时 $\\dot V=0$，否则严格为负。由 Lyapunov 直接方法，原点全局渐近稳定。事实上它趋于零但慢于任何指数衰减：$\\dot V=-x^4-y^4\\le-\\frac12(x^2+y^2)^2=-2V^2$，与 $\\dot V\\le-2V^2$ 比较得 $V(t)\\le V(0)/(1+2V(0)t)$，即 $\\|x(t)\\|^2$ 至少按 $1/t$ 衰减。线性化在原点给出 $A=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}$，特征值 $\\pm i$；这是非双曲情形，线性化系统只有中心，但非线性三次阻尼项使能量耗散，因此必须用 Lyapunov 方法。"
+  },
+  {
+    "id": "math/dynamical-systems/nonlinear-stability#5",
+    "node": "math/dynamical-systems/nonlinear-stability",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $D\\subset\\mathbb R^2$ 为开集，$f\\in C^1(D)$，$K\\subset D$ 为紧的正不变集且 $K$ 中不含平衡点。利用 Poincaré–Bendixson 定理证明：$K$ 中每条轨道当 $t\\to\\infty$ 时趋于一条周期轨道。",
+    "options": [],
+    "answer": "取 $x\\in K$。轨道正向有界（在紧集 $K$ 中），故 $\\omega(x)$ 非空、紧、不变且含于 $K$，从而不含平衡点。由 Poincaré–Bendixson 定理，$\\omega(x)$ 是一条周期轨道；再由 $\\omega$-极限集的定义，$\\operatorname{dist}(\\varphi_t(x),\\omega(x))\\to0$。",
+    "hint": "先用有界轨道的 $\\omega$-极限集性质，再核对 Poincaré–Bendixson 定理的条件：平面、$C^1$、有界轨道、$\\omega$-极限集无平衡点。",
+    "explanation": "任取 $x\\in K$，轨道 $\\gamma^+(x)\\subset K$（正向不变），$K$ 紧故轨道正向有界，从而 $\\omega(x)$ 非空、紧、不变且 $\\omega(x)\\subset K$（因为 $K$ 闭）。已知 $K$ 不含平衡点，故 $\\omega(x)$ 不含平衡点。Poincaré–Bendixson 定理断言：平面 $C^1$ 向量场中，其 $\\omega$-极限集若非空、紧且不含平衡点，则它是一条周期轨道。因此 $\\omega(x)$ 是周期轨道。由定义，对任何 $\\varepsilon>0$ 存在 $T$，使 $t\\ge T$ 时 $\\varphi_t(x)$ 属于 $\\omega(x)$ 的 $\\varepsilon$-邻域，即 $\\operatorname{dist}(\\varphi_t(x),\\omega(x))\\to0$；也就是说轨道趋于这条周期轨道。若进一步 $K$ 只含有限条周期轨道且都是孤立的，则可说每条轨道趋于其中某一条；但结论并不要求 $K$ 中只有一条周期轨道。"
+  },
+  {
+    "id": "math/dynamical-systems/chaos-bifurcation#1",
+    "node": "math/dynamical-systems/chaos-bifurcation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列关于分岔的说法正确的是：",
+    "options": [
+      "A. 分岔只可能发生在离散系统中",
+      "B. 分岔是参数变化导致系统相图发生定性改变、结构稳定性被破坏的现象",
+      "C. 分岔只表现为平衡点个数的改变",
+      "D. 一旦发生分岔，系统必然进入混沌"
+    ],
+    "answer": "B",
+    "hint": "分岔的本质是双曲性丧失；连续系统与离散系统都有分岔，分岔不一定通向混沌。",
+    "explanation": "B 正确，这是分岔的结构稳定性定义。A 错：连续系统有鞍结、跨临界、叉式、Hopf 等分岔；离散映射有倍周期、Neimark–Sacker 等。C 错：分岔还可改变平衡点或周期轨道的稳定性、产生周期轨道或不变环面，例如叉式分岔中平衡点数目改变，Hopf 分岔中平衡点仍存在（稳定性可能改变）但产生极限环。D 错：分岔后系统可能只是交换两个平衡点的稳定性、变成稳定极限环或倍周期轨道，混沌需要额外的机制与参数区间。"
+  },
+  {
+    "id": "math/dynamical-systems/chaos-bifurcation#2",
+    "node": "math/dynamical-systems/chaos-bifurcation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "对 $\\dot x=\\mu-x^2$，求平衡点并讨论其随 $\\mu$ 的稳定性，判断 $\\mu=0$ 处的分岔类型。",
+    "options": [],
+    "answer": "$\\mu<0$ 时无平衡点；$\\mu=0$ 时 $x=0$（非双曲、半稳定）；$\\mu>0$ 时 $x=\\pm\\sqrt\\mu$，其中 $+\\sqrt\\mu$ 稳定、$-\\sqrt\\mu$ 不稳定。$\\mu=0$ 处为鞍结分岔。",
+    "hint": "令 $f(x)=\\mu-x^2=0$，$f'(x)=-2x$。",
+    "explanation": "平衡点满足 $x^2=\\mu$。$\\mu<0$ 时实数域中无平衡点；$\\mu=0$ 时 $x=0$，此时 $f'(0)=0$ 非双曲，且 $f(x)=-x^2\\le0$：当 $x>0$ 时 $\\dot x<0$，轨道向 $0$ 运动；当 $x<0$ 时 $\\dot x<0$，轨道继续向左远离原点。因此原点从右侧吸引、从左侧排斥，是半稳定平衡点。$\\mu>0$ 时 $f'(+\\sqrt\\mu)=-2\\sqrt\\mu<0$，稳定；$f'(-\\sqrt\\mu)=2\\sqrt\\mu>0$，不稳定。标准形 $\\dot x=\\mu-x^2$ 的鞍结分岔：$\\mu$ 由负变正时，一对平衡点在 $\\mu=0$ 处产生，一支稳定一支不稳定；$\\mu$ 由正变负时湮灭。"
+  },
+  {
+    "id": "math/dynamical-systems/chaos-bifurcation#3",
+    "node": "math/dynamical-systems/chaos-bifurcation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对逻辑斯蒂映射 $F_r(x)=rx(1-x)$，求 $r>3$ 时的 2-周期点并给出其渐近稳定的参数区间。",
+    "options": [],
+    "answer": "2-周期点为 $x_\\pm=\\dfrac{r+1\\pm\\sqrt{(r-3)(r+1)}}{2r}$；其乘子为 $F'(x_+)F'(x_-)=-r^2+2r+4$，故稳定区间为 $3<r<1+\\sqrt6$。",
+    "hint": "解 $F^2(x)=x$，除去不动点；或用 $x_++x_-=(r+1)/r$、$x_+x_-=(r+1)/r^2$ 化简乘积 $(1-2x_+)(1-2x_-)$。",
+    "explanation": "$F^2(x)-x=0$ 可分解出不动点 $x=0$ 与 $x=1-1/r$，余下二次方程给出 2-周期点 $x_\\pm=[(r+1)\\pm\\sqrt{(r-3)(r+1)}]/(2r)$，它们实且不等当 $r>3$（$r=3$ 时重合成 $2/3$）。稳定性看 $F^2$ 在 $x_\\pm$ 的导数，由链式法则即乘积 $F'(x_+)F'(x_-)$，其中 $F'(x)=r(1-2x)$。由根与系数关系 $x_++x_-=(r+1)/r$、$x_+x_-=(r+1)/r^2$，得 $(1-2x_+)(1-2x_-)=1-2(x_++x_-)+4x_+x_-=1-2(r+1)/r+4(r+1)/r^2=(-r^2+2r+4)/r^2$，乘以 $r^2$ 得 $\\mu=-r^2+2r+4$。2-周期稳定要求 $|\\mu|<1$：$\\mu<1\\iff r^2-2r-3>0\\iff r>3$；$\\mu>-1\\iff r^2-2r-5<0\\iff r<1+\\sqrt6$。合起来 $3<r<1+\\sqrt6$。$r=3$ 处分岔（乘子为 $+1$），$r=1+\\sqrt6$ 处乘子为 $-1$，发生下一次倍周期分岔。"
+  },
+  {
+    "id": "math/dynamical-systems/chaos-bifurcation#4",
+    "node": "math/dynamical-systems/chaos-bifurcation",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于一维映射 $F$ 的 Lyapunov 指数，下列说法正确的是：",
+    "options": [
+      "A. 对每个有界映射的每条轨道，极限 $\\lambda(x)=\\lim_{n\\to\\infty}\\frac1n\\sum_{k=0}^{n-1}\\ln|F'(x_k)|$ 必然存在且与 $x$ 无关",
+      "B. 当极限存在时，$\\lambda(x)$ 度量轨道的平均指数分离率，$\\lambda>0$ 表示邻近轨道平均指数分离",
+      "C. $\\lambda>0$ 等价于该映射是 Devaney 意义下的混沌",
+      "D. $\\lambda<0$ 表示邻近轨道相互远离"
+    ],
+    "answer": "B",
+    "hint": "Lyapunov 指数是沿轨道的平均对数导数；有界、传递、周期点稠密等是另一类条件。",
+    "explanation": "B 正确。由链式法则 $(F^n)'(x)=\\prod_{k=0}^{n-1}F'(x_k)$，故 $\\lambda(x)$ 是平均对数放大率，$\\lambda>0$ 表示小扰动平均指数增长。A 错：极限未必存在（可考虑 $\\limsup$ 或对不变测度几乎处处定义），且即使存在也通常依赖初始点（不同周期轨道的指数可以不同）。C 错：$\\lambda>0$ 只说明敏感依赖，不推出拓扑传递与周期点稠密，必须与有界、回复等条件配合；D 错：$\\lambda<0$ 表示平均收缩。"
+  },
+  {
+    "id": "math/dynamical-systems/chaos-bifurcation#5",
+    "node": "math/dynamical-systems/chaos-bifurcation",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "令 $F_4(x)=4x(1-x)$，$h(\\theta)=\\sin^2(\\pi\\theta)$，$D(\\theta)=2\\theta\\pmod1$。证明 $F_4\\circ h=h\\circ D$，并据此说明 $F_4$ 有稠密的周期点。",
+    "options": [],
+    "answer": "由 $\\sin^2(2\\pi\\theta)=4\\sin^2(\\pi\\theta)\\cos^2(\\pi\\theta)$ 得 $F_4(h(\\theta))=4\\sin^2(\\pi\\theta)\\cos^2(\\pi\\theta)=\\sin^2(2\\pi\\theta)=h(D(\\theta))$。$D$ 的周期点 $\\theta=p/(2^n-1)$（或二进制循环序列）在圆周上稠密，经连续满射 $h$ 的像给出 $F_4$ 的稠密周期点。",
+    "hint": "二倍角公式；$D$ 在二进制下就是左移一位，循环小数的周期点稠密。",
+    "explanation": "直接计算：$F_4(h(\\theta))=4\\sin^2(\\pi\\theta)(1-\\sin^2(\\pi\\theta))=4\\sin^2(\\pi\\theta)\\cos^2(\\pi\\theta)=\\sin^2(2\\pi\\theta)=h(D(\\theta))$，故 $F_4\\circ h=h\\circ D$，即 $h$ 是半共轭（$h$ 连续满射；$h(\\theta)=h(1-\\theta)$，即把圆周上关于 $0$ 对称的两点 $\\theta$ 与 $-\\theta$ 映到同一点）。$D(\\theta)=2\\theta\\bmod1$ 的 $n$-周期点满足 $(2^n-1)\\theta\\in\\mathbb Z$，即 $\\theta=p/(2^n-1)$，这些点对每个 $n$ 在圆上稠密（也可以从二进制符号序列看出：周期点为循环序列，循环序列在符号空间稠密）。若 $D^n(\\theta)=\\theta$，则 $F_4^n(h(\\theta))=h(D^n(\\theta))=h(\\theta)$，所以 $h(\\theta)$ 是 $F_4$ 的周期点或不动点。由于 $h$ 连续满射，稠密集的像在 $[0,1]$ 中稠密，故 $F_4$ 有稠密的周期点。结合二进制符号动力学还可验证 $F_4$ 的敏感依赖与拓扑传递性，说明 $r=4$ 的逻辑斯蒂映射是混沌的。"
+  }
+]

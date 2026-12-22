@@ -1,0 +1,432 @@
+[
+  {
+    "id": "chemistry/advanced-organic-chemistry/orbital-effects#1",
+    "node": "chemistry/advanced-organic-chemistry/orbital-effects",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于超共轭给体—受体相互作用，下列判断正确的是哪一项？",
+    "options": [
+      "A. 给体与受体轨道能级差越大，稳定化越强",
+      "B. 轨道重叠越小、方向越不匹配，稳定化越强",
+      "C. 给体—受体能级差越小且轨道重叠越大，稳定化越显著",
+      "D. 超共轭只取决于给体原子的电负性，与受体空轨道无关"
+    ],
+    "answer": "C",
+    "hint": "从二阶微扰想：稳定化随受体—给体混合（耦合）增大而增大，随能级差增大而减小。",
+    "explanation": "给体—受体混合的稳定化随轨道重叠（耦合）增大而增大、随能级差增大而减小。σ 成键轨道或孤对可以向 σ*、π* 等空反键轨道给出部分电子密度；例如烷基碳正离子中 σ_C–H 向空 p 轨道的给电子。超共轭是轨道混合的微扰效应，不是整对电子完全转移，也不是键的断裂。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/orbital-effects#2",
+    "node": "chemistry/advanced-organic-chemistry/orbital-effects",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "2-甲氧基四氢吡喃在非极性溶剂中为何常以甲氧基处于轴向的构象占优？",
+    "options": [
+      "A. 轴向甲氧基与环上 1,3-二直立氢之间的空间排斥更小",
+      "B. 环内氧的孤对 n_O 与轴向 C–O 键的 σ* 反键轨道近似反式共平面，n_O→σ*_C–O 重叠好，稳定化超过轴向位阻代价",
+      "C. 甲氧基处于平伏键时 C–O 键更强，因此平伏更不稳定",
+      "D. 甲氧基只能与溶剂形成氢键，所以偏向轴向"
+    ],
+    "answer": "B",
+    "hint": "从环内氧孤对与 C–O 反键轨道的给体—受体作用看，再考虑偶极静电。",
+    "explanation": "轴向 C–O 键与环内氧的孤对近似反式共平面，n_O→σ*_C–O 作用强；平伏时这种重叠很小。轴向构象虽有 1,3-二直立排斥，但轨道稳定化以及部分偶极静电贡献可使其占优。极性溶剂能更好地溶剂化偶极、削弱静电贡献，因此轴向比例通常下降；这是几种贡献的竞争，而不是轨道效应失效。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/orbital-effects#3",
+    "node": "chemistry/advanced-organic-chemistry/orbital-effects",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "1,2-二氟乙烷的邻位交叉（gauche）构象反而比反式（anti）略稳定。请用 σ→σ* 给体—受体作用与静电作用解释这一“gauche 效应”，并说明为什么不能把这个结论普遍套到正丁烷上。",
+    "options": [],
+    "answer": "gauche 构象中 C–H 的 σ 轨道向邻位 C–F 的 σ* 反键轨道给电子（σ_C–H→σ*_C–F）更有效，加上 C–F 键偶极的静电贡献，稳定化超过空间排斥；正丁烷没有强极化的 C–F/σ* 受体，位阻占优，anti 更稳定，所以 gauche 效应不是普遍规律。",
+    "hint": "先指出给体是哪根 σ 键、受体是哪一个 σ*，再比较正丁烷中是否存在同样强的受体。",
+    "explanation": "在 1,2-二氟乙烷的 gauche 构象中，一根 C–H σ 键与邻位 C–F 的 σ* 轨道处于有利的邻位交叉、反式共平面关系，σ_C–H→σ*_C–F 给体—受体相互作用较强；C–F 键偶极的相关静电作用也可贡献。反式构象虽空间更宽敞，却失去了这种轨道稳定化。正丁烷的对应受体是能级较高、极化较弱的 C–H σ* 轨道，不能提供同等稳定化，所以 anti 仍占优。可见 gauche 效应依赖取代基电负性、偶极和受体轨道能级，不能推广为“邻位交叉总比反式稳定”。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/orbital-effects#4",
+    "node": "chemistry/advanced-organic-chemistry/orbital-effects",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 SN2 与 E2 的立体电子要求，下列哪一项正确？",
+    "options": [
+      "A. SN2 中亲核试剂沿 C–X 键正面进攻，以与 σ*_C–X 的成键瓣最大重叠",
+      "B. SN2 中亲核试剂须从 C–X 键背面进攻，进入 σ*_C–X 的背面瓣，过渡态导致被进攻碳构型翻转",
+      "C. E2 只要求 C–H 与 C–X 这两个键反式，并不要求共平面",
+      "D. E2 中 σ_C–H 与 σ*_C–X 在邻位交叉而非共平面时重叠最大"
+    ],
+    "answer": "B",
+    "hint": "σ*_C–X 是受体；亲核试剂和 β-H 都要从电子容易进入反键轨道的位置接近。",
+    "explanation": "SN2 是亲核试剂的 HOMO 向 σ*_C–X 给电子。σ* 反键轨道在 C–X 键的背面有较大的接受瓣，亲核试剂须从背面接近，形成近似五配位的过渡态，C–X 断裂且中心碳构型翻转（Walden 翻转）。E2 则是 σ_C–H 作为给体向 σ*_C–X 给电子，要求 C–H 与 C–X 反式共平面；在环己烷中即“反式双直立”。仅几何上反式但不共平面并不够，所以 C、D 错。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/orbital-effects#5",
+    "node": "chemistry/advanced-organic-chemistry/orbital-effects",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "以环己烷衍生物的 E2 消除为例，用 σ_C–H→σ*_C–X 的给体—受体作用解释：为什么 E2 要求 H 与离去基 X 反式共平面（在环己烷中为反式双直立），而离去基处于平伏键的构象不能直接走 E2？",
+    "options": [],
+    "answer": "E2 中 β-C–H 的 σ 键把电子对送入 α-C–X 的 σ* 反键轨道，需要 C–H 与 C–X 反式共平面才能最大重叠。椅式环己烷中只有相邻的一上一下两个直立键满足反式共平面，因此 H 与 X 必须处于反式双直立；若 X 在平伏键，与邻位 H 的二面角不接近 180°，σ→σ* 重叠很小，直接 E2 受阻，需先翻转构象或改走其他机理。",
+    "hint": "给体是 β-C–H 的 σ 键，受体是 C–X 的 σ*；反式共平面是几何条件，本质是轨道重叠。",
+    "explanation": "E2 是协同过程：β-C–H 的成键电子对进入 α-C–X 的反键轨道 σ*_C–X，同时 C–X 键断裂，C–H 与 C–X 两根键的电子重新组成 C=C π 键。反式共平面时，σ_C–H 与 σ*_C–X 的给体、受体瓣方向匹配，重叠最大，活化能较低。椅式环己烷中，相邻碳上的两个直立键一上一下、二面角约 180°，正是反式共平面；两个平伏键或一平伏一直立键的二面角不接近 180°。若 X 平伏，相邻的直立 H 与它不能形成反式共平面；若要消除，环必须翻转使 X 变为直立，同时 H 也变为直立。若翻转后的大基团直立代价太高（如 tert-Bu 被锁在平伏但翻转后变直立）或环刚性不允许，E2 就受阻，甚至改走 E1、重排或热消除。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/reactive-intermediates#1",
+    "node": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "溶液中的简单碳正离子中心通常采取哪种杂化与几何构型？",
+    "options": [
+      "A. sp^3，四面体",
+      "B. sp^2，平面三角形，三个 σ 键共平面，空 p 轨道垂直于平面",
+      "C. sp，直线形",
+      "D. sp^3，三角锥形"
+    ],
+    "answer": "B",
+    "hint": "三个 σ 键与一个空 p 轨道；把三个成键电子对尽量分开会得到平面三角形。",
+    "explanation": "碳正离子中心只有三个 σ 键，价层电子对数为 3，取 sp^2 杂化、平面三角形；剩余一个垂直于平面的空 p 轨道。正因为平面两侧都可能被亲核试剂进攻，自由碳正离子常导致外消旋化；但紧密离子对或手性环境可使产物部分保持构型，不能把“平面”直接等同于“必然完全外消旋”。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/reactive-intermediates#2",
+    "node": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "按本节点采用的近似 pKa 标尺，下列哪一种 C–H 的酸性最强？",
+    "options": [
+      "A. 甲烷的 C–H（pKa 约 50）",
+      "B. 末端炔烃的 C–H（pKa 约 25）",
+      "C. 丙酮的 α-C–H（pKa 约 19~20）",
+      "D. 1,3-二羰基化合物的 α-C–H（pKa 约 9~13）"
+    ],
+    "answer": "D",
+    "hint": "pKa 越小，共轭碱越稳定，去质子化越容易；比较共轭碱的电荷离域范围。",
+    "explanation": "1,3-二羰基化合物失去 α-H 后，负电荷可被两个羰基共振离域，共轭碱最稳定，pKa 约 9~13，故酸性最强。丙酮 α-H 约 19~20，末端炔约 25（sp 杂化碳的 s 成分高有帮助），甲烷约 50。pKa 是溶剂与条件依赖的近似值，比较时须用同一标尺，但“共轭碱越稳定，共轭酸越弱、pKa 越大”的判断方向不变。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/reactive-intermediates#3",
+    "node": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于苯炔（benzyne）中间体，下列哪项正确？",
+    "options": [
+      "A. 它是稳定的芳香三键化合物，键长与普通炔烃相同，可常压下分离",
+      "B. 其环内“炔键”有显著角张力，是短寿命高活性中间体，可由邻卤代芳烃在强碱/高温下消除生成，并可被亲核试剂或双烯捕获",
+      "C. 它只能通过亲电芳香取代生成，不发生消除—加成",
+      "D. 它由苯环上两个相邻碳各失去一个电子形成，是双自由基而非炔键中间体"
+    ],
+    "answer": "B",
+    "hint": "苯炔的“炔键”被迫弯在六元环内；生成后可被亲核试剂加成，是消除—加成机理的关键。",
+    "explanation": "苯炔在相邻两个 sp 碳之间保留一个形式上的三键，但骨架强制为六元环，角度无法达到炔烃的 180°，因此角张力大、寿命短。邻卤代芳烃在强碱/高温下经消除 HX 生成苯炔，随后亲核试剂加成形成取代产物，这解释了某些亲核芳香取代的“消除—加成”机理与位置选择性；双烯体也可捕获它。它不是可分离的稳定普通炔烃，也不是双自由基。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/reactive-intermediates#4",
+    "node": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+    "difficulty": 4,
+    "type": "short",
+    "question": "某手性仲卤代烷 RX 在质子性溶剂中与亲核试剂反应，生成部分外消旋的取代产物。请设计三条彼此独立的实验判据来区分 SN1 与 SN2，并写出各自的预期结果。",
+    "options": [],
+    "answer": "① 速率方程：改变 [Nu]，SN1 为 v=k[RX]（对 Nu 零级），SN2 为 v=k[RX][Nu]；② 立体化学：用对映体纯的 RX，SN1 经平面碳正离子给出外消旋化或部分保持，SN2 给出构型翻转；③ 取代基/重排或捕获证据：SN1 速率受溶剂极性、同离子盐与可重排能力影响并可能有重排，SN2 受亲核试剂浓度与位阻影响，还可用同位素标记、中间体捕获或自由基抑制剂排除替代机理。",
+    "hint": "从速率方程、立体化学、取代基/重排或同位素/捕获实验三方面回答；不要只凭部分外消旋就下结论。",
+    "explanation": "SN1 的决速步是卤代烃电离，亲核试剂不参与决速步，故对 [Nu] 零级；自由碳正离子平面两侧进攻概率相近，产物外消旋，但紧密离子对可使构型部分保持，所以“外消旋”不是 SN1 的必然判据。SN2 是双分子协同反应，对 RX 与 Nu 均一级，背面进攻导致构型翻转；位阻、亲核试剂浓度和溶剂效应也可辅助判断。再加上同位素标记追踪、中间体捕获、重排产物或自由基抑制剂实验，可以排除分步、自由基等替代机理。三条证据应来自独立观测，单一现象不能唯一确定机理。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/reactive-intermediates#5",
+    "node": "chemistry/advanced-organic-chemistry/reactive-intermediates",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "在自由基链式反应中，引发产生自由基的速率为 R_i，双分子终止为 2 R• → R–R，终止速率常数为 k_t，且自由基处于稳态。推导 [R•] 与 R_i 的关系，并说明为什么总增长速率对 R_i 常呈 1/2 级、而少量抑制剂就能显著延长诱导期。",
+    "options": [],
+    "answer": "稳态时 R_i = 2k_t[R•]^2，故 [R•] = sqrt(R_i/(2k_t))；链增长速率 v = k_p[R•][RH] ∝ sqrt(R_i)，对引发速率为 1/2 级。抑制剂快速捕获链载体，使 [R•] 降到极低，直至抑制剂耗尽才恢复链增长，因此少量即可产生明显诱导期。",
+    "hint": "令自由基生成速率等于终止消耗速率；注意一个终止事件消耗两个 R•；总增长速率正比于 [R•]。",
+    "explanation": "引发步骤以速率 R_i 生成自由基；终止步骤中两个自由基碰撞，消耗速率为 2k_t[R•]^2（因子 2 来自一次终止消耗两个 R•）。稳态时生成 = 消耗：R_i = 2k_t[R•]^2，所以 [R•] = sqrt(R_i/(2k_t))。增长步速率 v = k_p[R•][RH]，于是 v ∝ sqrt(R_i)，这解释了对引发剂常呈半级。抑制剂的自由基捕获速率远快于增长步，会不断移除链载体；只要抑制剂存在，体系就处于诱导期，直至抑制剂耗尽才恢复。因此少量抑制剂即可显著延缓反应启动，这也说明链式反应对微量杂质敏感。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/pericyclic-mo#1",
+    "node": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "1,3-丁二烯（4π 电子）在热条件下电环化闭环为环丁烯，按照轨道对称性规则应走下列哪种方式？",
+    "options": [
+      "A. 顺旋（conrotatory）",
+      "B. 对旋（disrotatory）",
+      "C. 两个末端必须异面成键",
+      "D. 热条件下对称性禁阻，不能发生"
+    ],
+    "answer": "A",
+    "hint": "4n 个 π 电子热反应顺旋、光反应对旋；也可以用丁二烯 HOMO 两端相位判断。",
+    "explanation": "丁二烯 4π 体系的热反应 HOMO 为 ψ2，两端 p 轨道相位相反；顺旋使两端的同相瓣转到同侧并匹配成键，故热允许顺旋。光照时电子占据变为 ψ3，两端相位相同，需对旋。环丁烯热开环也走顺旋，这是微观可逆性的体现。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/pericyclic-mo#2",
+    "node": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "1,3,5-己三烯（6π 电子）在光化学条件下电环化闭环，按照 Woodward–Hoffmann 规则应走哪种旋向？",
+    "options": [
+      "A. 顺旋（conrotatory）",
+      "B. 对旋（disrotatory）",
+      "C. 不需要旋转，直接成键",
+      "D. 光化学条件下禁阻"
+    ],
+    "answer": "A",
+    "hint": "4n+2 体系热反应对旋、光化学反应顺旋；光照改变的是前线轨道占据，不只是加快反应。",
+    "explanation": "4n+2（这里 6π）体系的热电环化为对旋，光化学电环化为顺旋。光激发把一个电子从 HOMO 提升到 LUMO，使决定旋向的前线轨道相位关系反转，因此选择规则反转。注意光照不是“给反应加热”或简单加速，而是改变电子占据与轨道对称性，从而改变允许的立体化学路径。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/pericyclic-mo#3",
+    "node": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Diels–Alder 反应，下列哪项正确？",
+    "options": [
+      "A. endo 产物总是比 exo 产物更稳定",
+      "B. [4+2] 是 6π 热允许过程，通常同面—同面；亲双烯体的 cis/trans 关系会保留在产物相对构型中",
+      "C. [4+2] 的环状过渡态为 4π 反芳香体系，所以需光触发",
+      "D. 乙烯的 [2+2] 二聚在热条件下按同面—同面协同路径容易发生"
+    ],
+    "answer": "B",
+    "hint": "先数参与 π 电子；endo/exo 的稳定性与动力学优势要分开判断。",
+    "explanation": "[4+2] 共 6 个 π 电子，热允许、同面—同面，属 Hückel 芳香过渡态；协同性和轨道几何使亲双烯体的顺反关系保留。endo 常因次级轨道相互作用在动力学上占优，exo 往往热力学更稳定，但比例受底物、温度和时间影响，不能说 endo 总是更稳定。乙烯 [2+2] 为 4π，反芳香过渡态使同面—同面协同路径热禁阻；光照或分步双自由基路径可以发生。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/pericyclic-mo#4",
+    "node": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "下列 σ 迁移反应中，按同面方式在热条件下对称允许的是哪一项？",
+    "options": [
+      "A. [1,3]-H 迁移",
+      "B. [1,5]-H 迁移",
+      "C. [1,7]-H 迁移",
+      "D. [3,3]-σ 迁移（Cope）必须按异面—异面进行"
+    ],
+    "answer": "B",
+    "hint": "同面 [1,j]-H 迁移按电子数判断：6 电子热允许；[1,5]-H 转移正好是 6 电子。",
+    "explanation": "[1,5]-H 迁移有 6 个电子（4n+2），热同面允许，例如 1,3-戊二烯的氢迁移；[1,3]-H 迁移为 4 电子，热同面禁阻（需异面，几何上常难）；[1,7]-H 迁移为 8 电子，热同面也禁阻，需异面。[3,3]-σ 迁移（Cope/Claisen）是 6 电子热允许，通常经椅式六元环过渡态、以同面—同面方式发生，不需要异面，所以 D 错。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/pericyclic-mo#5",
+    "node": "chemistry/advanced-organic-chemistry/pericyclic-mo",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "用 1,3-丁二烯的 HOMO 相位随电子占据的变化，说明为何热闭环为顺旋、光化学闭环为对旋；并据此解释 [2+2] 热反应“禁阻”是否意味着绝对不发生。",
+    "options": [],
+    "answer": "丁二烯基态 HOMO 为 ψ2，两端相位相反；顺旋把两端同相瓣匹配，热允许。激发后电子占据 ψ3，两端相位相同，需对旋使同相瓣重叠，光允许。乙烯 [2+2] 的 4π 环状过渡态为 Hückel 反芳香（4e），同面—同面协同热禁阻，但可经双自由基分步、光激发、烯酮正交 π 体系或金属催化等路径发生；“禁阻”只排除特定协同路径。",
+    "hint": "先写 ψ2、ψ3 的节点数与两端相位；再对 [2+2] 数总电子、用反芳香过渡态判断，最后举分步或光化学出口。",
+    "explanation": "丁二烯的 π 分子轨道 ψ2（基态 HOMO）在末端两个 p 轨道上相位相反；要使两端同相瓣在关环时重叠，两个末端必须同向旋转（顺旋），故热顺旋。光激发把一个电子从 ψ2 送到 ψ3，新的 HOMO 为 ψ3，两端相位相同；此时对旋才能使同相瓣重叠，故光化学对旋。环加成同理：[4+2] 六电子环状过渡态具芳香性、热允许；[2+2] 只有四电子，同面—同面过渡态反芳香、协同热禁阻。但禁阻不等于不发生：可经双自由基分步或需较高活化能的非协同路径，也可被光激发；烯酮的两个 π 体系正交，使其可按同面—异面热允许，金属催化还能提供不同路径。因此“禁阻”应理解为特定对称允许的协同路径被关闭，而不是反应在任何条件下都不可能。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/rearrangements#1",
+    "node": "chemistry/advanced-organic-chemistry/rearrangements",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "环己酮肟在酸催化下发生 Beckmann 重排，主要产物是哪一种？",
+    "options": [
+      "A. 己二酸",
+      "B. ε-己内酰胺",
+      "C. ε-己内酯",
+      "D. 苯甲酸"
+    ],
+    "answer": "B",
+    "hint": "肟中与 –OH 反位的基团迁移；环酮肟扩环生成内酰胺。",
+    "explanation": "环己酮肟在 H2SO4、PCl5 等作用下，与肟羟基反位的 C–C 键迁移，N–O 断裂并插入氮，六元环扩为七元内酰胺，即 ε-己内酰胺（尼龙-6 单体）。迁移基团构型保持，反应立体专一；产物不是氧化得到的己二酸，也不是 Baeyer–Villiger 生成的内酯。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/rearrangements#2",
+    "node": "chemistry/advanced-organic-chemistry/rearrangements",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Hofmann 重排（Br2/NaOH 处理酰胺），下列哪项正确？",
+    "options": [
+      "A. 它是季铵盐的 E2 消除，必须要有 β-H",
+      "B. 酰胺转化为少一个碳的伯胺，经 N-溴代酰胺/异氰酸酯型中间体，不需要 α-H",
+      "C. 它生成多一个碳的伯胺",
+      "D. 它与 Beckmann 重排一样，是肟→酰胺"
+    ],
+    "answer": "B",
+    "hint": "这是“重排”不是消除；注意区分 Hofmann 重排与 Hofmann 消除的名称陷阱。",
+    "explanation": "Hofmann 重排：RCONH2 + Br2/NaOH → RNH2，碳数少 1。机理经 N-溴代酰胺、去质子化得到酰基乃氮/异氰酸酯等价体，R 基团从羰基碳迁移到氮，随后脱羧，因此不需要 α-H。Hofmann 消除则是季铵盐在碱中的 E2 消除，需要 β-H 并生成烯烃，两者不能混淆。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/rearrangements#3",
+    "node": "chemistry/advanced-organic-chemistry/rearrangements",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Baeyer–Villiger 氧化重排，下列哪项正确？",
+    "options": [
+      "A. 过氧酸加成到羰基后直接质子化，不经过加成中间体",
+      "B. 经 Criegee 中间体，迁移基团保持构型，迁移 C–C 键与断裂的 O–O 键需反式共平面，生成酯或内酯",
+      "C. 迁移基团发生构型翻转，类似 SN2",
+      "D. 它只适用于醛，不适用于酮"
+    ],
+    "answer": "B",
+    "hint": "过氧酸先对 C=O 加成形成四面体中间体；迁移基团带电子对迁到氧，构型保持。",
+    "explanation": "酮/醛与过氧酸（mCPBA、过乙酸等）先生成四面体 Criegee 中间体；随后迁移基团带着 C–C 电子对迁移到相邻氧上，O–O 断裂、质子转移，得到酯或内酯。迁移需反式共平面，构型通常保持。环酮扩环生成内酯；迁移能力大致为三级烷基 > 二级 > 一级 > 甲基，芳基也较易迁移，但实际选择性受立体电子、环张力、电子效应和空间效应共同影响，不能机械地只看键的取代度。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/rearrangements#4",
+    "node": "chemistry/advanced-organic-chemistry/rearrangements",
+    "difficulty": 4,
+    "type": "short",
+    "question": "2-甲基-2,3-丁二醇（(CH3)2C(OH)–CH(OH)CH3）在酸催化下发生频哪醇重排。请判断主产物，并说明：哪个羟基先离去、哪个基团迁移、羰基氧来自哪里。",
+    "options": [],
+    "answer": "主产物为 3-甲基-2-丁酮，(CH3)2CH–CO–CH3。C2 上的羟基离去形成更稳定的叔碳正离子，随后 C3 上的氢迁移到 C2（H 的迁移能力大于 CH3），C3 的羟基保留并形成 C=O；羰基氧来自未离去的 C3–OH。",
+    "hint": "先比较失去哪一个 OH 后碳正离子更稳定；再比较邻位 H 与 CH3 的迁移能力和生成羰基的稳定性。",
+    "explanation": "C2–OH 离去得到叔碳正离子，比 C3–OH 离去得到的仲碳正离子稳定，故优先在 C2 失水。C3 的 H 带着电子对迁移到 C2，迁移能力 H > CH3，同时 C3–OH 的氧形成 C=O；去质子后得到 (CH3)2CH–CO–CH3（3-甲基-2-丁酮）。若 C3 上的 CH3 迁移，则得到 (CH3)3C–CHO（2,2-二甲基丙醛），是热力学上较不利的醛；氢迁移更有利。羰基氧来自未离去的羟基氧，而不是离去的那个氧。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/rearrangements#5",
+    "node": "chemistry/advanced-organic-chemistry/rearrangements",
+    "difficulty": 5,
+    "type": "short",
+    "question": "光学活性的 (S)-2-甲基丁酰基叠氮（(S)-CH3CH2CH(CH3)CON3）经 Curtius 重排后水解，得到什么产物？迁移使该手性中心构型保持还是翻转？请说明迁移的成键图像。",
+    "options": [],
+    "answer": "(S)-butan-2-amine（(S)-2-氨基丁烷，CH3CH2CH(NH2)CH3）。迁移碳的构型保持：R 基团（sec-butyl）带着 C–C 键电子对从羰基碳迁移到氮，形成 R–N=C=O，迁移时手性碳不经过平面化，随后水解得 R–NH2。",
+    "hint": "Curtius：RCON3 → R–N=C=O → RNH2；迁移基团带着成键电子对整体迁移、构型保持。",
+    "explanation": "酰基叠氮受热失去 N2，生成酰基乃氮/异氰酸酯等价体，R 基团带着 C–C 电子对从羰基碳迁移到氮，得到异氰酸酯 R–N=C=O；水解后为 RNH2（少一个碳）。迁移是协同的 1,2-迁移，手性碳上的三个取代基不经过游离的平面碳正离子，因此构型保持。起始 (S)-2-甲基丁酰基的 R 为 sec-butyl，产物为 (S)-butan-2-amine。不要把迁移碳的构型保持与 SN2 的翻转混淆，也不要把 Curtius 与 Beckmann（肟→酰胺）混同。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/asymmetric-synthesis#1",
+    "node": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某对映体过量值为 ee = 90%，其中 R 是多数对映体，则 R:S 的摩尔比是多少？",
+    "options": [
+      "A. 90:10",
+      "B. 95:5",
+      "C. 99:1",
+      "D. 80:20"
+    ],
+    "answer": "B",
+    "hint": "ee = (R−S)/(R+S)；令总物质的量为 100，列两个方程。",
+    "explanation": "设总量为 100，则 R−S = 90，R+S = 100，解得 R = 95、S = 5，即 95:5。90% ee 不是 90:10；后者的 ee 只有 80%。还要区分 de（对非对映体）与 dr（直接写比例），不能混用。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/asymmetric-synthesis#2",
+    "node": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某手性醇样品在指定条件下测得 [α]obs = +20.0°，纯对映体 [α]max = +40.0°。估算该样品的 ee 与 R:S 比，并写出用比旋光度换算 ee 的必要前提。",
+    "options": [],
+    "answer": "ee ≈ 50%，R:S = 75:25（+ 对应 R）。前提是观测与纯对映体的测定条件一致（溶剂、温度、浓度、波长等），且样品中没有其他手性/非对映杂质干扰。",
+    "hint": "ee = [α]obs/[α]max；再由 ee=(R−S)/(R+S) 求比例。",
+    "explanation": "ee = (20.0/40.0)×100% = 50%。设 R 为多数对映体，则 (R−S)/(R+S)=0.5，解得 R:S = 3:1 = 75:25。该换算只有在与纯对映体同溶剂、同温度、同浓度、同波长下测定，且无其他手性杂质或非对映体干扰时才能用；“旋光度测得值”本身不等于 ee，正规定量方法仍是手性 HPLC/GC、NMR 等直接测对映体比例。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/asymmetric-synthesis#3",
+    "node": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于羰基 1,2-不对称诱导的模型选择，下列哪项正确？",
+    "options": [
+      "A. Cram 规则假定开链、无螯合、位阻控制，因此可用于任何羰基加成",
+      "B. 当底物含可螯合杂原子且反应条件允许螯合时，应改用 Cram 螯合模型",
+      "C. Felkin–Anh 模型只考虑空间位阻，完全忽略电子效应",
+      "D. 亲核试剂可从任意方向进攻，不受 C=O π* 轨道方向影响"
+    ],
+    "answer": "B",
+    "hint": "区分开链位阻、螯合和电子效应三种控制；亲核进攻需沿与 π* 重叠的轨迹。",
+    "explanation": "Cram 规则适用于开链、无螯合、以位阻为主的底物；有 α-烷氧基等可螯合基团且条件（如 Lewis 酸或金属离子）允许时，螯合把取代基锁定，亲核试剂从位阻较小的一面进攻，需用 Cram 螯合模型。Felkin–Anh 恰好强调电子效应（如 σ* 受体稳定过渡态），并非只看位阻。亲核试剂沿接近 Bürgi–Dunitz 角（约 107°）的轨迹进攻，以便与 π* 有效重叠，不能任意方向。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/asymmetric-synthesis#4",
+    "node": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 Evans 噁唑烷酮辅基与 Zimmerman–Traxler 模型，下列哪项正确？",
+    "options": [
+      "A. Evans 辅基是催化量即可完成手性放大的手性催化剂，反应后无需切除",
+      "B. Z-构型烯醇负离子经椅式六元环过渡态通常给出 syn-羟醛，E-烯醇通常给 anti-羟醛",
+      "C. 椅式过渡态劣于船式，因为船式没有 1,3-二直立键相互作用",
+      "D. 手性辅基通常以非共价方式连接底物，且不需要化学计量"
+    ],
+    "answer": "B",
+    "hint": "Z/E 烯醇几何决定羟醛的相对构型；Evans 辅基是共价连接的化学计量辅基，不是催化剂。",
+    "explanation": "Zimmerman–Traxler 模型用六元环椅式过渡态解释烯醇负离子的羟醛反应：Z-烯醇通常给 syn-羟醛，E-烯醇通常给 anti-羟醛（Li、B 烯醇盐等常见）；椅式优于船式，因为更好地避免 1,3-二直立排斥。Evans 噁唑烷酮是共价连接的化学计量手性辅基：先连到底物上诱导选择性，反应后切除并回收，不是催化量。Evans 体系常用 Z-硼烯醇的椅式过渡态获得高 syn 选择性。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/asymmetric-synthesis#5",
+    "node": "chemistry/advanced-organic-chemistry/asymmetric-synthesis",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "某手性催化反应在 298 K 给出 90% ee。利用 ee = tanh(ΔΔG‡/(2RT)) 估算两条对映异构过渡态的自由能差 ΔΔG‡（R = 8.314 J·mol⁻¹·K⁻¹）。若保持 ΔΔG‡ 不变而降低温度，ee 如何变化？请说明所用的假设。",
+    "options": [],
+    "answer": "ΔΔG‡ ≈ 7.3 kJ·mol⁻¹。降温使 ΔΔG‡/(2RT) 增大，tanh 单调增，ee 升高；前提是 ΔΔG‡ 和反应机理在该温度范围内近似不变，且只考虑该对映异构过渡态通道的竞争。",
+    "hint": "先由 ee=0.90 求 atanh，再乘 2RT； x=ΔΔG‡/(2RT) 中 T 在分母。",
+    "explanation": "ee = tanh(x)，x = ΔΔG‡/(2RT)。x = atanh(0.90) = ½ ln(1.9/0.1) ≈ 1.472。298 K 时 RT = 8.314×298/1000 ≈ 2.478 kJ·mol⁻¹，故 ΔΔG‡ = 2RTx ≈ 4.955×1.472 ≈ 7.30 kJ·mol⁻¹。ee 随 x 单调增；若 ΔΔG‡ 不随温度显著变化，降低 T 使 x 增大、ee 升高。但实际中 ΔΔG‡ 本身可能随温度改变，低温还可能降低速率、改变机理或溶解度，故不能把“降温必提选择性”当作无条件结论。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/physical-organic#1",
+    "node": "chemistry/advanced-organic-chemistry/physical-organic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 Hammett 方程 lg(k_X/k_0) = ρσ_X 中，若某反应系列 ρ > 0，下列哪项解释最合理？",
+    "options": [
+      "A. 过渡态/反应中心积累正电荷，给电子基加速反应",
+      "B. 过渡态/反应中心积累负电荷，吸电子基加速反应",
+      "C. 反应速率对取代基不敏感",
+      "D. ρ > 0 说明反应没有过渡态"
+    ],
+    "answer": "B",
+    "hint": "σ > 0 的取代基吸电子；ρ > 0 时 k_X/k_0 随 σ 增大而增大，即吸电子基加速。",
+    "explanation": "lg(k_X/k_0)=ρσ；ρ>0 时，吸电子基（σ>0）使 k_X/k_0>1，反应加速，说明过渡态/反应中心更容易积累负电荷，或被吸电子基稳定。ρ<0 对应正电荷特征、给电子基加速；ρ≈0 表示电荷变化小，但需结合机理系列判断，不能单凭一个值定机理。σ 以苯甲酸电离定义，应用时要求同一反应系列、机理不变且条件一致，并注意 σ⁺/σ⁻ 的选择。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/physical-organic#2",
+    "node": "chemistry/advanced-organic-chemistry/physical-organic",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于过渡态理论中的活化参数，下列哪项正确？",
+    "options": [
+      "A. 双分子缔合形成较有序的过渡态时 ΔS‡ 通常为负",
+      "B. 单分子解离的过渡态比反应物更有序，ΔS‡ 为负",
+      "C. ΔG‡ = ΔH‡ + TΔS‡",
+      "D. 速率只由 ΔH‡ 决定，与 ΔS‡ 无关"
+    ],
+    "answer": "A",
+    "hint": "ΔG‡ = ΔH‡ − TΔS‡；双分子变紧凑过渡态时平动和转动自由度减少。",
+    "explanation": "双分子缔合为较紧密、有序的过渡态，自由度数减少，ΔS‡<0；单分子解离则常 ΔS‡>0。ΔG‡ = ΔH‡ − TΔS‡，速率由 ΔG‡ 而非单独的 ΔH‡ 决定，活化熵可以抵消或增强焓贡献；Eyring 方程 k=(k_BT/h)exp(−ΔG‡/RT) 中的温度与透射系数也会影响表观结果。A 正确，B 方向错，C 符号错，D 忽略了 ΔS‡。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/physical-organic#3",
+    "node": "chemistry/advanced-organic-chemistry/physical-organic",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "某反应的同位素标记实验得到 k_H/k_D ≈ 1.0（在实验误差内），下列哪项推断最恰当？",
+    "options": [
+      "A. C–H 键一定没有断裂",
+      "B. 断键可能在决速步之后，或过渡态不涉及明显的 C–H 零点能变化；不能仅凭 KIE 判定没有断键",
+      "C. 该反应一定经过碳正离子中间体",
+      "D. 该反应一定是 SN2"
+    ],
+    "answer": "B",
+    "hint": "一级 KIE 只有断键发生在决速步时才显著；断键在决速步之后、过渡态对称或竞争路径都会削弱表观 KIE。",
+    "explanation": "C–H/C–D 的零点能差使 C–H 断裂的一级 KIE 通常为 2~7；若 C–H 断裂不在决速步（例如决速步是电离或亲核进攻，随后才快速夺氢），表观 KIE 可接近 1。过渡态对称、竞争路径、底物结合或构象变化等也会影响表观值；隧穿通常使 KIE 增大，而不是接近 1。k_H/k_D≈1 只说明该同位素替换对总速率影响小，不能单独断言“没有断 C–H”，需与速率律、产物分析和温度依赖结合。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/physical-organic#4",
+    "node": "chemistry/advanced-organic-chemistry/physical-organic",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "某底物的两个构象 A、B 快速互变，互变速率远大于后续反应速率；基态时 A 占 90%，主要产物却来自 B 通道。按 Curtin–Hammett 原理，下列哪项正确？",
+    "options": [
+      "A. 产物比由 A、B 的基态自由能差决定，主要产物应与 A 含量一致",
+      "B. 产物比由两条通道的过渡态自由能差决定，基态构象比例不直接决定产物比",
+      "C. 该原理要求构象互变慢于反应",
+      "D. 若 B 通道产物较多，说明 B 的基态能量一定更低"
+    ],
+    "answer": "B",
+    "hint": "关键前提是构象互变快于反应；此时产物比取决于各通道过渡态的相对自由能。",
+    "explanation": "Curtin–Hammett：当构象/反应物异构体快速平衡且互变快于反应时，两条通道的产物比 [P1]/[P2]=exp(−ΔΔG‡/RT)，其中 ΔΔG‡ 是两条通道过渡态的自由能差。基态构象分布影响每个通道的“泄漏”速率，但因快速平衡，总产物比最终由过渡态差决定；基态更稳定的构象不一定主要产生产物。条件相反（互变慢于反应）时，基态比例才进入产物比。这并不意味着基态稳定性完全不参与；它要求动力学足够快、平衡成立。"
+  },
+  {
+    "id": "chemistry/advanced-organic-chemistry/physical-organic#5",
+    "node": "chemistry/advanced-organic-chemistry/physical-organic",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "某电子转移反应的重组能 λ = 100 kJ·mol⁻¹。分别计算 ΔG° = −50 kJ·mol⁻¹ 与 ΔG° = −150 kJ·mol⁻¹ 时的活化自由能 ΔG‡，并据此判断：继续增大驱动力是否一定使反应更快？",
+    "options": [],
+    "answer": "两种情况 ΔG‡ 都约为 6.25 kJ·mol⁻¹。不一定：−ΔG°<λ 时为正常区，驱动力增大使 ΔG‡ 降低；−ΔG°>λ 时进入倒转区，继续放能反而使 ΔG‡ 升高。这里 −50 与 −150 kJ·mol⁻¹ 恰好给出相同的 ΔG‡。",
+    "hint": "把两个 ΔG° 代入 ΔG‡=(λ+ΔG°)^2/(4λ)，再比较 −ΔG° 与 λ 的大小。",
+    "explanation": "Marcus 方程 ΔG‡=(λ+ΔG°)^2/(4λ)。λ=100 kJ·mol⁻¹ 时：ΔG°=−50 → (100−50)^2/(4×100)=2500/400=6.25 kJ·mol⁻¹；ΔG°=−150 → (100−150)^2/400=2500/400=6.25 kJ·mol⁻¹。活化能最小时在 −ΔG°=λ（ΔG‡=0）；−ΔG°<λ 为正常区，驱动力增大活化能降低；−ΔG°>λ 为倒转区，进一步放能反而使活化能升高。因此“热力学驱动力越大反应越快”并非无条件成立；这里两个驱动力不同的反应恰好有相同的 ΔG‡（指前因子等未计）。"
+  }
+]

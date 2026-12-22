@@ -1,0 +1,392 @@
+[
+  {
+    "id": "cs/distributed-systems/system-models#1",
+    "node": "cs/distributed-systems/system-models",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在分布式系统常用的异步网络模型中，下列哪项正确描述了该模型的假设？",
+    "options": [
+      "A. 每条消息都在一个已知的固定时限内送达。",
+      "B. 消息可能丢失，因此必须靠重传保证交付。",
+      "C. 所有节点共享同一个物理时钟，因此可比较事件先后。",
+      "D. 消息最终送达，但延迟没有上界，也没有全局时钟或同步的处理器速度。"
+    ],
+    "answer": "D",
+    "hint": "异步的对立面是同步：同步模型才有已知的消息延迟上界与同步时钟。",
+    "explanation": "异步（asynchronous）网络模型通常假设消息可靠传递、最终送达，但延迟可以任意大、没有已知上界；节点之间的相对速度也没有同步假设，通常不存在全局时钟。A 对应同步模型；C 描述的是可能丢失消息的故障模型，与“消息可靠传递”的异步模型不同；D 错误，异步模型没有可靠的全局时钟，需要逻辑时钟或物理时钟同步协议。"
+  },
+  {
+    "id": "cs/distributed-systems/system-models#2",
+    "node": "cs/distributed-systems/system-models",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "FLP 不可能性结果表明了什么？",
+    "options": [
+      "A. 在完全异步、至多一个进程可能崩溃的系统中，不存在能始终终止的确定性共识算法，即使消息可靠。",
+      "B. 只要允许使用随机数，异步共识就必然能在有限时间内终止。",
+      "C. 若消息可能丢失，则任何共识都不可能，包括同步系统中的共识。",
+      "D. 共识只在存在拜占庭故障时不可能，普通崩溃下总能在异步系统中达成。"
+    ],
+    "answer": "A",
+    "hint": "FLP 的结论针对确定性算法、异步网络与至少一个可能的崩溃故障。",
+    "explanation": "FLP 不可能性（Fischer–Lynch–Paterson，1985）指出：在完全异步的消息传递系统中，即使只有一个进程可能发生未通知的崩溃，也不存在同时保证一致性、有效性与终止性的确定性共识算法。随机化算法可以在公平调度等条件下以概率 1 终止，但不能保证在所有执行中有限步内必定终止，因此 B 不成立；同步系统可以靠轮次与超时绕过该限制，C、D 都错误。"
+  },
+  {
+    "id": "cs/distributed-systems/system-models#3",
+    "node": "cs/distributed-systems/system-models",
+    "difficulty": 3,
+    "type": "short",
+    "question": "在异步网络中，为什么说超时（timeout）不能构成一个完美的故障检测器？实际系统如何利用超时工作？",
+    "options": [],
+    "answer": "因为无法区分“节点已崩溃”与“节点只是很慢/消息延迟很大”：任何固定超时都可能误判，缩短超时会误报，增长则故障检测变慢。实际系统把超时当作不可靠的怀疑，结合心跳、随机化退避与多数派确认使用（如 Raft 选举超时）；安全性质不依赖超时的准确性，只在部分同步时期依赖它保证活性。",
+    "hint": "比较“慢”与“死”的不可区分性，再想想 Raft 的选举超时。",
+    "explanation": "异步模型中消息延迟与进程速度没有上界。一个进程超过阈值未回复，可能已经崩溃，也可能只是被调度延迟或网络拥塞；因此超时只能给出“怀疑失败”的不可靠判定，任何有限超时都无法做到无误报且快速。Raft 的 follower 超时后发起选举：即使某个节点只是慢而被误判，多数派投票与任期编号仍保证安全；只有选举超时太短会反复触发竞选、影响活性。更严重的系统可设计故障检测器提供“最终最终”或最终不怀疑等较弱保证。"
+  },
+  {
+    "id": "cs/distributed-systems/system-models#4",
+    "node": "cs/distributed-systems/system-models",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断下面两条要求分别属于安全性（safety）还是活性（liveness），并说明网络分区时为什么通常优先保留安全性：(1) 不存在两个正确节点对同一共识实例决定不同的值；(2) 每个发出的请求最终都会得到响应。",
+    "options": [],
+    "answer": "(1) 安全性；(2) 活性。安全性要求坏事件在所有执行中永不发生，一旦破坏就无法靠后续行为补救；活性要求好事最终发生，而分区时网络可能长期不通，强行保证响应可能与另一边的决定冲突。因此多数系统在分区时让少数派停止服务或等待（牺牲活性/可用性），以避免产生两个互相矛盾的结果。",
+    "hint": "“永不发生”的是安全性，“最终发生”的是活性。",
+    "explanation": "一致性（agreement）属于 safety：任何时候都不能出现两个不同决定；终止性（termination）属于 liveness：进程最终必须做出决定。分区发生后，少数派如果为了响应请求而自行决定，就可能与多数派已经或未来做出的决定不同，这个错误无法事后撤销；所以分区容错的设计常让少数派拒绝写或阻塞（牺牲可用性/终止性），等网络恢复后用日志补齐。CAP 中分区时牺牲 C 或 A，正是安全性与可用性/活性之间的取舍。"
+  },
+  {
+    "id": "cs/distributed-systems/system-models#5",
+    "node": "cs/distributed-systems/system-models",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在同步网络、消息无认证（口头消息）模型中，一个系统有 10 个节点，最多容忍 f 个拜占庭节点。按经典结论 n≥3f+1，求 f 的最大值；若要求容忍 f=3 个拜占庭节点，至少需要多少节点？",
+    "options": [],
+    "answer": "f 的最大值为 floor((10−1)/3)=3；若要容忍 f=3，至少需要 n=3×3+1=10 个节点。",
+    "hint": "n≥3f+1，取整数下界。",
+    "explanation": "口头消息的拜占庭将军问题 OM(m) 算法要求 n>3m，即 n≥3m+1；n=10 时 3f+1≤10，得 f≤3。直观上若 n≤3f，可以把节点分为三个大小不超过 f 的组，拜占庭节点让两组正确节点收到不同指令而第三组无法参与，正确节点无法辨别谁在说谎。需要强调该界针对同步网络且无不可伪造签名；有认证数字签名时，消息可直接验证来源，相应算法可容忍更多拜占庭节点。"
+  },
+  {
+    "id": "cs/distributed-systems/clock-consistency#1",
+    "node": "cs/distributed-systems/clock-consistency",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "采用 Lamport 逻辑时钟：每个进程在本地事件时把时钟加 1，发送消息时携带当前时间戳，接收消息时令本地时钟为 max(本地时钟, 消息时间戳)+1。进程 A 时钟为 5 时发送消息；进程 B 时钟为 3 时收到该消息，接收事件后 B 的时钟是多少？",
+    "options": [],
+    "answer": "6",
+    "hint": "接收规则：max(3, 5)+1。",
+    "explanation": "接收事件把本地时钟更新为 max(3, 5)+1=6。这样，发送事件的时间戳 5 小于接收事件的时间戳 6，满足“若 a→b 则 L(a)<L(b)”。如果 B 的本地时钟本来较大，例如为 9，则接收后为 max(9,5)+1=10，同样保持单调。"
+  },
+  {
+    "id": "cs/distributed-systems/clock-consistency#2",
+    "node": "cs/distributed-systems/clock-consistency",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "三个进程 P1、P2、P3 初始向量时钟均为 (0,0,0)。P1 发生本地事件 a 后发消息给 P2；P2 先发生本地事件 b，再收到该消息并产生接收事件 c；之后 P2 发消息给 P3；P3 先发生本地事件 d，再收到消息并产生事件 e。写出 a、c、e 的向量时钟，并判断 b 是否在 e 的因果过去中。",
+    "options": [],
+    "answer": "a=(1,0,0)，c=(1,2,0)，e=(1,2,2)；b=(0,1,0) 在 e 的因果过去中（b→e）。",
+    "hint": "接收时先逐分量取 max，再把自己的分量加 1。",
+    "explanation": "a 后 P1 的时钟为 (1,0,0)；b 后 P2 为 (0,1,0)；c 收到 (1,0,0)：max((0,1,0),(1,0,0))=(1,1,0)，再给 P2 分量加 1 得 (1,2,0)。P2 发送时携带 (1,2,0)；d 后 P3 为 (0,0,1)；e 收到 (1,2,0)：max((0,0,1),(1,2,0))=(1,2,1)，再给 P3 分量加 1 得 (1,2,2)。b 的向量逐分量小于等于 e 的向量且 b≠e，所以 b→e；实际因果链为 b→c→e。"
+  },
+  {
+    "id": "cs/distributed-systems/clock-consistency#3",
+    "node": "cs/distributed-systems/clock-consistency",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Lamport 逻辑时钟与向量时钟在刻画因果关系上有什么区别？若 L(a)<L(b)，能否断定 a→b？若 V(a)<V(b)（逐分量）呢？",
+    "options": [],
+    "answer": "Lamport 时钟只保证 a→b ⇒ L(a)<L(b)，反之不成立：L(a)<L(b) 的两个事件可能并发。向量时钟保证 a→b 当且仅当 V(a)<V(b)（逐分量小于等于且至少一个分量严格小于）；若两个向量互不支配，则事件并发。",
+    "hint": "一个只给出必要条件的偏序嵌入，一个给出充要条件。",
+    "explanation": "Lamport 时钟把偏序的 happens-before 关系压成单个整数，交叠区间里的并发事件可能被赋予不同时间戳，所以 L(a)<L(b) 不能说明存在因果路径。向量时钟记录每个进程已知的因果历史：a→b 当且仅当 V(a)[i]≤V(b)[i] 对所有 i 成立且 V(a)≠V(b)；如果每个分量都相等，则是同一事件，如果两个向量互有大小，则两事件并发。向量时钟的代价是长度随进程数增长，且判断并发的信息比单个时间戳多。"
+  },
+  {
+    "id": "cs/distributed-systems/clock-consistency#4",
+    "node": "cs/distributed-systems/clock-consistency",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "以下哪种一致性模型允许对无因果关系的并发写，不同节点可以暂时看到不同的写入顺序？",
+    "options": [
+      "A. 线性一致性（linearizability）",
+      "B. 顺序一致性（sequential consistency）",
+      "C. 因果一致性（causal consistency）",
+      "D. 严格可串行化（strict serializability）"
+    ],
+    "answer": "C",
+    "hint": "只要求有因果关系的操作在所有节点上按相同顺序被看见。",
+    "explanation": "因果一致性只约束有 happens-before 关系的操作：若写 W 因果先于读 R，则 R 不能忽略 W；但对没有因果关系的并发写，不同进程可以按不同顺序看到。线性一致性与顺序一致性都要求存在一个所有进程一致的总顺序；严格可串行化在线性一致的基础上还要求事务可串行化。"
+  },
+  {
+    "id": "cs/distributed-systems/clock-consistency#5",
+    "node": "cs/distributed-systems/clock-consistency",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于顺序一致性（sequential consistency）与线性一致性（linearizability），下列哪项正确？",
+    "options": [
+      "A. 线性一致性要求操作看起来是原子的，并尊重操作完成时间与另一个操作开始时间之间的实时先后；顺序一致性只要求存在一个所有进程一致的总顺序，且与每个进程的程序顺序相容，不一定尊重实时先后。",
+      "B. 顺序一致性要求所有操作按实时时间顺序执行；线性一致性不要求。",
+      "C. 线性一致性不要求每个进程自己的程序顺序被保持。",
+      "D. 二者都允许两个进程对同一读操作返回不同的值。"
+    ],
+    "answer": "A",
+    "hint": "线性一致性多了“实时先后”的要求，并可局部组合。",
+    "explanation": "顺序一致性要求所有进程的读写看起来按某个单一总顺序执行，且该顺序保持每个进程的程序顺序，但不要求尊重跨进程的真实时间先后。线性一致性要求每个操作在其开始与结束之间的某个瞬间原子生效，因此尊重实时顺序；它还满足局部性（可组合）。两种模型都不允许同一读操作返回不同值，也都保持进程自身程序顺序，所以 A、C、D 都错。"
+  },
+  {
+    "id": "cs/distributed-systems/consensus#1",
+    "node": "cs/distributed-systems/consensus",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "共识协议通常要求正确进程满足一致（agreement）、有效性（validity）和终止性（termination）。下列哪项不是共识问题本身的要求？",
+    "options": [
+      "A. 所有正确的进程最终决定同一个值。",
+      "B. 决定的值必须是某个进程提出过的值。",
+      "C. 所有进程必须事先提出同一个初始值。",
+      "D. 所有正确的进程最终都会做出决定。"
+    ],
+    "answer": "C",
+    "hint": "有效性约束的是“决定的值从哪里来”，不是要求大家的输入相同。",
+    "explanation": "一致（agreement）要求正确进程不会决定不同值；有效性（validity，非平凡性）要求决定的值必须是某个进程提出过的值（常见弱化版本是：若所有正确进程提议同一个值 v，则决定 v）；终止性要求每个正确进程最终做出决定。共识允许各进程提出不同的初始值，并不要求它们预先相同，因此 C 不是要求。"
+  },
+  {
+    "id": "cs/distributed-systems/consensus#2",
+    "node": "cs/distributed-systems/consensus",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Raft 中 follower 在选举超时后怎样成为 candidate？如何保证同一任期内最多只有一个 leader？随机化选举超时有什么作用？",
+    "options": [],
+    "answer": "follower 在选举超时内未收到 leader 心跳，就增加当前任期、转为 candidate、投票给自己并向其他节点发送 RequestVote；节点在每个任期内至多投一票，candidate 获得多数派选票即成为 leader。两个候选人的多数派必然有交集，而交集节点在同一任期只能投一票，所以至多一个 leader。随机化超时降低多个节点同时超时并同时竞选、造成选票分裂的概率，使选举更快收敛。",
+    "hint": "多数派交集 + 每任期一票 + 随机退避。",
+    "explanation": "收到 leader 心跳（AppendEntries）的 follower 会重置选举计时器；若超时，它自增任期并成为 candidate。RequestVote 请求携带候选人的任期与日志信息；投票者比较任期与日志新旧，并在一个任期内至多投出一票（包括投给自己）。在 n 个投票节点的集群中，两个多数派必有公共节点，它不能同时投票给两个候选人，因此同一任期至多一个 leader。若所有节点同时超时，它们可能把票分散，导致无人过半；随机的选举超时让通常只有一个节点先发起并抢先拿到多数票，减少无谓的换届。"
+  },
+  {
+    "id": "cs/distributed-systems/consensus#3",
+    "node": "cs/distributed-systems/consensus",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个 Raft 集群有 9 个投票节点（忽略成员变更）。多数派 quorum 是多少？在其余节点正常、网络长期可靠的前提下，最多能同时失去多少个节点仍可选出 leader 并提交新日志？若有 5 个节点同时宕机，会怎样？",
+    "options": [],
+    "answer": "quorum = floor(9/2)+1 = 5；最多可失去 4 个节点（剩 5 个仍构成多数派）；失去 5 个只剩 4 个，无法形成多数派，不能选出 leader，也不能提交新日志。",
+    "hint": "quorum 是 floor(n/2)+1；用 n=2f+1 求可容忍故障数 f。",
+    "explanation": "n=9 时多数派大小为 5；要正常选举并提交，必须有至少 5 个节点可用，所以最多故障 4 个（f=floor((n−1)/2)=4，n=2f+1）。若 5 个同时宕机，剩余 4 个不足多数，既无法赢得选举，也不能把日志复制到多数派；已提交的日志仍保存在存活节点与日志中，等至少一个节点恢复并凑够 5 个后可继续。这是崩溃故障容错的情形；若节点可能拜占庭作恶，要求会提高到 n≥3f+1。"
+  },
+  {
+    "id": "cs/distributed-systems/consensus#4",
+    "node": "cs/distributed-systems/consensus",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 Raft 的提交规则，下列哪项正确？",
+    "options": [
+      "A. 只要某个日志条目被复制到多数节点上，leader 就可以立即提交它，无论它来自哪个任期。",
+      "B. follower 一旦收到 AppendEntries 就把日志条目应用到状态机。",
+      "C. leader 崩溃后，follower 可以自行决定丢弃所有未提交条目，因此不需要做日志匹配检查。",
+      "D. leader 只能通过计数副本直接提交当前任期的条目；旧任期的条目在它被当前任期的条目间接提交之前，不应仅凭“已被复制到多数节点”就判定为已提交。"
+    ],
+    "answer": "D",
+    "hint": "回想 Raft 论文中“旧任期条目复制到多数仍可能被覆盖”的图例。",
+    "explanation": "Raft 的安全规则是：leader 只有在当前任期的某条日志被复制到多数节点后，才把 commitIndex 推进到该条；一旦当前任期的条目提交，所有之前的条目也一起提交。仅凭旧任期条目出现在多数节点上并不能直接提交，因为未来 leader 可能仍会覆盖它（论文的 Figure 8 给出了反例）。follower 只有从 leader 得知 commitIndex 前进后才应用状态机，C 错；follower 可以暂时包含未提交条目，候选人和 leader 必须比较最后日志索引与任期（日志匹配），leader 从不会覆盖或删除自己的日志，D 错。"
+  },
+  {
+    "id": "cs/distributed-systems/consensus#5",
+    "node": "cs/distributed-systems/consensus",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "设集群有 n=2f+1 个投票节点，quorum 定义为 f+1 个节点。证明任意两个 quorum 必有至少一个共同节点，并说明这一性质对 Raft 选举安全性的意义。",
+    "options": [],
+    "answer": "两个 quorum 各有 f+1 个节点，合计 2f+2 个位置，而集群只有 2f+1 个节点；若它们不相交就需要至少 2f+2 个不同节点，矛盾。因此它们至少共享一个节点。每个节点每任期至多投一票：若同一任期有两个 candidate 各自赢得 quorum，公共节点就不得不在同一任期投给两人，矛盾；故同一任期至多一个 leader。",
+    "hint": "用抽屉原理或 |Q1|+|Q2|>n。",
+    "explanation": "形式化地，|Q1|+|Q2|=2f+2>2f+1=n，而 |Q1∩Q2|=|Q1|+|Q2|−|Q1∪Q2|≥2f+2−n=1。选举安全（election safety）要求同一任期至多一个 leader：候选人必须取得所在任期的多数派选票，而节点在每个任期内只保存一次投票，且收到更高任期请求时更新任期；因此两个多数派不可能同时产生。该交集性质还隐含：新 leader 的 quorum 与已提交条目的 quorum 相交，结合日志新旧投票规则，已提交的日志不会被后续 leader 覆盖（leader completeness 的基础）。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-transactions#1",
+    "node": "cs/distributed-systems/distributed-transactions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 2PC 中，所有参与者均投了 yes 之后、协调者尚未发出 commit/abort 决定之前，协调者崩溃且暂时无法恢复。此时已投 yes 的参与者应当怎样做？",
+    "options": [
+      "A. 超时后各自回滚并释放锁，因为还没有收到 commit。",
+      "B. 超时后各自提交，因为自己已经投了 yes。",
+      "C. 保持已准备状态并等待协调者恢复或恢复协议给出决定，不能单方面提交或回滚。",
+      "D. 重新执行事务的第一阶段，自动重新投票。"
+    ],
+    "answer": "C",
+    "hint": "“已准备”不等于“已提交”；参与者不知道协调者是否已经写下 commit。",
+    "explanation": "参与者投 yes 后进入 prepared 状态，既不能自行提交也不能自行回滚：若它回滚，而协调者其实已经记录 commit 且其他参与者已经提交，就违反原子性；若它提交，而协调者因某参与者投 no 决定 abort，也同样违反原子性。所以它只能在日志中保持 prepared、持有锁，等待协调者恢复、其他参与者或更高层恢复协议给出决定。正常无故障时 2PC 在两轮消息后完成，阻塞发生在故障/不确定状态下。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-transactions#2",
+    "node": "cs/distributed-systems/distributed-transactions",
+    "difficulty": 3,
+    "type": "proof",
+    "question": "证明：若允许已投 yes 的参与者在未收到协调者决定时、经过超时后单方面中止事务，则 2PC 可能违反原子提交性。",
+    "options": [],
+    "answer": "构造执行：协调者向 P1、P2 发送 prepare，两者都投 yes；协调者记录 commit 决定并向 P2 发送 commit，P2 提交；随后协调者在向 P1 发送 commit 前崩溃。P1 超时后按假设单方面中止，于是 P2 已提交而 P1 中止，同一事务在不同参与者上结果不一致，违反原子性。若改为单方面提交，也可对称构造出与已 abort 的参与者冲突的执行。",
+    "hint": "构造“决定已做出，但通知尚未到达某个参与者”的执行。",
+    "explanation": "原子提交要求所有参与者要么全部提交、要么全部中止。上述执行中全局决定是 commit（已落盘并已有一个参与者提交），P1 在信息不足时中止就打破了这一致性。类似的，若 P1 单方面提交，而协调者在 P1 投票前已收到 P2 的 no 并决定 abort，也会产生分歧。因此已投 yes 的参与者只能等待真实决定；超时只能触发向协调者查询或恢复流程，不能成为单方面决定的依据。这正是 2PC 阻塞性的根源。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-transactions#3",
+    "node": "cs/distributed-systems/distributed-transactions",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于三阶段提交（3PC），下列哪项正确？",
+    "options": [
+      "A. 3PC 在异步、可能发生网络分区的网络中完全解决了 2PC 的阻塞问题，且保持原子性。",
+      "B. 3PC 用多数派复制协调者决定，因此可以在任意 f 个节点崩溃时继续工作。",
+      "C. 3PC 的参与者投票后可立即提交，无需等待协调者决定。",
+      "D. 3PC 通过增加预提交（pre-commit）阶段和超时机制，在同步假设与不会永久分区的条件下可减少阻塞，但在网络分区下仍可能无法保证终止或需要额外假设。"
+    ],
+    "answer": "D",
+    "hint": "多一个阶段能减少不确定窗口，但网络分区下仍会留下不一致状态。",
+    "explanation": "3PC 把提交分成 pre-commit 与 commit 两个后续阶段，参与者在 pre-commit 后可以依据超时规则决定提交，从而缩短了 2PC 中已投 yes 后的阻塞窗口；但这些超时推理依赖同步假设（消息在已知时间内到达、节点不会无限慢）且网络不会长期分区。网络分区可能让一部分参与者提交而另一部分尚未决定，所以 3PC 仍不能像多数派共识那样在分区下保证安全与活性都成立。3PC 并不用多数派复制协调者的决定，D 也错。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-transactions#4",
+    "node": "cs/distributed-systems/distributed-transactions",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "Saga 与 2PC 都用于处理跨服务的长事务。请从原子性、隔离性、可用性与补偿说明二者的区别，并指出使用 Saga 时最重要的一条工程约束。",
+    "options": [],
+    "answer": "2PC 通过资源锁定与原子提交实现强一致的全有或全无，但参与者投 yes 后可能阻塞并长时间持锁；Saga 把长事务拆成本地事务序列 T1..Tn，每步配一个补偿操作 Ci，失败时逆序执行已完成步骤的补偿，最终达到业务上的一致；通常不保证隔离性，中间状态对其他事务可见，需要用语义锁或版本控制避免读到不一致状态。Saga 可用性较高、持锁时间短，但补偿不是数据库回滚，补偿操作必须幂等且可重试，也可能失败。",
+    "hint": "业务补偿 ≠ 数据库回滚；Saga 不提供隔离性。",
+    "explanation": "2PC 的原子性来自协调者的决定与参与者的日志，代价是已准备状态会锁定资源直到决定到达。Saga 则放宽原子性为“可补偿”：每一步立即提交本地事务，失败后逆序补偿，因此外部可能在某个中间时刻看到部分完成的状态；若要避免脏读、丢失更新等异常，需把并发控制（语义锁、版本号、预留资源）放到业务层。补偿操作本身必须能够处理重复调用和部分失败，例如退款操作靠幂等键防止重复退款；这就是 Saga 的工程约束。TCC 的 Try/Confirm/Cancel 是类似思路的另一种柔性事务模式。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-transactions#5",
+    "node": "cs/distributed-systems/distributed-transactions",
+    "difficulty": 3,
+    "type": "short",
+    "question": "微服务通过本地事务更新数据库并给消息队列发消息，可能出现“业务提交成功但消息丢失”或“消息发出但业务回滚”。Outbox 模式如何避免这种双写不一致？它是否能自动保证端到端恰好一次效果？",
+    "options": [],
+    "answer": "Outbox 把业务数据修改与“待发送消息”记录放在同一个本地事务中提交，随后由后台投递器（或 CDC）读取 Outbox 表并发送到 MQ，发送成功后标记已发送；因此业务变更与消息记录同生共死，避免跨系统的双写原子性问题。投递通常是至少一次，可能重复，不能自动保证端到端恰好一次；消费端须以唯一业务键做幂等去重，且去重记录与业务效果在同一本地事务中提交。",
+    "hint": "同一本地事务写业务表和 Outbox 表；至少一次投递 + 幂等消费。",
+    "explanation": "“写数据库 + 发消息”是两个独立系统，无法用一个本地事务覆盖；先发消息后写库可能消息已发而数据库回滚，先写库后发消息可能写库后进程崩溃消息没有发出，直接组合的 2PC 又可能代价高。Outbox 用本地事务把业务写入和消息记录原子地写进同一数据库，之后异步投递并重试；消息在业务事务提交前不可见，提交后即使投递失败也会由轮询恢复。投递器可能重复发送（例如发送成功后、标记前崩溃），所以是 at-least-once；要得到“恰好一次效果”，需要消费端用唯一业务键把去重状态与业务副作原子写入。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-storage#1",
+    "node": "cs/distributed-systems/distributed-storage",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某键值存储有 N=5 个副本，写操作需要 W 个副本确认后才返回成功。若要保证后续读操作至少能看到这次已确认的写（忽略并发写与后续写覆盖），读需要访问多少个副本 R？给出 R 的最小值，并说明 N=5、W=3、R=2 时可能出现的问题。",
+    "options": [],
+    "answer": "需满足 R+W>N，即 R+3>5，R 最小为 3。若 R=2，则 R+W=5=N，读集合与写集合可能不相交：读到的两个副本可能都是尚未收到最新写的副本，于是返回旧值。",
+    "hint": "读写集合必须有交集，交集条件为 R+W>N。",
+    "explanation": "写成功意味着最新版本存在于 W 个副本的集合中。若读的 R 个副本与这 W 个副本不相交，读就看不到该写；当 R+W≤N 时存在不相交的读集合与写集合，当 R+W>N 时集合必相交，因此至少有一个读副本持有最新版本。但读从多个副本取回后还需版本比较/冲突解决来选出最新值；这个交集条件也只说明读到“某次已确认写”的可能性，不保证并发写下的线性一致性。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-storage#2",
+    "node": "cs/distributed-systems/distributed-storage",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于一致性哈希（consistent hashing）与虚拟节点，下列哪项正确？",
+    "options": [
+      "A. 虚拟节点让一个物理节点在哈希环上占据多个位置，从而在物理节点较少时也能更均匀地分布键，并让负载迁移更平滑。",
+      "B. 使用一致性哈希后，增加一个节点需要重新计算并移动所有键的归属。",
+      "C. 一致性哈希要求相邻节点之间的键范围大小严格相等，因此不存在数据倾斜。",
+      "D. 虚拟节点会把查询复杂度提高到 O(n)，所以只适用于小规模集群。"
+    ],
+    "answer": "A",
+    "hint": "一致性哈希把节点也映射到环上，虚拟节点用于均衡与支持异构节点。",
+    "explanation": "一致性哈希把键与节点都映射到同一个哈希环，键由沿环向前遇到的第一个节点负责。节点加入或离开时，只有相邻区间内的键需要迁移，平均约为 K/n，A 错。物理节点少时，哈希环上的随机位置容易分布不均，虚拟节点为一个物理节点分配多个环上位置，使键分布更均匀，也便于按容量给大节点分配更多虚拟节点，B 对。哈希环上的区间并不是严格等长的，C 错；排序数组/树上的查找是 O(log n) 或借助其他结构，虚拟节点不改变这一量级，D 错。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-storage#3",
+    "node": "cs/distributed-systems/distributed-storage",
+    "difficulty": 3,
+    "type": "short",
+    "question": "在采用 quorum（N、R、W）进行多副本存储的系统中，即使满足 R+W>N，为什么仍可能不满足线性一致性？请从并发写与 sloppy quorum（提示移交）等角度说明。",
+    "options": [],
+    "answer": "R+W>N 只保证读写集合有交集，从而在无并发写、严格 quorum 时读到某个最新已完成写；若有并发写，不同副本可能接受不同的写入顺序，读可能读到旧值或混合结果，需要版本号、冲突解决、定序与读取修复。若使用 sloppy quorum 与 hinted handoff，写可能落在 N 个偏好副本之外的节点，读的 R 个节点与这些写入节点不一定相交，交集论证失效。因此 Dynamo 风格的 quorum 通常只提供可调的一致性，线性一致性还需要定序协议。",
+    "hint": "交集证明依赖哪些前提？提示移交把写放到了哪里？",
+    "explanation": "严格 quorum 中，若一次写已完成并返回成功，最新的版本存在于 W 个节点；读 R 个节点且 R+W>N 时至少有一个节点持有该版本。但两个并发写可能被不同副本以不同次序应用，后读到的集合取回多个版本时还要进行冲突合并（如向量时钟、last-writer-wins 时间戳）；没有全局定序，版本合并的读可能看起来不满足“最后一次写之后读到该写”。Sloppy quorum 为了可用性把写临时交给并不在首选列表中的节点（hinted handoff），使成功写的确认集合与读集合失去“超过 N/2”的交集保证；在移交完成前读可能看不到它。线性一致性比“有交集的读写”更强，通常需要共识/主副本定序与读屏障等机制。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-storage#4",
+    "node": "cs/distributed-systems/distributed-storage",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 B+ 树与 LSM 树（log-structured merge tree）存储引擎，下列哪项正确？",
+    "options": [
+      "A. LSM 树把所有更新原地覆盖在 B+ 树叶子页上，因此读放大一定比 B+ 树低。",
+      "B. B+ 树通过 compaction 合并多层 SSTable 来维持有序数据，所以写放大比 LSM 小。",
+      "C. LSM 树把随机写先写入内存/日志，再批量顺序刷写到不可变的 SSTable 层，后台合并（compaction）会带来写放大，读取可能需要检查多个层并借助布隆过滤器。",
+      "D. LSM 树不持久化日志，崩溃后内存中的数据一定丢失。"
+    ],
+    "answer": "C",
+    "hint": "LSM 的写路径是 WAL + 内存表 + 不可变 SSTable；B+ 树采用原地更新。",
+    "explanation": "LSM 树把写先追加到 WAL 与内存中的有序结构（如跳表），写满后刷成不可变的 SSTable，后台 compaction 把多层文件合并。这样顺序写多、写吞吐高，但一次写可能反复参与合并，带来写放大；读取要合并内存表与多层的查找结果，可借助布隆过滤器与稀疏索引减少无效 I/O，存在读放大与空间放大的权衡。B+ 树在页级原地修改并维护平衡，靠 redo/undo 日志恢复，C 错；LSM 通常用 WAL 保证崩溃恢复，D 错。"
+  },
+  {
+    "id": "cs/distributed-systems/distributed-storage#5",
+    "node": "cs/distributed-systems/distributed-storage",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一个对象存储用 Reed–Solomon 纠删码 RS(k,m) 把数据分成 k 个数据块并生成 m 个校验块，分散在不同故障域。RS(10,4) 能容忍多少个节点同时失效？与三副本相比，它的存储开销是多少？",
+    "options": [],
+    "answer": "可容忍任意 4 个块/节点失效；存储开销为 (10+4)/10=1.4 倍。相比三副本的 3 倍冗余，纠删码占用更少空间，但重建时要读取 k=10 个块并消耗网络与计算。",
+    "hint": "k 个数据块加 m 个校验块共 14 块，任意 k 块可恢复；开销=(k+m)/k。",
+    "explanation": "Reed–Solomon 是 MDS 纠删码：任意 k 个块都能重建原始数据，所以 k+m 个块中最多允许 m 个块丢失。RS(10,4) 共 14 个块、可容忍 4 个块失效，存储开销为 14/10=1.4，而三副本需要 3 倍空间（可用容量为 1/3）。把块放在不同故障域（不同节点、机架）才能让失效容忍假设成立；纠删码恢复时需要读取 10 个块，修复带宽与 CPU 成本通常高于副本，因此热数据常与副本方式结合使用。"
+  },
+  {
+    "id": "cs/distributed-systems/cloud-native#1",
+    "node": "cs/distributed-systems/cloud-native",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Kubernetes 中的 Pod，下列哪项正确？",
+    "options": [
+      "A. Pod 是 Kubernetes 中最小的可调度/部署单元，一个 Pod 内的容器共享网络命名空间和卷，可以通过 localhost 通信。",
+      "B. Pod 中每个容器都有独立的网络命名空间和独立 IP，彼此只能通过外部负载均衡通信。",
+      "C. Pod 只能包含一个容器，所以不能运行 sidecar。",
+      "D. Pod 是集群的物理节点，Pod 的数量等于物理节点数。"
+    ],
+    "answer": "A",
+    "hint": "同一 Pod 的容器共享网络与存储卷，这是 sidecar、代理与日志收集容器共存的基础。",
+    "explanation": "Pod 是 Kubernetes 最小的可调度与部署单元，由一个或多个共享同一网络的容器组成：它们共享网络命名空间、Pod IP 与 localhost，也可以通过共享卷交换文件；容器进程之间还可以共享某些资源。Sidecar（如服务网格代理、日志收集器）常与主容器放在同一 Pod。各容器不各自拥有独立网络命名空间（B 错）；Pod 可包含多个容器（C 错）；Pod 是逻辑调度单元而非物理节点（D 错）。"
+  },
+  {
+    "id": "cs/distributed-systems/cloud-native#2",
+    "node": "cs/distributed-systems/cloud-native",
+    "difficulty": 3,
+    "type": "short",
+    "question": "容器为什么通常比虚拟机启动更快、密度更高？其隔离边界与虚拟机有什么本质不同？",
+    "options": [],
+    "answer": "容器是宿主机上的进程，用 Linux namespace 隔离进程视图（PID、mount、network、UTS、IPC 等），用 cgroups 限制 CPU/内存等资源，镜像提供文件系统并共享宿主机内核；不需要启动独立内核和虚拟化层，所以启动快、开销小。虚拟机由 hypervisor 虚拟出硬件并运行各自 guest 内核，隔离边界更强；容器共享内核，内核漏洞、错误配置或特权容器会影响宿主机，隔离性与多租户安全性弱于虚拟机。",
+    "hint": "namespace + cgroups + 共享内核；VM = hypervisor + guest OS。",
+    "explanation": "传统虚拟机需要由 hypervisor 模拟或虚拟化 CPU、内存、设备，并启动完整客户操作系统，启动时间与内存开销较大。容器把应用及其依赖打包为镜像，运行时只是宿主机上受 namespace 与 cgroups 约束的进程，镜像层还可共享与写时复制，因此启动快、单机可运行更多实例。但共享内核意味着容器内的系统调用会直接进入宿主机内核，隔离程度不如 VM；运行不可信或高安全要求的多租户负载时，需要更强的沙箱或 VM 边界。"
+  },
+  {
+    "id": "cs/distributed-systems/cloud-native#3",
+    "node": "cs/distributed-systems/cloud-native",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "某服务的 liveness 探针会调用其依赖的数据库健康检查；一次数据库短暂不可用导致所有 Pod 被反复重启，但问题并未恢复。下列哪项分析最恰当？",
+    "options": [
+      "A. 这是合理的，liveness 探针本来就应该检查所有外部依赖。",
+      "B. liveness 探针应反映进程自身是否无法恢复，例如死锁；依赖故障应通过 readiness 探针使 Pod 暂时从 Service 端点摘除。把依赖故障写成 liveness 会引发重启风暴，而且重启治不好外围依赖。",
+      "C. 应该把 liveness 和 readiness 都删除，因为探针总会带来误报。",
+      "D. 应该把 liveness 探针改成更短超时并增加重启次数，以更快恢复数据库。"
+    ],
+    "answer": "B",
+    "hint": "readiness 决定是否接流量，liveness 决定是否重启容器。",
+    "explanation": "readiness 探针失败时，Kubernetes 把 Pod 从 Service 的可用端点列表中移除，停止向它转发流量，但不会重启它；当依赖恢复、探针重新成功时，Pod 会重新接流量。liveness 探针失败意味着容器应被重启，适用于进程卡死、无法自行恢复的情形；若把数据库短暂故障作为 liveness 失败条件，所有副本会被同时重启，既不能修复数据库，又会造成重启风暴和雪崩。启动慢的服务还可以用 startup 探针避免被过早判定为失败。探针仍是实践中的必要工具，C 错误；D 只会让重启更频繁。"
+  },
+  {
+    "id": "cs/distributed-systems/cloud-native#4",
+    "node": "cs/distributed-systems/cloud-native",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "说明 Deployment、ReplicaSet 与 Pod 的关系，以及 Deployment 为什么不直接管理 Pod 而要通过 ReplicaSet。",
+    "options": [],
+    "answer": "Pod 是最小运行/调度单元；ReplicaSet 保证某一标签选择器下恰好有指定数量的 Pod 副本，并根据模板创建或删除 Pod；Deployment 描述期望状态（镜像版本、副本数、更新策略），通过管理 ReplicaSet 的修订历史实现声明式滚动更新与回滚。滚动更新时新老 ReplicaSet 共存并按比例调整副本数；Deployment 不直接管理 Pod，是为了用不同版本的 ReplicaSet 保留历史，便于扩缩容与回滚。",
+    "hint": "声明式期望状态 + 版本修订历史。",
+    "explanation": "Deployment 的 controller 根据 spec.template 与副本数创建/更新 ReplicaSet；ReplicaSet 的 controller 再确保集群中的 Pod 数量与选择器匹配。滚动更新时 Deployment 创建新 ReplicaSet、逐步增加新副本并减少旧 ReplicaSet 的副本，同时受 maxUnavailable/maxSurge 等策略约束。保留旧 ReplicaSet（其 Pod 模板不可变）使 rollback 可以简单地切回旧模板；如果 Deployment 直接管理 Pod，就难以保留多版本模板与更新历史，也不便于复用 ReplicaSet 的副本调节与自愈逻辑。"
+  },
+  {
+    "id": "cs/distributed-systems/cloud-native#5",
+    "node": "cs/distributed-systems/cloud-native",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某服务按 30 天一个月计算，可用性 SLO 为 99.9%。允许的不可用时间（error budget）是多少分钟？若本月已累计不可用 40 分钟，按误差预算策略应如何处理后续发布？",
+    "options": [],
+    "answer": "30 天共 30×24×60=43200 分钟；允许不可用时间为 43200×0.1%=43.2 分钟。已用 40 分钟，剩余误差预算 3.2 分钟；按常见误差预算策略，应冻结或放缓高风险发布、优先进行可靠性改进（具体处置由团队策略决定）。",
+    "hint": "0.1% 的 30 天有多少分钟？",
+    "explanation": "30 天 = 43200 分钟，99.9% 的月度可用性目标意味着每月允许不可用 43200×0.001=43.2 分钟。已累计 40 分钟，预算只剩 3.2 分钟：再用掉就会超出 SLO，常见做法是停止非必要的高风险变更或加强发布审批，把精力转向稳定性修复。需要指出，若 SLO 按请求成功率而非时间定义，误差预算应按请求数加权计算；这里题目明确按时间比例计算。"
+  }
+]

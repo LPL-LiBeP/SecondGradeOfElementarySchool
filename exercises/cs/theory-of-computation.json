@@ -1,0 +1,242 @@
+[
+  {
+    "id": "cs/theory-of-computation/automata#1",
+    "node": "cs/theory-of-computation/automata",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 NFA $N$ 有 $n$ 个状态。关于把 $N$ 转换为等价 DFA 的子集构造，下列说法正确的是：",
+    "options": [
+      "A. 所得 DFA 的状态是 $N$ 的状态集的子集，至多有 $2^n$ 个状态（即使保留空集也在 $2^n$ 个之内）",
+      "B. NFA 能识别而 DFA 不能识别的语言更多，因为 NFA 可以同时处于多个状态",
+      "C. 对带 $\\varepsilon$ 转移的 NFA，只需删除所有 $\\varepsilon$ 转移并保留其余转移，就得到等价 NFA",
+      "D. NFA 的每个等价 DFA 都至少要有 $2^n$ 个状态，所以 NFA 总是指数级地更简洁"
+    ],
+    "answer": "A",
+    "hint": "子集构造的状态是“当前可能的状态集合”；闭包是 $\\varepsilon$-闭包。想一想删除 $\\varepsilon$ 边后，原本两步才能读到的符号还能不能读到。",
+    "explanation": "A 是子集构造的直接结论：状态集为 $P(Q)$（可去掉不可达者），转移为 $\\delta'(S,a)=\\bigcup_{q\\in S}\\delta(q,a)$（有 $\\varepsilon$ 边时还需取 $\\varepsilon$-闭包），接受状态是那些与 $F$ 相交的子集。$2^n$ 是状态数的上界，不是下界；有的语言需要 $2^n$ 个状态（如“倒数第 $n$ 位为 $1$”的经典下界），但并非所有 NFA 都会指数爆炸。B 错：NFA、DFA 与带 $\\varepsilon$ 转移的 NFA 识别能力相同，都是正则语言，子集构造给出了 NFA 到 DFA 的等价转换。C 错：删除 $\\varepsilon$ 边会改变语言，例如初态经 $\\varepsilon$ 边才能到达接受态时，空串会被误拒；正确做法是把 $\\varepsilon$-闭包并入每个状态的转移和初态。D 错：上界 $2^n$ 不意味着每个等价 DFA 都至少这么大，例如一个 DFA 本身就是 NFA，只需 $n$ 个状态。"
+  },
+  {
+    "id": "cs/theory-of-computation/automata#2",
+    "node": "cs/theory-of-computation/automata",
+    "difficulty": 2,
+    "type": "short",
+    "question": "构造识别 $L=\\{w\\in\\{0,1\\}^*: w\\text{ 以 }01\\text{ 结尾}\\}$ 的 DFA（允许非最小），写出转移表，并用状态等价说明可化为 3 个状态。",
+    "options": [],
+    "answer": "四状态即可：A: $0\\to C,\\ 1\\to B$；B: $0\\to C,\\ 1\\to B$；C: $0\\to C,\\ 1\\to D$；D: $0\\to C,\\ 1\\to B$。初态 A，接受态 D。A 与 B 的转移和接受性完全相同，合并得三状态：$q_0:0\\to q_1,1\\to q_0$；$q_1:0\\to q_1,1\\to q_2$；$q_2:0\\to q_1,1\\to q_0$，初态 $q_0$，接受态 $q_2$。",
+    "hint": "让状态记住“当前已匹配模式 01 的最长前缀长度”。读到一个 1 后再读到 0，仍然只应记作匹配了“0”；一旦读到 01，只接受而不必停机。",
+    "explanation": "先造一个四状态 DFA：A 表示还没有可用于构成 01 结尾的后缀（初态），B 表示后缀为 1，C 表示后缀为 0，D 表示后缀为 01（接受态）。转移表为\nA: $0\\to C,1\\to B$；\nB: $0\\to C,1\\to B$；\nC: $0\\to C,1\\to D$；\nD: $0\\to C,1\\to B$。\n读入 0 后新的可用后缀总是 0（或 01 后再接 0 得到后缀 0）；只有在 C 中读到 1 才会形成后缀 01；在 D 中读到 0、1 分别留下后缀 0、1。因此每次进入 D 恰好意味着读完的串以 01 结尾，且读入其他位就根据新的后缀重新判断，故该 DFA 正确。A 与 B 对每个输入都转移到相同状态，且都不是接受态，所以等价，可合并为 $q_0$；$q_1$ 对应 C，$q_2$ 对应 D，得到三状态 DFA。它还是最小的：$q_0$ 和 $q_2$ 由空串区分，$q_0$ 和 $q_1$ 由输入 1 区分（从 $q_1$ 读到 1 进入接受态，从 $q_0$ 读到 1 仍在 $q_0$），所以三个状态两两不等价。这个三状态机也正好对应右侧等价关系所给的最小化结果。"
+  },
+  {
+    "id": "cs/theory-of-computation/automata#3",
+    "node": "cs/theory-of-computation/automata",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "构造一个 DFA，识别 $L=\\{w\\in\\{0,1\\}^*:\\text{把 }w\\text{ 视为允许前导零的二进制数时，其值能被 }3\\text{ 整除}\\}$（空串视为 0）。写出状态含义、转移表，并证明状态数最少为 3。",
+    "options": [],
+    "answer": "设状态 $q_r$ 表示当前前缀的二进制值模 3 为 $r$（$r=0,1,2$），初态与接受态均为 $q_0$。转移为\n$q_0:0\\to q_0,1\\to q_1$；\n$q_1:0\\to q_2,1\\to q_0$；\n$q_2:0\\to q_1,1\\to q_2$。\n三个状态都可达，且两两可区分，故最少为 3。",
+    "hint": "读到新的一位 $b$ 时，新值等于旧值乘 2 加 $b$，所以余数按 $r\\mapsto(2r+b)\\bmod 3$ 更新。",
+    "explanation": "令 $q_r$ 表示已读前缀的数值模 3 的余数为 $r$。读入 0 或 1 后，新数值为 $2r+b$，故按 $(2r+b)\\bmod3$ 转移到相应状态。于是转移表如上。初态 $q_0$ 表示空串数值 0；读完整个串后处于 $q_0$ 当且仅当数值 mod 3 为 0，所以 $q_0$ 同时为接受态。正确性由对输入长度的归纳立即得到。最少性：$q_0$ 由空串可达；$q_1$ 由 1 可达；$q_2$ 由 10 可达。$q_0$ 与 $q_1$ 由空串的接受性区分（$q_0$ 接受、$q_1$ 不接受），$q_0$ 与 $q_2$ 同样；$q_1$ 与 $q_2$ 由输入 1 区分：从 $q_1$ 读 1 到 $q_0$（接受），从 $q_2$ 读 1 仍在 $q_2$（不接受）。所以 3 个状态对应三种互不相同的右语言，任何 DFA 至少需要 3 个状态。"
+  },
+  {
+    "id": "cs/theory-of-computation/automata#4",
+    "node": "cs/theory-of-computation/automata",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用泵引理证明 $L=\\{0^n1^n:n\\ge 0\\}$ 不是正则语言。",
+    "options": [],
+    "answer": "设泵长度为 $p$，取 $w=0^p1^p$。任一满足 $|xy|\\le p$、$y\\ne\\varepsilon$ 的拆分中 $y\\in0^+$。泵 $i=2$ 后得到 $0^{p+|y|}1^p\\notin L$（$i=0$ 也会破坏等量）。矛盾，故 $L$ 非正则。",
+    "hint": "$w$ 的前 $p$ 位全是 0，而 $|xy|\\le p$；因此 $y$ 只能是若干 0。保持 1 的数量不变，只增加/删除 0，就无法保持 $0^n1^n$。",
+    "explanation": "反设 $L$ 正则，由正则语言的泵引理存在泵长度 $p\\ge1$，使任意长度至少 $p$ 的串 $w\\in L$ 都能写成 $w=xyz$，满足 $|xy|\\le p$、$y\\ne\\varepsilon$，且对所有 $i\\ge0$ 有 $xy^iz\\in L$。取 $w=0^p1^p\\in L$。考虑任一合法拆分 $w=xyz$：因为 $|xy|\\le p$，$xy$ 只覆盖 $w$ 开头的一段，全部落在 $0^p$ 之内，故 $y=0^k$ 对某个 $k\\ge1$。取 $i=2$，得到 $xy^2z=0^{p+k}1^p$；其 0 的个数 $p+k$ 与 1 的个数 $p$ 不相等，故不属于 $L$。这与泵引理“对所有 $i$ 仍在 $L$ 中”矛盾。因此 $L$ 不是正则语言。这里不能把 $y$ 选成含 1 的串，因为 $|xy|\\le p$ 迫使 $y$ 的位置在前 $p$ 个字符内；这正是取 $0^p1^p$ 的原因。"
+  },
+  {
+    "id": "cs/theory-of-computation/automata#5",
+    "node": "cs/theory-of-computation/automata",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "$L=\\{0^n1^n2^n:n\\ge0\\}$ 不是上下文无关语言。请用上下文无关语言的泵引理给出证明思路，并解释为什么一个下推自动机（单栈）不能同时核对 0–1 与 1–2 两对计数。",
+    "options": [],
+    "answer": "设泵长度为 $p$，取 $s=0^p1^p2^p$，写成 $s=uvxyz$，其中 $|vxy|\\le p$、$|vy|\\ge1$。由于同时含一个 0 和一个 2 的子串至少要跨过中间 $p$ 个 1（长度至少 $p+2>p$），$vxy$ 至多涉及两种符号。泵 $i=2$ 时至少一个符号数增加，而至少有一种符号数保持 $p$ 不变，三个计数不可能再相等，矛盾。单栈在核对 $0^n1^n$ 时已经把栈中的 0 匹配信息弹出，无法同时保存 $n$ 去核对 $2^n$；下推自动机没有第二个栈。",
+    "hint": "取 $s=0^p1^p2^p$。利用 $|vxy|\\le p$ 的限制，说明 $vxy$ 不可能同时含 0 和 2；再取 $i=2$，看不被 $v,y$ 涉及的符号的个数。",
+    "explanation": "假设 $L$ 是上下文无关语言，泵引理给出泵长度 $p\\ge1$。取 $s=0^p1^p2^p\\in L$，写成 $s=uvxyz$，满足 $|vxy|\\le p$、$|vy|\\ge1$，且所有 $i\\ge0$ 的 $uv^ixy^iz$ 都在 $L$。先看 $vxy$ 涉及的符号：若它同时含 0 和 2，则在 $s$ 中它必须从某个 0 延伸到某个 2，因而包含夹在最后一个 0 和第一个 2 之间的全部 $p$ 个 1，长度至少 $p+2$，这与 $|vxy|\\le p$ 矛盾。所以 $vxy$ 至多涉及两种符号（也可能只在一种符号块内或跨 0–1、1–2 边界）。取 $i=2$：$vy$ 非空，$uv^2xy^2z$ 中至少有一种符号的个数增加；而至少有一种符号没有出现在 $vxy$ 中（三种符号中至多涉及两种），其个数保持 $p$。假如泵后的串仍在 $L$ 中，它的三种符号个数必须相等；但未被改动的那个计数是 $p$，被改动的计数至少变为 $p+1$，矛盾。因此 $L$ 不是上下文无关语言。直观上，PDA 只有一个栈：读 0 时可压入 $n$ 个标记、读 1 时逐个弹出以核对 $n$，但验证完 $0^n1^n$ 后栈已空，$n$ 没有被保留下来，读 2 时就没有可用于比较的计数器。若要让栈同时记住两份独立的计数，需要两个栈，而两栈自动机已经是图灵机的能力范围。"
+  },
+  {
+    "id": "cs/theory-of-computation/turing#1",
+    "node": "cs/theory-of-computation/turing",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于图灵可识别语言（递归可枚举语言）与可判定语言，下列说法正确的是：",
+    "options": [
+      "A. 每个图灵可识别语言都是可判定的：识别器既然能识别 $L$，就总能判断输入是否属于 $L$",
+      "B. 若 $L$ 可判定，则 $L$ 与 $\\overline L$ 都图灵可识别",
+      "C. $L$ 图灵可识别当且仅当 $\\overline L$ 图灵可识别",
+      "D. 停机问题的补集 $\\overline{\\mathrm{HALT}}$ 是图灵可识别的，但不可判定"
+    ],
+    "answer": "B",
+    "hint": "区分“接受时停机”与“对所有输入都停机”；若 $L$ 与补集都可识别，可以用并行模拟构造判定器。",
+    "explanation": "A 错：图灵可识别只要求输入在 $L$ 时存在停机接受的运行；对不在 $L$ 的输入，识别器可能永不停机，所以不一定是判定器。B 对：若判定器 $D$ 对 $L$ 总停机，则在 $L$ 时接受、否则拒绝；交换接受与拒绝就得到 $\\overline L$ 的判定器，故二者都可识别。C 错：$\\mathrm{HALT}$ 是图灵可识别的，但 $\\overline{\\mathrm{HALT}}$ 不是；否则两者并行模拟将给出 HALT 的判定器。D 错：HALT 是图灵可识别的且不可判定，而它的补集不是图灵可识别的。"
+  },
+  {
+    "id": "cs/theory-of-computation/turing#2",
+    "node": "cs/theory-of-computation/turing",
+    "difficulty": 2,
+    "type": "short",
+    "question": "通用图灵机 $U$ 为什么能模拟任意图灵机 $M$ 在输入 $w$ 上的运行？它能否因此判定停机问题，即对任意 $\\langle M,w\\rangle$ 总能在有限时间内回答 $M$ 在 $w$ 上是否停机？说明原因。",
+    "options": [],
+    "answer": "把 $M$ 的转移表和 $w$ 编码在同一条带上，$U$ 逐步解释编码并更新模拟格局；$M$ 停机时 $U$ 也停机并给出相同结果。但 $M$ 不停机时 $U$ 会无限模拟下去，不能识别“永不停机”；若 $U$ 能判定停机问题就会推出 HALT 可判定，与停机问题不可判定矛盾。",
+    "hint": "$U$ 是一种“程序可以读取程序描述”的机器：输入是 $\\langle M,w\\rangle$ 的编码；$U$ 按 $M$ 的转移规则一格一格重放计算。",
+    "explanation": "$U$ 的输入是 $\\langle M,w\\rangle$ 的编码。它先在带子上保存 $M$ 的有限转移表，然后以 $w$ 为初始带内容，逐步模拟 $M$：每一步查找当前状态与读写头下符号对应的规约，更新状态、改写符号、移动读写头。因此如果 $M$ 在 $w$ 上经过 $t$ 步停机，$U$ 经过与 $t$ 相关的有限步后也会停机并输出同样的接受/拒绝结果。这就是“通用性”。但若 $M$ 在 $w$ 上永不停机，$U$ 也会永远模拟下去，不会主动知道“它永远不会停”。所以 $U$ 只是 HALT 的图灵识别器（半判定器）：HALT 成员时最终接受，非成员时可能不停机。若 $U$ 加上能判断“模拟是否永不停止”的机制，就会得到 HALT 的判定器，而 HALT 不可判定（可用对角线法或归约 $A_{\\mathrm{TM}}$ 到 HALT 证明），矛盾。故通用机不能判定停机问题。"
+  },
+  {
+    "id": "cs/theory-of-computation/turing#3",
+    "node": "cs/theory-of-computation/turing",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "所有图灵机的描述都是有限字符串，因此全体图灵机只有可数多个；而 $\\{0,1\\}^*$ 的子集（即全部语言）有不可数多个。请用二进制串编码与康托定理说明这两个事实，并推出存在不可判定语言，甚至存在不是图灵可识别的语言。",
+    "options": [],
+    "answer": "图灵机可编码成有限二进制串，有限串集可数；语言是 $\\{0,1\\}^*$ 的子集，与无限二进制序列对应，其幂集基数为 $2^{\\aleph_0}$。可数多台图灵机只能识别可数多个语言，故至少有一个语言不被任何图灵机识别；同理也至少有一个语言不可判定。",
+    "hint": "图灵机的编码是“一个有限串”，而每个语言对应一个无穷的 0/1 特征序列。康托定理说明 $\\mathcal P(\\mathbb N)$ 不可数，而图灵机集合是 $\\mathbb N$ 级别的可数集。",
+    "explanation": "把每台图灵机的状态、转移表等按固定格式编码成有限二进制串，并在前面加长度或分隔符；不同机器至少有一个编码。全体有限二进制串的集合可数（按长度分层，每层有限），所以图灵机集合可数。另一方面，$\\{0,1\\}^*$ 本身可数，枚举为 $s_0,s_1,\\ldots$；每个语言 $L\\subseteq\\{0,1\\}^*$ 唯一对应一个无限二进制序列 $b_L(i)=1\\iff s_i\\in L$。所有无限二进制序列的集合与 $\\mathcal P(\\mathbb N)$ 等势，由康托对角线法不可数；所以全体语言不可数，基数为 $2^{\\aleph_0}$。每个图灵机至多识别一个语言，且只有可数多台图灵机，故图灵可识别的语言至多可数；而所有语言不可数，因此存在不是图灵可识别的语言。每个可判定语言当然可识别，故这样的语言（以及更多语言）不可判定。这个计数论证是非构造性的：它证明某个语言不可判定，但没有指出具体是哪一个；具体例子如 $A_{\\mathrm{TM}}$ 及其补集则用对角线/归约另行给出。"
+  },
+  {
+    "id": "cs/theory-of-computation/turing#4",
+    "node": "cs/theory-of-computation/turing",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $L_{\\mathrm{FIN}}=\\{\\langle M\\rangle: L(M)\\text{ 是有限语言}\\}$，$\\mathrm{HALT}=\\{\\langle M,w\\rangle:M\\text{ 在输入 }w\\text{ 上最终停机}\\}$。证明 $\\mathrm{HALT}\\le_m L_{\\mathrm{FIN}}$，从而 $L_{\\mathrm{FIN}}$ 不可判定。",
+    "options": [],
+    "answer": "给定 $\\langle M,w\\rangle$，构造图灵机 $N$：在输入 $x$ 上模拟 $M$ 在 $w$ 上运行 $|x|$ 步；若此间 $M$ 停机则拒绝，否则接受。若 $M$ 在 $w$ 上于 $t$ 步停机，$N$ 只接受 $|x|<t$ 的串，语言有限；若 $M$ 永不停机，$N$ 接受所有串，语言无限。因此 $(M,w)\\in\\mathrm{HALT}\\iff\\langle N\\rangle\\in L_{\\mathrm{FIN}}$；该映射可计算，所以 $\\mathrm{HALT}\\le_m L_{\\mathrm{FIN}}$。HALT 不可判定，故 $L_{\\mathrm{FIN}}$ 不可判定。",
+    "hint": "要让“$M$ 在 $w$ 上停机”对应“$N$ 的语言有限”，可以让 $N$ 用一个随输入变长的运行时限；一旦 $M$ 在时限内停机，就拒绝，从而只留下有限多个短串。",
+    "explanation": "归约的映射 $f(\\langle M,w\\rangle)=\\langle N\\rangle$ 如下构造。$N$ 忽略具体字符而只看输入长度：在输入 $x$ 上模拟 $M$ 在 $w$ 上运行；若 $M$ 在至多 $|x|$ 步内停机，则 $N$ 拒绝；否则 $N$ 接受。$N$ 对每个输入都在 $|x|$ 步内作出决定，因此是合法的图灵机（而且总是停机）。现在分两种情况：\n1. 若 $M$ 在 $w$ 上经过 $t$ 步停机，则对 $|x|<t$ 的 $x$，$N$ 的模拟在 $|x|$ 步内还没看到停机，故接受；对 $|x|\\ge t$ 的 $x$，模拟在 $|x|$ 步内会看到停机，故拒绝。因此 $L(N)=\\{x:|x|<t\\}$ 是有限语言。\n2. 若 $M$ 在 $w$ 上永不停机，则对任意 $x$，$N$ 的 $|x|$ 步模拟都看不到停机，故接受；于是 $L(N)=\\{0,1\\}^*$ 是无限语言。\n于是 $(M,w)\\in\\mathrm{HALT}$ 当且仅当 $\\langle N\\rangle\\in L_{\\mathrm{FIN}}$。从 $M,w$ 到 $N$ 的描述显然可计算（且可在多项式时间内写出），故 $\\mathrm{HALT}\\le_m L_{\\mathrm{FIN}}$。由于 HALT 不可判定，若 $L_{\\mathrm{FIN}}$ 可判定，则 HALT 可判定，矛盾；所以 $L_{\\mathrm{FIN}}$ 不可判定。注：由 Rice 定理，任何非平凡的语义性质都不可判定，$L_{\\mathrm{FIN}}$ 只是其中一个例子。"
+  },
+  {
+    "id": "cs/theory-of-computation/turing#5",
+    "node": "cs/theory-of-computation/turing",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "证明 $A_{\\mathrm{TM}}$ 的补集不是图灵可识别的。若一个语言 $L$ 与其补集 $\\overline L$ 都图灵可识别，如何构造 $L$ 的判定器？由此说明为什么“$L$ 与 $\\overline L$ 都图灵可识别”等价于“$L$ 可判定”。",
+    "options": [],
+    "answer": "$A_{\\mathrm{TM}}$ 可识别但不可判定。若 $\\overline{A_{\\mathrm{TM}}}$ 也可识别，就并行（dovetail）运行两台识别器：输入 $x$ 恰属于二者之一，故恰有一台最终接受；由谁接受即可判定 $x$ 是否属于 $A_{\\mathrm{TM}}$，矛盾。所以补集不可识别。一般地，$L$ 可判定 $\\iff$ $L$ 与 $\\overline L$ 都可识别：正向用同一判定器交换接受/拒绝；反向将两个识别器并行运行，必有一台接受，据此接受或拒绝。",
+    "hint": "两台识别器分别识别 $L$ 和 $\\overline L$；对任意输入，恰好一个接受。逐个轮流模拟两台机器，谁先接受就给出答案。",
+    "explanation": "先回忆 $A_{\\mathrm{TM}}=\\{\\langle M,w\\rangle:M\\text{ 在 }w\\text{ 上接受}\\}$。它由图灵可识别语言 $U$：把 $\\langle M,w\\rangle$ 交给通用图灵机模拟，$M$ 接受时 $U$ 接受；$M$ 拒绝或不停机时 $U$ 拒绝或不停机。$A_{\\mathrm{TM}}$ 不可判定是经典结论（可对角线证明，或归约 HALT）。反设 $\\overline{A_{\\mathrm{TM}}}$ 图灵可识别，设 $M_1$ 识别 $A_{\\mathrm{TM}}$、$M_2$ 识别 $\\overline{A_{\\mathrm{TM}}}$。给定 $x$，构造一个总是停机的判定器：并行逐步模拟 $M_1$ 与 $M_2$（即第 1 步各走一步，第 2 步再各走一步，如此交替）；因为 $x$ 要么在 $A_{\\mathrm{TM}}$ 要么在补集，恰有一个识别器最终接受。若 $M_1$ 先接受就接受 $x$；若 $M_2$ 先接受就拒绝 $x$。两台识别器不可能同时接受，因为二者识别的语言互补；且至少一台会最终接受，所以该过程总是停机并给出正确答案，得到 $A_{\\mathrm{TM}}$ 的判定器，矛盾。故 $\\overline{A_{\\mathrm{TM}}}$ 不是图灵可识别的。一般命题：若 $L$ 可判定，则 $L$ 与 $\\overline L$ 都由同一判定器交换接受/拒绝得到，故都可识别；反之若二者都可识别，按上述并行模拟构造判定器。因此可判定性恰好等价于同时具有图灵可识别性和补图灵可识别性（co-r.e.）。这也解释了为什么 $A_{\\mathrm{TM}}$ 虽然可识别，却不是可判定的：它的补集不可识别。"
+  },
+  {
+    "id": "cs/theory-of-computation/complexity#1",
+    "node": "cs/theory-of-computation/complexity",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列关系或等式中，哪一个是目前已知成立的？",
+    "options": [
+      "A. $\\mathrm P=\\mathrm{NP}$",
+      "B. $\\mathrm{NP}=\\mathrm{coNP}$",
+      "C. $\\mathrm{PSPACE}=\\mathrm{NPSPACE}$",
+      "D. $\\mathrm P=\\mathrm{PSPACE}$"
+    ],
+    "answer": "C",
+    "hint": "回忆萨维奇（Savitch）定理：非确定空间 $f(n)$ 可被确定空间 $f(n)^2$ 模拟。把 $f$ 取成多项式，并想一想 P 与 NP、P 与 PSPACE 是否为已证等式。",
+    "explanation": "C 对：Savitch 定理给出 $\\mathrm{NSPACE}(f(n))\\subseteq\\mathrm{DSPACE}(f(n)^2)$（对 $f(n)\\ge\\log n$），取 $f$ 为多项式即得 $\\mathrm{NPSPACE}\\subseteq\\mathrm{PSPACE}$；反向包含是显然的，所以 $\\mathrm{PSPACE}=\\mathrm{NPSPACE}$。A、B 都是著名的未解问题；D 也未知（若 $\\mathrm P=\\mathrm{PSPACE}$，则会推出 $\\mathrm P=\\mathrm{NP}$；反向是否成立也未知，目前都未证明）。已知的包含链是 $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}=\\mathrm{NPSPACE}\\subseteq\\mathrm{EXP}\\subseteq\\mathrm{NEXP}\\subseteq\\mathrm{EXPSPACE}$；除此之外，这些对应类之间没有已知的相等关系。"
+  },
+  {
+    "id": "cs/theory-of-computation/complexity#2",
+    "node": "cs/theory-of-computation/complexity",
+    "difficulty": 2,
+    "type": "short",
+    "question": "NP 常被等价地定义为“存在多项式长度的证书，且可在多项式时间内验证”。解释这一验证器刻画与“非确定图灵机在多项式时间内接受”为何等价，并用 CLIQUE（团）问题说明证书与验证器分别是什么。",
+    "options": [],
+    "answer": "非确定图灵机在多项式时间内接受，等价于它可以先“猜”一条长度至多多项式规模的证书，再用多项式时间的确定过程检验；反过来，验证器的计算可让非确定图灵机逐位猜出证书再运行验证器。对 CLIQUE 的实例 $\\langle G,k\\rangle$，证书可以取 $k$ 个顶点组成的集合 $S$；验证器检查 $|S|=k$、顶点互异，并检查 $S$ 中每一对顶点之间都有边，全部检查可在多项式时间内完成。",
+    "hint": "证书长度必须为输入长度 $n$ 的某个多项式 $p(n)$；验证器本身是确定型图灵机，时间复杂度为 $O(n^c)$，不能“猜”。对 CLIQUE，猜的是哪些顶点。",
+    "explanation": "设语言 $L\\in\\mathrm{NP}$，有一台非确定图灵机 $M$ 在时间 $p(n)$ 内判定 $L$。若 $x\\in L$，取 $M$ 的一条接受计算路径，把每一步的非确定选择记录下来作为证书 $c$，则 $|c|\\le p(|x|)$；验证器逐位按 $c$ 的指令确定性地重放 $M$，在多项式时间内验证并接受。反之，若存在多项式长度的证书与多项式时间验证器 $V$，非确定图灵机可以先逐位非确定地写出证书，再确定性地运行 $V$，总时间仍为多项式，故 $L\\in\\mathrm{NP}$。对 CLIQUE：输入是图 $G=(V,E)$ 和整数 $k$（通常用二进制表示），问是否有 $k$ 个两两相邻的顶点。证书 $S$ 是 $k$ 个顶点的列表，长度 $O(k\\log|V|)$；验证器检查 $S$ 中顶点互异、数量为 $k$，然后对 $S$ 的每一对顶点检查边是否在 $E$ 中，耗时 $O(k^2)$（以邻接矩阵为例还含输入本身的 $|V|^2$）。若 $k>|V|$ 或 $k<0$，验证器可直接拒绝。因此 CLIQUE 有一个多项式时间验证器，属于 NP。"
+  },
+  {
+    "id": "cs/theory-of-computation/complexity#3",
+    "node": "cs/theory-of-computation/complexity",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某非确定图灵机在长度为 $n$ 的输入上最多运行 $T(n)=n^2$ 步，每个计算格局至多有两个后继。一个确定图灵机通过穷举整棵计算树来模拟它。最坏情况下计算树有多少叶子、多少个节点？由此给出确定模拟的时间上界（用 $O(\\cdot)$ 或 $2^{O(\\cdot)}$ 表示）。",
+    "options": [],
+    "answer": "叶子至多 $2^{n^2}$；整棵树至多 $1+2+\\cdots+2^{n^2}=2^{n^2+1}-1$ 个节点，故若每个节点用常数时间处理，可在 $O(2^{n^2})$ 时间（即 $2^{O(n^2)}$）内判定，从而 $\\mathrm{NTIME}(n^2)\\subseteq\\mathrm{DTIME}(2^{O(n^2)})$。",
+    "hint": "深度不超过 $T(n)$、每个节点最多两个孩子的树最多有 $2^{T(n)}$ 个叶子；用等比数列求和计算全部节点数。",
+    "explanation": "模拟的每一步对应树的一层，根节点是初始格局。非确定图灵机最多有 $T(n)$ 层，且每层最多把上一层的每个格局分成至多两个格局，所以深度 $T(n)$ 的满二叉树是节点数最多的情形。叶子至多 $2^{T(n)}=2^{n^2}$ 个；第 $i$ 层至多 $2^i$ 个节点，因此总节点数至多\n$$\\sum_{i=0}^{n^2}2^i=2^{n^2+1}-1=O(2^{n^2}).$$\n若每个节点用常数时间处理（读入格局、按转移表枚举后继、继续 DFS），确定模拟时间为 $O(2^{n^2})$；若每次从根重放某条长度为 $O(n^2)$ 的路径，则为 $O(n^2 2^{n^2})$，仍是 $2^{O(n^2)}$。因此 $\\mathrm{NTIME}(n^2)\\subseteq\\mathrm{DTIME}(2^{O(n^2)})$。注意这里只给出上界，而且是一般非确定机的指数模拟；并不表示 $2^{O(n^2)}$ 是最优下界。"
+  },
+  {
+    "id": "cs/theory-of-computation/complexity#4",
+    "node": "cs/theory-of-computation/complexity",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 $\\mathrm{PSPACE}\\subseteq\\mathrm{EXP}$：任意由多项式空间图灵机判定的语言，都可以由一台时间被 $2^{n^{O(1)}}$ 限制的确定图灵机判定。",
+    "options": [],
+    "answer": "设机器在长度 $n$ 的输入上只使用 $s=O(n^k)$ 个带格。其格局由状态、读写头位置和至多 $s$ 个带符号组成，总数至多 $N=|Q|(s+1)|\\Gamma|^s=2^{O(s)}$。若机器在 $N$ 步内未接受，则 $N+1$ 个格局中必有重复；确定型机器一旦重复格局就永远循环，因此可拒绝。模拟 $N$ 步只需 $O(N)$ 时间，即 $2^{O(n^k)}$。",
+    "hint": "用格局计数：状态数是常数，读写头有 $s+1$ 个位置，$s$ 个格各有 $|\\Gamma|$ 种符号。若超过格局总数还未接受，就会重复；重复后确定型计算进入周期，不再可能接受。",
+    "explanation": "设 $L\\in\\mathrm{PSPACE}$。由 Savitch 定理 $\\mathrm{PSPACE}=\\mathrm{NPSPACE}$，可设 $L$ 由一台确定型图灵机 $M$ 判定（若用非确定型定义，先取等价的确定型多项式空间机）。设 $M$ 在长度 $n$ 的输入上使用至多 $s=O(n^k)$ 个带格，其中 $k$ 为常数；$M$ 对每个输入停机。一个格局包含当前状态（$|Q|$ 种可能）、读写头位置（$s+1$ 种可能）和 $s$ 个格子上的符号（$|\\Gamma|^s$ 种可能），因此格局总数至多\n$$N=|Q|(s+1)|\\Gamma|^s=2^{O(s)}=2^{O(n^k)}.$$\n构造确定型判定器 $D$：在输入 $x$ 上模拟 $M$，并计数步数；若 $M$ 在不超过 $N$ 步内接受则接受，若拒绝则拒绝；若 $N$ 步后仍既未接受也未拒绝，则拒绝。正确性：若 $M$ 停机，$D$ 能正确得到结果；若它运行超过 $N$ 步仍未接受，则时刻 $0,1,\\ldots,N$ 的 $N+1$ 个格局落在至多 $N$ 个可能格局中，必有两个相同，例如第 $i<j$ 步相同。由于 $M$ 是确定型的，从该相同格局出发的后续计算完全相同，于是第 $i$ 步后的计算会以周期 $j-i$ 循环；它既没在第 $i$ 步前接受，以后也永远不会接受，所以 $D$ 拒绝是正确的。$D$ 运行 $O(N)$ 步，$N=2^{O(n^k)}$，故 $D\\in\\mathrm{DTIME}(2^{n^{O(1)}})=\\mathrm{EXP}$。因此 $\\mathrm{PSPACE}\\subseteq\\mathrm{EXP}$。这个论证也说明为什么“空间小”并不意味着“时间短”：格局数随空间指数增长，判定可能要在指数时间内数到重复。"
+  },
+  {
+    "id": "cs/theory-of-computation/complexity#5",
+    "node": "cs/theory-of-computation/complexity",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "Savitch 定理给出 $\\mathrm{NSPACE}(f(n))\\subseteq\\mathrm{DSPACE}(f(n)^2)$，取 $f$ 为多项式即得 $\\mathrm{PSPACE}=\\mathrm{NPSPACE}$。为什么不能把类似思想用于时间，从而证明 $\\mathrm P=\\mathrm{NP}$？请从“空间可重用”和“枚举路径的代价”两方面说明。",
+    "options": [],
+    "answer": "Savitch 用递归地枚举中点来判定“两个格局之间是否有长度至多 $2^i$ 的路径”：只保存常数个格局，虽需反复重算，但空间可以重用，总空间 $O(f(n)^2)$。确定型穷举时，枚举中点和重算递归子问题会使总时间达到 $2^{O(f(n)^2)}$；对 NP 的非确定机，$f(n)$ 可取多项式，但得到的确定算法只在多项式空间中运行，时间仍可能是指数级，不能推出 $\\mathrm P=\\mathrm{NP}$。时间不能像空间那样只保留少量格局后“重用”：确定型机器必须实际检查足够多的非确定路径，空间复用并不能把指数级的重算变成多项式时间。",
+    "hint": "Savitch 的递归把“从 $C$ 到 $C'$ 在 $2^i$ 步内可达”分成存在中点 $C''$，使两段各在 $2^{i-1}$ 步内可达；空间只需记录当前递归路径上的几个格局。",
+    "explanation": "设非确定图灵机 $N$ 在时间 $T(n)=n^{O(1)}$ 内判定 $L$。它使用的空间也不超过 $T(n)$，故 $L\\in\\mathrm{NSPACE}(n^{O(1)})$。Savitch 定理给出 $L\\in\\mathrm{DSPACE}(n^{O(1)})$，于是 $\\mathrm{NP}\\subseteq\\mathrm{PSPACE}$（事实上已知）。为什么不再进一步得到 $\\mathrm{NP}\\subseteq\\mathrm P$？Savitch 的可达性判定采用递归：要判断格局 $C$ 到 $C'$ 是否有长度 $\\le 2^i$ 的计算路径，枚举所有可能的中间格局 $C''$，递归判断 $C$ 到 $C''$ 和 $C''$ 到 $C'$ 是否各有长度 $\\le 2^{i-1}$ 的路径。每一层只需存常数个格局，所以空间是 $O(f(n))$ 的两层递归叠加，得到 $O(f(n)^2)$；但递归树有 $2^i$ 量级的分支，重复计算使得运行时间上界达到 $2^{O(f(n)^2)}$，对 $f=n^{O(1)}$ 就是指数时间。空间可重用：算完一段后可以释放局部存储、再算另一段；时间却是累加的，确定型机器要确认没有更短的接受路径，必须穷尽足够多的路径，不能靠“把空间释放再复用”来消除时间。已知的确定型模拟一般给出 $\\mathrm{NTIME}(T)\\subseteq\\mathrm{DTIME}(2^{O(T)})$ 一类指数上界，而没有多项式时间的模拟；$\\mathrm P=\\mathrm{NP}$ 仍是未解问题。"
+  },
+  {
+    "id": "cs/theory-of-computation/reductions#1",
+    "node": "cs/theory-of-computation/reductions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在多项式时间多一归约下，关于 NP-hard 与 NP-complete，下列说法正确的是：",
+    "options": [
+      "A. NP-complete 问题必须本身属于 NP，而 NP-hard 问题不必属于 NP",
+      "B. 所有 NP-hard 问题都是不可判定的",
+      "C. 若 $\\mathrm P\\ne\\mathrm{NP}$，NP-complete 问题仍可在多项式时间内求解，因为它们的证书可快速验证",
+      "D. 若 NP-hard 问题有多项式时间算法，则可推出 NP-hard 与 NP 是同一个集合"
+    ],
+    "answer": "A",
+    "hint": "NP-hard 只要求“至少和 NP 中的每个问题一样难”（所有 NP 语言都可归约到它）；NP-complete 还要“自己也在 NP 里”。想一想停机问题与 SAT 分别满足哪些条件。",
+    "explanation": "A 对：若语言 $H$ NP-hard，指每个 $L'\\in\\mathrm{NP}$ 都有 $L'\\le_p H$；若还要求 $H\\in\\mathrm{NP}$，才称为 NP-complete。B 错：SAT 是 NP-complete，当然是可判定的（穷举所有赋值即可），所以 NP-hard 问题不必不可判定。C 错：证书可验证不等于证书可快速找到；若 P≠NP，则 NP-complete 问题不属于 P，不存在多项式时间算法。D 错：若有 NP-hard 问题 $H\\in\\mathrm P$，则对所有 $L'\\in\\mathrm{NP}$ 有 $L'\\le_p H\\in\\mathrm P$，推出 $\\mathrm{NP}\\subseteq\\mathrm P$，即 $\\mathrm P=\\mathrm{NP}$；但 NP-hard 问题还可以是不可判定的（如 HALT 是 NP-hard 的：任何 NP 语言都可先判定、再把结果编码为停机/不停机的实例），所以 NP-hard 并不等于 NP。"
+  },
+  {
+    "id": "cs/theory-of-computation/reductions#2",
+    "node": "cs/theory-of-computation/reductions",
+    "difficulty": 3,
+    "type": "short",
+    "question": "已知 CLIQUE（团问题）是 NP-完全的。证明 VERTEX COVER（顶点覆盖问题）是 NP-完全的。须说明它属于 NP、归约方向、多项式时间以及正确性。",
+    "options": [],
+    "answer": "顶点覆盖属于 NP：证书是覆盖集 $C$，验证它包含每条边至少一个端点即可。由 CLIQUE 归约：给定 $(G,k)$（$n$ 个顶点），取补图 $\\overline G$，输出 $(\\overline G,n-k)$。$G$ 有大小为 $k$ 的团 $S$ 当且仅当 $\\overline G$ 中 $V\\setminus S$ 是大小为 $n-k$ 的顶点覆盖（$S$ 在 $G$ 中为团 $\\iff$ 在 $\\overline G$ 中为独立集）。补图可在多项式时间内构造，故 $\\mathrm{CLIQUE}\\le_p\\mathrm{VERTEX\\ COVER}$，后者是 NP-hard；又属于 NP，故为 NP-complete。",
+    "hint": "在补图中，团变成独立集；而 $V\\setminus S$ 是顶点覆盖当且仅当 $S$ 是独立集。注意补图有同样的顶点集，边正好相反。",
+    "explanation": "VERTEX COVER 的实例是 $(H,k)$，问是否存在 $C\\subseteq V(H)$，$|C|\\le k$，使 $H$ 中每条边至少有一个端点在 $C$ 中。它属于 NP：给定 $C$，检查 $|C|\\le k$ 并扫描所有边，合法则接受，耗时多项式。为证 NP-hard，从 CLIQUE 的实例 $(G,k)$ 归约：设 $G=(V,E)$，$|V|=n$。若 $k>n$，则原实例无解，直接映到固定无解实例 $(K_2,0)$（一条边不能被 $0$ 个顶点覆盖）；以下设 $0\\le k\\le n$。构造补图 $\\overline G=(V,\\overline E)$，其中 $\\overline E=\\{\\{u,v\\}:u\\ne v,\\{u,v\\}\\notin E\\}$，输出 $(\\overline G,n-k)$。证明：$S\\subseteq V$ 是 $G$ 中大小为 $k$ 的团，当且仅当 $S$ 在 $\\overline G$ 中两两无边，即为独立集。而对任意图 $H$，$C$ 是顶点覆盖当且仅当 $V\\setminus C$ 是独立集：$C$ 覆盖每条边 $\\iff$ 不存在两端都在 $V\\setminus C$ 的边 $\\iff$ $V\\setminus C$ 是独立集。因此 $S$ 是 $G$ 中 $k$ 团 $\\iff$ $V\\setminus S$ 是 $\\overline G$ 中大小为 $n-k$ 的顶点覆盖。补图可在 $O(n^2)$ 时间内构造，$n-k$ 也可直接算出，所以这是多项式时间多一归约。CLIQUE 是 NP-complete，故 VERTEX COVER 是 NP-hard；结合它属于 NP，得它是 NP-complete。"
+  },
+  {
+    "id": "cs/theory-of-computation/reductions#3",
+    "node": "cs/theory-of-computation/reductions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "按 3-SAT 到 CLIQUE 的标准归约，处理公式\n$$\\varphi=(x\\vee y\\vee \\neg z)\\wedge(\\neg x\\vee\\neg y\\vee\\neg z)\\wedge(x\\vee\\neg y\\vee z).$$\n写出每个子句对应的顶点组、异组顶点之间连边的规则、总顶点数、边数，以及归约所取的 $k$；再给出一个大小为 $k$ 的团，并读出对应的满足赋值。",
+    "options": [],
+    "answer": "每个子句一组 3 个顶点，共 9 个顶点，取 $k=3$。不同组的两个文字若不互补（不出现 $x$ 与 $\\neg x$ 这种冲突）就连边。三组两两之间有 $9$ 对，其中冲突对分别各 2 对，所以每组对之间 7 条边，共 $3\\times7=21$ 条边。一个团：第 1 组取 $x$，第 2 组取 $\\neg y$，第 3 组取 $x$；对应赋值 $x=1,y=0$（$z$ 任取，例如 $z=0$）满足原公式。",
+    "hint": "先把每个子句的三个文字各放一个顶点。组内不连边，保证团每个子句至多选一个；不同组间只排除“互补文字”的连线，因为互补文字不能同时为真。检查三条子句的 3 对组各有多少对冲突。",
+    "explanation": "三个子句分别为\n$C_1=(x,y,\\neg z)$，$C_2=(\\neg x,\\neg y,\\neg z)$，$C_3=(x,\\neg y,z)$。\n每个子句造 3 个顶点并放在一组，组内不连边；不同组的顶点代表的两个文字若**不互补**（不存在 $p$ 与 $\\neg p$ 的配对）就连边。于是候选团必为每组取一个顶点，大小为 3。$C_1$ 与 $C_2$ 之间冲突对是 $(x,\\neg x)$、$(y,\\neg y)$，其余 $9-2=7$ 条边；$C_1$ 与 $C_3$ 冲突对是 $(y,\\neg y)$、$(\\neg z,z)$，有 7 条边；$C_2$ 与 $C_3$ 冲突对是 $(\\neg x,x)$、$(\\neg z,z)$，有 7 条边。共 $9$ 个顶点、$21$ 条边，$k=3$。取团 $\\{x(C_1),\\neg y(C_2),x(C_3)\\}$：它们两两来自不同组且两两不互补，所以是团。令 $x=1$、$y=0$ 可使 $x$、$\\neg y$、$x(C_3)$ 都为真；取 $z=0$（或 $z=1$ 也可以，此时 $C_3$ 由 $x$ 满足），则 $C_1,C_2,C_3$ 都有一个真文字，$\\varphi$ 可满足。这个 $x=1,y=0,z=0$ 就是一个满足赋值。反之，任意大小为 3 的团每组取一个且不互补，这些文字可同时为真，因而对应一个满足赋值；这验证了归约的正确性。"
+  },
+  {
+    "id": "cs/theory-of-computation/reductions#4",
+    "node": "cs/theory-of-computation/reductions",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "Cook–Levin 定理说 SAT 是 NP-完全的。请说明其证明框架：对任意 $L\\in\\mathrm{NP}$ 和判定 $L$ 的非确定图灵机 $N$（输入长度 $n$ 时运行至多 $p(n)$ 步），如何从输入 $x$ 构造布尔公式 $\\varphi_x$？计算表有多大？为什么只需局部约束？为什么 $\\varphi_x$ 可满足当且仅当 $x\\in L$？",
+    "options": [],
+    "answer": "对 $x$ 构造 $(p(n)+1)\\times(p(n)+1)$ 的计算表，行是时刻、列是带格；用布尔变量记录每格符号、每行状态与读写头位置。要求初始行是 $x$ 加空白的初始格局、每行恰有一个状态和读写头、每格恰有一个符号、接受状态出现在终行；再用每个 $2\\times3$ 窗口的局部转移规约保证下一行由上一行按 $N$ 的规则得到。变量和约束均为 $O(p(n)^2)$ 个，每个局部约束可写成常数大小的 CNF，故 $\\varphi_x$ 可在多项式时间内构造且规模为多项式。可满足的计算表即一条接受计算；反之接受计算给出满足赋值。因此 $L\\le_p\\mathrm{SAT}$；SAT 显然在 NP 中，所以 SAT 是 NP-complete。",
+    "hint": "图灵机的读写头每一步只移动到相邻格，带上的改变也只发生在当前读写头下；所以比较相邻两行时，只需看当前读写头附近的常数个窗口。",
+    "explanation": "证明思路如下。先标准化 $N$：若它提前接受，就让它在接受状态中继续运行到第 $p(n)$ 步，因此可假设接受恰发生在 $p(n)$ 步内（或要求在终行到达接受状态）。构造的带符号变量、状态变量、头位置变量及约束如下：\n1. 计算表有 $p(n)+1$ 行（时刻 $0,1,\\ldots,p(n)$）和 $p(n)+1$ 列（位置 $0,\\ldots,p(n)$），因为 $N$ 在 $p(n)$ 步内至多访问 $p(n)+1$ 个带格。\n2. 对每个格 $(i,j)$ 和每个带符号 $a$ 设变量 $T_{i,j,a}$ 表示第 $i$ 时刻第 $j$ 格写 $a$；对每个状态 $q$ 和时刻 $i$ 设状态变量（或等价的编码）；设头位置变量 $H_{i,j}$。约束“每格恰有一个符号”“每行恰有一个状态、恰有一个读写头位置”，以及初行正确编码 $x$ 和空白、终行包含接受状态。这些约束的数量为 $O(p(n)^2)$。\n3. 转移约束：对每个 $i,j$，结合第 $i$ 行第 $j-1,j,j+1$ 三格的符号和第 $i$ 行的状态、读写头位置，要求第 $i+1$ 行相应三格的内容符合 $N$ 的转移规则（若读写头不在该窗口，则对应的中间格只保持原符号）。每个这样的约束只涉及常数个变量，可写成常数长的 CNF 子句（“窗口 $w$ 内应采用转移 $t$” 的蕴含，再展开为几种子句）；共有 $O(p(n)^2)$ 个窗口。由此，任何满足约束的表，逐行归纳可知每一行都是前一行的合法后继；局部约束叠加“每行一个状态/头、每格一个符号”就排除了伪造的全局行为。\n4. 所有变量数和子句数都是 $O(p(n)^2)$，$p$ 是多项式，所以 $\\varphi_x$ 可在关于 $|x|$ 的多项式时间内写出。$\\varphi_x$ 可满足当且仅当存在从初始格局到接受格局的合法计算表：若 $N$ 接受，取实际计算历史并给真变量赋值；若公式可满足，取其计算表则得到一个合法的接受计算。因此 $x\\in L\\iff \\varphi_x\\in\\mathrm{SAT}$，即 $L\\le_p\\mathrm{SAT}$。SAT 属于 NP（给定赋值，多项式时间内逐子句验证），于是 SAT 是 NP-complete。这也证明了任意 NP 问题都能归约到 SAT。"
+  },
+  {
+    "id": "cs/theory-of-computation/reductions#5",
+    "node": "cs/theory-of-computation/reductions",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "辨析 NP-hard、NP-complete 与 coNP-complete，并回答：(1) UNSAT 是 coNP-complete 的，为什么不能据此称它为 NP-complete？(2) 停机问题 HALT 是 NP-hard 吗？它是 NP-complete 吗？(3) 若 $\\mathrm P\\ne\\mathrm{NP}$，是否每个属于 NP 但不在 P 中的语言都是 NP-complete？",
+    "options": [],
+    "answer": "(1) UNSAT 的补集 SAT 是 NP-complete，故 UNSAT 是 coNP-complete；若它也在 NP，则由“属于 NP 且 coNP-hard”可推出 $\\mathrm{coNP}\\subseteq\\mathrm{NP}$，从而 $\\mathrm{NP}=\\mathrm{coNP}$，这是未知的，故不能称它为 NP-complete。(2) HALT 是 NP-hard（任何 NP 语言先用其多项式判定器判断，再编码成“停机/不停机”的实例），但 HALT 不可判定，不属于 NP，因此不是 NP-complete。(3) 不是；Ladner 定理表明若 $\\mathrm P\\ne\\mathrm{NP}$，则存在 NP-intermediate 语言，即属于 NP、不在 P、也不是 NP-complete。",
+    "hint": "对 (1)，注意 NP-complete 要求同时属于 NP 且 NP-hard；coNP-complete 只说明它至少在 coNP 中足够难。对 (2)，NP 中的语言都可判定，而 HALT 不可判定。对 (3)，Ladner 定理处理的是 NP 到这个语言的“中间”问题。",
+    "explanation": "设 $\\mathrm P\\ne\\mathrm{NP}$。**定义回顾**：若每个 $A\\in\\mathrm{NP}$ 都有多项式时间多一归约 $A\\le_p L$，则 $L$ 是 NP-hard；若又有 $L\\in\\mathrm{NP}$，则 $L$ 是 NP-complete。coNP-complete 相对 coNP 定义：$L\\in\\mathrm{coNP}$，且每个 $A\\in\\mathrm{coNP}$ 都有 $A\\le_p L$；等价地，$\\overline L$ 是 NP-complete（对多一归约而言，$A\\le_p L$ 当且仅当 $\\overline A\\le_p\\overline L$）。\n(1) UNSAT 的补集 SAT 是 NP-complete，故 UNSAT 是 coNP-complete。若要称 UNSAT 为 NP-complete，需要证明 UNSAT$\\in\\mathrm{NP}$ 且 UNSAT 是 NP-hard。$\\mathrm{UNSAT}\\in\\mathrm{NP}$ 若成立，则任给 $A\\in\\mathrm{coNP}$ 有 $A\\le_p\\mathrm{UNSAT}$，归约的传递性使 $A\\in\\mathrm{NP}$，于是 $\\mathrm{coNP}\\subseteq\\mathrm{NP}$，取补得 $\\mathrm{NP}=\\mathrm{coNP}$。由于 $\\mathrm{NP}$ 与 $\\mathrm{coNP}$ 是否相等尚未解决，不能把 UNSAT 断定为 NP-complete；在 $\\mathrm{NP}\\ne\\mathrm{coNP}$ 的假设下它肯定不是。\n(2) HALT 是 NP-hard：任取 NP 语言 $A$，它可判定；对输入 $x$，构造图灵机 $M_x$，先运行 $A$ 的判定器，若接受则停机，否则通过一个明确的不停机循环；则 $x\\in A\\iff M_x$ 在空输入上停机。该构造可计算，故 $A\\le_p\\mathrm{HALT}$。但 HALT 不是可判定的，而 NP 中每个语言都是可判定的（NP 的定义要求停机），所以 HALT$\\notin\\mathrm{NP}$，它不是 NP-complete。这说明 NP-hard 类远大于 NP-complete 类，且可包含不可判定问题。\n(3) 不是。Ladner 定理：若 $\\mathrm P\\ne\\mathrm{NP}$，则存在 $B\\in\\mathrm{NP}$，$B\\notin\\mathrm P$，且 $B$ 不是 NP-complete；这类语言称为 NP-intermediate（NP 中间问题）。所以 $\\mathrm P\\ne\\mathrm{NP}$ 并不意味着所有非 P 的 NP 问题都达到 NP-complete 的难度；P 与 NP 之间还可能有这样的中间地带。常见的候选例子有整数分解、图的同构等，但它们的精确复杂度状态尚未解决，不能用来证明该定理。"
+  }
+]

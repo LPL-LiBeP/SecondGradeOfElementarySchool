@@ -1,0 +1,327 @@
+[
+  {
+    "id": "chemistry/general-chemistry/matter-measurement#1",
+    "node": "chemistry/general-chemistry/matter-measurement",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列物质中属于纯净物的是：",
+    "options": [
+      "A. 洁净空气",
+      "B. 冰水共存物",
+      "C. 盐酸",
+      "D. 不锈钢"
+    ],
+    "answer": "B",
+    "hint": "判断依据是化学组成是否唯一，而不是相态是否均一。",
+    "explanation": "解析：冰水共存物中只有水这一种化学组成，只是固、液两相共存，属于纯净物。洁净空气是气体混合物，盐酸是 HCl 的水溶液，不锈钢是铁的合金，都是混合物。"
+  },
+  {
+    "id": "chemistry/general-chemistry/matter-measurement#2",
+    "node": "chemistry/general-chemistry/matter-measurement",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列数据中，有效数字为三位的是：",
+    "options": [
+      "A. $1.2\\times 10^{2}$",
+      "B. $0.0120$",
+      "C. $2.5\\times 10^{3}$",
+      "D. $0.0025$"
+    ],
+    "answer": "B",
+    "hint": "首位非零数字前面的零不计，末尾的零是否有效要看是否有小数或科学计数法标明。",
+    "explanation": "解析：$0.0120$ 中 1、2 以及末尾的 0 都是有效数字，共三位。$1.2\\times10^{2}$ 与 $2.5\\times10^{3}$ 都只有两位有效数字；$0.0025$ 只有 2、5 两位有效数字。"
+  },
+  {
+    "id": "chemistry/general-chemistry/matter-measurement#3",
+    "node": "chemistry/general-chemistry/matter-measurement",
+    "difficulty": 2,
+    "type": "short",
+    "question": "某化合物含碳 $40.0\\%$、氢 $6.7\\%$、氧 $53.3\\%$（质量分数），摩尔质量为 $180\\ \\mathrm{g\\cdot mol^{-1}}$。求其最简式与分子式。",
+    "options": [],
+    "answer": "最简式为 $\\mathrm{CH_2O}$，分子式为 $\\mathrm{C_6H_{12}O_6}$。",
+    "hint": "取 100 g 样品，把各元素质量除以相对原子质量，得物质的量之比。",
+    "explanation": "解析：取 100 g 样品，$n_{\\mathrm C}:n_{\\mathrm H}:n_{\\mathrm O}=(40.0/12):(6.7/1):(53.3/16)\\approx3.33:6.7:3.33=1:2:1$，故最简式为 $\\mathrm{CH_2O}$，其式量为 30。分子式是最简式的整数倍，$k=180/30=6$，故分子式为 $\\mathrm{C_6H_{12}O_6}$。"
+  },
+  {
+    "id": "chemistry/general-chemistry/matter-measurement#4",
+    "node": "chemistry/general-chemistry/matter-measurement",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "配制 $500\\ \\mathrm{mL}$、$0.200\\ \\mathrm{mol\\cdot L^{-1}}$ 的 $\\mathrm{Na_2SO_4}$ 溶液，需要 $\\mathrm{Na_2SO_4}$ 多少克？（$M(\\mathrm{Na_2SO_4})=142.0\\ \\mathrm{g\\cdot mol^{-1}}$）",
+    "options": [],
+    "answer": "$14.2\\ \\mathrm g$",
+    "hint": "先由 $n=cV$ 求溶质物质的量，再用 $m=nM$ 求质量；注意体积单位换算为 L。",
+    "explanation": "解析：$V=500\\ \\mathrm{mL}=0.500\\ \\mathrm L$，$n=cV=0.200\\times0.500=0.100\\ \\mathrm{mol}$，$m=nM=0.100\\times142.0=14.2\\ \\mathrm g$。配制时需称取 $14.2\\ \\mathrm g$ $\\mathrm{Na_2SO_4}$，溶解后转移、洗涤、定容至 $500\\ \\mathrm{mL}$。"
+  },
+  {
+    "id": "chemistry/general-chemistry/matter-measurement#5",
+    "node": "chemistry/general-chemistry/matter-measurement",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断下列说法是否正确并说明理由：(1) 化学方程式中各物质的系数比等于它们的质量比；(2) 标准状况下 $1\\ \\mathrm{mol}$ 任何物质的体积都约为 $22.4\\ \\mathrm L$；(3) $1\\ \\mathrm{mol}$ $\\mathrm{H_2O}$ 的质量为 $18.02\\ \\mathrm g$，约含 $6.022\\times10^{23}$ 个水分子。",
+    "options": [],
+    "answer": "只有 (3) 正确。(1) 错：系数比是物质的量之比，不是质量比；(2) 错：22.4 L/mol 只适用于标准状况下的理想气体，固体和液体不适用。",
+    "hint": "分别从系数比的意义、气体摩尔体积的适用条件、摩尔质量与阿伏伽德罗常数的定义检查。",
+    "explanation": "解析：(1) 化学计量数之比等于物质的量之比，质量比还要乘以各自的摩尔质量，二者一般不同。(2) 标准状况（$273.15\\ \\mathrm K$、$101.325\\ \\mathrm{kPa}$）下理想气体的摩尔体积约 $22.4\\ \\mathrm{L\\cdot mol^{-1}}$；固体、液体的摩尔体积由密度决定，远小于此值，且“标准状况”本身不是对任意物质体积的规定。(3) $\\mathrm{H_2O}$ 的摩尔质量约 $18.02\\ \\mathrm{g\\cdot mol^{-1}}$，故 $1\\ \\mathrm{mol}$ 水约 $18.02\\ \\mathrm g$，含 $N_{\\mathrm A}\\approx6.022\\times10^{23}$ 个水分子，正确。"
+  },
+  {
+    "id": "chemistry/general-chemistry/gases-solutions#1",
+    "node": "chemistry/general-chemistry/gases-solutions",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于理想气体，下列说法正确的是：",
+    "options": [
+      "A. 理想气体分子间存在显著的引力",
+      "B. 理想气体状态方程在任何温度、压强下都精确成立",
+      "C. 同温同压下同体积的任何气体含相同数目的分子",
+      "D. 温度越高，气体的摩尔体积一定越大"
+    ],
+    "answer": "C",
+    "hint": "理想气体模型忽略分子体积和分子间作用力；同温同压同体积气体分子数关系来自状态方程。",
+    "explanation": "解析：由 $pV=nRT$ 可知，同温同压同体积时 $n$ 相同，故分子数相同，C 正确。理想气体忽略分子间作用力，A 错；状态方程只在低压高温（相对分子间作用弱、分子体积可忽略）时近似成立，B 错；摩尔体积 $V_m=RT/p$，温度升高时若压强也升高，$V_m$ 不一定增大，D 错。"
+  },
+  {
+    "id": "chemistry/general-chemistry/gases-solutions#2",
+    "node": "chemistry/general-chemistry/gases-solutions",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "在 $300\\ \\mathrm K$、$100\\ \\mathrm{kPa}$ 下，$2.00\\ \\mathrm{mol}$ $\\mathrm{N_2}$ 的体积是多少？（$R=8.314\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$）",
+    "options": [],
+    "answer": "约 $49.9\\ \\mathrm L$",
+    "hint": "用 $pV=nRT$，注意把 kPa 换成 Pa、结果换算成 L。",
+    "explanation": "解析：$p=1.00\\times10^{5}\\ \\mathrm{Pa}$，$V=\\dfrac{nRT}{p}=\\dfrac{2.00\\times8.314\\times300}{1.00\\times10^{5}}\\approx0.0499\\ \\mathrm{m^{3}}=49.9\\ \\mathrm L$。"
+  },
+  {
+    "id": "chemistry/general-chemistry/gases-solutions#3",
+    "node": "chemistry/general-chemistry/gases-solutions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "范德华方程 $\\left(p+\\dfrac{an^{2}}{V^{2}}\\right)(V-nb)=nRT$ 中，$a$ 和 $b$ 分别修正的是：",
+    "options": [
+      "A. 分子间引力与分子自身体积",
+      "B. 分子自身体积与分子间引力",
+      "C. 温度与压强",
+      "D. 分子质量与电荷"
+    ],
+    "answer": "A",
+    "hint": "引力使实际压强偏小，所以要在压强项上加回；分子自身体积使可压缩体积减小，所以要从体积中减去。",
+    "explanation": "解析：$a$ 对应的 $an^2/V^2$ 补偿分子间引力造成的压强降低，$b$ 对应的 $nb$ 扣除分子自身占据的体积，故 A 正确。$a,b$ 是与气体种类有关的经验常数，不修正温度或电荷。"
+  },
+  {
+    "id": "chemistry/general-chemistry/gases-solutions#4",
+    "node": "chemistry/general-chemistry/gases-solutions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用排水集气法在 $25^\\circ\\mathrm C$、总压 $101.3\\ \\mathrm{kPa}$ 下收集 $\\mathrm{O_2}$，体积为 $250\\ \\mathrm{mL}$。已知 $25^\\circ\\mathrm C$ 时水的饱和蒸气压为 $3.17\\ \\mathrm{kPa}$，求干燥 $\\mathrm{O_2}$ 的分压与物质的量。",
+    "options": [],
+    "answer": "分压约 $98.1\\ \\mathrm{kPa}$；物质的量约 $9.90\\times10^{-3}\\ \\mathrm{mol}$。",
+    "hint": "集气瓶内气体是 $\\mathrm{O_2}$ 与水蒸气的混合气体，总压减去水蒸气压才是氧气分压；温度换为 298 K。",
+    "explanation": "解析：$p(\\mathrm{O_2})=p_{\\text{总}}-p(\\mathrm{H_2O})=101.3-3.17=98.1\\ \\mathrm{kPa}$。$T=298.15\\ \\mathrm K$，$V=2.50\\times10^{-4}\\ \\mathrm{m^3}$，$n=\\dfrac{pV}{RT}=\\dfrac{9.81\\times10^{4}\\times2.50\\times10^{-4}}{8.314\\times298.15}\\approx9.90\\times10^{-3}\\ \\mathrm{mol}$。若漏掉水蒸气分压，会高估氧气量。"
+  },
+  {
+    "id": "chemistry/general-chemistry/gases-solutions#5",
+    "node": "chemistry/general-chemistry/gases-solutions",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "$0.10\\ \\mathrm{mol\\cdot L^{-1}}$ 葡萄糖溶液与 $0.05\\ \\mathrm{mol\\cdot L^{-1}}$ $\\mathrm{NaCl}$ 溶液（视为完全电离的理想稀溶液）的沸点升高和渗透压是否相同？请从依数性本质和范特霍夫因子解释；若实验测得 $\\mathrm{NaCl}$ 的 $i=1.9$，结果又如何？",
+    "options": [],
+    "answer": "理想情况下相同：$\\mathrm{NaCl}$ 解离为 2 个离子，粒子浓度 $0.05\\times2=0.10\\ \\mathrm{mol\\cdot L^{-1}}$，与葡萄糖相同；若 $i=1.9$，则 $\\mathrm{NaCl}$ 粒子浓度为 $0.095\\ \\mathrm{mol\\cdot L^{-1}}$，略小于葡萄糖，其沸点升高和渗透压略小。",
+    "hint": "依数性只取决于溶质粒子的总数；对电解质用 $i$ 修正化学式单位浓度。",
+    "explanation": "解析：稀溶液的沸点升高 $\\Delta T_b=iK_bb$、渗透压 $\\Pi=icRT$，只与溶质粒子数有关，与溶质本性无关。葡萄糖不电离，粒子浓度 $0.10\\ \\mathrm{mol\\cdot L^{-1}}$；$\\mathrm{NaCl}$ 完全电离时 $i\\approx2$，粒子浓度 $0.05\\times2=0.10\\ \\mathrm{mol\\cdot L^{-1}}$，两者相同。实际强电解质因离子间静电作用不完全“独立”，实测 $i$ 略小于 2；取 $i=1.9$ 时粒子浓度 $0.095\\ \\mathrm{mol\\cdot L^{-1}}$，小于葡萄糖，故依数性效应也略小。"
+  },
+  {
+    "id": "chemistry/general-chemistry/thermo-equilibrium#1",
+    "node": "chemistry/general-chemistry/thermo-equilibrium",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列物理量中属于状态函数的是：",
+    "options": [
+      "A. 热 $Q$",
+      "B. 功 $W$",
+      "C. 焓 $H$",
+      "D. 反应速率 $v$"
+    ],
+    "answer": "C",
+    "hint": "状态函数的变化只取决于始态与终态，与路径无关；热和功是过程量。",
+    "explanation": "解析：焓 $H=U+pV$ 由体系状态决定，是状态函数；热 $Q$ 与功 $W$ 的大小与具体路径有关，是过程量；反应速率描述过程进行的快慢，也不是状态函数。"
+  },
+  {
+    "id": "chemistry/general-chemistry/thermo-equilibrium#2",
+    "node": "chemistry/general-chemistry/thermo-equilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某反应 $\\Delta H>0$、$\\Delta S>0$，下列说法正确的是：",
+    "options": [
+      "A. 任何温度下都自发",
+      "B. 任何温度下都不自发",
+      "C. 高温自发，低温不自发",
+      "D. 低温自发，高温不自发"
+    ],
+    "answer": "C",
+    "hint": "用 $\\Delta G=\\Delta H-T\\Delta S$ 判断，比较两项的符号与温度权重。",
+    "explanation": "解析：$\\Delta G=\\Delta H-T\\Delta S$。$\\Delta H>0$ 是不利项，$-T\\Delta S<0$ 是有利项（因 $\\Delta S>0$）；低温时 $T\\Delta S$ 小，$\\Delta G$ 为正，反应不自发；高温时 $T\\Delta S$ 增大，$\\Delta G$ 变负，反应自发。所以是高温自发、低温不自发，C 正确。"
+  },
+  {
+    "id": "chemistry/general-chemistry/thermo-equilibrium#3",
+    "node": "chemistry/general-chemistry/thermo-equilibrium",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "已知 $\\mathrm{N_2(g)+3H_2(g)\\rightleftharpoons 2NH_3(g)}$ 的 $\\Delta H^\\circ=-92.2\\ \\mathrm{kJ\\cdot mol^{-1}}$，$\\Delta S^\\circ=-198\\ \\mathrm{J\\cdot mol^{-1}\\cdot K^{-1}}$。估算 $298\\ \\mathrm K$ 时的 $\\Delta G^\\circ$ 与转变温度，并判断低于、高于转变温度时的自发性。",
+    "options": [],
+    "answer": "$\\Delta G^\\circ_{298}\\approx-33.2\\ \\mathrm{kJ\\cdot mol^{-1}}$；转变温度约 $466\\ \\mathrm K$；低于约 $466\\ \\mathrm K$ 自发，高于约 $466\\ \\mathrm K$ 不自发。",
+    "hint": "先统一能量单位为 kJ，再用 $\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ$；转变温度由 $\\Delta G^\\circ=0$ 得 $T=\\Delta H^\\circ/\\Delta S^\\circ$。",
+    "explanation": "解析：$\\Delta S^\\circ=-0.198\\ \\mathrm{kJ\\cdot mol^{-1}\\cdot K^{-1}}$，$\\Delta G^\\circ_{298}=-92.2-298\\times(-0.198)\\approx-92.2+59.0=-33.2\\ \\mathrm{kJ\\cdot mol^{-1}}$，为负，标准态下自发。令 $\\Delta G^\\circ=0$，$T=\\Delta H^\\circ/\\Delta S^\\circ=92.2/0.198\\approx466\\ \\mathrm K$。因为 $\\Delta H^\\circ<0$、$\\Delta S^\\circ<0$，低温有利，故 $T<466\\ \\mathrm K$ 自发，$T>466\\ \\mathrm K$ 不自发。"
+  },
+  {
+    "id": "chemistry/general-chemistry/thermo-equilibrium#4",
+    "node": "chemistry/general-chemistry/thermo-equilibrium",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "合成氨反应在恒温恒容下达到平衡后，向体系中充入 $\\mathrm{Ar}$，平衡是否移动？若改为恒温恒压充入 $\\mathrm{Ar}$，平衡如何移动？请分别说明理由。",
+    "options": [],
+    "answer": "恒温恒容充入 $\\mathrm{Ar}$：各组分分压和浓度不变，反应商 $Q$ 不变，平衡不移动。恒温恒压充入 $\\mathrm{Ar}$：容器体积增大，各组分分压降低，相当于减压，平衡向气体分子数增多的方向（逆向，即 $\\mathrm{N_2+H_2}$ 一侧）移动。",
+    "hint": "关键看各反应组分的分压（或浓度）有没有改变，而不是只看总压有没有改变。",
+    "explanation": "解析：恒温恒容时充入惰性气体 $\\mathrm{Ar}$，虽然总压增大，但 $\\mathrm{N_2}$、$\\mathrm{H_2}$、$\\mathrm{NH_3}$ 的物质的量和容器体积都没变，分压不变，$Q$ 不变，故平衡不移动。恒温恒压时充入 $\\mathrm{Ar}$，为保持总压不变容器体积必须增大，各反应组分分压按比例减小，$Q$ 增大（对 $\\mathrm{N_2+3H_2\\rightleftharpoons2NH_3}$，$Q=\\frac{p_{\\mathrm{NH_3}}^2}{p_{\\mathrm{N_2}}p_{\\mathrm{H_2}}^3}$，分压整体减小时分母减得更快，$Q$ 增大），$Q>K$，平衡逆向移动，即向气体分子数多的一侧移动。"
+  },
+  {
+    "id": "chemistry/general-chemistry/thermo-equilibrium#5",
+    "node": "chemistry/general-chemistry/thermo-equilibrium",
+    "difficulty": 4,
+    "type": "short",
+    "question": "已知某反应 $\\Delta G^\\circ<0$ 且 $K^\\circ$ 很大，但常温下几乎观察不到反应。解释原因，并说明 $\\Delta G^\\circ$ 与 $\\Delta G$ 的区别。",
+    "options": [],
+    "answer": "$\\Delta G^\\circ<0$、$K^\\circ$ 很大只说明反应在标准态下热力学趋势有利，不说明速率快，反应可能活化能很高、动力学受阻。$\\Delta G^\\circ$ 是各物质均处于标准态时的自由能变；实际自发性用 $\\Delta G=\\Delta G^\\circ+RT\\ln Q$ 判断（等温等压、只做体积功），二者不可混用。",
+    "hint": "热力学判据回答“能不能、进行到什么程度”，动力学回答“有多快”；再用反应商把标准态与现实条件区分开。",
+    "explanation": "解析：$\\Delta G^\\circ=-RT\\ln K^\\circ$ 只关联标准态与平衡常数，$\\Delta G^\\circ<0$ 表示标准态下正向自发，$K^\\circ$ 大表示平衡有利产物；但反应能否被观察到还取决于活化能与反应机理，若活化能很高，常温下速率极慢，宏观上“不反应”。$\\Delta G^\\circ$ 是 $Q=1$ 时的特殊值，实际条件下要用 $\\Delta G=\\Delta G^\\circ+RT\\ln Q$，它才决定该条件下的自发方向；判据还要求等温等压且只做体积功。"
+  },
+  {
+    "id": "chemistry/general-chemistry/atomic-molecular#1",
+    "node": "chemistry/general-chemistry/atomic-molecular",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$\\mathrm{NH_3}$ 的分子构型与中心原子的杂化类型分别是：",
+    "options": [
+      "A. 平面三角形，$sp^2$",
+      "B. 三角锥形，$sp^3$",
+      "C. 直线形，$sp$",
+      "D. 四面体形，$sp^3$"
+    ],
+    "answer": "B",
+    "hint": "先数价层电子对（含孤对）：3 个成键电子对 + 1 对孤对，共 4 对。",
+    "explanation": "解析：$\\mathrm{NH_3}$ 中 N 有 3 个 $\\sigma$ 键和 1 对孤对电子，价层电子对数 4，电子对几何为四面体，中心 N 为 $sp^3$ 杂化；去掉孤对所占方向后分子构型为三角锥形。$\\mathrm{NH_3}$ 因孤对挤压使键角约 $107^\\circ$，B 正确。"
+  },
+  {
+    "id": "chemistry/general-chemistry/atomic-molecular#2",
+    "node": "chemistry/general-chemistry/atomic-molecular",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列分子中，属于非极性分子的是：",
+    "options": [
+      "A. $\\mathrm{H_2O}$",
+      "B. $\\mathrm{NH_3}$",
+      "C. $\\mathrm{CO_2}$",
+      "D. $\\mathrm{SO_2}$"
+    ],
+    "answer": "C",
+    "hint": "分子极性取决于键偶极矩的矢量和是否为零；看分子是否对称使键偶极相互抵消。",
+    "explanation": "解析：$\\mathrm{CO_2}$ 为直线形，两个 C=O 键的偶极大小相等、方向相反，矢量和为零，是非极性分子。$\\mathrm{H_2O}$ 为角形、$\\mathrm{NH_3}$ 为三角锥形、$\\mathrm{SO_2}$ 为角形，键偶极不能抵消，都是极性分子。"
+  },
+  {
+    "id": "chemistry/general-chemistry/atomic-molecular#3",
+    "node": "chemistry/general-chemistry/atomic-molecular",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 Fe 的基态电子排布式与 $\\mathrm{Fe^{2+}}$ 的电子排布式，并解释：填充时 4s 先于 3d，为什么电离时先失去 4s 电子？",
+    "options": [],
+    "answer": "Fe 为 $[\\mathrm{Ar}]3d^64s^2$，$\\mathrm{Fe^{2+}}$ 为 $[\\mathrm{Ar}]3d^6$。填充时 4s 钻穿能力强、受内层屏蔽小、能量低于 3d，故先填；填充后 4s 成为最外层、能量较高，电离时先失去 4s 电子。",
+    "hint": "区分“填充顺序”和“电离顺序”：关键在钻穿效应、屏蔽效应以及填充后能级的相对高低。",
+    "explanation": "解析：Fe 的基态为 $[\\mathrm{Ar}]3d^64s^2$，先失去 4s 的两个电子得到 $\\mathrm{Fe^{2+}}$ $[\\mathrm{Ar}]3d^6$。4s 先填是因为它钻穿到近核处概率大、受内层电子屏蔽小、有效核电荷高，填充时能量低于 3d；但电子填满后，3d 更受核束缚而能量较低，4s 位于最外层、能量更高，所以电离时先失 4s。这是“填充顺序不等于电离顺序”的典型例子。"
+  },
+  {
+    "id": "chemistry/general-chemistry/atomic-molecular#4",
+    "node": "chemistry/general-chemistry/atomic-molecular",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "判断下列说法是否正确：(1) 只要分子中含有极性键，分子一定是极性分子；(2) 氢键属于化学键；(3) 孤对电子对成键电子对的排斥大于成键电子对之间的排斥；(4) 电子排布完全按构造原理，没有任何例外。",
+    "options": [],
+    "answer": "(3) 正确。(1) 错：$\\mathrm{CO_2}$、$\\mathrm{BF_3}$、$\\mathrm{CCl_4}$ 含极性键但对称抵消，为非极性分子；(2) 错：氢键是分子间（或分子内）作用力，强度小于共价键；(4) 错：Cr、Cu 等因半满、全满的额外稳定出现例外。",
+    "hint": "逐条对照分子极性、氢键、VSEPR 键角与电子排布的例外。",
+    "explanation": "解析：(1) 分子极性看键偶极的矢量和，含极性键但对称抵消者为非极性，故错。(2) 氢键属于分子间作用力，不是化学键，虽然强于一般范德华力但远弱于共价键，故错。(3) 孤对电子只受一个核束缚，电子云更集中于核外一侧、空间需求更大，斥力更强，故正确。(4) 构造原理是近似顺序，半满/全满的 $d$ 亚层更稳定，导致 Cr、Cu 等例外，故错。"
+  },
+  {
+    "id": "chemistry/general-chemistry/atomic-molecular#5",
+    "node": "chemistry/general-chemistry/atomic-molecular",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "用 VSEPR 与杂化观点解释：为什么 $\\mathrm{NH_3}$ 的键角（约 $107^\\circ$）小于 $\\mathrm{CH_4}$ 的 $109.5^\\circ$，$\\mathrm{H_2O}$ 的键角（约 $104.5^\\circ$）更小？并说明 VSEPR 与杂化模型的关系。",
+    "options": [],
+    "answer": "$\\mathrm{CH_4}$、$\\mathrm{NH_3}$、$\\mathrm{H_2O}$ 中心原子的价层电子对数都是 4，电子对几何都是四面体，中心原子均为 $sp^3$ 杂化。$\\mathrm{NH_3}$ 有 1 对孤对、$\\mathrm{H_2O}$ 有 2 对孤对；孤对电子云更集中、排斥力更大，把成键电子对挤得更近，故键角依次减小。VSEPR 用来预测电子对几何与分子构型，杂化模型用来解释成键方向；应先由 VSEPR 得构型，再用杂化描述。",
+    "hint": "三者的价层电子对数相同，差别只在孤对数目；孤对斥力大于成键电子对。",
+    "explanation": "解析：按 VSEPR，$\\mathrm{CH_4}$、$\\mathrm{NH_3}$、$\\mathrm{H_2O}$ 的价层电子对数都是 4，理想电子对几何为四面体，键角 $109.5^\\circ$。孤对电子只受一个原子核束缚，电子云更“胖”，斥力顺序为孤对—孤对 $>$ 孤对—成键 $>$ 成键—成键。$\\mathrm{NH_3}$ 的一对孤对压缩键角到约 $107^\\circ$，$\\mathrm{H_2O}$ 的两对孤对压缩到约 $104.5^\\circ$。三者中心原子都按 4 对电子作 $sp^3$ 杂化，但 $\\mathrm{NH_3}$、$\\mathrm{H_2O}$ 是含孤对的不等性杂化。VSEPR 是从电子对斥力出发的几何模型，杂化是对成键方向性的解释，不能把杂化当成先于构型的物理过程。"
+  },
+  {
+    "id": "chemistry/general-chemistry/electrochemistry-basics#1",
+    "node": "chemistry/general-chemistry/electrochemistry-basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "Zn-Cu 原电池放电时，下列说法正确的是：",
+    "options": [
+      "A. 电子由 Cu 极经外电路流向 Zn 极",
+      "B. Zn 极为阴极，发生还原反应",
+      "C. Cu 极为正极，发生还原反应",
+      "D. 盐桥中阳离子向 Zn 极迁移"
+    ],
+    "answer": "C",
+    "hint": "原电池中负极发生氧化、正极发生还原；电子从负极经导线流向正极，盐桥中阳离子向正极迁移。",
+    "explanation": "解析：Zn 比 Cu 活泼，Zn 为负极（阳极），发生氧化 $\\mathrm{Zn\\to Zn^{2+}+2e^-}$；Cu 为正极（阴极），发生还原 $\\mathrm{Cu^{2+}+2e^-\\to Cu}$，C 正确。电子由 Zn 极经导线流向 Cu 极，A 错；Zn 是负极而非阴极，B 错；盐桥中阳离子向正极（Cu 极）迁移以平衡电荷，D 错。"
+  },
+  {
+    "id": "chemistry/general-chemistry/electrochemistry-basics#2",
+    "node": "chemistry/general-chemistry/electrochemistry-basics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知 $E^\\circ(\\mathrm{Cu^{2+}/Cu})=+0.34\\ \\mathrm V$，$E^\\circ(\\mathrm{Zn^{2+}/Zn})=-0.76\\ \\mathrm V$。计算 Zn-Cu 原电池的标准电动势 $E^\\circ_{\\text{cell}}$、标准自由能变 $\\Delta G^\\circ$ 与 $298\\ \\mathrm K$ 时的平衡常数 $K^\\circ$（$F=96485\\ \\mathrm{C\\cdot mol^{-1}}$）。",
+    "options": [],
+    "answer": "$E^\\circ_{\\text{cell}}=1.10\\ \\mathrm V$；$\\Delta G^\\circ\\approx-2.12\\times10^{5}\\ \\mathrm{J\\cdot mol^{-1}}$（约 $-212\\ \\mathrm{kJ\\cdot mol^{-1}}$）；$\\lg K^\\circ\\approx37.2$，$K^\\circ\\approx1.4\\times10^{37}$。",
+    "hint": "$E^\\circ_{\\text{cell}}=E^\\circ_{\\text{阴极}}-E^\\circ_{\\text{阳极}}$；$\\Delta G^\\circ=-nFE^\\circ$；$298\\ \\mathrm K$ 时 $\\lg K^\\circ=nE^\\circ/0.0592\\ \\mathrm V$，注意 $n=2$。",
+    "explanation": "解析：正极为 Cu 电极，负极为 Zn 电极，$E^\\circ_{\\text{cell}}=0.34-(-0.76)=1.10\\ \\mathrm V$。铜半反应转移 2 个电子，$n=2$，$\\Delta G^\\circ=-nFE^\\circ=-2\\times96485\\times1.10\\approx-2.12\\times10^{5}\\ \\mathrm{J\\cdot mol^{-1}}=-212\\ \\mathrm{kJ\\cdot mol^{-1}}$。$\\lg K^\\circ=\\dfrac{nE^\\circ}{0.0592}=\\dfrac{2\\times1.10}{0.0592}\\approx37.2$，$K^\\circ\\approx10^{37.2}\\approx1.4\\times10^{37}$，反应进行得很完全。"
+  },
+  {
+    "id": "chemistry/general-chemistry/electrochemistry-basics#3",
+    "node": "chemistry/general-chemistry/electrochemistry-basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于化学反应速率与平衡，下列说法正确的是：",
+    "options": [
+      "A. 反应级数一定等于化学方程式中相应物质的计量系数",
+      "B. 催化剂能提高平衡产率",
+      "C. 升高温度通常使反应速率增大",
+      "D. $\\Delta G<0$ 的反应在常温下一定瞬间完成"
+    ],
+    "answer": "C",
+    "hint": "速率由动力学决定，平衡由热力学决定；催化剂不改变平衡常数；反应级数由实验测定。",
+    "explanation": "解析：升高温度使分子平均动能增大、活化分子分数增加，速率常数按 Arrhenius 关系增大，通常反应速率增大，C 正确。只有基元反应的速率方程指数才与计量系数一致，一般反应的级数由实验确定，A 错；催化剂同等加快正逆反应，不改变平衡常数和产率，B 错；$\\Delta G<0$ 只说明热力学自发趋势，速率可能极慢，D 错。"
+  },
+  {
+    "id": "chemistry/general-chemistry/electrochemistry-basics#4",
+    "node": "chemistry/general-chemistry/electrochemistry-basics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出 $\\mathrm{Cu^{2+}+2e^-\\rightleftharpoons Cu}$ 的能斯特方程（$298\\ \\mathrm K$），并说明增大 $\\mathrm{Cu^{2+}}$ 浓度时该电极电势如何变化；若改变 pH，对该电极电势有无影响？",
+    "options": [],
+    "answer": "$E=E^\\circ-\\dfrac{0.0592}{2}\\lg\\dfrac{1}{[\\mathrm{Cu^{2+}}]}=E^\\circ+\\dfrac{0.0592}{2}\\lg[\\mathrm{Cu^{2+}}]$。增大 $[\\mathrm{Cu^{2+}}]$ 使电极电势升高。该半反应不含 $\\mathrm{H^+}$，pH 变化不直接影响其电极电势（忽略水解、沉淀等副反应）。",
+    "hint": "能斯特方程中还原态写分子、氧化态写分母；纯固体 Cu 的活度为 1，不写入。",
+    "explanation": "解析：对 $a\\,\\mathrm{Ox}+ne^-\\rightleftharpoons b\\,\\mathrm{Red}$，$E=E^\\circ-\\dfrac{0.0592}{n}\\lg\\dfrac{[\\mathrm{Red}]^b}{[\\mathrm{Ox}]^a}$。这里 Cu 为纯固体（活度 1），$n=2$，故 $E=E^\\circ-\\dfrac{0.0592}{2}\\lg\\dfrac{1}{[\\mathrm{Cu^{2+}}]}=E^\\circ+\\dfrac{0.0592}{2}\\lg[\\mathrm{Cu^{2+}}]$。$[\\mathrm{Cu^{2+}}]$ 增大，对数项增大，$E$ 升高；反之降低。该半反应化学计量式中无 $\\mathrm{H^+}$，故 pH 不直接出现在能斯特方程中；若 pH 高到引起 $\\mathrm{Cu^{2+}}$ 水解或沉淀，则通过降低游离 $[\\mathrm{Cu^{2+}}]$ 间接影响电势。"
+  },
+  {
+    "id": "chemistry/general-chemistry/electrochemistry-basics#5",
+    "node": "chemistry/general-chemistry/electrochemistry-basics",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "解释为什么 $E^\\circ>0$ 的反应速率不一定快，并说明催化剂对 $\\Delta H$、$\\Delta G$、$K^\\circ$、$E^\\circ$ 以及反应速率的影响。",
+    "options": [],
+    "answer": "$E^\\circ>0$ 只说明热力学自发（$\\Delta G^\\circ<0$），反应速率由活化能和机理决定，可能极慢甚至观察不到。催化剂提供低活化能路径，降低 $E_a$、加快反应速率（同等加快正逆反应），但不改变 $\\Delta H$、$\\Delta G$、$K^\\circ$、$E^\\circ$ 等热力学量。",
+    "hint": "把“热力学趋势”和“动力学速率”分开；催化剂不改变始末态能量。",
+    "explanation": "解析：$E^\\circ>0$ 对应 $\\Delta G^\\circ=-nFE^\\circ<0$，只说明标准态下正向反应热力学有利、平衡常数较大，并不能说明反应有多快。速率取决于活化能、过渡态和反应机理，若活化能很高，常温下有效碰撞极少，反应几乎不发生（如 $\\mathrm{H_2+O_2}$ 常温下 $E^\\circ>0$ 却需点燃）。催化剂改变反应路径、降低活化能，使正逆反应速率同等加快，因而缩短达平衡时间；但催化剂不改变反应物和产物的焓、自由能，故 $\\Delta H$、$\\Delta G$、$K^\\circ$、$E^\\circ$ 均不变，平衡组成也不变。"
+  }
+]
