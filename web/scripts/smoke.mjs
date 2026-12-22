@@ -114,6 +114,21 @@ check('视频页含学科筛选', videos.text.includes('subject-chips'));
 check('视频页含 B 站链接', videos.text.includes('bilibili.com/video/BV'));
 check('节点页含本课程视频', mathNode.text.includes('本课程视频'));
 
+// 课程图谱页
+const courses = await page('/courses');
+check('/courses 200', courses.status === 200, 'status=' + courses.status);
+check('课程页无 EJS 报错', !/ReferenceError|SyntaxError|Cannot read|undefined is not/.test(courses.text));
+check('课程页含 course-graph-data', courses.text.includes('id="course-graph-data"'));
+check('课程页含图谱画布', courses.text.includes('id="course-graph-canvas"'));
+check('课程页含课程节点', (courses.text.match(/class="course-node[\s"]/g) || []).length >= 100,
+  'n=' + (courses.text.match(/class="course-node[\s"]/g) || []).length);
+check('课程页含依赖列', (courses.text.match(/class="course-column[\s"]/g) || []).length >= 5);
+check('课程页含 courses.js', courses.text.includes('/public/js/courses.js'));
+check('课程页含层级说明', courses.text.includes('跨学科') && courses.text.includes('层级'));
+check('导航含课程图谱', home.text.includes('href="/courses"'));
+const cjs = await req('/public/js/courses.js');
+check('静态 /public/js/courses.js', cjs.status === 200, 'status=' + cjs.status);
+
 // 薄弱点 / 设置
 for (const p of ['/weakness', '/settings']) {
   const r = await page(p);

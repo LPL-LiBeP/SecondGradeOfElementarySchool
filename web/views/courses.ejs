@@ -1,0 +1,115 @@
+<%- include('partials/layout-top') %>
+
+<div class="page-head">
+  <div>
+    <h1>课程图谱</h1>
+    <p class="muted">按先修关系分层展示全部本科与研究生课程：从左到右由基础到进阶，弧线由先修课程指向后续课程。点击课程卡片查看它的先修链与后续课程。</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-ghost btn-sm" href="/">回首页</a>
+    <a class="btn btn-primary btn-sm" href="/practice">去做题</a>
+  </div>
+</div>
+
+<section class="course-stats" aria-label="课程图谱统计">
+  <div class="course-stat">
+    <span class="course-stat-num"><%= graph.stats.courses %></span>
+    <span class="course-stat-label">门课程</span>
+  </div>
+  <div class="course-stat">
+    <span class="course-stat-num"><%= graph.stats.undergrad %> <small>+ <%= graph.stats.graduate %></small></span>
+    <span class="course-stat-label">本科 + 研究生</span>
+  </div>
+  <div class="course-stat">
+    <span class="course-stat-num"><%= graph.stats.edges %></span>
+    <span class="course-stat-label">条先修关系（跨学科 <%= graph.stats.crossEdges %>）</span>
+  </div>
+  <div class="course-stat">
+    <span class="course-stat-num"><%= graph.stats.levels %></span>
+    <span class="course-stat-label">个先修层级</span>
+  </div>
+</section>
+
+<div class="panel filter-panel course-filter">
+  <div class="video-tools">
+    <div class="chip-row" id="course-chips">
+      <button type="button" class="chip is-active" data-subject="">全部<span class="chip-count"><%= graph.stats.courses %></span></button>
+      <% graph.subjects.forEach(function (s) { %>
+      <button type="button" class="chip" data-subject="<%= s.id %>"><span class="dot" style="background:<%= s.color %>"></span><%= s.name %><span class="chip-count"><%= s.count %></span></button>
+      <% }); %>
+    </div>
+    <div class="course-tools-right">
+      <select id="course-stage" class="video-search course-stage" aria-label="学习阶段">
+        <option value="">全部阶段</option>
+        <option value="undergraduate">本科</option>
+        <option value="graduate">研究生</option>
+      </select>
+      <label class="video-search-wrap">
+        <input type="search" id="course-search" class="video-search" placeholder="搜索课程名，例如 数学分析、操作系统…" autocomplete="off">
+      </label>
+    </div>
+  </div>
+  <p class="filter-status"><span id="course-count" class="muted small"></span></p>
+</div>
+
+<div class="course-layout">
+  <section class="panel course-graph-panel">
+    <div class="course-graph-toolbar">
+      <div class="graph-legend">
+        <span class="legend-item"><i class="legend-line"></i>同科先修</span>
+        <span class="legend-item"><i class="legend-line is-cross"></i>跨学科先修</span>
+        <span class="legend-item"><i class="legend-arrow"></i>箭头指向后续课程</span>
+      </div>
+      <span class="muted small">横向滚动查看全部层级 · 悬停高亮依赖，点击固定详情</span>
+    </div>
+    <div class="course-graph-scroll" id="course-graph-scroll">
+      <div class="course-graph-canvas" id="course-graph-canvas">
+        <svg class="course-edges" id="course-edges" aria-hidden="true"></svg>
+        <div class="course-columns" id="course-columns">
+          <% var subjectRank = {}; graph.subjects.forEach(function (s, i) { subjectRank[s.id] = i; }); %>
+          <% for (var lv = 0; lv <= graph.maxLevel; lv++) { %>
+            <% var colCourses = graph.courses.filter(function (c) { return c.level === lv; }).sort(function (a, b) { return (subjectRank[a.subject] - subjectRank[b.subject]) || (a.order - b.order) || a.name.localeCompare(b.name, 'zh-CN'); }); %>
+            <div class="course-column" data-level="<%= lv %>">
+              <div class="course-column-head">
+                <span class="col-title">L<%= lv %><% if (lv === 0) { %> · 基础<% } %></span>
+                <span class="col-count muted small"><%= colCourses.length %> 门</span>
+              </div>
+              <div class="course-column-body">
+                <% colCourses.forEach(function (c) { %>
+                <a class="course-node" href="<%= c.firstNodeId ? '/node/' + c.firstNodeId : '/practice?subject=' + c.subject %>"
+                   data-id="<%= c.id %>" data-name="<%= c.name %>" data-subject="<%= c.subject %>"
+                   data-stage="<%= c.stage %>" data-level="<%= c.level %>" style="--c: <%= c.color %>"
+                   title="<%= c.name %> · <%= c.stageLabel %> · <%= c.nodeCount %> 节点 · <%= c.exerciseCount %> 题">
+                  <span class="course-node-top">
+                    <span class="dot" style="background:<%= c.color %>"></span>
+                    <span class="course-node-name"><%= c.name %></span>
+                  </span>
+                  <span class="course-node-meta"><%= c.stageLabel %> · <%= c.nodeCount %> 节点 · <%= c.exerciseCount %> 题</span>
+                </a>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel course-detail" id="course-detail" aria-live="polite">
+    <div class="panel-head">
+      <h2>课程详情</h2>
+      <button type="button" class="btn btn-ghost btn-sm is-hidden" id="course-detail-close">关闭</button>
+    </div>
+    <div class="course-detail-body" id="course-detail-body">
+      <div class="empty-hint">
+        <span class="empty-mark" aria-hidden="true">◌</span>
+        <p>点击左侧任意课程，查看它的先修课程、后续课程与完整先修链。</p>
+        <p>虚线边表示跨学科先修；筛选学科时，跨学科先修会以半透明的「上下文」节点保留在图中。</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script type="application/json" id="course-graph-data"><%- JSON.stringify(graph).replace(/</g, '\\u003c') %></script>
+<script src="/public/js/courses.js"></script>
+<%- include('partials/layout-bottom') %>

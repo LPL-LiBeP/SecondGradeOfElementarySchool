@@ -1,0 +1,517 @@
+[
+  {
+    "id": "math/algebraic-number-theory/number-fields#1",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪个数是代数整数？",
+    "options": [
+      "A. $2/3$",
+      "B. $\\sqrt{7}$",
+      "C. $\\pi$",
+      "D. $1/2$"
+    ],
+    "answer": "B",
+    "hint": "检查它是否为某个首一整系数多项式的根。",
+    "explanation": "$\\sqrt7$ 是 $x^2-7$ 的根，故是代数整数；$2/3,1/2$ 不是整数，有理数中的代数整数只有整数；$\\pi$ 是超越数。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#2",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $\\alpha$ 为代数整数。下列哪项一定正确？",
+    "options": [
+      "A. $\\alpha\\in\\mathbb Z$",
+      "B. $\\alpha$ 的最小多项式首一且系数在 $\\mathbb Z$ 中",
+      "C. $\\alpha$ 的迹是正整数",
+      "D. $1/\\alpha$ 是代数整数"
+    ],
+    "answer": "B",
+    "hint": "Gauss 引理；想一想 $\\sqrt2$ 的迹以及 $2$ 和 $1/2$。",
+    "explanation": "A 错：$\\sqrt2$ 是代数整数但不是整数。B 对：最小多项式首一，由 Gauss 引理系数在 $\\mathbb Z$ 中。C 错：$\\operatorname{Tr}(\\sqrt2)=0$，也可能为负。D 错：$2$ 是代数整数，但 $1/2$ 不是。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#3",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设 $\\alpha=1+\\sqrt2\\in\\mathbb Q(\\sqrt2)$。求 $\\operatorname{Tr}(\\alpha)$、$N(\\alpha)$，并写出 $\\alpha$ 在 $\\mathbb Q$ 上的最小多项式。",
+    "options": [],
+    "answer": "$\\operatorname{Tr}=2,\\ N=-1$，最小多项式 $x^2-2x-1$",
+    "hint": "共轭为 $1-\\sqrt2$。",
+    "explanation": "$\\alpha$ 的共轭是 $1-\\sqrt2$，故 $\\operatorname{Tr}(\\alpha)=2$，$N(\\alpha)=(1+\\sqrt2)(1-\\sqrt2)=-1$。由 $(\\alpha-1)^2=2$ 得最小多项式 $x^2-2x-1$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#4",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "证明 $\\sqrt2+\\sqrt3$ 是代数整数，并求它在 $\\mathbb Q$ 上的最小多项式。",
+    "options": [],
+    "answer": "$x^4-10x^2+1$",
+    "hint": "先平方，把根式隔离后再平方。",
+    "explanation": "令 $\\beta=\\sqrt2+\\sqrt3$，则 $\\beta^2=5+2\\sqrt6$，于是 $(\\beta^2-5)^2=24$，即 $\\beta^4-10\\beta^2+1=0$。此多项式首一且系数为整数，故 $\\beta$ 是代数整数。其四个共轭 $\\pm\\sqrt2\\pm\\sqrt3$ 互异且都满足该多项式，故最小多项式为 $x^4-10x^2+1$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#5",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "$\\mathbb Q(\\sqrt5)$ 的整数环是下列哪一个？",
+    "options": [
+      "A. $\\mathbb Z[\\sqrt5]$",
+      "B. $\\mathbb Z\\left[\\frac{1+\\sqrt5}{2}\\right]$",
+      "C. $\\mathbb Z\\left[\\frac{1+\\sqrt5}{4}\\right]$",
+      "D. $\\mathbb Z[(1+\\sqrt{-5})/2]$"
+    ],
+    "answer": "B",
+    "hint": "二次域整数环：判别式 $D\\equiv1\\pmod4$ 时需添加 $(1+\\sqrt D)/2$。",
+    "explanation": "$5\\equiv1\\pmod4$，且 $\\alpha=(1+\\sqrt5)/2$ 满足 $x^2-x-1=0$，故 $\\alpha$ 是代数整数。$\\mathcal O_K=\\mathbb Z[\\alpha]$，而 $\\mathbb Z[\\sqrt5]$ 指数为 $2$，不是整数环。D 属于 $\\mathbb Q(\\sqrt{-5})$，与本题域不同。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#6",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $\\mathcal O_K$ 为数域 $K$ 的整数环。证明：若 $x$ 在 $\\mathcal O_K$ 上整，则 $x$ 在 $\\mathbb Z$ 上整，即 $\\mathcal O_K$ 整闭。",
+    "options": [],
+    "answer": "整性的传递性",
+    "hint": "把 $x$ 满足的首一方程的系数生成的子环逐层有限生成。",
+    "explanation": "设 $x$ 满足 $x^n+a_{n-1}x^{n-1}+\\cdots+a_0=0$，其中 $a_i\\in\\mathcal O_K$。令 $A=\\mathbb Z[a_0,\\dots,a_{n-1}]$；每个 $a_i$ 在 $\\mathbb Z$ 上整，故 $A$ 是有限生成 $\\mathbb Z$-模。由首一方程，$A[x]$ 作为 $A$-模由 $1,x,\\dots,x^{n-1}$ 生成，故也是有限生成 $\\mathbb Z$-模。在有限生成 $\\mathbb Z$-模 $A[x]$ 上“乘以 $x$”是整自同态，由行列式技巧（Cayley–Hamilton）得到 $x$ 在 $\\mathbb Z$ 上整。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#7",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $\\alpha=(1+\\sqrt5)/2$。计算 $\\mathbb Z[\\alpha]$ 的判别式 $\\operatorname{disc}(1,\\alpha)$，与 $\\mathbb Z[\\sqrt5]$ 的判别式比较，说明哪一个等于域判别式 $d_K$。",
+    "options": [],
+    "answer": "$\\operatorname{disc}(1,\\alpha)=5$，$\\operatorname{disc}(1,\\sqrt5)=20$，$d_K=5$",
+    "hint": "对二次域，$\\operatorname{disc}(1,\\beta)=(\\beta-\\beta')^2$。",
+    "explanation": "$\\alpha$ 的共轭为 $\\alpha'=(1-\\sqrt5)/2$，故 $\\operatorname{disc}(1,\\alpha)=(\\alpha-\\alpha')^2=(\\sqrt5)^2=5$。$\\sqrt5$ 的共轭为 $-\\sqrt5$，故 $\\operatorname{disc}(1,\\sqrt5)=(2\\sqrt5)^2=20=5\\cdot2^2$。由于 $\\mathbb Z[\\alpha]=\\mathcal O_K$，域判别式 $d_K=5$；$\\mathbb Z[\\sqrt5]$ 是指数为 $2$ 的子序，判别式被指数平方放大。"
+  },
+  {
+    "id": "math/algebraic-number-theory/number-fields#8",
+    "node": "math/algebraic-number-theory/number-fields",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $\\alpha\\in\\mathcal O_K$。证明 $N_{K/\\mathbb Q}(\\alpha)\\in\\mathbb Z$；并证明 $N(\\alpha)=\\pm1$ 当且仅当 $\\alpha$ 是 $\\mathcal O_K$ 中的单位。",
+    "options": [],
+    "answer": "特征多项式的系数为整数；单位 ⇔ 范数 $\\pm1$",
+    "hint": "用 $\\alpha$ 在 $\\mathbb Z$-基下的乘法矩阵；逆元可用最小多项式表示。",
+    "explanation": "$\\mathcal O_K$ 是秩为 $n$ 的自由 $\\mathbb Z$-模；$\\alpha$ 的乘法矩阵在某一 $\\mathbb Z$-基下为整矩阵，其特征多项式系数在 $\\mathbb Z$ 中，其常数项为 $(-1)^nN(\\alpha)$，故 $N(\\alpha)\\in\\mathbb Z$。若 $\\alpha$ 是单位，则存在 $\\beta\\in\\mathcal O_K$ 使 $\\alpha\\beta=1$，取范数得 $N(\\alpha)\\in\\mathbb Z$ 且 $N(\\alpha)N(\\beta)=1$，故 $N(\\alpha)=\\pm1$。反之若 $N(\\alpha)=\\pm1$，则 $\\alpha$ 的特征多项式常数项为 $\\pm1$，由 $\\alpha^n+\\cdots+(-1)^nN(\\alpha)=0$ 可把 $\\alpha^{-1}$ 写成 $\\alpha$ 的整系数多项式，且该逆属于 $K$ 又属于 $\\mathcal O_K$，故 $\\alpha$ 为单位。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#1",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Dedekind 整环的通常定义不包含下列哪一条？",
+    "options": [
+      "A. Noetherian",
+      "B. 整闭",
+      "C. 维数为 $1$",
+      "D. 每个非零素理想都是主理想"
+    ],
+    "answer": "D",
+    "hint": "回顾 Dedekind 整环的三条定义公理。",
+    "explanation": "Dedekind 整环指 Noetherian、整闭、Krull 维数 $1$ 的整环；它不要求素理想主，也不要求唯一分解成立。例如 $\\mathbb Z[\\sqrt{-5}]$ 是 Dedekind 整环但有非主理想。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#2",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 Dedekind 整环 $R$ 中，下列哪项正确？",
+    "options": [
+      "A. 每个非零分式理想都可逆",
+      "B. 只有主理想可逆",
+      "C. 理想类群必定平凡",
+      "D. 每个非零素理想都是主理想"
+    ],
+    "answer": "A",
+    "hint": "分式理想 $I^{-1}=\\{x:xI\\subseteq R\\}$；类群可以非平凡。",
+    "explanation": "在 Dedekind 整环中每个非零分式理想都可逆，因此分式理想构成群。主理想只是一部分；理想类群可以非平凡，例如 $\\mathbb Z[\\sqrt{-5}]$ 的类群为 $\\mathbb Z/2$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#3",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 2,
+    "type": "short",
+    "question": "证明 $\\mathfrak p=(2,1+\\sqrt{-5})$ 不是 $\\mathbb Z[\\sqrt{-5}]$ 中的主理想。",
+    "options": [],
+    "answer": "若主，则生成元的范数为 $\\pm2$，而 $a^2+5b^2=2$ 无整数解",
+    "hint": "比较理想范数与元素范数。",
+    "explanation": "$\\mathfrak p$ 的指数为 $[\\mathbb Z[\\sqrt{-5}]:\\mathfrak p]$，由模 $2$ 关系 $\\sqrt{-5}\\equiv-1$ 得 $\\mathfrak p$ 的范数为 $2$。若 $\\mathfrak p=(\\alpha)$，则 $|N(\\alpha)|=N(\\mathfrak p)=2$。设 $\\alpha=a+b\\sqrt{-5}$，则 $N(\\alpha)=a^2+5b^2=2$，无整数解，故 $\\mathfrak p$ 非主。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#4",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $\\mathbb Z[\\sqrt{-5}]$ 的理想类群，并写出各类的代表理想。",
+    "options": [],
+    "answer": "$\\operatorname{Cl}\\cong\\mathbb Z/2$，代表类为 $(1)$ 与 $(2,1+\\sqrt{-5})$",
+    "hint": "先用 Minkowski 界 $4\\sqrt5/\\pi\\approx2.85$ 找出范数小的素理想。",
+    "explanation": "$K=\\mathbb Q(\\sqrt{-5})$，$n=2,r_2=1,d_K=-20$，Minkowski 界为 $M_K=(4/\\pi)(2!/2^2)\\sqrt{20}=4\\sqrt5/\\pi\\approx2.85$。范数不超过 $2.85$ 的非零素理想只有 $\\mathfrak p=(2,1+\\sqrt{-5})$，范数为 $2$。由上题 $\\mathfrak p$ 非主；又 $\\mathfrak p^2=(2)$ 为主，故 $[\\mathfrak p]$ 的阶为 $2$。因此类群恰有两个元素，$\\operatorname{Cl}(K)\\cong\\mathbb Z/2$，代表类可取 $(1)$ 与 $\\mathfrak p$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#5",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $I,J$ 是 Dedekind 整环 $R$ 中的非零整理想。下列结论正确的是：",
+    "options": [
+      "A. $I+J=R\\iff I\\cap J=IJ$",
+      "B. $I\\subseteq J\\iff$ 存在非零理想 $H$ 使 $I=JH$",
+      "C. $(I+J)/I\\cong J/(I\\cap J)$",
+      "D. 以上都对"
+    ],
+    "answer": "D",
+    "hint": "分别用互素、理想除法与第二同构定理。",
+    "explanation": "A 对：在 Dedekind 整环中 $I\\cap J=IJ$ 当且仅当 $I,J$ 互素，即 $I+J=R$。B 对：由唯一分解，$I\\subseteq J$ 等价于每个素理想的指数满足 $v_{\\mathfrak P}(I)\\ge v_{\\mathfrak P}(J)$，即 $J\\mid I$。C 对：这是群同态定理对加法群 $(I+J)/I\\cong J/(I\\cap J)$ 的应用。故选 D。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#6",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设 $R$ 为 Dedekind 整环，$I,J$ 为非零整理想。证明 $I\\subseteq J$ 当且仅当存在非零整理想 $H$ 使 $I=JH$。",
+    "options": [],
+    "answer": "对理想作素理想唯一分解，逐项比较指数",
+    "hint": "用 $I=J\\cdot(IJ^{-1})$，但注意说明 $IJ^{-1}$ 是整理想。",
+    "explanation": "由 Dedekind 整环的唯一分解，写 $I=\\prod_{\\mathfrak P}\\mathfrak P^{a_{\\mathfrak P}}$，$J=\\prod_{\\mathfrak P}\\mathfrak P^{b_{\\mathfrak P}}$。$I\\subseteq J$ 当且仅当对每个非零素理想 $\\mathfrak P$ 有 $a_{\\mathfrak P}\\ge b_{\\mathfrak P}$（局部化到离散赋值环 $R_{\\mathfrak P}$ 后比较 $\\mathfrak P$-进赋值即可）。此时令 $H=\\prod_{\\mathfrak P}\\mathfrak P^{a_{\\mathfrak P}-b_{\\mathfrak P}}$，它是非零整理想且 $I=JH$。反之若 $I=JH$，显然 $I\\subseteq J$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#7",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在 $\\mathbb Z[\\sqrt{-5}]$ 中分解理想 $(6)$，写出其素理想分解。",
+    "options": [],
+    "answer": "$(2,1+\\sqrt{-5})^2(3,1+\\sqrt{-5})(3,1-\\sqrt{-5})$",
+    "hint": "分别分解 $(2)$ 与 $(3)$，或用 Dedekind–Kummer 比较 $x^2+5$ 模 $2,3$。",
+    "explanation": "$(6)=(2)(3)$。模 $2$，$x^2+5\\equiv (x+1)^2$，故 $(2)=\\mathfrak p_2^2$，其中 $\\mathfrak p_2=(2,1+\\sqrt{-5})$。模 $3$，$x^2+5\\equiv x^2-1=(x-1)(x+1)$，故 $(3)=\\mathfrak p_3\\mathfrak p_3'$，其中 $\\mathfrak p_3=(3,1+\\sqrt{-5})$，$\\mathfrak p_3'=(3,1-\\sqrt{-5})$。因此 $(6)=\\mathfrak p_2^2\\mathfrak p_3\\mathfrak p_3'$，各因子均为素理想。"
+  },
+  {
+    "id": "math/algebraic-number-theory/dedekind-domains#8",
+    "node": "math/algebraic-number-theory/dedekind-domains",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明 Dedekind 整环 $R$ 中每个非零整理想 $I$ 可逆，即 $II^{-1}=R$，其中 $I^{-1}=\\{x\\in K:xI\\subseteq R\\}$。",
+    "options": [],
+    "answer": "局部化到每个素理想，验证 $R_{\\mathfrak P}$ 是离散赋值环；再用有限生成性",
+    "hint": "$R$ 是 Noetherian，故 $I$ 有限生成；检查局部后回到整体。",
+    "explanation": "设 $K=\\operatorname{Frac}(R)$。因为 $I$ 有限生成，对每个非零素理想 $\\mathfrak P$，有 $(I^{-1})_{\\mathfrak P}=\\{x\\in K:xI_{\\mathfrak P}\\subseteq R_{\\mathfrak P}\\}$。$R_{\\mathfrak P}$ 是一维 Noetherian 整闭局部环，从而是离散赋值环，故 $I_{\\mathfrak P}=\\pi^nR_{\\mathfrak P}$（$n\\ge0$）。于是 $(I^{-1})_{\\mathfrak P}=\\pi^{-n}R_{\\mathfrak P}$，从而 $(II^{-1})_{\\mathfrak P}=R_{\\mathfrak P}$。对每个素理想 $\\mathfrak P$ 均有 $II^{-1}$ 的局部化为 $R_{\\mathfrak P}$；又 $II^{-1}\\subseteq R$，且 $R$ 是整环，若 $II^{-1}\\subsetneq R$ 则可在某素理想处局部化为真包含于 $R_{\\mathfrak P}$ 的理想，矛盾。故 $II^{-1}=R$，$I$ 可逆。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#1",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "数域 $K$ 中素数 $p$ 在素理想 $\\mathfrak P$ 处分歧的定义是：",
+    "options": [
+      "A. $e_{\\mathfrak P}>1$",
+      "B. $f_{\\mathfrak P}>1$",
+      "C. $\\mathfrak P$ 非主",
+      "D. $p\\in\\mathfrak P$"
+    ],
+    "answer": "A",
+    "hint": "看分解 $(p)=\\prod\\mathfrak P_i^{e_i}$ 中的 $e_i$。",
+    "explanation": "$(p)=\\prod_{i=1}^{g}\\mathfrak P_i^{e_i}$，其中 $e_i=v_{\\mathfrak P_i}(p)$。当某个 $e_i>1$ 时称 $p$ 在该素理想处分歧。$f_i$ 是剩余次数，与分歧无关；$p\\in\\mathfrak P$ 只是“位于 $p$ 之上”的条件。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#2",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 $K=\\mathbb Q(\\zeta_5)$ 中 $(5)=\\mathfrak P^4$。则 $(e,f,g)$ 为：",
+    "options": [
+      "A. $(4,1,1)$",
+      "B. $(1,4,1)$",
+      "C. $(2,2,1)$",
+      "D. $(4,1,2)$"
+    ],
+    "answer": "A",
+    "hint": "$e$ 是素理想的指数，$f$ 是剩余域次数，$g$ 是素理想个数，且 $efg=n$。",
+    "explanation": "$(5)=\\mathfrak P^4$ 给出 $g=1,e=4$；$n=[\\mathbb Q(\\zeta_5):\\mathbb Q]=\\varphi(5)=4$，故 $f=n/(eg)=1$。答案 $(4,1,1)$。这说明 $5$ 完全分歧。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#3",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设 $K=\\mathbb Q(\\sqrt{-5})$。求 $p=2$ 的 $e,f,g$，并判断 $2$ 是否分歧。",
+    "options": [],
+    "answer": "$(e,f,g)=(2,1,1)$，$2$ 分歧",
+    "hint": "比较 $x^2+5\\bmod 2$ 的分解，或看判别式 $-20$。",
+    "explanation": "$x^2+5\\equiv (x+1)^2\\pmod2$，故 $(2)=\\mathfrak p_2^2$，$\\mathfrak p_2=(2,1+\\sqrt{-5})$ 是唯一素理想，$e=2,f=1,g=1$。因为 $e>1$，$2$ 分歧（且它整除 $d_K=-20$）。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#4",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $K=\\mathbb Q(\\sqrt{-5})$ 的域判别式 $d_K$。",
+    "options": [],
+    "answer": "$d_K=-20$",
+    "hint": "先确定整数环；$x^2+5$ 的根式判别式为 $-20$。",
+    "explanation": "$-5\\equiv3\\pmod4$，故 $\\mathcal O_K=\\mathbb Z[\\sqrt{-5}]$，且 $1,\\sqrt{-5}$ 是整基。其判别式为 $\\det\\begin{pmatrix}\\operatorname{Tr}(1)&\\operatorname{Tr}(\\sqrt{-5})\\\\ \\operatorname{Tr}(\\sqrt{-5})&\\operatorname{Tr}(-5)\\end{pmatrix}=\\det\\begin{pmatrix}2&0\\\\0&-10\\end{pmatrix}=-20$。等价地，$x^2+5$ 的判别式为 $0^2-4\\cdot5=-20$，故 $d_K=-20$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#5",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "使用 Dedekind–Kummer 定理比较 $\\bmod p$ 分解与 $p\\mathcal O_K$ 的分解时，所需的充分条件是：",
+    "options": [
+      "A. $p\\nmid [\\mathcal O_K:\\mathbb Z[\\alpha]]$",
+      "B. $p\\nmid n$",
+      "C. $p$ 在 $K$ 中完全分裂",
+      "D. $h_K$ 与 $p$ 互素"
+    ],
+    "answer": "A",
+    "hint": "定理要求 $\\mathcal O_K=\\mathbb Z[\\alpha]$ 在 $p$ 处仍然成立，即指数不被 $p$ 整除。",
+    "explanation": "Dedekind–Kummer 定理：若 $K=\\mathbb Q(\\alpha)$，$\\alpha\\in\\mathcal O_K$，且 $p\\nmid[\\mathcal O_K:\\mathbb Z[\\alpha]]$，则 $f_\\alpha(x)\\bmod p$ 的不可约分解 $\\bar f=\\prod\\bar g_i^{e_i}$ 与 $(p)=\\prod\\mathfrak P_i^{e_i}$ 一一对应，且 $f_i=\\deg g_i$。$p\\nmid n$ 不够，因为可能出现 $p\\mid$ 指数；完全分裂是一种结果而非条件；类数与分解无关。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#6",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设 $K=\\mathbb Q(\\sqrt{-5})$，$d_K=-20$。判断 $p=3$ 与 $p=7$ 在 $K$ 中的分解型，并写出素理想分解。",
+    "options": [],
+    "answer": "$3,7$ 都完全分裂：$(3)=(3,1+\\sqrt{-5})(3,1-\\sqrt{-5})$，$(7)=(7,3+\\sqrt{-5})(7,3-\\sqrt{-5})$",
+    "hint": "计算 $\\chi_{-20}(p)$，或比较 $x^2+5\\bmod p$。",
+    "explanation": "因 $p\\nmid 20$ 时 $p$ 非分歧，分解型由 $\\chi_{-20}(p)=(\\frac{-20}{p})$ 决定。$3$：$-20\\equiv1\\pmod3$，分裂；且 $x^2+5\\equiv x^2-1=(x-1)(x+1)\\pmod3$，得 $(3)=\\mathfrak p_3\\mathfrak p_3'$。$7$：$-20\\equiv1\\pmod7$，分裂；$x^2+5\\equiv x^2-2=(x-3)(x+3)\\pmod7$，得 $(7)=\\mathfrak q\\mathfrak q'$。两处均 $e=1,f=1,g=2$，完全分裂。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#7",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：若素数 $p\\nmid d_K$，则 $p$ 在数域 $K$ 中不分歧。",
+    "options": [],
+    "answer": "取 $\\alpha\\in\\mathcal O_K$ 使 $K=\\mathbb Q(\\alpha)$，利用 $\\operatorname{disc}(1,\\alpha,\\dots)=d_K[\\mathcal O_K:\\mathbb Z[\\alpha]]^2$",
+    "hint": "若 $p\\mid$ 指数，则 $p\\mid$ 判别式；对 $p\\nmid$ 指数时 $\\bmod p$ 的多项式可分。",
+    "explanation": "取 $\\alpha\\in\\mathcal O_K$ 使 $K=\\mathbb Q(\\alpha)$，设 $m=[\\mathcal O_K:\\mathbb Z[\\alpha]]$。判别式公式给出 $\\operatorname{disc}(1,\\alpha,\\dots,\\alpha^{n-1})=d_K m^2$。由 $p\\nmid d_K$ 得 $p\\nmid m$，故 $p$ 处 $\\mathcal O_K\\otimes\\mathbb Z_{(p)}=\\mathbb Z_{(p)}[\\alpha]$，可使用 Dedekind–Kummer。$\\mathbb Z[\\alpha]$ 的判别式 $d_Km^2$ 与 $p$ 互素，故 $\\alpha$ 的最小多项式 $\\bmod p$ 没有重根；于是其在 $\\mathbb F_p$ 中的不可约因子互不相同。Dedekind–Kummer 表明 $p\\mathcal O_K$ 的素理想分解中各 $e_i$ 都等于 $1$，即 $p$ 不分歧。"
+  },
+  {
+    "id": "math/algebraic-number-theory/ramification#8",
+    "node": "math/algebraic-number-theory/ramification",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：$v_p(d_K)>0$ 当且仅当 $p$ 在 $K$ 中分歧。",
+    "options": [],
+    "answer": "用 $d_K$ 与局部不同的关系 $v_p(d_K)=\\sum_{\\mathfrak P\\mid p}f_{\\mathfrak P}v_{\\mathfrak P}(\\mathfrak D)$，并分析非分歧情形 different 平凡。",
+    "hint": "非分歧局部扩张的迹配对非退化，different $=1$；分歧时 $d\\ge e-1>0$。",
+    "explanation": "设 $\\mathfrak P\\mid p$，$L=K_{\\mathfrak P}$。由整体-局部公式 $v_p(d_K)=\\sum_{\\mathfrak P\\mid p}f_{\\mathfrak P}v_{\\mathfrak P}(\\mathfrak D_{L/\\mathbb Q_p})$。若 $p$ 不分歧，则每个 $L/\\mathbb Q_p$ 非分歧，此时 $\\mathcal O_L$ 在 $\\mathbb Z_p$ 上为 étale 代数，迹配对 $(x,y)\\mapsto\\operatorname{Tr}(xy)$ 非退化，故不同 $\\mathfrak D=1$，$v_{\\mathfrak P}(\\mathfrak D)=0$，从而 $v_p(d_K)=0$。反之若 $p$ 分歧，取 $e_{\\mathfrak P}>1$。若 $p\\nmid e$，则 $v_{\\mathfrak P}(\\mathfrak D)=e-1>0$；若 $p\\mid e$，则 $v_{\\mathfrak P}(\\mathfrak D)\\ge e>1>0$。于是该 $\\mathfrak P$ 对 $v_p(d_K)$ 的贡献为正，故 $v_p(d_K)>0$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#1",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Minkowski 界定理的直接推论是：",
+    "options": [
+      "A. 每个理想类含有一个范数不超过 $M_K$ 的整理想",
+      "B. 每个整理想都是主理想",
+      "C. 单位群总是有限",
+      "D. 只有有限个素理想"
+    ],
+    "answer": "A",
+    "hint": "由“用格点找小范数理想”得到每个类的小范数代表。",
+    "explanation": "Minkowski 界定理说每个理想类 $c$ 中存在整理想 $\\mathfrak b$ 使 $N(\\mathfrak b)\\le M_K$。它不推出所有理想主（会有 $h_K>1$），也不推出单位群有限（秩 $r_1+r_2-1$ 一般非零），更不是素理想有限（数域总有无限多个素理想）。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#2",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$\\mathbb Q(\\sqrt{-5})$ 的 Minkowski 常数 $M_K$ 是：",
+    "options": [
+      "A. $2\\sqrt5/\\pi$",
+      "B. $4\\sqrt5/\\pi$",
+      "C. $2\\sqrt5$",
+      "D. $4\\sqrt5$"
+    ],
+    "answer": "B",
+    "hint": "$M_K=(4/\\pi)^{r_2}(n!/n^n)\\sqrt{|d_K|}$，这里 $n=2,r_2=1,d_K=-20$。",
+    "explanation": "$M_K=(4/\\pi)^{1}\\cdot(2!/2^2)\\cdot\\sqrt{20}=(4/\\pi)(1/2)(2\\sqrt5)=4\\sqrt5/\\pi\\approx2.85$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#3",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 2,
+    "type": "short",
+    "question": "求 $\\mathbb Q(\\sqrt2)$ 的单位秩、一个基本单位，并写出其正则子 $R_K$。",
+    "options": [],
+    "answer": "秩 $1$，基本单位 $1+\\sqrt2$，$R_K=\\log(1+\\sqrt2)$",
+    "hint": "实二次域 $r_1=2,r_2=0$，单位秩为 $r_1+r_2-1$。",
+    "explanation": "$\\mathbb Q(\\sqrt2)$ 完全实，$n=2,r_1=2,r_2=0$，由 Dirichlet 单位定理单位秩为 $r_1+r_2-1=1$。$1+\\sqrt2$ 的范数为 $(1+\\sqrt2)(1-\\sqrt2)=-1$，故是单位且生成单位群模 $\\pm1$。秩 $1$ 时正则子为 $|\\log|\\sigma(1+\\sqrt2)||=\\log(1+\\sqrt2)$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#4",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设 $K=\\mathbb Q(\\sqrt2,\\sqrt3)$。求 $(n,r_1,r_2)$ 与单位群秩。",
+    "options": [],
+    "answer": "$n=4,r_1=4,r_2=0$，单位秩 $3$",
+    "hint": "$K$ 是双二次完全实域。",
+    "explanation": "$[\\mathbb Q(\\sqrt2,\\sqrt3):\\mathbb Q]=4$，因为 $\\sqrt3\\notin\\mathbb Q(\\sqrt2)$。该域的四个嵌入把 $(\\sqrt2,\\sqrt3)$ 分别送到 $(\\pm\\sqrt2,\\pm\\sqrt3)$，像全在 $\\mathbb R$ 中，故 $r_1=4,r_2=0$。单位秩为 $r_1+r_2-1=3$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#5",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于类数与单位，下列哪项错误？",
+    "options": [
+      "A. 若 $h_K=1$，则 $\\mathcal O_K$ 是主理想整环",
+      "B. 虚二次域的单位群有限",
+      "C. 每个数域都有无限多个单位",
+      "D. 类数 $h_K=|\\operatorname{Cl}(K)|$"
+    ],
+    "answer": "C",
+    "hint": "虚二次域单位秩 $r_1+r_2-1=0$；$\\mathbb Q$ 也只有 $\\pm1$。",
+    "explanation": "A 对：Dedekind 整环中类群平凡当且仅当每个非零理想主。B 对：虚二次域 $r_1=0,r_2=1$，秩为 $0$，单位群即单位根群，有限。C 错：$\\mathbb Q$ 与虚二次域的单位只有有限多个。D 对：类数定义为类群元素个数。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#6",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用 Minkowski 界求 $K=\\mathbb Q(\\sqrt{-5})$ 的类数。",
+    "options": [],
+    "answer": "$h_K=2$",
+    "hint": "$M_K=4\\sqrt5/\\pi\\approx2.85$，只需检查范数不超过 $2.85$ 的素理想。",
+    "explanation": "$n=2,r_2=1,d_K=-20$，$M_K=(4/\\pi)(1/2)\\sqrt{20}=4\\sqrt5/\\pi\\approx2.85$。不超过 $2.85$ 的素数只有 $2$。$2$ 处 $x^2+5\\equiv(x+1)^2$，唯一素理想 $\\mathfrak p_2=(2,1+\\sqrt{-5})$，范数 $2$。$\\mathfrak p_2$ 非主（否则存在范数为 $2$ 的元素 $a+b\\sqrt{-5}$，但 $a^2+5b^2=2$ 无解）；又 $\\mathfrak p_2^2=(2)$ 为主，故 $[\\mathfrak p_2]$ 为 $2$ 阶元。所有理想类由 $\\mathfrak p_2$ 生成，故类群为 $\\mathbb Z/2$，$h_K=2$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#7",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 Dirichlet 单位定理的秩结论：$\\mathcal O_K^\\times\\cong\\mu_K\\times\\mathbb Z^{r_1+r_2-1}$。",
+    "options": [],
+    "answer": "考虑对数嵌入 $\\lambda$，证明其像是超平面中的格、核为 $\\mu_K$，并说明维数为何是 $r_1+r_2-1$。",
+    "hint": "核有限是离散性；等秩的“≥”方向需用 Minkowski 凸体构造单位。",
+    "explanation": "定义 $\\lambda:\\mathcal O_K^\\times\\to\\mathbb R^{r_1+r_2}$，$x\\mapsto(\\log|\\sigma_1(x)|,\\dots,\\log|\\sigma_{r_1}(x)|,2\\log|\\tau_1(x)|,\\dots)$。因 $|\\det|\\prod|\\text{嵌入}|=1$，像落在超平面 $\\sum_{i=1}^{r_1}y_i+\\sum_{j=1}^{r_2}2z_j=0$，维数 $r_1+r_2-1$。核是那些所有嵌入绝对值均为 $1$ 的单位，这样的代数整数只有有限多个（其共轭有界且由整系数多项式给出），正是 $\\mu_K$，故核有限。像 $\\lambda(\\mathcal O_K^\\times)$ 是离散子群：若所有对数一致有界，则所有共轭有界，满足该上界的代数整数有限。故像为秩至多 $r_1+r_2-1$ 的格。另一方面用 Minkowski 凸体定理可对每个真子集的坐标构造单位，使这些坐标对数取指定符号而其余受控，从而像不含于任何真子空间；于是像张成整个超平面，秩恰为 $r_1+r_2-1$。由此单位群为有限群 $\\mu_K$ 与格 $\\mathbb Z^r$ 的扩张，即 $\\mathcal O_K^\\times\\cong\\mu_K\\times\\mathbb Z^{r_1+r_2-1}$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/minkowski-geometry#8",
+    "node": "math/algebraic-number-theory/minkowski-geometry",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "利用 Minkowski 凸体定理证明：每个理想类都含有一个范数不超过 $M_K$ 的非零整理想，从而类数有限。",
+    "options": [],
+    "answer": "在以 $\\mathfrak a$ 为格的凸体 $X$ 中取非零 $\\alpha$，令 $\\mathfrak b=(\\alpha)\\mathfrak a^{-1}$，证明其整且范数小；最后数范数有界的理想。",
+    "hint": "体积条件 $\\operatorname{vol}(X)>2^n\\operatorname{covol}(\\mathfrak a)$；$X$ 取对称的带坐标界多柱体。",
+    "explanation": "设 $\\mathfrak a$ 为整理想，$\\mathfrak b_0\\in c^{-1}$。取对称凸体 $X=\\{(z_\\sigma):\\sum |z_\\sigma|<t\\}$（带坐标适当选取），其体积可精确计算；选 $t$ 使 $\\operatorname{vol}(X)>2^n\\operatorname{covol}(\\mathfrak a)$。由 Minkowski 凸体定理，$X$ 含非零格点 $\\alpha\\in\\mathfrak a$。于是 $(\\alpha)\\mathfrak a^{-1}$ 是整理想 $\\mathfrak b$，且 $N(\\mathfrak b)=|N(\\alpha)|/N(\\mathfrak a)\\le M_K$（常数由体积比 $t/2^n$ 优化得到 $M_K=(4/\\pi)^{r_2}(n!/n^n)\\sqrt{|d_K|}$）。因此每个类有范数 $\\le M_K$ 的整理想。范数 $\\le M_K$ 的整理想有限：其素因子范数为素数幂且 $\\le M_K$，而每个素数在 $\\mathcal O_K$ 上只有有限多个素理想，组合只有限多个。类群被有限集商掉有限生成，故有限。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#1",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Dedekind $\\zeta$ 函数的 Euler 乘积是：",
+    "options": [
+      "A. $\\prod_{p}\\left(1-p^{-s}\\right)^{-1}$",
+      "B. $\\prod_{\\mathfrak P}\\left(1-N(\\mathfrak P)^{-s}\\right)^{-1}$",
+      "C. $\\prod_{\\mathfrak P}\\left(1+p^{-s}\\right)^{-1}$",
+      "D. $\\sum_{\\mathfrak P}N(\\mathfrak P)^{-s}$"
+    ],
+    "answer": "B",
+    "hint": "对每个非零素理想 $\\mathfrak P$ 取局部因子，$N(\\mathfrak P)$ 是绝对范数。",
+    "explanation": "$\\zeta_K(s)=\\prod_{\\mathfrak P}(1-N(\\mathfrak P)^{-s})^{-1}$（$\\operatorname{Re}s>1$）。A 只适用于 $K=\\mathbb Q$；C 符号不对；D 是素理想求和而不是 Euler 乘积。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#2",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$\\zeta_K(s)$ 在 $s=1$ 处的性态是：",
+    "options": [
+      "A. 整函数",
+      "B. 简单极点",
+      "C. 二阶极点",
+      "D. 本性奇点"
+    ],
+    "answer": "B",
+    "hint": "解析类数公式给出 $\\zeta_K(s)\\sim \\frac{2^{r_1}(2\\pi)^{r_2}hR}{w\\sqrt{|d_K|}}\\frac{1}{s-1}$。",
+    "explanation": "$\\zeta_K$ 在 $s=1$ 有留数 $\\frac{2^{r_1}(2\\pi)^{r_2}hR}{w\\sqrt{|d_K|}}>0$ 的简单极点。它只在 $s=1$ 有极点，因此不是整函数；阶数为一，不是二阶或本性奇点。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#3",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出 $K=\\mathbb Q(i)$ 的 Dedekind $\\zeta$ 函数在 $p\\equiv1\\pmod4$、$p\\equiv3\\pmod4$ 与 $p=2$ 处的局部 Euler 因子。",
+    "options": [],
+    "answer": "$p\\equiv1:(1-p^{-s})^{-2}$；$p\\equiv3:(1-p^{-2s})^{-1}$；$p=2:(1-2^{-s})^{-1}$",
+    "hint": "分裂、惰性、分歧三种情形分别对应 $g=2$、$g=1,f=2$、$g=e=1,f=1$。",
+    "explanation": "在 $\\mathbb Q(i)$ 中：$p\\equiv1$ 时 $p$ 分裂，$p=\\mathfrak p\\bar{\\mathfrak p}$，两个范数均为 $p$ 的素理想，局部因子为 $(1-p^{-s})^{-2}$；$p\\equiv3$ 时 $p$ 惰性，$(p)$ 本身是范数 $p^2$ 的素理想，局部因子为 $(1-p^{-2s})^{-1}$；$p=2$ 时分歧，$(2)=(1+i)^2$，剩下唯一的素理想范数 $2$，局部因子为 $(1-2^{-s})^{-1}$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#4",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求 $\\operatorname{Res}_{s=1}\\zeta_{\\mathbb Q(\\sqrt5)}(s)$。",
+    "options": [],
+    "answer": "$\\dfrac{2\\log\\frac{1+\\sqrt5}{2}}{\\sqrt5}\\approx0.4304$",
+    "hint": "$\\zeta_K=\\zeta L(\\chi_5)$，留数为 $L(1,\\chi_5)$；实二次公式 $L(1,\\chi_D)=2hR/\\sqrt D$。",
+    "explanation": "$\\mathbb Q(\\sqrt5)$ 的二次特征为 $\\chi_5$，故 $\\zeta_K(s)=\\zeta(s)L(s,\\chi_5)$，$s=1$ 的留数为 $L(1,\\chi_5)$。该域 $h=1$，基本单位 $\\frac{1+\\sqrt5}{2}$，$R=\\log\\frac{1+\\sqrt5}{2}$，$D=5$。由实二次公式 $hR=\\frac{\\sqrt D}{2}L(1,\\chi_D)$ 得 $L(1,\\chi_5)=\\frac{2R}{\\sqrt5}=\\frac{2}{\\sqrt5}\\log\\frac{1+\\sqrt5}{2}\\approx0.4304$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#5",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "设 $K$ 是判别式为 $D$ 的二次域。则 $\\zeta_K(s)$ 等于：",
+    "options": [
+      "A. $\\zeta(s)L(s,\\chi_D)$",
+      "B. $\\zeta(s)$",
+      "C. $L(s,\\chi_D)$",
+      "D. $\\zeta(s)^2$"
+    ],
+    "answer": "A",
+    "hint": "比较每个素数 $p$ 分裂、惰性、分歧时的局部因子。",
+    "explanation": "$p$ 分裂时 $\\zeta_K$ 局部因子为 $(1-p^{-s})^{-2}$，惰性时为 $(1-p^{-2s})^{-1}$，分歧时为 $(1-p^{-s})^{-1}$；这恰是 $\\zeta(s)$ 的局部因子乘 $L(s,\\chi_D)$ 的局部因子（$\\chi_D(p)=1,-1,0$）。故 $\\zeta_K=\\zeta L(\\chi_D)$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#6",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求 $K=\\mathbb Q(\\zeta_5)$ 的 $\\zeta_K$ 在 $s=1$ 的留数（用 $\\varphi=(1+\\sqrt5)/2$ 表示）。",
+    "options": [],
+    "answer": "$\\dfrac{4\\pi^2\\log\\varphi}{25\\sqrt5}$",
+    "hint": "$r_1=0,r_2=2,d_K=125,h=1,w=10,R=2\\log\\varphi$，代入解析类数公式。",
+    "explanation": "$K=\\mathbb Q(\\zeta_5)$ 是完全复的四次域，$r_1=0,r_2=2$，$d_K=5^3=125$，$h=1$，$w=10$，$R=2\\log\\varphi$（复嵌入取 $2\\log$ 约定）。解析类数公式给出\n$$\\operatorname{Res}_{s=1}\\zeta_K=\\frac{2^{r_1}(2\\pi)^{r_2}hR}{w\\sqrt{|d_K|}}=\\frac{(2\\pi)^2\\cdot2\\log\\varphi}{10\\cdot5\\sqrt5}=\\frac{4\\pi^2\\log\\varphi}{25\\sqrt5}.$$"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#7",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明 $\\zeta_K$ 在 $s=0$ 的零点阶为 $r_1+r_2-1$。",
+    "options": [],
+    "answer": "用完备 $\\zeta$ 函数的函数方程 $\\Lambda_K(s)=\\Lambda_K(1-s)$，比较 $s=0$ 与 $s=1$ 的极点阶。",
+    "hint": "$\\Gamma$ 因子在 $0$ 各贡献一阶极点；$\\zeta_K$ 在 $1$ 有简单极点。",
+    "explanation": "定义完备函数 $\\Lambda_K(s)=|d_K|^{s/2}\\Gamma(s/2)^{r_1}\\Gamma(s)^{r_2}\\zeta_K(s)$。其满足函数方程 $\\Lambda_K(s)=\\Lambda_K(1-s)$。在 $s=1$ 处，$|d|^{s/2}$ 与 $\\Gamma$ 因子有限非零（$\\Gamma(1/2)$、$\\Gamma(1)$ 均有限），$\\zeta_K$ 有简单极点，故 $\\Lambda_K$ 在 $s=1$ 有简单极点。由函数方程，$\\Lambda_K$ 在 $s=0$ 也有简单极点。在 $s=0$ 处，每个实嵌入的 $\\Gamma(s/2)$ 有一阶极点，每个复嵌入的 $\\Gamma(s)$ 有一阶极点，共 $r_1+r_2$ 阶；$\\Gamma$ 因子有限非零部分为 $|d|^{s/2}$。若 $\\zeta_K$ 在 $s=0$ 的零点阶为 $m$，则 $\\Lambda_K$ 在 $0$ 的极点阶为 $r_1+r_2-m$，令其等于 $1$，得 $m=r_1+r_2-1$。"
+  },
+  {
+    "id": "math/algebraic-number-theory/zeta-functions#8",
+    "node": "math/algebraic-number-theory/zeta-functions",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $K$ 为判别式 $D$ 的二次域，$\\chi_D$ 为其二次特征。证明 $\\zeta_K(s)=\\zeta(s)L(s,\\chi_D)$。",
+    "options": [],
+    "answer": "逐素数比较局部 Euler 因子：分裂、惰性、分歧分别对应 $\\chi_D(p)=1,-1,0$。",
+    "hint": "$p$ 在二次域中分裂 ⇔ $\\chi_D(p)=1$；惰性 ⇔ $-1$；分歧 ⇔ $0$。",
+    "explanation": "两边有绝对收敛的 Euler 乘积，只需逐个素数比较局部因子。设 $p\\nmid D$。$p$ 在 $K$ 中分裂当且仅当 $\\chi_D(p)=1$，此时 $(p)=\\mathfrak p\\bar{\\mathfrak p}$，两素理想范数均为 $p$，$\\zeta_K$ 在 $p$ 的局部因子为 $(1-p^{-s})^{-2}$；而 $\\zeta(s)$ 的局部因子 $(1-p^{-s})^{-1}$ 乘 $L(s,\\chi_D)$ 的 $(1-p^{-s})^{-1}$ 正好相同。$p$ 惰性时 $\\chi_D(p)=-1$，$(p)$ 是范数 $p^2$ 的素理想，局部因子为 $(1-p^{-2s})^{-1}$，与 $(1-p^{-s})^{-1}(1+p^{-s})^{-1}$ 相等。$p\\mid D$ 时 $p$ 分歧，$\\chi_D(p)=0$，$L$ 的局部因子为 $1$，$\\zeta_K$ 的局部因子为 $(1-p^{-s})^{-1}$，也与 $\\zeta$ 相同。因此两边的 Euler 乘积在 $\\operatorname{Re}s>1$ 相等。"
+  }
+]

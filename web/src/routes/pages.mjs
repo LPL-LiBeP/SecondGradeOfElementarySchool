@@ -11,6 +11,7 @@ import { getWeakness } from '../quiz.mjs';
 import { getLlmSettings } from '../llm.mjs';
 import { getKnowledge } from '../knowledge.mjs';
 import { getVideoPage, getVideosForCourse } from '../videos.mjs';
+import { getCourseGraph } from '../course-graph.mjs';
 
 const router = Router();
 
@@ -119,6 +120,14 @@ router.get('/videos', requireAuth, (req, res) => {
   res.render('videos', {
     title: '课程视频',
     ...videos,
+  });
+});
+
+router.get('/courses', requireAuth, (req, res) => {
+  const graph = getCourseGraph();
+  res.render('courses', {
+    title: '课程图谱',
+    graph,
   });
 });
 
