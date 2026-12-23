@@ -28,7 +28,8 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('trust proxy', 1);
 
 app.use(express.urlencoded({ extended: false }));
-app.use(express.json({ limit: '1mb' }));
+// 拍照点评以 base64 data URL 上传作答照片（前端会先压缩，最多 3 张、单张不超过 1.5 MB）
+app.use(express.json({ limit: '8mb' }));
 app.use(cookieParser());
 app.use('/public', express.static(path.join(__dirname, 'public')));
 // KaTeX 静态资源（来自 npm 依赖）
@@ -53,6 +54,15 @@ app.use((req, res) => {
 
 app.use((err, req, res, _next) => {
   console.error(err);
+  if (err?.type === 'entity.too.large') {
+    if (req.path.startsWith('/api/')) {
+      return res.status(413).json({ error: '请求内容过大：请减少照片张数或重新拍照（最多 3 张，单张压缩后不超过 1.5 MB）。', code: 'PAYLOAD_TOO_LARGE' });
+    }
+    return res.status(413).render('error', {
+      title: '提交内容过大',
+      message: '提交内容超过大小限制，请返回练习页减少照片张数后重试。',
+    });
+  }
   if (req.path.startsWith('/api/')) {
     return res.status(500).json({ error: err.message || '服务器错误' });
   }

@@ -9,6 +9,7 @@ import {
 } from '../progress.mjs';
 import { getWeakness, pickQuiz, submitAnswer } from '../quiz.mjs';
 import { getLlmSettings, saveLlmSettings, testLlmConnection } from '../llm.mjs';
+import { reviewAnswer } from '../ai-review.mjs';
 
 const router = Router();
 router.use(requireAuth);
@@ -68,6 +69,16 @@ router.post('/api/quiz/submit', (req, res) => {
   } catch (e) {
     const code = e.code === 'EXERCISE_NOT_FOUND' ? 404 : 400;
     res.status(code).json({ error: e.message, code: e.code });
+  }
+});
+
+router.post('/api/quiz/review', async (req, res) => {
+  try {
+    const result = await reviewAnswer(req.user.id, req.body || {});
+    res.json({ ok: true, ...result });
+  } catch (e) {
+    const code = e.status || (e.code === 'EXERCISE_NOT_FOUND' ? 404 : 400);
+    res.status(code).json({ error: e.message, code: e.code || 'REVIEW_FAILED' });
   }
 });
 

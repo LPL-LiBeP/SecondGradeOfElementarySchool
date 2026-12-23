@@ -132,11 +132,8 @@ router.get('/courses', requireAuth, (req, res) => {
 });
 
 router.get('/photo-grade', requireAuth, (req, res) => {
-  res.render('placeholder', {
-    title: '拍照批改',
-    heading: '拍照提交与智能批改',
-    message: '二期功能：上传解题照片，调用已配置的大模型视觉能力批改。一期请先在「设置」中配置 API。',
-  });
+  // 拍照点评已集成在练习页的计算/证明/简答题卡片中；保留旧入口，跳到计算题。
+  res.redirect('/practice?type=calc');
 });
 
 export default router;

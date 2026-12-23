@@ -135,6 +135,37 @@ for (const p of ['/weakness', '/settings']) {
   check(p + ' 200', r.status === 200, 'status=' + r.status);
 }
 
+// 拍照 AI 点评：入口、页面文案与接口校验（不调用真实模型）
+const photoEntry = await req('/photo-grade');
+check('/photo-grade 跳转计算题', photoEntry.status === 302 && photoEntry.headers.get('location') === '/practice?type=calc',
+  'status=' + photoEntry.status + ' loc=' + photoEntry.headers.get('location'));
+const practiceCalc = await page('/practice?type=calc');
+check('练习页含拍照点评入口', practiceCalc.text.includes('AI 点评') && practiceCalc.text.includes('拍照'));
+const settingsPage = await page('/settings');
+check('设置页含拍照点评说明', settingsPage.text.includes('拍照 AI 点评') && settingsPage.text.includes('支持图像输入'));
+const calcQuiz = await req('/api/quiz?type=calc&count=1');
+const calcData = await calcQuiz.json();
+const calcItem = calcData.items && calcData.items[0];
+const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M/wHwAF/gL+X5Z0WQAAAABJRU5ErkJggg==';
+const reviewCall = (body) => req('/api/quiz/review', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify(body),
+});
+const reviewNoConfig = await reviewCall({ exerciseId: calcItem && calcItem.id, images: [tinyPng] });
+const noConfigData = await reviewNoConfig.json();
+check('AI 点评未配置时给出提示', reviewNoConfig.status === 400 && noConfigData.code === 'LLM_NOT_CONFIGURED',
+  'status=' + reviewNoConfig.status + ' code=' + noConfigData.code);
+const mcqItem = qdata.items && qdata.items[0];
+const reviewMcq = await reviewCall({ exerciseId: mcqItem && mcqItem.id, images: [tinyPng] });
+const reviewMcqData = await reviewMcq.json();
+check('选择题不进入拍照点评', reviewMcq.status === 400 && reviewMcqData.code === 'REVIEW_UNSUPPORTED_TYPE',
+  'status=' + reviewMcq.status + ' code=' + reviewMcqData.code);
+const reviewNoImage = await reviewCall({ exerciseId: calcItem && calcItem.id, images: [] });
+const noImageData = await reviewNoImage.json();
+check('拍照点评须带图片', reviewNoImage.status === 400 && noImageData.code === 'INVALID_IMAGES',
+  'status=' + reviewNoImage.status + ' code=' + noImageData.code);
+
 const failed = results.filter((r) => !r.ok);
 console.log('\n=== ' + (results.length - failed.length) + '/' + results.length + ' 通过 ===');
 if (failed.length) {

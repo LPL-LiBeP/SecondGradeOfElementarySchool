@@ -1,8 +1,8 @@
 # 小学二年级（Web 学习站）
 
-面向 **Ubuntu Server** 的本地单机学习站点：Cookie 登录、知识框架导航、节点阅读、每日推荐、题库练习、薄弱点统计、大模型 API 配置。
+面向 **Ubuntu Server** 的本地单机学习站点：Cookie 登录、知识框架导航、节点阅读、每日推荐、题库练习、拍照 AI 点评、薄弱点统计、大模型 API 配置。
 
-二期占位：小组研讨、拍照批改 / 智能出题。
+二期占位：小组研讨、智能出题。
 
 ## 环境要求
 
@@ -124,9 +124,23 @@ node tools/fetch-course-videos.mjs --only math/analysis,cs/networks
 自检脚本：
 
 ```bash
-node web/scripts/smoke.mjs        # 42 项 HTTP + 页面断言（注册、静态资源、首页、练习、抽题接口、节点页公式、薄弱点、设置）
+node web/scripts/smoke.mjs        # 48 项 HTTP + 页面断言（注册、静态资源、首页、练习、拍照点评接口校验、节点页公式、薄弱点、设置）
 node web/scripts/scan-classes.mjs # 检查 EJS 用到的 class 是否都在 app.css 定义
 ```
+
+## 拍照 AI 点评
+
+计算题、证明题、简答题支持把纸面作答拍照交给大模型点评：
+
+- 先在「设置」填 OpenAI 兼容的 Base URL、Model、API Key，并选择**支持图像输入**的模型；
+- 在练习页抽一道计算 / 证明 / 简答题，用手机拍照或从相册选择作答照片（最多 3 张）；
+- 浏览器先把照片长边压到 1600 px 以内、转成 JPEG（单张上传上限约 1.3 MB，压缩后仍过大时会提示裁剪），可预览、删除后再提交；
+- 服务端校验题目类型与图片（JPG / PNG / WebP，单张 ≤1.5 MB，总计 ≤4 MB）后，将题干、标准答案、解析和照片一起发往用户配置的 `/chat/completions`；
+- 结果展示为「正确 / 部分正确 / 错误 / 看不清」、0–100 评分、识别出的作答、点评与改进建议，公式在浏览器渲染；模型输出不是 JSON 时降级显示原文；
+- 照片只随本次请求发往你配置的模型服务商，**本站不保存照片、不写入点评记录**；AI 点评仅供参考，原自评按钮仍然可用，点评失败不影响自评。
+
+接口：`POST /api/quiz/review`，body 为 `{ "exerciseId": "...", "images": ["data:image/...;base64,..."] }`，返回 `{ ok, review, structured, model, images }`。
+旧入口 `GET /photo-grade` 会跳转到 `/practice?type=calc`。相关代码在 `web/src/ai-review.mjs`、`web/src/routes/api.mjs` 与 `web/public/js/practice.js`。
 
 ## 数据位置
 
@@ -167,6 +181,6 @@ sudo systemctl enable --now sg-learning
 - 注册 / 登录：`scrypt` + Cookie `sg_sid`
 - 首页：顶部数据总览（节点 / 习题 / 掌握度进度条）+ 学科→课程→节点树（可搜索、一键展开）+ 今日推荐（前置就绪算法）
 - 节点页：Markdown + KaTeX 服务端渲染、侧栏自动目录（滚动高亮）、前置 / 相关节点跳转、标记 todo / learning / mastered
-- 练习：按学科 / 节点（支持标题联想）/ 题型 / 题数筛选，题库共 **4864 题**；选择题即时判分、非选择题对照答案自评；每题给出答案与解析，公式全部渲染
+- 练习：按学科 / 节点（支持标题联想）/ 题型 / 题数筛选，题库共 **4864 题**；选择题即时判分、非选择题对照答案自评，计算 / 证明 / 简答还可拍照交给 AI 点评；每题给出答案与解析，公式全部渲染
 - 薄弱点：按节点错误率排序 + 错误率条形图，可一键「再练」该节点
-- 设置：OpenAI 兼容 Base URL / Model / API Key，连通性探测
+- 设置：OpenAI 兼容 Base URL / Model / API Key，连通性探测；配置支持图像输入的模型后可在练习页使用拍照 AI 点评

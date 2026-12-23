@@ -2,7 +2,7 @@
 <div class="page-head">
   <div>
     <h1>设置</h1>
-    <p class="muted">大模型 API 配置保存在本机 SQLite。一期只做连通性探测；智能出题与拍照批改为二期。</p>
+    <p class="muted">大模型 API 配置保存在本机 SQLite；配置后可在练习页对计算/证明/简答的作答照片进行 AI 点评。</p>
   </div>
 </div>
 
@@ -17,7 +17,7 @@
       <span class="field-label">Base URL</span>
       <input name="baseUrl" id="llm-base" value="<%= llm.baseUrl %>"
              placeholder="https://api.openai.com/v1" autocomplete="off">
-      <span class="field-help">OpenAI 兼容接口地址，结尾有没有 <code>/</code> 都可以。</span>
+      <span class="field-help">OpenAI 兼容接口地址，结尾有没有 <code>/</code> 都可以。拍照点评需使用支持图像输入的模型。</span>
     </label>
 
     <label class="field">
@@ -36,7 +36,7 @@
       <div class="btn-row">
         <button type="submit" class="btn btn-primary">保存</button>
         <button type="button" class="btn" id="llm-test">测试连通</button>
-        <a class="btn btn-ghost" href="/photo-grade">拍照批改（占位）</a>
+        <a class="btn btn-ghost" href="/photo-grade">去拍照点评</a>
       </div>
       <p id="llm-msg" class="field-help" role="status"></p>
     </div>
@@ -57,6 +57,10 @@
     <li>
       <span class="daily-title">学习进度</span>
       <p class="daily-meta">节点状态（未开始 / 学习中 / 已掌握）与答题记录都存在本机数据库，不上传。</p>
+    </li>
+    <li>
+      <span class="daily-title">拍照 AI 点评</span>
+      <p class="daily-meta">作答照片仅随本次点评请求发送给你配置的模型服务商，本站不保存照片，也不写入点评记录。AI 点评仅供参考。</p>
     </li>
   </ul>
 </section>
