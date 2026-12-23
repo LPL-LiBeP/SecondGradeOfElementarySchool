@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T17:34:58.038Z",
+  "generatedAt": "2026-12-23T00:16:50.985Z",
   "note": "课程级先修关系：source 必须先于 target 修读。课程内部节点级依赖见 graph/graph.json。",
   "courses": [
     {
@@ -790,6 +790,381 @@
       "level": 1
     },
     {
+      "id": "ee/circuit-analysis",
+      "name": "电路分析",
+      "subject": "ee",
+      "order": 1,
+      "prereq": [
+        "physics/electromagnetism"
+      ],
+      "level": 2
+    },
+    {
+      "id": "ee/analog-electronics",
+      "name": "模拟电子技术",
+      "subject": "ee",
+      "order": 2,
+      "prereq": [
+        "ee/circuit-analysis"
+      ],
+      "level": 3
+    },
+    {
+      "id": "ee/digital-electronics",
+      "name": "数字电子技术",
+      "subject": "ee",
+      "order": 3,
+      "prereq": [
+        "ee/circuit-analysis",
+        "cs/digital-logic"
+      ],
+      "level": 3
+    },
+    {
+      "id": "ee/signals-systems",
+      "name": "信号与系统",
+      "subject": "ee",
+      "order": 4,
+      "prereq": [
+        "ee/circuit-analysis",
+        "math/ode"
+      ],
+      "level": 3
+    },
+    {
+      "id": "ee/control-theory",
+      "name": "自动控制原理",
+      "subject": "ee",
+      "order": 5,
+      "prereq": [
+        "ee/signals-systems",
+        "math/ode"
+      ],
+      "level": 4
+    },
+    {
+      "id": "ee/electromagnetic-fields",
+      "name": "电磁场与电磁波",
+      "subject": "ee",
+      "order": 6,
+      "prereq": [
+        "physics/electromagnetism",
+        "math/analysis"
+      ],
+      "level": 2
+    },
+    {
+      "id": "ee/communication-principles",
+      "name": "通信原理",
+      "subject": "ee",
+      "order": 7,
+      "prereq": [
+        "ee/signals-systems",
+        "math/probability"
+      ],
+      "level": 4
+    },
+    {
+      "id": "ee/power-electronics",
+      "name": "电力电子技术",
+      "subject": "ee",
+      "order": 8,
+      "prereq": [
+        "ee/analog-electronics",
+        "ee/circuit-analysis"
+      ],
+      "level": 4
+    },
+    {
+      "id": "ee/electric-machinery",
+      "name": "电机学",
+      "subject": "ee",
+      "order": 9,
+      "prereq": [
+        "ee/circuit-analysis",
+        "ee/electromagnetic-fields",
+        "ee/control-theory"
+      ],
+      "level": 5
+    },
+    {
+      "id": "mech/engineering-mechanics",
+      "name": "工程力学",
+      "subject": "mech",
+      "order": 1,
+      "prereq": [
+        "physics/mechanics"
+      ],
+      "level": 1
+    },
+    {
+      "id": "mech/fluid-mechanics",
+      "name": "流体力学",
+      "subject": "mech",
+      "order": 2,
+      "prereq": [
+        "physics/mechanics",
+        "math/analysis"
+      ],
+      "level": 1
+    },
+    {
+      "id": "mech/engineering-thermodynamics",
+      "name": "工程热力学",
+      "subject": "mech",
+      "order": 3,
+      "prereq": [
+        "physics/thermology"
+      ],
+      "level": 1
+    },
+    {
+      "id": "mech/heat-transfer",
+      "name": "传热学",
+      "subject": "mech",
+      "order": 4,
+      "prereq": [
+        "mech/engineering-mechanics",
+        "mech/fluid-mechanics",
+        "mech/engineering-thermodynamics"
+      ],
+      "level": 2
+    },
+    {
+      "id": "mech/theory-of-machines",
+      "name": "机械原理",
+      "subject": "mech",
+      "order": 5,
+      "prereq": [
+        "mech/engineering-mechanics"
+      ],
+      "level": 2
+    },
+    {
+      "id": "mech/machine-design",
+      "name": "机械设计基础",
+      "subject": "mech",
+      "order": 6,
+      "prereq": [
+        "mech/theory-of-machines",
+        "mech/heat-transfer"
+      ],
+      "level": 3
+    },
+    {
+      "id": "lang/c-programming",
+      "name": "C 语言程序设计",
+      "subject": "lang",
+      "order": 1,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "lang/cpp-programming",
+      "name": "C++ 程序设计",
+      "subject": "lang",
+      "order": 2,
+      "prereq": [
+        "lang/c-programming"
+      ],
+      "level": 1
+    },
+    {
+      "id": "lang/python-programming",
+      "name": "Python 程序设计",
+      "subject": "lang",
+      "order": 3,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "lang/java-programming",
+      "name": "Java 程序设计",
+      "subject": "lang",
+      "order": 4,
+      "prereq": [
+        "lang/c-programming"
+      ],
+      "level": 1
+    },
+    {
+      "id": "lang/programming-language-principles",
+      "name": "编程语言原理",
+      "subject": "lang",
+      "order": 5,
+      "prereq": [
+        "lang/c-programming",
+        "cs/theory-of-computation"
+      ],
+      "level": 2
+    },
+    {
+      "id": "med/anatomy",
+      "name": "系统解剖学",
+      "subject": "med",
+      "order": 1,
+      "prereq": [],
+      "level": 0
+    },
+    {
+      "id": "med/histology-embryology",
+      "name": "组织学与胚胎学",
+      "subject": "med",
+      "order": 2,
+      "prereq": [
+        "med/anatomy"
+      ],
+      "level": 1
+    },
+    {
+      "id": "med/physiology",
+      "name": "生理学",
+      "subject": "med",
+      "order": 3,
+      "prereq": [
+        "med/anatomy",
+        "med/histology-embryology"
+      ],
+      "level": 2
+    },
+    {
+      "id": "med/medical-immunology",
+      "name": "医学免疫学",
+      "subject": "med",
+      "order": 4,
+      "prereq": [
+        "med/histology-embryology",
+        "chemistry/biochemistry"
+      ],
+      "level": 3
+    },
+    {
+      "id": "med/medical-microbiology",
+      "name": "医学微生物学",
+      "subject": "med",
+      "order": 5,
+      "prereq": [
+        "med/histology-embryology"
+      ],
+      "level": 2
+    },
+    {
+      "id": "med/pathology",
+      "name": "病理学",
+      "subject": "med",
+      "order": 6,
+      "prereq": [
+        "med/physiology",
+        "med/histology-embryology"
+      ],
+      "level": 3
+    },
+    {
+      "id": "med/pathophysiology",
+      "name": "病理生理学",
+      "subject": "med",
+      "order": 7,
+      "prereq": [
+        "med/physiology",
+        "med/pathology"
+      ],
+      "level": 4
+    },
+    {
+      "id": "med/pharmacology",
+      "name": "药理学",
+      "subject": "med",
+      "order": 8,
+      "prereq": [
+        "med/physiology",
+        "med/pathology"
+      ],
+      "level": 4
+    },
+    {
+      "id": "med/diagnostics",
+      "name": "诊断学",
+      "subject": "med",
+      "order": 9,
+      "prereq": [
+        "med/physiology",
+        "med/pathology",
+        "med/pharmacology"
+      ],
+      "level": 5
+    },
+    {
+      "id": "med/medical-imaging",
+      "name": "医学影像学",
+      "subject": "med",
+      "order": 10,
+      "prereq": [
+        "med/anatomy",
+        "med/diagnostics"
+      ],
+      "level": 6
+    },
+    {
+      "id": "med/internal-medicine",
+      "name": "内科学",
+      "subject": "med",
+      "order": 11,
+      "prereq": [
+        "med/diagnostics",
+        "med/pathology",
+        "med/pharmacology",
+        "med/pathophysiology"
+      ],
+      "level": 6
+    },
+    {
+      "id": "med/surgery",
+      "name": "外科学",
+      "subject": "med",
+      "order": 12,
+      "prereq": [
+        "med/anatomy",
+        "med/diagnostics",
+        "med/pathophysiology"
+      ],
+      "level": 6
+    },
+    {
+      "id": "med/obstetrics-gynecology",
+      "name": "妇产科学",
+      "subject": "med",
+      "order": 13,
+      "prereq": [
+        "med/anatomy",
+        "med/physiology",
+        "med/pathology"
+      ],
+      "level": 4
+    },
+    {
+      "id": "med/pediatrics",
+      "name": "儿科学",
+      "subject": "med",
+      "order": 14,
+      "prereq": [
+        "med/physiology",
+        "med/internal-medicine"
+      ],
+      "level": 7
+    },
+    {
+      "id": "med/neurology",
+      "name": "神经病学",
+      "subject": "med",
+      "order": 15,
+      "prereq": [
+        "med/anatomy",
+        "med/physiology",
+        "med/pathology"
+      ],
+      "level": 4
+    },
+    {
       "id": "math/commutative-algebra",
       "name": "交换代数",
       "subject": "math",
@@ -1565,6 +1940,258 @@
       "target": "cs/theory-of-computation"
     },
     {
+      "source": "physics/electromagnetism",
+      "target": "ee/circuit-analysis"
+    },
+    {
+      "source": "ee/circuit-analysis",
+      "target": "ee/analog-electronics"
+    },
+    {
+      "source": "ee/circuit-analysis",
+      "target": "ee/digital-electronics"
+    },
+    {
+      "source": "cs/digital-logic",
+      "target": "ee/digital-electronics"
+    },
+    {
+      "source": "ee/circuit-analysis",
+      "target": "ee/signals-systems"
+    },
+    {
+      "source": "math/ode",
+      "target": "ee/signals-systems"
+    },
+    {
+      "source": "ee/signals-systems",
+      "target": "ee/control-theory"
+    },
+    {
+      "source": "math/ode",
+      "target": "ee/control-theory"
+    },
+    {
+      "source": "physics/electromagnetism",
+      "target": "ee/electromagnetic-fields"
+    },
+    {
+      "source": "math/analysis",
+      "target": "ee/electromagnetic-fields"
+    },
+    {
+      "source": "ee/signals-systems",
+      "target": "ee/communication-principles"
+    },
+    {
+      "source": "math/probability",
+      "target": "ee/communication-principles"
+    },
+    {
+      "source": "ee/analog-electronics",
+      "target": "ee/power-electronics"
+    },
+    {
+      "source": "ee/circuit-analysis",
+      "target": "ee/power-electronics"
+    },
+    {
+      "source": "ee/circuit-analysis",
+      "target": "ee/electric-machinery"
+    },
+    {
+      "source": "ee/electromagnetic-fields",
+      "target": "ee/electric-machinery"
+    },
+    {
+      "source": "ee/control-theory",
+      "target": "ee/electric-machinery"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "mech/engineering-mechanics"
+    },
+    {
+      "source": "physics/mechanics",
+      "target": "mech/fluid-mechanics"
+    },
+    {
+      "source": "math/analysis",
+      "target": "mech/fluid-mechanics"
+    },
+    {
+      "source": "physics/thermology",
+      "target": "mech/engineering-thermodynamics"
+    },
+    {
+      "source": "mech/engineering-mechanics",
+      "target": "mech/heat-transfer"
+    },
+    {
+      "source": "mech/fluid-mechanics",
+      "target": "mech/heat-transfer"
+    },
+    {
+      "source": "mech/engineering-thermodynamics",
+      "target": "mech/heat-transfer"
+    },
+    {
+      "source": "mech/engineering-mechanics",
+      "target": "mech/theory-of-machines"
+    },
+    {
+      "source": "mech/theory-of-machines",
+      "target": "mech/machine-design"
+    },
+    {
+      "source": "mech/heat-transfer",
+      "target": "mech/machine-design"
+    },
+    {
+      "source": "lang/c-programming",
+      "target": "lang/cpp-programming"
+    },
+    {
+      "source": "lang/c-programming",
+      "target": "lang/java-programming"
+    },
+    {
+      "source": "lang/c-programming",
+      "target": "lang/programming-language-principles"
+    },
+    {
+      "source": "cs/theory-of-computation",
+      "target": "lang/programming-language-principles"
+    },
+    {
+      "source": "med/anatomy",
+      "target": "med/histology-embryology"
+    },
+    {
+      "source": "med/anatomy",
+      "target": "med/physiology"
+    },
+    {
+      "source": "med/histology-embryology",
+      "target": "med/physiology"
+    },
+    {
+      "source": "med/histology-embryology",
+      "target": "med/medical-immunology"
+    },
+    {
+      "source": "chemistry/biochemistry",
+      "target": "med/medical-immunology"
+    },
+    {
+      "source": "med/histology-embryology",
+      "target": "med/medical-microbiology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/pathology"
+    },
+    {
+      "source": "med/histology-embryology",
+      "target": "med/pathology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/pathophysiology"
+    },
+    {
+      "source": "med/pathology",
+      "target": "med/pathophysiology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/pharmacology"
+    },
+    {
+      "source": "med/pathology",
+      "target": "med/pharmacology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/diagnostics"
+    },
+    {
+      "source": "med/pathology",
+      "target": "med/diagnostics"
+    },
+    {
+      "source": "med/pharmacology",
+      "target": "med/diagnostics"
+    },
+    {
+      "source": "med/anatomy",
+      "target": "med/medical-imaging"
+    },
+    {
+      "source": "med/diagnostics",
+      "target": "med/medical-imaging"
+    },
+    {
+      "source": "med/diagnostics",
+      "target": "med/internal-medicine"
+    },
+    {
+      "source": "med/pathology",
+      "target": "med/internal-medicine"
+    },
+    {
+      "source": "med/pharmacology",
+      "target": "med/internal-medicine"
+    },
+    {
+      "source": "med/pathophysiology",
+      "target": "med/internal-medicine"
+    },
+    {
+      "source": "med/anatomy",
+      "target": "med/surgery"
+    },
+    {
+      "source": "med/diagnostics",
+      "target": "med/surgery"
+    },
+    {
+      "source": "med/pathophysiology",
+      "target": "med/surgery"
+    },
+    {
+      "source": "med/anatomy",
+      "target": "med/obstetrics-gynecology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/obstetrics-gynecology"
+    },
+    {
+      "source": "med/pathology",
+      "target": "med/obstetrics-gynecology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/pediatrics"
+    },
+    {
+      "source": "med/internal-medicine",
+      "target": "med/pediatrics"
+    },
+    {
+      "source": "med/anatomy",
+      "target": "med/neurology"
+    },
+    {
+      "source": "med/physiology",
+      "target": "med/neurology"
+    },
+    {
+      "source": "med/pathology",
+      "target": "med/neurology"
+    },
+    {
       "source": "math/abstract-algebra",
       "target": "math/commutative-algebra"
     },
@@ -1780,6 +2407,9 @@
     "cs/computer-organization",
     "cs/data-structures",
     "cs/discrete-math",
+    "lang/c-programming",
+    "lang/python-programming",
+    "med/anatomy",
     "math/complex-analysis",
     "math/probability",
     "math/real-analysis",
@@ -1792,8 +2422,11 @@
     "math/number-theory",
     "math/combinatorics",
     "physics/physics-experiment",
+    "mech/engineering-mechanics",
+    "mech/fluid-mechanics",
     "physics/electromagnetism",
     "physics/statistical-mechanics",
+    "mech/engineering-thermodynamics",
     "chemistry/inorganic",
     "chemistry/organic",
     "chemistry/analytical",
@@ -1807,6 +2440,9 @@
     "cs/computer-graphics",
     "cs/algorithm-design",
     "cs/theory-of-computation",
+    "lang/cpp-programming",
+    "lang/java-programming",
+    "med/histology-embryology",
     "math/mathematical-modeling",
     "math/multivariate-statistics",
     "math/time-series",
@@ -1823,10 +2459,14 @@
     "physics/computational-physics",
     "math/algebraic-number-theory",
     "math/graph-theory",
+    "mech/theory-of-machines",
     "physics/optics",
     "physics/electrodynamics",
+    "ee/circuit-analysis",
+    "ee/electromagnetic-fields",
     "physics/plasma-physics",
     "physics/advanced-statistical-mechanics",
+    "mech/heat-transfer",
     "chemistry/biochemistry",
     "chemistry/environmental-chemistry",
     "chemistry/chemical-experiments",
@@ -1840,8 +2480,11 @@
     "cs/database-system-implementation",
     "cs/machine-learning",
     "cs/advanced-algorithms",
+    "lang/programming-language-principles",
     "cs/computational-complexity",
     "cs/cryptography",
+    "med/physiology",
+    "med/medical-microbiology",
     "math/harmonic-analysis",
     "math/stochastic-calculus",
     "math/algebraic-geometry",
@@ -1851,10 +2494,16 @@
     "math/lie-groups",
     "physics/astrophysics",
     "physics/general-relativity",
+    "ee/analog-electronics",
+    "ee/digital-electronics",
+    "ee/signals-systems",
+    "mech/machine-design",
+    "med/medical-immunology",
     "chemistry/chemical-biology",
     "chemistry/advanced-analytical-chemistry",
     "chemistry/polymer-physics",
     "cs/machine-learning-theory",
+    "med/pathology",
     "physics/atomic-physics",
     "physics/solid-state-physics",
     "physics/particle-nuclear-physics",
@@ -1863,6 +2512,13 @@
     "physics/advanced-quantum-mechanics",
     "physics/quantum-optics",
     "physics/cosmology",
+    "ee/power-electronics",
+    "ee/control-theory",
+    "ee/communication-principles",
+    "med/pathophysiology",
+    "med/pharmacology",
+    "med/obstetrics-gynecology",
+    "med/neurology",
     "physics/modern-physics-experiment",
     "physics/semiconductor-physics",
     "physics/condensed-matter-theory",
@@ -1870,6 +2526,12 @@
     "chemistry/advanced-inorganic-chemistry",
     "chemistry/quantum-chemistry",
     "physics/quantum-field-theory",
-    "physics/particle-physics"
+    "ee/electric-machinery",
+    "med/diagnostics",
+    "physics/particle-physics",
+    "med/medical-imaging",
+    "med/internal-medicine",
+    "med/surgery",
+    "med/pediatrics"
   ]
 }

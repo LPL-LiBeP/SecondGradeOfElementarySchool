@@ -1,0 +1,407 @@
+[
+  {
+    "id": "lang/c-programming/basics-types#1",
+    "node": "lang/c-programming/basics-types",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 C17 程序的构建过程以及声明与定义的区别，下列说法正确的是：",
+    "options": [
+      "A. 预处理阶段完成语法检查和机器码生成，链接阶段负责展开 #include。",
+      "B. 只要在源文件中写了某个函数的声明，即使没有任何定义，链接也一定能成功。",
+      "C. 位于文件作用域的 int x; 是（暂定）定义，而 extern int x; 只是声明。",
+      "D. 编译错误和链接错误都说明某个翻译单元存在语法错误。"
+    ],
+    "answer": "C",
+    "hint": "回忆四个构建阶段各自处理什么。",
+    "explanation": "预处理只做宏替换、#include 文本展开、条件编译等；编译把单个翻译单元变成汇编并做语法和类型检查；汇编生成目标文件；链接才合并多个目标文件与库并解析外部符号。文件作用域的 int x; 是暂定定义（有存储和符号），extern int x; 是声明。只有声明而没有定义时编译可以通过，但链接会报未定义引用；链接错误不一定来自语法错误。"
+  },
+  {
+    "id": "lang/c-programming/basics-types#2",
+    "node": "lang/c-programming/basics-types",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 C17 基本类型的宽度和 sizeof，下列哪项符合标准的基本保证？",
+    "options": [
+      "A. sizeof(int) 必须等于 4，CHAR_BIT 必须为 8。",
+      "B. char 至少 8 位，int 至少 16 位，long long 至少 64 位，且 sizeof(char) == 1。",
+      "C. size_t 是有符号整数类型，用来表示两个指针的差值。",
+      "D. 对任意类型 T，sizeof(T) 的结果类型都是 int。"
+    ],
+    "answer": "B",
+    "hint": "标准只给出最小值范围，具体宽度由实现决定。",
+    "explanation": "C 标准只规定最小范围（例如 CHAR_BIT >= 8、int 至少能表示 -32767 到 32767、long long 至少 64 位），并不规定 int 一定是 32 位；sizeof(char) 恒为 1 指的是 1 个字节（字节位数由 CHAR_BIT 决定）。size_t 是无符号类型，表示对象大小；ptrdiff_t 才是有符号的指针差值类型。sizeof 的结果类型是 size_t，应使用 %zu 输出。需要精确宽度时用 <stdint.h> 的 int32_t、uint64_t 等（前提是该实现提供这些类型）。"
+  },
+  {
+    "id": "lang/c-programming/basics-types#3",
+    "node": "lang/c-programming/basics-types",
+    "difficulty": 2,
+    "type": "short",
+    "question": "写出下面程序的输出，并说明比较运算中发生的转换：\n#include <stdio.h>\nint main(void) {\n    printf(\"%d\\n\", -1 < 1u);\n    return 0;\n}",
+    "options": [],
+    "answer": "输出 0。-1 是 int 类型，1u 是 unsigned int 类型；usual arithmetic conversions 把 int 操作数转换为 unsigned int，-1 变为 UINT_MAX，所以 -1u 与 1 比较的结果是假，printf 输出 0。这不是比较“负数小于正数”，而是比较无符号数。若两侧都有 int 且值为负，则不会转换；一旦混有无符号同等级类型就要特别小心。",
+    "hint": "注意 -1 转成无符号数后的值。",
+    "explanation": "输出为 0。比较前先做通常算术转换：int 与 unsigned int 相遇时，int 会被转换为 unsigned int；-1 按模 2^N 转换为 UINT_MAX（unsigned int 的最大值），UINT_MAX < 1u 为假，结果为 0。这里 unsigned int 的宽度由实现决定，但 -1 转换后总是该无符号类型的最大值，因此结果恒为 0。"
+  },
+  {
+    "id": "lang/c-programming/basics-types#4",
+    "node": "lang/c-programming/basics-types",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "考虑语句序列\nint i = 1;\ni = i++ + ++i;\n问 i 的最终值，并从求值顺序的角度说明为什么标准不给出唯一答案。",
+    "options": [],
+    "answer": "没有确定的最终值；该表达式是未定义行为。i++、++i 与最外层对 i 的赋值都在修改同一个标量对象 i，而标准没有规定这些修改之间的先后次序：它们彼此未排序（unsequenced）。对同一标量在两次未排序的修改之间还有对它的值计算，属于未定义行为。不同编译器、优化级别可能得到不同数字，甚至在同一程序里不同调用结果不同；不能按“从左到右先算 i++”去推算。若要明确结果，应拆成多次语句，例如先自增再使用，或直接写 i = 2 * i + 2; 后自增的语义。",
+    "hint": "同一完整表达式中无顺序的多次修改。",
+    "explanation": "不存在标准保证的最终值。i++ 和 ++i 都会修改 i，最外层赋值又修改一次 i；这些副作用之间没有顺序规定，表达式中还读取了 i。C 规定：如果对一个标量对象的副作用相对于同一标量对象的另一个副作用或值计算是未排序的，行为未定义。因此这是未定义行为，而非“实现定义的一个数字”。在学习中要记住：先求值还是先自增、编译器先算左还是右，都不能用来解释或预测 UB 的结果；正确做法是把副作用拆成独立语句。"
+  },
+  {
+    "id": "lang/c-programming/basics-types#5",
+    "node": "lang/c-programming/basics-types",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "说明为什么 printf(\"%d\\n\", sizeof(int)); 是未定义行为，并给出可移植写法；再说明写成 (int)sizeof(int) 后用 %d 输出是否安全。",
+    "options": [],
+    "answer": "应写 printf(\"%zu\\n\", sizeof(int));。原理：sizeof(int) 的结果类型是 size_t，它是无符号整数类型，对象表示宽度通常不小于 int；%d 要求对应实参经过默认实参提升后类型为 int。可变参数不会做从 size_t 到 int 的自动转换，格式说明符与实参类型不匹配是未定义行为。因此需用 %zu（C99 起支持的 size_t 长度修饰符）。写成 (int)sizeof(int) 再用 %d，只要 sizeof(int) 的值确实能由 int 表示（实际实现中 int 的大小远小于 int 可表示的范围），这个转换是安全的；但 %zu 更直接，也不依赖转换，推荐后者。",
+    "hint": "size_t 与 int 的类型不匹配，可变参数没有自动转换。",
+    "explanation": "sizeof 运算符的结果类型是 size_t（无符号整型），而 %d 期望一个 int 型的实参。调用可变参数函数时，实参只做默认实参提升（例如 float 提升为 double、小整型提升为 int），size_t 不会被隐式转换为 int。把 size_t 当作 int 来读取意味着函数从参数区按错误的类型和大小取数据，标准规定这是未定义行为。可移植写法是 printf(\"%zu\\n\", sizeof(int));（C99 引入的 z 长度修饰符）；同理指针差值类型用 %td。若显式写 (int)sizeof(int)，该转换在 sizeof(int) 的值可由 int 表示时是合法的（普通实现均如此），此时 %d 匹配，但不如 %zu 通用、清晰。"
+  },
+  {
+    "id": "lang/c-programming/control-functions#1",
+    "node": "lang/c-programming/control-functions",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 C 的 if/else 与 switch 语句，下列说法正确的是：",
+    "options": [
+      "A. else 与同一复合语句中最近的未配对 if 结合，与缩进无关。",
+      "B. switch 中每个 case 执行完后会自动跳出 switch，不需要 break。",
+      "C. default 标签必须写在所有 case 标签之后，否则编译错误。",
+      "D. if (x = 0) 会判断 x 是否等于 0，是合法的相等比较写法。"
+    ],
+    "answer": "A",
+    "hint": "悬空 else、switch 贯穿、赋值与相等。",
+    "explanation": "else 的配对规则是“就近匹配”：在同一块中找前面最近的尚未配对的 if，缩进不参与语法。case 只是标签，default 可以出现在任意位置，匹配到后从其后的语句开始执行，若没有 break 会贯穿到后续 case（可能是有意的，但应显式注释）。if (x = 0) 是赋值表达式，值为 0 所以条件为假，同时把 x 改成 0；想比较应写 ==，并可用编译器的 -Wparentheses 警告帮助发现。"
+  },
+  {
+    "id": "lang/c-programming/control-functions#2",
+    "node": "lang/c-programming/control-functions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 continue 的作用，下列说法正确的是：",
+    "options": [
+      "A. 在 for 循环中执行 continue 会直接跳到循环之后的语句。",
+      "B. 在 for (init; cond; incr) 中，continue 执行后先求 incr，再判断 cond。",
+      "C. 在 while 循环中 continue 等价于 break。",
+      "D. 在 do-while 循环中 continue 会直接结束循环。"
+    ],
+    "answer": "B",
+    "hint": "continue 结束的是本次迭代，不是整个循环。",
+    "explanation": "continue 结束当前迭代并开始下一次迭代：for 语句中它转到迭代表达式 incr，然后判断 cond；while 中它跳回条件判断；do-while 中它也跳到条件判断，因此条件为真时仍会继续循环。break 才是跳出整个循环。若把第 3 个表达式为空（for(...;;...)）或在 while 中忘记更新循环变量，continue 可能导致死循环。"
+  },
+  {
+    "id": "lang/c-programming/control-functions#3",
+    "node": "lang/c-programming/control-functions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下面的 swap 不能交换调用方的两个 int 变量：\nvoid swap(int a, int b) { int t = a; a = b; b = t; }\n最恰当的修改是：",
+    "options": [
+      "A. 把形参改为 int *a, int *b，在函数内交换 *a 与 *b，调用处写 swap(&x, &y)。",
+      "B. 把返回值类型改为 int，并返回 a。",
+      "C. 在函数体末尾再重复一遍相同的交换。",
+      "D. 把形参类型改为 long，其余不变。"
+    ],
+    "answer": "A",
+    "hint": "按值传递得到的是实参的副本。",
+    "explanation": "按值传递时形参 a、b 是调用方实参的独立副本，函数只交换副本，返回时副本生命周期结束，调用方变量不变。要修改调用方对象，必须取得其地址：形参用 int *，函数内通过 *a、*b 访问并交换，调用处用 & 取地址。返回单个 int 无法同时传回两个值；重复交换只操作副本；改成 long 仍然按值。C++ 中可用引用，但 C 没有引用。"
+  },
+  {
+    "id": "lang/c-programming/control-functions#4",
+    "node": "lang/c-programming/control-functions",
+    "difficulty": 4,
+    "type": "short",
+    "question": "比较函数内 static 局部变量与自动局部变量的生命周期、初始化时点，并说明函数返回后前者是否仍存在。",
+    "options": [],
+    "answer": "自动局部变量：自动存储期，进入其所在块时创建、离开块时销毁（每次函数调用或每次进入块都可看作新对象），未显式初始化时值不确定；函数返回后对象已销毁，指向它的指针是悬空的。static 局部变量：静态存储期，整个程序执行期间都存在；只在程序启动时初始化一次（若初始化器不是常量表达式则在首次执行到该声明前完成），其值在函数返回后保留，下次调用仍能访问到同一个对象。它只初始化一次，因此不会每次调用都重新赋初值；也正因如此，带副作用的初始化器只会执行一遍，且需要考虑多线程重入的安全。",
+    "hint": "一个随函数调用生灭，一个贯穿整个程序运行期。",
+    "explanation": "自动局部变量具有自动存储期：对象在每次进入块时创建、离开块时销毁，生命周期只到所在块/函数返回；若没有显式初始化，其值不确定。static 局部变量具有静态存储期：它在整个程序运行期间存活，在程序启动时初始化一次（C17 中所有静态存储对象在程序启动前完成初始化；带动态初始化的按标准规则在首次执行声明前完成），此后每次调用共享同一个对象并保留上次的值。函数返回后 static 局部变量仍存在，只是名字不可见；它可以安全地返回其地址（不推荐如此设计，但对象确实仍有效）。"
+  },
+  {
+    "id": "lang/c-programming/control-functions#5",
+    "node": "lang/c-programming/control-functions",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "直接递归的 long fib(int n) { return n < 2 ? n : fib(n - 1) + fib(n - 2); } 的时间复杂度是多少？给出一种把时间降为 $O(n)$ 的改进，并说明其空间复杂度。",
+    "options": [],
+    "answer": "设 T(n) 为计算 fib(n) 的调用次数，T(n) = T(n-1) + T(n-2) + O(1)，与斐波那契数同阶增长，为 $O(\\phi^n)$（$\\phi = (1+\\sqrt{5})/2$），即指数级，同时重复计算了大量重叠子问题。改进：自底向上迭代，只保留前两个值，时间 $O(n)$、额外空间 $O(1)$；或者用数组做记忆化，时间 $O(n)$、空间 $O(n)$。",
+    "hint": null,
+    "explanation": "调用树大小约为 2 的 n 次方，但有大量重复子问题。"
+  },
+  {
+    "id": "lang/c-programming/arrays-strings#1",
+    "node": "lang/c-programming/arrays-strings",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "执行 int a[5] = {1, 2}; 后，下列哪项正确？",
+    "options": [
+      "A. a 的 5 个元素依次为 1, 2, 0, 0, 0，sizeof a / sizeof a[0] 为 5。",
+      "B. a 只有 2 个元素，sizeof a 等于 2 * sizeof(int)。",
+      "C. 未列出的元素是不确定的垃圾值。",
+      "D. a[2] 的值是 2。"
+    ],
+    "answer": "A",
+    "hint": "部分初始化时剩余元素被置零。",
+    "explanation": "数组长度由声明中的 5 决定，不会因初始化列表只写了两个元素而缩短。初始化列表未覆盖的元素按值初始化规则置为 0（对静态数组同样为 0）。sizeof a 是 5 * sizeof(int)，除以 sizeof a[0] 得到元素个数 5。若想由初始化列表推导长度应写 int a[] = {1, 2};，那才是长度 2。"
+  },
+  {
+    "id": "lang/c-programming/arrays-strings#2",
+    "node": "lang/c-programming/arrays-strings",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 void f(int a[10]) { ... } 中，sizeof a 得到的是什么？",
+    "options": [
+      "A. 恒为 40 字节。",
+      "B. 调用方实参数组的字节数。",
+      "C. 形参 a 被调整为 int *，sizeof a 是指针的大小（如 64 位常见实现下为 8），数组长度信息没有传入。",
+      "D. 实参数组的元素个数。"
+    ],
+    "answer": "C",
+    "hint": "数组作形参会“退化”为指针。",
+    "explanation": "C 规定形参写成 int a[10] 时，会被调整为 int *a（长度为 10 只对阅读者有意义，编译器不检查）。函数内部 a 是指针变量，sizeof a 得到指针类型的字节数（常见 64 位平台为 8，标准不保证具体数），决不是 40。要获得数组长度必须在调用时另传长度参数，或约定哨兵值；调用方在数组未退化的表达式中写 sizeof arr / sizeof arr[0] 才能得到按 sizeof(int) 计算的元素个数（实例如在函数内）。"
+  },
+  {
+    "id": "lang/c-programming/arrays-strings#3",
+    "node": "lang/c-programming/arrays-strings",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "设有\nchar a[] = \"C\";\nchar c[] = {'C', '+', '+'};\n求 sizeof a、strlen(a)、sizeof c 的值，并说明 strlen(c) 的结果是否可预测。",
+    "options": [],
+    "answer": "sizeof a = 2（字符 'C' 加结尾的 '\\0'），strlen(a) = 1；sizeof c = 3（三个字符，没有结束符）；对 c 调用 strlen 会越过数组边界继续读取，直到偶然遇到值为 0 的字节，属于未定义行为，没有可移植的结果。注意：char c[] = {'C','+','+'}; 是合法的数组初始化，但它不是字符串。应写 char c[] = \"C++\";（或 char c[4] = {'C','+','+','\\0'};）才是字符串。",
+    "hint": "字符数组不等于字符串，字符串必须有结束符。",
+    "explanation": "字符串字面量 \"C\" 的类型是 char[2]，包含 'C' 和 '\\0'，所以 char a[] = \"C\" 初始化后 sizeof a = 2、strlen(a) = 1。而 {'C', '+', '+'} 是一个没有 '\\0' 的三个字符的数组，sizeof c = 3；它不是以空字符结尾的字符串，strlen(c) 会从 c 开始越界读取，直到偶然遇到零字节，这是未定义行为，因此结果不可预测（可能崩溃，也可能读取到别的对象的内存，结果依赖布局）。"
+  },
+  {
+    "id": "lang/c-programming/arrays-strings#4",
+    "node": "lang/c-programming/arrays-strings",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "用 a[i] 的定义证明 &a[i] == a + i，并解释为什么 sizeof(a) 与 sizeof(a + 0) 通常不同。",
+    "options": [],
+    "answer": "C 定义下标表达式 E1[E2] 等价于 *((E1) + (E2))，故 a[i] 就是 *(a + i)。对等式两边取地址，由 &*E 等价于 E（E 为左值时），得到 &a[i] == a + i，其中 a + i 的地址按 sizeof(*a) 缩放，即第 i 个 int 的地址。至于 sizeof：sizeof 的操作数不进行求值，并且数组名作为 sizeof 的操作数是“数组名不退化为指针”的例外，所以 sizeof(a) 是数组对象的总字节数（5 个元素时为 5 * sizeof(int)）。在 a + 0 中，a 处于普通表达式的操作数位置，会退化为指向首元素的指针，a + 0 的类型是 int *，sizeof(a + 0) 是指针大小（常见实现下 8 字节）。",
+    "hint": "下标定义为 *(a+i)；sizeof 的操作数是例外。",
+    "explanation": "在 C 的表达式语义中，a[i] 被定义为 *(a + i)（两者可互换写作 i[a]）。由于 &*(a + i) 选择回原左值，因此 &a[i] == a + i；这里 a 在这个加法中已由数组类型转换为指向首元素的指针，指针加整数 i 的地址偏移为 i * sizeof(int) 字节。sizeof 有两个关键性质：其操作数不求值；并且当操作数是数组名时，数组名不发生向指针的转换（还有 &a 也是例外）。所以 sizeof(a) 给出整个数组对象的字节数。而 a + 0 中的 a 不是 sizeof 的直接操作数，发生在普通表达式里，必然先转换为指向首元素的指针，故 a + 0 是 int * 类型的指针，sizeof(a + 0) 给出指针大小，与 sizeof a 不同（除非数组总大小恰好等于指针大小）。"
+  },
+  {
+    "id": "lang/c-programming/arrays-strings#5",
+    "node": "lang/c-programming/arrays-strings",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "指出下面代码中的问题：\nchar *p = \"hello\";\np[0] = 'H';\nchar s[5] = \"hello\";\nputs(s);",
+    "options": [],
+    "answer": "(1) 字符串字面量 \"hello\" 的存储是否可修改由实现决定（C 标准不保证可改），修改字面量的内容是未定义行为，常见后果是访问冲突/段错误；p 应改为指向可修改副本，如 char p[] = \"hello\";，或声明为 const char *p = \"hello\"; 并只读。(2) char s[5] = \"hello\"; 中 5 个位置被 h、e、l、l、o 占满，没有位置放字符串结束符 '\\0'，因此 s 不是字符串；把它传给 puts 会越过数组边界读取，是未定义行为。应写 char s[6] = \"hello\"; 或让编译器推导 char s[] = \"hello\";。",
+    "hint": "一个写只读字面量，一个缺少结束符。",
+    "explanation": "第一处：p 是指向字符串字面量的指针，字面量的存储是只读的（标准规定修改它是未定义行为，不一定物理只读，但不可依赖），通过 p[0] 写入属未定义行为，应改为 char p[] = \"hello\"; 取得可修改副本。第二处：char s[5] = \"hello\"; 的数组只能容纳 5 个字符，字面量的 '\\0' 被截掉了；s 不是字符串，puts(s) 会继续读到数组后的内存寻找 '\\0'，属未定义行为。应写 char s[6] = \"hello\"; 或 char s[] = \"hello\";（长度由字面量推导为 6），并用 strlen 检查仅适用于有结束符的数组。"
+  },
+  {
+    "id": "lang/c-programming/pointers-memory#1",
+    "node": "lang/c-programming/pointers-memory",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "设 int a[5]; 下列哪一种用法在 C17 中是合法的？",
+    "options": [
+      "A. int *p = a + 5; 然后把 p 与 a 比较，用来表示已到达末尾（不解引用 p）。",
+      "B. int x = *(a + 5);",
+      "C. int *p = a; p = p + 6;",
+      "D. free(&a[0]);"
+    ],
+    "answer": "A",
+    "hint": "可以形成尾后指针，但不能越界或解引用。",
+    "explanation": "数组对象 a 有 5 个元素，合法指针值包括指向各元素和尾后位置 a + 5；形成指向尾后的指针并用于比较/相减是允许的，只是解引用 a + 5 是未定义行为。a + 6 超出“尾后一位”，仅形成该指针就是未定义行为。a 是自动数组，不是 malloc 系列返回的指针，free(&a[0]) 是未定义行为。若 p == a + 5，用 p != a + 5 作为循环结束条件，或在循环中将 p 与 a + 5 比较，都是常见而合法的写法（循环体在 p 到达尾后时不再执行）。"
+  },
+  {
+    "id": "lang/c-programming/pointers-memory#2",
+    "node": "lang/c-programming/pointers-memory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于声明 int *a[5] 与 int (*a)[5]，下列说法正确的是：",
+    "options": [
+      "A. 二者等价，都是含 5 个 int 的数组。",
+      "B. 前者是指针数组：5 个元素都是 int *；后者是数组指针：指向含 5 个 int 的数组。",
+      "C. 前者是数组指针，后者是指针数组。",
+      "D. 后者是含 5 个 int 的数组，前者是函数指针。"
+    ],
+    "answer": "B",
+    "hint": "按“名字先与谁结合”读声明。",
+    "explanation": "按从名字开始、先看右边再看左边的规则：int *a[5] 中 a 先与 [5] 结合，是数组，元素类型为 int *，即指针数组；int (*a)[5] 中圆括号使 a 先是指针，它指向 int[5]，即数组指针。数组指针可用于接收 int m[3][5] 的行（m 退化为 int (*)[5]），指针数组常见于 int *argv[] 或保存多个字符串指针。混淆二者的类型会导致参数类型不匹配或错误的指针算术步长。"
+  },
+  {
+    "id": "lang/c-programming/pointers-memory#3",
+    "node": "lang/c-programming/pointers-memory",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 malloc / realloc / free，下列说法正确的是：",
+    "options": [
+      "A. free(p) 会把调用方的指针变量 p 置为 NULL。",
+      "B. malloc 分配的内存会被自动清零。",
+      "C. realloc(p, n) 失败时返回 NULL，而 p 原来指向的块仍然有效，因此不能直接写 p = realloc(p, n)。",
+      "D. free(NULL) 是未定义行为，必须先判断 p 是否为空。"
+    ],
+    "answer": "C",
+    "hint": "realloc 的失败语义与临时变量。",
+    "explanation": "malloc 不清零（calloc 才清零）；free(NULL) 是空操作，标准明确允许；free 只释放对象，不会修改保存地址的指针变量的值，释放后该变量仍是悬空指针，需要自己置空。realloc 成功时可能搬移并释放旧块，返回新地址；失败时返回 NULL，旧的块保持不变，若直接 p = realloc(p, n) 会使原地址丢失，旧块无法再释放造成泄漏。正确做法是把返回值存入临时变量，成功后再更新 p。"
+  },
+  {
+    "id": "lang/c-programming/pointers-memory#4",
+    "node": "lang/c-programming/pointers-memory",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "在常见 64 位实现下（sizeof(int) = 4，sizeof(int *) = 8），为 3×4 的 int 矩阵用“一块连续存储”分配内存，需要多少字节、free 多少次？若改为 int ** 方案，为 3 行分别分配（另加一个指针数组），需要多少字节、free 多少次？比较两种方案访问 a[i][j] 的地址计算。",
+    "options": [],
+    "answer": "连续方案：需要 3 * 4 * sizeof(int) = 48 字节，free 一次；访问元素 data[i * 4 + j] 直接算出偏移 i*4+j（并要作为 size_t 计算防止溢出）。int ** 方案：3 行各需 4 * sizeof(int) = 16 字节，共 48 字节，再加含 3 个 int* 的指针数组 3 * 8 = 24 字节，共 72 字节（若还要指针变量本身另计）；释放时每个行指针 free 一次、再 free 指针数组，共 3 + 1 = 4 次。访问 p[i][j] 需先取 p[i] 指针（一次内存读），再按 j 偏移。连续方案缓存局部性更好、分配和释放次数更少；int ** 方案每一行可以单独扩容，但需要处理任一行分配失败时的清理。",
+    "hint": "分别计算行数据与指针数组的大小，并数一数 free 的调用次数。",
+    "explanation": "连续存储：总字节数 = 3 * 4 * 4 = 48 字节，一次 malloc 对应一次 free；元素通过 data[i * 4 + j] 访问，地址计算只有一次乘法加法（以字节计还要乘 sizeof(int)）。行指针方案：三个行指针各指向 4 个 int，每行 16 字节，三行共 48 字节；另外需要一个含 3 个 int* 的数组，即 3 * 8 = 24 字节，合计 72 字节（若把 int **p 变量本身也算上再加 8）。释放必须对每个 p[i] 调用 free，再对 p 调用 free，共 4 次；任何一行分配失败都要释放之前已分配的行，否则泄漏。访问 p[i][j] 时先做一次指针解引用得到行首地址，再计算 j 的偏移，行与行之间也不保证连续。"
+  },
+  {
+    "id": "lang/c-programming/pointers-memory#5",
+    "node": "lang/c-programming/pointers-memory",
+    "difficulty": 5,
+    "type": "short",
+    "question": "下面的代码各有什么问题？\nint *make(int n) { int a[n]; for (int i = 0; i < n; ++i) a[i] = i; return a; }\nint *p = malloc(n * sizeof *p); for (int i = 0; i < n; ++i) p[i] = i;",
+    "options": [],
+    "answer": "第一段：a 是自动存储的局部数组，函数返回时生命周期结束，返回的地址变成悬空指针，调用方使用或释放它是未定义行为；另外 a[n] 是变长数组（VLA），在 C11/C17 中是可选特性，并非所有实现支持，n 也可能不是正数。应改为在堆上分配（malloc(n * sizeof *p)，并检查 NULL 与溢出）或由调用方提供缓冲区并告知大小。第二段：没有检查 malloc 的返回值，若 n 为 0 或分配失败 p 可能为 NULL，随后 p[i] = i 解引用空指针是未定义行为；n * sizeof *p 还可能发生有符号/无符号溢出，应先校验 n 再用 size_t 计算。",
+    "hint": "一个返回了不再存在的对象，一个没检查分配结果。",
+    "explanation": "第一段函数返回局部数组 a 的地址：自动局部数组在函数返回时生命周期结束，调用方得到悬空指针，对其读写或 free 是未定义行为。此外 int a[n] 是变长数组，C17 把它列为可选特性（部分编译器不支持），n <= 0 也不合法；即便支持，也不能解决返回地址失效的问题。应改为堆分配并返回指针、同时由调用方负责释放，或让调用方传入数组和长度。第二段缺少对 malloc 返回值的检查：n 为 0 或分配失败时 p 可能是 NULL，随即解引用是未定义行为；还缺少对 n 为正以及 n * sizeof *p 不溢出的验证（用 size_t 并检查乘法）。另外若 n 很大用 int 循环变量可能溢出，应使用 size_t。"
+  },
+  {
+    "id": "lang/c-programming/structs-files#1",
+    "node": "lang/c-programming/structs-files",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于结构体 struct S { char a; int b; double c; }; 的内存布局，下列说法正确的是：",
+    "options": [
+      "A. sizeof(struct S) 一定等于 sizeof(char) + sizeof(int) + sizeof(double)。",
+      "B. 成员之间可能需要填充字节，成员顺序会影响 sizeof，且不能用 memcmp 比较两个 S 对象是否按成员相等。",
+      "C. 成员在内存中的顺序一定与声明顺序相反。",
+      "D. char a 之后不需要填充，因为 char 的对齐要求是 1。"
+    ],
+    "answer": "B",
+    "hint": "对齐要求决定偏移，填充字节的值不确定。",
+    "explanation": "结构体成员按声明顺序排列，但每个成员的偏移通常必须是其对齐值的整数倍。char 之后如果跟 int，编译器会在 b 前插入填充使 b 的偏移为 4 的倍数，double c 也可能需要 8 字节对齐，总大小还要圆整为最大对齐的倍数。因此 sizeof(S) 常大于各成员大小之和（常见 64 位实现下为 16），把 c、b、a 重排为 double、int、char 可减少填充。填充字节的内容不确定，memcmp 逐字节比较会把填充差异也算进去，可能误判两个成员相等的对象为不相等。"
+  },
+  {
+    "id": "lang/c-programming/structs-files#2",
+    "node": "lang/c-programming/structs-files",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在单链表中已找到待删结点的前驱 prev（prev->next 不为 NULL），要删除 prev 之后的结点，正确做法是：",
+    "options": [
+      "A. free(prev->next); prev->next = prev->next->next;",
+      "B. Node *cur = prev->next; prev->next = cur->next; free(cur);",
+      "C. prev = prev->next; free(prev);",
+      "D. free(prev); prev = prev->next;"
+    ],
+    "answer": "B",
+    "hint": "先保存后继，再改链，最后释放。",
+    "explanation": "删除结点的顺序应为：先用 cur 保存待删结点，再把 prev->next 指向 cur->next（跳过它），最后 free(cur)。A 先释放后读取 cur->next，是使用已释放内存的未定义行为；C 只是让局部/参数指针 prev 前移然后释放了待删结点，没有修改调用方链表的前驱 next（如果 prev 是按值传入的指针），链表仍然指向已释放结点；D 释放的是前驱本身，错误且之后仍访问它。"
+  },
+  {
+    "id": "lang/c-programming/structs-files#3",
+    "node": "lang/c-programming/structs-files",
+    "difficulty": 3,
+    "type": "short",
+    "question": "分别说明 fgets、fscanf、fread 的返回值含义，以及为什么不应使用 while (!feof(fp)) { ... } 来判断读取结束。",
+    "options": [],
+    "answer": "fgets 成功时返回缓冲区指针（传入的 s），在已到达文件尾且没有读入任何字符时返回 NULL；fscanf 返回成功赋值的输入项个数，若在第一次转换前就遇到输入失败或 EOF 则返回 EOF；fread 返回成功读取的完整项数（不是字节数，可能小于请求数，0 表示没有读到或出错）。feof 只有在一次读操作已经尝试越过文件末尾之后才为真，所以 while(!feof(fp)) 会在最后一次成功读取后再进入循环一次，此时读取函数返回失败，缓冲区内容可能仍是旧值甚至不确定；此外它无法区分 EOF 与读错误。正确做法是在循环条件中直接检查读取函数的返回值（如 while (fgets(line, sizeof line, fp) != NULL)），读完后用 ferror/feof 区分错误与正常结束。",
+    "hint": "EOF 标志是“读完之后才发现”的，不是“接下来将要读到”。",
+    "explanation": "fgets(line, n, fp) 成功返回 line；到达文件尾且没有读到字符时返回 NULL；若读到一半遇到 EOF 仍有字符则返回 line（可能不含换行符）。fscanf 返回成功赋值的输入项数；若在第一次转换前遇到输入失败或 EOF 则返回 EOF。fread(ptr, size, count, fp) 返回成功读入的项数（元素个数），不是字节数，短读时小于 count。feof(fp) 仅在一次读取已经越过文件尾后变为非零，因此 while(!feof(fp)) 在读完最后一段后还会再循环一次，而这次读取失败、缓冲区可能保存旧数据，直接处理会出错；也分不清 EOF 与 I/O 错误。应在循环条件里检查返回值，结束后用 ferror(fp) 判断是否读取错误。"
+  },
+  {
+    "id": "lang/c-programming/structs-files#4",
+    "node": "lang/c-programming/structs-files",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "从成员是否同时存在以及共享存储的角度，说明 enum 与 union 的区别，并各举一个适用场景。",
+    "options": [],
+    "answer": "enum 定义的是具名整型常量集合，枚举类型的对象只保存一个整数值；各个枚举常量不是同时存于对象中的“成员”，因此不存在共享同一块内存的问题，只是名字到整数的映射。它适合给状态码、选项命名，提高可读性并可配合 switch 使用。union 的多个成员共享同一段存储，任意时刻只有最近写入的那个成员可以被读取；读非活动成员属于类型双关（除标准允许的少数情况如查看公共初始序列、或无符号字符访问之外不可移植），union 的大小至少为最大成员的大小并需满足对齐。union 适合互斥地保存多种类型的数据（如一个值要么是 int 要么是 double，用标签字段记录当前活动成员），或在硬件寄存器中按不同位宽视图查看同一存储。",
+    "hint": "枚举是常量名；联合是共享存储、同一时刻一个活动成员。",
+    "explanation": "enum 定义一组具名整型常量，枚举变量内部只是一个整数，各枚举常量并不是同时存储在对象里的成员。例如 enum Color { RED, GREEN, BLUE }; 的枚举变量只占保存一个整数值的空间，适合状态/模式命名和 switch 分支。union 则是所有成员共享同一段存储：给一个成员赋值后，再读另一个成员通常得到其位模式的重新解释，只有最近写入的成员可安全读取（标准对读公共初始序列、用字符类型访问等少数情况有特殊规定，其余不可移植）。因此 union 适合“互斥的多种表示”，例如带类型标签的值容器或按寄存器不同宽度访问同一存储，需要额外的标签记录当前活动成员。"
+  },
+  {
+    "id": "lang/c-programming/structs-files#5",
+    "node": "lang/c-programming/structs-files",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "用一个缓冲区为 4 字节的 fgets 循环统计文本文件的行数。缓冲区容量如何影响一次调用读取的字符数？如何正确处理“文件末尾最后一行没有换行符”？时间复杂度是多少？",
+    "options": [],
+    "answer": "fgets(line, 4, fp) 每次最多读取 4 - 1 = 3 个字符（给 '\\0' 留位置），在遇到 '\\n' 时提前停止并把换行符存进缓冲区，结尾再补 '\\0'。因此长行会被拆成多次读取，不能假设一次调用就等于一行。统计：每次 fgets 返回非 NULL 时检查缓冲区中是否有 '\\n'，有则行数加一；循环因返回 NULL 结束后，若最后一次成功读取的片段非空且不以 '\\n' 结尾（也就是文件最后一行没有换行符），再补加一行（可用一个标志记录最后一个片段是否以换行结尾，或看最后一个读到的字符）。若返回 NULL 且 ferror(fp) 为真，应报告读错误而不是当正常结束。文件每个字符只被扫描常数次，时间复杂度 $O(n)$（n 为文件字节数），额外空间 $O(1)$。",
+    "hint": "fgets 每次最多读 n-1 个字符并保留换行符；EOF 时最后一行可能没有换行。",
+    "explanation": "fgets(line, sizeof line, fp) 一次最多读入 sizeof line - 1 个字符，并在末尾写入 '\\0'；如果在这之前遇到换行符，就把换行符也读入并停止。所以 4 字节缓冲区每次最多读 3 个字符，一行超过 3 个字符时需要多次调用。统计规则：每成功返回一次，就检查本次读入的字符串中是否含 '\\n'，含则计一行；当 fgets 返回 NULL 时循环结束，若此前最后一段非空且不含 '\\n'（文件最后一行没有换行符），还需再补计一行。可以设置 last_was_newline 或直接看最后一次返回的缓冲区末尾字符是否为 '\\n' 来处理，空文件计 0 行。总共读取的字符数不超过 n，每次调用做常数工作，时间 $O(n)$，额外空间 $O(1)$（不含 4 字节缓冲区）；若有读取错误，用 ferror(fp) 区分 EOF 与错误。"
+  },
+  {
+    "id": "lang/c-programming/preprocessor-libraries#1",
+    "node": "lang/c-programming/preprocessor-libraries",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于宏 #define MAX(a, b) ((a) > (b) ? (a) : (b))，下列说法正确的是：",
+    "options": [
+      "A. 它和函数一样，参数只会被求值一次。",
+      "B. MAX(i++, j++) 中较大的那个实参可能自增两次，因此应避免在宏实参中写副作用，或改用函数。",
+      "C. 只要给 a、b 和整体都加上括号，宏就绝不会产生任何问题。",
+      "D. 宏会对参数进行类型检查，因此可安全地用于浮点数和整数。"
+    ],
+    "answer": "B",
+    "hint": "宏是文本替换，参数可能被展开多次。",
+    "explanation": "MAX 宏展开后形如 ((i++) > (j++) ? (i++) : (j++))，比较时两个实参各求值一次，被选中分支又求值一次，因此副作用发生不止一次；而且同一完整表达式中对同一变量的多次无顺序修改是未定义行为。括号只能解决优先级问题（例如 MAX(x & 1, y)），不能解决重复求值和类型问题。宏系统在预处理阶段工作，没有参数类型检查；需要类型安全与单次求值时用函数（C++ 用模板或 constexpr 函数）。"
+  },
+  {
+    "id": "lang/c-programming/preprocessor-libraries#2",
+    "node": "lang/c-programming/preprocessor-libraries",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 #include 与头文件保护，下列说法正确的是：",
+    "options": [
+      "A. #include \"x.h\" 只在系统目录中搜索，#include <x.h> 只在当前目录搜索。",
+      "B. #include 是预处理阶段的文本替换；同一翻译单元中头文件可能被多次间接包含，因此常用 #ifndef 守卫避免重复包含。",
+      "C. #pragma once 是 C17 标准规定的语法。",
+      "D. 头文件保护是为了在编译期防止被包含的文件出现语法错误。"
+    ],
+    "answer": "B",
+    "hint": "双引号形式先在当前/指定目录查找，尖括号用于系统头文件。",
+    "explanation": "#include \"x.h\" 通常先在当前源文件所在目录查找该头文件，找不到再按系统路径查找；#include <x.h> 通常只在系统或 -I 指定的目录中查找（具体搜索顺序由实现定义）。两种形式都是把文件内容插入到该位置，预处理阶段完成。一个头文件可能被多个头文件间接包含，导致其中的类型/声明重复出现在同一翻译单元，守卫用 #ifndef/#define/#endif 让第二次包含变成空；重复的声明/类型定义常是编译错误（如重定义结构体）。#pragma once 被主流编译器支持但不是 C 标准规定的特性，标准写法是守卫宏。"
+  },
+  {
+    "id": "lang/c-programming/preprocessor-libraries#3",
+    "node": "lang/c-programming/preprocessor-libraries",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "一个头文件 util.h 中写了函数定义 int twice(int x) { return 2 * x; }，a.c 和 b.c 都包含 util.h，分别编译后再链接。下列说法正确的是：",
+    "options": [
+      "A. 一定会在编译阶段就发现重复定义并报错。",
+      "B. 每个翻译单元各自有一份 twice 的定义，链接多个目标文件时因同一外部符号的多重定义而失败。",
+      "C. 链接器会自动任选一个 twice 的定义，程序正常运行。",
+      "D. 只要两个源文件都调用了 twice 就能合并成一份，没有问题。"
+    ],
+    "answer": "B",
+    "hint": "头文件内容是分别进入每个翻译单元的。",
+    "explanation": "#include 在每个翻译单元独立展开；util.h 中的函数有外部链接，于是 a.c 和 b.c 各自的目标文件都包含 twice 的强定义。编译阶段分别处理单个翻译单元，看不到两份定义，因此都能通过；链接阶段合并目标文件时同一外部符号出现两个强定义，违反 C 的“一个外部定义”规则，链接器报多重定义。修复：头文件只放 int twice(int x); 声明，定义放 util.c；或把函数写成 static inline（内部链接，每个翻译单元一份）适用于头文件内的小函数。"
+  },
+  {
+    "id": "lang/c-programming/preprocessor-libraries#4",
+    "node": "lang/c-programming/preprocessor-libraries",
+    "difficulty": 4,
+    "type": "short",
+    "question": "文件作用域的 static 与函数内部的 static 局部变量分别改变什么？各举一例说明其作用。",
+    "options": [],
+    "answer": "文件作用域的 static 用于函数或全局变量时赋予内部链接：该名字只在当前翻译单元可见，其他翻译单元不能访问也不能用来链接；它用于隐藏实现细节、避免与其他文件的同名全局符号冲突。例如把辅助函数 static int parse(...); 放在某个 .c 中。函数内部的 static 局部变量则改变存储期（静态存储期）和初始化次数：对象在程序整个运行期间存在，只在程序启动（或首次执行到该声明）前初始化一次，函数返回后对象仍在、下次调用保留上次的值。例如函数内 static int calls = 0; ++calls; 用于记录调用次数。两者含义不同：一个控制链接可见性，一个控制生命周期与初始化。函数内 static 局部变量是有状态的，重入/多线程共享时需同步，不适合存放每次调用独立的数据。",
+    "hint": "一个管链接属性，一个管存储期与初始化一次。",
+    "explanation": "文件作用域的 static 修饰函数或全局变量时，把链接属性改为内部链接：该对象只在本翻译单元可见，链接器不给它外部可见的符号，从而可隐藏辅助函数/内部数据并避免不同文件的同名冲突。例：static int helper(int); 只在定义它的 .c 内使用。函数内 static 局部变量不改变其作用域（仍只在块内可见），但改变存储期为静态：对象贯穿整个程序运行期，初始化器只在程序启动时（或带动态初始化时首次执行到声明前）执行一次，函数返回后对象仍存在，下次调用看见的是上次的值。例：static int calls = 0; ++calls; 返回调用次数。与之对比，自动局部变量每次进入块都重新创建、退出即销毁，值不保留。"
+  },
+  {
+    "id": "lang/c-programming/preprocessor-libraries#5",
+    "node": "lang/c-programming/preprocessor-libraries",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从翻译的四个阶段出发，说明为什么“函数只有声明没有定义”通常在链接阶段报错而不是编译阶段；并说明如何从构建命令或报错信息验证这一点。",
+    "options": [],
+    "answer": "预处理阶段展开 #include、宏与条件编译，产生翻译单元；编译阶段只处理单个翻译单元，看到函数原型（声明）就足以检查调用处的实参个数与类型，并按调用约定生成对那个外部符号的调用与重定位项，不需要函数体；汇编阶段生成包含未解析符号引用的目标文件。直到链接阶段，链接器才在所有目标文件和库中查找该外部符号的定义，找不到就报“未定义引用/undefined reference”（MSVC 类似 LNK2019）。验证：把文件分别用 gcc -c a.c -o a.o 编译（-c 只编译不链接），只有声明没有定义仍能成功；再执行 gcc a.o -o app 时出现未定义引用；若在调用点没有声明或签名不匹配，编译器在编译阶段就报错。因此区分编译错误与链接错误，要看错误属于语法/类型检查还是符号解析。",
+    "hint": "编译只需看到声明，链接才需要定义。",
+    "explanation": "C 的翻译过程：预处理展开 #include/宏，得到翻译单元；编译对每个翻译单元独立做语义检查并生成汇编/目标代码，一个函数的原型（声明）告诉编译器它的名字、参数类型和返回类型，足以检查调用并生成跳转到该外部符号的代码（留下待重定位的引用），不需要函数体；汇编后目标文件里该符号尚未解析。链接器把所有目标文件和库的符号表合并、解析未定义引用，找不到定义就报 undefined reference / unresolved external symbol。若函数完全没有声明，编译器在编译调用点时会报隐式声明/未声明标识符等问题；若声明存在但链接命令漏了定义所在的目标文件，则编译都通过、仅链接失败。验证可用 -c 选项只编译生成 .o（不调用链接器），再单独链接该 .o 观察报错，或查看报错阶段/符号名。"
+  }
+]

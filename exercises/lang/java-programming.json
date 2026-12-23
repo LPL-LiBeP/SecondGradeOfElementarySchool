@@ -1,0 +1,407 @@
+[
+  {
+    "id": "lang/java-programming/basics#1",
+    "node": "lang/java-programming/basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "Java 17 中，以下代码的输出是什么？\n```java\nSystem.out.println(1 + 2 + \"3\" + 1 + 2);\n```",
+    "options": [
+      "A. `3312`",
+      "B. `333`",
+      "C. `12312`",
+      "D. `312`"
+    ],
+    "answer": "A",
+    "hint": "从左到右，注意字符串出现在哪一步。",
+    "explanation": "`+` 左结合：先算 `1 + 2 = 3`，遇到字符串 `\"3\"` 后 `+` 变成字符串拼接，`3 + \"3\"` 得 `\"33\"`，再依次拼接 `1`、`2` 得 `\"3312\"`。只有在第一个 `+` 之前两个操作数都是数值时才做加法；一旦某一步的结果是 `String`，其后的 `+` 都是拼接。"
+  },
+  {
+    "id": "lang/java-programming/basics#2",
+    "node": "lang/java-programming/basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码的输出是什么？\n```java\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));\n```",
+    "options": [
+      "A. `true true`",
+      "B. `true false`",
+      "C. `false false`",
+      "D. `false true`"
+    ],
+    "answer": "B",
+    "hint": "自动装箱走了 valueOf 的缓存。",
+    "explanation": "自动装箱调用 `Integer.valueOf`，它对 `-128` 到 `127` 的值返回缓存中的同一对象，所以 `a == b` 为 `true`；`128` 超出缓存范围，`c`、`d` 是两个不同的对象，`c == d` 为 `false`。比较包装类型的数值应当用 `equals`（注意 `Long`、`Double` 等的缓存行为不同），不要依赖 `==`。"
+  },
+  {
+    "id": "lang/java-programming/basics#3",
+    "node": "lang/java-programming/basics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```java\nString s = \"\";\nfor (int i = 0; i < 3; i++) s += i;\nString t = \"012\";\nSystem.out.println(s.equals(t) + \" \" + (s == t));\n```",
+    "options": [
+      "A. `true true`",
+      "B. `true false`",
+      "C. `false true`",
+      "D. `false false`"
+    ],
+    "answer": "B",
+    "hint": "equals 比内容，== 比对象身份。",
+    "explanation": "`equals` 比较字符串内容，`s` 与 `t` 都是 `\"012\"`，故为 `true`；`==` 比较引用是否指向同一对象。`t` 是编译期字面量，位于字符串常量池；`s` 由循环拼接在运行期生成（每次都产生新对象），与 `t` 不是同一对象，故 `s == t` 为 `false`。因此比较内容一律用 `equals`；`s.intern() == t` 才会是 `true`。"
+  },
+  {
+    "id": "lang/java-programming/basics#4",
+    "node": "lang/java-programming/basics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "以下代码输出什么？若想得到正确的 $10^{10}$，最少怎么改？\n```java\nint a = 100000;\nint b = 100000;\nlong c = a * b;\nSystem.out.println(c);\n```",
+    "options": [],
+    "answer": "输出 `1410065408`；改为 `long c = (long) a * b;`（把任一操作数在乘法前转成 `long`）即可得到 `10000000000`。",
+    "hint": "先看乘法按什么类型算，再看赋值。",
+    "explanation": "`a * b` 的两个操作数都是 `int`，运算按 32 位 `int` 进行，结果按模 $2^{32}$ 溢出：$10^{10} = 2 \\times 4294967296 + 1410065408$，所以 `a * b` 的值是 `1410065408`，之后赋给 `long` 只是扩大范围，已经丢失的值不会回来。二元运算的结果类型由操作数类型决定，与左边接收变量的类型无关；`(long) a * b` 使乘法按 64 位进行。需要检测溢出时可用 `Math.multiplyExact`。"
+  },
+  {
+    "id": "lang/java-programming/basics#5",
+    "node": "lang/java-programming/basics",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "Java 中 `String` 为什么被设计成不可变的？请从常量池共享、哈希缓存、线程安全与安全性的角度说明；并解释循环中 `s += i` 为什么慢、如何改进。",
+    "options": [],
+    "answer": "`String` 是不可变对象（类为 `final`，内部字符数据不对外泄露，任何“修改”方法都返回新字符串）：因此字符串字面量可以在常量池中安全共享；`hashCode` 可以缓存而不必担心变化，适合作为 `HashMap` 的键；不可变对象可被多个线程安全共享；类名、文件路径等被校验后无法被篡改。循环中 `s += i` 每次都会创建新的 `String` 并复制已有全部字符，总代价为 $O(n^2)$；应改用可变的 `StringBuilder` 在循环中 `append`，结束后 `toString()`，代价为摊还 $O(n)$。",
+    "hint": "对比 `StringBuilder.append` 的原地扩容。",
+    "explanation": "不可变 ⇒ 可安全共享、哈希稳定。拼接的“每次新建并复制”是慢的根源。"
+  },
+  {
+    "id": "lang/java-programming/classes-interfaces#1",
+    "node": "lang/java-programming/classes-interfaces",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```java\nclass A { A() { System.out.println(\"A\"); } }\nclass B extends A { B() { System.out.println(\"B\"); } }\npublic class Main {\n    public static void main(String[] args) { new B(); }\n}\n```",
+    "options": [
+      "A. 先输出 `A`，再输出 `B`",
+      "B. 先输出 `B`，再输出 `A`",
+      "C. 只输出 `B`",
+      "D. 编译错误：子类构造器必须显式写 `super();`"
+    ],
+    "answer": "A",
+    "hint": "子类构造器的第一个动作是什么？",
+    "explanation": "子类构造器的第一条语句若不是 `this(...)`，编译器会自动插入 `super();`，先初始化父类部分；父类构造器执行完才执行子类构造器体，所以先打印 `A` 再打印 `B`。构造器不是可被重写的方法，对象的创建总是按继承层次自上而下初始化。"
+  },
+  {
+    "id": "lang/java-programming/classes-interfaces#2",
+    "node": "lang/java-programming/classes-interfaces",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```java\nclass A {\n    static void s() { System.out.println(\"A.s\"); }\n    void f() { System.out.println(\"A.f\"); }\n}\nclass B extends A {\n    static void s() { System.out.println(\"B.s\"); }\n    void f() { System.out.println(\"B.f\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        A x = new B();\n        x.s();\n        x.f();\n    }\n}\n```",
+    "options": [
+      "A. `A.s` 换行 `A.f`",
+      "B. `B.s` 换行 `B.f`",
+      "C. `A.s` 换行 `B.f`",
+      "D. `B.s` 换行 `A.f`"
+    ],
+    "answer": "C",
+    "hint": "static 按声明类型，实例方法按运行时类型。",
+    "explanation": "`static` 方法没有虚分派，调用在编译期按变量的声明类型 `A` 解析，所以 `x.s()` 调用 `A.s`（子类的 `s` 是隐藏而非重写，给 `s` 加 `@Override` 会编译报错）。实例方法 `f` 被重写，运行时按对象的实际类型 `B` 分派，所以 `x.f()` 打印 `B.f`。"
+  },
+  {
+    "id": "lang/java-programming/classes-interfaces#3",
+    "node": "lang/java-programming/classes-interfaces",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于 Java 中 `equals` 与 `hashCode` 的契约，下列哪项正确？",
+    "options": [
+      "A. 若 `a.equals(b)` 为 `true`，则必须有 `a.hashCode() == b.hashCode()`",
+      "B. `a.hashCode() == b.hashCode()` 就足以说明 `a.equals(b)` 为 `true`",
+      "C. 只重写 `equals` 不重写 `hashCode` 不会影响 `HashMap` 查找的正确性",
+      "D. `Object.equals` 默认比较对象内容，`Object.hashCode` 默认返回按字段组合计算的哈希"
+    ],
+    "answer": "A",
+    "hint": "相等 ⇒ 同哈希；同哈希不一定相等。",
+    "explanation": "契约要求 `equals` 为真则哈希值必须相等，因此 A 正确；反过来哈希相等只说明落在同一个桶，还可能是哈希碰撞，需要 `equals` 进一步判断，B 错。只重写 `equals` 而沿用 `Object` 的身份哈希会让两个“相等”的对象得到不同哈希，`HashMap`/`HashSet` 可能找不到它们，C 错。`Object` 的默认 `equals` 是 `==`（身份比较），默认 `hashCode` 通常基于身份派生（如 `System.identityHashCode`），不是字段组合，D 错。"
+  },
+  {
+    "id": "lang/java-programming/classes-interfaces#4",
+    "node": "lang/java-programming/classes-interfaces",
+    "difficulty": 4,
+    "type": "short",
+    "question": "以下代码输出什么？Java 是“值传递”还是“引用传递”？若传入的是对象引用，能否在方法内修改对象的状态？能否让调用者的变量指向另一个对象？\n```java\npublic class Main {\n    static void swap(int a, int b) {\n        int t = a; a = b; b = t;\n    }\n    public static void main(String[] args) {\n        int x = 1, y = 2;\n        swap(x, y);\n        System.out.println(x + \",\" + y);\n    }\n}\n```",
+    "options": [],
+    "answer": "输出 `1,2`。Java 只有值传递：调用时把实参的值复制给形参，`swap` 交换的只是副本，不影响调用者的 `x`、`y`。传入对象时复制的也是“引用这个值”，所以通过形参可以修改所引用的对象状态（如 `sb.append(\"x\")` 会反映到调用者看到的对象上）；但把形参重新赋值为另一个对象，只改变了方法内的局部引用，调用者的变量仍指向原对象。",
+    "hint": "想想引用本身也是被复制的一份“值”。",
+    "explanation": "形参是实参的副本。副本可以指向同一个对象，但不是同一个变量。若想交换两个变量，只能交换它们持有的引用本身，例如把它们包进数组或返回一个包含两个值的新对象。"
+  },
+  {
+    "id": "lang/java-programming/classes-interfaces#5",
+    "node": "lang/java-programming/classes-interfaces",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "Java 17 的 `record` 是什么？编译器自动生成了哪些成员？与普通类相比它有哪些限制？请给出一个带校验的 `Record` 示例：`record Range(int lo, int hi)`，要求 `lo <= hi`。",
+    "options": [],
+    "answer": "`record` 是为“不可变数据载体”设计的特殊类：组件（这里是 `lo`、`hi`）成为 `private final` 字段，并自动生成规范化构造器、与组件同名的访问器（方法名就是 `lo()`、`hi()`，不带 `get` 前缀）、基于全部组件的 `equals`/`hashCode`/`toString`。它隐式继承 `java.lang.Record`，因此不能再继承其它类，也不能声明额外的实例字段（可以声明静态字段、方法和构造器），并且是隐式 `final`。可以用紧凑构造器做校验：\n```java\nrecord Range(int lo, int hi) {\n    Range {\n        if (lo > hi) throw new IllegalArgumentException(\"lo > hi\");\n    }\n}\n```\n紧凑构造器在字段赋值前执行。若组件是可变对象，`record` 只保证“引用不变”，内容仍可能被改。",
+    "hint": "数据载体：字段、构造器、访问器、三个 Object 方法。",
+    "explanation": "`record` 自动把数据字段提升为 API：构造器、访问器、`equals`/`hashCode`/`toString` 一并生成；代价是不能再继承类、不能有额外实例字段。`record` 的相等基于组件值的比较，适合作为值对象。"
+  },
+  {
+    "id": "lang/java-programming/collections-generics#1",
+    "node": "lang/java-programming/collections-generics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 Java 泛型中的 `List<String>` 与 `List<Object>`，下列哪项正确？",
+    "options": [
+      "A. `List<String>` 可以赋给 `List<Object>`，因为 `String` 是 `Object` 的子类",
+      "B. 泛型类型参数不变：`List<String>` 不是 `List<Object>` 的子类型；若用 `List<? extends Object>` 可安全读取元素，但不能向其中 `add` 一个 `Object`",
+      "C. Java 数组也是不变的，`Object[] a = new String[1];` 会编译错误",
+      "D. 泛型在运行时保留类型参数，因此可以直接 `new T()`"
+    ],
+    "answer": "B",
+    "hint": "PECS 与擦除。",
+    "explanation": "泛型是不变的：`List<String>` 与 `List<Object>` 没有子类型关系。若允许赋值，就能通过 `List<Object>` 别名往原本只装 `String` 的列表中加入 `Integer`，破坏类型安全。通配符 `? extends T` 表示“T 的某个子类型的列表”，读取得到 `T`，但具体类型未知，不能写入（`null` 除外）。Java 数组是协变的（`String[]` 是 `Object[]` 的子类型），所以 C 错，这种协变会带来 `ArrayStoreException` 的风险。泛型被擦除，运行时没有 `T`，不能 `new T()` 或 `new T[]`，D 错。"
+  },
+  {
+    "id": "lang/java-programming/collections-generics#2",
+    "node": "lang/java-programming/collections-generics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```java\nclass Point {\n    int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n    public boolean equals(Object o) {\n        return o instanceof Point p && p.x == x && p.y == y;\n    }\n    public int hashCode() { return 31 * x + y; }\n}\n// 在 main 中：\nSet<Point> set = new HashSet<>();\nPoint p = new Point(1, 2);\nset.add(p);\np.x = 5;\nSystem.out.println(set.contains(new Point(5, 2)));\n```",
+    "options": [
+      "A. `true`",
+      "B. `false`",
+      "C. 抛出 `ConcurrentModificationException`",
+      "D. 编译错误：`instanceof Point p` 需要 Java 21"
+    ],
+    "answer": "B",
+    "hint": "集合按插入时的哈希放桶，改字段后桶位不更新。",
+    "explanation": "`HashSet` 插入时按当时的 `hashCode()` 把 `p` 放进对应的桶。随后 `p.x = 5` 改变了它的哈希值（`31*1+2=33` 变成 `31*5+2=157`），但元素仍留在原来的桶里。`contains(new Point(5, 2))` 用新哈希值 157 去新桶中查找，自然找不到，返回 `false`。这并非 `contains` 出错，而是“放入集合后修改参与哈希/相等的字段”破坏了集合契约；要么让键对象不可变，要么先 `remove` 再修改。`instanceof` 模式匹配自 Java 16 起正式可用，Java 17 合法。"
+  },
+  {
+    "id": "lang/java-programming/collections-generics#3",
+    "node": "lang/java-programming/collections-generics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "以下代码运行结果是什么？\n```java\nList<String> list = new ArrayList<>(List.of(\"a\", \"b\", \"c\"));\nfor (String s : list) {\n    if (s.equals(\"a\")) list.remove(s);\n}\nSystem.out.println(list);\n```",
+    "options": [
+      "A. 输出 `[a, c]`",
+      "B. 输出 `[a, b, c]`",
+      "C. 抛出 `ConcurrentModificationException`",
+      "D. 抛出 `IndexOutOfBoundsException`"
+    ],
+    "answer": "C",
+    "hint": "增强 for 背后是迭代器。",
+    "explanation": "增强 `for` 循环被编译成使用 `Iterator` 的循环。`for (String s : list)` 先调用 `next()` 取出 `\"a\"`，此时迭代器的 `cursor=1`；`list.remove(s)` 把 `\"a\"` 删掉后 `size=2`、`modCount` 加一。`hasNext()` 比较 `cursor != size`（1 != 2）仍为真，于是进入下一轮并再次调用 `it.next()`，迭代器发现 `modCount != expectedModCount`，按 fail-fast 策略抛出 `ConcurrentModificationException`。注意结构性修改后不一定立刻抛异常，是否抛出取决于之后是否还会调用 `next()`：例如把这里的条件改成删除 `\"b\"`，删后 `cursor=2` 与 `size=2` 相等，`hasNext()` 为假，循环直接结束而不会抛异常。因此不应依赖这一时机。正确做法有三：用 `Iterator.remove()` 删除（它会同步 `expectedModCount`）、用 `list.removeIf(s -> s.equals(\"a\"))`，或先收集要删的元素再统一删除。"
+  },
+  {
+    "id": "lang/java-programming/collections-generics#4",
+    "node": "lang/java-programming/collections-generics",
+    "difficulty": 4,
+    "type": "short",
+    "question": "为什么 Java 中不能写 `T[] arr = new T[10];`？`new ArrayList<String>().getClass() == new ArrayList<Integer>().getClass()` 的结果是什么？请结合类型擦除和桥方法说明。",
+    "options": [],
+    "answer": "泛型类型参数在编译后被擦除为其上界（无界类型参数擦除为 `Object`），运行时没有 `T` 的具体类型信息（不可具体化，non-reified），因此不能创建泛型数组或 `new T()`。可以创建 `Object[]` 再强转（会得到 unchecked 警告），或用 `Array.newInstance(Class<T>, n)` 反射创建，或用集合替代数组。两个 `getClass()` 比较的结果是 `true`：`new ArrayList<String>()` 与 `new ArrayList<Integer>()` 在运行时都是 `ArrayList.class`，类型实参已被擦除。为保持多态，编译器会在需要处生成桥方法，例如实现 `Comparable<String>` 的类会有一个 `compareTo(Object)` 的桥方法，内部强制转换成 `String` 后调用真正的 `compareTo(String)`。",
+    "hint": "运行时没有 T。",
+    "explanation": "擦除到上界意味着 `T` 被替换成 `Object`（或声明的上界），所以 `T` 只存在于编译期，运行时只剩 `ArrayList.class` 和必要的强制转换。桥方法用一张“擦除后的签名”去委托“真实签名”，保证通过父类型调用重写方法时仍能分派到子类实现；这也是反射查看类方法时会看到两个 `compareTo` 的原因。"
+  },
+  {
+    "id": "lang/java-programming/collections-generics#5",
+    "node": "lang/java-programming/collections-generics",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "解释通配符的 PECS 原则：为什么 `copy(List<? super T> dest, List<? extends T> src)` 可以安全复制？`List<?>` 能读能写吗？",
+    "options": [],
+    "answer": "PECS：Producer Extends, Consumer Super。`? extends T` 表示“`T` 的某个未知子类型”的列表，是生产者：从中读取的元素一定能赋给 `T`，但类型参数具体是什么未知，编译器禁止 `add` 除 `null` 外的任何元素；`? super T` 表示“`T` 的某个未知超类型”的列表，是消费者：可以 `add` `T` 及其子类，读取时只能得到 `Object`。因此 `copy` 从 `src` 读（`extends`）、写入 `dest`（`super`），既类型安全又灵活，可接受 `List<Integer>` 到 `List<Object>` 等更广的组合。`List<?>` 只能以 `Object` 读取元素，不能 `add` 除 `null` 外的任何值，因为实际类型参数未知。",
+    "hint": "生产者用 extends，消费者用 super。",
+    "explanation": "若 `dest` 用 `List<T>`，调用者不能把 `List<Object>` 传给它；若 `src` 用 `List<? super T>` 则读取结果不能保证是 `T`。通配符把“读安全”和“写安全”分开，编译器只能保证一边，PECS 就是这个约束的口诀。想同时写回 `T` 的场景通常需要把类型参数 `T` 留在方法签名上，而不是用通配符。"
+  },
+  {
+    "id": "lang/java-programming/exceptions-io#1",
+    "node": "lang/java-programming/exceptions-io",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 Java 的异常分类与处理，下列哪项正确？",
+    "options": [
+      "A. `RuntimeException` 及其子类都是受检异常，必须捕获或声明",
+      "B. 方法声明 `throws IOException` 后，调用者必须 `catch (IOException e)` 或在自身签名继续声明 `throws IOException`（`Error` 与 `RuntimeException` 不受此限制）",
+      "C. `Error`（如 `OutOfMemoryError`）属于受检异常，应该总是捕获并忽略",
+      "D. 所有异常都必须在编译期被捕获，`main` 方法也不能声明 `throws`"
+    ],
+    "answer": "B",
+    "hint": "Throwable 的两大分支与受检/非受检。",
+    "explanation": "`Throwable` 分为 `Error` 与 `Exception`；`Exception` 中除 `RuntimeException` 及其子类（以及 `Error`）外都是受检异常，编译器强制要求调用者捕获或在签名中用 `throws` 继续声明。`IOException` 是受检异常，所以 B 正确。`RuntimeException` 及 `Error` 是非受检的（unchecked），A、C 错；`Error` 表示 JVM 层面的严重错误，通常不应捕获后忽略。`main` 也可以声明 `throws`，这相当于把异常交给 JVM，D 错。"
+  },
+  {
+    "id": "lang/java-programming/exceptions-io#2",
+    "node": "lang/java-programming/exceptions-io",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```java\nclass Res implements AutoCloseable {\n    public void close() { throw new IllegalStateException(\"close\"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        try (Res r = new Res()) {\n            throw new RuntimeException(\"body\");\n        } catch (Exception e) {\n            System.out.println(e.getMessage());\n            for (Throwable s : e.getSuppressed()) System.out.println(s.getMessage());\n        }\n    }\n}\n```",
+    "options": [
+      "A. 先输出 `body`，再输出 `close`",
+      "B. 先输出 `close`，再输出 `body`",
+      "C. 只输出 `body`",
+      "D. 只输出 `close`"
+    ],
+    "answer": "A",
+    "hint": "关闭时抛出的异常会成为 suppressed。",
+    "explanation": "try-with-resources 在退出时调用 `close()`。块内抛出的 `RuntimeException(\"body\")` 是主异常；`close()` 抛出的 `IllegalStateException(\"close\")` 不会覆盖它，而是通过 `addSuppressed` 附加到主异常上。所以 `catch` 中先打印 `body`，再遍历 `getSuppressed()` 打印 `close`。这正是 try-with-resources 优于手写 `finally` 里 `close()` 的地方：不会无声丢失主异常。若 try 块正常结束，`close()` 的异常才会成为向外传播的主异常。"
+  },
+  {
+    "id": "lang/java-programming/exceptions-io#3",
+    "node": "lang/java-programming/exceptions-io",
+    "difficulty": 3,
+    "type": "short",
+    "question": "Java 17 中 `new String(bytes)` 与 `new String(bytes, StandardCharsets.UTF_8)` 有什么区别？为什么跨平台读写文本文件和网络数据要显式指定字符集？`Files.readAllLines(path)` 呢？",
+    "options": [],
+    "answer": "`new String(bytes)`（以及 `Files.readAllLines(path)`、`FileReader` 等单参数版本）使用平台的**默认字符集**，同一个 `byte[]` 在中文 Windows 上可能按 GBK 解码、在 Linux 上按 UTF-8 解码，结果不同甚至乱码。`new String(bytes, StandardCharsets.UTF_8)` 明确指定 UTF-8，行为与运行平台无关。`Files.readAllLines(path)` 同样用默认字符集，应写成 `Files.readAllLines(path, StandardCharsets.UTF_8)`（读流时用带 `Charset` 的 `InputStreamReader`）。Java 18 起默认字符集为 UTF-8，但 Java 17 仍随平台变化，代码也不应依赖默认值。",
+    "hint": "默认字符集是平台相关的。",
+    "explanation": "默认字符集由 `Charset.defaultCharset()` 决定，受操作系统与 locale 影响（早期还可用 `file.encoding` 系统属性改变）。字节到字符的映射必须有明确的 charset，否则数据在另一台机器上可能被“按错误规则翻译”。Java 18 的 JEP 400 把默认值统一为 UTF-8，但显式声明是跨版本、跨平台可移植性的保证，尤其是网络协议与持久化文件的格式。"
+  },
+  {
+    "id": "lang/java-programming/exceptions-io#4",
+    "node": "lang/java-programming/exceptions-io",
+    "difficulty": 4,
+    "type": "short",
+    "question": "下面代码在资源管理上有什么问题？如何修改？\n```java\nlong n = Files.lines(path, StandardCharsets.UTF_8)\n    .filter(line -> !line.isBlank())\n    .count();\n```",
+    "options": [],
+    "answer": "`Files.lines(...)` 返回的 `Stream<String>` 背后持有一个打开的文件通道，`count()` 只是终端操作，**不会自动关闭**该流；文件描述符要等到流被显式关闭（或 GC 清理）才释放，在长运行程序中会累积泄漏。应使用 try-with-resources：\n```java\ntry (Stream<String> lines = Files.lines(path, StandardCharsets.UTF_8)) {\n    long n = lines.filter(line -> !line.isBlank()).count();\n}\n```\n`Files.walk`、`Files.list` 返回的流同样需要关闭；`Files.readAllLines` 会在返回前读完并关闭文件，但会把全部内容一次放进内存。",
+    "hint": "终端操作 ≠ 关闭流。",
+    "explanation": "流是资源。带 `Files.lines`/`Files.list`/`Files.walk` 的流基于 I/O，其 `close` 必须被调用；`try-with-resources` 保证即使处理过程中抛异常也会关闭。终端操作只驱动数据的消费，不负责释放资源。"
+  },
+  {
+    "id": "lang/java-programming/exceptions-io#5",
+    "node": "lang/java-programming/exceptions-io",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "Java 序列化中 `serialVersionUID` 的作用是什么？若类未显式声明它，给类添加一个方法后再反序列化旧对象可能出什么问题？为什么安全审计反对反序列化不可信数据？",
+    "options": [],
+    "answer": "`serialVersionUID` 是序列化版本号：反序列化时 JVM 把流中记录的这个 ID 与本地类的 ID 比较，不一致就抛 `InvalidClassException`。若类未显式声明，编译器/JDK 会根据类结构（类名、修饰符、接口、字段、方法等）计算一个默认 UID；只要新增/删除一个方法或改字段，默认值就可能改变，旧流便无法反序列化。显式写 `private static final long serialVersionUID = 1L;` 可固定版本，但仍须保持字段语义兼容（`transient` 字段丢失、新增字段取默认值）。反序列化不可信数据危险，是因为 `readObject`/`readResolve` 等钩子会在不经过普通构造器的情况下执行，攻击者可构造“gadget chain”触发任意代码执行（也可造成拒绝服务）；应改用安全的格式（如带 schema 的 JSON），或至少启用 `ObjectInputFilter` 限制可反序列化的类。",
+    "hint": "版本校验与攻击面是两件事。",
+    "explanation": "版本号不匹配会直接拒绝；默认 UID 由类签名派生，因此类演化会改变它。安全问题的根源是反序列化过程会执行攻击者指定的类的代码路径，而数据本身是攻击者控制的，`serialVersionUID` 只是版本校验，不是安全机制。"
+  },
+  {
+    "id": "lang/java-programming/concurrent-jvm#1",
+    "node": "lang/java-programming/concurrent-jvm",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "以下代码中 `count` 是 `volatile` 变量，两个线程各执行 1000 次 `count++`。关于最终结果，下列哪项判断正确？",
+    "options": [
+      "A. 一定等于 2000，因为 `volatile` 保证原子性",
+      "B. 可能小于 2000，因为 `volatile` 只保证可见性与有序性，`count++` 的读-改-写不是原子操作",
+      "C. 一定大于 2000",
+      "D. 编译错误：`volatile` 变量不支持 `++`"
+    ],
+    "answer": "B",
+    "hint": "可见性 ≠ 原子性。",
+    "explanation": "`volatile` 保证写入对后续读取可见，并禁止相关重排序，但 `count++` 由“读取当前值、加一、写回”组成，不是单条原子指令。两个线程可能同时读到 1，各自加一后都写回 2，导致一次更新丢失，最终值可能小于 2000。解决方式：用 `AtomicInteger.incrementAndGet()`（CAS）、用 `synchronized`/`ReentrantLock` 保护，或在高并发计数场景使用 `LongAdder`。"
+  },
+  {
+    "id": "lang/java-programming/concurrent-jvm#2",
+    "node": "lang/java-programming/concurrent-jvm",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 Java 的 `wait`/`notify` 使用中，以下代码为什么用 `while (!ready)` 而不是 `if (!ready)`？\n```java\nsynchronized (lock) {\n    while (!ready) {\n        lock.wait();\n    }\n}\n```",
+    "options": [
+      "A. 只是代码风格，`if` 在功能上完全等价",
+      "B. 线程被唤醒后必须重新检查条件：可能存在虚假唤醒，且多个等待线程被唤醒后条件可能已被其他线程再次改变；`wait` 还会释放锁、返回前重新竞争锁。`wait`/`notify` 必须在持有同一把锁的同步块中调用",
+      "C. `while` 会持续占用 CPU 自旋，不会释放锁",
+      "D. `wait` 可以在任意位置调用，不需要同步"
+    ],
+    "answer": "B",
+    "hint": "醒来后条件不一定还成立。",
+    "explanation": "`Object.wait()` 调用后当前线程释放 `lock` 并进入等待集；被 `notify`/`notifyAll` 唤醒后要重新获得锁才能从 `wait` 返回。由于存在虚假唤醒（spurious wakeup），并且多个线程竞争同一条件时先醒来的线程可能已把条件改回不成立，返回后必须用循环再次检查条件，避免在条件不成立时继续执行。不持有锁调用 `wait`/`notify` 会抛 `IllegalMonitorStateException`。"
+  },
+  {
+    "id": "lang/java-programming/concurrent-jvm#3",
+    "node": "lang/java-programming/concurrent-jvm",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一个 `ThreadPoolExecutor` 的参数为 `corePoolSize=2`、`maximumPoolSize=4`，工作队列是容量为 10 的有界队列，拒绝策略为默认的 `AbortPolicy`。用 `execute` 依次提交 20 个永远不会结束的任务。最多有多少个任务会被接受？第 15 个任务提交时会发生什么？",
+    "options": [],
+    "answer": "最多接受 14 个任务：先由 2 个核心线程执行前 2 个，接着 10 个任务进入队列，队列满后再创建 2 个非核心线程执行第 13、14 个任务。第 15 个任务提交时队列已满且线程数已达 `maximumPoolSize=4`，默认 `AbortPolicy` 抛出 `RejectedExecutionException`（之后的任务同样被拒绝）。",
+    "hint": "顺序：核心 → 队列 → 扩容 → 拒绝。",
+    "explanation": "`ThreadPoolExecutor.execute` 的流程是：①当前线程数小于 `corePoolSize` 时新建核心线程执行任务；②否则尝试把任务放入工作队列；③队列已满且线程数小于 `maximumPoolSize` 时新建线程；④否则执行拒绝策略。因此线程池要先“填满队列”才会把线程数从 core 扩张到 max，这与使用 `SynchronousQueue` 的缓存线程池行为不同。计算结果：2（核心）+ 10（排队）+ 2（扩容）= 14。"
+  },
+  {
+    "id": "lang/java-programming/concurrent-jvm#4",
+    "node": "lang/java-programming/concurrent-jvm",
+    "difficulty": 4,
+    "type": "short",
+    "question": "以下代码可能输出什么？为什么？给出至少两种修复方式。\n```java\nclass Holder { int value; }\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Holder h = new Holder();\n        Thread t = new Thread(() -> { h.value = 42; });\n        t.start();\n        System.out.println(h.value);\n        t.join();\n    }\n}\n```",
+    "options": [],
+    "answer": "可能输出 `0`（也可能输出 `42`）。主线程创建并启动 `t` 后立刻读取 `h.value`，与子线程的写操作之间没有 happens-before 关系，构成数据竞争；JMM 不保证主线程能看到子线程稍后的写入，甚至可能永远读到旧值。`int` 写入的原子性并不等于可见性。修复：在读取前调用 `t.join()`（`join` 返回时子线程的所有动作对当前线程可见）；把 `value` 声明为 `volatile`；用 `AtomicInteger`；或读写都在同一把锁的 `synchronized` 块中。",
+    "hint": "可见性由 happens-before 保证。",
+    "explanation": "`t.start()` 之前的动作 happens-before 新线程中的动作，但反过来不成立：主线程不等待子线程写完后才读。数据竞争的定义正是至少一个访问是写、没有 happens-before 顺序；`join()` 建立子线程终止 happens-before `join` 返回，`volatile` 写 happens-before 后续对同一变量的读，`synchronized` 的解锁 happens-before 后续对同一锁的加锁。"
+  },
+  {
+    "id": "lang/java-programming/concurrent-jvm#5",
+    "node": "lang/java-programming/concurrent-jvm",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "解释 `CompletableFuture.thenApply` 与 `thenCompose` 的区别。为什么把阻塞 I/O 任务直接交给默认的 `supplyAsync` 可能有风险？举一个可能死锁的场景。",
+    "options": [],
+    "answer": "`thenApply` 类似 `map`：接收 `Function<T, U>`，把上一段结果同步变换后包装成 `CompletionStage<U>`；如果函数本身返回一个 `CompletionStage<U>`，会得到嵌套的 `CompletionStage<CompletionStage<U>>`。`thenCompose` 类似 `flatMap`：接收 `Function<T, CompletionStage<U>>`，把下一段异步计算展平，结果是 `CompletionStage<U>`，用于把两段异步操作串起来。默认的 `supplyAsync`/`runAsync` 使用 `ForkJoinPool.commonPool()`（并行度通常为 CPU 核数减一）；阻塞任务会长期占用这些线程。如果公共池中的任务阻塞等待另一个也提交到公共池、却因没有空闲线程而无法开始的任务，就会线程饥饿死锁。应为阻塞任务传入自定义 `Executor`（如固定大小线程池）。",
+    "hint": "map 与 flatMap。",
+    "explanation": "`thenApply` 不会展平嵌套的 `CompletionStage`，`thenCompose` 会。`commonPool` 是为 CPU 密集型任务设计的，阻塞会占着工作线程不放；当所有线程都在 `get()`/等待，而它们等待的任务又排在队列里无人执行，就形成死锁。传入专用 `Executor` 可隔离阻塞任务，Java 21 也可用虚拟线程。"
+  },
+  {
+    "id": "lang/java-programming/build-modern-java#1",
+    "node": "lang/java-programming/build-modern-java",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 Java 17 的方法体中写 `var list = new ArrayList<String>();`，下列哪项正确？",
+    "options": [
+      "A. `var` 是动态类型，运行时可以把 `list` 赋值为任意类型的对象",
+      "B. `var` 是编译期局部变量类型推断，`list` 的静态类型为 `ArrayList<String>`，仍受编译期类型检查，并且声明时必须带初始化表达式",
+      "C. `var` 可以用于类的成员字段和方法的返回类型",
+      "D. `var` 可以先只声明不初始化，由编译器稍后推断"
+    ],
+    "answer": "B",
+    "hint": "var 只是少写类型名，不是动态类型。",
+    "explanation": "`var` 不是一种类型，也不是动态类型：编译器根据初始化表达式推断局部变量的静态类型（这里为 `ArrayList<String>`），此后仍按该类型做编译期检查，赋一个 `String` 会直接编译错误。它只能用于局部变量（包括增强 for 变量、try-with-resources 资源等），不能用于字段、方法参数/返回类型；声明时必须初始化，`var x = null;` 也因无法推断而非法。"
+  },
+  {
+    "id": "lang/java-programming/build-modern-java#2",
+    "node": "lang/java-programming/build-modern-java",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于 Maven 的依赖 scope，下列哪项正确？",
+    "options": [
+      "A. `compile`（默认）依赖在编译、测试、运行时都可用，并且会传递给下游依赖",
+      "B. `test` 依赖在运行主程序时也必须在类路径上",
+      "C. `provided` 依赖（如 Servlet API）会被应用打包进最终制品",
+      "D. `runtime` 依赖必须在编译期可见"
+    ],
+    "answer": "A",
+    "hint": "compile / provided / runtime / test 的可见阶段。",
+    "explanation": "`compile` 是默认 scope：在编译、测试、运行时都可用且传递。`test` 仅用于测试的编译与运行，不会进入主程序的运行时类路径，也不传递；`provided` 在编译和测试时可用，但假定由容器/运行环境提供，不会被打包；`runtime` 编译时不可见、测试与运行时可用。另外，“是否打包”还取决于打包类型与插件：`compile` scope 的依赖进入 classpath，但是否被塞进某个 jar 需要 shade/assembly，war 中则进入 `WEB-INF/lib`。"
+  },
+  {
+    "id": "lang/java-programming/build-modern-java#3",
+    "node": "lang/java-programming/build-modern-java",
+    "difficulty": 3,
+    "type": "short",
+    "question": "某 JUnit 5 测试类有如下代码（`samples` 是 `static final List<String> samples = new ArrayList<>();`）：\n```java\n@Test void a() { samples.add(\"x\"); assertEquals(1, samples.size()); }\n@Test void b() { assertEquals(0, samples.size()); }\n```\n为什么这个测试套件可能在某些执行顺序下失败？如何修复？JUnit 5 默认每个测试方法使用同一个测试实例还是新实例？",
+    "options": [],
+    "answer": "`samples` 是静态字段，属于类整体，在同一个 JVM 中的各测试方法之间共享。若 `a()` 先执行并往列表中加入 `\"x\"`，随后 `b()` 看到的大小就是 1，断言失败；测试执行顺序默认不是源码顺序且不应被依赖，并行执行时还可能出现更复杂的数据竞争。JUnit 5 默认对每个测试方法创建一个**新的测试实例**（`PER_METHOD`），因此实例字段会重置，但静态字段、磁盘文件等外部状态不会。修复：去掉可变静态状态；在 `@BeforeEach` 中初始化实例字段并在 `@AfterEach` 中清理，或用 `@TempDir` 管理临时文件，让每个测试自身独立、可重复。",
+    "hint": "实例隔离 ≠ 静态状态隔离。",
+    "explanation": "测试应自包含且互不影响，顺序无关。JUnit 5 默认每个 `@Test` 方法都会新建测试实例（除非用 `@TestInstance(PER_CLASS)` 改变），但 `static` 字段和外部资源不属于实例，不能被自动隔离；`@BeforeEach` 在每个测试前运行，`@AfterEach` 在之后运行（即使测试失败也会清理）。"
+  },
+  {
+    "id": "lang/java-programming/build-modern-java#4",
+    "node": "lang/java-programming/build-modern-java",
+    "difficulty": 4,
+    "type": "short",
+    "question": "以下代码输出什么？`getMethod` 与 `getDeclaredMethod` 有什么区别？若要用反射调用一个 `private` 方法需要做什么？\n```java\nimport java.lang.reflect.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Class<?> c = Class.forName(\"java.util.ArrayList\");\n        Constructor<?> ctor = c.getConstructor();\n        Object list = ctor.newInstance();\n        Method m = c.getMethod(\"add\", Object.class);\n        m.invoke(list, \"x\");\n        System.out.println(list);\n    }\n}\n```",
+    "options": [],
+    "answer": "输出 `[x]`。`getMethod(name, paramTypes)` 只查找 `public` 方法，包括从父类/接口继承来的；`getDeclaredMethod` 查找本类**声明**的方法，不区分访问修饰符，但不含继承的方法；找不到都抛 `NoSuchMethodException`。调用 `private` 方法需要先取到 `Method`，再调用 `setAccessible(true)`（或 `trySetAccessible()`）以抑制 Java 访问检查，最后 `invoke`；在 Java 9+ 的模块系统下，如果目标包没有向调用方 `opens`，`setAccessible` 会失败（`InaccessibleObjectException`），需要模块声明 `opens` 或启动时 `--add-opens`。",
+    "hint": "getMethod 找 public（含继承），getDeclaredMethod 找本类声明。",
+    "explanation": "反射绕过了编译期的访问检查，但 `getMethod` 与 `getDeclaredMethod` 的搜索范围不同：前者是公开 API（含继承），后者是本类全部声明。`setAccessible(true)` 只是关闭访问检查，模块强封装仍可能阻止对未开放包的深度反射；`invoke` 会把目标方法抛出的异常包装成 `InvocationTargetException`，需要 `getCause()` 取出原始异常。"
+  },
+  {
+    "id": "lang/java-programming/build-modern-java#5",
+    "node": "lang/java-programming/build-modern-java",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "模块系统（JPMS）中 `exports com.a.api;` 与 `opens com.a.api;` 有什么区别？为什么第三方框架用反射访问 JDK 或库的私有成员在 Java 9+ 可能失败？应如何处理？",
+    "options": [],
+    "answer": "`exports` 把包中的 `public` 类型对外暴露，供普通编译与运行期访问；不在 `exports` 列表中的包对其他模块强封装，不可访问。`opens` 允许运行期对包内类型（包括非 `public` 类型与成员）进行深度反射（`setAccessible`）；`opens` 不自动包含 `exports`，两者解决不同问题。Java 9+ 的强封装（JDK 17 起 `--illegal-access=deny` 是默认，非法反射访问默认被拒绝）下，若目标模块没有打开该包，反射访问其私有成员会抛 `InaccessibleObjectException`/`IllegalAccessException`。处理方式：模块作者在 `module-info.java` 中 `opens` 相应包（或用 `open module`）；由应用启动方通过 `--add-opens`/`--add-exports` 显式开放；框架应优先使用公开 API，避免依赖 JDK 内部实现。",
+    "hint": "exports 面向 public API，opens 面向深度反射。",
+    "explanation": "`exports` 是“公开 API 的封装边界”，`opens` 是“允许反射深入”的入口。框架（序列化、依赖注入、ORM）需要读写私有字段，过去的非法反射在 Java 9–16 默认只是警告，Java 17 起默认拒绝（JEP 403 强化封装），所以会抛出异常。对该包的普通 public 访问需要 `exports`，私有成员反射需要 `opens`；JDK 内部包（如 `java.base/java.lang`）未开放，需要用 `--add-opens` 显式打开，且不应把打开 JDK 内部包当作常规做法。"
+  }
+]

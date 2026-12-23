@@ -1,0 +1,362 @@
+[
+  {
+    "id": "mech/theory-of-machines/mechanism-structure#1",
+    "node": "mech/theory-of-machines/mechanism-structure",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于平面运动副与机构运动简图，下列说法正确的是（ ）。",
+    "options": [
+      "A. 平面高副为面接触，约束 2 个自由度",
+      "B. 平面低副为面接触，约束 2 个自由度、保留 1 个相对自由度",
+      "C. 机构中的滚子绕自身轴线的转动应作为一个独立活动构件计入自由度",
+      "D. 虚约束对机构运动不起作用，因此计算自由度时无需任何处理"
+    ],
+    "answer": "B",
+    "hint": "区分低副与高副的接触形式、约束数目和保留自由度。",
+    "explanation": "平面低副（转动副、移动副）为面接触，引入 2 个约束，保留 1 个相对自由度；平面高副为点、线接触，引入 1 个约束，保留 2 个相对自由度，故 A 错、B 对。滚子绕自身轴线的转动不影响从动件运动，是局部自由度，计算时应把滚子与从动件视为一个构件或减去该局部自由度，C 错。虚约束是重复的约束，计算自由度时必须去除其重复部分，但在实际结构中它可提高刚度、改善受力，不能据此取消实体结构，D 错。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-structure#2",
+    "node": "mech/theory-of-machines/mechanism-structure",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "曲柄滑块机构由曲柄 1、连杆 2、滑块 3 和机架 4 组成。求活动构件数 $n$、低副数 $P_L$、高副数 $P_H$ 及自由度 $F$。若取曲柄为原动件，机构是否有确定运动？",
+    "options": [],
+    "answer": "$n=3$，$P_L=4$，$P_H=0$，$F=1$；取曲柄为原动件时有确定运动。",
+    "hint": "三个转动副加一个移动副；曲柄与机架之间也是转动副。",
+    "explanation": "活动构件为曲柄、连杆、滑块，共 $n=3$。低副为：曲柄与机架、曲柄与连杆、连杆与滑块之间的 3 个转动副，以及滑块与机架之间的 1 个移动副，共 $P_L=4$；没有高副，$P_H=0$。因此 $F=3n-2P_L-P_H=3\\times3-2\\times4=1$。原动件数为 1，等于自由度数，所以机构具有确定运动。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-structure#3",
+    "node": "mech/theory-of-machines/mechanism-structure",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "在计算含滚子和对称冗余构件的机构自由度时，为什么要先识别局部自由度和虚约束？分别应如何处理？它们是否意味着对机构实际性能没有影响？",
+    "options": [],
+    "answer": "局部自由度应把滚子与从动件视为一个构件（或减去 1 个自由度）；虚约束应去除重复约束后再计算。二者只影响自由度计算，实际结构中滚子可减小磨损、虚约束可提高刚度与承载均匀性，不能随意取消。",
+    "hint": "从“计算简化”与“实际功能”两个角度分别回答。",
+    "explanation": "局部自由度如滚子绕自身轴线的转动，它不影响从动件的输出运动，却会在公式中多算 1 个自由度，因此计算时把滚子与从动件看作一个构件，或在 $F$ 中减去 1。虚约束是因几何对称、特殊排列等形成的重复约束，对机构运动的限制没有独立贡献，计算时应去除（删去相应构件、运动副或按机构学方法计入），否则自由度会算小。二者在计算中都要处理，但并不表示实际结构无用：滚子把滑动摩擦变为滚动摩擦、减小磨损；虚约束可增强构件刚度、使载荷由多个构件分担、提高运动平稳性。因此只能说它们在自由度计算中是“冗余”的，不能说实物可以随意去掉。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-structure#4",
+    "node": "mech/theory-of-machines/mechanism-structure",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "试证明无局部自由度、无虚约束的平面机构自由度公式 $F=3n-2P_L-P_H$，并说明为什么机构要有确定运动需原动件数等于 $F$。",
+    "options": [],
+    "answer": "见解析：每个活动构件有 3 个自由度，共 $3n$；每个低副约束 2 个、每个高副约束 1 个，且约束独立，故 $F=3n-2P_L-P_H$。原动件数须等于自由度数，才能给每个独立运动以确定输入。",
+    "hint": "先数清未受约束时的总自由度，再逐个扣除独立约束。",
+    "explanation": "取机架为参考系。一个平面活动构件若不受任何约束，可沿 $x$、$y$ 移动并绕垂直轴转动，共有 3 个自由度，$n$ 个活动构件共有 $3n$ 个自由度。每个平面低副（转动副、移动副）引入 2 个独立约束；每个平面高副（点、线接触）引入 1 个独立约束。题设无局部自由度、无虚约束，故各约束均独立，自由度 $F=3n-2P_L-P_H$。确定运动的条件：机构有 $F$ 个独立运动，必须由 $F$ 个独立原动件分别给定其运动规律（相当于增加 $F$ 个独立输入约束），从动件的位置、速度才唯一确定。若原动件数少于 $F$，至少有一个独立运动未被确定，从动件运动不确定；若原动件数多于 $F$，各原动件给定的运动之间一般互相矛盾，会造成构件强迫变形或损坏。因此原动件数必须等于自由度数。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-structure#5",
+    "node": "mech/theory-of-machines/mechanism-structure",
+    "difficulty": 5,
+    "type": "short",
+    "question": "什么是高副低代？平面高副低代的条件是什么？为什么这种替代通常是瞬时的，不能把它作为整周运动的永久机构？",
+    "options": [],
+    "answer": "高副低代是用一个虚拟构件和两个低副替代一个平面高副，使自由度不变且瞬时运动等效；虚拟构件铰接于两高副元素在接触点处的曲率中心，长度等于两曲率中心间距离。因曲率中心随接触位置变化，替代只在当前接触位置瞬时成立。",
+    "hint": "从虚拟构件的铰点位置、长度及其随位置变化的角度说明。",
+    "explanation": "高副低代：用一个虚拟构件和两个低副代替一个平面高副，使替代前后机构自由度相同、瞬时运动（位置、速度、加速度）等效。方法：虚拟构件分别铰接在两高副元素接触点处的曲率中心，其长度等于两曲率中心间距离；对一对渐开线齿轮啮合，这两个曲率中心位于两基圆上（接触点处齿廓法线与基圆的切点）。条件：替代后自由度数不变，且为瞬时运动等效。局限性：高副元素（凸轮、非圆齿廓等）的曲率中心随接触位置移动，虚拟构件的铰点和长度也随之改变；因此替代得到的低副机构只在当前接触位置瞬时等效，不能代表整周或所有位置的运动，故只能用于瞬时运动与力的分析，不能当作永久机构。"
+  },
+  {
+    "id": "mech/theory-of-machines/linkage-analyze#1",
+    "node": "mech/theory-of-machines/linkage-analyze",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "铰链四杆机构的四杆长度为 $a=50$ mm、$b=60$ mm、$c=70$ mm、$d=79$ mm（$a$ 为最短杆）。若取 $a$ 为机架，该机构属于（ ）。",
+    "options": [
+      "A. 双曲柄机构",
+      "B. 曲柄摇杆机构",
+      "C. 双摇杆机构",
+      "D. 不能组成四杆机构"
+    ],
+    "answer": "A",
+    "hint": "先检验最短杆与最长杆之和是否不大于其余两杆之和，再根据最短杆所处位置判断类型。",
+    "explanation": "$a+d=50+79=129$，$b+c=60+70=130$，满足 $a+d<b+c$，存在曲柄。此时最短杆 $a=50$ 为机架，两连架杆都能整周回转，故为双曲柄机构，A 正确。若最短杆为连架杆得曲柄摇杆机构；最短杆为连杆得双摇杆机构。"
+  },
+  {
+    "id": "mech/theory-of-machines/linkage-analyze#2",
+    "node": "mech/theory-of-machines/linkage-analyze",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某曲柄摇杆机构的行程速比系数 $K=1.5$，求其极位夹角 $\\theta$。",
+    "options": [],
+    "answer": "$\\theta=36^\\circ$",
+    "hint": "由 $K=(180^\\circ+\\theta)/(180^\\circ-\\theta)$ 反解。",
+    "explanation": "急回特性由极位夹角 $\\theta$ 决定：$K=\\dfrac{180^\\circ+\\theta}{180^\\circ-\\theta}$。整理得 $\\theta=180^\\circ\\dfrac{K-1}{K+1}=180^\\circ\\times\\dfrac{1.5-1}{1.5+1}=180^\\circ\\times\\dfrac{0.5}{2.5}=36^\\circ$。$\\theta>0$ 表明存在急回，$K>1$ 越大急回越显著。"
+  },
+  {
+    "id": "mech/theory-of-machines/linkage-analyze#3",
+    "node": "mech/theory-of-machines/linkage-analyze",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "曲柄摇杆机构中，以曲柄为原动件时会不会出现死点？以摇杆为原动件时呢？死点与传动角有何关系？工程上如何对待死点？",
+    "options": [],
+      "answer": "以曲柄为原动件时不出现死点；以摇杆为原动件时，摇杆处于两极限位置，连杆与曲柄共线，传动角 $\\gamma=0$，出现死点。死点对应 $\\gamma=0$（压力角 $90^\\circ$）。工程上可主动利用死点实现自锁、夹紧或保持位置，对连续运转机构则用惯性、多组错相或辅助弹簧越过。",
+    "hint": "从“哪个构件是原动件”与“传动角何时为零”两方面分析。",
+      "explanation": "死点是驱动力通过从动件回转中心、有效力矩臂为零的位置，即传动角 $\\gamma=0$（压力角 $\\alpha=90^\\circ$）。以曲柄为原动件时，机构不出现死点：摇杆到达极限位置时瞬时速度为零，但连杆力对摇杆回转中心一般仍有矩，能使摇杆换向加速，曲柄可连续转动，不需借助惯性“冲过”死点；以摇杆为原动件时，摇杆处于两极限位置，连杆与曲柄共线，此时 $\\gamma=0$，驱动力通过曲柄回转中心，不能使曲柄转动，形成死点。工程上，夹具、折叠椅、自锁机构主动利用死点来保持夹紧或位置；连续运转的机器则用飞轮或构件惯性、多组相同机构相位错开、加辅助弹簧等措施越过死点。"
+  },
+  {
+    "id": "mech/theory-of-machines/linkage-analyze#4",
+    "node": "mech/theory-of-machines/linkage-analyze",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "曲柄滑块机构中曲柄长 $r=50$ mm，连杆长 $l=150$ mm，曲柄以 $n=1200$ r/min 匀速转动。当曲柄转角 $\\theta=60^\\circ$（从滑块导路正方向量起）时，用解析法（矢量回路）求滑块速度（精确到 $0.01$ m/s）。",
+    "options": [],
+    "answer": "$|v_C|\\approx6.39$ m/s，方向沿导路向左（若取导路向右为正则 $v_C=-6.39$ m/s）。",
+    "hint": "写出滑块位移 $x=r\\cos\\theta+\\sqrt{l^2-r^2\\sin^2\\theta}$，对时间求导后代入数值。",
+    "explanation": "$\\omega=\\dfrac{2\\pi n}{60}=\\dfrac{2\\pi\\times1200}{60}\\approx125.66$ rad/s。滑块位移 $x=r\\cos\\theta+\\sqrt{l^2-r^2\\sin^2\\theta}$，对时间求导（$\\dot\\theta=\\omega$）：$v_C=-\\omega\\left[r\\sin\\theta+\\dfrac{r^2\\sin\\theta\\cos\\theta}{\\sqrt{l^2-r^2\\sin^2\\theta}}\\right]$。代入 $r=0.05$ m、$l=0.15$ m、$\\theta=60^\\circ$：$r\\sin\\theta=0.04330$ m，$r^2\\sin\\theta\\cos\\theta/\\sqrt{l^2-r^2\\sin^2\\theta}=0.0010825/0.14361=0.007538$ m，故 $|v_C|=125.66\\times(0.04330+0.007538)=125.66\\times0.05084\\approx6.39$ m/s。因 $v_C<0$，滑块向左（朝曲柄转动中心）运动。也可用速度矢量方程 $\\mathbf v_C=\\mathbf v_B+\\mathbf v_{CB}$，其中 $v_B=r\\omega=6.28$ m/s，$\\mathbf v_{CB}\\perp BC$，$\\mathbf v_C$ 沿导路，作速度多边形得到相同结果。"
+  },
+  {
+    "id": "mech/theory-of-machines/linkage-analyze#5",
+    "node": "mech/theory-of-machines/linkage-analyze",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "铰链四杆机构 $ABCD$ 中，$AD$ 为机架。试用速度瞬心法（三心定理）证明从动件 $CD$ 与主动件 $AB$ 的角速度大小之比为 $\\omega_{CD}/\\omega_{AB}=\\overline{AP_{13}}/\\overline{DP_{13}}$，并说明 $P_{13}$ 如何确定。",
+    "options": [],
+    "answer": "见解析：$P_{13}$ 为 $AD$ 与 $BC$ 的交点；$P_{13}$ 作为构件 1、3 上的重合点速度相等，$\\omega_{AB}\\cdot\\overline{AP_{13}}=\\omega_{CD}\\cdot\\overline{DP_{13}}$，故得证。",
+    "hint": "构件 1=AB、2=BC、3=CD、4=AD；$P_{13}$ 既在 $AD$ 上，又在 $P_{12}P_{23}=BC$ 上。",
+    "explanation": "记构件 1 为 $AB$、2 为连杆 $BC$、3 为 $CD$、4 为机架 $AD$。转动副中心即瞬心：$P_{14}=A$，$P_{34}=D$，$P_{12}=B$，$P_{23}=C$。由三心定理，$P_{13}$、$P_{14}$、$P_{34}$ 共线，故 $P_{13}$ 在直线 $AD$ 上；同时 $P_{13}$、$P_{12}$、$P_{23}$ 共线，故 $P_{13}$ 也在直线 $BC$ 上。因此 $P_{13}$ 是直线 $AD$ 与 $BC$ 的交点（若两直线平行，则 $P_{13}$ 在无穷远，属于两连架杆角速度相等的特殊情形）。$P_{13}$ 是构件 1、3 的相对瞬心，把它分别视为构件 1、3 上的点，其速度相同：$\\omega_{AB}\\cdot\\overline{AP_{13}}=\\omega_{CD}\\cdot\\overline{DP_{13}}$，故 $\\omega_{CD}/\\omega_{AB}=\\overline{AP_{13}}/\\overline{DP_{13}}$。转向由 $P_{13}$ 相对 $A$、$D$ 的位置判断：若 $P_{13}$ 在 $A$、$D$ 之间，两连架杆转向相反；在 $AD$ 延长线上则转向相同。"
+  },
+  {
+    "id": "mech/theory-of-machines/cam-design#1",
+    "node": "mech/theory-of-machines/cam-design",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列从动件运动规律中，理论上既无刚性冲击也无柔性冲击的是（ ）。",
+    "options": [
+      "A. 等速运动",
+      "B. 等加速等减速运动",
+      "C. 简谐运动（余弦加速度）",
+      "D. 摆线运动（正弦加速度）"
+    ],
+    "answer": "D",
+    "hint": "比较各规律在推程起点和终点的加速度特征。",
+    "explanation": "等速运动在起点、终点速度突变，加速度理论为无穷大，产生刚性冲击；等加速等减速运动与简谐运动加速度有限，但边界处加速度有突变，产生柔性冲击；摆线运动（正弦加速度）加速度在两端为零且连续，理论上无刚性、无柔性冲击，适用于高速。故 D 正确。"
+  },
+  {
+    "id": "mech/theory-of-machines/cam-design#2",
+    "node": "mech/theory-of-machines/cam-design",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "凸轮以角速度 $\\omega=10$ rad/s 匀速转动，从动件按等速运动规律完成推程，行程 $h=20$ mm，推程角 $\\Phi=60^\\circ$。求推程速度 $v$ 和所需时间 $t$。",
+    "options": [],
+    "answer": "$v\\approx191$ mm/s（$0.191$ m/s），$t\\approx0.105$ s。",
+    "hint": "$v=\\mathrm ds/\\mathrm dt=\\omega\\,\\mathrm ds/\\mathrm d\\theta$，等速时 $\\mathrm ds/\\mathrm d\\theta=h/\\Phi$。",
+    "explanation": "推程角 $\\Phi=60^\\circ=\\pi/3$ rad。等速运动 $s=h\\theta/\\Phi$，故 $v=\\omega h/\\Phi=10\\times20/(\\pi/3)=600/\\pi\\approx191$ mm/s $=0.191$ m/s。推程时间 $t=\\Phi/\\omega=(\\pi/3)/10\\approx0.105$ s。注意等速规律在行程两端有刚性冲击，只宜用于低速轻载。"
+  },
+  {
+    "id": "mech/theory-of-machines/cam-design#3",
+    "node": "mech/theory-of-machines/cam-design",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "滚子从动件凸轮的理论轮廓与实际轮廓有何关系？为什么实际轮廓不是把理论轮廓沿径向加、减滚子半径得到的？滚子半径过大有什么后果？",
+    "options": [],
+    "answer": "理论轮廓是滚子中心的轨迹，实际轮廓是以理论轮廓上各点为圆心、滚子半径为半径的圆族的内包络，即沿理论轮廓各点的法线向内偏置 $r_r$ 的等距曲线，而不是径向偏置。若外凸段最小曲率半径 $\\rho_{\\min}<r_r$，实际轮廓会出现交叉、失真；$\\rho_{\\min}=r_r$ 时出现尖点。",
+    "hint": "包络线的偏置方向是轮廓法线方向，滚子中心与接触点的连线沿公法线。",
+    "explanation": "滚子从动件的滚子中心按预定运动规律运动，其轨迹为凸轮的理论轮廓；凸轮实际与滚子接触的轮廓，是滚子圆在理论轮廓上滚动时圆族的内包络线，即理论轮廓的等距曲线：外凸段实际轮廓曲率半径 $\\rho_a=\\rho_{\\min}-r_r$，内凹段为 $\\rho+r_r$。偏置方向是理论轮廓的法线方向，而不是过凸轮中心的径向，所以不能用径向加减 $r_r$ 求实际轮廓；只有在某些特殊位置（如尖顶或平底）才可直接由位移作出实际轮廓。当 $r_r=\\rho_{\\min}$ 时 $\\rho_a=0$，实际轮廓出现尖点，应力集中、极易磨损；当 $r_r>\\rho_{\\min}$ 时实际轮廓交叉、失真，从动件无法按预定规律运动。故必须 $r_r<\\rho_{\\min}$，工程上还要求 $\\rho_a$ 不小于许用值。"
+  },
+  {
+    "id": "mech/theory-of-machines/cam-design#4",
+    "node": "mech/theory-of-machines/cam-design",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "对心直动尖顶从动件盘形凸轮，基圆半径 $r_0=30$ mm，推程行程 $h=10$ mm，推程角 $\\Phi=90^\\circ$，从动件按简谐运动规律 $s=\\frac h2\\left(1-\\cos\\frac{\\pi\\theta}{\\Phi}\\right)$ 运动。求推程中的最大压力角及其出现位置。",
+    "options": [],
+    "answer": "最大压力角 $\\alpha_{\\max}\\approx16.1^\\circ$，出现在 $\\theta\\approx40.9^\\circ$（推程中靠近 $\\Phi/2\\approx45^\\circ$ 之前）。",
+    "hint": "对心直动尖顶从动件 $\\tan\\alpha=\\frac{|\\mathrm ds/\\mathrm d\\theta|}{r_0+s}$；令 $\\varphi=2\\theta$ 后对 $\\varphi$ 求极值。",
+    "explanation": "$\\Phi=\\pi/2$，故 $s=\\frac{10}{2}\\left[1-\\cos\\left(\\frac{\\pi\\theta}{\\pi/2}\\right)\\right]=5(1-\\cos2\\theta)$ mm，$\\mathrm ds/\\mathrm d\\theta=10\\sin2\\theta$ mm/rad。对心尖顶从动件 $\\tan\\alpha=\\dfrac{\\mathrm ds/\\mathrm d\\theta}{r_0+s}=\\dfrac{10\\sin2\\theta}{35-5\\cos2\\theta}$。令 $\\varphi=2\\theta$，记 $f(\\varphi)=\\dfrac{10\\sin\\varphi}{35-5\\cos\\varphi}$，令 $\\mathrm df/\\mathrm d\\varphi=0$ 得 $\\cos\\varphi(35-5\\cos\\varphi)-5\\sin^2\\varphi=0$，即 $35\\cos\\varphi-5=0$，$\\cos\\varphi=1/7$。于是 $\\sin\\varphi=\\sqrt{48}/7\\approx0.9897$，$\\tan\\alpha_{\\max}=\\dfrac{10\\times0.9897}{35-5/7}\\approx0.2887$，$\\alpha_{\\max}\\approx16.1^\\circ$。对应 $\\varphi\\approx81.8^\\circ$，$\\theta=\\varphi/2\\approx40.9^\\circ$。该值小于推程许用压力角（直动从动件约 $30^\\circ$–$38^\\circ$），满足要求。"
+  },
+  {
+    "id": "mech/theory-of-machines/cam-design#5",
+    "node": "mech/theory-of-machines/cam-design",
+    "difficulty": 5,
+    "type": "short",
+    "question": "某滚子从动件凸轮的理论轮廓外凸段最小曲率半径为 $\\rho_{\\min}=12$ mm。滚子半径 $r_r$ 应如何选取？若取 $r_r=12$ mm 或 $r_r=15$ mm，实际轮廓分别会怎样？",
+    "options": [],
+    "answer": "应满足 $r_r<\\rho_{\\min}$，并使实际轮廓最小曲率半径 $\\rho_a=\\rho_{\\min}-r_r$ 不小于许用值（常取 3–5 mm 或按接触强度确定），即 $r_r$ 应明显小于 12 mm。$r_r=12$ mm 时 $\\rho_a=0$，实际轮廓出现尖点；$r_r=15$ mm 时 $\\rho_a<0$，实际轮廓交叉、失真，从动件不能实现预定运动。",
+    "hint": "外凸段实际轮廓曲率半径 $\\rho_a=\\rho_{\\min}-r_r$，结合 $\\rho_a>0$ 与许用最小曲率半径回答。",
+    "explanation": "对理论轮廓外凸段，实际轮廓是理论轮廓向内等距偏置 $r_r$ 的曲线，其最小曲率半径 $\\rho_a=\\rho_{\\min}-r_r$。为避免失真必须 $r_r<\\rho_{\\min}$；工程上还要求 $\\rho_a$ 不小于许用值（常取 $3$–$5$ mm 或按接触强度确定），否则曲率过大处接触应力高、易磨损，因此应取 $r_r\\le\\rho_{\\min}-(3\\sim5)$ mm，即明显小于 12 mm。若 $r_r=12$ mm，$\\rho_a=0$，实际轮廓出现尖点，属于临界失真；若 $r_r=15$ mm，$r_r>\\rho_{\\min}$，实际轮廓等距曲线自交、产生交叉（失真），滚子无法按原运动规律推动从动件。当然 $r_r$ 也不宜过小，否则接触应力增大、易磨损。"
+  },
+  {
+    "id": "mech/theory-of-machines/gear-transmission#1",
+    "node": "mech/theory-of-machines/gear-transmission",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "渐开线齿廓能保证瞬时传动比恒定的根本原因是（ ）。",
+    "options": [
+      "A. 齿廓是圆弧，接触点法线始终通过节点",
+      "B. 两基圆的内公切线是固定的啮合线，它与连心线的交点（节点）固定",
+      "C. 两齿轮的齿数之比恒定",
+      "D. 两齿轮的模数相等"
+    ],
+    "answer": "B",
+    "hint": "从渐开线的法线性质与啮合基本定律分析。",
+    "explanation": "渐开线上任一点的法线必切于基圆，两渐开线齿廓接触点的公法线始终是两基圆的内公切线；该线位置固定，它与连心线的交点（节点）也固定。由齿廓啮合基本定律 $i=\\overline{O_2C}/\\overline{O_1C}$，故瞬时传动比恒定，且 $i=r_{b2}/r_{b1}=z_2/z_1$。A 错在渐开线不是圆弧，且其法线切于基圆；C 是传动比恒定的结果而非根本原因；D 是正确啮合条件，不直接解释定传动比。"
+  },
+  {
+    "id": "mech/theory-of-machines/gear-transmission#2",
+    "node": "mech/theory-of-machines/gear-transmission",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一对标准直齿圆柱齿轮，模数 $m=4$ mm，齿数 $z_1=20$、$z_2=40$，压力角 $\\alpha=20^\\circ$，$h_a^*=1$，$c^*=0.25$。求小齿轮的分度圆直径 $d_1$、齿顶圆直径 $d_{a1}$、齿根圆直径 $d_{f1}$、标准中心距 $a$ 和传动比 $i$。",
+    "options": [],
+    "answer": "$d_1=80$ mm，$d_{a1}=88$ mm，$d_{f1}=70$ mm，$a=120$ mm，$i=2$。",
+    "hint": "用 $d=mz$、$d_a=m(z+2)$、$d_f=m(z-2.5)$、$a=m(z_1+z_2)/2$、$i=z_2/z_1$。",
+    "explanation": "$d_1=mz_1=4\\times20=80$ mm；$d_{a1}=m(z_1+2h_a^*)=4\\times(20+2)=88$ mm；$d_{f1}=m(z_1-2h_a^*-2c^*)=4\\times(20-2-0.5)=4\\times17.5=70$ mm。标准中心距 $a=\\dfrac{m(z_1+z_2)}{2}=\\dfrac{4\\times(20+40)}{2}=120$ mm。传动比 $i=\\dfrac{\\omega_1}{\\omega_2}=\\dfrac{z_2}{z_1}=\\dfrac{40}{20}=2$。"
+  },
+  {
+    "id": "mech/theory-of-machines/gear-transmission#3",
+    "node": "mech/theory-of-machines/gear-transmission",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一对标准直齿圆柱齿轮，$m=4$ mm，$z_1=z_2=20$，$\\alpha=20^\\circ$，$h_a^*=1$。求端面重合度 $\\varepsilon$（保留两位小数），并说明其物理意义。",
+    "options": [],
+    "answer": "$\\varepsilon\\approx1.56$。它表示同时参与啮合的平均齿对数；$\\varepsilon>1$ 才能连续传动，本例约有 56% 的时间为两对齿同时啮合。",
+    "hint": "$d=mz$，$d_b=d\\cos\\alpha$，$d_a=m(z+2)$，$\\cos\\alpha_a=d_b/d_a$，再代入重合度公式。",
+    "explanation": "$d=4\\times20=80$ mm，$d_b=d\\cos20^\\circ=75.18$ mm，$d_a=88$ mm。$\\cos\\alpha_a=d_b/d_a=75.18/88=0.8543$，$\\alpha_a\\approx31.3^\\circ$，$\\tan\\alpha_a\\approx0.6085$，$\\tan\\alpha=\\tan20^\\circ\\approx0.3640$。对称的两轮：$\\varepsilon=\\dfrac{1}{2\\pi}[z_1(\\tan\\alpha_{a1}-\\tan\\alpha)+z_2(\\tan\\alpha_{a2}-\\tan\\alpha)]=\\dfrac{1}{2\\pi}\\times2\\times20\\times(0.6085-0.3640)=\\dfrac{40\\times0.2445}{6.2832}\\approx1.56$。物理意义：重合度是实际啮合线段长度与基圆齿距之比，也表示同时啮合的平均齿对数。$\\varepsilon\\ge1$ 是连续传动的条件；本例 $1.56$ 说明重迭度较好，承载较均匀，传动较平稳。"
+  },
+  {
+    "id": "mech/theory-of-machines/gear-transmission#4",
+    "node": "mech/theory-of-machines/gear-transmission",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某行星轮系由太阳轮 1、行星轮 2 和内齿圈 3 组成，$z_1=20$、$z_2=30$、$z_3=80$。内齿圈 3 固定，太阳轮 1 为主动件，行星架 $H$ 输出。求传动比 $i_{1H}$，并判断输出转向与输入是否相同。",
+    "options": [],
+    "answer": "$i_{1H}=5$，输出轴与输入轴转向相同。",
+    "hint": "用转化机构法：$i_{13}^{H}=\\dfrac{\\omega_1-\\omega_H}{\\omega_3-\\omega_H}=-\\dfrac{z_3}{z_1}$，再令 $\\omega_3=0$。",
+    "explanation": "给整个轮系附加 $-\\omega_H$，得转化机构（定轴轮系）。该轮系中 1、2 外啮合（反向），2、3 内啮合（同向），故 $i_{13}^{H}=\\dfrac{\\omega_1-\\omega_H}{\\omega_3-\\omega_H}=-\\dfrac{z_2}{z_1}\\cdot\\dfrac{z_3}{z_2}=-\\dfrac{z_3}{z_1}=-\\dfrac{80}{20}=-4$。内齿圈固定，$\\omega_3=0$，于是 $\\dfrac{\\omega_1-\\omega_H}{-\\omega_H}=-4$，即 $\\dfrac{\\omega_1}{\\omega_H}-1=4$，$i_{1H}=\\dfrac{\\omega_1}{\\omega_H}=1+\\dfrac{z_3}{z_1}=5$。结果为正，说明太阳轮与行星架转向相同。校核同心条件：$z_3=z_1+2z_2=20+60=80$，满足。"
+  },
+  {
+    "id": "mech/theory-of-machines/gear-transmission#5",
+    "node": "mech/theory-of-machines/gear-transmission",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "试证明：一对渐开线直齿圆柱齿轮的安装中心距 $a'$ 略大于标准中心距 $a$ 时，传动比 $i$ 保持不变；并说明此时节圆半径与啮合角如何变化。",
+    "options": [],
+    "answer": "见解析：$i=\\omega_1/\\omega_2=r_{b2}/r_{b1}=z_2/z_1$，基圆半径只由齿轮本身决定，与中心距无关，故 $i$ 不变；$a'>a$ 时 $\\cos\\alpha'=a\\cos\\alpha/a'<\\cos\\alpha$，啮合角 $\\alpha'>\\alpha$，节圆半径 $r'=r_b/\\cos\\alpha'$ 均增大。",
+    "hint": "利用渐开线啮合线为两基圆内公切线、$r_b=r\\cos\\alpha$、$r'=r_b/\\cos\\alpha'$。",
+    "explanation": "渐开线齿廓啮合时，接触点公法线恒为两基圆的内公切线，节点 $C$ 为啮合线与连心线交点，故 $i=\\omega_1/\\omega_2=\\overline{O_2C}/\\overline{O_1C}=r_{b2}/r_{b1}$。基圆半径 $r_b=r\\cos\\alpha=\\frac12mz\\cos\\alpha$ 只取决于齿轮的模数、齿数、压力角（齿轮固有参数），与安装中心距无关，因此 $i$ 不变（渐开线齿轮的中心距可分性）。设安装后啮合角为 $\\alpha'$，节圆半径 $r_1'=r_{b1}/\\cos\\alpha'$、$r_2'=r_{b2}/\\cos\\alpha'$，则 $a'=r_1'+r_2'=\\dfrac{r_{b1}+r_{b2}}{\\cos\\alpha'}=\\dfrac{a\\cos\\alpha}{\\cos\\alpha'}$。当 $a'>a$ 时，$\\cos\\alpha'=\\dfrac{a\\cos\\alpha}{a'}<\\cos\\alpha$，故 $\\alpha'>\\alpha$（啮合角增大），$r_1'$、$r_2'$ 均大于各自的标准分度圆半径。传动比仍等于基圆半径之反比，保持不变。"
+  },
+  {
+    "id": "mech/theory-of-machines/friction-mechanisms#1",
+    "node": "mech/theory-of-machines/friction-mechanisms",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "棘轮机构中，止回棘爪（止动爪）的作用是（ ）。",
+    "options": [
+      "A. 驱动棘轮作间歇转动",
+      "B. 防止棘轮反转",
+      "C. 调节棘轮的转角大小",
+      "D. 使工作棘爪自动落入齿槽"
+    ],
+    "answer": "B",
+    "hint": "区分工作棘爪与止回棘爪的分工。",
+    "explanation": "棘轮机构中，工作棘爪由摇杆带动推动棘轮单向间歇转动；止回棘爪（止动爪）在摇杆回摆时嵌入齿槽，防止棘轮反转，故 B 正确。转角可通过改变摇杆摆角、棘爪行程或加遮板调节，C 不是止回棘爪的作用；使棘爪落入齿槽靠弹簧或重力，D 也不是止回棘爪的主要作用。"
+  },
+  {
+    "id": "mech/theory-of-machines/friction-mechanisms#2",
+    "node": "mech/theory-of-machines/friction-mechanisms",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "单销槽轮机构的槽数 $z=6$，主动拨盘转速 $n=60$ r/min。求运动系数 $\\tau$、槽轮每次转位的转角、一个周期内槽轮的运动时间与停歇时间。",
+    "options": [],
+    "answer": "$\\tau=1/3$，每次转角 $60^\\circ$，运动时间 $1/3$ s，停歇时间 $2/3$ s。",
+    "hint": "$\\tau=(z-2)/(2z)$，每次转角 $2\\pi/z$，周期 $T=60/n$。",
+    "explanation": "单销时运动系数 $\\tau=\\dfrac{z-2}{2z}=\\dfrac{6-2}{2\\times6}=\\dfrac13$。每次转位转角 $\\dfrac{2\\pi}{z}=\\dfrac{2\\pi}{6}=\\dfrac{\\pi}{3}=60^\\circ$。拨盘周期 $T=\\dfrac{60}{n}=\\dfrac{60}{60}=1$ s，故槽轮运动时间 $t_d=\\tau T=1/3$ s，停歇时间 $T-t_d=2/3$ s。"
+  },
+  {
+    "id": "mech/theory-of-machines/friction-mechanisms#3",
+    "node": "mech/theory-of-machines/friction-mechanisms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "V 带传动中，初拉力 $F_0=500$ N，当量摩擦系数 $f=0.5$，小带轮包角 $\\alpha=150^\\circ=2.618$ rad，带速 $v=10$ m/s。忽略离心力，求最大有效圆周力 $F_{ec}$ 与可传递的最大功率 $P$。",
+    "options": [],
+    "answer": "$F_{ec}\\approx575$ N，$P\\approx5.75$ kW。",
+    "hint": "$F_{ec}=2F_0\\dfrac{e^{f\\alpha}-1}{e^{f\\alpha}+1}$，$P=F_{ec}v/1000$（kW）。",
+    "explanation": "$f\\alpha=0.5\\times2.618=1.309$，$e^{f\\alpha}=e^{1.309}\\approx3.70$。代入最大有效圆周力公式：$F_{ec}=2F_0\\dfrac{e^{f\\alpha}-1}{e^{f\\alpha}+1}=2\\times500\\times\\dfrac{3.70-1}{3.70+1}=1000\\times\\dfrac{2.70}{4.70}\\approx574.5$ N（取 $e^{f\\alpha}=3.703$ 时约为 $575$ N）。功率 $P=\\dfrac{F_{ec}v}{1000}=\\dfrac{574.5\\times10}{1000}\\approx5.75$ kW。此即该带传动在给定初拉力和包角下不打滑所能传递的极限功率；实际设计还应留有储备并校核带的疲劳寿命。"
+  },
+  {
+    "id": "mech/theory-of-machines/friction-mechanisms#4",
+    "node": "mech/theory-of-machines/friction-mechanisms",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "带传动主动轮直径 $d_1=100$ mm、转速 $n_1=1450$ r/min，从动轮直径 $d_2=200$ mm，滑动率 $\\varepsilon=1.5\\%$。求从动轮实际转速 $n_2$ 和实际传动比 $i$；若过载后发生打滑，$n_2$ 将如何变化？",
+    "options": [],
+    "answer": "$n_2\\approx714$ r/min，$i\\approx2.03$；若发生打滑，$n_2$ 将急剧下降，带传动失效。",
+    "hint": "$i=d_2/[d_1(1-\\varepsilon)]$，$n_2=n_1/i$；弹性滑动不可避免，打滑则是由过载引起的失效。",
+    "explanation": "实际传动比 $i=\\dfrac{n_1}{n_2}=\\dfrac{d_2}{d_1(1-\\varepsilon)}=\\dfrac{200}{100\\times(1-0.015)}=\\dfrac{200}{98.5}\\approx2.03$（若不计滑动率则 $i=2$）。$n_2=\\dfrac{n_1}{i}=\\dfrac{1450}{2.03}\\approx714$ r/min（也可由 $n_2=n_1d_1(1-\\varepsilon)/d_2=1450\\times100\\times0.985/200\\approx714$ r/min 求得）。由于弹性滑动与拉力差、带的弹性变形有关，$n_2$ 略低于理论值 $725$ r/min，这是正常现象。若过载使带与轮之间发生全面相对滑动即打滑，摩擦传力被破坏，从动轮转速将急剧下降直至带传动失效，应通过增大初拉力、包角或减小载荷避免。"
+  },
+  {
+    "id": "mech/theory-of-machines/friction-mechanisms#5",
+    "node": "mech/theory-of-machines/friction-mechanisms",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "试证明链传动的平均传动比为 $i=n_1/n_2=z_2/z_1$，并说明为什么其瞬时传动比会周期性波动。",
+    "options": [],
+    "answer": "见解析：链轮每转一周绕过 $z$ 个链节、链移动 $zp$，单位时间主动、从动链轮绕过的链节数相等，得 $n_1z_1=n_2z_2$，故平均传动比 $i=z_2/z_1$。链条与链轮为多边形啮合，链条纵向速度随啮合位置按 $\\cos\\varphi$ 变化，故瞬时传动比周期波动（多边形效应）。",
+    "hint": "从“转一周绕过的链节数”与“多边形啮合时链条速度的纵向分量”两方面证明。",
+    "explanation": "平均传动比证明：链节距为 $p$，主动链轮齿数为 $z_1$、转速 $n_1$，从动链轮为 $z_2$、$n_2$。链轮每转一周，链条绕过 $z$ 个链节，链条移动长度为 $zp$；单位时间内主动轮带动链条移动的长度为 $z_1pn_1/60$，从动轮处链条移动的长度为 $z_2pn_2/60$，因链条不可伸长（长度不变），二者相等：$z_1pn_1=z_2pn_2$，即 $n_1/n_2=z_2/z_1$，平均传动比准确。瞬时传动比波动的原因：链条并非光滑圆带，而是由链节组成的多边形绕在链轮上，链轮的节圆面是正多边形；链条的瞬时纵向速度等于链轮节圆上销轴速度的切向分量，即 $v=r\\omega\\cos\\varphi$，其中 $\\varphi$ 为链节中心线与节圆切线之间的夹角，随链轮转角在 $-\\pi/z\\sim\\pi/z$ 之间周期变化（$z$ 为链轮齿数）。因此即使主动轮匀速转动，链条瞬时速度和从动轮瞬时角速度也会周期性波动，称为多边形效应；齿数越少、节距越大，波动越显著，所以链轮齿数不宜过少。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-balancing#1",
+    "node": "mech/theory-of-machines/mechanism-balancing",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一平面运动构件的质心加速度为 $\\mathbf a_S$、角加速度为 $\\alpha$，其对质心的转动惯量为 $J_S$，则惯性力与惯性力偶矩为（ ）。",
+    "options": [
+      "A. $\\mathbf F_I=m\\mathbf a_S$，$M_I=J_S\\alpha$，均与加速度同向",
+      "B. $\\mathbf F_I=-m\\mathbf a_S$，$M_I=-J_S\\alpha$，均与加速度、角加速度反向",
+      "C. $\\mathbf F_I=-m\\mathbf a_S$，$M_I=J_S\\alpha$",
+      "D. $\\mathbf F_I=m\\mathbf a_S$，$M_I=-J_S\\alpha$"
+    ],
+    "answer": "B",
+    "hint": "惯性力是达朗贝尔假想力，方向与加速度相反。",
+    "explanation": "构件作平面运动时，惯性力系简化为通过质心的惯性力 $\\mathbf F_I=-m\\mathbf a_S$ 与惯性力偶矩 $M_I=-J_S\\alpha$。负号表示惯性力与质心加速度反向、惯性力偶矩与角加速度反向（均为达朗贝尔假想力/力矩）。故 B 正确；A、C、D 中至少有一项方向或符号错误。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-balancing#2",
+    "node": "mech/theory-of-machines/mechanism-balancing",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某盘形转子上有两个偏心质量：$m_1=2$ kg、$r_1=100$ mm、角位置 $0^\\circ$；$m_2=1.5$ kg、$r_2=200$ mm、角位置 $180^\\circ$。现要在半径 $r_b=100$ mm 处加一平衡质量 $m_b$，求 $m_b$ 及其方位。",
+    "options": [],
+    "answer": "$m_b=1$ kg，角位置 $0^\\circ$（与 $m_1$ 同侧）。",
+    "hint": "以质径积 $m_ir_i$ 为矢量，合成后取反即为所需平衡质径积。",
+    "explanation": "两偏心质量的质径积：$m_1r_1=2\\times100=200$ kg·mm，沿 $0^\\circ$；$m_2r_2=1.5\\times200=300$ kg·mm，沿 $180^\\circ$。矢量和为 $200-300=-100$ kg·mm（沿 $0^\\circ$ 方向），即不平衡质径积为 $100$ kg·mm、指向 $180^\\circ$。为平衡，应在 $0^\\circ$ 方向（与 $m_1$ 同侧）加 $m_br_b=100$ kg·mm 的平衡质量，故 $m_b=100/100=1$ kg，角位置 $0^\\circ$。此时 $\\sum m_ir_i=200\\angle0^\\circ+300\\angle180^\\circ+100\\angle0^\\circ=0$，满足静平衡条件。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-balancing#3",
+    "node": "mech/theory-of-machines/mechanism-balancing",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "螺旋千斤顶的螺纹导程角 $\\lambda=3^\\circ$，当量摩擦角 $\\varphi_v=4^\\circ$。求正行程效率；判断反行程是否自锁；并求反行程效率。",
+    "options": [],
+    "answer": "正行程效率 $\\eta\\approx42.7\\%$；因 $\\lambda<\\varphi_v$，反行程自锁，反行程效率 $\\eta'\\approx-33.3\\%<0$。",
+    "hint": "正行程 $\\eta=\\tan\\lambda/\\tan(\\lambda+\\varphi_v)$，反行程 $\\eta'=\\tan(\\lambda-\\varphi_v)/\\tan\\lambda$；自锁条件 $\\lambda\\le\\varphi_v$。",
+    "explanation": "正行程（举升重物）效率 $\\eta=\\dfrac{\\tan\\lambda}{\\tan(\\lambda+\\varphi_v)}=\\dfrac{\\tan3^\\circ}{\\tan7^\\circ}=\\dfrac{0.05241}{0.12278}\\approx0.427=42.7\\%$。反行程（重物驱动螺杆下降）效率 $\\eta'=\\dfrac{\\tan(\\lambda-\\varphi_v)}{\\tan\\lambda}=\\dfrac{\\tan(-1^\\circ)}{\\tan3^\\circ}=\\dfrac{-0.017455}{0.05241}\\approx-0.333=-33.3\\%$。由于 $\\lambda=3^\\circ<\\varphi_v=4^\\circ$，反行程效率为负，说明重物不能自行驱动螺杆反转，即反行程自锁，这正是千斤顶能保持重物位置的原理。负效率并非计算错误，而是表示该方向需要输入功才能运动。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-balancing#4",
+    "node": "mech/theory-of-machines/mechanism-balancing",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某机器稳定运转一个周期内的最大盈亏功 $\\Delta W_{\\max}=2000$ J，平均转速 $n=600$ r/min，要求速度不均匀系数 $\\delta=0.02$。忽略其他构件动能的变化，求所需飞轮的转动惯量 $J_F$。若实际 $\\delta$ 要求更小，$J_F$ 如何变化？",
+    "options": [],
+    "answer": "$J_F\\approx25.3$ kg·m²；要求 $\\delta$ 更小时，所需 $J_F$ 更大。",
+    "hint": "$J_F=\\dfrac{900\\Delta W_{\\max}}{\\pi^2n^2\\delta}$，或 $J_F=\\dfrac{\\Delta W_{\\max}}{\\omega_m^2\\delta}$。",
+    "explanation": "平均角速度 $\\omega_m=\\dfrac{2\\pi n}{60}=\\dfrac{2\\pi\\times600}{60}=20\\pi\\approx62.83$ rad/s。由 $\\Delta W_{\\max}=J_F\\omega_m^2\\delta$ 得 $J_F=\\dfrac{\\Delta W_{\\max}}{\\omega_m^2\\delta}=\\dfrac{2000}{(62.83)^2\\times0.02}=\\dfrac{2000}{3947.8\\times0.02}=\\dfrac{2000}{78.96}\\approx25.3$ kg·m²。也可用 $J_F=\\dfrac{900\\Delta W_{\\max}}{\\pi^2n^2\\delta}=\\dfrac{900\\times2000}{\\pi^2\\times600^2\\times0.02}\\approx25.3$ kg·m²。由公式 $J_F\\propto1/\\delta$，若要求速度不均匀系数更小（运转更平稳），所需飞轮转动惯量更大，但受飞轮尺寸、质量和圆周速度（离心强度）限制，设计时需权衡。"
+  },
+  {
+    "id": "mech/theory-of-machines/mechanism-balancing#5",
+    "node": "mech/theory-of-machines/mechanism-balancing",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "试证明刚性转子动平衡的条件为 $\\sum m_ir_i=0$ 且 $\\sum m_ir_il_i=0$（各偏心质量均位于同一轴向平面内、以同一角速度转动），并说明为什么一般需要两个校正平面。",
+    "options": [],
+    "answer": "见解析：离心力 $F_i=m_ir_i\\omega^2$，主矢为零得 $\\sum m_ir_i=0$，对参考面取矩为零得 $\\sum m_ir_il_i=0$。一个校正平面只能同时提供一个力与一个与之相关的力偶，一般不能独立满足两个条件；两个不同轴向平面的校正质量可独立调整合力与合力偶，故至少需要两个校正平面。",
+    "hint": "先写出各偏心质量的离心惯性力，再令惯性力系的主矢、对某参考面的主矩分别为零。",
+    "explanation": "设各偏心质量 $m_i$ 位于同一轴向平面内，回转半径 $r_i$（带方向），轴向坐标为 $l_i$（相对某参考平面），转子以 $\\omega$ 匀速转动。各质量产生的离心惯性力大小为 $F_i=m_ir_i\\omega^2$，方向沿各自半径方向。动平衡要求惯性力系的合力为零、对任一参考面的合力偶矩为零。合力为零：$\\sum\\mathbf F_i=\\omega^2\\sum m_i\\mathbf r_i=0$，即 $\\sum m_ir_i=0$（矢量式）。对垂直于轴线的参考面取矩：各力臂为 $l_i$，故合力偶矩 $\\sum F_il_i=\\omega^2\\sum m_ir_il_i=0$，即 $\\sum m_ir_il_i=0$。这两个条件一般不能由一个校正平面上的一个平衡质量同时满足：一个质量只能同时改变合力及由所在平面位置决定的力偶，当平面位置固定时，它对主矢和主矩的贡献并不独立；而两个位于不同轴向位置的校正平面上的平衡质量，其半径与方位可分别调整，从而独立地使主矢、主矩均为零，所以一般需要两个校正平面。静平衡只有 $\\sum m_ir_i=0$ 一个矢量条件，一个校正平面即可。"
+  }
+]

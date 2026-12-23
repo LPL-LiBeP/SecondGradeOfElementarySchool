@@ -2,7 +2,7 @@
 import { SUBJECTS, COURSES, COURSE_PREREQUISITES } from '../../scripts/catalog.mjs';
 import { getKnowledge } from './knowledge.mjs';
 
-const SUBJECT_ORDER = ['math', 'physics', 'chemistry', 'cs'];
+const SUBJECT_ORDER = ['math', 'physics', 'chemistry', 'cs', 'ee', 'mech', 'lang', 'med'];
 
 /**
  * 构建课程依赖数据，供页面服务端渲染与交互式图谱使用。

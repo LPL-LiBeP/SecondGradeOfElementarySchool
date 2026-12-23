@@ -1,0 +1,304 @@
+[
+  {
+    "id": "ee/power-electronics/power-semiconductor-devices#1",
+    "node": "ee/power-electronics/power-semiconductor-devices",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于晶闸管（SCR）的导通与关断，下列说法正确的是（　）",
+    "options": ["A. 门极既能控制晶闸管导通，也能控制其关断", "B. 只要门极施加触发脉冲，晶闸管就一定导通，并可在阳极电流过零前由门极关断", "C. 晶闸管是半控型器件：门极只能触发其导通，导通后不能由门极直接关断", "D. 晶闸管是全控型器件，可用门极信号自由开通与关断"],
+    "answer": "C",
+    "explanation": "晶闸管是半控型器件：门极只能触发其由阻断转为导通，导通后门极失去控制作用，要关断须使阳极电流降到维持电流以下（如电流自然过零或强迫换流）。A、D 错在把门极当成全控手段；B 错在门极有触发脉冲只是导通条件之一，还要求阳极承受正向电压且电流足够，而且关断不能靠门极直接完成。"
+  },
+  {
+    "id": "ee/power-electronics/power-semiconductor-devices#2",
+    "node": "ee/power-electronics/power-semiconductor-devices",
+    "difficulty": 2,
+    "type": "short",
+    "question": "什么是功率二极管的反向恢复？它对高频开关电路有哪些不利影响？可采取哪些器件措施来减小它？",
+    "options": [],
+    "answer": "二极管由正向导通突然施加反向电压时，结区存储电荷被抽走，反向电流先增大到峰值再衰减到零，经过反向恢复时间才恢复阻断，这就是反向恢复，其电流—时间面积称为反向恢复电荷。危害是增加反向恢复损耗和开关管开通电流尖峰，引起电压尖峰、振荡与电磁干扰，限制工作频率。可选用快恢复二极管、肖特基二极管（低压）或碳化硅二极管（高压）并减小回路寄生电感。",
+    "explanation": "正向导通时二极管结区积累了大量非平衡少子；突然反偏时这些电荷不能立即消失，必须被反向电场抽走，于是出现反向恢复电流。反向恢复电流叠加在互补开通管上会使开通电流出现尖峰、损耗增大，与回路电感作用还会产生电压尖峰和振荡。因此高频电路要求二极管反向恢复时间短、恢复电荷小：普通硅整流管频率低，快恢复管改进了关断特性，肖特基管属于多数载流子器件、基本没有少子存储效应（但耐压较低），碳化硅肖特基管则适合高压高频。实际布线时应减小功率回路寄生电感，必要时加吸收电路。"
+  },
+  {
+    "id": "ee/power-electronics/power-semiconductor-devices#3",
+    "node": "ee/power-electronics/power-semiconductor-devices",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某 MOSFET 工作频率 $f_s=50\\text{ kHz}$，每个周期开通损耗能量 $E_{on}=0.5\\text{ mJ}$、关断损耗能量 $E_{off}=0.3\\text{ mJ}$，忽略其他损耗。求其开关损耗功率。",
+    "options": [],
+    "answer": "40 W",
+    "hint": "开关损耗功率等于开关频率乘以每周期开通与关断能量之和。",
+    "explanation": "开关损耗只统计每次开通、关断时电压与电流交叠的能量：$P_{sw}=f_s(E_{on}+E_{off})=50\\times10^3\\times(0.5+0.3)\\times10^{-3}\\text{ W}=40\\text{ W}$。注意 $1\\text{ mJ}=10^{-3}\\text{ J}$，不要漏掉单位换算；上面把 $0.5+0.3=0.8$ 再乘 $10^{-3}\\text{ J}$。"
+  },
+  {
+    "id": "ee/power-electronics/power-semiconductor-devices#4",
+    "node": "ee/power-electronics/power-semiconductor-devices",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于功率 MOSFET 与 IGBT 的比较，下列说法正确的是（　）",
+    "options": ["A. MOSFET 是双极型器件，IGBT 是单极型器件", "B. 与同电压等级的 MOSFET 相比，IGBT 的通态压降往往更低，但开关速度较慢，关断时存在拖尾电流", "C. MOSFET 的栅极不消耗稳态驱动功率，因此栅极可以任意悬空", "D. IGBT 是电压驱动器件，所以不需要反并联二极管"],
+    "answer": "B",
+    "explanation": "MOSFET 靠多数载流子导电，是单极型器件，开关速度快，但高压下导通电阻大、通态损耗高；IGBT 是 MOSFET 输入、双极型输出的复合器件，双极型导电使通态压降低、电流密度高，但少子注入造成关断拖尾电流，开关速度较慢，更适合高压大电流、中低频场合。A 把两者说反；C 错在栅极悬空时易被感应电压误导通，必须可靠驱动并加栅源下拉；D 错在 IGBT 同样需要反并联二极管为感性电流续流。"
+  },
+  {
+    "id": "ee/power-electronics/power-semiconductor-devices#5",
+    "node": "ee/power-electronics/power-semiconductor-devices",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "在高频、大电流的电力电子电路中，为什么开关器件两端常要并联缓冲电路（如 RCD 缓冲）？缓冲电路与续流二极管的作用有何不同？使用缓冲电路有什么代价？",
+    "options": [],
+    "answer": "关断时线路寄生电感会感应出电压尖峰，缓冲电路为电流提供旁路、吸收感性储能、限制 du/dt 和过电压，降低关断损耗与 EMI；续流二极管则为负载电感电流提供持续流通的稳态通路，避免负载电流中断造成过电压。二者作用不同、常配合使用；缓冲电路把一部分能量消耗在电阻上，增加损耗、成本和元件应力。",
+    "explanation": "开关管关断时电流被迅速切断，回路中的寄生电感 $L_\\sigma$ 产生 $L_\\sigma\\,\\mathrm di/\\mathrm dt$ 的电压尖峰，叠加直流电压可能超过器件耐压；RCD 等缓冲电路在关断瞬间经二极管把电感储能引到缓冲电容，限制电压上升率，并通过电阻消耗或转移能量。续流二极管则针对负载电感：开关管关断后为负载电流提供回路，使电流连续、不产生过电压，并承担续流期间的电流。前者提供瞬态保护与波形整形，后者提供常态电流通路。缓冲电路虽然降低了关断损耗和应力，但电阻上仍有功耗，电容、二极管也因放电产生附加损耗，因此在高频场合需折中设计，而不是越大越好。"
+  },
+  {
+    "id": "ee/power-electronics/rectifier-circuits#1",
+    "node": "ee/power-electronics/rectifier-circuits",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "单相桥式全控整流电路带电阻负载，变压器二次侧电压有效值 $U_2=220\\text{ V}$，触发角 $\\alpha=90^\\circ$，则输出平均电压 $U_d$ 为（　）",
+    "options": ["A. 198 V", "B. 99 V", "C. 148.5 V", "D. 0 V"],
+    "answer": "B",
+    "explanation": "单相桥式全控整流带电阻负载时 $U_d=0.9U_2\\dfrac{1+\\cos\\alpha}{2}$。代入 $\\alpha=90^\\circ$、$\\cos\\alpha=0$：$U_d=0.9\\times220\\times\\dfrac{1}{2}=99\\text{ V}$。A 是 $\\alpha=0$ 时 $0.9U_2$ 的结果；C 是 $\\alpha=60^\\circ$ 时的值；D 对应 $\\alpha=180^\\circ$，都不符合题意。"
+  },
+  {
+    "id": "ee/power-electronics/rectifier-circuits#2",
+    "node": "ee/power-electronics/rectifier-circuits",
+    "difficulty": 2,
+    "type": "short",
+    "question": "单相桥式全控整流电路带大电感负载时，为什么通常要在负载两端并联续流二极管？若不接，输出电压平均值会有什么变化？",
+    "options": [],
+    "answer": "大电感使负载电流近似恒定。触发角较大时电源电压过零变负，若无续流二极管，输出端会跟随电源电压变负，输出平均电压下降并向电源回送能量；并联续流二极管后，电源电压过零时负载电流转入续流回路，输出电压被钳在零，不出现负值，平均电压为 $U_d=0.9U_2\\dfrac{1+\\cos\\alpha}{2}$。",
+    "explanation": "大电感负载电流不能突变，晶闸管在交流电压过零后仍能导通。没有续流二极管时，在 $\\omega t=\\pi$ 之后电源电压反向，晶闸管在一段时间内继续导通，输出电压出现负的部分，所以 $U_d=0.9U_2\\cos\\alpha$，随 $\\alpha$ 增大会明显下降，$\\alpha>90^\\circ$ 时甚至为负（进入逆变）。接入续流二极管后，电源电压过零时电感电流经续流二极管自然续流，输出电压为零，晶闸管关断，直到下半周再触发，于是输出电压波形与电阻负载时一样，平均值变为 $0.9U_2(1+\\cos\\alpha)/2$。例如 $U_2=220\\text{ V}$、$\\alpha=60^\\circ$ 时，无续流管约为 $99\\text{ V}$，有续流管约为 $148.5\\text{ V}$。"
+  },
+  {
+    "id": "ee/power-electronics/rectifier-circuits#3",
+    "node": "ee/power-electronics/rectifier-circuits",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "三相桥式全控整流电路带大电感负载，变压器二次侧相电压有效值 $U_2=220\\text{ V}$，输出电流 $I_d=50\\text{ A}$，触发角 $\\alpha=0$，每相换相电抗 $X_s=0.5\\ \\Omega$。求理想空载平均电压 $U_{d0}$ 及考虑换相重叠后的输出平均电压 $U_d$。",
+    "options": [],
+    "answer": "$U_{d0}=514.8\\text{ V}$，$U_d\\approx490.9\\text{ V}$",
+    "hint": "三相桥式电路 $U_{d0}=2.34U_2$，换相压降 $\\Delta U_d=\\dfrac{3X_sI_d}{\\pi}$。",
+    "explanation": "电流连续时三相桥式全控整流的理想平均电压为 $U_{d0}=2.34U_2=2.34\\times220=514.8\\text{ V}$。交流侧漏抗使换相不能瞬时完成，两相同时导通期间电压为两相电压的平均值，造成换相压降：$\\Delta U_d=\\dfrac{3X_sI_d}{\\pi}=\\dfrac{3\\times0.5\\times50}{\\pi}\\approx23.9\\text{ V}$。所以 $U_d=U_{d0}-\\Delta U_d=514.8-23.9\\approx490.9\\text{ V}$。换相重叠角还使输出波形出现缺口，并影响功率因数。"
+  },
+  {
+    "id": "ee/power-electronics/rectifier-circuits#4",
+    "node": "ee/power-electronics/rectifier-circuits",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "三相桥式全控整流电路带大电感负载、电流连续，二次侧相电压有效值为 $U_2$，则输出平均电压 $U_d$ 的表达式是（　）",
+    "options": ["A. $U_d=0.9U_2\\dfrac{1+\\cos\\alpha}{2}$", "B. $U_d=1.17U_2\\cos\\alpha$", "C. $U_d=2.34U_2\\cos\\alpha$", "D. $U_d=0.9U_2\\cos\\alpha$"],
+    "answer": "C",
+    "explanation": "三相桥式全控整流在大电感、电流连续时 $U_d=2.34U_2\\cos\\alpha$，$U_2$ 为变压器二次侧相电压有效值。A 是单相桥式全控带电阻负载（或大电感加续流二极管）的公式；B 是三相半波可控整流的公式；D 是单相桥式带大电感且无续流二极管时的公式。这些公式的系数与适用拓扑各不相同，不能混用。"
+  },
+  {
+    "id": "ee/power-electronics/rectifier-circuits#5",
+    "node": "ee/power-electronics/rectifier-circuits",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "晶闸管相控整流电路要进入有源逆变状态，需要满足哪些条件？有源逆变与整流的能量流向有什么本质区别？",
+    "options": [],
+    "answer": "条件：①直流侧必须存在与晶闸管导通方向一致的直流电动势（或可吸收能量的直流电源），且其数值适当；②触发角 $\\alpha>\\pi/2$（$\\alpha\\in(\\pi/2,\\pi)$），使 $U_d<0$；③负载电流连续。整流时 $U_d>0$、能量由交流侧送往直流侧；有源逆变时 $U_d<0$、$I_d$ 方向不变，能量由直流侧回馈交流侧。",
+    "explanation": "晶闸管单向导电，电流方向不能改变，因此只能通过改变 $U_d$ 的极性来改变能量流向。当 $\\alpha>90^\\circ$ 时 $U_d=U_{d0}\\cos\\alpha<0$，若直流侧接的是能提供反电动势的直流电源（例如直流电动机运行在发电状态）而不是电阻，电流仍可连续流通，功率 $P=U_dI_d<0$，表明功率从直流侧送向交流电。若负载是纯电阻，电流不可能反向，就无法实现有源逆变；若电流断续，逆变状态也无法维持。这就是“有源”二字——直流侧必须有能够吸收/提供能量的有源负载，以及满足极性条件。整流与逆变的拓扑相同，区别在于 $\\alpha$ 范围、直流侧性质和能量流向。"
+  },
+  {
+    "id": "ee/power-electronics/dc-dc-converters#1",
+    "node": "ee/power-electronics/dc-dc-converters",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列直流-直流变换器中，在理想连续导通模式（CCM）下输出电压平均值必定低于输入电压的是（　）",
+    "options": ["A. Boost 变换器", "B. Buck 变换器", "C. Buck-Boost 变换器", "D. 升压斩波电路"],
+    "answer": "B",
+    "explanation": "理想 Buck（降压）变换器 CCM 下 $U_o=DU_i$，$0<D<1$，所以 $U_o<U_i$。Boost（升压斩波）满足 $U_o=U_i/(1-D)>U_i$，A、D 错误；Buck-Boost 的 $|U_o|=U_i\\,D/(1-D)$，$D<0.5$ 时降压、$D>0.5$ 时升压，C 不一定低于输入电压。"
+  },
+  {
+    "id": "ee/power-electronics/dc-dc-converters#2",
+    "node": "ee/power-electronics/dc-dc-converters",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "理想 Buck 变换器输入电压 $U_i=48\\text{ V}$，占空比 $D=0.25$，电感电流连续，负载电阻 $R=6\\ \\Omega$。求输出电压平均值和输出电流平均值。",
+    "options": [],
+    "answer": "$U_o=12\\text{ V}$，$I_o=2\\text{ A}$",
+    "explanation": "理想 Buck 在 CCM 下 $U_o=DU_i=0.25\\times48=12\\text{ V}$；稳态输出电流 $I_o=U_o/R=12/6=2\\text{ A}$。这里忽略了开关管、二极管压降和电感直流电阻。"
+  },
+  {
+    "id": "ee/power-electronics/dc-dc-converters#3",
+    "node": "ee/power-electronics/dc-dc-converters",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "理想 Boost 变换器输入电压 $U_i=12\\text{ V}$，占空比 $D=0.5$，电感电流连续，输出功率 $P_o=24\\text{ W}$。求输出电压、输出电流和输入电流（忽略损耗）。",
+    "options": [],
+    "answer": "$U_o=24\\text{ V}$，$I_o=1\\text{ A}$，$I_i=2\\text{ A}$",
+    "explanation": "CCM 下 $U_o=\\dfrac{U_i}{1-D}=\\dfrac{12}{0.5}=24\\text{ V}$；$I_o=P_o/U_o=24/24=1\\text{ A}$。理想变换器输入功率等于输出功率，所以 $I_i=P_i/U_i=24/12=2\\text{ A}$。也可以由电流关系 $I_i=I_o/(1-D)=1/0.5=2\\text{ A}$ 核对。"
+  },
+  {
+    "id": "ee/power-electronics/dc-dc-converters#4",
+    "node": "ee/power-electronics/dc-dc-converters",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "Buck 变换器的输入电压、占空比和电感均保持不变，负载电阻 $R$ 逐渐增大（负载变轻）。下列说法正确的是（　）",
+    "options": ["A. 电感电流始终连续，输出电压仍等于 $DU_i$，不会变化", "B. 平均输出电流减小，当 $I_o$ 小于电感电流纹波的一半时进入 DCM，此时输出电压不再等于 $DU_i$，而会高于 $DU_i$", "C. 电路先进入 DCM，进入后输出电压仍然严格等于 $DU_i$", "D. 电感电流纹波会随 $R$ 增大而增大，所以电流始终连续"],
+    "answer": "B",
+    "explanation": "Buck 在 CCM 下电感电流纹波 $\\Delta i_L=\\dfrac{(U_i-U_o)D T_s}{L}$ 与负载电流无关，而平均负载电流 $I_o=U_o/R$ 随 R 增大而减小。当 $I_o$ 降到纹波峰值的一半以下（即 $I_o<\\Delta i_L/2$，临界点为 $I_o=\\Delta i_L/2$）时，电流谷值到零，电路进入 DCM。DCM 下若仍保持同一占空比 $D$，由于电感在关断后期电流为零、输出电压被抬高的时间占比变化，$U_o$ 将高于 $DU_i$，不再满足 CCM 的 $U_o=DU_i$。所以 A、C 错，D 错在纹波（CCM 区间内）并不随 R 增大而增大。"
+  },
+  {
+    "id": "ee/power-electronics/dc-dc-converters#5",
+    "node": "ee/power-electronics/dc-dc-converters",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设理想 Boost 变换器工作在连续导通模式（CCM），开关周期为 $T_s$、占空比为 $D$。试用稳态电感伏秒平衡证明 $U_o=\\dfrac{U_i}{1-D}$。",
+    "options": [],
+    "answer": "导通 $DT_s$ 内电感电压 $u_L=U_i$，关断 $(1-D)T_s$ 内 $u_L=U_i-U_o$。稳态时电感电压平均值为零：$U_iDT_s+(U_i-U_o)(1-D)T_s=0$，整理得 $U_o=\\dfrac{U_i}{1-D}$。",
+    "explanation": "Boost 电路中，开关导通时二极管截止，电感接在输入电压两端充电，$u_L=U_i$；开关关断时电感与输入串联经二极管向输出供电，$u_L=U_i-U_o$（取电感电流方向为参考方向）。稳态周期内电感电流波形重复，故其增量 $\\Delta i_L=\\dfrac{1}{L}\\int_0^{T_s}u_L\\,\\mathrm dt=0$，即平均电压为零：$U_iDT_s+(U_i-U_o)(1-D)T_s=0$。展开得 $U_i[DT_s+(1-D)T_s]=U_o(1-D)T_s$，所以 $U_o=U_i/(1-D)$。电容充放电平衡则给出 $I_o=I_i(1-D)$。注意该关系只在 CCM 且忽略所有损耗时成立。"
+  },
+  {
+    "id": "ee/power-electronics/inverter-circuits#1",
+    "node": "ee/power-electronics/inverter-circuits",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "单相全桥逆变器采用 180° 导通方式，直流侧电压为 $V_d$，输出为幅值 $\\pm V_d$ 的方波。其输出电压中基波分量的有效值为（　）",
+    "options": ["A. $V_d$", "B. $\\dfrac{2\\sqrt{2}V_d}{\\pi}$", "C. $\\dfrac{4V_d}{\\pi}$", "D. $\\dfrac{V_d}{\\sqrt{2}}$"],
+    "answer": "B",
+    "explanation": "方波展开为 $u_o=\\dfrac{4V_d}{\\pi}\\left(\\sin\\omega t+\\dfrac13\\sin3\\omega t+\\cdots\\right)$，基波幅值为 $\\dfrac{4V_d}{\\pi}$，有效值为幅值除以 $\\sqrt2$，即 $\\dfrac{2\\sqrt2V_d}{\\pi}\\approx0.9V_d$。A 是方波总有效值；C 是基波幅值；D 是幅值为 $V_d$ 的正弦波有效值，均不符合。"
+  },
+  {
+    "id": "ee/power-electronics/inverter-circuits#2",
+    "node": "ee/power-electronics/inverter-circuits",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "单相全桥 SPWM 逆变器直流侧电压 $V_d=400\\text{ V}$，采用双极性调制，幅值调制度 $m_a=0.8$，工作在无线调制区。求输出电压基波有效值。",
+    "options": [],
+    "answer": "约 226.3 V",
+    "explanation": "线性调制区内，双极性 SPWM 输出电压基波峰值为 $m_aV_d$，所以有效值 $U_{o1}=\\dfrac{m_aV_d}{\\sqrt2}=\\dfrac{0.8\\times400}{\\sqrt2}\\approx226.3\\text{ V}$。只要 $m_a\\le1$ 该线性关系成立；若 $m_a>1$ 则进入过调制，基波不再与 $m_a$ 成正比。"
+  },
+  {
+    "id": "ee/power-electronics/inverter-circuits#3",
+    "node": "ee/power-electronics/inverter-circuits",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "三相桥式逆变器采用 180° 导通方式，直流电压 $V_d=500\\text{ V}$，输出为六阶梯波。求线电压基波有效值和相电压基波有效值。",
+    "options": [],
+    "answer": "线电压基波有效值约 389.8 V，相电压基波有效值约 225.1 V",
+    "explanation": "180° 导通三相桥式逆变器，其线电压基波有效值为 $U_{L1}=\\dfrac{\\sqrt6}{\\pi}V_d=\\dfrac{\\sqrt6}{\\pi}\\times500\\approx389.8\\text{ V}$；相电压基波有效值为 $U_{P1}=\\dfrac{\\sqrt2}{\\pi}V_d\\approx225.1\\text{ V}$。注意二者恰好相差 $\\sqrt3$，不要与总有效值 $0.816V_d$（线电压）或 $0.471V_d$（相电压）混淆。"
+  },
+  {
+    "id": "ee/power-electronics/inverter-circuits#4",
+    "node": "ee/power-electronics/inverter-circuits",
+    "difficulty": 4,
+    "type": "short",
+    "question": "逆变桥同一桥臂的上、下两只开关为什么必须设置死区？死区会造成哪些不利影响？",
+    "options": [],
+    "answer": "死区是在一只开关关断后、另一只开关开通前插入的一小段两者都关断的时间，用来防止上下管同时导通造成直流母线直通短路。死区期间负载电流经反并联二极管续流，实际输出电压偏离理想的理想 PWM 波形；误差极性与电流方向有关，导致输出波形畸变、低次谐波和零电流钳位，也会引起转矩脉动。",
+    "explanation": "由于开关器件关断有延迟，若互补驱动信号同时翻转，上下管可能短暂同时导通，相当于把直流母线短路，电流极大、会损坏器件。加入死区可避免直通。但死区时间内输出电压由续流二极管决定：电流从下管二极管流向负载时，桥臂输出被钳在高电位；反之被钳在低电位，与理想指令不符。误差电压的符号取决于输出电流方向，因此在电流过零附近产生畸变和低次谐波；死区的累积效应还会使实际基波电压随电流大小变化。工程上需按器件开关时间设置必要的最小死区，并通过死区补偿或电流极性判断来减小其影响。"
+  },
+  {
+    "id": "ee/power-electronics/inverter-circuits#5",
+    "node": "ee/power-electronics/inverter-circuits",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "与两电平电压型逆变器相比，二极管钳位型三电平（NPC）逆变器有什么优点和代价？",
+    "options": [],
+    "answer": "优点：每个开关器件承受的电压约为直流母线电压的一半，可用较低耐压器件组成更高电压的变流器；输出电平台阶增多，谐波和 du/dt 减小，开关损耗较低。代价：器件和钳位二极管数量增加、驱动电路更复杂、存在直流侧中点电位平衡问题，控制策略更复杂。",
+    "explanation": "两电平桥臂的输出只能在正、负两个电平间切换，每个关断器件要承受全部直流电压，输出跳变幅度大、谐波多。三电平 NPC 桥臂利用两个串联电容形成中点，并通过钳位二极管把桥臂输出限制在正母线、中点和负母线三个电平上，每个器件只承受 $V_d/2$ 的电压，所以同样耐压的器件可以做更高电压的电路，输出电压台阶更细、du/dt 更小、谐波更低。其代价是主开关与钳位二极管数目多、驱动和均压设计复杂；两个电容上的电压必须均衡（中点电位平衡），否则输出会畸变、器件应力不均，需要附加的平衡控制。"
+  },
+  {
+    "id": "ee/power-electronics/ac-ac-converters#1",
+    "node": "ee/power-electronics/ac-ac-converters",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "单相交流调压电路带电阻负载，触发角 $\\alpha$ 的有效调节范围是（　）",
+    "options": ["A. $0\\sim\\pi/2$", "B. $0\\sim\\pi$", "C. $\\pi/2\\sim\\pi$", "D. $0\\sim2\\pi$"],
+    "answer": "B",
+    "explanation": "电阻负载时电流与电压同相，每半周在 $\\alpha\\sim\\pi$ 区间内导通，改变 $\\alpha$ 即可改变输出有效值。$\\alpha=0$ 时全导通（$U_o=U_i$），$\\alpha=\\pi$ 时 $U_o=0$，所以有效范围为 $0\\sim\\pi$。若负载为阻感，为保证可靠触发还要求 $\\alpha\\ge\\varphi$（$\\varphi$ 为负载阻抗角）。"
+  },
+  {
+    "id": "ee/power-electronics/ac-ac-converters#2",
+    "node": "ee/power-electronics/ac-ac-converters",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "单相交流调压器接电阻负载，输入电压有效值 $U_i=220\\text{ V}$，触发角 $\\alpha=90^\\circ$。求输出电压有效值。",
+    "options": [],
+    "answer": "约 155.6 V",
+    "explanation": "电阻负载时输出电压有效值为 $U_o=U_i\\sqrt{\\dfrac{1}{\\pi}\\left(\\pi-\\alpha+\\dfrac{\\sin2\\alpha}{2}\\right)}$。代入 $\\alpha=\\pi/2$、$\\sin2\\alpha=\\sin\\pi=0$，得 $U_o=U_i\\sqrt{\\dfrac{\\pi-\\pi/2}{\\pi}}=\\dfrac{U_i}{\\sqrt2}=\\dfrac{220}{\\sqrt2}\\approx155.6\\text{ V}$。"
+  },
+  {
+    "id": "ee/power-electronics/ac-ac-converters#3",
+    "node": "ee/power-electronics/ac-ac-converters",
+    "difficulty": 2,
+    "type": "short",
+    "question": "交交变频（周波变换器）的输出频率为什么受到限制？它主要用于哪类场合？",
+    "options": [],
+    "answer": "交交变频的输出电压由输入交流电压的片段拼接而成。输出频率相对输入越高，一个输出周期内可用的输入片段越少，阶梯越粗、低次谐波越大，同时换流与电流过零检测也更困难。因此输出频率一般限制在输入频率的 1/3～1/2 以下，主要用于低速、大功率交流电动机传动，如轧钢、矿山、水泥窑等。",
+    "explanation": "周波变换器不经过直流中间环节，直接用相控开关把工频电压按输出频率的要求分段拼接。输出频率越低，每个输出周期包含的输入电压周期越多，阶梯逼近正弦的效果越好；输出频率越高，每周期能拼接的片段越少，输出波形畸变和低次谐波显著增大，正负两组变流器之间的切换也更快、更难。因此它天然适合“低频、大功率”的场合，例如低速轧机、提升机、矿石磨机等大容量交流传动，而不适合宽范围高速调速。"
+  },
+  {
+    "id": "ee/power-electronics/ac-ac-converters#4",
+    "node": "ee/power-electronics/ac-ac-converters",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于软开关技术，下列说法正确的是（　）",
+    "options": ["A. ZVS 是指开关在电流为零时关断", "B. ZCS 是指开关在电压为零时开通", "C. ZVS 使开关开通前器件两端电压已谐振到零，因而开通损耗近似为零", "D. 采用软开关后，变换器的所有损耗都为零"],
+    "answer": "C",
+    "explanation": "ZVS（零电压开关）是让开关在电压为零（或其体二极管先导通）时开通，使开通时电压与电流的交叠损耗近似为零；ZCS（零电流开关）是让开关在电流为零时关断，主要消除关断损耗。A 把 ZVS 说成了 ZCS 的关断条件；B 把 ZCS 说成电压为零开通；D 错在软开关只能消除开关交叠损耗，通态损耗、磁性元件损耗、驱动损耗以及辅助谐振支路的损耗依然存在。"
+  },
+  {
+    "id": "ee/power-electronics/ac-ac-converters#5",
+    "node": "ee/power-electronics/ac-ac-converters",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "矩阵变换器的双向开关为什么不能采用反并联晶闸管？矩阵变换器在换流时面临什么困难，通常如何解决？",
+    "options": [],
+    "answer": "矩阵变换器要求每个开关都能受控开通和关断；晶闸管导通后不能由门极自行关断，只能等电流过零，无法实现所要求的受控换流，所以必须采用双向全控开关（如两个反串联 IGBT 并配反并联二极管）。换流时必须避免输入相间短路和输出电感开路，需要安全换流策略（如四步换流），并用钳位电路吸收感性负载能量、防止过电压。",
+    "explanation": "矩阵变换器由 $m\\times n$ 个双向开关直接连接输入与输出，通过 PWM 控制每个开关的占空比来合成所需输出电压。由于输入是电压源、输出接感性负载，任何时刻都必须防止输入两相被同时接通而短路，也不能让输出电感电流突然断路而产生过电压。晶闸管是半控型器件，一旦导通就无法由门极关断，无法按调制要求随时切断，因此不适用。实际采用反串联 IGBT（或逆阻型器件）构成双向全控开关，并采用四步换流等策略保证换流过程中输入不短路、输出不断路；还需钳位电路和输入滤波器来吸收能量、抑制纹波和过电压。"
+  },
+  {
+    "id": "ee/power-electronics/power-electronics-control#1",
+    "node": "ee/power-electronics/power-electronics-control",
+    "difficulty": 1,
+    "type": "short",
+    "question": "开关电源闭环控制的穿越频率为什么不能无限提高？请列出至少两个限制因素。",
+    "options": [],
+    "answer": "受开关频率限制，穿越频率通常只能取远低于开关频率（如 $f_s/10$ 以下）；功率级 LC 滤波器的谐振极点、右半平面零点会带来相位滞后；采样保持与数字 PWM 更新延迟进一步减小相位裕度；此外穿越频率过高会放大开关纹波与噪声，影响稳定性和输出质量。",
+    "explanation": "穿越频率越高，系统对负载和输入扰动的响应越快，但环路在穿越频率附近必须保持足够的相位裕度，否则会振荡。开关变换器是采样系统，开关频率决定了可用的带宽上限；输出 LC 滤波器在谐振频率处产生 $180^\\circ$ 相移，Boost 类拓扑还有右半平面零点带来的额外相位滞后；数字控制的计算与 PWM 更新延迟也等效为相位滞后。再加上高频纹波和噪声会被环路放大，因此穿越频率只能在稳定性、动态响应与噪声之间折中。"
+  },
+  {
+    "id": "ee/power-electronics/power-electronics-control#2",
+    "node": "ee/power-electronics/power-electronics-control",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "峰值电流模式控制的变换器，当占空比 $D>0.5$ 且未加斜坡补偿时，最可能出现下列哪种现象？",
+    "options": ["A. 输出电压恒为零", "B. 次谐波振荡：占空比隔周期一大一小，电流波形出现两倍开关周期的不稳定", "C. 电感电流必然降为零，电路进入 DCM", "D. 开关频率自动升高一倍，电路更加稳定"],
+    "answer": "B",
+    "explanation": "峰值电流模式中，电压外环给出电流峰值基准，电流上升到该值即关断开关。当占空比较大的时，电感电流上升时间较长，微小扰动在下一周期会被放大（扰动传递系数幅值为 $D/(1-D)$）；$D>0.5$ 时 $D/(1-D)>1$，扰动逐周期增长，表现为占空比一大一小交替的次谐波振荡（周期为开关周期的两倍）。加入斜率足够的斜坡补偿可使其恢复稳定。A、C、D 都不是峰值电流模式在 $D>0.5$ 时的典型失稳行为。"
+  },
+  {
+    "id": "ee/power-electronics/power-electronics-control#3",
+    "node": "ee/power-electronics/power-electronics-control",
+    "difficulty": 3,
+    "type": "short",
+    "question": "单相 Boost PFC 电路接 50 Hz 交流电网，其直流母线电压的固有纹波频率是多少？电压外环的穿越频率应如何选取？若把电压外环带宽设计到 100 Hz，会有什么后果？",
+    "options": [],
+    "answer": "固有纹波频率为 100 Hz（两倍电网频率）。电压外环穿越频率应远低于 100 Hz（工程上常取约 10～20 Hz 量级）。若取到 100 Hz，外环对 100 Hz 纹波有较大增益，会把纹波调制进电流给定，使输入电流偏离正弦、产生谐波，功率因数下降。",
+    "explanation": "单相交流输入的瞬时功率 $p=V_mI_m\\sin^2\\omega t$ 含两倍频分量，瞬时输入功率与近似恒定的输出功率之差由直流母线电容吞吐，使母线电压含 $2f=100\\text{ Hz}$ 的纹波。电压外环的作用是维持母线平均电压，它的输出作为输入电流的幅值指令；如果外环带宽接近或高于 100 Hz，母线纹波会通过外环进入电流指令，使指令电流畸变，从而破坏“电流跟随正弦电压”的 PFC 目标，降低功率因数、增加输入电流谐波。因此需要把外环设计得很慢来抑制 100 Hz，同时由电流内环快速跟踪正弦指令。母线电压的动态因此较慢，这是单相 PFC 的结构性限制。"
+  },
+  {
+    "id": "ee/power-electronics/power-electronics-control#4",
+    "node": "ee/power-electronics/power-electronics-control",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一台三相异步电动机极对数 $p=2$，供电频率 $f_1=50\\text{ Hz}$，额定转差率 $s=0.04$。求额定转速；若保持转差率不变，用变频器把频率降到 $25\\text{ Hz}$，转速约变为多少？",
+    "options": [],
+    "answer": "额定转速 1440 r/min；25 Hz 时约 720 r/min",
+    "explanation": "旋转磁场的同步转速 $n_1=\\dfrac{60f_1}{p}=\\dfrac{60\\times50}{2}=1500\\text{ r/min}$，转子转速 $n=(1-s)n_1=(1-0.04)\\times1500=1440\\text{ r/min}$。频率降到 25 Hz 时 $n_1'=\\dfrac{60\\times25}{2}=750\\text{ r/min}$，若 $s$ 不变则 $n'=0.96\\times750=720\\text{ r/min}$。实际调速时需同时按 V/f 规律降低电压，保持磁通基本不变。"
+  },
+  {
+    "id": "ee/power-electronics/power-electronics-control#5",
+    "node": "ee/power-electronics/power-electronics-control",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "光伏并网逆变器为什么需要最大功率点跟踪（MPPT）？为什么必须进行孤岛检测？发生孤岛运行有什么危害？",
+    "options": [],
+    "answer": "光伏阵列的输出特性随光照和温度变化，最大功率点会移动，需要用 MPPT 调节变换器的工作点，使阵列始终接近最大功率输出，提高能量利用率。并网逆变器必须检测电网断电后是否仍向局部负载供电（孤岛）：孤岛会使失去电网支撑的本地电压、频率失控，危及线路检修人员安全，也可能损坏用电设备，并在电网重合闸时造成冲击。检测到孤岛应停止向电网供电。",
+    "explanation": "光伏阵列的 $I$-$V$ 特性是非线性的，最大功率点（MPP）处的功率随光照强度、组件温度变化。若变换器固定在某一工作点，光照变化时就无法充分利用可用功率，因此通过 MPPT 算法（如扰动观察法、电导增量法）不断调整等效负载或直流母线电压来追踪 MPP。并网逆变器按电网电压的相位和频率注入电流，若电网停电而逆变器仍带本地负载运行，就形成孤岛。孤岛内电压和频率可能漂移到设备不允许的范围，还可能对正在进行线路检修的人员构成触电危险；电网恢复时相位不一致会产生大的冲击电流。所以并网标准通常要求具备主动与被动孤岛检测，并在检测到孤岛后快速停止输出或脱网。"
+  }
+]

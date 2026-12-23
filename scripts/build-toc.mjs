@@ -1,4 +1,4 @@
-// 生成《目录.md》：四大学科 · 全部课程 · 全部节点的分层总目录。
+// 生成《目录.md》：全部学科 · 全部课程 · 全部节点的分层总目录。
 // 用法：node scripts/build-toc.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -73,7 +73,7 @@ const mermaidId = (id) => 'c_' + id.replace(/[^a-zA-Z0-9]/g, '_');
 const lines = [];
 lines.push('# 知识体系总目录（本科 + 研究生）');
 lines.push('');
-lines.push('> 四大学科 · ' + COURSES.length + ' 门课程（本科 ' + ugCount + ' · 研究生 ' + gradCount + '） · ' + CURRICULUM.length + ' 个节点。本文件由 `node scripts/build-toc.mjs` 自动生成，请勿手改。');
+lines.push('> 八大学科 · ' + COURSES.length + ' 门课程（本科 ' + ugCount + ' · 研究生 ' + gradCount + '） · ' + CURRICULUM.length + ' 个节点。本文件由 `node scripts/build-toc.mjs` 自动生成，请勿手改。');
 lines.push('> 每个节点包含定位、知识清单、核心内容、关键推导与直觉、常见误区、自查问题；');
 lines.push('> 交互式图谱见 `graph/knowledge-map.html`，按前置关系排好的详细大纲见 `graph/map.md`。');
 lines.push('');
@@ -83,7 +83,7 @@ lines.push('');
 lines.push('> 箭头 A → B 表示「A 是 B 的先修课程」。这是**课程级**主线依赖；课程内部节点的更细前置关系写在 `knowledge/**/*.md` 的 `prerequisites` 中，由 `graph/knowledge-map.html` 展示。');
 lines.push('> 依赖数据定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`（研究生课程见 `scripts/graduate-catalog.mjs`）；JSON 版本见 `graph/course-dependencies.json`。');
 lines.push('');
-for (const sid of ['math', 'physics', 'chemistry', 'cs']) {
+for (const sid of Object.keys(SUBJECTS)) {
   const subject = SUBJECTS[sid];
   const courses = COURSES.filter((c) => c.subject === sid).sort((a, b) => a.order - b.order);
   if (!courses.length) continue;
@@ -118,13 +118,13 @@ lines.push('> 层级由最长先修链计算：L0 无先修，Lk 至少需要先
 lines.push('');
 for (let lv = 0; lv <= maxLevel; lv++) {
   const ids = COURSES.filter((c) => levelOf.get(c.id) === lv)
-    .sort((a, b) => ['math', 'physics', 'chemistry', 'cs'].indexOf(a.subject) - ['math', 'physics', 'chemistry', 'cs'].indexOf(b.subject) || a.order - b.order)
+    .sort((a, b) => Object.keys(SUBJECTS).indexOf(a.subject) - Object.keys(SUBJECTS).indexOf(b.subject) || a.order - b.order)
     .map((c) => courseById.get(c.id).name + levelTag(c));
   if (ids.length) lines.push('- **L' + lv + '**：' + ids.join('、'));
 }
 lines.push('');
 
-const subjectOrder = ['math', 'physics', 'chemistry', 'cs'];
+const subjectOrder = Object.keys(SUBJECTS);
 for (const sid of subjectOrder) {
   const subject = SUBJECTS[sid];
   const courses = COURSES.filter((c) => c.subject === sid).sort((a, b) => a.order - b.order);

@@ -1,0 +1,407 @@
+[
+  {
+    "id": "lang/programming-language-principles/syntax-semantics#1",
+    "node": "lang/programming-language-principles/syntax-semantics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于编程语言的语法与静态语义，下列说法正确的是：",
+    "options": [
+      "A. 语法规则决定程序运行时每一步状态如何变化，静态语义决定程序能否被解析",
+      "B. 语法规定哪些记号序列是合法的程序文本，静态语义规定这些结构应满足的约束（如类型匹配、变量先声明）",
+      "C. 抽象语法树保留所有注释和空白，因此比具体语法更详细",
+      "D. 只要一个程序语法正确，它就一定满足相应的静态语义约束"
+    ],
+    "answer": "B",
+    "hint": "先区分“合法的形式”与“合法的约束”。",
+    "explanation": "语法描述源文本的组织形式（通常用 BNF/CFG 给出），静态语义描述这些结构必须满足的编译期约束，例如名称是否已声明、参数与返回类型是否匹配。A 把语法与动态语义混为一谈；抽象语法树只保留计算相关的结构，丢弃空白、注释等表层信息，故 C 错；语法正确但类型不匹配的程序仍会被静态语义检查拒绝，D 错。"
+  },
+  {
+    "id": "lang/programming-language-principles/syntax-semantics#2",
+    "node": "lang/programming-language-principles/syntax-semantics",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "简述操作语义、指称语义和公理语义分别刻画程序的什么；对 `while true do skip` 这类发散程序，三者分别会给出什么说明？",
+    "options": [],
+    "answer": "操作语义给出逐步或整体的执行关系，发散表现为不存在到达终止格局的推导；指称语义把程序映射为部分函数，发散对应未定义值（最小不动点中的 ⊥）；公理语义用前置/后置断言刻画部分正确性，而部分正确性对不终止执行不作要求，完全正确性才额外要求终止，因此该循环只能平凡地满足部分正确性陈述。",
+    "hint": "记住 ⊥，并区分部分正确性与完全正确性。",
+    "explanation": "操作语义（小步或大步）直接定义程序如何执行：小步语义给出 $e \\to e'$ 的单步关系，发散是无穷归约序列；大步语义给出 $e \\Downarrow v$，发散项没有推导，因此与 stuck 一样“无结论”，需要另加分类。指称语义把每个程序解释为数学对象，循环由连续算子的最小不动点给出，发散对应 Scott 域中的底元素 $\\bot$。公理语义用 Hoare 三元组 $\\{P\\}S\\{Q\\}$ 刻画：部分正确性只断言“若 S 终止则 Q 成立”，对发散执行是空真的，所以 while true do skip 对任意 P、Q 都满足部分正确性；完全正确性同时要求终止，此时该循环不满足任何以“终止”为结论的三元组。"
+  },
+  {
+    "id": "lang/programming-language-principles/syntax-semantics#3",
+    "node": "lang/programming-language-principles/syntax-semantics",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "文法 $S \\to S\\,S \\mid a$ 生成由 $a$ 组成的非空串。串 `aaaa` 有多少棵不同的语法树（按 $S\\to SS$ 的二叉组合结构区分）？",
+    "options": [],
+    "answer": "5",
+    "hint": "每棵语法树是一棵有 4 个叶子的满二叉树，数一数 Catalan 数。",
+    "explanation": "语法树的数量等于把 4 个叶子做二叉组合的方式数，即 Catalan 数 $C_{4-1}=\\frac{1}{4}\\binom{6}{3}=5$。五种括号化是：$(((aa)a)a)$、$((a(aa))a)$、$((aa)(aa))$、$(a((aa)a))$、$(a(a(aa)))$。这也说明该文法对串 `aaaa` 是歧义的：同一串有多种语法树，因此编译器中通常需要消歧规则或改为无歧义文法。"
+  },
+  {
+    "id": "lang/programming-language-principles/syntax-semantics#4",
+    "node": "lang/programming-language-principles/syntax-semantics",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于大步操作语义与小步操作语义，下列说法最准确的是：",
+    "options": [
+      "A. 小步语义一步给出完整结果，因而不能描述不终止的计算",
+      "B. 大步关系 $e\\Downarrow v$ 只记录起点和终点，发散的项与卡住的非值项都可能没有推导，因此不直接区分二者；小步语义显式给出中间状态与单步规则，更适合描述交错和不终止",
+      "C. 大步语义天然支持并发交错，而小步语义只能描述串行执行",
+      "D. 两种语义都必须假设程序终止才能定义"
+    ],
+    "answer": "B",
+    "hint": "比较“一步到位”与“逐步关系”能记录哪些信息。",
+    "explanation": "大步语义以归纳定义的求值关系 $e\\Downarrow v$ 描述整体求值，若项发散则不存在 $v$ 使其有推导；但卡住的非值项同样没有推导，单看关系无法区分二者。小步语义给出 $e\\to e'$ 的转移系统，保留每一步状态，能表达并发交错、死锁与无穷序列，因此更常用于语言语义与并发模型。A 把两种语义的性质说反；C、D 均不符合定义（大步语义当然可描述循环，小步语义也可描述串行）。"
+  },
+  {
+    "id": "lang/programming-language-principles/syntax-semantics#5",
+    "node": "lang/programming-language-principles/syntax-semantics",
+    "difficulty": 5,
+    "type": "short",
+    "question": "设 $F$ 是 `while` 语句的指称算子：$F(f)(s)=\\text{if }B[b](s)\\text{ then }f(C[c](s))\\text{ else }s$（按严格性处理未定义）。解释为什么 `while` 的指称取 $F$ 的最小不动点，并说明 `while true do skip` 的指称是什么。",
+    "options": [],
+    "answer": "从处处未定义的函数出发反复迭代 $F$ 得到 Kleene 链，其极限对应“最多允许有限次循环体执行”的汇总，正是最小不动点；任何不动点都是一种合法近似，只有最小者不额外断言循环会终止。对 `while true do skip`，$F(f)(s)=f(s)$，故每个部分函数都是不动点，最小不动点为处处未定义（⊥）。",
+    "hint": "用 Kleene 链 $\\bot \\sqsubseteq F(\\bot) \\sqsubseteq F^2(\\bot)\\sqsubseteq \\cdots$ 及其上确界。",
+    "explanation": "$F$ 在函数域上单调且连续（Scott 连续），由 Kleene 不动点定理，$\\mathrm{lfp}(F)=\\bigsqcup_{n\\ge 0}F^n(\\bot)$。$F^n(\\bot)(s)$ 表示“至多执行 $n$ 步循环体”时能否给出结果，随 $n$ 增大只定义更多初始状态；极限覆盖所有有限次迭代后到达的状态，同时把永不终止的输入留为 $\\bot$。若取另一个不动点 $g$，它也可能对所有输入都给出定义（例如对 `while true do skip` 取 $g(s)=s$），那就错误地断言循环会终止。对 `while true do skip`，条件恒真、循环体为 skip，故 $F(f)=f$，所有部分函数都是不动点；其中最小者是处处未定义的 $\\bot$，正确对应无论如何迭代都不收敛的行为。"
+  },
+  {
+    "id": "lang/programming-language-principles/lambda-bindings#1",
+    "node": "lang/programming-language-principles/lambda-bindings",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列哪一对 λ 项是 α 等价的（仅允许对绑定变量一致改名，且不产生变量捕获）？",
+    "options": [
+      "A. $\\lambda x.\\ x\\,y$ 与 $\\lambda y.\\ y\\,y$",
+      "B. $\\lambda x.\\ x\\,y$ 与 $\\lambda z.\\ z\\,y$",
+      "C. $\\lambda x.\\ \\lambda y.\\ x$ 与 $\\lambda x.\\ \\lambda x.\\ x$",
+      "D. $\\lambda x.\\ \\lambda y.\\ x\\,y$ 与 $\\lambda y.\\ \\lambda x.\\ x\\,y$"
+    ],
+    "answer": "B",
+    "hint": "改名要一致地重命名绑定变量，同时检查自由变量是否被新名字捕获。",
+    "explanation": "B 中把绑定变量 $x$ 改名为新名 $z$，$x\\,y$ 变成 $z\\,y$；$y$ 是自由变量，未被捕获，故 α 等价。A 中左式 $y$ 自由、右式两个 $y$ 都被 $\\lambda y$ 绑定，不等价。C 左式 $\\lambda x.\\lambda y.x$ 是返回首参数的函数，右式 $\\lambda x.\\lambda x.x$（即 $\\lambda x.x$）是恒等函数，不等价。D 左式应用参数次序为 $x\\,y$，右式经改名后是 $\\lambda a.\\lambda b.\\,b\\,a$（参数次序颠倒），不等价。"
+  },
+  {
+    "id": "lang/programming-language-principles/lambda-bindings#2",
+    "node": "lang/programming-language-principles/lambda-bindings",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "$\\mathrm{FV}(\\lambda x.\\ x\\,y\\,(\\lambda y.\\ y\\,x))$ 等于：",
+    "options": [
+      "A. $\\{x,y\\}$",
+      "B. $\\{y\\}$",
+      "C. $\\{x\\}$",
+      "D. $\\varnothing$"
+    ],
+    "answer": "B",
+    "hint": "逐层看哪个 λ 的辖域覆盖哪个出现。",
+    "explanation": "外层 $\\lambda x$ 的辖域覆盖整个函数体，因此其中所有 $x$（包括内层 $\\lambda y.y\\,x$ 里的 $x$）都受其约束，不是自由变量。内层 $\\lambda y$ 只约束它自己函数体中的 $y$，而紧跟在 $x$ 后面的那个 $y$ 位于内层 $\\lambda$ 的辖域之外，是自由的。故 $\\mathrm{FV}=\\{y\\}$。判断时要看“出现是否在某个同名 λ 的辖域内”，并注意遮蔽（shadowing）。"
+  },
+  {
+    "id": "lang/programming-language-principles/lambda-bindings#3",
+    "node": "lang/programming-language-principles/lambda-bindings",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用最左最外（正规序）β 归约求 $(\\lambda x.\\ \\lambda y.\\ x\\,y)\\,y$ 的 β-正规形；若替换会捕获自由变量，先做 α 转换。",
+    "options": [],
+    "answer": "$\\lambda z.\\ y\\,z$",
+    "hint": "注意内层 $\\lambda y$ 的作用域会把实参 $y$ 捕获。",
+    "explanation": "若直接把 $x:=y$ 代入 $\\lambda y.x\\,y$，得到 $\\lambda y.y\\,y$，原本自由的实参 $y$ 被内层 $\\lambda y$ 捕获，这不是合法的 β 归约结果。应先把内层绑定变量改名为 $z$：$\\lambda x.\\lambda z.x\\,z$，再代入得 $\\lambda z.y\\,z$。新名字 $z$ 不在自由变量中，$y$ 仍自由，且该 $\\lambda$ 体内已没有可归约式，故它是正规形。这说明捕获避免的代入不是可选的语法细节，而是保持 β 归约语义正确的必要条件。"
+  },
+  {
+    "id": "lang/programming-language-principles/lambda-bindings#4",
+    "node": "lang/programming-language-principles/lambda-bindings",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "证明：若 λ 项 $M$ 有 β-正规形，则对任意一步 β 归约 $M \\to N$，$N$ 也有 β-正规形，并且 $N$ 与 $M$ 的 β-正规形 β-等价。",
+    "options": [],
+    "answer": "设 $M$ 的正规形为 $Q$，则 $M\\to^{*}Q$。由 Church–Rosser 合流性，从 $M\\to N$ 与 $M\\to^{*}Q$ 得某个 $P$ 使 $N\\to^{*}P$ 且 $Q\\to^{*}P$。$Q$ 是正规形，故只能 $P=Q$（在 α 等价意义下），于是 $N\\to^{*}Q$；所以 $N$ 有正规形 $Q$，且 $N=_{\\beta}M$。",
+    "hint": "对两条从 $M$ 出发的归约序列用合流性（菱形性质）。",
+    "explanation": "Church–Rosser 定理指出 β 归约是合流的：若 $M\\to^{*}N$ 且 $M\\to^{*}P$，则存在 $Q$ 使 $N\\to^{*}Q$ 且 $P\\to^{*}Q$。取 $P$ 为 $M$ 的 β-正规形（“有正规形”即存在某条归约序列到达它）。正规形没有 β-可归约式，从 $P$ 出发只能进行零步归约，因此 $P$ 只能归约到它自己（至多 α 等价），由合流性存在 $Q$ 使 $N\\to^{*}Q$ 且 $P\\to^{*}Q$，故 $Q$ 与 $P$ 相同。这样一步归约 $M\\to N$ 后 $N$ 仍到达同一正规形。顺带地，这也说明若 $M$ 有正规形，则其所有归约序列都不能到达不同的正规形。"
+  },
+  {
+    "id": "lang/programming-language-principles/lambda-bindings#5",
+    "node": "lang/programming-language-principles/lambda-bindings",
+    "difficulty": 5,
+    "type": "mcq",
+    "question": "关于无类型 λ 演算的归约策略，下列说法正确的是：",
+    "options": [
+      "A. 若项有 β-正规形，则正规序（最左最外）一定能归约到它；按值调用则未必，例如 $(\\lambda x.\\ y)\\,\\Omega$ 在按值调用下先求值 $\\Omega$ 而发散",
+      "B. 按值调用若终止，正规序必然不终止",
+      "C. 按值调用和正规序对所有项都会终止且得到相同结果",
+      "D. 正规序对每个项都需要比按值调用更多的 β 归约步数，因此不能用于惰性求值"
+    ],
+    "answer": "A",
+    "hint": "正规序定理（standardization theorem）说的是“有正规形则最左最外可达”。",
+    "explanation": "正规序定理保证：如果项有 β-正规形，最左最外归约策略一定能到达它（至多 α 等价），这就是 call-by-name 的终止性优势。$\\Omega=(\\lambda z.z\\,z)(\\lambda z.z\\,z)$ 没有正规形；$(\\lambda x.y)\\,\\Omega$ 在正规序下直接丢弃参数得 $y$，按值调用却必须先求值 $\\Omega$，因而发散。B 错：按值调用若终止就到达正规形，正规序也应终止（值与正规形相同）。C 错，如前述反例。D 错：步数多少依项而定，惰性求值正是基于按名求值并在纯计算上共享结果。"
+  },
+  {
+    "id": "lang/programming-language-principles/types-type-reasoning#1",
+    "node": "lang/programming-language-principles/types-type-reasoning",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于简单类型 λ 演算（STLC）与项 $\\Omega=(\\lambda x.x\\,x)(\\lambda x.x\\,x)$，下列说法正确的是：",
+    "options": [
+      "A. STLC 能类型化 $\\Omega$，所以 $\\Omega$ 不终止",
+      "B. $\\Omega$ 不可类型化；STLC 的所有可类型化项都强正规化，因此 STLC 不是 Turing 完备的",
+      "C. STLC 能类型化所有无类型 λ 项，因为类型在运行时可以擦除",
+      "D. 存在可类型化项会发散，但其他可类型化项都终止"
+    ],
+    "answer": "B",
+    "hint": "自应用要求 $\\tau=\\tau\\to\\sigma$，这不可能由有限类型满足。",
+    "explanation": "在 STLC 中给 $\\lambda x.x\\,x$ 定类型时，条件是要有某个 $\\tau$ 使 $x:\\tau$ 且 $\\tau=\\tau\\to\\sigma$，但有限类型中不存在这样的解，故 $\\Omega$ 不可类型化。Tait 的可归约性论证（以及后续的强正规化证明）表明，STLC 中所有可类型化项都会终止，所以它不能表达 $Y$ 组合子或一般递归，不是 Turing 完备的。类型擦除是运行时表示的问题，并不意味着 Erased 的语言类型检查不存在。"
+  },
+  {
+    "id": "lang/programming-language-principles/types-type-reasoning#2",
+    "node": "lang/programming-language-principles/types-type-reasoning",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于多态，下列说法正确的是：",
+    "options": [
+      "A. 特设多态（重载）由 System F 的 $\\forall$ 表达",
+      "B. 参数化多态指同一段代码对所有类型以统一方式工作，System F 用 $\\forall\\alpha.\\tau$ 与类型抽象/类型应用表达；特设多态则是同一名字针对不同类型选择不同实现",
+      "C. System F 的 $\\forall$ 是运行期动态分派，不能静态检查",
+      "D. 子类型多态与参数化多态是同一种机制的两个名称"
+    ],
+    "answer": "B",
+    "hint": "区分“对所有类型都用同一行为”和“每个类型换一套实现”。",
+    "explanation": "参数化多态强调行为对类型参数一致，System F 用 $\\forall\\alpha.\\tau$ 表示对任意类型的抽象，用类型应用 $e[\\sigma]$ 实例化；例如 $\\Lambda\\alpha.\\lambda x:\\alpha.x$ 的类型是 $\\forall\\alpha.\\alpha\\to\\alpha$。特设多态/重载则是名字相同而实现因类型而异（如 `+` 对整数与浮点数），靠重载解析选取，不属于 System F 的 $\\forall$。System F 的类型检查可判定（带类型标注时直接可检查）；子类型多态靠 $S<:T$ 与包含规则，与参数化多态是不同的机制，虽然可结合使用。"
+  },
+  {
+    "id": "lang/programming-language-principles/types-type-reasoning#3",
+    "node": "lang/programming-language-principles/types-type-reasoning",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用合一推导 $\\lambda f.\\lambda g.\\lambda x.\\ f\\,(g\\,x)$ 的主类型，给出最一般类型（类型变量名可自行选择），并说明推导中的约束。",
+    "options": [],
+    "answer": "$(b\\to c)\\to(a\\to b)\\to a\\to c$，其中 $g:a\\to b$、$f:b\\to c$、$x:a$。",
+    "hint": "依次为 $x,g,f$ 选类型变量，由 $g\\,x$ 与 $f\\,(g\\,x)$ 的产生式收集等式。",
+    "explanation": "令 $x:c_0$。应用 $g\\,x$ 要能配合，故 $g$ 必须是某类型 $c_0\\to d_0$，结果类型为 $d_0$。再应用 $f\\,(g\\,x)$，故 $f$ 必须是 $d_0\\to e_0$，结果类型为 $e_0$。三者的类型合起来给出 $(d_0\\to e_0)\\to(c_0\\to d_0)\\to c_0\\to e_0$：先是 $f$，再是 $g$，最后是 $x$。把 $d_0$ 改名成 $b$、$c_0$ 改名成 $a$、$e_0$ 改名成 $c$，即 $(b\\to c)\\to(a\\to b)\\to a\\to c$。约束只是一些等式，合一给出最一般的解；任何可用的类型都可由此代入类型变量得到，因此它是主类型。"
+  },
+  {
+    "id": "lang/programming-language-principles/types-type-reasoning#4",
+    "node": "lang/programming-language-principles/types-type-reasoning",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于子类型与型变（variance），下列说法正确的是：",
+    "options": [
+      "A. 若 $S<:T$，则对同时支持读写的引用总有 $ref\\,S<:ref\\,T$",
+      "B. 函数类型在其参数位置是协变的，在返回类型位置是逆变的",
+      "C. 对同时支持读写的引用类型，类型参数必须不变；函数参数位置逆变、返回位置协变；不可变的只读引用可以协变",
+      "D. 记录类型（record）之间不存在任何子类型关系"
+    ],
+    "answer": "C",
+    "hint": "从“能被当做什么用”推出方向：更宽参数类型能处理更窄参数，返回更窄类型可当更宽类型用。",
+    "explanation": "函数型变规则是：若 $T_1<:S_1$ 且 $S_2<:T_2$，则 $S_1\\to S_2<:T_1\\to T_2$，即参数逆变、返回协变，故 B 反了。可变引用若允许 $ref\\,S<:ref\\,T$（$S\\ne T$），就能通过 $ref\\,T$ 写入一个 $T$ 值，再按 $ref\\,S$ 读出并当作 $S$ 使用，造成类型混淆；因此可读写的引用必须不变，只读引用才可以协变。记录有宽度子类型（字段更多的记录可当作字段更少的记录）与深度子类型，故 D 错；A 正是被反例否定的规则。"
+  },
+  {
+    "id": "lang/programming-language-principles/types-type-reasoning#5",
+    "node": "lang/programming-language-principles/types-type-reasoning",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "叙述简单类型 λ 演算的代入引理与保持（preservation）性质，并说明它们与进展（progress）性质如何共同推出闭的良类型项不会 stuck。",
+    "options": [],
+    "answer": "代入引理：若 $\\Gamma,x:\\tau_1\\vdash M:\\tau_2$ 且 $\\Gamma\\vdash N:\\tau_1$，则 $\\Gamma\\vdash M[x:=N]:\\tau_2$。保持：若 $\\Gamma\\vdash e:\\tau$ 且 $e\\to e'$，则 $\\Gamma\\vdash e':\\tau$。进展：若 $\\emptyset\\vdash e:\\tau$，则 $e$ 是值或存在 $e'$ 使 $e\\to e'$。对归约步数归纳：进展保证非值项能走一步，保持保证每步后仍良类型，于是闭良类型项永不到达既非值又无法归约的格局。",
+    "hint": "对 β 步用代入引理；对复合表达式用求值上下文归纳。",
+    "explanation": "代入引理对类型推导树归纳证明；典型应用是 β-归约：$\\Gamma,x:\\tau_1\\vdash M:\\tau_2$ 且 $\\Gamma\\vdash N:\\tau_1$，则 $(\\lambda x:\\tau_1.M)\\,N:\\tau_2$ 归约到 $M[x:=N]$，由代入引理它仍有类型 $\\tau_2$。保持性质对除 β 以外的每个小步规则逐条验证：若函数调用、条件分支或 let 等子项走一步，归约结果仍可按原规则推导出相同类型。进展性质依靠规范形引理：类型为函数类型的值必是某个 $\\lambda x.e$，类型为积类型的值必是元组，故非值项总能按小步规则继续。把两者与“值是正规形（无 $e\\to e'$）”结合，对步数归纳即得：闭良类型项要么是值，要么能继续归约，且永不在非值处卡住。这就是类型可靠性；注意它不排除发散（有一般递归时），只排除 stuck。"
+  },
+  {
+    "id": "lang/programming-language-principles/functions-closures#1",
+    "node": "lang/programming-language-principles/functions-closures",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在支持一等函数的语言中，关于闭包下列说法正确的是：",
+    "options": [
+      "A. 闭包只保存函数代码，外部变量在调用时按动态作用域查找",
+      "B. 闭包把函数代码与定义时的词法环境绑定，通常捕获变量的绑定单元；若外层可变变量变化，闭包可能看到新值",
+      "C. 闭包在创建时总是复制所有自由变量的值，所以后续赋值对它不可见",
+      "D. 闭包中的自由变量与本次调用的参数一定位于同一个栈帧"
+    ],
+    "answer": "B",
+    "hint": "想一想 JavaScript 中 `var` 循环里创建多个闭包的经典现象。",
+    "explanation": "闭包（closure）= 代码 + 定义时的词法环境。它通常捕获绑定单元（location/cell）而非值的快照，所以外层变量若可变，闭包读到的是当前值；JavaScript 的 `var i` 循环中三个闭包共享同一个 `i`，最终都返回末值，而 `let i` 每轮新建绑定，这就是共享单元的直接证据。闭包遵循词法作用域，不是动态查找，A 错；C 所说“总是复制值”不是一般规则（个别语言或显式复制另论）；闭包逃逸后，其环境帧必须存活，通常分配在堆上，未必与调用参数同一栈帧，D 错。"
+  },
+  {
+    "id": "lang/programming-language-principles/functions-closures#2",
+    "node": "lang/programming-language-principles/functions-closures",
+    "difficulty": 2,
+    "type": "short",
+    "question": "比较按值调用（CBV）、按名调用（CBN）与 call-by-need 三种求值策略，说明它们在终止性、求值次数以及带副作用表达式上的差别。",
+    "options": [],
+    "answer": "CBV 先求值参数，可能因求值未用参数而发散，例如 $(\\lambda x.y)\\,\\Omega$。CBN 需要时才代入求值，每次使用都重新归约，纯 λ 中若有正规形就必能到达（正规序定理）。call-by-need 把参数包装成共享 thunk，首次使用时求值并记忆结果；在纯 λ 中与 CBN 终止性相同，但每个参数至多求值一次。对带副作用的 `let x=(print 1;2) in x+x`，CBV 打印 1 次，CBN 打印 2 次，call-by-need 打印 1 次。",
+    "hint": "先想 $(\\lambda x.y)\\,\\Omega$，再想 `x + x` 中 $x$ 被使用两次。",
+    "explanation": "CBV（严格/按值）在调用前把实参化为值，因此求值顺序确定，便于实现，但它必须求值哪怕函数体并不使用的参数，遇上不发散项 $\\Omega$ 就会发散。CBN 把未求值的实参表达式直接代入函数体，仅在对应形参被使用时才求值；若该项有 β-正规形，最左最外（CBN 的策略）能到达它，这来自 standardization 定理。代价是同一实参出现多次就会被求值多次；副作用下可观察效果的次数随之改变。call-by-need 是 CBN 的记忆版：参数是 thunk，首次被需要时求值并把结果写回 thunk，之后直接读结果；它保留 CBN 的终止性优势（纯 λ 中）并避免重复计算，但在带效果的语言中共享会改变效果次数，因此效果发生在 thunk 首次求值时且只发生一次。"
+  },
+  {
+    "id": "lang/programming-language-principles/functions-closures#3",
+    "node": "lang/programming-language-principles/functions-closures",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列函数体中，哪一项的 `f(x)` 一定不处于尾位置？",
+    "options": [
+      "A. `int g(int x) { return f(x); }`",
+      "B. `int g(int x, int c) { if (c) return f(x); else return h(x); }`",
+      "C. `int g(int x) { return 1 + f(x); }`",
+      "D. `void g(int x) { f(x); }`"
+    ],
+    "answer": "C",
+    "hint": "尾调用的判据是“调用返回后是否还需要继续运算”。",
+    "explanation": "尾位置要求调用结果直接就是当前函数的返回值（或当前函数再无其他动作）。A 中 `return f(x);` 调用后直接返回，是尾调用；B 中两个分支里的调用都是尾调用；D 中 `f(x)` 是函数体最后一个动作，返回值被丢弃但之后没有任何计算，通常也计作尾调用（在支持 TCO 的编译器中可复用栈帧）。C 中函数拿到 `f(x)` 的结果后还必须做 `+1` 才能返回，调用不是最后一个动作，故一定不在尾位置，无法直接做尾调用优化。"
+  },
+  {
+    "id": "lang/programming-language-principles/functions-closures#4",
+    "node": "lang/programming-language-principles/functions-closures",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用最左最外归约，对 $Y\\,f$（其中 $Y=\\lambda f.(\\lambda x.f\\,(x\\,x))(\\lambda x.f\\,(x\\,x))$）写出前两步 β 归约的结果。",
+    "options": [],
+    "answer": "$Y\\,f\\to(\\lambda x.f\\,(x\\,x))(\\lambda x.f\\,(x\\,x))\\to f\\,((\\lambda x.f\\,(x\\,x))(\\lambda x.f\\,(x\\,x)))$，最后一项中 $((\\lambda x.f\\,(x\\,x))(\\lambda x.f\\,(x\\,x)))$ 等于 $Y\\,f$。",
+    "hint": "第一步先消去最外层的 $\\lambda f$；第二步代入 $x$ 时出现自应用。",
+    "explanation": "第一步在 $Y$ 的最外层做 β：$(\\lambda f.(\\lambda x.f(x\\,x))(\\lambda x.f(x\\,x)))\\,f\\to(\\lambda x.f(x\\,x))(\\lambda x.f(x\\,x))$。第二步消去这个应用：把 $x$ 替换为 $(\\lambda x.f(x\\,x))$，得 $f\\,((\\lambda x.f(x\\,x))(\\lambda x.f(x\\,x)))$。括号中的项与 $Y\\,f$ 在 β-等价意义下相同，所以会继续展开，得到 $Y\\,f\\to f\\,(Y\\,f)$。注意这在正规序下成立；按值调用会先求值实参 $(\\lambda x.f(x\\,x))(\\lambda x.f(x\\,x))$，它自身又先求值 $x\\,x$，导致无穷展开，因此 CBV 需要 η 展开的 Z 组合子。"
+  },
+  {
+    "id": "lang/programming-language-principles/functions-closures#5",
+    "node": "lang/programming-language-principles/functions-closures",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "对带副作用的 `let x = (print 1; 2) in x + x`，按值调用、按名调用、call-by-need 分别打印几次？再说明在纯 λ 演算中 CBN 与 call-by-need 的终止性为什么相同。",
+    "options": [],
+    "answer": "CBV 打印 1 次（先把右端求值为 2，再使用两次）；CBN 打印 2 次（$x$ 的两次出现各自重新执行效果）；call-by-need 打印 1 次（共享 thunk，首次求值后记忆结果为 2）。在纯 λ 中两者对同一项要么都发散，要么都终止；若有 β-正规形，CBN 的正规序归约必达之，而 call-by-need 只是共享 CBN 的求值结果，不改变是否终止，最终正规形也相同。",
+    "hint": "区别“重复求值”“共享求值”和“先求值一次”。",
+    "explanation": "CBV 在绑定 `x` 之前就把 `(print 1; 2)` 求值为 2，`print` 只发生一次，之后 `x + x` 只是 $2+2$。CBN 不预先求值，`x` 在表达式中的每次出现都被替换为 `(print 1; 2)`，相加时左右各求值一次，因此打印两次。call-by-need 用共享的 thunk 表示该参数，第一次需要时求值并记录结果，第二次直接取用，所以打印一次。副作用的次数因此依赖策略，不能把 CBN 与 call-by-need 视为在任何语言中都可互换。纯 λ 演算中没有这些可观察效果，CBN 与 call-by-need 的唯一区别是是否缓存结果：只要项有 β-正规形，CBN 的归约（最左最外）终止于该正规形；call-by-need 用相同的最左策略但共享子计算，不会错过终止路径，也不会产生不同的正规形（Church–Rosser），所以终止性相同。"
+  },
+  {
+    "id": "lang/programming-language-principles/memory-concurrency#1",
+    "node": "lang/programming-language-principles/memory-concurrency",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于垃圾回收（GC）与内存泄漏，下列说法正确的是：",
+    "options": [
+      "A. 有追踪式 GC 的语言不会发生内存泄漏",
+      "B. GC 只回收从根不可达的对象；被长生命周期缓存或监听器持续引用的对象仍可达，可造成逻辑泄漏",
+      "C. 引用计数与追踪式 GC 都不能回收环",
+      "D. GC 能保证程序的内存占用始终有上界"
+    ],
+    "answer": "B",
+    "hint": "区分“不可达对象”与“不再需要的对象”。",
+    "explanation": "追踪式 GC 的正确性判据是根可达性，而不是“程序将来是否还会用”。一个对象若被静态缓存、集合或未注销的监听器一直引用，它在 GC 看来仍可达，因而不会被回收，即使逻辑上已经无用；这是逻辑泄漏，GC 无能为力。A、D 都错：内存占用无上界时，只要对象仍可达，GC 不会打破这种引用。C 错：追踪式 GC 从根做可达性分析，可以回收不可达的环；单独用引用计数才会被环困住（需弱引用或环检测器）。"
+  },
+  {
+    "id": "lang/programming-language-principles/memory-concurrency#2",
+    "node": "lang/programming-language-principles/memory-concurrency",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "从回收时机、停顿、环、开销与正确性条件比较引用计数（RC）和追踪式 GC。",
+    "options": [],
+    "answer": "RC 在计数归零时立即回收，回收时机确定、无需全局停顿，但每次引用更新都要增减计数（多线程还需同步计数），且单独无法回收环，需要弱引用或环检测器。追踪式 GC 在分配触发时从根做可达性分析，可回收环，但可能造成停顿（并发/增量收集可缓解），且需要能识别根与指针布局；它按可达性而非“不再需要”判定存活。",
+    "hint": "抓住“归零立即回收”与“从根可达性分析”两套判据。",
+    "explanation": "引用计数把“有多少条引用指向它”作为回收依据：赋值/传参时加一，离开作用域或改指向时减一，归零即析构，因此回收时机可预测、对象死亡可立即释放资源，适合实时性要求高的场景；代价是计数更新分布到每次引用操作，且环（$A\\to B\\to A$）即使不可达也使计数不为零。追踪式 GC 从栈、寄存器、全局变量等根出发标记所有可达对象，再清扫或复制，能回收环；优点是回收代价与分配触发的时机相关、无需每次引用维护计数，缺点是需要安全点/停顿、移动对象要更新指针、精确收集依赖类型与根信息。两者都只是回收“不可达”的对象，都不能自动处理逻辑泄漏。"
+  },
+  {
+    "id": "lang/programming-language-principles/memory-concurrency#3",
+    "node": "lang/programming-language-principles/memory-concurrency",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两个线程各执行一次 `x := x + 1`（$x$ 初值 0，读写非原子），最终 $x$ 的可能值是什么？若改为对同一原子对象执行 `fetch_add(1)` 呢？",
+    "options": [],
+    "answer": "非原子时最终值可能为 1 或 2；若每次只是读取、加一、写回且两线程各执行一次，则丢失更新时得到 1，否则为 2（初值 0，无其他操作）。改为对同一原子对象 `fetch_add(1)` 时必为 2。",
+    "hint": "列举读-读-写-写的交错；再想原子读改写是否有单一修改顺序。",
+    "explanation": "非原子的 `x := x + 1` 由读、加、写三步组成，可能出现：线程 1 读 0，线程 2 读 0，线程 1 写 1，线程 2 写 1，终值 1，即一次更新被丢失。若两次读与两次写适当串行，终值可为 2。原子 `fetch_add` 是不可分割的读改写：每个操作读取该原子对象修改顺序中的前一个值并写入加一后的值，两个操作在该对象的修改顺序中有一个先后，故总计加 2，终值必为 2（假设没有其他线程操作、无溢出）。注意“不会丢失这一次更新”说的是该原子对象本身，不表示与它相关的其他非原子变量自动有顺序。"
+  },
+  {
+    "id": "lang/programming-language-principles/memory-concurrency#4",
+    "node": "lang/programming-language-principles/memory-concurrency",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 C/C++ 原子操作与内存序，下列说法正确的是：",
+    "options": [
+      "A. `memory_order_relaxed` 的 `fetch_add(1)` 仍然可能丢失某次更新",
+      "B. 两个线程对初值为 0 的同一原子计数器各做一次 `fetch_add(1, memory_order_relaxed)`，结果必为 2；但 relaxed 不建立与其他变量访问之间的 happens-before 顺序",
+      "C. 用 `volatile` 变量可以替代 acquire/release 原子操作来发布数据给其他线程",
+      "D. 只要一个普通变量只被一个线程写入、其他线程只读，就不需要任何同步"
+    ],
+    "answer": "B",
+    "hint": "分开看“原子性/修改顺序”与“是否建立跨线程同步”。",
+    "explanation": "原子读改写（RMW）在同一原子对象的修改顺序中占据一个位置：`fetch_add(1, relaxed)` 仍不可分割地读取前值并写入加一后的值，因此对同一对象的两个这样的操作不会丢失更新，计数为 2。但 `relaxed` 只保证原子性和该对象的修改顺序，不建立 synchronizes-with 边，所以不能由此推出其他普通变量的写对另一线程可见；要发布数据需 `release` 存储与读到该值的 `acquire` 加载配对。A 把原子性与可见性混为一谈；`volatile` 不保证原子性、也不建立内存同步，C 错；D 仍构成数据竞争（必须至少一个是非原子的，且没有 happens-before），单写多读也需要正确同步（如原子或锁），D 错。"
+  },
+  {
+    "id": "lang/programming-language-principles/memory-concurrency#5",
+    "node": "lang/programming-language-principles/memory-concurrency",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "说明 Peterson 互斥算法在顺序一致性（SC）下满足互斥性的证明思路；并说明在 TSO 或更弱内存模型下为什么可能失效、可用什么机制修复。",
+    "options": [],
+    "answer": "线程 $i$ 先置 $flag[i]=true$，再置 $turn=j$，然后等待 `while(flag[j] && turn==j)`。若两线程同时在临界区，则两个 flag 都为 true（直到退出才清）。考察两次对 $turn$ 的写中较晚的一次：若线程 $i$ 较晚写 $turn:=j$，此时 $flag[j]$ 已为 true 且 $turn=j$，$i$ 必在等待条件上停住，不可能进入临界区，矛盾。弱内存模型中普通存储可能被缓冲/重排，双方可能都读到旧值而同时进入；需用栅栏或原子 acquire/release 建立顺序。",
+    "hint": "SC 下所有操作有一个全序，取“较晚的 turn 写”来导出矛盾。",
+    "explanation": "先设两线程都获得锁并进入临界区。由于 $flag$ 只有在离开临界区后才清除，此时 $flag[0]=flag[1]=true$。线程 $i$ 的写序列是 `flag[i]=true; turn=j;`，而 $j$ 也写过 `turn=i`。在 SC 下两次 $turn$ 写有一个先后，设线程 $i$ 的写更晚，于是此刻 $turn=j$ 且不会再被 $j$ 改写（$j$ 若要改写需再次进入，违反互斥假设），而 $flag[j]=true$，所以 $i$ 的 `while(flag[j] && turn==j)` 为真，$i$ 无法进入临界区，与假设矛盾。顺序一致性提供全序且读看到最新写，因此证明成立。TSO 下写可能暂存在 store buffer 中，双方可能都在对方写可见前读取 flag，从而同时通过等待；需要内存栅栏（如 `std::atomic_thread_fence(seq_cst)` 或对 flag/turn 使用适当的 acquire/release 操作）来恢复所需次序。注意 Peterson 算法要求普通读取也遵守适当语义，单纯把所有访问都设 relaxed 通常不够。"
+  },
+  {
+    "id": "lang/programming-language-principles/paradigms-logic#1",
+    "node": "lang/programming-language-principles/paradigms-logic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于引用透明（referential transparency），下列哪项最准确？",
+    "options": [
+      "A. 引用透明意味着任意两个文本相同的表达式都可在任意上下文中互相替换",
+      "B. 若表达式在语言的语义下与它的值可观察等价，则用值替换它不改变上下文行为；纯函数式借此做等式推理，但仍须考虑非终止与求值策略",
+      "C. 引用透明要求所有函数都是全函数（对每个输入都终止）",
+      "D. 引用透明等价于使用惰性求值"
+    ],
+    "answer": "B",
+    "hint": "关键词是“不改变可观察行为”，而不是“任何重写都成立”。",
+    "explanation": "引用透明是说在给定语言的语义下，表达式 $e$ 与它求值得到的值在上下文中可互换而不改变可观察行为；这让 `map f (map g xs) = map (f . g) xs` 这类等式推理成立。它不等同于全性：`undefined` 与不终止的递归在指称语义里是底元素，仍是纯的；也不等同于惰性求值：严格语言同样可以引用透明。可替换性总是相对于语义，例如 CBV 中 `(λx.42) undefined` 发散而 42 不，不能仅按文本做替换；Haskell 的 `seq` 也观察求值程度，代数重写需在该语言的理论下证明。"
+  },
+  {
+    "id": "lang/programming-language-principles/paradigms-logic#2",
+    "node": "lang/programming-language-principles/paradigms-logic",
+    "difficulty": 2,
+    "type": "short",
+    "question": "设子句为 `append([],Ys,Ys).` 与 `append([X|Xs],Ys,[X|Zs]) :- append(Xs,Ys,Zs).`。说明查询 `append([1],[2],X)` 如何经合一与 SLD 归约得到 `X=[1,2]`；并写出 `append(X,Y,[1,2])` 在回溯时依次得到的三个解。",
+    "options": [],
+    "answer": "查询 `append([1],[2],X)` 与第二条子句头合一：$X_0=1$、$Xs=[]$、$Ys=[2]$、$X=[1|Zs]$；新目标 `append([],[2],Zs)` 再与事实合一得 $Zs=[2]$，故 $X=[1,2]$。反向查询按回溯依次得：$X=[]$、$Y=[1,2]$；$X=[1]$、$Y=[2]$；$X=[1,2]$、$Y=[]$。",
+    "hint": "先做变量换名，再与子句头逐层合一；反向查询本质上是“把表在某个位置切开”。",
+    "explanation": "SLD 归约每一步选取目标中最左文字，与一条子句头做 mgu 合一，并用子句体替换。对 `append([1],[2],X)`，事实子句 `append([],Ys,Ys)` 要求第一个参数是空表，不合一而失败，只能选第二条子句。子句变量先改名，头 `append([X0|Xs],Ys,[X0|Zs])` 与查询合一给出 $X_0=1$、$Xs=[]$、$Ys=[2]$、$X=[1|Zs]$；新目标 `append([], [2], Zs)` 与事实头合一，得 $Zs=[2]$，于是 $X=[1,2]$。对 `append(X,Y,[1,2])`，先与事实合一得 $X=[]$、$Y=[1,2]$；回溯改与第二条子句合一得 $X=[1|Xs]$、$Y=Ys$ 及新目标 `append(Xs,Y,[2])`，其事实解给 $X=[1]$、$Y=[2]$，递归解给 $X=[1,2]$、$Y=[]$。Prolog 采用深度优先、从左到右的搜索：如果递归子句写在前且表未知，可能陷入无限分支，这说明“声明式”的 Horn 子句语义与操作搜索并不总一致。"
+  },
+  {
+    "id": "lang/programming-language-principles/paradigms-logic#3",
+    "node": "lang/programming-language-principles/paradigms-logic",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求项 $f(X,g(Y))$ 与 $f(g(Z),W)$ 的最一般合一元（mgu）；并说明什么时候合一会因 occurs check 失败。",
+    "options": [],
+    "answer": "mgu 为 $\\{X\\mapsto g(Z),\\ W\\mapsto g(Y)\\}$。当要求把变量 $X$ 与某个含有 $X$ 的项（如 $f(X)$）合一时，occurs check 失败。",
+    "hint": "从外层构造子开始逐对比较参数；变量可绑定到项，但该变量不能出现在被绑定的项里。",
+    "explanation": "两个项的最外层都是 $f$，逐对比较参数：第一对 $X$ 与 $g(Z)$，$X$ 是变量且不出现在 $g(Z)$ 中，得 $X\\mapsto g(Z)$；第二对 $g(Y)$ 与 $W$，得 $W\\mapsto g(Y)$。两个替换作用在不同变量上、彼此相容，且没有进一步约束，所以它就是最一般合一元：任何其他合一都是这个 mgu 的更强实例。occurs check 检查绑定 $X\\mapsto t$ 时 $X$ 是否出现在 $t$ 中；例如合一 $X$ 与 $f(X)$ 时会失败，因为不存在有限项满足 $X=f(X)$。若像某些 Prolog 实现那样省略检查，可能构造循环项，在推理中使用时需意识到它不属于有限树语义。"
+  },
+  {
+    "id": "lang/programming-language-principles/paradigms-logic#4",
+    "node": "lang/programming-language-principles/paradigms-logic",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于代数效应（algebraic effects）及其处理器，下列说法正确的是：",
+    "options": [
+      "A. 处理器对每个操作只能中止计算、不恢复续延，否则类型系统不允许",
+      "B. 处理器接收操作所在续延 $k$，可以恢复 $k$ 零次、一次或多次；异常是不恢复续延的特例，非确定性 `choose` 可两次恢复 $k$ 分别探索两个分支",
+      "C. 代数效应只能表达异常，不能表达状态、生成器或异步",
+      "D. 与 Monad 相比，代数效应必须在所有类型中显式使用 $\\forall$ 量化才能运行"
+    ],
+    "answer": "B",
+    "hint": "想一想一个会“二分”的处理器需要执行两次续延。",
+    "explanation": "代数效应把“使用效果”的操作用签名声明，把“解释效果”交给处理器；处理器为每个操作给出子句，接收操作发生处的续延 $k$，并可选择是否以及如何恢复它。异常处理器丢弃续延（恢复零次），生成器保留续延供下次继续（一次），非确定性处理器把续延复制成两份（多次）以遍历所有分支，状态与异步也可用适当的一次性续延实现。因此 A、C 都错。它与 Monad 是两种效果组织方式，不要求在所有类型中显式写 $\\forall$，D 错。多次恢复要求续延可复制，若续延捕获了线性资源（如已获取的锁）则需格外小心，可用类型系统限制为 one-shot。"
+  },
+  {
+    "id": "lang/programming-language-principles/paradigms-logic#5",
+    "node": "lang/programming-language-principles/paradigms-logic",
+    "difficulty": 5,
+    "type": "mcq",
+    "question": "在简单类型 λ 演算（STLC）中加入一般递归（如对每个类型 $\\tau$ 加常量 $\\mathbf{fix}_\\tau:(\\tau\\to\\tau)\\to\\tau$ 及归约规则），下列说法正确的是：",
+    "options": [
+      "A. 类型检查变得不可判定，因为类型不再能被静态检查",
+      "B. 类型检查仍可判定；强正规化丧失、表达力提升到 Turing 完备，且在 Curry–Howard 对应下系统作为逻辑不再一致",
+      "C. 系统仍然强正规化，但只能表达自然数上的减法",
+      "D. 加入 fix 不会改变系统的逻辑一致性，因为类型仍然保证所有程序终止"
+    ],
+    "answer": "B",
+    "hint": "类型检查是“给定类型标注找推导”，与“程序是否终止”是两件事。",
+    "explanation": "在 STLC 上增加 `fix` 常量只需在类型规则中写 $\\Gamma\\vdash\\mathbf{fix}_\\tau:(\\tau\\to\\tau)\\to\\tau$；给定类型标注后，检查仍是语法导向、可判定的，故 A 错。`fix` 的归约 $\\mathbf{fix}_\\tau\\,f\\to f\\,(\\mathbf{fix}_\\tau\\,f)$ 允许构造任意递归，因此不再强正规化（例如 $\\mathbf{fix}_{\\mathbf{Nat}}\\,(\\lambda x.x)$ 发散），但能编码所有递归函数，达到 Turing 完备（故 C、D 所说的“仍强正规化/所有程序终止”都错）。在 Curry–Howard 对应中，类型对应命题、项对应证明；`fix` 让任意类型都有居留项（取 $\\mathbf{fix}_\\tau(\\lambda x.x)$），相当于允许证明任意命题，逻辑因此不一致。这正说明表达力、总性与逻辑一致性之间的权衡。"
+  }
+]

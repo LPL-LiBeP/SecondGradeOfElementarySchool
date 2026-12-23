@@ -1,12 +1,12 @@
 # 本科与研究生知识体系图谱 + 针对性习题
 
-个人向的本科 + 研究生主干课程知识库：数学、物理、化学、计算机四大学科共 101 门课程、611 个知识节点。其中本科课程 75 门（数学 26 门、物理 20 门、化学 15 门、计算机 14 门，共 455 个节点），研究生课程 26 门（数学 7 门、物理 7 门、化学 6 门、计算机 6 门，共 156 个节点）；611 个节点正文已全部完成（无 `status: stub` 骨架），配套习题 **3814 道**（数学 1373、物理 1003、化学 746、计算机 692），平均每个节点 5 题以上。
+个人向的本科 + 研究生主干课程知识库：数学、物理、化学、计算机、电子电气、机械与能源、编程语言、医学八大学科共 136 门课程、821 个知识节点。其中本科课程 110 门（数学 26 门、物理 20 门、化学 15 门、计算机 14 门、电子电气 9 门、机械与能源 6 门、编程语言 5 门、医学 15 门，共 665 个节点），研究生课程 26 门（数学 7 门、物理 7 门、化学 6 门、计算机 6 门，共 156 个节点）；821 个节点正文已全部完成（无 `status: stub` 骨架），配套习题 **4864 道**（数学 1373、物理 1003、化学 746、计算机 692、电子电气 270、机械与能源 180、编程语言 150、医学 450），平均每个节点约 5.9 题。
 
 ## 快速开始
 
 ```powershell
 node scripts/validate.mjs        # 校验节点、链接、习题关联
-node scripts/build-toc.mjs       # 生成根目录的《目录.md》（四学科 · 课程 · 节点总目录）与 graph/course-dependencies.json（课程先修关系）
+node scripts/build-toc.mjs       # 生成根目录的《目录.md》（八学科 · 课程 · 节点总目录）与 graph/course-dependencies.json（课程先修关系）
 node scripts/build-graph.mjs     # 生成 graph/graph.json、knowledge-map.html、map.md
 node scripts/quiz.mjs --subject math --count 5          # 抽题
 node scripts/quiz.mjs --interactive --node math/analysis/real-numbers
@@ -25,7 +25,7 @@ cd web && cp .env.example .env && npm install && npm start
 # 默认 http://0.0.0.0:3780
 ```
 
-总目录见根目录的 `目录.md`（按学科/课程/学习顺序列出全部 611 个节点，本科与研究生课程分节展示），开头附有**课程依赖关系**（每学科 Mermaid 先修图 + 先修表 + 按依赖层级的建议修读顺序）；课程先修数据也可在 `graph/course-dependencies.json` 中查看，源定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`（研究生课程定义在 `scripts/graduate-catalog.mjs`）。
+总目录见根目录的 `目录.md`（按学科/课程/学习顺序列出全部 821 个节点，本科与研究生课程分节展示），开头附有**课程依赖关系**（每学科 Mermaid 先修图 + 先修表 + 按依赖层级的建议修读顺序）；课程先修数据也可在 `graph/course-dependencies.json` 中查看，源定义在 `scripts/catalog.mjs` 的 `COURSE_PREREQUISITES`（研究生课程定义在 `scripts/graduate-catalog.mjs`）。
 用浏览器打开 `graph/knowledge-map.html` 查看跨课程知识图谱（离线可用，无需服务器）。
 在全部节点就绪后，`progress.mjs next` 会按前置关系推荐下一步可学节点。
 
@@ -49,6 +49,10 @@ cd web && cp .env.example .env && npm install && npm start
 | 物理（20 门） | 力学 mechanics、热学 thermology、电磁学 electromagnetism、光学 optics、理论力学 theoretical-mechanics、电动力学 electrodynamics、量子力学 quantum-mechanics、统计力学 statistical-mechanics、原子物理学 atomic-physics、数学物理方法 mathematical-physics-methods、固体物理 solid-state-physics、计算物理 computational-physics、物理实验 physics-experiment、近代物理实验 modern-physics-experiment、天体物理 astrophysics、广义相对论 general-relativity、粒子物理与核物理 particle-nuclear-physics、量子信息与量子计算 quantum-information、等离子体物理 plasma-physics、半导体物理 semiconductor-physics |
 | 化学（15 门） | 无机化学 inorganic、有机化学 organic、分析化学 analytical、物理化学 physical-chem、普通化学 general-chemistry、结构化学 structural-chemistry、仪器分析 instrumental-analysis、高分子化学 polymer-chemistry、高分子物理 polymer-physics、生物化学 biochemistry、化工基础 chemical-engineering-basics、计算化学 computational-chemistry、材料化学 materials-chemistry、环境化学 environmental-chemistry、化学实验 chemical-experiments |
 | 计算机（14 门） | 计算机组成原理 computer-organization、数据结构与算法 data-structures、计算机网络 networks、操作系统 operating-systems、离散数学 discrete-math、算法设计与分析 algorithm-design、数字逻辑 digital-logic、数据库系统 database-systems、编译原理 compilers、软件工程 software-engineering、计算机图形学 computer-graphics、人工智能导论 artificial-intelligence、机器学习 machine-learning、计算理论 theory-of-computation |
+| 电子电气（9 门） | 电路分析 circuit-analysis、模拟电子技术 analog-electronics、数字电子技术 digital-electronics、信号与系统 signals-systems、自动控制原理 control-theory、电磁场与电磁波 electromagnetic-fields、通信原理 communication-principles、电力电子技术 power-electronics、电机学 electric-machinery |
+| 机械与能源（6 门） | 工程力学 engineering-mechanics、流体力学 fluid-mechanics、工程热力学 engineering-thermodynamics、传热学 heat-transfer、机械原理 theory-of-machines、机械设计基础 machine-design |
+| 编程语言（5 门） | C 语言程序设计 c-programming、C++ 程序设计 cpp-programming、Python 程序设计 python-programming、Java 程序设计 java-programming、编程语言原理 programming-language-principles |
+| 医学（15 门） | 系统解剖学 anatomy、组织学与胚胎学 histology-embryology、生理学 physiology、医学免疫学 medical-immunology、医学微生物学 medical-microbiology、病理学 pathology、病理生理学 pathophysiology、药理学 pharmacology、诊断学 diagnostics、医学影像学 medical-imaging、内科学 internal-medicine、外科学 surgery、妇产科学 obstetrics-gynecology、儿科学 pediatrics、神经病学 neurology |
 
 ### 研究生课程（26 门）
 

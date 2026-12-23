@@ -1,0 +1,382 @@
+[
+  {
+    "id": "ee/circuit-analysis/circuit-laws#1",
+    "node": "ee/circuit-analysis/circuit-laws",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某二端元件采用关联参考方向，已知 $u=5\\,\\text{V}$，$i=-2\\,\\text{A}$。该元件吸收或发出的功率为（　）。",
+    "options": [
+      "A. 吸收 $10\\,\\text{W}$",
+      "B. 吸收 $5\\,\\text{W}$",
+      "C. 发出 $5\\,\\text{W}$",
+      "D. 发出 $10\\,\\text{W}$"
+    ],
+    "answer": "D",
+    "hint": "先按 $p=ui$ 计算吸收功率，再由符号判断实际吸收还是发出。",
+    "explanation": "在关联参考方向下，吸收功率 $p=ui=5\\times(-2)=-10\\,\\text{W}$。$p<0$ 表示实际发出功率，大小为 $10\\,\\text{W}$，故 D 正确。A 忽略了负号；B、C 错把功率大小当成 $5\\,\\text{W}$。参考方向改变时 $u$ 或 $i$ 的符号会随之改变，但功率的物理结论不变。"
+  },
+  {
+    "id": "ee/circuit-analysis/circuit-laws#2",
+    "node": "ee/circuit-analysis/circuit-laws",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一个连通网络有 $4$ 个节点、$7$ 条支路。关于其独立 KCL 方程数和独立 KVL 方程数，正确的是（　）。",
+    "options": [
+      "A. 独立 KCL 方程 $3$ 个，独立 KVL 方程 $3$ 个",
+      "B. 独立 KCL 方程 $4$ 个，独立 KVL 方程 $3$ 个",
+      "C. 独立 KCL 方程 $3$ 个，独立 KVL 方程 $4$ 个",
+      "D. 独立 KCL 方程 $4$ 个，独立 KVL 方程 $4$ 个"
+    ],
+    "answer": "C",
+    "hint": "对连通网络，独立 KCL 方程数为 $n-1$，独立 KVL 方程数为 $b-n+1$。",
+    "explanation": "连通网络有 $n=4$ 个节点、$b=7$ 条支路。全部节点 KCL 方程之和恒为零，故只有 $n-1=3$ 个独立 KCL 方程；基本回路数为 $b-n+1=7-4+1=4$，对应 $4$ 个独立 KVL 方程。因此 C 正确，其余选项混淆了 $n$ 与 $n-1$ 或 $b-n+1$。这两个数相加为 $b$，与支路数一致。"
+  },
+  {
+    "id": "ee/circuit-analysis/circuit-laws#3",
+    "node": "ee/circuit-analysis/circuit-laws",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "节点 a 经 $2\\,\\Omega$ 电阻接 $6\\,\\text{V}$ 独立电压源正极，电压源负极接地；节点 a 还经 $3\\,\\Omega$ 电阻接地，并接有 $1\\,\\text{A}$ 独立电流源由 a 流向地。取地为参考节点，求节点电压 $v_a$、$3\\,\\Omega$ 电阻电流（设由 a 流向地），并用功率平衡检验结果。",
+    "options": [],
+    "answer": "$v_a=2.4\\,\\text{V}$，$i_{3\\Omega}=0.8\\,\\text{A}$；电压源发出 $10.8\\,\\text{W}$，两电阻共吸收 $8.4\\,\\text{W}$，电流源吸收 $2.4\\,\\text{W}$。",
+    "hint": "对节点 a 列写 KCL，把电压源支路电流写成 $(6-v_a)/2$。",
+    "explanation": "对节点 a 列 KCL：$\\frac{6-v_a}{2}=\\frac{v_a}{3}+1$。两边乘 6 得 $3(6-v_a)=2v_a+6$，即 $18-3v_a=2v_a+6$，解得 $v_a=2.4\\,\\text{V}$。$2\\,\\Omega$ 支路电流 $(6-2.4)/2=1.8\\,\\text{A}$（流入 a），$3\\,\\Omega$ 支路 $i_{3\\Omega}=2.4/3=0.8\\,\\text{A}$（a 到地）；$1.8=0.8+1$，KCL 满足。功率：$6\\,\\text{V}$ 源供 $6\\times1.8=10.8\\,\\text{W}$；$2\\,\\Omega$ 吸 $1.8^2\\times2=6.48\\,\\text{W}$，$3\\,\\Omega$ 吸 $0.8^2\\times3=1.92\\,\\text{W}$；$1\\,\\text{A}$ 电流源的电流由 a 端流入、从接地端流出，其端电压为 $v_a=2.4\\,\\text{V}$，故吸收 $2.4\\,\\text{W}$。$6.48+1.92+2.4=10.8$，功率平衡。"
+  },
+  {
+    "id": "ee/circuit-analysis/circuit-laws#4",
+    "node": "ee/circuit-analysis/circuit-laws",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设连通网络有 $n$ 个节点、$b$ 条支路，选定参考节点后，节点—支路关联矩阵的约化矩阵为 $\\mathbf A$（$(n-1)\\times b$）。试证明：独立 KCL 方程数为 $n-1$，独立 KVL 方程数为 $b-n+1$。",
+    "options": [],
+    "answer": "证明要点：关联矩阵每列有一个 $+1$、一个 $-1$，行和为零，故秩不超过 $n-1$；连通性保证秩恰为 $n-1$，故 KCL 给出 $n-1$ 个独立方程。KVL 可写成 $\\mathbf u=\\mathbf A^{\\mathsf T}\\mathbf u_n$，支路电压只由 $n-1$ 个独立节点电压决定，故独立 KVL 数为 $b-(n-1)=b-n+1$。",
+    "hint": "从关联矩阵的秩和生成树（树支数 $n-1$）两方面计数。",
+    "explanation": "将每条支路规定一个方向，关联矩阵 $\\mathbf A$ 的每一列在该支路起点对应行取 $+1$、终点对应行取 $-1$，其余为零，因此 $\\mathbf A^{\\mathsf T}\\mathbf u_n$ 恰由节点电位差给出所有支路电压，KVL 自动满足。首先列和为零，说明 $n$ 个节点 KCL 中至少有一个不独立。对连通图，选一棵生成树，树支数为 $n-1$；把树支排在前面后，对叶节点逐次消去可验证约化矩阵中树支所对应的 $(n-1)$ 阶子阵可逆，于是 $\\operatorname{rank}\\mathbf A=n-1$。因此 $\\mathbf A\\mathbf i=\\mathbf 0$ 的独立方程数为 $n-1$。其次，满足 KVL 的支路电压由 $n-1$ 个独立节点电压参数化，全部 $b$ 个支路电压中只有 $n-1$ 个自由度，独立约束数为 $b-(n-1)=b-n+1$，这也等于基本回路数。证毕。"
+  },
+  {
+    "id": "ee/circuit-analysis/circuit-laws#5",
+    "node": "ee/circuit-analysis/circuit-laws",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "节点 a 经 $2\\,\\Omega$ 电阻接 $10\\,\\text{V}$ 电压源正极（负极接地）；节点 a 经 $4\\,\\Omega$ 电阻接地；a 到地另接一个压控电流源，电流为 $0.5v_a$（$v_a$ 采用 V 为单位，跨导为 $0.5\\,\\text{S}$，方向由 a 流向地），其中 $v_a$ 为节点电压。求 $v_a$，并求电压源、两电阻和压控电流源的功率（说明吸收或发出）。",
+    "options": [],
+    "answer": "$v_a=4\\,\\text{V}$；$10\\,\\text{V}$ 电压源发出 $30\\,\\text{W}$，$2\\,\\Omega$ 电阻吸收 $18\\,\\text{W}$，$4\\,\\Omega$ 电阻吸收 $4\\,\\text{W}$，压控电流源吸收 $8\\,\\text{W}$。",
+    "hint": "受控源不是独立源，列 KCL 时保留 $0.5v_a$ 项，并把它的功率计入平衡。",
+    "explanation": "对节点 a 列 KCL：$\\frac{10-v_a}{2}=\\frac{v_a}{4}+0.5v_a$。两边乘 4：$2(10-v_a)=v_a+2v_a$，即 $20-2v_a=3v_a$，得 $v_a=4\\,\\text{V}$。电压源支路电流 $(10-4)/2=3\\,\\text{A}$。功率：电压源供 $10\\times3=30\\,\\text{W}$；$2\\,\\Omega$ 吸 $3^2\\times2=18\\,\\text{W}$；$4\\,\\Omega$ 吸 $4^2/4=4\\,\\text{W}$；受控源电流 $0.5\\times4=2\\,\\text{A}$ 由 a 流向地，电流从其电压正端 a 流入，吸收 $4\\times2=8\\,\\text{W}$。$18+4+8=30$，功率平衡。可见受控源可以吸收功率，不能把它简单当作“发出功率的电源”。"
+  },
+  {
+    "id": "ee/circuit-analysis/resistive-networks#1",
+    "node": "ee/circuit-analysis/resistive-networks",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "用叠加定理求解线性电路时，让某一独立源单独作用、其余独立源置零的正确做法是（　）。",
+    "options": [
+      "A. 其余独立电压源开路，独立电流源短路，受控源也置零",
+      "B. 其余独立电压源短路，独立电流源开路，受控源也置零",
+      "C. 其余独立电压源、独立电流源均短路，受控源保留",
+      "D. 其余独立电压源短路，独立电流源开路，受控源保留"
+    ],
+    "answer": "D",
+    "hint": "电压源置零为什么？电流源置零为什么？受控源是否随独立源一起置零？",
+    "explanation": "叠加定理只适用于线性电路。每个独立源单独作用时，其余独立电压源用短路线代替（电压为零），独立电流源用开路代替（电流为零）；受控源由支路电流、电压控制，是电路结构的组成部分，必须保留。故 D 正确。A、B、C 均错误。叠加时还要注意各响应分量的参考方向。"
+  },
+  {
+    "id": "ee/circuit-analysis/resistive-networks#2",
+    "node": "ee/circuit-analysis/resistive-networks",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一个 $12\\,\\text{V}$ 独立电压源与 $4\\,\\Omega$ 电阻串联。求其等效电流源模型（电流源大小、并联电阻）；若在该等效电路两端接 $6\\,\\Omega$ 负载电阻，求负载电压和电流。",
+    "options": [],
+    "answer": "等效为 $3\\,\\text{A}$ 电流源与 $4\\,\\Omega$ 电阻并联；$U_L=7.2\\,\\text{V}$，$I_L=1.2\\,\\text{A}$。",
+    "hint": "电压源串电阻化为电流源并电阻时，$I_S=U_S/R_S$，$R_S$ 不变；注意端口外接负载后 $R_S$ 与 $R_L$ 分流。",
+    "explanation": "由电源等效变换，$I_S=U_S/R_S=12/4=3\\,\\text{A}$，并联内阻仍为 $4\\,\\Omega$。外接 $R_L=6\\,\\Omega$ 后，$R_S\\parallel R_L=\\frac{4\\times6}{4+6}=2.4\\,\\Omega$，端口电压 $U_L=3\\times2.4=7.2\\,\\text{V}$，负载电流 $I_L=U_L/6=1.2\\,\\text{A}$（也可用分流：$I_L=3\\times\\frac{4}{4+6}=1.2\\,\\text{A}$）。"
+  },
+  {
+    "id": "ee/circuit-analysis/resistive-networks#3",
+    "node": "ee/circuit-analysis/resistive-networks",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "电路如下：$6\\,\\text{V}$ 独立电压源正极接节点 a、负极接节点 b；节点 a 经 $4\\,\\Omega$ 电阻接地，节点 b 经 $2\\,\\Omega$ 电阻接地；另有 $3\\,\\text{A}$ 独立电流源由地注入节点 b。求 $v_a$ 和 $v_b$。",
+    "options": [],
+    "answer": "$v_a=8\\,\\text{V}$，$v_b=2\\,\\text{V}$。",
+    "hint": "把理想电压源两端节点 a、b 合为一个超节点，对超节点列 KCL，再补上 $v_a-v_b=6$。",
+    "explanation": "把 a、b 看作超节点，对其列 KCL：$\\frac{v_a}{4}+\\frac{v_b}{2}=3$；电压源约束为 $v_a-v_b=6$。代入 $v_a=v_b+6$：$\\frac{v_b+6}{4}+\\frac{v_b}{2}=3$，乘 4 得 $v_b+6+2v_b=12$，故 $v_b=2\\,\\text{V}$，$v_a=8\\,\\text{V}$。校验：$8/4=2\\,\\text{A}$ 从 a 流入地，$2/2=1\\,\\text{A}$ 从 b 流入地，合计 $3\\,\\text{A}$，恰由电流源注入超节点。"
+  },
+  {
+    "id": "ee/circuit-analysis/resistive-networks#4",
+    "node": "ee/circuit-analysis/resistive-networks",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "线性含源二端网络端口为 a、b（a 为正端），内部由三部分构成：$3\\,\\Omega$ 电阻接在 a、b 间；压控电流源 $0.5u$ 由 a 流向 b（互导为 $0.5\\,\\text{S}$，$u=u_{ab}$ 以 V 计）；$2\\,\\text{A}$ 独立电流源由 b 流向 a。求开路电压 $U_{oc}$ 和等效电阻 $R_{eq}$。",
+    "options": [],
+    "answer": "$U_{oc}=2.4\\,\\text{V}$，$R_{eq}=1.2\\,\\Omega$。",
+    "hint": "开路时端口电流为零，但内部 $3\\,\\Omega$ 电阻和受控源仍有电流；求 $R_{eq}$ 时独立源置零、受控源保留并外加测试源。",
+    "explanation": "开路时设 $u_{ab}=U_{oc}$。对节点 a 列 KCL（流出为正）：$\\frac{u}{3}+0.5u=2$，即 $\\left(\\frac13+\\frac12\\right)u=\\frac56u=2$，得 $u=2.4\\,\\text{V}$，所以 $U_{oc}=2.4\\,\\text{V}$。求等效电阻时把 $2\\,\\text{A}$ 独立源开路，在 a、b 间外加测试电压 $u$：流入 a 的测试电流 $i=\\frac{u}{3}+0.5u=\\frac56u$，故 $R_{eq}=\\frac{u}{i}=\\frac65=1.2\\,\\Omega$。也可由短路电流验证：短路时 $u=0$，受控源与 $3\\,\\Omega$ 电阻电流均为零，$I_{sc}=2\\,\\text{A}$，$R_{eq}=U_{oc}/I_{sc}=1.2\\,\\Omega$。注意求内阻时受控源不能置零。"
+  },
+  {
+    "id": "ee/circuit-analysis/resistive-networks#5",
+    "node": "ee/circuit-analysis/resistive-networks",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "在上题网络的 a、b 端接可变负载电阻 $R_L$。求 $R_L$ 为何值时获得最大功率，最大功率 $P_{\\max}$ 是多少？此时含源网络等效内阻消耗的功率、等效电压源发出的功率以及传输效率各为多少？",
+    "options": [],
+    "answer": "$R_L=1.2\\,\\Omega$ 时 $P_{\\max}=1.2\\,\\text{W}$；等效内阻消耗 $1.2\\,\\text{W}$，等效电压源发出 $2.4\\,\\text{W}$，效率 $50\\%$。",
+    "hint": "先用戴维南等效，再对 $P_L=\\frac{U_{oc}^2R_L}{(R_{eq}+R_L)^2}$ 求极值；最大功率传输条件与效率最高条件不是一回事。",
+    "explanation": "由戴维南等效，$U_{oc}=2.4\\,\\text{V}$，$R_{eq}=1.2\\,\\Omega$。负载功率 $P_L=\\frac{U_{oc}^2R_L}{(R_{eq}+R_L)^2}$。对 $R_L$ 求导（或由 $\\frac{(R_{eq}+R_L)^2}{R_L}$ 最小）得最大功率条件 $R_L=R_{eq}=1.2\\,\\Omega$。此时 $I=\\frac{2.4}{2.4}=1\\,\\text{A}$，$P_{\\max}=I^2R_L=1.2\\,\\text{W}=\\frac{U_{oc}^2}{4R_{eq}}$。内阻消耗 $I^2R_{eq}=1.2\\,\\text{W}$，等效电压源发出 $U_{oc}I=2.4\\,\\text{W}$，效率 $\\eta=\\frac{P_L}{P_L+P_{R_{eq}}}=50\\%$。这说明最大功率传输只追求负载功率最大，并不保证高效率；实际电力系统通常不工作在匹配状态。"
+  },
+  {
+    "id": "ee/circuit-analysis/dynamic-circuits#1",
+    "node": "ee/circuit-analysis/dynamic-circuits",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在直流电源激励的线性电路中，电路达到直流稳态后，电容和电感应如何处理？",
+    "options": [
+      "A. 电容和电感都开路",
+      "B. 电容短路，电感开路",
+      "C. 电容开路，电感短路",
+      "D. 电容和电感都短路"
+    ],
+    "answer": "C",
+    "hint": "直流稳态下，电容电压和电感电流各是什么特征？用元件的伏安关系 $i_C=C\\frac{du_C}{dt}$、$u_L=L\\frac{di_L}{dt}$ 判断。",
+    "explanation": "直流稳态时各电压、电流不随时间变化。对电容，$i_C=C\\frac{du_C}{dt}=0$，故相当于开路；对电感，$u_L=L\\frac{di_L}{dt}=0$，故相当于短路（其电流由外电路决定，不一定为零）。C 正确。B 把两者对调；A、D 不符合元件的伏安关系。注意这只是求直流稳态值时的等效处理，暂态过程中不能这样做。"
+  },
+  {
+    "id": "ee/circuit-analysis/dynamic-circuits#2",
+    "node": "ee/circuit-analysis/dynamic-circuits",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "判断并说明理由：“电路换路时，电容电压 $u_C$ 和电感电流 $i_L$ 一定不能跃变；除它们外，其他电压、电流也一定不能跃变。”换路定则成立的前提是什么？什么情况下 $u_C$ 或 $i_L$ 可能跃变？",
+    "options": [],
+    "answer": "说法不正确。无冲激前提下，换路瞬间 $u_C(0_+)=u_C(0_-)$、$i_L(0_+)=i_L(0_-)$；电阻电流、电容电流、电感电压等其他量可以跃变。若换路产生冲激电流或冲激电压（如电容与理想电压源直接并联、电感与理想电流源直接串联），$u_C$ 或 $i_L$ 也会跃变，需用冲激响应或电荷、磁链守恒另作分析。",
+    "hint": "换路定则来自电荷守恒与磁链守恒，前提是电容电流、电感电压在换路瞬间为有限值。",
+    "explanation": "对电容，$q=Cu_C$，电荷不能突变需要有限电流；若 $i_C$ 在换路瞬间含冲激，则 $u_C$ 可跃变。同理电感 $\\psi=Li_L$，若 $u_L$ 含冲激，$i_L$ 可跃变。在只含电阻、电容、电感及有限值电压/电流源、没有理想开关造成矛盾约束的通常换路情况下，$u_C$ 与 $i_L$ 连续；而电阻的电压、电流由 KVL、KCL 决定，可能随拓扑瞬间改变。即使 $u_C$、$i_L$ 连续，电容电流 $i_C=Cdu_C/dt$、电感电压 $u_L=Ldi_L/dt$ 仍可以跃变。因此换路定则只给出两个状态变量（独立电容电压、独立电感电流）的初始值，其余量必须由 $0_+$ 等效电路重新计算。"
+  },
+  {
+    "id": "ee/circuit-analysis/dynamic-circuits#3",
+    "node": "ee/circuit-analysis/dynamic-circuits",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一阶 RC 充电电路：$10\\,\\text{V}$ 直流电压源经开关和 $R=2\\,\\text{k}\\Omega$ 电阻向 $C=2\\,\\mu\\text{F}$ 电容充电，电容初始未储能。$t=0$ 时开关闭合，以该时刻为计时起点。求时间常数 $\\tau$、电容电压 $u_C(t)$ 与 $t=4\\,\\text{ms}$ 时的 $u_C$；再求 $u_C$ 达到 $9\\,\\text{V}$ 所需的时间。",
+    "options": [],
+    "answer": "$\\tau=4\\,\\text{ms}$，$u_C(t)=10\\left(1-e^{-t/\\tau}\\right)\\,\\text{V}$；$u_C(4\\,\\text{ms})\\approx6.32\\,\\text{V}$；达到 $9\\,\\text{V}$ 约需 $9.21\\,\\text{ms}$。",
+    "hint": "换路后是零状态响应；稳态值、初始值和时间常数三者确定一阶响应。",
+    "explanation": "换路后电路的时间常数 $\\tau=RC=2\\times10^3\\times2\\times10^{-6}=4\\times10^{-3}\\,\\text{s}=4\\,\\text{ms}$。初始 $u_C(0_+)=0$，稳态 $u_C(\\infty)=10\\,\\text{V}$，故零状态响应 $u_C(t)=10\\left(1-e^{-t/4\\,\\text{ms}}\\right)\\,\\text{V}$。$t=4\\,\\text{ms}=\\tau$ 时，$u_C=10(1-e^{-1})\\approx10\\times0.6321=6.32\\,\\text{V}$。令 $10\\left(1-e^{-t/\\tau}\\right)=9$，得 $e^{-t/\\tau}=0.1$，$t=\\tau\\ln10=4\\,\\text{ms}\\times2.3026\\approx9.21\\,\\text{ms}$。物理上，时间常数是电压上升到稳态值 $63.2\\%$ 所需的时间；经 $3\\tau\\sim5\\tau$ 可认为充电基本完成。"
+  },
+  {
+    "id": "ee/circuit-analysis/dynamic-circuits#4",
+    "node": "ee/circuit-analysis/dynamic-circuits",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一阶 RL 放电电路：$R=4\\,\\Omega$ 与 $L=0.8\\,\\text{H}$ 构成闭合回路，无外加电源。$t=0$ 时开关动作后，回路的电感电流 $i_L(0_+)=3\\,\\text{A}$。求时间常数 $\\tau$、$i_L(t)$，$t=0_+$ 时的电感电压 $u_L$ 及电感初始储能，并指出 $u_L$ 与 $i_L$ 的方向关系。",
+    "options": [],
+    "answer": "$\\tau=0.2\\,\\text{s}$，$i_L(t)=3e^{-5t}\\,\\text{A}$；$u_L(0_+)=-12\\,\\text{V}$（$u_L$ 与 $i_L$ 取关联参考方向），初始储能 $3.6\\,\\text{J}$。",
+    "hint": "零输入响应由初始值和 $\\tau=L/R$ 决定；放电时电感电压的实际方向与电流实际方向相反。",
+    "explanation": "时间常数 $\\tau=L/R=0.8/4=0.2\\,\\text{s}$，零输入响应 $i_L(t)=I_0e^{-t/\\tau}=3e^{-5t}\\,\\text{A}$。$RL$ 回路的 KVL 为 $u_L+Ri_L=0$（$u_L$、$i_L$ 取关联参考方向），故 $u_L(t)=-Ri_L(t)=-12e^{-5t}\\,\\text{V}$，$t=0_+$ 时 $u_L(0_+)=-12\\,\\text{V}$。负号表示按关联参考方向计算的电感吸收功率 $u_Li_L$ 为负，电感在释放磁场能量、电阻在消耗能量。初始储能 $W_L(0)=\\frac12LI_0^2=\\frac12\\times0.8\\times3^2=3.6\\,\\text{J}$，最终全部由电阻消耗。"
+  },
+  {
+    "id": "ee/circuit-analysis/dynamic-circuits#5",
+    "node": "ee/circuit-analysis/dynamic-circuits",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "RLC 串联电路中 $L=10\\,\\text{mH}$、$C=1\\,\\mu\\text{F}$。求无阻尼自然角频率 $\\omega_0$ 及使电路处于临界阻尼状态的电阻 $R$；若取 $R=100\\,\\Omega$，判断阻尼状态并求衰减系数 $\\alpha$ 和阻尼振荡角频率 $\\omega_d$。",
+    "options": [],
+    "answer": "$\\omega_0=10^4\\,\\text{rad/s}$；临界阻尼时 $R=200\\,\\Omega$；$R=100\\,\\Omega$ 时为欠阻尼，$\\alpha=5000\\,\\text{s}^{-1}$，$\\omega_d=5000\\sqrt3\\approx8660\\,\\text{rad/s}$。",
+    "hint": "串联 RLC 的 $\\alpha=\\frac{R}{2L}$，$\\omega_0=\\frac{1}{\\sqrt{LC}}$；比较 $\\alpha$ 与 $\\omega_0$ 判断阻尼状态。",
+    "explanation": "$\\omega_0=\\frac{1}{\\sqrt{LC}}=\\frac{1}{\\sqrt{10\\times10^{-3}\\times1\\times10^{-6}}}=\\frac{1}{\\sqrt{10^{-8}}}=10^4\\,\\text{rad/s}$。串联 RLC 的衰减系数 $\\alpha=\\frac{R}{2L}$。临界阻尼时 $\\alpha=\\omega_0$，故 $R=2L\\omega_0=2\\times0.01\\times10^4=200\\,\\Omega$。取 $R=100\\,\\Omega$ 时 $\\alpha=100/(2\\times0.01)=5000\\,\\text{s}^{-1}<\\omega_0$，属于欠阻尼；$\\omega_d=\\sqrt{\\omega_0^2-\\alpha^2}=\\sqrt{10^8-2.5\\times10^7}=\\sqrt{7.5\\times10^7}=5000\\sqrt3\\approx8.66\\times10^3\\,\\text{rad/s}$。临界阻尼给出非振荡的最快衰减；欠阻尼时响应为衰减振荡。"
+  },
+  {
+    "id": "ee/circuit-analysis/sinusoidal-steady-state#1",
+    "node": "ee/circuit-analysis/sinusoidal-steady-state",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某单口网络在正弦稳态下，端口电压 $u(t)=10\\sqrt2\\cos(\\omega t+30^\\circ)\\,\\text{V}$，端口电流 $i(t)=2\\sqrt2\\cos(\\omega t-15^\\circ)\\,\\text{A}$（$i$ 与 $u$ 为关联参考方向）。网络吸收的有功功率为（　）。",
+    "options": [
+      "A. $10\\sqrt2\\approx14.14\\,\\text{W}$",
+      "B. $20\\,\\text{W}$",
+      "C. $10\\,\\text{W}$",
+      "D. $0\\,\\text{W}$"
+    ],
+    "answer": "A",
+    "hint": "先把幅值换算为有效值，再求电压、电流的相位差，$P=UI\\cos\\varphi$。",
+    "explanation": "电压、电流有效值分别为 $U=10\\,\\text{V}$、$I=2\\,\\text{A}$；相位差 $\\varphi=\\varphi_u-\\varphi_i=30^\\circ-(-15^\\circ)=45^\\circ$。有功功率 $P=UI\\cos\\varphi=10\\times2\\times\\cos45^\\circ=10\\sqrt2\\approx14.14\\,\\text{W}$。$20\\,\\text{W}$ 是视在功率 $UI$，不是有功功率；$10\\,\\text{W}$ 相当于漏掉功率因数，$0$ 相当于误判功率因数为零。另 $Q=UI\\sin\\varphi\\approx14.14\\,\\text{var}$。"
+  },
+  {
+    "id": "ee/circuit-analysis/sinusoidal-steady-state#2",
+    "node": "ee/circuit-analysis/sinusoidal-steady-state",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某单口网络在正弦稳态下吸收有功功率 $P=100\\,\\text{W}$，无功功率 $Q=-100\\,\\text{var}$。下列判断正确的是（　）。",
+    "options": [
+      "A. 感性，电流滞后电压 $45^\\circ$，视在功率 $100\\,\\text{VA}$",
+      "B. 容性，电流超前电压 $90^\\circ$，视在功率 $200\\,\\text{VA}$",
+      "C. 容性，电流超前电压 $45^\\circ$，视在功率 $100\\sqrt2\\,\\text{VA}$",
+      "D. 感性，电流超前电压 $45^\\circ$，视在功率约 $141.4\\,\\text{VA}$"
+    ],
+    "answer": "C",
+    "hint": "由 $Q$ 的符号判断容性或感性；由 $\\varphi=\\arctan(Q/P)$ 和 $S=\\sqrt{P^2+Q^2}$ 求相位与视在功率。",
+    "explanation": "对于关联参考方向，感性负载 $Q>0$、电流滞后电压，容性负载 $Q<0$、电流超前电压；这里 $Q=-100\\,\\text{var}<0$，为容性。由 $\\tan\\varphi=Q/P=-1$ 得 $\\varphi=-45^\\circ$（电压超前电流 $45^\\circ$，即电流超前电压 $45^\\circ$）。$S=\\sqrt{P^2+Q^2}=100\\sqrt2\\,\\text{VA}\\approx141.4\\,\\text{VA}$，功率因数 $\\lambda=P/S=1/\\sqrt2\\approx0.707$。故 C 正确。A、D 的容感判断与 $Q$ 符号矛盾；B 的 $90^\\circ$ 对应 $P=0$，与 $P=100\\,\\text{W}$ 矛盾。"
+  },
+  {
+    "id": "ee/circuit-analysis/sinusoidal-steady-state#3",
+    "node": "ee/circuit-analysis/sinusoidal-steady-state",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "串联 RLC 电路中 $R=2\\,\\Omega$、$L=10\\,\\text{mH}$、$C=100\\,\\mu\\text{F}$，外施电压 $u_s(t)=10\\sqrt2\\cos(1000t)\\,\\text{V}$。求电路的串联谐振角频率、阻抗、电流有效值、各元件电压有效值，以及电路吸收的有功功率和无功功率。",
+    "options": [],
+    "answer": "$\\omega_0=1000\\,\\text{rad/s}$；$Z=2\\,\\Omega$；$I=5\\,\\text{A}$；$U_R=10\\,\\text{V}$，$U_L=U_C=50\\,\\text{V}$（反相）；$P=50\\,\\text{W}$，$Q=0$。",
+    "hint": "先算 $X_L$、$X_C$ 看是否发生串联谐振；谐振时 $L$、$C$ 电压大小相等、相位相反，可高于电源电压。",
+    "explanation": "$\\omega_0=\\frac{1}{\\sqrt{LC}}=\\frac{1}{\\sqrt{0.01\\times100\\times10^{-6}}}=\\frac{1}{\\sqrt{10^{-6}}}=1000\\,\\text{rad/s}$，与激励频率相同。此时 $X_L=\\omega L=10\\,\\Omega$，$X_C=\\frac{1}{\\omega C}=10\\,\\Omega$，相互抵消，$Z=R+j(X_L-X_C)=2\\,\\Omega$。电源有效值 $U_s=10\\,\\text{V}$，故 $I=U_s/|Z|=5\\,\\text{A}$，电流与电压同相。$U_R=RI=10\\,\\text{V}$，$U_L=X_LI=50\\,\\text{V}$，$U_C=X_CI=50\\,\\text{V}$；$\\dot U_L=-\\dot U_C$，两者反相，总电压仍为 $10\\,\\text{V}$。$P=I^2R=25\\times2=50\\,\\text{W}$，$Q=I^2(X_L-X_C)=0$。电感和电容的无功功率分别为 $250\\,\\text{var}$ 和 $-250\\,\\text{var}$，在二者间周期交换。"
+  },
+  {
+    "id": "ee/circuit-analysis/sinusoidal-steady-state#4",
+    "node": "ee/circuit-analysis/sinusoidal-steady-state",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某感性负载接在 $220\\,\\text{V}$、$50\\,\\text{Hz}$ 正弦电源上，吸收有功功率 $10\\,\\text{kW}$，功率因数 $0.6$（滞后）。求负载的视在功率、无功功率和电流有效值。若在负载两端并联电容，使总功率因数提高到 $0.9$（滞后），求所需电容值及补偿后的电源线路电流有效值。",
+    "options": [],
+    "answer": "$S_1\\approx16.67\\,\\text{kVA}$，$Q_1\\approx13.33\\,\\text{kvar}$，$I_1\\approx75.8\\,\\text{A}$；$C\\approx558\\,\\mu\\text{F}$，补偿后 $I\\approx50.5\\,\\text{A}$。",
+    "hint": "并联电容不改变负载有功功率；补偿量 $Q_C=Q_1-Q_2$，其中 $Q_2=P\\tan\\varphi_2$，再用 $Q_C=\\omega CU^2$。",
+    "explanation": "原负载：$S_1=\\frac{P}{\\cos\\varphi_1}=\\frac{10\\,\\text{kW}}{0.6}\\approx16.67\\,\\text{kVA}$；由 $\\sin\\varphi_1=0.8$ 得 $Q_1=S_1\\sin\\varphi_1\\approx13.33\\,\\text{kvar}$；$I_1=\\frac{S_1}{U}=\\frac{16667}{220}\\approx75.76\\,\\text{A}$。补偿后总有功功率仍为 $P=10\\,\\text{kW}$，$\\cos\\varphi_2=0.9$，$\\tan\\varphi_2=\\frac{\\sqrt{1-0.9^2}}{0.9}\\approx0.4843$，总无功 $Q_2=P\\tan\\varphi_2\\approx4.843\\,\\text{kvar}$。电容需提供 $Q_C=Q_1-Q_2\\approx8.49\\,\\text{kvar}$。由 $Q_C=\\omega CU^2=2\\pi fCU^2$ 得 $C=\\frac{Q_C}{2\\pi fU^2}=\\frac{8490}{2\\pi\\times50\\times220^2}\\approx5.58\\times10^{-4}\\,\\text{F}\\approx558\\,\\mu\\text{F}$。补偿后 $S_2=\\frac{P}{0.9}\\approx11.11\\,\\text{kVA}$，线路电流 $I_2=\\frac{S_2}{U}\\approx50.5\\,\\text{A}$，较补偿前减小。"
+  },
+  {
+    "id": "ee/circuit-analysis/sinusoidal-steady-state#5",
+    "node": "ee/circuit-analysis/sinusoidal-steady-state",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "三相对称负载每相阻抗 $Z=6+j8\\,\\Omega$，接在线电压 $U_l=380\\,\\text{V}$ 的对称三相电源上。求负载作星形（Y）连接时的相电压、相电流；再分别求 Y 和三角形（$\\Delta$）连接时的线电流与三相总有功功率。",
+    "options": [],
+    "answer": "Y 连接：$U_p\\approx219.4\\,\\text{V}$，$I_p=I_l\\approx21.94\\,\\text{A}$，$P\\approx8.66\\,\\text{kW}$。$\\Delta$ 连接：$U_p=380\\,\\text{V}$，$I_p=38\\,\\text{A}$，$I_l\\approx65.8\\,\\text{A}$，$P\\approx26.0\\,\\text{kW}$。",
+    "hint": "Y 连接 $U_l=\\sqrt3 U_p$、$I_l=I_p$；$\\Delta$ 连接 $U_l=U_p$、$I_l=\\sqrt3 I_p$；每相阻抗的模为 $10\\,\\Omega$，功率因数 $0.6$。",
+    "explanation": "$|Z|=\\sqrt{6^2+8^2}=10\\,\\Omega$，$\\cos\\varphi=\\frac{6}{10}=0.6$（感性）。Y 连接时 $U_p=\\frac{U_l}{\\sqrt3}=\\frac{380}{\\sqrt3}\\approx219.4\\,\\text{V}$，$I_p=\\frac{U_p}{|Z|}\\approx21.94\\,\\text{A}$，线电流等于相电流 $I_l=I_p\\approx21.94\\,\\text{A}$；$P=3U_pI_p\\cos\\varphi=3\\times219.4\\times21.94\\times0.6\\approx8.66\\,\\text{kW}$。$\\Delta$ 连接时相电压等于线电压 $U_p=380\\,\\text{V}$，$I_p=\\frac{380}{10}=38\\,\\text{A}$，线电流 $I_l=\\sqrt3I_p\\approx65.8\\,\\text{A}$；$P=3U_pI_p\\cos\\varphi=3\\times380\\times38\\times0.6\\approx25.99\\,\\text{kW}\\approx26.0\\,\\text{kW}$。同一负载从 Y 改成 $\\Delta$，每相电压增至 $\\sqrt3$ 倍、电流增至 $\\sqrt3$ 倍，总有功功率增至 3 倍。"
+  },
+  {
+    "id": "ee/circuit-analysis/frequency-response#1",
+    "node": "ee/circuit-analysis/frequency-response",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "RC 低通滤波器（电阻与电容串联，输出电压取自电容）的截止角频率 $\\omega_c$ 及截止频率处的幅频、相频特性是（　）。",
+    "options": [
+      "A. $\\omega_c=RC$，$|H|=\\frac{1}{\\sqrt2}$，相移 $-45^\\circ$",
+      "B. $\\omega_c=\\frac{1}{RC}$，$|H|=\\frac{1}{\\sqrt2}$，相移 $-45^\\circ$",
+      "C. $\\omega_c=\\frac{1}{RC}$，$|H|=\\frac{1}{\\sqrt2}$，相移 $+45^\\circ$",
+      "D. $\\omega_c=\\frac{1}{RC}$，$|H|=0$，相移 $-90^\\circ$"
+    ],
+    "answer": "B",
+    "hint": "写出 $H(j\\omega)=\\frac{1}{1+j\\omega RC}$，再由模和辐角在 $\\omega=1/(RC)$ 处的值判断。",
+    "explanation": "输出电压取自电容时，$H(j\\omega)=\\frac{1}{1+j\\omega RC}$，故 $|H|=\\frac{1}{\\sqrt{1+(\\omega RC)^2}}$，$\\angle H=-\\arctan(\\omega RC)$。截止角频率 $\\omega_c=\\frac{1}{RC}$，此处 $|H|=\\frac{1}{\\sqrt2}\\approx0.707$，相移 $-45^\\circ$，B 正确。A 的 $\\omega_c=RC$ 量纲错误；C 的相位符号错误（输出应滞后输入）；D 对应 $\\omega\\to\\infty$ 的渐近情形，不是截止频率。"
+  },
+  {
+    "id": "ee/circuit-analysis/frequency-response#2",
+    "node": "ee/circuit-analysis/frequency-response",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "RC 低通滤波器由 $R=1\\,\\text{k}\\Omega$ 和 $C=0.1\\,\\mu\\text{F}$ 组成，输出电压取自电容。求时间常数、截止频率 $f_c$，以及输入频率 $f=1\\,\\text{kHz}$ 时的幅值比 $|H|$ 和相移。",
+    "options": [],
+    "answer": "$RC=0.1\\,\\text{ms}$，$f_c\\approx1591.5\\,\\text{Hz}$；$f=1\\,\\text{kHz}$ 时 $|H|\\approx0.847$，相移约 $-32.1^\\circ$。",
+    "hint": "写出 $H(j\\omega)=\\frac{1}{1+j\\omega RC}$，先求 $RC$，再分别代入截止条件和 $1\\,\\text{kHz}$。",
+    "explanation": "时间常数 $RC=10^3\\times0.1\\times10^{-6}=10^{-4}\\,\\text{s}=0.1\\,\\text{ms}$，截止角频率 $\\omega_c=\\frac{1}{RC}=10^4\\,\\text{rad/s}$，故 $f_c=\\frac{\\omega_c}{2\\pi}\\approx1591.5\\,\\text{Hz}$。传递函数 $H(j\\omega)=\\frac{1}{1+j\\omega RC}$。当 $f=1\\,\\text{kHz}$ 时 $\\omega RC=2\\pi\\times1000\\times10^{-4}\\approx0.6283$，$|H|=\\frac{1}{\\sqrt{1+(0.6283)^2}}\\approx0.8467$，$\\angle H=-\\arctan(0.6283)\\approx-32.1^\\circ$（输出滞后输入）。"
+  },
+  {
+    "id": "ee/circuit-analysis/frequency-response#3",
+    "node": "ee/circuit-analysis/frequency-response",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "串联 RLC 电路中 $R=10\\,\\Omega$、$L=10\\,\\text{mH}$、$C=1\\,\\mu\\text{F}$。求谐振角频率 $\\omega_0$ 与谐振频率 $f_0$、品质因数 $Q$、半功率带宽 $BW$（用 $\\text{rad/s}$ 和 $\\text{Hz}$ 表示），并写出上下半功率角频率 $\\omega_1,\\omega_2$ 与 $Q$ 的关系式。",
+    "options": [],
+    "answer": "$\\omega_0=10^4\\,\\text{rad/s}$，$f_0\\approx1591.5\\,\\text{Hz}$，$Q=10$，$BW=1000\\,\\text{rad/s}\\approx159.2\\,\\text{Hz}$；$\\omega_{1,2}=\\omega_0\\left(\\sqrt{1+\\frac{1}{4Q^2}}\\pm\\frac{1}{2Q}\\right)$，负号取 $\\omega_1$、正号取 $\\omega_2$。",
+    "hint": "串联谐振 $\\omega_0=1/\\sqrt{LC}$，$Q=\\omega_0L/R$，$BW=\\omega_0/Q=R/L$；半功率点满足 $|Z|^2=2R^2$。",
+    "explanation": "$\\omega_0=\\frac{1}{\\sqrt{LC}}=\\frac{1}{\\sqrt{0.01\\times10^{-6}}}=10^4\\,\\text{rad/s}$，$f_0=\\frac{\\omega_0}{2\\pi}\\approx1591.5\\,\\text{Hz}$。串联 $Q=\\frac{\\omega_0L}{R}=\\frac{10^4\\times0.01}{10}=10$，$BW=\\frac{\\omega_0}{Q}=\\frac{10^4}{10}=10^3\\,\\text{rad/s}\\approx159.2\\,\\text{Hz}$。半功率点满足 $R^2+(\\omega L-\\frac{1}{\\omega C})^2=2R^2$，整理得 $\\omega^2\\mp\\frac{R}{L}\\omega-\\omega_0^2=0$，解得 $\\omega_{1,2}=\\omega_0\\left(\\sqrt{1+\\frac{1}{4Q^2}}\\pm\\frac{1}{2Q}\\right)$，且 $\\omega_2-\\omega_1=\\omega_0/Q=BW$。"
+  },
+  {
+    "id": "ee/circuit-analysis/frequency-response#4",
+    "node": "ee/circuit-analysis/frequency-response",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于串联 RLC 与理想并联 RLC（电阻、电感、电容三者并联，用电流源激励）的谐振特性，下列正确的是（　）。",
+    "options": [
+      "A. 并联谐振时电路从电源吸收的无功功率最大",
+      "B. 串联谐振时阻抗最大，并联谐振时导纳最大",
+      "C. 两者谐振角频率不同，串联为 $\\frac{1}{\\sqrt{LC}}$，并联为 $\\frac{1}{RC}$",
+      "D. 两者谐振角频率都为 $\\frac{1}{\\sqrt{LC}}$；串联谐振时阻抗最小（纯电阻），并联谐振时导纳最小（阻抗最大且纯电阻）"
+    ],
+    "answer": "D",
+    "hint": "串联看阻抗的虚部 $X_L-X_C$，并联看导纳的虚部 $B_C-B_L$；理想并联 RLC 的无功支路在 $\\omega_0$ 处导纳之和为零。",
+    "explanation": "串联 RLC 的 $Z=R+j(\\omega L-\\frac{1}{\\omega C})$，并联 RLC 的 $Y=\\frac{1}{R}+j(\\omega C-\\frac{1}{\\omega L})$。令虚部为零都得 $\\omega_0=\\frac{1}{\\sqrt{LC}}$，故 C 错误。串联谐振时 $Z=R$ 为最小，电压源激励下电流最大；并联谐振时 $Y=\\frac{1}{R}$ 为最小，电流源激励下端电压最大，均呈纯电阻性，D 正确、B 反了。谐振时整个单口从电源吸收的无功功率为零，电感的感性无功与电容的容性无功相互抵消，A 错误。"
+  },
+  {
+    "id": "ee/circuit-analysis/frequency-response#5",
+    "node": "ee/circuit-analysis/frequency-response",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设计一个串联 RLC 带通滤波器，要求中心频率 $f_0=159.15\\,\\text{kHz}$、半功率带宽 $BW_f=5\\,\\text{kHz}$。若取 $L=1\\,\\text{mH}$，求所需电容 $C$、电阻 $R$ 及品质因数 $Q$。",
+    "options": [],
+    "answer": "$C\\approx1\\,\\text{nF}$，$R\\approx31.4\\,\\Omega$，$Q\\approx31.8$。",
+    "hint": "中心角频率 $\\omega_0=2\\pi f_0$，由 $\\omega_0=1/\\sqrt{LC}$ 求 $C$；串联带通的 $BW_\\omega=R/L$，$Q=\\omega_0/BW_\\omega=f_0/BW_f$。",
+    "explanation": "$\\omega_0=2\\pi f_0=2\\pi\\times159.15\\times10^3\\approx1.00\\times10^6\\,\\text{rad/s}$。由 $\\omega_0=1/\\sqrt{LC}$ 得 $C=\\frac{1}{\\omega_0^2L}\\approx\\frac{1}{(10^6)^2\\times10^{-3}}=10^{-9}\\,\\text{F}=1\\,\\text{nF}$。带宽 $BW_\\omega=2\\pi\\times5\\times10^3\\approx3.1416\\times10^4\\,\\text{rad/s}$；串联 RLC 有 $BW_\\omega=\\frac{R}{L}$，故 $R=LBW_\\omega\\approx10^{-3}\\times3.1416\\times10^4\\approx31.4\\,\\Omega$。$Q=\\frac{\\omega_0}{BW_\\omega}=\\frac{f_0}{BW_f}=\\frac{159.15}{5}\\approx31.83$。LC 决定中心频率，R 决定带宽：R 越小，通带越窄、Q 越高。"
+  },
+  {
+    "id": "ee/circuit-analysis/network-methods#1",
+    "node": "ee/circuit-analysis/network-methods",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "两个耦合电感，同名端标在各自的上端，两个电流 $i_1,i_2$ 均从上端（同名端）流入，$L_1,L_2,M>0$。端口电压 $u_1,u_2$ 均取上正下负。下列关系正确的是（　）。",
+    "options": [
+      "A. $u_1=L_1\\frac{di_1}{dt}-M\\frac{di_2}{dt}$",
+      "B. $u_1=L_1\\frac{di_1}{dt}+M\\frac{di_2}{dt}$",
+      "C. $u_1=-L_1\\frac{di_1}{dt}+M\\frac{di_2}{dt}$",
+      "D. $u_1=L_2\\frac{di_1}{dt}+M\\frac{di_2}{dt}$"
+    ],
+    "answer": "B",
+    "hint": "两电流都从同名端流入，磁通相助，互感电压项取正还是负？自感电压项由哪个电流、哪个电感决定？",
+    "explanation": "两电流都从同名端流入，它们产生的磁通相互加强，感应电压互感项取正。在 $u_1,u_2$ 均取上正下负的参考方向下，$u_1=L_1\\frac{di_1}{dt}+M\\frac{di_2}{dt}$，$u_2=M\\frac{di_1}{dt}+L_2\\frac{di_2}{dt}$，故 B 正确。A 把互感项符号取反；C 连自感项符号也反了；D 把自感系数错写成 $L_2$。若其中任一电流改为从下端流入，互感项才会变号。"
+  },
+  {
+    "id": "ee/circuit-analysis/network-methods#2",
+    "node": "ee/circuit-analysis/network-methods",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "仅由线性电阻、电感、电容、耦合电感和理想变压器组成的无源二端口网络是互易的。下列参数关系能直接体现互易性的是（　）。",
+    "options": [
+      "A. $z_{12}=z_{21}$",
+      "B. $z_{11}=z_{22}$",
+      "C. $h_{12}=h_{21}$",
+      "D. $AD+BC=1$"
+    ],
+    "answer": "A",
+    "hint": "互易性在 Z、Y、H、ABCD 参数中各有不同的表达式，注意 H 参数的负号和 ABCD 的行列式符号。",
+    "explanation": "对互易二端口，Z 参数满足 $z_{12}=z_{21}$（Y 参数也对称 $y_{12}=y_{21}$），A 直接体现互易性。$z_{11}=z_{22}$ 是在互易基础上再加上对称时才有，单凭互易不一定成立；H 参数的互易关系为 $h_{12}=-h_{21}$，C 漏了负号；ABCD 参数的互易条件为 $AD-BC=1$，D 把负号写成加号。含受控源的网络一般不再互易。"
+  },
+  {
+    "id": "ee/circuit-analysis/network-methods#3",
+    "node": "ee/circuit-analysis/network-methods",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两耦合电感 $L_1=0.2\\,\\text{H}$、$L_2=0.1\\,\\text{H}$、$M=0.1\\,\\text{H}$。求耦合系数 $k$。若把两线圈串联，分别求顺接（两电流均从同名端流入，磁通相助）和反接（磁通相消）时的等效电感。",
+    "options": [],
+    "answer": "$k=\\frac{1}{\\sqrt2}\\approx0.707$；顺接 $L_{eq}=0.5\\,\\text{H}$，反接 $L_{eq}=0.1\\,\\text{H}$。",
+    "hint": "$k=\\frac{M}{\\sqrt{L_1L_2}}$；串联时互感电压与自感电压同向取 $+2M$，反向取 $-2M$。",
+    "explanation": "$k=\\frac{M}{\\sqrt{L_1L_2}}=\\frac{0.1}{\\sqrt{0.2\\times0.1}}=\\frac{0.1}{\\sqrt{0.02}}\\approx0.707$，满足 $0\\le k\\le1$。串联顺接时两线圈磁通相助，总磁链包含两自感磁链与两互感磁链，等效电感 $L_{eq}=L_1+L_2+2M=0.2+0.1+2\\times0.1=0.5\\,\\text{H}$。反接时互感项反号，$L_{eq}=L_1+L_2-2M=0.2+0.1-0.2=0.1\\,\\text{H}$。顺接等效电感大于反接，差值 $4M$。"
+  },
+  {
+    "id": "ee/circuit-analysis/network-methods#4",
+    "node": "ee/circuit-analysis/network-methods",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "理想变压器匝数比 $n=N_1/N_2=4$，初级接 $220\\,\\text{V}$（有效值）正弦电压源，次级接 $16\\,\\Omega$ 负载电阻。求初级等效阻抗、初级电流、次级电压和次级电流，以及负载吸收的功率。理想变压器损耗忽略。",
+    "options": [],
+    "answer": "$Z_{in}=256\\,\\Omega$，$I_1\\approx0.859\\,\\text{A}$，$U_2=55\\,\\text{V}$，$I_2\\approx3.44\\,\\text{A}$，$P\\approx189\\,\\text{W}$。",
+    "hint": "理想变压器把次级负载阻抗乘 $n^2$ 折算到初级；次级电压为初级电压的 $1/n$。",
+    "explanation": "理想变压器 $U_1/U_2=n$、$I_1/I_2=-1/n$（两电流参考方向均从同名端流入），次级 $16\\,\\Omega$ 负载折算到初级 $Z_{in}=n^2R_L=16\\times16=256\\,\\Omega$。故 $I_1=U_1/Z_{in}=220/256\\approx0.859\\,\\text{A}$；$U_2=U_1/n=220/4=55\\,\\text{V}$；$I_2=U_2/R_L=55/16=3.4375\\,\\text{A}$（大小满足 $I_2=nI_1$）。负载功率 $P=U_2I_2=55\\times3.4375\\approx189.1\\,\\text{W}$，也等于 $U_1I_1$（理想变压器不耗能）。"
+  },
+  {
+    "id": "ee/circuit-analysis/network-methods#5",
+    "node": "ee/circuit-analysis/network-methods",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "某线性无源二端口的阻抗参数为 $z_{11}=10\\,\\Omega$、$z_{12}=z_{21}=5\\,\\Omega$、$z_{22}=20\\,\\Omega$。（1）求其导纳参数 $y_{11},y_{12},y_{21},y_{22}$；（2）在端口电流都流入网络、传输方程 $\\dot U_1=A\\dot U_2+B(-\\dot I_2)$、$\\dot I_1=C\\dot U_2+D(-\\dot I_2)$ 的约定下，求 $A,B,C,D$ 并验证互易关系。",
+    "options": [],
+    "answer": "$y_{11}=\\frac{4}{35}\\,\\text{S}$，$y_{12}=y_{21}=-\\frac{1}{35}\\,\\text{S}$，$y_{22}=\\frac{2}{35}\\,\\text{S}$；$A=2$，$B=35\\,\\Omega$，$C=0.2\\,\\text{S}$，$D=4$，$AD-BC=1$。",
+    "hint": "$\\mathbf Y=\\mathbf Z^{-1}$；由 $\\dot U_1=z_{11}\\dot I_1+z_{12}\\dot I_2$、$\\dot U_2=z_{21}\\dot I_1+z_{22}\\dot I_2$ 消去 $\\dot I_1$ 并令 $\\dot I_2'=-\\dot I_2$。",
+    "explanation": "$\\Delta_z=z_{11}z_{22}-z_{12}z_{21}=10\\times20-5\\times5=175$。由 $\\mathbf Y=\\mathbf Z^{-1}$ 得 $y_{11}=\\frac{z_{22}}{\\Delta_z}=\\frac{20}{175}=\\frac{4}{35}\\,\\text{S}$，$y_{12}=y_{21}=\\frac{-z_{12}}{\\Delta_z}=-\\frac{1}{35}\\,\\text{S}$，$y_{22}=\\frac{z_{11}}{\\Delta_z}=\\frac{10}{175}=\\frac{2}{35}\\,\\text{S}$。对称性 $y_{12}=y_{21}$ 体现互易。由 $\\dot U_1=z_{11}\\dot I_1+z_{12}\\dot I_2$、$\\dot U_2=z_{21}\\dot I_1+z_{22}\\dot I_2$，令 $\\dot I_2'=-\\dot I_2$，从第二式得 $\\dot I_1=\\frac{1}{z_{21}}\\dot U_2+\\frac{z_{22}}{z_{21}}\\dot I_2'$，故 $C=\\frac{1}{z_{21}}=0.2\\,\\text{S}$，$D=\\frac{z_{22}}{z_{21}}=4$；代回第一式得 $\\dot U_1=\\frac{z_{11}}{z_{21}}\\dot U_2+\\frac{\\Delta_z}{z_{21}}\\dot I_2'$，故 $A=\\frac{z_{11}}{z_{21}}=2$，$B=\\frac{\\Delta_z}{z_{21}}=35\\,\\Omega$。$AD-BC=2\\times4-35\\times0.2=8-7=1$，满足互易网络的 ABCD 关系。"
+  }
+]

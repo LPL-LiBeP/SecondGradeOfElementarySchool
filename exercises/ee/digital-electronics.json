@@ -1,0 +1,387 @@
+[
+  {
+    "id": "ee/digital-electronics/digital-number-logic#1",
+    "node": "ee/digital-electronics/digital-number-logic",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "8 位二进制数 1111 1111 分别按无符号数和 8 位补码有符号数解释时，对应的十进制数是什么？",
+    "options": [
+      "A. 255 和 -1",
+      "B. 255 和 -255",
+      "C. 127 和 -1",
+      "D. 255 和 256"
+    ],
+    "answer": "A",
+    "hint": "先看最高位的权重，再按位权展开。",
+    "explanation": "按无符号数，1111 1111 = 2^8 - 1 = 255；按 8 位补码，最高位权为 -2^7，其余位权为 2^i，所以值为 -128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1。也可用取反加 1 验证：0000 0001 表示 1，其补码为 1111 1111。B 把补码数值误写成 -255（8 位补码最小只能表示 -128）；C 把 1111 1111 当成了符号位加 7 位数值 127；D 把补码当成无符号数再加 1。"
+  },
+  {
+    "id": "ee/digital-electronics/digital-number-logic#2",
+    "node": "ee/digital-electronics/digital-number-logic",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "求十进制数 -45 的 8 位补码，并用十六进制表示。请写出“取反加 1”的过程，并验证 45 与 -45 的 8 位补码相加结果为 0。",
+    "options": [],
+    "answer": "1101 0011B = D3H",
+    "hint": "先把 45 写成 8 位二进制，再按位取反并在末位加 1。",
+    "explanation": "45 = 0010 1101B。按位取反得 1101 0010B，末位加 1 得 1101 0011B = D3H。验证：0010 1101 + 1101 0011 = 1 0000 0000，取低 8 位得 0000 0000，即模 256 下和为 0。等价地，-45 的补码为 256 - 45 = 211 = D3H。"
+  },
+  {
+    "id": "ee/digital-electronics/digital-number-logic#3",
+    "node": "ee/digital-electronics/digital-number-logic",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 8421 BCD 码计算 57 + 39。写出两个 4 位 BCD 数直接按二进制相加的结果、修正过程与最终的 BCD 结果。",
+    "options": [],
+    "answer": "96，即 1001 0110BCD",
+    "hint": "低 4 位 7 + 9 会产生进位，二进制和超过 9 时需要加 6 修正。",
+    "explanation": "57 的 BCD 为 0101 0111，39 的 BCD 为 0011 1001。直接按二进制相加：0101 0111 + 0011 1001 = 1001 0000，其中低 4 位 0111 + 1001 = 1 0000，向高 4 位产生进位。低 4 位结果为 0000 但有进位，说明这一位超过 9，需要加 0110 修正：0000 + 0110 = 0110，高 4 位仍为 1001。因此结果为 1001 0110，即十进制 96。若不修正而直接读成 1001 0000，会得到错误的 90。"
+  },
+  {
+    "id": "ee/digital-electronics/digital-number-logic#4",
+    "node": "ee/digital-electronics/digital-number-logic",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用卡诺图化简 $F(A,B,C)=\\sum m(0,1,2,3,6,7)$，写出最简与或表达式，并说明合并后消去了哪些变量。",
+    "options": [],
+    "answer": "$F=\\bar{A}+B$",
+    "hint": "把最小项填进三变量卡诺图，先看能否圈出 4 个相邻的 1 和 2 个相邻的 1。",
+    "explanation": "三变量卡诺图中，m0、m1、m2、m3 对应 A=0 的整行，四个格相邻可合并为一个 4 格圈，消去 B、C，得 $\\bar{A}$；m6、m7 对应 AB=11、C 任取，合并 2 格消去 C，得 AB。所以先有 $F=\\bar{A}+AB$，再用 $\\bar{A}+AB=\\bar{A}+B$ 吸收 B。故最简与或式为 $F=\\bar{A}+B$。也可直接观察：A=0 时 F 恒为 1；A=1 时只有 B=1 的 m6、m7 使 F=1，所以还需要 B。"
+  },
+  {
+    "id": "ee/digital-electronics/digital-number-logic#5",
+    "node": "ee/digital-electronics/digital-number-logic",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "输入为一位 8421 BCD 码 $N=ABCD$（$N=0\\sim9$，$1010\\sim1111$ 不会出现，可作无关项），设计求 9 的补码 $9-N$ 的电路，输出为 8421 BCD 码 $WXYZ$（W 为最高位）。请用卡诺图与无关项求出 W、X、Y、Z 的最简与或表达式。",
+    "options": [],
+    "answer": "$W=\\bar{A}\\bar{B}\\bar{C},\\ X=B\\oplus C,\\ Y=C,\\ Z=\\bar{D}$",
+    "hint": "先列出 0～9 对应的 9-N，把 10～15 的最小项标成 d，再逐位化简；注意无关项只用于扩大圈。",
+    "explanation": "列出 N=0～9 时 9-N 的 8421 BCD 码：9、8、7、6、5、4、3、2、1、0，对应 WXYZ 为 1001、1000、0111、0110、0101、0100、0011、0010、0001、0000；1010～1111 为 d。逐位化简：W 只在 m0、m1 为 1，且这两个最小项都不能与无关项合并，得 $W=\\bar{A}\\bar{B}\\bar{C}$；X 在 m2、m3、m4、m5 为 1，可圈得 $X=\\bar{B}C+B\\bar{C}=B\\oplus C$；Y 在 m2、m3、m6、m7 为 1，合并得 $Y=C$；Z 在 m0、m2、m4、m6、m8 为 1，即所有偶数 N，得 $Z=\\bar{D}$。可用 N=0（应得 1001）和 N=9（应得 0000）验证：N=0 时 WXYZ=1001，N=9（1001）时 W=0、X=0、Y=0、Z=0。无关项只在能扩大圈时取 1，不能借它把输出改成与题设无关的值。"
+  },
+  {
+    "id": "ee/digital-electronics/logic-gates#1",
+    "node": "ee/digital-electronics/logic-gates",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "CMOS 反相器在输入保持稳定的高电平或低电平时，静态功耗近似为零，直接原因是（ ）。",
+    "options": [
+      "A. 稳态时 PMOS 与 NMOS 总有一只截止，电源到地没有直流通路",
+      "B. CMOS 门的负载电容不消耗能量",
+      "C. 输入电压低于阈值时电路才不工作",
+      "D. CMOS 门的输出始终为 0，没有电流"
+    ],
+    "answer": "A",
+    "hint": "从稳态下上下两只栅控管是否同时导通来想。",
+    "explanation": "CMOS 反相器上拉 PMOS、下拉 NMOS 的栅极接同一输入。输入为低时 NMOS 截止、PMOS 导通；输入为高时 PMOS 截止、NMOS 导通。稳态总有一管截止，电源到地无直流通路，只有漏电流，因此静态功耗近似为零。翻转时给负载电容充放电才产生主要动态功耗，所以 B 错；CMOS 无论输入高还是低都能正常工作，C 错；输出随输入而变、可高可低，D 错。"
+  },
+  {
+    "id": "ee/digital-electronics/logic-gates#2",
+    "node": "ee/digital-electronics/logic-gates",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某逻辑系列规定 $V_{OH(\\min)}=4.5\\,\\mathrm{V}$、$V_{OL(\\max)}=0.2\\,\\mathrm{V}$、$V_{IH(\\min)}=3.0\\,\\mathrm{V}$、$V_{IL(\\max)}=1.0\\,\\mathrm{V}$，求高电平和低电平噪声容限。",
+    "options": [],
+    "answer": "$NM_H=1.5\\,\\mathrm{V}$，$NM_L=0.8\\,\\mathrm{V}$",
+    "hint": "高电平用 $V_{OH(\\min)}-V_{IH(\\min)}$，低电平用 $V_{IL(\\max)}-V_{OL(\\max)}$。",
+    "explanation": "高电平噪声容限 $NM_H=V_{OH(\\min)}-V_{IH(\\min)}=4.5-3.0=1.5\\,\\mathrm{V}$；低电平噪声容限 $NM_L=V_{IL(\\max)}-V_{OL(\\max)}=1.0-0.2=0.8\\,\\mathrm{V}$。含义是：高电平信号上叠加的负向噪声或后级阈值波动不超过 1.5 V、低电平上叠加的正向噪声不超过 0.8 V 时，仍能正确判别。注意减法方向：高电平用“最低输出高”减“最低输入高”，低电平用“最高输入低”减“最高输出低”，反了会得到负的容限。"
+  },
+  {
+    "id": "ee/digital-electronics/logic-gates#3",
+    "node": "ee/digital-electronics/logic-gates",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某门电路 $I_{OH(\\max)}=-0.4\\,\\mathrm{mA}$、$I_{IH(\\max)}=20\\,\\mu\\mathrm{A}$、$I_{OL(\\max)}=8\\,\\mathrm{mA}$、$I_{IL(\\max)}=-0.4\\,\\mathrm{mA}$。求它最多能驱动多少个同类门输入，并说明是哪一个条件限制了扇出。",
+    "options": [],
+    "answer": "20 个；高、低电平两种条件都给出 20，同时达到上限",
+    "hint": "电流取绝对值，分别计算高电平拉电流和低电平灌电流的比值，再取较小者。",
+    "explanation": "高电平时：$|I_{OH(\\max)}|/|I_{IH(\\max)}|=0.4\\,\\mathrm{mA}/20\\,\\mu\\mathrm{A}=400\\,\\mu\\mathrm{A}/20\\,\\mu\\mathrm{A}=20$。低电平时：$|I_{OL(\\max)}|/|I_{IL(\\max)}|=8\\,\\mathrm{mA}/0.4\\,\\mathrm{mA}=20$。两者取较小值，扇出为 20。这里高、低两种条件都恰好给出 20，因此电流扇出为 20；实际设计还要考虑负载电容使延迟增大，常按速度要求再降额。若其中一个电流给出更小的商，就由那个条件限制。"
+  },
+  {
+    "id": "ee/digital-electronics/logic-gates#4",
+    "node": "ee/digital-electronics/logic-gates",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一个 CMOS 反相器驱动总电容 $C_L=10\\,\\mathrm{pF}$ 的负载，电源电压 $V_{DD}=5\\,\\mathrm{V}$，输出每个时钟周期翻转一次（活动因子 $\\alpha=1$），时钟频率 $f=100\\,\\mathrm{MHz}$。忽略短路电流和漏电，估算其动态功耗。若 $V_{DD}$ 降到 $3.3\\,\\mathrm{V}$ 而其他条件不变，动态功耗约变为多少？",
+    "options": [],
+    "answer": "$P_{dyn}\\approx25\\,\\mathrm{mW}$；$3.3\\,\\mathrm{V}$ 时约 $10.9\\,\\mathrm{mW}$",
+    "hint": "用 $P_{dyn}=\\alpha C_LV_{DD}^2f$，并注意功耗与 $V_{DD}^2$ 成正比。",
+    "explanation": "一个完整充放电周期从电源取走 $C_LV_{DD}^2$ 的能量，乘以活动因子和频率即得 $P_{dyn}=\\alpha C_LV_{DD}^2f=1\\times10^{-11}\\times25\\times10^8=2.5\\times10^{-2}\\,\\mathrm{W}=25\\,\\mathrm{mW}$。降到 3.3 V 时 $P\\propto V_{DD}^2$，为 $25\\times(3.3/5)^2\\approx10.9\\,\\mathrm{mW}$。这也说明降压对动态功耗有平方级收益，但会增大延迟并减小噪声容限。"
+  },
+  {
+    "id": "ee/digital-electronics/logic-gates#5",
+    "node": "ee/digital-electronics/logic-gates",
+    "difficulty": 5,
+    "type": "short",
+    "question": "用 5 V 供电的 74LS 系列 TTL 输出直接驱动同样 5 V 供电、但输入高电平门限为 $V_{IH(\\min)}=3.5\\,\\mathrm{V}$ 的 CMOS 门。已知 TTL 的 $V_{OH(\\min)}=2.7\\,\\mathrm{V}$。电路能否可靠工作？说明原因并给出两种解决方案。",
+    "options": [],
+    "answer": "不能保证高电平被识别：2.7 V < 3.5 V。可在 TTL 输出端接上拉电阻到 5 V，或改用 74HCT 等 TTL 电平兼容的 CMOS，或加电平转换/缓冲器。",
+    "hint": "比较驱动门的 $V_{OH(\\min)}$ 与后级的 $V_{IH(\\min)}$；再想怎样把 TTL 的高电平抬高。",
+    "explanation": "门间直接相连的可靠性要求驱动门的 $V_{OH(\\min)}$ 不小于后级的 $V_{IH(\\min)}$。这里 2.7 V < 3.5 V，高电平噪声容限为负，TTL 输出高时 CMOS 可能识别为“非高”，工作不可靠；低电平一般能识别（TTL 的 $V_{OL(\\max)}$ 通常低于 CMOS 的 $V_{IL(\\max)}$）。解决：①在 TTL 输出端与 5 V 之间接上拉电阻，TTL 高电平输出管截止时由上拉把电平拉高，但上升沿会受 $R_pC$ 影响，需限制布线电容；②选用输入阈值与 TTL 兼容的 CMOS 系列（如 74HCT）；③在两者之间加电平转换缓冲器或专用接口电路。不能只因为两者都是 5 V 供电就直接相连，也不要让 CMOS 输入悬空。"
+  },
+  {
+    "id": "ee/digital-electronics/combinational-design#1",
+    "node": "ee/digital-electronics/combinational-design",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 74LS138（3 线-8 线译码器）中，三个地址输入为 $A_2A_1A_0=101$。当使能端满足有效条件时，输出端的电平状态是（ ）。",
+    "options": [
+      "A. $\\bar{Y}_5=0$，其余输出为 1",
+      "B. $Y_5=0$，其余输出为 1",
+      "C. $Y_5=1$，其余输出为 0",
+      "D. $\\bar{Y}_5=1$，其余输出为 0"
+    ],
+    "answer": "A",
+    "hint": "74LS138 的输出是低电平有效，先确定二进制输入对应第几号输出。",
+    "explanation": "74LS138 的输出低有效，第 i 条输出 $\\bar{Y}_i$ 等于输入二进制值对应最小项的反。$A_2A_1A_0=101$ 对应十进制 5，所以 $\\bar{Y}_5=0$，其余未选中输出为高电平 1。A 正确；B 把输出写成高有效；C 把输出极性整体写反；D 把选中的输出当作高。使用低有效译码器驱动后续电路时要按实际电平接入与非门或或门。"
+  },
+  {
+    "id": "ee/digital-electronics/combinational-design#2",
+    "node": "ee/digital-electronics/combinational-design",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用 Verilog 描述组合逻辑时，写出如下代码片段：`always @(*) begin if (sel) y = a; end`。其中 `sel`、`a` 为输入，`y` 为输出，`sel` 不恒为 1。该片段被综合成的是（ ）。",
+    "options": [
+      "A. 组合逻辑与门",
+      "B. 锁存器（latch）",
+      "C. 边沿触发器",
+      "D. 三态门"
+    ],
+    "answer": "B",
+    "hint": "当 sel=0 时，这个 always 块没有任何语句给 y 赋值，那么 y 取什么值？",
+    "explanation": "`always @(*)` 的敏感列表包含所有右端变量，本意是写组合逻辑，但 `if (sel)` 之外没有给 y 赋值：sel=0 时语句不执行，y 必须保持原值，等效于受 sel 控制的锁存器，输出不仅依赖当前输入还依赖历史状态。组合逻辑应保证每条路径都赋值，例如加上 `else y = 1'b0;`，或在块首给默认值；补全的 if/else 才会综合为纯组合逻辑。A 缺少 else 分支且不是与运算；C 需要时钟沿（如 always @(posedge clk)）；D 需要高阻态赋值，本段都没有。"
+  },
+  {
+    "id": "ee/digital-electronics/combinational-design#3",
+    "node": "ee/digital-electronics/combinational-design",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "组合电路实现 $F=AB+\\bar{A}C$。当 $B=C=1$ 时，理论上 A 无论取 0 还是 1 都有 F=1；由于信号路径延迟不同，A 跳变时输出可能短暂出现 0。为消除该冒险，下列新增项中最有效的是（ ）。",
+    "options": [
+      "A. $BC$",
+      "B. $AC$",
+      "C. $\\bar{B}\\bar{C}$",
+      "D. $\\bar{A}B$"
+    ],
+    "answer": "A",
+    "hint": "想一项在 B=C=1 时恒为 1、且不改变原函数值的乘积项。",
+    "explanation": "这是静态 1 型冒险。B=C=1 时 $F=A+\\bar{A}=1$，A 变化时两项分别经不同路径变化，可能同时为 0 造成瞬时 0。依据一致项定理 $AB+\\bar{A}C+BC=AB+\\bar{A}C$，增加 BC 项不改变逻辑功能：B=C=1 时 BC=1 恒把输出维持在高电平，封住冒险。AC 在 B=C=1 时等于 A，A 变化时仍会跳；$\\bar{B}\\bar{C}$ 在 B=C=1 时恒为 0，无帮助；$\\bar{A}B$ 在 B=1 时随 $\\bar{A}$ 变化，也不能覆盖 A 从 1 到 0 的过渡。此外还可用选通、滤波或同步采样，但题目问新增项应选 BC。"
+  },
+  {
+    "id": "ee/digital-electronics/combinational-design#4",
+    "node": "ee/digital-electronics/combinational-design",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "用地址端接 A、B 的 4 选 1 数据选择器实现 $F(A,B,C)=\\sum m(1,2,5,7)$（A 为高位地址）。求四个数据输入端 $D_0,D_1,D_2,D_3$ 各应接什么（可选 0、1、C、$\\bar{C}$）？",
+    "options": [],
+    "answer": "$D_0=C,\\ D_1=\\bar{C},\\ D_2=C,\\ D_3=C$",
+    "hint": "按 AB=00、01、10、11 把 F 对 C 展开，看每种情况下 F 是 0、1、C 还是 $\\bar{C}$。",
+    "explanation": "按 A、B 的取值分组，每组内 F 是 C 的函数。AB=00 时只有 m1（C=1）使 F=1，故 $D_0=C$；AB=01 时只有 m2（C=0）使 F=1，故 $D_1=\\bar{C}$；AB=10 时只有 m5（C=1）使 F=1，故 $D_2=C$；AB=11 时只有 m7（C=1）使 F=1，故 $D_3=C$。验证：地址 01 且 $D_1=\\bar{C}$，在 C=0 时输出 1 对应 m2；地址 11 且 $D_3=C$，在 C=1 时输出 1 对应 m7。"
+  },
+  {
+    "id": "ee/digital-electronics/combinational-design#5",
+    "node": "ee/digital-electronics/combinational-design",
+    "difficulty": 5,
+    "type": "short",
+    "question": "用两个 4 位二进制加法器和尽量少的附加逻辑，设计一个一位 8421 BCD 码加法器（输入 A、B 为两个 BCD 码及低位进位 $C_0$，输出和为 BCD 码 S 及十进制进位 $C_4$）。说明为什么需要加 6 修正，并给出修正判别条件及实现思路。",
+    "options": [],
+    "answer": "$C_4=K+S_3S_2+S_3S_1$（K 为第一级进位）；把第一级未修正和与 $C_4\\cdot0110_2$ 在第二级 4 位加法器中相加，低 4 位即 BCD 和，C4 即十进制进位。",
+    "hint": "两个 BCD 码加进位最大为 19；先看二进制和是否超过 9，再考虑 4 位二进制无法表示 10～19。",
+    "explanation": "两个一位 BCD 数加进位最大为 9+9+1=19，4 位二进制最多表示 15，所以可能溢出。直接二进制相加时，结果为 10～15 的四种码在 BCD 中无效，且 16～19 已产生进位但低 4 位不是正确 BCD 值；加 0110（十进制 6）正好跳过 1010～1111 六个无效状态，相当于把和调整成 BCD 表示。判别条件：设第一级未修正和为 $S_3S_2S_1S_0$、进位为 K，当 K=1 或 S>1001 时需要修正；S>1001 的六种情况可写为 $S_3S_2+S_3S_1$。实现：第一级加法器加 A、B、C0；第二级加法器把第一级的和与修正字 $C_4\\cdot0110$ 相加，低 4 位即 BCD 和。无论第一级进位还是第二级修正产生进位，十进制进位都为 $C_4$，所以判别式也正好就是 $C_4$。"
+  },
+  {
+    "id": "ee/digital-electronics/latches-flipflops#1",
+    "node": "ee/digital-electronics/latches-flipflops",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在以下存储单元中，在使能（时钟）有效电平期间输出会随输入变化而“透明”的是（ ）。",
+    "options": [
+      "A. 门控 D 锁存器",
+      "B. 上升沿 D 触发器",
+      "C. 下降沿 D 触发器",
+      "D. 主从 D 触发器"
+    ],
+    "answer": "A",
+    "hint": "“透明”指在有效电平整个期间输出跟着输入变，而不只是在某个边沿采样。",
+    "explanation": "门控 D 锁存器在使能端 G=1 的整个期间透明，D 变 Q 就跟着变，G=0 时保持；边沿触发器只在时钟有效沿的瞬间采样。B、C 是边沿触发，只在各自边沿更新；D 主从结构的输出也只在时钟脉冲结束的边沿更新，透明的是内部主级，不是输出。锁存器的透明性使它不能像边沿触发器那样简单地用单一使能构成可靠同步寄存器。"
+  },
+  {
+    "id": "ee/digital-electronics/latches-flipflops#2",
+    "node": "ee/digital-electronics/latches-flipflops",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "由两个与非门交叉耦合构成的 SR 锁存器，输入为低电平有效的 $\\bar{S}$、$\\bar{R}$。下列输入组合中属于禁止状态的是（ ）。",
+    "options": [
+      "A. $\\bar{S}=0,\\ \\bar{R}=0$",
+      "B. $\\bar{S}=0,\\ \\bar{R}=1$",
+      "C. $\\bar{S}=1,\\ \\bar{R}=0$",
+      "D. $\\bar{S}=1,\\ \\bar{R}=1$"
+    ],
+    "answer": "A",
+    "hint": "低有效输入中，“0”才是让对应与非门输出变 1 的激励。",
+    "explanation": "低有效与非门 SR 锁存器：$\\bar{S}=0$、$\\bar{R}=1$ 时置位，Q=1；$\\bar{S}=1$、$\\bar{R}=0$ 时复位，Q=0；$\\bar{S}=\\bar{R}=1$ 时保持；$\\bar{S}=\\bar{R}=0$ 时两个与非门的输出都被强制为 1，Q 与 $\\bar{Q}$ 同时为 1，撤除后哪个门先翻转取决于延迟和噪声，状态不确定，所以是禁止输入。"
+  },
+  {
+    "id": "ee/digital-electronics/latches-flipflops#3",
+    "node": "ee/digital-electronics/latches-flipflops",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "主从 JK 触发器初态为 $Q=0$，$J=K=1$。若在每个时钟脉冲的高电平期间 J、K 保持不变，经过一个完整时钟脉冲后 Q 为何值？若经过 3 个时钟脉冲呢？",
+    "options": [],
+    "answer": "一个脉冲后 Q=1；3 个脉冲后 Q=1（每来一个脉冲翻转一次：0→1→0→1）",
+    "hint": "J=K=1 时特性方程是什么？主从结构一个脉冲只翻转几次？",
+    "explanation": "J=K=1 是 JK 触发器的翻转（计数）模式，特性方程 $Q^{n+1}=J\\bar{Q}^n+\\bar{K}Q^n=\\bar{Q}^n$。主从 JK 触发器在一个时钟脉冲内只翻转一次：若时钟高电平期间主级先接收了与输出相反的状态，时钟下降沿从级把它送出，所以一个脉冲后 Q 由 0 变 1。连续 3 个脉冲则 0→1→0→1，最终 Q=1（翻转 3 次）。注意这里要求 J、K 在高电平期间保持不变，否则主从 JK 可能出现“一次翻转”（一个脉冲内受输入变化影响）问题。"
+  },
+  {
+    "id": "ee/digital-electronics/latches-flipflops#4",
+    "node": "ee/digital-electronics/latches-flipflops",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某同步时序路径中，触发器时钟到输出延迟 $t_{cq}=1.5\\,\\mathrm{ns}$，中间组合逻辑最大延迟 $t_{pd}=3.0\\,\\mathrm{ns}$，建立时间 $t_{su}=0.5\\,\\mathrm{ns}$，保持时间 $t_h=0.2\\,\\mathrm{ns}$，组合逻辑最小延迟 $t_{cd}=0.5\\,\\mathrm{ns}$，忽略时钟偏斜。求最高时钟频率，并检查保持时间是否满足。",
+    "options": [],
+    "answer": "最低时钟周期 5.0 ns，最高频率 200 MHz；保持时间满足（$1.5+0.5=2.0\\,\\mathrm{ns}\\ge0.2\\,\\mathrm{ns}$）",
+    "hint": "建立约束用最大延迟之和，保持约束用最小延迟之和；保持检查与时钟周期无关。",
+    "explanation": "建立约束：$T\\ge t_{cq}+t_{pd}+t_{su}=1.5+3.0+0.5=5.0\\,\\mathrm{ns}$，故 $f_{\\max}=1/(5.0\\,\\mathrm{ns})=200\\,\\mathrm{MHz}$。保持约束：$t_{cq}+t_{cd}\\ge t_h$，左边 $=1.5+0.5=2.0\\,\\mathrm{ns}$，远大于 0.2 ns，满足。注意保持检查用的是最小延迟路径且与时钟周期无关；如果 $t_{cd}$ 很小导致 $t_{cq}+t_{cd}<t_h$，降频无效，必须在数据路径加延迟或换器件。本章计算默认 $t_{cq}$ 分别取最大（建立）和最小（保持）值，本题只给一个值。"
+  },
+  {
+    "id": "ee/digital-electronics/latches-flipflops#5",
+    "node": "ee/digital-electronics/latches-flipflops",
+    "difficulty": 5,
+    "type": "short",
+    "question": "一个来自异步时钟域的单比特信号直接接到系统 D 触发器的 D 端，系统时钟与信号源之间没有固定相位关系。即使逻辑功能完全正确，输出偶尔仍会出错。请解释原因、说明两级同步器的作用与局限，并指出为什么异步复位信号的“释放”也要同步。",
+    "options": [],
+    "answer": "信号可能在时钟有效沿的建立/保持窗口内变化，使触发器进入亚稳态或采到不确定值。两级同步器为第一级的亚稳态留约一个周期恢复后再由第二级采样，可降低错误传播概率，但不能消除，且增加一拍延迟；异步复位释放时若违反恢复/移除时间也会进入亚稳态，所以应异步置位、同步释放。",
+    "hint": "关键词：建立/保持时间窗口、亚稳态、MTBF、复位同步器。",
+    "explanation": "异步输入到达时刻与系统时钟无关，总有可能落在 $t_{su}$、$t_h$ 规定的窗口内，触发器输出可能在一段时间内停留在中间电平（亚稳态），随后随机地落到 0 或 1；若这段不确定时间跨过后级采样，不同触发器可能采到不同结果。两级同步器让第一级的亚稳态有约一个周期时间恢复，第二级再采样，显著降低了亚稳态传播到组合逻辑的概率；但 MTBF 只是增大而非无穷，所以不能认为完全消除，高速系统还需握手、异步 FIFO 或降低时钟频率。异步复位若在时钟有效沿附近撤销，也可能违反恢复/移除时间而进入亚稳态，所以应使用复位同步器：异步置位、同步释放，使复位释放沿与时钟对齐。"
+  },
+  {
+    "id": "ee/digital-electronics/counters-registers#1",
+    "node": "ee/digital-electronics/counters-registers",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "用 4 个 T' 触发器（每个时钟有效沿翻转）构成异步二进制加法计数器。下列说法正确的是（ ）。",
+    "options": [
+      "A. 计数模值为 16，后级触发器的翻转频率是前级的 1/2",
+      "B. 计数模值为 4，因为只有 4 个触发器",
+      "C. 所有触发器在同一时钟边沿同时翻转",
+      "D. 计数模值为 8，最高能计到 8"
+    ],
+    "answer": "A",
+    "hint": "每级触发器实现一次二分频；异步结构的后级由前级输出触发。",
+    "explanation": "n 个 T' 触发器每级实现二分频，4 级共有 2^4=16 个状态，模 16。异步结构中后级由前级输出的有效边沿触发，只有前级翻转后才会引起后级翻转，所以后级频率是前级的一半，也存在逐级累积的传输延迟。所有触发器同时翻转的是同步计数器（C 错）；触发器个数不代表模值本身，B、D 不对。"
+  },
+  {
+    "id": "ee/digital-electronics/counters-registers#2",
+    "node": "ee/digital-electronics/counters-registers",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "4 级环形计数器和 4 级扭环形（Johnson）计数器分别利用多少个有效状态？它们的模值各是多少？若用环形计数器实现模 4 计数，至少需要几个触发器？",
+    "options": [],
+    "answer": "环形 4 个有效状态（模 4）；扭环形 8 个有效状态（模 8）；环形实现模 4 至少需要 4 个触发器",
+    "hint": "n 级环形的有效状态数为 n；扭环形把末级反变量反馈，状态数加倍。",
+    "explanation": "n 级环形计数器循环一个 1（或 0），有效状态数为 n，所以 4 级为 4 个状态、模 4，但总共 16 个状态中只用了 4 个，且需要预置初态并检查自启动。n 级扭环形计数器反馈取末级反变量，有效状态为 2n 个，4 级为 8 个、模 8。环形计数器的状态数是触发器数 n，所以要得到模 4 至少需 4 个触发器。"
+  },
+  {
+    "id": "ee/digital-electronics/counters-registers#3",
+    "node": "ee/digital-electronics/counters-registers",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "要用带异步清零和同步置数功能的 4 位同步二进制计数器构成模 10（0～9）计数器。下列关于反馈清零法与同步置数法的说法，正确的是（ ）。",
+    "options": [
+      "A. 反馈清零法在译码出 1010 时立即清零，会短暂出现 1010 这一过渡状态，译码输出可能产生毛刺",
+      "B. 反馈清零法和同步置数法都不会出现过渡状态",
+      "C. 同步置数法是在计数值为 1010 时立即异步清零",
+      "D. 两种方法得到的模值都一定是 16"
+    ],
+    "answer": "A",
+    "hint": "异步清零在译码出 10 时立即执行，计数器在清零前会不会已经把 10 当作状态停留了一瞬？",
+    "explanation": "异步反馈清零法译码状态 10（1010）去清零，计数器会先短暂进入 1010 再被清零，这个过渡状态及清零脉冲会在译码输出上形成毛刺，对异步清零端的竞争也要考虑。同步置数法则在最后有效状态 9（1001）译码出置数控制，等到下一个时钟沿才同步置入 0000，不经过无效状态，输出干净。B 错；C 把同步置数说成异步清零，且置数应在 9 时准备、下个边沿执行；D 两个方法都通过反馈把有效状态限制为 10 个。"
+  },
+  {
+    "id": "ee/digital-electronics/counters-registers#4",
+    "node": "ee/digital-electronics/counters-registers",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "555 定时器接成标准多谐振荡器，$R_A=10\\,\\mathrm{k}\\Omega$，$R_B=10\\,\\mathrm{k}\\Omega$，$C=0.01\\,\\mu\\mathrm{F}$。求振荡频率与振荡波形的占空比（高电平时间/周期）。",
+    "options": [],
+    "answer": "$f\\approx4.8\\,\\mathrm{kHz}$，占空比约 66.7%",
+    "hint": "充电时间常数含 $R_A+R_B$，放电只含 $R_B$；周期 $T\\approx0.693(R_A+2R_B)C$。",
+    "explanation": "标准 555 多谐振荡器充电经 $R_A+R_B$，放电经 $R_B$，周期 $T\\approx0.693(R_A+2R_B)C=0.693\\times(10+2\\times10)\\times10^3\\times0.01\\times10^{-6}\\,\\mathrm{s}\\approx2.08\\times10^{-4}\\,\\mathrm{s}$，故 $f\\approx1/T\\approx4.81\\,\\mathrm{kHz}$。占空比 $D=(R_A+R_B)/(R_A+2R_B)=20/30\\approx66.7\\%$（这里指输出高电平时间占比）。标准接法 $D$ 恒大于 50%，因为充电时间总比放电时间长；若要占空比不大于 50%，需要改变充放电路径。"
+  },
+  {
+    "id": "ee/digital-electronics/counters-registers#5",
+    "node": "ee/digital-electronics/counters-registers",
+    "difficulty": 5,
+    "type": "short",
+    "question": "设计用 Moore 型同步状态机检测串行输入序列中是否出现连续两个（或更多）1，要求检测允许重叠（如输入 111 时应持续输出有效）。至少需要几个状态？给出状态含义和主要转移，并说明为什么 Moore 型比 Mealy 型可能多一个状态。",
+    "options": [],
+    "answer": "3 个状态：S0（尚未出现“11”）、S1（最近一位是 1，尚未凑成 11）、S2（已出现连续至少两个 1，输出 1）。转移：S0--1-->S1，S0--0-->S0；S1--1-->S2，S1--0-->S0；S2--1-->S2，S2--0-->S0。Moore 仅在 S2 输出 1。Mealy 型 2 个状态即可，在 S1 再收到 1 时立即输出 1。",
+    "hint": "Moore 的输出只能取决于状态，所以“已经检测到 11”必须单独成为一个输出为 1 的状态。",
+    "explanation": "Moore 输出仅由现态决定，因此“已经检测到 11”必须成为一个单独的状态 S2，输出在 S2 内恒为 1。S2 收到 1 仍留在 S2，从而支持重叠（111 的相邻两位都算）。任意时刻收到 0 都回到 S0。状态转移为 S0→S1→S2 共 3 个状态，需要用 2 个触发器实现，状态编码后要检查未用状态的自启动。Mealy 型的输出写在转移弧上，只需记忆“上一位是否为 1”的 S1 和初态 S0，在 S1 收到 1 的那一拍立即输出 1，所以状态少，但输出可能随输入立即变化并带毛刺；Moore 输出与时钟同步、晚一个周期但更干净。"
+  },
+  {
+    "id": "ee/digital-electronics/adc-dac-pld#1",
+    "node": "ee/digital-electronics/adc-dac-pld",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对最高频率为 $f_{\\max}$ 的带限模拟信号进行理想采样，若希望采样后能由样本无失真地恢复原信号，采样频率 $f_s$ 至少应满足（ ）。",
+    "options": [
+      "A. $f_s\\ge2f_{\\max}$",
+      "B. $f_s\\ge f_{\\max}$",
+      "C. $f_s=f_{\\max}$",
+      "D. $f_s\\ge f_{\\max}/2$"
+    ],
+    "answer": "A",
+    "hint": "带限采样定理中，采样频率与信号最高频率是什么倍数关系？",
+    "explanation": "带限采样定理指出：信号最高频率为 $f_{\\max}$ 时，采样频率 $f_s$ 至少为 $2f_{\\max}$ 才能在理想低通重建下恢复原信号。低于该值会发生频谱混叠，高频成分折叠到基带且不可分离；实际工程还要留过渡带、用抗混叠滤波器，并考虑量化噪声和孔径抖动。B、C、D 的频率都低于两倍最高频率，不能保证恢复。"
+  },
+  {
+    "id": "ee/digital-electronics/adc-dac-pld#2",
+    "node": "ee/digital-electronics/adc-dac-pld",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某 8 位 ADC 的满量程输入为 5 V（参考电压对应 0～5 V，理想均匀量化）。求 1 LSB 对应的电压。若采用四舍五入就近量化，输入为满量程一半（2.5 V）附近时量化误差的绝对最大值是多少？",
+    "options": [],
+    "answer": "1 LSB = 5 V / 256 ≈ 19.5 mV；就近量化的最大绝对量化误差为 ±0.5 LSB ≈ ±9.77 mV",
+    "hint": "N 位 ADC 有 $2^N$ 个量化台阶；就近量化误差在相邻两个量化电平的中点处最大。",
+    "explanation": "N=8 时共有 $2^8=256$ 个量化台阶，$1\\,\\mathrm{LSB}=V_{FSR}/2^N=5/256\\,\\mathrm{V}\\approx0.01953\\,\\mathrm{V}=19.5\\,\\mathrm{mV}$。采用就近量化时，任意输入与最近量化电平之差的绝对值不超过半个台阶，即 $\\pm\\tfrac12\\mathrm{LSB}\\approx\\pm9.77\\,\\mathrm{mV}$；若采用向下截断，误差范围可达约 1 LSB（0～-19.5 mV）。分辨率（台阶大小）只说明量化精细程度，实际精度还受失调、增益误差、非线性与噪声影响。"
+  },
+  {
+    "id": "ee/digital-electronics/adc-dac-pld#3",
+    "node": "ee/digital-electronics/adc-dac-pld",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "对一个变化缓慢的直流电压进行测量，现场存在较强的工频干扰，对转换速度要求不高。下列 ADC 结构中最合适的是（ ）。",
+    "options": [
+      "A. 并联比较型（Flash）",
+      "B. 逐次逼近型（SAR）",
+      "C. 双积分型",
+      "D. 流水线型"
+    ],
+    "answer": "C",
+    "hint": "哪种 ADC 在转换过程中对输入做积分平均，且积分时间可设为工频周期的整数倍？",
+    "explanation": "双积分型 ADC 对输入先积分固定时间，再对参考电压反积分，积分过程对高频噪声有平均作用；若积分时间为工频周期的整数倍，周期性工频干扰的正负半周近似抵消，抗干扰能力强，缺点是转换速度慢，适合直流、慢变、高抗扰的测量（如数字万用表）。Flash 速度最快但分辨率和抗噪不占优、功耗大；SAR 中速通用，抗工频干扰不如双积分；流水线型适合高速应用。题目强调慢变、强工频干扰、速度要求低，故双积分型最合适。"
+  },
+  {
+    "id": "ee/digital-electronics/adc-dac-pld#4",
+    "node": "ee/digital-electronics/adc-dac-pld",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "某系统使用理想 ADC 转换满幅正弦输入，只考虑量化噪声。若要求信号量化噪声比不低于 80 dB，ADC 至少需要多少位？若采样率为 100 kHz（每 10 µs 取一个样本），不计流水线交叠，转换时间最多允许多少？",
+    "options": [],
+    "answer": "至少 13 位；转换时间不超过 10 µs",
+    "hint": "用 $SQNR\\approx6.02N+1.76$ dB，解出 N 后向上取整；采样周期决定两次转换之间的时间预算。",
+    "explanation": "由 $SQNR\\approx6.02N+1.76$ dB 得 $6.02N+1.76\\ge80$，$N\\ge(80-1.76)/6.02\\approx12.997$，位数取整向上，至少 13 位。12 位约为 74.0 dB，不够。采样周期 $T_s=1/100\\,\\mathrm{kHz}=10\\,\\mu\\mathrm{s}$；若每个样本必须在下一次采样前完成转换，转换时间（含采样保持与量化编码）必须小于或等于 10 µs。实际还要为采样保持、接口和时钟抖动留余量，所以应比 10 µs 更短。"
+  },
+  {
+    "id": "ee/digital-electronics/adc-dac-pld#5",
+    "node": "ee/digital-electronics/adc-dac-pld",
+    "difficulty": 4,
+    "type": "short",
+    "question": "一个 3 输入查找表（LUT）内部有多少个配置存储位？它为什么能实现任意三输入组合逻辑函数？基于 SRAM 的 FPGA 掉电后为什么需要重新加载配置？",
+    "options": [],
+    "answer": "有 $2^3=8$ 个配置位；3 个输入作为地址从 8 位真值表中读出对应输出；SRAM 掉电后配置数据丢失，上电时需要从外部非易失配置存储器或主控重新加载比特流。",
+    "hint": "LUT 存储的是真值表；SRAM 是易失性的。",
+    "explanation": "n 输入 LUT 存放的是一张真值表：$2^n$ 个配置位对应 $2^n$ 个输入组合的函数值。3 输入时有 8 位，输入信号经可编程互连接到 LUT 的地址选择端，读出的那一位就是输出，所以任何三输入组合函数都可以通过改写这 8 位配置来实现。SRAM 是易失性存储器，断电即丢失配置位，因此 FPGA 上电后必须由外部配置芯片或控制器重新写入配置比特流；采用片内 Flash/EEPROM 等非易失配置的器件则无需每次加载。"
+  }
+]

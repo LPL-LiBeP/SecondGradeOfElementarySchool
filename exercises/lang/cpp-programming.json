@@ -1,0 +1,407 @@
+[
+  {
+    "id": "lang/cpp-programming/basics#1",
+    "node": "lang/cpp-programming/basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 C++ 引用，下列说法正确的是：",
+    "options": [
+      "A. 引用必须初始化，绑定后不能改绑到另一个对象；对引用赋值是给被引用的对象赋值。",
+      "B. 引用也是一种对象，因此可以有空引用，写成 int& r = nullptr;。",
+      "C. 可以只声明 int& r;，以后再写 r = x; 完成绑定。",
+      "D. 引用绑定 a 之后，再写 r = b; 就把 r 改绑到 b 上了。"
+    ],
+    "answer": "A",
+    "hint": "引用是别名；可重新指向的是指针。",
+    "explanation": "引用是对象的别名，不是独立对象（因此没有空引用），必须在声明时用初始化器绑定，且一旦绑定不能改绑。之后的 r = b 是调用被引用对象的赋值运算符，值写到原对象上。需要可为空、可改指向时使用指针。函数参数中的 int& 让函数直接操作调用方对象，C++ 中交换两个 int 通常写成 void swap(int& a, int& b)。"
+  },
+  {
+    "id": "lang/cpp-programming/basics#2",
+    "node": "lang/cpp-programming/basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于下面两种引用绑定中临时对象的生命周期，判断正确的是：\n(1) const int& r = 42;\n(2) const std::string& f() { return \"x\"; }  int main() { const std::string& s = f(); }",
+    "options": [
+      "A. (1) 中 r 安全，42 的生命周期延长到 r 的生命周期；(2) 中 s 悬空，使用 s 是未定义行为。",
+      "B. (1) 中 r 安全；(2) 中 s 也安全，因为临时 std::string 的生命周期会延长到 s 的生命周期。",
+      "C. (1) 中 r 悬空，因为 42 不是左值；(2) 中 s 安全，因为 f 返回的是 const 引用。",
+      "D. (1)(2) 都安全，因为 const 引用绑定临时对象时总能延长其生命周期。"
+    ],
+    "answer": "A",
+    "hint": "生命周期延长只对“临时对象直接绑定到引用”有效，不会透过函数返回值传播。",
+    "explanation": "(1) const int& r = 42; 中 42 是临时量，C++ 规定临时对象绑定到引用时，其生命周期被延长到引用的生命周期，所以 r 有效直到离开作用域（注意不能延长给非 const 左值引用）。(2) 中 \"x\" 先隐式转换为临时 std::string，它没有被直接绑定到调用方的 s，而是在 f 的 return 语句中被返回的引用指向；临时对象在 return 的完整表达式结束时销毁（通常早于调用方获得 s），因此 f 返回的已经是悬空引用，s 再绑定它无法延长已销毁对象的生命。之后读取 s 是未定义行为。这类返回局部对象/临时对象引用的错误很隐蔽，因为编译通常不报错。\n\n因此正确选项为 A。"
+  },
+  {
+    "id": "lang/cpp-programming/basics#3",
+    "node": "lang/cpp-programming/basics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "有重载 void f(int); void f(double); 则 f('a')、f(1.0f)、f(nullptr) 分别会怎样？",
+    "options": [
+      "A. f('a') 调用 f(int)（提升），f(1.0f) 调用 f(double)（提升），f(nullptr) 与两个重载都不匹配、编译失败。",
+      "B. f('a') 调用 f(double)，f(1.0f) 调用 f(int)，f(nullptr) 调用 f(int)。",
+      "C. 三者都因二义性编译失败。",
+      "D. f('a') 调用 f(int)，f(1.0f) 调用 f(int)，f(nullptr) 调用 f(double)。"
+    ],
+    "answer": "A",
+    "hint": "提升（promotion）优于转换（conversion）；nullptr 只转指针/bool。",
+    "explanation": "char 到 int、float 到 double 都是提升（promotion），而 char 到 double、float 到 int 是转换（conversion）；重载决议中提升优于转换，所以 f('a') 选 f(int)，f(1.0f) 选 f(double)。std::nullptr_t 可以转换为任意指针类型和 bool，但不存在到 int 或 double 的隐式转换，因此对这两个重载 f(nullptr) 没有可行候选而报错（不是二义）。若另有 f(bool) 和 f(int*)，f(nullptr) 才会二义（nullptr 转指针与转 bool 都是转换）。"
+  },
+  {
+    "id": "lang/cpp-programming/basics#4",
+    "node": "lang/cpp-programming/basics",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出两个 swap：一个交换两个 int 变量，一个交换两个指针变量本身（让两个指针交换所指对象）。说明第二个为什么不能只用 int* 作形参；再说明 for (auto x : v) 与 for (auto& x : v) 的区别。",
+    "options": [],
+    "answer": "void swap(int& a, int& b) { int t = a; a = b; b = t; }\nvoid swapPtr(int*& p, int*& q) { int* t = p; p = q; q = t; }\n第二个函数要交换的是调用方指针变量本身：形参必须是 int*&（对指针的引用）才能直接操作那个指针变量；若写 int* p, int* q，交换的只是副本，调用方指针不变（那只会交换被指向的内容，不是交换指向）。for (auto x : v) 中 x 是每个元素的独立副本，修改 x 不影响容器；for (auto& x : v) 中 x 绑定到元素本身，可通过 x 修改元素。只读时用 const auto& 避免拷贝。若在范围 for 中调用 push_back/erase 使迭代器失效，则循环行为未定义，应在循环外用迭代器协议或算法。",
+    "hint": "交换指针变量要传指针的引用 int*&；范围 for 中的 auto 是拷贝。",
+    "explanation": "交换两个 int 用 void swap(int& a, int& b)；交换两个指针变量本身需要引用绑定到指针变量，即 void swapPtr(int*& p, int*& q) { int* t = p; p = q; q = t; }。若形参写成 int* p，函数得到的是指针的副本，交换副本不会改变调用方变量；那只能通过 *p 交换所指向的对象，而不是“交换指向”。范围 for 的 auto x 是每个元素的拷贝（对 vector<int> 是 int 副本），改 x 不改容器；auto& x 是元素的引用，可以修改元素。只读遍历用 const auto& 避免拷贝大对象。注意范围 for 在底层持有 begin/end 迭代器，循环体内若插入元素导致重新分配或 erase 当前元素，会使迭代器失效，属于未定义行为。"
+  },
+  {
+    "id": "lang/cpp-programming/basics#5",
+    "node": "lang/cpp-programming/basics",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "说明为什么仅返回类型不同的两个函数不能构成重载，并从名字修饰（name mangling）的角度解释为什么链接器通常也不能靠返回类型区分它们。",
+    "options": [],
+    "answer": "重载决议依据调用点可见的函数名和实参列表，不看调用点期望的返回类型（C++ 允许将返回值用于不同语境如赋值、丢弃，不能据此选择被调函数）。若只允许返回类型不同的两个 f(int) 同时存在，调用 f(1); 无法确定调用哪个，因此标准禁止：函数签名（决定重载）不包括返回类型。\n从实现看，编译器为外部符号生成修饰名时通常只编码名字、命名空间/类、参数类型（成员函数还有 cv 限定等），不编码普通函数的返回类型；所以返回类型不同但参数相同的两个函数会产生相同的目标符号，链接器会报重复定义。C++ 标准并不规定名字修饰的具体格式（这是 ABI 细节），有些实现可能在修饰名中包含返回类型（例如部分模板函数），但语言层的重载规则仍然禁止仅返回类型不同的重载；因此不能依赖链接器去区分。",
+    "hint": "调用点只有实参列表可用于选择函数；返回类型不参与重载决议。",
+    "explanation": "函数调用的重载决议只使用函数名、实参的个数与类型（以及对象、限定符等），不使用调用处期望的返回类型。例如 f(1) 单独成句、赋值给 int、参与重载的另一个函数都可能出现，若 f(int) 有两个返回类型不同的版本，同一调用 f(1) 就会对应两个函数，无法唯一确定。C++ 因此把返回类型排除在决定重载的签名之外，仅返回类型不同是非法重声明。\n实现层面，常见 ABI 的名字修饰把函数名和参数类型编码进符号名，普通函数的返回类型通常不编码（因为源码中不允许仅靠返回类型区分，编码它没有必要，也增加变化）。因此这类“两个函数”即使绕语言规则，目标文件中也会得到同一个外部符号名，链接器会视为同一符号的重复定义；标准对修饰名格式不作规定，具体要看 ABI，但语言规则本身已经禁止。注意：函数模板的显式特化/实例化在某些 ABI 中可能把返回类型也纳入修饰名，这不影响上述重载规则。"
+  },
+  {
+    "id": "lang/cpp-programming/classes-raii#1",
+    "node": "lang/cpp-programming/classes-raii",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对拥有指针成员 data_ 的类 Buffer，若只写析构函数而没有写拷贝构造和拷贝赋值，下列说法正确的是：",
+    "options": [
+      "A. Buffer b2 = b1; 调用拷贝构造函数（新对象），b2 = b1; 调用拷贝赋值（已有对象）；默认拷贝逐成员复制指针，导致两个对象指向同一块内存、重复释放等问题。",
+      "B. 两者都调用拷贝赋值，只是写法不同。",
+      "C. 编译器生成的默认拷贝是深拷贝，会为 data_ 重新分配一份内存。",
+      "D. 只要析构函数正确，拷贝构造和拷贝赋值就不需要处理，编译器会自动完成深拷贝。"
+    ],
+    "answer": "A",
+    "hint": "默认拷贝只逐成员复制指针值，是浅拷贝。",
+    "explanation": "Buffer b2 = b1; 是用 b1 初始化一个正在创建的对象，调用拷贝构造函数；b2 = b1; 是对已存在的 b2 调用拷贝赋值运算符。若两者都由编译器隐式生成，它们对原始指针成员只复制地址值（浅拷贝），于是 b1、b2 的 data_ 指向同一数组：一方修改会影响另一方，两个析构函数各 delete 同一个指针导致重复释放，或一方先销毁后另一方产生悬空指针。只写析构而不遵循三法则（需要复制资源时同时提供析构、拷贝构造、拷贝赋值）是常见缺陷；更现代的做法是用 RAII 成员（如 std::unique_ptr、std::vector）避免手写资源管理，或按需禁用拷贝。"
+  },
+  {
+    "id": "lang/cpp-programming/classes-raii#2",
+    "node": "lang/cpp-programming/classes-raii",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下面程序的输出（或行为）是什么？\nstruct S {\n    int a;\n    int b;\n    S(int x) : b(x), a(b) {}\n};\nint main() { S s(5); }",
+    "options": [
+      "A. s.a 与 s.b 都等于 5，因为初始化列表按书写顺序先执行 b(x)。",
+      "B. s.b 为 5，s.a 的值不确定：a 先于 b 初始化，在 a 的初始化器中读取尚未初始化的 b 属于未定义行为。",
+      "C. s.a 与 s.b 都等于 5，因为编译器会自动按成员的依赖关系调整初始化顺序。",
+      "D. s.a 的值不确定，s.b 也未初始化，因为初始化列表写的是 b(x), a(b) 而不是 a(x), b(x)。"
+    ],
+    "answer": "B",
+    "hint": "初始化顺序看声明，不看初始化列表的书写顺序。",
+    "explanation": "成员按声明顺序初始化：a 先，b 后。构造时先执行 a(b)，此时 b 还没有被初始化（它的初始化器 b(x) 在之后才执行），读取不确定值属于未定义行为。因此 s.b 为 5，但 s.a 没有可移植的确定值，不能认为它等于 5。修正方法是让每个成员只依赖已经按声明顺序初始化好的成员，例如 S(int x) : a(x), b(a) {} 得到 a=5,b=5；或 S(int x) : a(x), b(x) {}。初始化列表的书写顺序不影响执行顺序，但应该与声明顺序保持一致以避免误解或 -Wreorder 警告。若必须让 b 先初始化，就应把 b 的声明放在 a 之前。\n\n因此正确选项为 B。"
+  },
+  {
+    "id": "lang/cpp-programming/classes-raii#3",
+    "node": "lang/cpp-programming/classes-raii",
+    "difficulty": 3,
+    "type": "short",
+    "question": "下面的结构存在内存泄漏：\nstruct Node { std::shared_ptr<Node> next; };\nauto a = std::make_shared<Node>(); auto b = std::make_shared<Node>(); a->next = b; b->next = a;\n说明泄漏原因，并给出用 std::weak_ptr 修复的写法。",
+    "options": [],
+    "answer": "a->next = b 与 b->next = a 使 a 和 b 的引用计数互相增加；当外部的 a、b 离开作用域时，各自仍被对方的一个 shared_ptr 持有，计数不会降到 0，两个 Node 永远无法析构、内存泄漏（环上所有对象都如此）。修复：把“回边”或不需要所有权的边改为 std::weak_ptr，例如 struct Node { std::weak_ptr<Node> next; }; 赋值 b->next = a; 时 weak_ptr 不增加引用计数；需要访问时写 if (auto p = b->next.lock()) { ... p 在作用域内持有 }。通常让方向构成树/链的边用 shared_ptr、反向或观察边用 weak_ptr，确保所有权关系无环。弱引用不拥有对象，执行 lock() 时若对象已销毁返回空 shared_ptr，使用前必须检查。",
+    "hint": "shared_ptr 的环使引用计数永不归零；观察边用 weak_ptr。",
+    "explanation": "两个 shared_ptr 互相持有：a->next 持有 b，b->next 持有 a，于是每个 Node 的引用计数至少有 1 来自环内。外部变量 a、b 销毁后计数仍为 1，析构函数不执行，环内内存永远不释放。将不需要拥有关系的边改为 std::weak_ptr 即可：struct Node { std::weak_ptr<Node> next; }; b->next = a; 不增加 a 的引用计数；当外部 shared_ptr 释放对象后，弱引用过期，使用时先 lock() 得到 shared_ptr 并检查非空。设计中应明确所有权方向，让强引用构成的无环结构，反向的父指针或观察者用 weak_ptr。"
+  },
+  {
+    "id": "lang/cpp-programming/classes-raii#4",
+    "node": "lang/cpp-programming/classes-raii",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "类 Buffer 有成员 int* data_ 和 size_t n_，资源用 new[] 分配、析构中 delete[]。请用 copy-and-swap 写出拷贝赋值运算符（含 swap 成员辅助），并说明它如何同时处理自赋值并提供强异常安全保证。",
+    "options": [],
+    "answer": "class Buffer {\npublic:\n    Buffer& operator=(const Buffer& other) {\n        if (this != &other) {\n            Buffer tmp(other);   // 先复制：可能抛异常，此时 *this 未改变\n            swap(tmp);           // 交换成员：不抛异常\n        }                        // tmp 析构，释放 *this 原来的资源\n        return *this;\n    }\n    void swap(Buffer& other) noexcept {\n        std::swap(data_, other.data_);\n        std::swap(n_, other.n_);\n    }\nprivate:\n    int* data_ = nullptr;\n    size_t n_ = 0;\n};\n（若采用按值传参并拷贝的版本 Buffer tmp(other) 可以合并到形参中，如 operator=(Buffer other) 后直接 swap(other)。）\n处理自赋值：即使 this == &other，Buffer tmp(other) 先复制一份，再与原对象交换，原对象仍得到有效副本，不会先 delete 自己再读取 other；显式 if (this != &other) 可避免无谓拷贝但非必需。强异常安全：真正可能抛异常的是 Buffer tmp(other) 的深拷贝阶段，它发生在对 *this 做任何修改之前，所以一旦抛出，*this 保持原样；随后的 swap 只是交换指针和大小，被声明为 noexcept，不会失败。最后 tmp 接管旧资源并析构释放。若 operator= 先 delete[] data_ 再 new[]，new[] 抛出时 data_ 已成为悬空指针，既不能自赋值安全也不满足强保证。",
+    "hint": "先完成可能抛异常的复制，再做不会抛的交换，最后让旧资源随临时对象析构。",
+    "explanation": "典型实现：拷贝赋值运算符接收 const Buffer&，函数体内 Buffer tmp(other); swap(tmp); return *this;。拷贝构造（深拷贝）可能因为分配失败抛 bad_alloc，这一步在任何改动之前完成；若抛出，*this 未被修改，满足强异常安全（操作失败则状态不变）。swap 只交换指针和整数，声明 noexcept；交换后 tmp 持有 *this 的旧资源，tmp 在函数返回时析构并 delete[] 旧内存。自赋值时（this == &other），先构造独立副本 tmp，再交换，之后 tmp（持旧资源）和 *this（持副本）都有效，最后 tmp 释放旧资源，不会出现先释放再访问 other 的错误；加 if (this != &other) 判断只是省掉一次拷贝。若把 operator= 写成先 delete[] 再 new[]，一方面自赋值时 delete 了 other 的数据导致读到已释放内存，另一方面 new[] 抛出时对象留下悬空指针，既不安全也不满足保证。"
+  },
+  {
+    "id": "lang/cpp-programming/classes-raii#5",
+    "node": "lang/cpp-programming/classes-raii",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "解释 RAII 为什么能在异常栈展开时释放资源，以及直接 new 出来、在别处 delete 的资源为什么不在其列。",
+    "options": [],
+    "answer": "RAII 把一个资源的获取绑定到局部对象的构造（构造函数中获取，失败则抛异常），释放绑定到该对象的析构。无论函数正常返回还是异常传播，只要控制流离开局部对象所在作用域（包括异常栈展开），编译器就会按对象的创建顺序逆序调用其析构函数；这是语言保证的自动清理。因此 unique_ptr、lock_guard、vector 等成员会在离开作用域时释放资源，异常路径和正常路径共用同一套清理逻辑。\n裸指针不是 RAII：int* p = new int; 只是保存了地址的自动变量，指针本身销毁不做任何释放；如果从 new 到 delete 之间抛出异常，或者有早期 return 漏掉 delete，内存就泄漏。也就是说“在别处 delete”是你需要手动到达的语句，控制流不保证执行它；只有把删除放进某个对象（或智能指针）的析构函数，才由作用域规则保证。注意栈展开期间析构函数抛异常会终止程序（通常默认 noexcept），所以析构不应抛出。",
+    "hint": "栈对象在离开作用域时必然析构（包括异常展开）；裸指针的析构什么也不做。",
+    "explanation": "RAII 的机制是存储期与析构的确定性：局部对象在进入其作用域时构造，在控制流离开作用域时（正常 return、break 或异常栈展开）按构造的逆序调用析构函数。编译器在生成异常处理代码时负责为每个已构造的局部对象安排清理，所以只要资源由某个局部对象“持有”，不论从哪条路径离开作用域都会执行释放。这正是标准容器、智能指针、std::lock_guard、std::fstream 等能在异常下安全的原因。\n裸指针 p = new T 只是一个普通局部变量，它的析构不执行 delete；delete p 是写在某处的普通语句，只有当控制流到达它时才执行。若 new 之后的代码抛出异常、或中途 return、或 delete 写在另一个未被执行的分支，就会泄漏。把资源交给拥有它的对象（如 std::unique_ptr<T>、自定义 RAII 包装）之后，清理才成为析构的一部分而受语言保证。析构函数默认应不抛异常；在栈展开过程中若析构抛出且未被捕获，程序会调用 std::terminate。"
+  },
+  {
+    "id": "lang/cpp-programming/inheritance-polymorphism#1",
+    "node": "lang/cpp-programming/inheritance-polymorphism",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "通过 Base* p = new Derived; delete p; 删除对象时，下列说法正确的是：",
+    "options": [
+      "A. 若 Base 的析构函数不是虚函数，这是未定义行为；应把 Base 的析构声明为 virtual，这样 delete p 会经动态分派调用 Derived 的析构。",
+      "B. 无论 Base 析构是否虚，编译器都会调用 Derived 的析构，因为对象实际是 Derived。",
+      "C. 只要 Derived 的析构声明为 virtual 就够了，Base 的析构不必是虚的。",
+      "D. delete p 只销毁 Base 子对象，Derived 部分由垃圾回收处理。"
+    ],
+    "answer": "A",
+    "hint": "多态删除要求基类析构为虚，且应在基类声明。",
+    "explanation": "以基类指针删除派生对象时，调用哪个析构取决于 Base 是否声明了虚析构：若是虚函数，delete 表达式通过虚调用分派到最终派生类的析构，再依次析构成员和基类；否则只执行 Base 的析构（对象被部分销毁，Derived 的成员/析构未正确处理），标准规定这是未定义行为。只在 Derived 中写 virtual 没有用：析构函数是重写，重写不能“激活”基类中非虚的函数。经验法则是：类若作为多态基类被使用，就应有虚析构（或用 protected 非虚析构禁止通过基类指针删除）。"
+  },
+  {
+    "id": "lang/cpp-programming/inheritance-polymorphism#2",
+    "node": "lang/cpp-programming/inheritance-polymorphism",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "有\nstruct B { virtual ~B() = default; virtual int f() const { return 1; } };\nstruct D : B { int f() const override { return 2; } };\nD d; B b = d; B& r = d; B* p = &d;\n则 b.f()、r.f()、p->f() 的值依次是：",
+    "options": [
+      "A. 1、2、2。",
+      "B. 2、2、2。",
+      "C. 1、1、1。",
+      "D. 2、1、1。"
+    ],
+    "answer": "A",
+    "hint": "b 是切片出的 Base 对象；只有指针/引用才保留动态类型。",
+    "explanation": "B b = d; 用 d 的 Base 子对象初始化一个新的 B 对象，D 的部分被切掉（对象切片），b 的静态类型和动态类型都是 B，所以 b.f() 是非虚调用 B::f，返回 1。r 和 p 分别是指向同一 D 对象的引用和指针，静态类型是 B，但动态类型是 D；对虚函数 f 的调用经动态分派调用 D::f，返回 2。注意虚调用需要 B::f 是虚函数（这里通过 override 已确认），且通过指针/引用进行；按值拷贝会丢失多态性。"
+  },
+  {
+    "id": "lang/cpp-programming/inheritance-polymorphism#3",
+    "node": "lang/cpp-programming/inheritance-polymorphism",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出下面程序的完整输出，并解释在 B 的构造函数里调用虚函数 f() 为什么不会分派到 D::f：\nstruct M { M() { std::cout << \"M\"; } ~M() { std::cout << \"~M\"; } };\nstruct B { B() { std::cout << \"B\"; f(); } virtual ~B() { std::cout << \"~B\"; } virtual void f() { std::cout << \"Bf\"; } };\nstruct D : B { M m; D() { std::cout << \"D\"; } ~D() override { std::cout << \"~D\"; } void f() override { std::cout << \"Df\"; } };\nint main() { D d; }",
+    "options": [],
+    "answer": "输出：BBfMD~D~M~B。构造顺序：先构造基类 B（调用 B::B 打印 B；在 B 构造期间对象的动态类型是 B，因此 f() 的虚调用分派到 B::f 打印 Bf），然后按声明顺序构造成员 m（打印 M），最后执行 D 的构造函数体（打印 D）。析构顺序与构造相反：先执行 D::~D 函数体打印 ~D，再析构成员 m 打印 ~M，最后析构基类 B 打印 ~B。B 构造时 D 的成员尚未构造、D 部分尚不存在，调用 D::f 会访问不存在的派生状态，因此语言规定此时虚调用按当前构造（或析构）中的类分派。",
+    "hint": "构造：基类 → 成员 → 派生类体；析构完全逆序。构造/析构期间虚调用只到当前类。",
+    "explanation": "构造一个 D 对象：先执行 B 的构造函数，打印 B；此时虚函数 f() 调用的是 B::f（打印 Bf），因为在 B 的构造期间对象的动态类型被视为 B，进入派生类部分之前不能分派到 D。B 完成后按成员声明顺序构造 m，打印 M；最后进入 D 构造函数体打印 D，所以构造阶段输出 BBfMD。析构时函数体先执行：~D 打印 ~D，随后成员 m 析构打印 ~M，最后基类 B 析构打印 ~B，得到 ~D~M~B。虚调用在构造/析构期间只分派到当前正在构造/析构的类，原因在于此时更派生部分还未构造或已被析构，调用其重写会访问生命周期尚未开始或已结束的成员；这是语言设计中有意限制的。"
+  },
+  {
+    "id": "lang/cpp-programming/inheritance-polymorphism#4",
+    "node": "lang/cpp-programming/inheritance-polymorphism",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "有\nstruct Base { virtual void f(int) { std::cout << \"B\"; } };\nstruct Derived : Base { void f(double) { std::cout << \"D\"; } };\nDerived d; Base* p = &d;\n关于下列调用的输出，判断正确的是：",
+    "options": [
+      "A. 未加 using 时 d.f(1) 与 p->f(1) 都输出 B；加 using Base::f 后 d.f(1) 输出 B、d.f(1.0) 输出 D。",
+      "B. 未加 using 时 d.f(1) 输出 D、p->f(1) 输出 B；加 using Base::f 后 d.f(1) 输出 B、d.f(1.0) 输出 D。",
+      "C. 未加 using 时 d.f(1) 输出 D、p->f(1) 输出 D，因为 Derived::f(double) 覆盖了 Base::f(int)。",
+      "D. 未加 using 时 d.f(1) 输出 B、p->f(1) 输出 B；加 using Base::f 后 d.f(1.0) 输出 B。"
+    ],
+    "answer": "B",
+    "hint": "名字隐藏 vs 虚函数覆盖是两件事；using 把基类重载引入派生作用域。",
+    "explanation": "Derived 中的 f(double) 声明了一个与 Base::f(int) 同名的函数：在 Derived 作用域内查找名字 f 时只找到 Derived::f，基类的 f 被隐藏（name hiding）。因此 d.f(1) 可行候选只有 void Derived::f(double)，1 隐式转换为 double，输出 D。对 p->f(1)，p 的静态类型是 Base*，先找到 Base::f(int) 且它是虚函数，再进行动态分派；但 Derived::f(double) 的参数是 double，与 Base::f(int) 签名不同，并没有覆盖它，所以调用的是 Base::f(int)，输出 B。加上 using Base::f; 后，Base::f(int) 被引入 Derived 的作用域，两个 f 构成重载集：d.f(1) 选 f(int) 输出 B，d.f(1.0) 选 f(double) 输出 D；p->f(1) 仍输出 B。这也说明“派生类同名函数覆盖基类虚函数”需要参数类型也一致，加 override 可在不一致时让编译器报错，而不是静默隐藏。\n\n因此正确选项为 B。"
+  },
+  {
+    "id": "lang/cpp-programming/inheritance-polymorphism#5",
+    "node": "lang/cpp-programming/inheritance-polymorphism",
+    "difficulty": 5,
+    "type": "short",
+    "question": "既然虚函数实现了多态，为什么还需要泛型（模板）与 std::variant？比较动态多态与静态多态各自适用的场景和典型代价。",
+    "options": [],
+    "answer": "虚函数是运行时多态：通过基类指针/引用操作一组具有共同基类的类型，动态分派由 vtable（虚表）和对象里的 vptr 实现，需要一次间接调用，通常难以内联，每个多态对象还有指针大小的开销；优点是能通过继承在运行时扩展一组类型（新增派生类无需修改使用基类接口的代码），且类型集合是开放的。模板是编译期多态：对每个具体类型实例化一份代码，调用可内联，无运行时查找，能适配没有继承关系、甚至内建的类型，但类型集合在编译期固定，实例化会使代码体积和编译时间增长，错误信息较长且接口错误可能在实例化时暴露。std::variant 是一组封闭类型的值语义容器，通过 std::visit 访问，不需要堆分配或继承，适合“若干固定已知类型之一”的场合，但访问时有额外分支/索引开销、布局大于最大成员，且类型集合不能像继承那样被外部扩展。选择依据：需要运行时开放式扩展/稳定 ABI 常用虚函数；性能敏感、类型在编译期已知且封闭时用模板或 variant。",
+    "hint": "运行时开放扩展用虚函数；编译期已知、封闭类型、零开销抽象用模板；封闭值类型集合可用 variant。",
+    "explanation": "虚函数实现运行时多态：调用只依赖基类静态类型，实际函数在运行时按对象动态类型经虚表分派。它适合类型集合开放、需要在运行时通过共同接口统一处理的场景（插件/派生类由别处扩展），代价是每个多态对象带虚表指针、解引用后间接调用、通常不能内联，且必须通过指针/引用使用，按值会切片。模板实现编译期多态：针对每个 T 生成专用代码，无虚表开销且便于内联和优化，可作用于无继承关系的类型；代价是实例化代码膨胀、编译时间更长、不同 T 都必须满足接口，且类型选择在编译时确定；std::variant 则面向编译期已知的封闭类型集合，用标签区分当前成员，值语义、无需继承和堆分配，通过 visit 访问，大小约为最大成员加标签（可能更大），没有开放扩展性。工程上按是否需要运行时扩展、是否性能/内联敏感、类型集合是否封闭来取舍。"
+  },
+  {
+    "id": "lang/cpp-programming/templates-generics#1",
+    "node": "lang/cpp-programming/templates-generics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "有函数模板 template <class T> T maximum(T a, T b) { return a > b ? a : b; }，则 maximum(1, 2.0) 会怎样？",
+    "options": [
+      "A. 编译失败：T 从第一个实参推导为 int、从第二个实参推导为 double，产生冲突。",
+      "B. 编译通过，T 推导为 double，1 自动转换为 double。",
+      "C. 编译通过，T 推导为 int，2.0 被截断成 int。",
+      "D. 编译器自动生成两个版本，分别用 int 和 double 各比较一次。"
+    ],
+    "answer": "A",
+    "hint": "模板实参推导不允许同一类型参数推导出不同类型。",
+    "explanation": "函数模板的实参推导是逐参数进行的：从 1 得到 T=int，从 2.0 得到 T=double，两者矛盾，推导失败；模板实参推导不做实参之间的转换来协调。可以显式指定模板实参 maximum<double>(1, 2.0)，此时第一个实参 1 会被转换为 double；或把函数模板改为两个类型参数。若两个实参都能推导为同一类型（如 maximum(1, 2) 或 maximum(1.0, 2.0)）则正常。该错误发生在编译/实例化阶段，不是运行期。"
+  },
+  {
+    "id": "lang/cpp-programming/templates-generics#2",
+    "node": "lang/cpp-programming/templates-generics",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "为什么函数模板的定义通常必须写在头文件（对使用者可见）？在什么情况下可以放到 .cpp 中？显式实例化起什么作用？",
+    "options": [],
+    "answer": "函数模板本身不是函数，只有用具体模板实参实例化后才生成可调用代码。编译每个翻译单元时，编译器在调用点需要看到模板的声明来推导实参，更需要看到定义才能实例化生成代码；如果定义只在某个 .cpp 中，别的翻译单元只有声明，编译器无法在那里生成该类型的实例，目标文件中缺少定义，链接时报未定义引用（常见但非强制的实现行为）。\n可以放在 .cpp 的情况：只在该 .cpp 内使用，定义与使用在同一翻译单元；或者在其他需要的地方显式实例化定义所需类型，例如 .cpp 中写 template int gcd<int>(int, int);（显式实例化定义），使用方只保留声明并可用 extern template 抑制重复隐式实例化（C++11）。这样编译库时生成并导出该特定类型的实例，但类型集合必须提前列举，新类型无法由库外用户透明实例化。显式实例化的作用是“强制在此处按给定模板实参生成实例化代码”。多个翻译单元各自隐式实例化同一模板是允许的（ODR 允许相同实例化，链接器合并），所以模板定义与声明放头文件最通用。",
+    "hint": "模板定义是生成代码的蓝图，必须对需要实例化的翻译单元可见；显式实例化可预先生成特定类型。",
+    "explanation": "模板是编译器生成特定类型代码的蓝图：调用点需要知道模板定义才能完成推导并实例化。若定义藏在某个 .cpp 里，其他源文件（翻译单元）只看到声明，编译时不会为该类型生成实例，链接阶段找不到符号就报未定义引用。因此通用做法是把定义写在头文件（或头文件包含 .tpp/.ipp）。另一种做法是限定使用者所需的类型集合：在库的 .cpp 中对那些类型写显式实例化定义（如 template std::vector<MyType>; 对应函数模板 template int gcd<int>(int, int);），并在头文件中保留声明；其他翻译单元可以 extern template 声明来避免自己再实例化（C++11 起的显式实例化声明）。显式实例化的本质是要求编译器在此处按指定模板实参生成一份实例化。多个翻译单元隐式实例化同一函数模板是被允许的，最终由链接器合并（弱符号/COMDAT）。"
+  },
+  {
+    "id": "lang/cpp-programming/templates-generics#3",
+    "node": "lang/cpp-programming/templates-generics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "有\n// C++17\ntemplate <class... Args> auto sum(Args... args) { return (args + ... + 0); }\n关于 sum(1, 2, 3)、sum() 的返回值以及 sizeof...(args)，判断正确的是：",
+    "options": [
+      "A. sum(1, 2, 3) 返回 int 0，sum() 也返回 int 0，因为空包时整个表达式被视为 0。",
+      "B. sum(1, 2, 3) 返回 int 6，sum() 返回 int 0；两次调用中 sizeof...(args) 分别为 3 和 0；若把返回表达式改成不带初值的 (args + ...)，sum() 的实例化不合法。",
+      "C. sum(1, 2, 3) 返回 int 6，sum() 返回 int 0；sizeof...(args) 是运行期值，两次调用中分别为 3 和 0。",
+      "D. sum(1, 2, 3) 返回 int 6，sum() 编译失败，因为空包不能用于带初值的折叠；改成 (args + ...) 后 sum() 才返回 0。"
+    ],
+    "answer": "B",
+    "hint": "sizeof... 是编译期常量；空包的单目 + 折叠无恒等元素，需带初值的二元折叠。",
+    "explanation": "sum(1, 2, 3) 把 args 推导为 int,int,int，sizeof...(args)=3，折叠表达式 (args + ... + 0) 计算 ((1+2)+3)+0 得 6，返回 int；sum() 的 args 是空包，sizeof...(args)=0，带初值 0 的折叠值为 0，返回 int 0。sizeof...(args) 在编译期确定成常量，不是运行期函数。若写成不带初值的 (args + ...)，对空包没有运算符应用，实例化会编译失败（+ 没有空包的默认结果），所以必须加初值 0（或换成支持空包的运算）。另外，参数按值传递对自定义类型会拷贝，可改为 const Args&...；返回类型用 auto 由折叠表达式推导，sum(1, 2, 3) 为 int。\n\n因此正确选项为 B。"
+  },
+  {
+    "id": "lang/cpp-programming/templates-generics#4",
+    "node": "lang/cpp-programming/templates-generics",
+    "difficulty": 4,
+    "type": "short",
+    "question": "用 std::enable_if 写一个只接受整型模板实参 T 的 gcd(T a, T b)，并说明 SFINAE 在什么阶段生效、什么情况下会变成硬错误。",
+    "options": [],
+    "answer": "实现：\ntemplate <class T, std::enable_if_t<std::is_integral_v<T>, int> = 0>\nT gcd(T a, T b) {\n    while (b != 0) { T r = a % b; a = b; b = r; }\n    return a;\n}\n当 T 不是整型时，默认模板实参 std::enable_if_t<false, int> 不是合法类型，代入发生在函数模板签名的直接上下文（模板形参默认实参/返回类型/参数类型等），这种代入失败是 SFINAE（替换失败不是错误），该候选从重载集中被移除；若没有其他可行重载，才报告找不到匹配函数。若把 static_assert 或错误代码写在函数体里，函数体在选中并实例化后才会编译，失败是硬错误，SFINAE 救不了。这里的 std::enable_if 在 C++17 可用；C++20 可改写为 template <std::integral T> T gcd(T a, T b)（concepts/requires），可读性更好。注意 std::is_integral_v<bool> 为真，若不想接受 bool 应额外排除；函数假定 b 可为 0，约定 a、b 为非负或按 std::gcd 处理负数。",
+    "hint": "把约束放在签名中（默认模板实参/返回类型），替换失败会在重载决议中被静默移除；函数体内的错误是硬错误。",
+    "explanation": "一种写法是 template <class T, typename std::enable_if<std::is_integral_v<T>, int>::type = 0> T gcd(T a, T b)；更简洁为 template <class T, std::enable_if_t<std::is_integral_v<T>, int> = 0>。当实参推导出的 T 不是整型（如 gcd(1.5, 2.5)）时，默认模板实参的替换使 std::enable_if_t<false, int> 试图取不存在的 type，发生在紧邻函数模板声明的直接上下文内，属于替换失败而非错误（SFINAE）：该版本被从重载集移除，然后按常规报告无匹配函数。如果失败发生在函数体（如写了 static_assert(std::is_integral_v<T>) 却在体内限制），或发生在非直接上下文（如嵌套类内部的失败），则不是 SFINAE，而是硬编译错误。函数体里的 T r = a % b 等自然要求整型；约束的作用是给出干净的报错并支持其他重载。C++20 起可写 template <std::integral T> T gcd(T a, T b)；另外 std::is_integral 对 bool、char 也为真，需要时用更窄的 concept。"
+  },
+  {
+    "id": "lang/cpp-programming/templates-generics#5",
+    "node": "lang/cpp-programming/templates-generics",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从“何时选择具体类型、代码如何生成、如何扩展”三个方面比较模板实例化（静态多态）与虚函数动态分派，并说明二者的主要代价。",
+    "options": [],
+    "answer": "选择时机：模板在编译期按静态类型实例化，每个 T 生成专用代码（零运行时类型解析）；虚函数在运行期根据对象的动态类型经虚表分派，编译期只知道基类接口。代码生成：模板对每个用到的类型各生成一份实例，可能内联并做类型特定优化，但会增大二进制体积和编译时间，接口/类型错误常以实例化错误的冗长形式出现；虚函数通常共享一份函数体，通过基类指针/引用调用，有一次间接调用开销且跨虚拟边界不易内联，对象有 vptr 开销，类型集合对使用者开放（可在别处定义新派生类）。\n扩展性：模板的“扩展”是在编译期为新类型实例化，所有定义需可见（头文件），类型集合对库使用时开放但需重新编译；虚函数对使用者开放继承扩展而无需重新编译基类代码，但需要在设计时确定接口，且要求is-a关系和指针/引用语义（按值会切片）。结论：模板是编译期、以代码体积/编译时间为代价的静态多态；虚函数是运行期、以间接调用和对象布局为代价的动态多态，二者常互补（如 CRTP 静态接口、std::variant 封闭值类型）。",
+    "hint": "模板：编译期实例化、按类型生成代码、零运行时分派、代码膨胀；虚函数：运行期分派、共享代码、开放继承、间接调用与 vptr 开销。",
+    "explanation": "模板的实例化是编译期的：编译器看到完整定义和具体实参类型后为每个用到的 T 生成一份函数/类代码，调用点直接确定目标，可内联、可针对该类型优化，没有运行期查找；代价是代码体积和编译时间随类型数增长、错误信息冗长、定义必须对使用点可见（通常在头文件），新增类型需要重新编译相关代码。虚函数的选择在运行期：对象通过 vptr 找到虚表，按动态类型调用相应重写，函数代码按基类接口共享，类型的“扩展”是派生新类并 override，可以在不修改基类代码的情况下增加新类型（开放扩展）；代价是每个多态对象一个指针、每次调用一次间接寻址、通常难以跨虚调用内联（除非去虚化），必须通过指针/引用操作（对象切片会丢失多态）。模板适合性能敏感、类型集合在编译期已知、接口静态检查的场景；虚函数适合运行时开放扩展、需要通过统一基类在较晚阶段决定具体类型的场景。"
+  },
+  {
+    "id": "lang/cpp-programming/stl-algorithms#1",
+    "node": "lang/cpp-programming/stl-algorithms",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对 std::vector<int> v{1, 2, 3, 2, 4}; 执行 auto it = std::remove(v.begin(), v.end(), 2); 后，下列说法正确的是：",
+    "options": [
+      "A. it == v.end() - 2，v.size() 仍为 5；remove 只把保留元素前移、返回新的逻辑尾，尾部剩余元素未销毁，需 v.erase(it, v.end()) 才真正删除并改变 size。",
+      "B. remove 会真正删除两个 2，v.size() 变成 3。",
+      "C. 执行后 v 的内容是 {1, 3, 4} 且 size 为 3。",
+      "D. it 指向第一个被删除的元素，容器会自动收缩。"
+    ],
+    "answer": "A",
+    "hint": "remove 只“移动元素”，不改变容器大小；必须配合 erase。",
+    "explanation": "std::remove 用迭代器重排元素：把不等于 2 的元素依次移动到前面（1,3,4），返回指向新逻辑尾之后的位置，即 v.end() - 2（原来 5 个元素中删除 2 个），但 [it, v.end()) 中的元素仍存在，size() 仍是 5，只是这些位置的值未指定（通常是原先尾部的 2,4 等）。它并不调用 erase，也不知道容器的类型。因此惯用写法 v.erase(std::remove(v.begin(), v.end(), 2), v.end());。注意 erase 使被删区间及其后的迭代器失效，返回新的 end 之后不要使用旧迭代器；对 list 等容器要小心：remove 算法需要元素可移动赋值，list 有成员 remove 更高效且不必移动。"
+  },
+  {
+    "id": "lang/cpp-programming/stl-algorithms#2",
+    "node": "lang/cpp-programming/stl-algorithms",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "有\nstd::vector<int> v;\nv.reserve(4);\nfor (int i = 0; i < 4; ++i) v.push_back(i);\nint& r = v[0]; auto it = v.begin();\nv.push_back(4);\n关于 r、it 是否仍有效，判断正确的是：",
+    "options": [
+      "A. reserve(4) 后第 5 次 push_back 不会重新分配，r 与 it 都仍然有效。",
+      "B. reserve(4) 后第 5 次 push_back(4) 触发扩容，r 与 it 都失效；若不 reserve，循环中的 push_back 也可能扩容，不能依赖其有效；对 std::list 做 push_back，已有的迭代器和引用保持有效。",
+      "C. 对 vector，r 是引用所以始终有效，只有迭代器 it 会失效。",
+      "D. 对 list 做 push_back 也会搬移全部结点，所以已有迭代器与引用都会失效。"
+    ],
+    "answer": "B",
+    "hint": "vector 扩容搬移全部元素；list 结点稳定，插入不使已有迭代器失效。",
+    "explanation": "reserve(4) 使 capacity >= 4，前四次 push_back 不需要重新分配，但第五次 push_back(4) 会在 size == capacity 时扩容：分配新块、把元素移动/拷贝到新块并释放旧块。因此 r（指向旧块第 0 个元素）与 it（旧块 begin）都悬空，使用它们是未定义行为。若未 reserve，容量按实现策略增长（如 1,2,4,... 或 1.5/2 倍），只要某次 push_back 导致扩容，所有指向元素的引用、指针、迭代器都会失效；何时发生取决于增长策略，不能依赖。list 的 push_back 只增加结点，不会搬移原有结点，故已有迭代器/引用/指针都保持有效。补充：vector 在 size < capacity 时 push_back 不 reallocate，已有元素的引用/指针/迭代器（除 end()）有效；unordered_map 的 insert 在 rehash 时会使迭代器失效但引用/指针仍有效；map 的 insert/erase 只影响被删元素。\n\n因此正确选项为 B。"
+  },
+  {
+    "id": "lang/cpp-programming/stl-algorithms#3",
+    "node": "lang/cpp-programming/stl-algorithms",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "有\nstd::map<std::string, int> m{{\"a\", 1}};\nint x = m[\"b\"];\nauto it = m.find(\"c\");\n执行后 m.size()、x、it == m.end() 分别是什么？若只想查询不插入，应怎样写？若想键不存在时抛异常呢？",
+    "options": [],
+    "answer": "m.size() 为 2（\"a\" 与 \"b\"），x 为 0（mapped_type 的值初始化，int() 为 0），自动插入的元素是 {\"b\", 0}；it == m.end() 为 true，find 不插入也不修改容器。因为 operator[] 对不存在的键会默认构造值并插入（要求 mapped_type 可默认构造），只读查询应使用 find：if (auto it = m.find(key); it != m.end()) { 使用 it->second; }；想不改容器但要异常时用 m.at(key)（键缺失抛 std::out_of_range），或在 C++17 用 try_emplace 控制插入。若是只读引用可用 const 引用调用 operator[] 也仍要求键存在，不存在时行为未定义（const 版 operator[] 不插入而依赖前置条件），所以更推荐 find/at。",
+    "hint": "operator[] 对缺失键会插入值初始化元素，find 只查找。",
+    "explanation": "初始化时 m 有 {\"a\",1}。m[\"b\"] 查找 \"b\" 未找到，于是插入一个 mapped_type 值初始化的元素（int 为 0），返回该值的引用，所以 x=0，m.size() 变为 2。m.find(\"c\") 找不到返回 m.end()，不会插入，故 it == m.end() 为 true，size 仍为 2。只读查询应用 find 并检查结果（C++20 可用 contains；C++17 中用 find != end）；需要对缺失键抛异常时用 at(\"c\")，它抛 std::out_of_range 且不插入。另外，C++17 的 const std::map 没有 operator[] 重载（无法调用），只读查询用 find 或 at。"
+  },
+  {
+    "id": "lang/cpp-programming/stl-algorithms#4",
+    "node": "lang/cpp-programming/stl-algorithms",
+    "difficulty": 4,
+    "type": "short",
+    "question": "写出把 std::vector<int> v 中所有偶数删除的代码（至少两种写法），并解释为什么不能在 range-for 中直接 v.erase(it) 删除当前元素。",
+    "options": [],
+    "answer": "写法一（erase-remove 惯用法）：\nv.erase(std::remove_if(v.begin(), v.end(), [](int x) { return x % 2 == 0; }), v.end());\n它把所有奇数移动到前面，返回新逻辑尾，再一次性擦除尾部区间。\n写法二（迭代器循环）：\nfor (auto it = v.begin(); it != v.end(); ) {\n    if (*it % 2 == 0) it = v.erase(it);  // erase 返回下一个有效迭代器\n    else ++it;\n}\n不能 range-for 直接 erase：范围 for 的循环变量是引用，但底层迭代器由编译器管理，erase 会使被删元素及之后（对 vector 还有被删位置后的所有元素）的迭代器失效，并且 erase 仍返回记录逻辑位置的下一个迭代器；range-for 的隐藏迭代器不会更新，下一轮 ++it 是使用失效迭代器，属于未定义行为。另外若在循环中 push_back 导致扩容，也会使所有迭代器失效，同样不能用 range-for。",
+    "hint": "erase 使迭代器失效且不会通知 range-for 的隐藏迭代器；必须用返回值更新迭代器或改用 erase-remove。",
+    "explanation": "最常用写法：v.erase(std::remove_if(v.begin(), v.end(), [](int x){ return x % 2 == 0; }), v.end());。remove_if 将保留元素移到前面并返回新的逻辑尾，erase 一次删除尾部区间，复杂度 O(n)。也可用显式迭代器：for (auto it = v.begin(); it != v.end(); ) { if (*it % 2 == 0) it = v.erase(it); else ++it; }。不能写成 for (int& x : v) if (x % 2 == 0) v.erase(某个迭代器)；范围 for 在进入循环时把 begin/end 存为隐藏迭代器，erase 使被删位置及其后的迭代器失效（对 vector），循环没有机制用 erase 的返回值更新隐藏迭代器，下一次迭代递增的是失效迭代器，是未定义行为；即使某些容器 erase 只使被删迭代器失效，隐藏遍历同样无法跳过。对 list 可用成员函数 it = l.erase(it) 的安全循环或 remove；对 vector 的删除优先 erase-remove_if 以避免反复搬移。"
+  },
+  {
+    "id": "lang/cpp-programming/stl-algorithms#5",
+    "node": "lang/cpp-programming/stl-algorithms",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "设 n = 1000，回答并说明理由：\n(1) 在 vector 开头插入一个元素，最坏要移动多少个已有元素？push_back 的平均复杂度？\n(2) 在 list 中已知迭代器位置处插入一个元素的复杂度？在 list 中查找一个值呢？\n(3) 在含 1000 个元素的平衡二叉搜索树（如 std::map）中查找一个键，最坏需要多少次比较？为什么 std::map 不提供 O(1) 查找？\n(4) 什么情况下会选择 list 而不是 vector？",
+    "options": [],
+    "answer": "(1) vector 在开头插入需要把已有 n=1000 个元素全部后移，最坏移动 1000 个元素（可能还要先处理扩容），复杂度 O(n)；push_back 在末尾追加，均摊 O(1)（扩容时一次搬移 O(n)，但按增长策略摊还）。\n(2) list 已知位置（迭代器）插入只修改相邻结点的链接，O(1)（不计分配结点的时间）；查找某个值必须沿链逐个比较，O(n)（1000 次最坏）。\n(3) std::map 通常用红黑树（平衡二叉搜索树），查找与树高成正比 O(log n)；1000 个元素的最坏比较次数为不超过约 2*log2(1001)≈20，或按严格的平衡性质约为 ⌈log2(1001)⌉~10 到 2 倍，数量级 O(log n)；不需要精确数字，答出 O(log n) 即可。不提供 O(1) 是因为要维护键的有序性（中序遍历有序、支持范围查询和 lower_bound），哈希表（std::unordered_map）才以平均 O(1) 查找换取无序，最坏 O(n)。\n(4) 当需要频繁在序列中间插入/删除元素且已持有位置迭代器、又要求已有元素地址/迭代器稳定（不被扩容搬移）时选 list；它不支持随机访问，缓存局部性差，查找 O(n)，通常节点开销大。若主要操作是随机访问、尾部增删、遍历或需要排序，vector 更好（连续内存、缓存友好、常数小），一般优先 vector/array，list 仅在有明确理由时用。",
+    "hint": "vector 插首 O(n)、push_back 均摊 O(1)；list 定位后插入 O(1) 但查找 O(n)；map O(log n) 因为要维护有序。",
+    "explanation": "(1) vector 元素连续存储，在开头插入要把全部 n=1000 个元素向后移动一位（还要考虑扩容时搬移所有元素），O(n)；push_back 若容量够则 O(1)，扩容时需搬移，但按容量倍增摊还后平均 O(1)。\n(2) list 已知插入位置的迭代器时，插入只是修改前后指针，O(1)；但 list 不支持随机访问，按值查找要从头遍历，最坏 O(n)=1000 次比较。\n(3) std::map 通常实现为红黑树，查找走一条从根到叶的路径，最坏 O(log n)；n=1000 时路径长度至多约 2 log2(n+1)（红黑树的高度界），数量级是 10 次左右的比较。它不提供平均 O(1) 是因为 std::map 要保持键有序（支持范围查询、lower_bound/upper_bound、按序遍历），这用哈希做不到；要平均 O(1) 的精确查找应使用 unordered_map（最坏 O(n)）。\n(4) list 适合：频繁在序列中间插入/删除，且已有迭代器指向位置；需要已有元素的迭代器/引用/指针在插入删除中保持稳定；不需要随机访问。vector 在随机访问、尾部操作、迭代遍历、内存占用和缓存局部性上更优，通常默认优先 vector，list 仅在确有迭代器稳定性和中间插入需求时选用。"
+  },
+  {
+    "id": "lang/cpp-programming/modern-cpp-concurrency#1",
+    "node": "lang/cpp-programming/modern-cpp-concurrency",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 std::move 与移动语义，下列说法正确的是：",
+    "options": [
+      "A. Buffer b2 = std::move(b1); 之后 b1 处于有效但未指定的状态，可以安全析构和重新赋值；移动构造通常应标 noexcept，否则 vector 扩容时可能选择拷贝而非移动。",
+      "B. std::move 会把 b1 的内部数据搬走并把 b1 清空，所以 b1 之后不能析构。",
+      "C. 被移动后的对象可以安全读取其原值用于业务逻辑。",
+      "D. 移动构造函数是否 noexcept 没有影响，vector 总会用移动来搬移元素。"
+    ],
+    "answer": "A",
+    "hint": "std::move 只是右值转换；移动后对象有效但未指定，且不影响析构。",
+    "explanation": "std::move(x) 只是把 x 转换为右值引用，本身不移动任何数据；真正转移资源的是被选中的移动构造函数或移动赋值。标准库类型的移动通常让源对象处于有效但未指定的状态（例如指针被置空），它仍可被析构、重新赋值，但不应再读取其业务值，且不保证为空。移动构造若不会抛出异常应声明 noexcept：vector 在扩容时为了提供强异常安全保证，通常只有移动构造是 noexcept（或无法拷贝）时才用移动搬移元素，否则拷贝以保证原容器不变；若移动可能抛出又被使用，可能导致原元素处于被移走状态，所以 noexcept 影响性能与行为。std::move 不保证调用移动：若类型没有移动操作，重载决议会回退到可接受右值的拷贝操作。"
+  },
+  {
+    "id": "lang/cpp-programming/modern-cpp-concurrency#2",
+    "node": "lang/cpp-programming/modern-cpp-concurrency",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "有\n// C++17\ntemplate <class T> void relay(T&& x) {\n    if (std::is_lvalue_reference_v<T>) std::cout << \"L\";\n    else std::cout << \"R\";\n}\nint a = 0;\nrelay(a);\nrelay(std::move(a));\n关于输出与值类别，判断正确的是：",
+    "options": [
+      "A. 输出 LR；relay(a) 中 T 推导为 int&，经引用折叠形参为 int&；relay 内直接调用 g(x) 会把 x 当作左值，需 std::forward<T>(x) 才能保持实参的值类别。",
+      "B. 输出 RR；因为形参写成 T&&，所以它总是右值引用。",
+      "C. 输出 LL；因为 std::move 并不真正产生右值，两个实参在值类别上都是左值。",
+      "D. 输出 LR；但函数体内有名字的形参 x 是右值，直接调用 g(x) 会移动它，std::forward 是多余的。"
+    ],
+    "answer": "A",
+    "hint": "T&& 只有在模板参数推导时才折叠为转发引用；有名字的形参在函数体内是左值。",
+    "explanation": "relay(a)：实参是左值，推导 T = int&，参数类型 T&& = int& && 经引用折叠为 int&，is_lvalue_reference_v<T> 为 true，输出 L。relay(std::move(a))：实参是 int 右值（将亡值），推导 T = int，参数类型 int&&，输出 R。所以输出为 LR。T&& 是转发引用（forwarding reference）的条件是：T 是函数模板正在推导的类型参数且形参写成 T&&；如果 T 已确定（例如类模板的成员函数里的 T&&，或具体类型 int&&）就不是转发引用而是右值引用。函数体内 x 是有名字的形参，表达式类别是左值，直接调用 g(x) 会按左值处理；std::forward<T>(x) 在 T 为左值引用时返回左值，否则返回右值，用来把原实参的值类别传给下一个函数。std::move 是无条件转右值，std::forward 是有条件保持（完美转发）。\n\n因此正确选项为 A。"
+  },
+  {
+    "id": "lang/cpp-programming/modern-cpp-concurrency#3",
+    "node": "lang/cpp-programming/modern-cpp-concurrency",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "解释强异常安全保证与基本异常安全保证的区别；copy-and-swap 如何提供强保证？为什么移动操作要尽量 noexcept？",
+    "options": [],
+    "answer": "基本保证：操作失败（抛异常）后程序仍处于有效、可析构、无资源泄漏的状态，但不保证对象内容与调用前相同（可能已被部分修改）。强保证：若操作抛出异常，程序状态回滚到操作开始之前（等效于操作没有发生，commit-or-rollback），对象保持原值、无泄漏。不抛异常保证（noexcept）：操作保证不抛。copy-and-swap 先构造一个原对象的独立副本并完成所有可能失败的工作（复制/分配可能抛 bad_alloc），此时原对象未动；若成功，再用不抛异常的 swap 交换，旧资源随临时对象析构；因此抛异常时原对象保持原样，满足强保证。若用先释放再分配的手工赋值，抛出时原数据已丢失，只能做到甚至达不到基本保证。\n移动操作尽量声明 noexcept：标准容器（如 vector 扩容）为了强异常安全，需要把旧元素搬到新存储；若移动可能抛，搬到一半抛异常会留下难以恢复的源元素，因此实现通常用拷贝（若拷贝可用）来保证强保证，导致性能下降；若移动是 noexcept（或拷贝不可用），则用移动。移动不抛还让 std::vector<Buffer> 等类型获得性能；给析构函数也应是 noexcept（默认如此）。注意强保证不等于移动构造 noexcept：强保证关注抛异常后的状态，noexcept 是“不抛”的承诺；两者相关但不同。",
+    "hint": "强保证=失败时状态回滚；copy 阶段可抛且不动原对象，swap 阶段不抛。noexcept 让容器放心用移动实现搬移。",
+    "explanation": "基本异常安全保证：异常抛出后仍满足类的不变量，没有资源泄漏，对象可安全析构和继续使用，但内容可能是部分修改后的结果。强保证：异常抛出时对象状态与调用前完全一致（效果等价于操作未发生），即提交-回滚语义；noexcept 则是保证不抛。copy-and-swap 的赋值式 operator=：先在临时对象中复制 other 的全部资源（这一阶段可能抛异常，但 *this 尚未被修改），再调用不抛的 swap 交换成员，最后让临时对象析构旧资源。若复制成功但后续没有可抛操作，则整个操作成功；若复制抛出，原对象不变，满足强保证。对扩容中的 vector，若移动构造可能抛异常，库不能安全地把元素逐个移到新存储并回滚旧存储（源已部分被移走），通常会改为拷贝以保持强保证；若移动声明为 noexcept（或拷贝不可用且移动可用），则选择移动。因此移动构造应标 noexcept 以让 vector 在扩容时采用移动。"
+  },
+  {
+    "id": "lang/cpp-programming/modern-cpp-concurrency#4",
+    "node": "lang/cpp-programming/modern-cpp-concurrency",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于 std::condition_variable::wait 与虚假唤醒，下列说法正确的是：",
+    "options": [
+      "A. 调用 wait 前必须持有锁（unique_lock），wait 会原子地释放锁并阻塞，被唤醒返回前重新加锁；由于可能虚假唤醒，应写 cv.wait(lock, [&]{ return !q.empty(); }); 这种带谓词的循环等待。",
+      "B. wait 不需要持有锁，直接调用即可。",
+      "C. wait 返回就说明条件一定成立，所以 if (!q.empty()) cv.wait(lock); 足够。",
+      "D. notify_one 必须在持有同一互斥量时调用，否则是未定义行为。"
+    ],
+    "answer": "A",
+    "hint": "条件变量必须在锁的保护下检查谓词与等待；唤醒不等于条件成立。",
+    "explanation": "条件变量等待需要互斥量保护共享条件：通常用 std::unique_lock<std::mutex> lock(m); 检查条件，不成立时调用 cv.wait(lock)（wait 对 unique_lock 有要求，内部通过 lock 的 unlock/lock 原子地释放互斥量并阻塞，返回前重新加锁），被通知（notify_one/notify_all）或虚假唤醒后返回，需要再次检查条件。虚假唤醒意味着没有 notify 也可能返回，且即使被 notify 也未必条件成立（其他线程可能先消费了条件），所以必须用 while (!pred()) wait(lock); 或等价的带谓词重载 cv.wait(lock, pred)（标准库内部循环）。if 只检查一次会漏掉这两种情况。notify_one/notify_all 可以在不持锁时调用（推荐在解锁后通知以减少竞争），持有锁时调用也合法，不是未定义行为。"
+  },
+  {
+    "id": "lang/cpp-programming/modern-cpp-concurrency#5",
+    "node": "lang/cpp-programming/modern-cpp-concurrency",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "4 个线程各自执行 1000 次非原子的 ++counter（counter 初值为 0）。严格按 C++ 标准，最终值是否可预测？在把 ++ 看成可交错为独立 load/store 的“丢失更新”模型下（忽略未定义行为），最终值最大是多少、最小是多少？应如何修改才能保证得到 4000？",
+    "options": [],
+    "answer": "严格按标准：counter 是被多个线程无同步地读写（至少一个写）的普通 int，这是数据竞争，行为未定义，因此最终值不可预测（甚至没有上界保证，程序可任意表现），不能仅以“可能是 1 到 4000 之间的某个值”来理解。\n在把每次 ++ 建模为独立的 load（读 counter 到局部）与 store（写回读到的值 +1）且允许交错丢失更新的教学模型下：最大值是串行执行不丢失，4*1000 = 4000；最小值是 2，而不是 1000。构造：让线程 T2 一开始 load 0 后暂停；T1 用它自己的方式完成 999 次自增（counter 达到至少 999）；T2 执行那次 store 1 把 counter 覆盖为 1；T1 第 1000 次 load 读到 1 后暂停其 store；T2 完成剩余 999 次自增（从 1 做到 1000）；最后 T1 执行挂起的 store，把旧值 1+1=2 写回，最终 counter=2。每次 store 写入的是它自己早先 load 的值加 1，因此最后一个 store 可以是 2；最大值 4000 由无丢失的交错达到。\n修正：把 counter 改为 std::atomic<int> counter{0}; 各线程执行 counter.fetch_add(1, std::memory_order_relaxed);（或 counter++，默认 memory_order_seq_cst），原子读-改-写保证不丢失，最终必为 4000；也可用 std::mutex + lock_guard 保护 ++counter。",
+    "hint": "普通 int 的并发读写是数据竞争（未定义行为）；丢失更新模型下最大值 4000、最小值可达 2；用 atomic 或互斥量修复。",
+    "explanation": "严格按 C++ 内存模型，4 个线程对同一普通 int 同时执行读写且没有同步，属于数据竞争，行为未定义，最终值没有任何标准保证，程序甚至可能崩溃，因此不能按普通算术范围推断。若按常见“每条 ++ 由一次 load 和一次 store 组成、load/store 各自原子但整体不原子”的丢失更新模型来教学：最大值是 4000（四线程完全串行），最小值不是 1000，而是 2。例如：T2 先 load 0 后暂停；T1 做完 999 次自增使 counter 达到 999；T2 把自己那个基于 0 的 store 执行，counter 变为 1；T1 第 1000 次 load 读到 1 后暂停其 store；T2 接着完成剩余 999 次自增，counter 从 1 逐步加到 1000；再让 T3、T4 各自完成 1000 次自增，counter 变为 3000；最后 T1 把早先算好的 2 写回，覆盖为 2。可见过期写可以把大量计数抹掉，但最后写入等于某次读到的值加 1，而自增后值至少为 1，故最小值可低到 2（不可能为 1）。修复：用 std::atomic<int> counter{0}; 并执行 counter.fetch_add(1, std::memory_order_relaxed)（或默认 seq_cst 的 counter++），或互斥量保护 ++counter；这样每个自增原子完成，最终确定为 4000。"
+  }
+]

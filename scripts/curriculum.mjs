@@ -1,6 +1,10 @@
-// 课程规划（节点骨架数据）：四大学科 22 门课程的章节级节点清单、依赖关系与标签。
+// 课程规划（节点骨架数据）：各学科课程的章节级节点清单、依赖关系与标签；研究生与各新增学科的课程分别由独立文件合并。
 // 修改课程/节点规划后运行 node scripts/scaffold.mjs 生成缺失的骨架节点。
 import { GRADUATE_CURRICULUM } from './graduate-curriculum.mjs';
+import { EE_CURRICULUM } from './ee-curriculum.mjs';
+import { MECH_CURRICULUM } from './mech-curriculum.mjs';
+import { LANG_CURRICULUM } from './lang-curriculum.mjs';
+import { MED_CURRICULUM } from './med-curriculum.mjs';
 
 const n = (id, title, order, difficulty, prerequisites = [], related = [], tags = []) => ({
   id, title, order, difficulty, prerequisites, related, tags,
@@ -613,6 +617,15 @@ export const CURRICULUM = [
   n('cs/theory-of-computation/reductions', '归约与 NP 完全性', 4, 4, ['cs/theory-of-computation/complexity'], [], ['归约', 'NP完全', 'SAT问题', '多项式层级']),
 
   // ============ 研究生课程 ============
+  // 电子电气课程（定义在 ee-curriculum.mjs）
+  ...EE_CURRICULUM,
+
+  ...MECH_CURRICULUM,
+
+  ...LANG_CURRICULUM,
+
+  ...MED_CURRICULUM,
+
   ...GRADUATE_CURRICULUM,
 ];
 

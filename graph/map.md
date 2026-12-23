@@ -2,7 +2,7 @@
 
 > 自动生成，请勿手改。命令：`node scripts/build-graph.mjs`
 
-节点 611 个 · 边 806 条 · 习题 3814 道
+节点 821 个 · 边 1201 条 · 习题 4864 道
 
 ## 数学
 
@@ -925,3 +925,326 @@
 - [公钥密码](../knowledge/cs/cryptography/public-key.md) · 难度 ★★★★★ · 习题 5
 - [零知识证明](../knowledge/cs/cryptography/zero-knowledge.md) · 难度 ★★★★★ · 习题 5
 - [后量子密码](../knowledge/cs/cryptography/post-quantum.md) · 难度 ★★★★★ · 习题 5
+
+## 电子电气
+
+### 电路分析
+
+- [电路模型与基尔霍夫定律](../knowledge/ee/circuit-analysis/circuit-laws.md) · 难度 ★★☆☆☆ · 习题 5
+- [电阻电路与等效变换](../knowledge/ee/circuit-analysis/resistive-networks.md) · 难度 ★★☆☆☆ · 习题 5
+- [动态电路与暂态分析](../knowledge/ee/circuit-analysis/dynamic-circuits.md) · 难度 ★★★☆☆ · 习题 5
+- [正弦稳态与相量法](../knowledge/ee/circuit-analysis/sinusoidal-steady-state.md) · 难度 ★★★☆☆ · 习题 5
+- [频率响应与谐振](../knowledge/ee/circuit-analysis/frequency-response.md) · 难度 ★★★☆☆ · 习题 5
+- [网络方程与二端口网络](../knowledge/ee/circuit-analysis/network-methods.md) · 难度 ★★★★☆ · 习题 5
+
+### 模拟电子技术
+
+- [半导体器件与模型](../knowledge/ee/analog-electronics/semiconductor-devices.md) · 难度 ★★★☆☆ · 习题 5
+- [基本放大电路与频率响应](../knowledge/ee/analog-electronics/amplifier-basics.md) · 难度 ★★★☆☆ · 习题 5
+- [负反馈放大电路](../knowledge/ee/analog-electronics/feedback-amplifiers.md) · 难度 ★★★★☆ · 习题 5
+- [差分放大器与集成运算放大器](../knowledge/ee/analog-electronics/differential-opamp.md) · 难度 ★★★★☆ · 习题 5
+- [运算放大器应用电路](../knowledge/ee/analog-electronics/opamp-applications.md) · 难度 ★★★☆☆ · 习题 5
+- [功率放大与直流电源](../knowledge/ee/analog-electronics/power-supply-amplifiers.md) · 难度 ★★★★☆ · 习题 5
+
+### 数字电子技术
+
+- [数制、码制与逻辑代数](../knowledge/ee/digital-electronics/digital-number-logic.md) · 难度 ★★☆☆☆ · 习题 5
+- [逻辑门电路与电气特性](../knowledge/ee/digital-electronics/logic-gates.md) · 难度 ★★★☆☆ · 习题 5
+- [组合逻辑电路设计](../knowledge/ee/digital-electronics/combinational-design.md) · 难度 ★★★☆☆ · 习题 5
+- [锁存器、触发器与时序基础](../knowledge/ee/digital-electronics/latches-flipflops.md) · 难度 ★★★☆☆ · 习题 5
+- [计数器、寄存器与有限状态机](../knowledge/ee/digital-electronics/counters-registers.md) · 难度 ★★★☆☆ · 习题 5
+- [数模/模数转换与可编程逻辑](../knowledge/ee/digital-electronics/adc-dac-pld.md) · 难度 ★★★★☆ · 习题 5
+
+### 信号与系统
+
+- [信号与系统的基本概念](../knowledge/ee/signals-systems/signals-systems-basics.md) · 难度 ★★☆☆☆ · 习题 5
+- [LTI 系统与卷积](../knowledge/ee/signals-systems/lti-convolution.md) · 难度 ★★★☆☆ · 习题 5
+- [傅里叶级数与傅里叶变换](../knowledge/ee/signals-systems/fourier-analysis.md) · 难度 ★★★☆☆ · 习题 5
+- [拉普拉斯变换与 Z 变换](../knowledge/ee/signals-systems/laplace-z-transform.md) · 难度 ★★★★☆ · 习题 5
+- [采样、调制与信号重建](../knowledge/ee/signals-systems/sampling-modulation.md) · 难度 ★★★☆☆ · 习题 5
+- [滤波器设计与实现](../knowledge/ee/signals-systems/filter-designing.md) · 难度 ★★★★☆ · 习题 5
+
+### 自动控制原理
+
+- [控制系统建模与传递函数](../knowledge/ee/control-theory/models-block-diagrams.md) · 难度 ★★☆☆☆ · 习题 5
+- [时域分析与系统性能](../knowledge/ee/control-theory/time-domain-analysis.md) · 难度 ★★★☆☆ · 习题 5
+- [根轨迹法](../knowledge/ee/control-theory/root-locus.md) · 难度 ★★★☆☆ · 习题 5
+- [频率特性与频域分析](../knowledge/ee/control-theory/frequency-domain-analysis.md) · 难度 ★★★★☆ · 习题 5
+- [稳定性分析与校正](../knowledge/ee/control-theory/stability-compensation.md) · 难度 ★★★★☆ · 习题 5
+- [状态空间分析与反馈控制](../knowledge/ee/control-theory/state-space-control.md) · 难度 ★★★★☆ · 习题 5
+
+### 电磁场与电磁波
+
+- [矢量分析与场论基础](../knowledge/ee/electromagnetic-fields/vector-field-theory.md) · 难度 ★★☆☆☆ · 习题 5
+- [静电场与边值问题](../knowledge/ee/electromagnetic-fields/electrostatic-fields.md) · 难度 ★★★☆☆ · 习题 5
+- [恒定磁场与磁路](../knowledge/ee/electromagnetic-fields/steady-magnetic-fields.md) · 难度 ★★★☆☆ · 习题 5
+- [时变电磁场与麦克斯韦方程组](../knowledge/ee/electromagnetic-fields/time-varying-fields.md) · 难度 ★★★★☆ · 习题 5
+- [平面电磁波与介质界面](../knowledge/ee/electromagnetic-fields/plane-waves.md) · 难度 ★★★★☆ · 习题 5
+- [传输线、波导与天线基础](../knowledge/ee/electromagnetic-fields/transmission-lines-guides.md) · 难度 ★★★★☆ · 习题 5
+
+### 通信原理
+
+- [通信系统与信息论基础](../knowledge/ee/communication-principles/systems-information.md) · 难度 ★★☆☆☆ · 习题 5
+- [模拟调制与解调](../knowledge/ee/communication-principles/analog-modulation.md) · 难度 ★★★☆☆ · 习题 5
+- [数字基带传输](../knowledge/ee/communication-principles/baseband-transmission.md) · 难度 ★★★★☆ · 习题 5
+- [数字带通调制](../knowledge/ee/communication-principles/digital-modulation.md) · 难度 ★★★★☆ · 习题 5
+- [信道编码与差错控制](../knowledge/ee/communication-principles/channel-coding.md) · 难度 ★★★★☆ · 习题 5
+- [多路复用与同步](../knowledge/ee/communication-principles/multiplexing-synchronization.md) · 难度 ★★★★☆ · 习题 5
+
+### 电力电子技术
+
+- [功率半导体器件](../knowledge/ee/power-electronics/power-semiconductor-devices.md) · 难度 ★★★☆☆ · 习题 5
+- [整流电路](../knowledge/ee/power-electronics/rectifier-circuits.md) · 难度 ★★★☆☆ · 习题 5
+- [直流-直流变换电路](../knowledge/ee/power-electronics/dc-dc-converters.md) · 难度 ★★★★☆ · 习题 5
+- [逆变电路](../knowledge/ee/power-electronics/inverter-circuits.md) · 难度 ★★★★☆ · 习题 5
+- [交流-交流变换与软开关](../knowledge/ee/power-electronics/ac-ac-converters.md) · 难度 ★★★★☆ · 习题 5
+- [电力电子控制与应用](../knowledge/ee/power-electronics/power-electronics-control.md) · 难度 ★★★★☆ · 习题 5
+
+### 电机学
+
+- [磁路、绕组与电磁能量转换](../knowledge/ee/electric-machinery/magnetic-circuits-windings.md) · 难度 ★★★☆☆ · 习题 5
+- [变压器](../knowledge/ee/electric-machinery/transformers.md) · 难度 ★★★☆☆ · 习题 5
+- [直流电机](../knowledge/ee/electric-machinery/dc-machines.md) · 难度 ★★★☆☆ · 习题 5
+- [异步电机](../knowledge/ee/electric-machinery/induction-machines.md) · 难度 ★★★★☆ · 习题 5
+- [同步电机](../knowledge/ee/electric-machinery/synchronous-machines.md) · 难度 ★★★★☆ · 习题 5
+- [电机控制与选型](../knowledge/ee/electric-machinery/motor-drives-control.md) · 难度 ★★★★☆ · 习题 5
+
+## 机械与能源
+
+### 工程力学
+
+- [静力学基础与力系平衡](../knowledge/mech/engineering-mechanics/statics-equilibrium.md) · 难度 ★★☆☆☆ · 习题 5
+- [轴向拉压与材料性能](../knowledge/mech/engineering-mechanics/axial-tension-compression.md) · 难度 ★★☆☆☆ · 习题 5
+- [剪切、挤压与圆轴扭转](../knowledge/mech/engineering-mechanics/shear-torsion.md) · 难度 ★★★☆☆ · 习题 5
+- [梁的弯曲内力与应力](../knowledge/mech/engineering-mechanics/bending.md) · 难度 ★★★☆☆ · 习题 5
+- [组合变形与强度理论](../knowledge/mech/engineering-mechanics/combined-loading.md) · 难度 ★★★★☆ · 习题 5
+- [压杆稳定与疲劳强度](../knowledge/mech/engineering-mechanics/stability-fatigue.md) · 难度 ★★★★☆ · 习题 5
+
+### 流体力学
+
+- [流体性质与静力学](../knowledge/mech/fluid-mechanics/fluid-properties-statics.md) · 难度 ★★☆☆☆ · 习题 5
+- [流体运动学与连续性方程](../knowledge/mech/fluid-mechanics/kinematics-continuity.md) · 难度 ★★★☆☆ · 习题 5
+- [伯努利方程与动量方程](../knowledge/mech/fluid-mechanics/bernoulli-momentum.md) · 难度 ★★★☆☆ · 习题 5
+- [管内流动与沿程/局部损失](../knowledge/mech/fluid-mechanics/pipe-flow.md) · 难度 ★★★☆☆ · 习题 5
+- [边界层与绕流阻力](../knowledge/mech/fluid-mechanics/boundary-layer-drag.md) · 难度 ★★★★☆ · 习题 5
+- [可压缩流与流体机械](../knowledge/mech/fluid-mechanics/compressible-turbomachines.md) · 难度 ★★★★☆ · 习题 5
+
+### 工程热力学
+
+- [基本概念与热力学定律](../knowledge/mech/engineering-thermodynamics/thermodynamic-laws.md) · 难度 ★★☆☆☆ · 习题 5
+- [理想气体性质与过程](../knowledge/mech/engineering-thermodynamics/ideal-gas-processes.md) · 难度 ★★★☆☆ · 习题 5
+- [水蒸气性质与湿空气](../knowledge/mech/engineering-thermodynamics/steam-moist-air.md) · 难度 ★★★☆☆ · 习题 5
+- [蒸汽与燃气动力循环](../knowledge/mech/engineering-thermodynamics/power-cycles.md) · 难度 ★★★★☆ · 习题 5
+- [制冷循环与热泵](../knowledge/mech/engineering-thermodynamics/refrigeration-cycles.md) · 难度 ★★★★☆ · 习题 5
+- [燃烧与㶲分析](../knowledge/mech/engineering-thermodynamics/combustion-exergy.md) · 难度 ★★★★☆ · 习题 5
+
+### 传热学
+
+- [导热理论基础](../knowledge/mech/heat-transfer/heat-conduction.md) · 难度 ★★☆☆☆ · 习题 5
+- [稳态导热与肋片](../knowledge/mech/heat-transfer/steady-conduction.md) · 难度 ★★★☆☆ · 习题 5
+- [非稳态导热](../knowledge/mech/heat-transfer/transient-conduction.md) · 难度 ★★★☆☆ · 习题 5
+- [对流换热](../knowledge/mech/heat-transfer/convection.md) · 难度 ★★★☆☆ · 习题 5
+- [热辐射与辐射换热](../knowledge/mech/heat-transfer/radiation.md) · 难度 ★★★☆☆ · 习题 5
+- [换热器与传质基础](../knowledge/mech/heat-transfer/heat-exchangers.md) · 难度 ★★★★☆ · 习题 5
+
+### 机械原理
+
+- [机构组成与自由度](../knowledge/mech/theory-of-machines/mechanism-structure.md) · 难度 ★★☆☆☆ · 习题 5
+- [平面连杆机构与运动分析](../knowledge/mech/theory-of-machines/linkage-analyze.md) · 难度 ★★★☆☆ · 习题 5
+- [凸轮机构设计](../knowledge/mech/theory-of-machines/cam-design.md) · 难度 ★★★☆☆ · 习题 5
+- [齿轮传动与轮系](../knowledge/mech/theory-of-machines/gear-transmission.md) · 难度 ★★★★☆ · 习题 5
+- [间歇运动与摩擦机构](../knowledge/mech/theory-of-machines/friction-mechanisms.md) · 难度 ★★★☆☆ · 习题 5
+- [机构动力学与平衡](../knowledge/mech/theory-of-machines/mechanism-balancing.md) · 难度 ★★★★☆ · 习题 5
+
+### 机械设计基础
+
+- [机械设计基础与强度计算](../knowledge/mech/machine-design/design-strength.md) · 难度 ★★☆☆☆ · 习题 5
+- [连接件设计](../knowledge/mech/machine-design/connections.md) · 难度 ★★★☆☆ · 习题 5
+- [轴与轴承](../knowledge/mech/machine-design/shafts-bearings.md) · 难度 ★★★☆☆ · 习题 5
+- [齿轮与蜗杆传动设计](../knowledge/mech/machine-design/gears-drives.md) · 难度 ★★★★☆ · 习题 5
+- [带传动、链传动与联轴器](../knowledge/mech/machine-design/belts-chains.md) · 难度 ★★★☆☆ · 习题 5
+- [机械系统设计与现代设计方法](../knowledge/mech/machine-design/design-systems.md) · 难度 ★★★★☆ · 习题 5
+
+## 编程语言
+
+### C 语言程序设计
+
+- [程序结构与数据类型](../knowledge/lang/c-programming/basics-types.md) · 难度 ★☆☆☆☆ · 习题 5
+- [控制流与函数](../knowledge/lang/c-programming/control-functions.md) · 难度 ★☆☆☆☆ · 习题 5
+- [数组、字符串与指针基础](../knowledge/lang/c-programming/arrays-strings.md) · 难度 ★★☆☆☆ · 习题 5
+- [指针进阶与动态内存](../knowledge/lang/c-programming/pointers-memory.md) · 难度 ★★★☆☆ · 习题 5
+- [结构体、链表与文件](../knowledge/lang/c-programming/structs-files.md) · 难度 ★★☆☆☆ · 习题 5
+- [预处理、多文件与标准库](../knowledge/lang/c-programming/preprocessor-libraries.md) · 难度 ★★★☆☆ · 习题 5
+
+### C++ 程序设计
+
+- [C++ 基础与引用](../knowledge/lang/cpp-programming/basics.md) · 难度 ★★☆☆☆ · 习题 5
+- [类、构造与 RAII](../knowledge/lang/cpp-programming/classes-raii.md) · 难度 ★★★☆☆ · 习题 5
+- [继承、多态与接口](../knowledge/lang/cpp-programming/inheritance-polymorphism.md) · 难度 ★★★☆☆ · 习题 5
+- [模板与泛型编程](../knowledge/lang/cpp-programming/templates-generics.md) · 难度 ★★★★☆ · 习题 5
+- [STL 容器、迭代器与算法](../knowledge/lang/cpp-programming/stl-algorithms.md) · 难度 ★★★☆☆ · 习题 5
+- [现代 C++ 与并发基础](../knowledge/lang/cpp-programming/modern-cpp-concurrency.md) · 难度 ★★★★☆ · 习题 5
+
+### Python 程序设计
+
+- [Python 语法与内置类型](../knowledge/lang/python-programming/syntax-types.md) · 难度 ★☆☆☆☆ · 习题 5
+- [函数、作用域与模块](../knowledge/lang/python-programming/functions-modules.md) · 难度 ★★☆☆☆ · 习题 5
+- [对象模型、类与异常处理](../knowledge/lang/python-programming/objects-exceptions.md) · 难度 ★★☆☆☆ · 习题 5
+- [迭代器、生成器与函数式工具](../knowledge/lang/python-programming/iterators-generators.md) · 难度 ★★★☆☆ · 习题 5
+- [文件、数据格式与标准库](../knowledge/lang/python-programming/files-data-stdlib.md) · 难度 ★★☆☆☆ · 习题 5
+- [测试、并发与项目管理](../knowledge/lang/python-programming/testing-concurrency.md) · 难度 ★★★☆☆ · 习题 5
+
+### Java 程序设计
+
+- [Java 基础、类型与流程控制](../knowledge/lang/java-programming/basics.md) · 难度 ★☆☆☆☆ · 习题 5
+- [类、接口与面向对象设计](../knowledge/lang/java-programming/classes-interfaces.md) · 难度 ★★☆☆☆ · 习题 5
+- [集合框架与泛型](../knowledge/lang/java-programming/collections-generics.md) · 难度 ★★☆☆☆ · 习题 5
+- [异常、IO 与序列化](../knowledge/lang/java-programming/exceptions-io.md) · 难度 ★★☆☆☆ · 习题 5
+- [多线程与并发](../knowledge/lang/java-programming/concurrent-jvm.md) · 难度 ★★★☆☆ · 习题 5
+- [模块化、构建与工程实践](../knowledge/lang/java-programming/build-modern-java.md) · 难度 ★★★☆☆ · 习题 5
+
+### 编程语言原理
+
+- [语法、语义与语言分类](../knowledge/lang/programming-language-principles/syntax-semantics.md) · 难度 ★★☆☆☆ · 习题 5
+- [λ 演算与作用域](../knowledge/lang/programming-language-principles/lambda-bindings.md) · 难度 ★★★☆☆ · 习题 5
+- [类型系统与类型推理](../knowledge/lang/programming-language-principles/types-type-reasoning.md) · 难度 ★★★☆☆ · 习题 5
+- [高阶函数、闭包与求值策略](../knowledge/lang/programming-language-principles/functions-closures.md) · 难度 ★★★☆☆ · 习题 5
+- [内存管理与并发语义](../knowledge/lang/programming-language-principles/memory-concurrency.md) · 难度 ★★★☆☆ · 习题 5
+- [函数式、逻辑式范式与语言设计](../knowledge/lang/programming-language-principles/paradigms-logic.md) · 难度 ★★★★☆ · 习题 5
+
+## 医学
+
+### 系统解剖学
+
+- [人体概览与解剖学方位术语](../knowledge/med/anatomy/overview-terminology.md) · 难度 ★☆☆☆☆ · 习题 5
+- [运动系统：骨、关节与肌](../knowledge/med/anatomy/locomotor-system.md) · 难度 ★★☆☆☆ · 习题 5
+- [内脏学：消化、呼吸、泌尿与生殖](../knowledge/med/anatomy/splanchnology.md) · 难度 ★★☆☆☆ · 习题 5
+- [脉管系统：心血管与淋巴](../knowledge/med/anatomy/angiovascular-system.md) · 难度 ★★☆☆☆ · 习题 5
+- [神经系统与感觉器官](../knowledge/med/anatomy/nervous-system.md) · 难度 ★★★☆☆ · 习题 5
+- [内分泌与局部解剖](../knowledge/med/anatomy/endocrine-local-topography.md) · 难度 ★★★☆☆ · 习题 5
+
+### 组织学与胚胎学
+
+- [上皮组织与结缔组织](../knowledge/med/histology-embryology/epithelial-connective.md) · 难度 ★★☆☆☆ · 习题 5
+- [肌组织与神经组织](../knowledge/med/histology-embryology/muscle-nerve.md) · 难度 ★★★☆☆ · 习题 5
+- [循环、呼吸与消化系统微细结构](../knowledge/med/histology-embryology/circulatory-respiratory-digestive.md) · 难度 ★★★☆☆ · 习题 5
+- [泌尿、生殖与内分泌系统微细结构](../knowledge/med/histology-embryology/urinary-reproductive-endocrine.md) · 难度 ★★★☆☆ · 习题 5
+- [胚胎早期发育与胎膜胎盘](../knowledge/med/histology-embryology/early-development.md) · 难度 ★★★☆☆ · 习题 5
+- [器官发生与先天畸形](../knowledge/med/histology-embryology/organogenesis-birth-defects.md) · 难度 ★★★☆☆ · 习题 5
+
+### 生理学
+
+- [细胞膜与跨膜转运](../knowledge/med/physiology/cell-membrane.md) · 难度 ★★☆☆☆ · 习题 5
+- [神经与肌肉生理](../knowledge/med/physiology/nerve-muscle.md) · 难度 ★★★☆☆ · 习题 5
+- [血液与循环生理](../knowledge/med/physiology/blood-circulation.md) · 难度 ★★★☆☆ · 习题 5
+- [呼吸与消化生理](../knowledge/med/physiology/respiration-digestion.md) · 难度 ★★★☆☆ · 习题 5
+- [泌尿与水盐平衡](../knowledge/med/physiology/renal-excretion.md) · 难度 ★★★☆☆ · 习题 5
+- [内分泌与生殖生理](../knowledge/med/physiology/endocrine-reproduction.md) · 难度 ★★★☆☆ · 习题 5
+
+### 医学免疫学
+
+- [免疫器官与固有免疫](../knowledge/med/medical-immunology/innate-immunity.md) · 难度 ★★☆☆☆ · 习题 5
+- [抗原、抗体与 B 细胞](../knowledge/med/medical-immunology/antigen-antibody-bcell.md) · 难度 ★★★☆☆ · 习题 5
+- [T 细胞与细胞免疫](../knowledge/med/medical-immunology/t-cell-adaptive.md) · 难度 ★★★☆☆ · 习题 5
+- [免疫耐受与超敏反应](../knowledge/med/medical-immunology/tolerance-autoimmunity.md) · 难度 ★★★☆☆ · 习题 5
+- [肿瘤免疫与移植免疫](../knowledge/med/medical-immunology/tumor-transplant.md) · 难度 ★★★☆☆ · 习题 5
+- [免疫学诊断与治疗](../knowledge/med/medical-immunology/immunodiagnosis-therapy.md) · 难度 ★★★☆☆ · 习题 5
+
+### 医学微生物学
+
+- [细菌形态生理与消毒灭菌](../knowledge/med/medical-microbiology/bacteriology-basics.md) · 难度 ★★☆☆☆ · 习题 5
+- [革兰阳性球菌与杆菌](../knowledge/med/medical-microbiology/gram-positive.md) · 难度 ★★★☆☆ · 习题 5
+- [肠杆菌与革兰阴性病原体](../knowledge/med/medical-microbiology/gram-negative.md) · 难度 ★★★☆☆ · 习题 5
+- [分枝杆菌、螺旋体与立克次体](../knowledge/med/medical-microbiology/special-pathogens.md) · 难度 ★★★☆☆ · 习题 5
+- [病毒学与肝炎、HIV](../knowledge/med/medical-microbiology/viral-hepatitis-hiv.md) · 难度 ★★★☆☆ · 习题 5
+- [真菌、寄生虫与感染防治](../knowledge/med/medical-microbiology/fungi-virology.md) · 难度 ★★★☆☆ · 习题 5
+
+### 病理学
+
+- [细胞损伤与适应](../knowledge/med/pathology/cell-injury-adaptation.md) · 难度 ★★☆☆☆ · 习题 5
+- [炎症与修复](../knowledge/med/pathology/inflammation-repair.md) · 难度 ★★★☆☆ · 习题 5
+- [局部血液循环障碍](../knowledge/med/pathology/hemodynamic-disorders.md) · 难度 ★★★☆☆ · 习题 5
+- [肿瘤病理学](../knowledge/med/pathology/neoplasia.md) · 难度 ★★★☆☆ · 习题 5
+- [免疫病理与感染性疾病](../knowledge/med/pathology/immunological-infections.md) · 难度 ★★★☆☆ · 习题 5
+- [各系统常见病理](../knowledge/med/pathology/system-pathology.md) · 难度 ★★★☆☆ · 习题 5
+
+### 病理生理学
+
+- [水、电解质与酸碱平衡紊乱](../knowledge/med/pathophysiology/fluid-electrolyte-acidbase.md) · 难度 ★★★☆☆ · 习题 5
+- [缺氧、应激与发热](../knowledge/med/pathophysiology/hypoxia-stress-fever.md) · 难度 ★★★☆☆ · 习题 5
+- [休克与弥散性血管内凝血](../knowledge/med/pathophysiology/shock-dic.md) · 难度 ★★★☆☆ · 习题 5
+- [心力衰竭](../knowledge/med/pathophysiology/heart-failure.md) · 难度 ★★★☆☆ · 习题 5
+- [呼吸、肝与肾功能不全](../knowledge/med/pathophysiology/respiratory-renal-hepatic-failure.md) · 难度 ★★★☆☆ · 习题 5
+- [缺血再灌注与肿瘤机制](../knowledge/med/pathophysiology/ischemia-reperfusion-tumor.md) · 难度 ★★★☆☆ · 习题 5
+
+### 药理学
+
+- [药动学与药效学](../knowledge/med/pharmacology/pk-pd.md) · 难度 ★★☆☆☆ · 习题 5
+- [自主神经与心血管药理](../knowledge/med/pharmacology/cardiovascular-autonomic.md) · 难度 ★★★☆☆ · 习题 5
+- [中枢神经与镇痛药理](../knowledge/med/pharmacology/cns-analgesics.md) · 难度 ★★★☆☆ · 习题 5
+- [抗炎、免疫与内分泌药理](../knowledge/med/pharmacology/anti-inflammatory-endocrine.md) · 难度 ★★★☆☆ · 习题 5
+- [抗感染药理](../knowledge/med/pharmacology/anti-infective.md) · 难度 ★★★☆☆ · 习题 5
+- [抗肿瘤药理与毒理](../knowledge/med/pharmacology/anticancer-toxicology.md) · 难度 ★★★☆☆ · 习题 5
+
+### 诊断学
+
+- [问诊与常见症状](../knowledge/med/diagnostics/symptoms-history.md) · 难度 ★★☆☆☆ · 习题 5
+- [体格检查](../knowledge/med/diagnostics/physical-exam.md) · 难度 ★★☆☆☆ · 习题 5
+- [实验室检查](../knowledge/med/diagnostics/lab-tests.md) · 难度 ★★★☆☆ · 习题 5
+- [心电图](../knowledge/med/diagnostics/ecg.md) · 难度 ★★★☆☆ · 习题 5
+- [影像与内镜诊断](../knowledge/med/diagnostics/imaging-endoscopy.md) · 难度 ★★★☆☆ · 习题 5
+- [病历书写与临床思维](../knowledge/med/diagnostics/clinical-reasoning.md) · 难度 ★★★☆☆ · 习题 5
+
+### 医学影像学
+
+- [X 线与 CT 成像基础](../knowledge/med/medical-imaging/xray-ct.md) · 难度 ★★☆☆☆ · 习题 5
+- [MRI 原理与序列](../knowledge/med/medical-imaging/mri.md) · 难度 ★★★☆☆ · 习题 5
+- [超声与核医学](../knowledge/med/medical-imaging/ultrasound-nuclear.md) · 难度 ★★★☆☆ · 习题 5
+- [胸部与心血管影像](../knowledge/med/medical-imaging/chest-cardiovascular.md) · 难度 ★★★☆☆ · 习题 5
+- [神经与腹部影像](../knowledge/med/medical-imaging/neuro-abdominal.md) · 难度 ★★★☆☆ · 习题 5
+- [介入放射与放疗基础](../knowledge/med/medical-imaging/interventional-radiotherapy.md) · 难度 ★★★☆☆ · 习题 5
+
+### 内科学
+
+- [呼吸系统疾病](../knowledge/med/internal-medicine/respiratory.md) · 难度 ★★★☆☆ · 习题 5
+- [循环系统疾病](../knowledge/med/internal-medicine/cardiovascular.md) · 难度 ★★★☆☆ · 习题 5
+- [消化系统疾病](../knowledge/med/internal-medicine/digestive.md) · 难度 ★★★☆☆ · 习题 5
+- [肾脏与内分泌疾病](../knowledge/med/internal-medicine/renal-endocrine.md) · 难度 ★★★☆☆ · 习题 5
+- [血液与风湿性疾病](../knowledge/med/internal-medicine/hematology-rheumatology.md) · 难度 ★★★☆☆ · 习题 5
+- [感染、中毒与危重症](../knowledge/med/internal-medicine/infectious-emergency.md) · 难度 ★★★☆☆ · 习题 5
+
+### 外科学
+
+- [外科总论：休克、感染与营养](../knowledge/med/surgery/general-principles.md) · 难度 ★★★☆☆ · 习题 5
+- [麻醉与围术期管理](../knowledge/med/surgery/anesthesia-perioperative.md) · 难度 ★★★☆☆ · 习题 5
+- [普通外科疾病](../knowledge/med/surgery/general-surgery.md) · 难度 ★★★☆☆ · 习题 5
+- [骨科与创伤](../knowledge/med/surgery/orthopedics-trauma.md) · 难度 ★★★☆☆ · 习题 5
+- [泌尿与胸心外科](../knowledge/med/surgery/urology-thoracic.md) · 难度 ★★★☆☆ · 习题 5
+- [神经外科与术后并发症](../knowledge/med/surgery/neurosurgery-postop.md) · 难度 ★★★☆☆ · 习题 5
+
+### 妇产科学
+
+- [女性生殖系统解剖与生理](../knowledge/med/obstetrics-gynecology/female-anatomy-physiology.md) · 难度 ★★☆☆☆ · 习题 5
+- [正常妊娠与产前保健](../knowledge/med/obstetrics-gynecology/normal-pregnancy.md) · 难度 ★★☆☆☆ · 习题 5
+- [异常妊娠与分娩并发症](../knowledge/med/obstetrics-gynecology/abnormal-pregnancy.md) · 难度 ★★★☆☆ · 习题 5
+- [妇科炎症与肿瘤](../knowledge/med/obstetrics-gynecology/gynecologic-inflammation-tumors.md) · 难度 ★★★☆☆ · 习题 5
+- [生殖内分泌与不孕症](../knowledge/med/obstetrics-gynecology/endocrine-infertility.md) · 难度 ★★★☆☆ · 习题 5
+- [计划生育与妇女保健](../knowledge/med/obstetrics-gynecology/family-planning.md) · 难度 ★★★☆☆ · 习题 5
+
+### 儿科学
+
+- [儿童生长发育与喂养](../knowledge/med/pediatrics/growth-development.md) · 难度 ★☆☆☆☆ · 习题 5
+- [新生儿疾病](../knowledge/med/pediatrics/neonatal.md) · 难度 ★★☆☆☆ · 习题 5
+- [儿童呼吸与消化疾病](../knowledge/med/pediatrics/respiratory-digestive.md) · 难度 ★★☆☆☆ · 习题 5
+- [儿童循环与肾脏疾病](../knowledge/med/pediatrics/cardio-renal.md) · 难度 ★★★☆☆ · 习题 5
+- [儿童血液、免疫与感染](../knowledge/med/pediatrics/hematology-immunity.md) · 难度 ★★★☆☆ · 习题 5
+- [儿科急救与营养缺乏病](../knowledge/med/pediatrics/emergency-nutrition.md) · 难度 ★★★☆☆ · 习题 5
+
+### 神经病学
+
+- [神经系统定位诊断](../knowledge/med/neurology/localization.md) · 难度 ★★★☆☆ · 习题 5
+- [脑血管疾病](../knowledge/med/neurology/cerebrovascular.md) · 难度 ★★★☆☆ · 习题 5
+- [中枢感染与脱髓鞘疾病](../knowledge/med/neurology/infectious-demyelinating.md) · 难度 ★★★☆☆ · 习题 5
+- [癫痫与神经系统急症](../knowledge/med/neurology/epilepsy-emergency.md) · 难度 ★★★☆☆ · 习题 5
+- [运动障碍与变性疾病](../knowledge/med/neurology/movement-degenerative.md) · 难度 ★★★☆☆ · 习题 5
+- [神经肌肉病与头痛](../knowledge/med/neurology/neuromuscular-headache.md) · 难度 ★★★☆☆ · 习题 5

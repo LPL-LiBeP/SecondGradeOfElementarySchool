@@ -15,7 +15,7 @@ const HELP = `
   node scripts/quiz.mjs [选项]
 
 选项：
-  --subject <math|physics|chemistry|cs>   按学科筛选
+  --subject <math|physics|chemistry|cs|ee|mech|lang|med>   按学科筛选
   --course <slug 或完整 id>               按课程筛选（如 analysis 或 math/analysis）
   --node <节点 id>                        只抽某个节点的题
   --type <mcq|short|calc|proof|concept>   按题型筛选

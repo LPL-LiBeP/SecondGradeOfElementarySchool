@@ -1,0 +1,382 @@
+[
+  {
+    "id": "ee/control-theory/models-block-diagrams#1",
+    "node": "ee/control-theory/models-block-diagrams",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于线性定常（LTI）系统的传递函数，下列说法正确的是？",
+    "options": [
+      "A. 它等于系统在任意初始条件下的输出与输入之比。",
+      "B. 它是在零初始条件下，输出与输入的拉普拉斯变换之比。",
+      "C. 它只由输入信号的频率决定，与系统结构和参数无关。",
+      "D. 它也能精确描述任意幅值下的非线性系统。"
+    ],
+    "answer": "B",
+    "explanation": "传递函数 $G(s)=Y(s)/U(s)$ 是在线性定常、零初始条件下，由微分方程取拉普拉斯变换得到的。非零初始条件会附加一项自由响应，所以 A 错。传递函数由系统结构与参数决定，是复变量 $s$ 的有理函数，与激励频率无关，故 C 错。传递函数只适用于线性定常系统（或在工作点附近线性化的小信号模型），不能精确描述任意幅值下的非线性，故 D 错。"
+  },
+  {
+    "id": "ee/control-theory/models-block-diagrams#2",
+    "node": "ee/control-theory/models-block-diagrams",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "前向通道传递函数为 $G(s)$、反馈通道传递函数为 $H(s)$，采用负反馈时，闭环传递函数 $T(s)=C(s)/R(s)$ 及闭环特征方程分别是？",
+    "options": [
+      "A. $T(s)=\\frac{G(s)}{1+G(s)H(s)}$，特征方程 $1+G(s)H(s)=0$。",
+      "B. $T(s)=\\frac{G(s)H(s)}{1+G(s)H(s)}$，特征方程 $1+G(s)H(s)=0$。",
+      "C. $T(s)=\\frac{G(s)}{1-G(s)H(s)}$，特征方程 $1-G(s)H(s)=0$。",
+      "D. $T(s)=\\frac{1}{1+G(s)H(s)}$，特征方程 $1+G(s)H(s)=0$。"
+    ],
+    "answer": "A",
+    "explanation": "负反馈下有 $C=G(R-HC)$，移项得 $C(1+GH)=GR$，所以 $T=G/(1+GH)$，闭环特征方程是分母 $1+GH=0$。B 的分子多乘了反馈通道 $H$；C 对应的是正反馈；D 是 $1/(1+GH)$，并不是本题的闭环传递函数。"
+  },
+  {
+    "id": "ee/control-theory/models-block-diagrams#3",
+    "node": "ee/control-theory/models-block-diagrams",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "某负反馈系统的信号流图（节点 1 为输入 $R(s)$，节点 4 为输出 $C(s)$）有增益：$1\\to2$ 为 $G_1$，$2\\to3$ 为 $G_2$，$3\\to4$ 为 $G_3$，$2\\to4$ 为 $G_4$，$2\\to1$ 为 $-H_1$，$4\\to3$ 为 $-H_2$。用梅森增益公式求闭环传递函数 $T(s)=C(s)/R(s)$。",
+    "options": [],
+    "answer": "$T(s)=\\frac{G_1G_2G_3+G_1G_4}{(1+G_1H_1)(1+G_3H_2)}$",
+    "explanation": "前向通路有两条：$P_1=G_1G_2G_3$（$1\\to2\\to3\\to4$）和 $P_2=G_1G_4$（$1\\to2\\to4$）。单独回路有两个：$L_1=G_1(-H_1)=-G_1H_1$（$1\\to2\\to1$）和 $L_2=G_3(-H_2)=-G_3H_2$（$3\\to4\\to3$）。这两个回路没有公共节点，所以 $\\Delta=1-(L_1+L_2)+L_1L_2=(1+G_1H_1)(1+G_3H_2)$。$P_1$ 经过两个回路的全部节点，$\\Delta_1=1$；$P_2$ 在节点 2 接触 $L_1$、在节点 4 接触 $L_2$，故 $\\Delta_2=1$，不能误乘 $1+G_3H_2$。因此 $T=(P_1\\Delta_1+P_2\\Delta_2)/\\Delta=\\frac{G_1G_2G_3+G_1G_4}{(1+G_1H_1)(1+G_3H_2)}$。"
+  },
+  {
+    "id": "ee/control-theory/models-block-diagrams#4",
+    "node": "ee/control-theory/models-block-diagrams",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "设单位负反馈系统的前向通道为 $G(s)$，闭环传递函数 $T(s)=\\frac{G(s)}{1+G(s)}$。定义闭环传递函数对 $G$ 的灵敏度 $S_G^T=\\frac{\\partial T}{\\partial G}\\cdot\\frac{G}{T}$。推导 $S_G^T$ 的表达式，并说明增大环路增益对灵敏度与稳定性的影响为什么不能只追求越大越好。",
+    "options": [],
+    "answer": "$S_G^T=\\frac{1}{1+G(s)}$；增大 $|G|$ 可降低灵敏度，但受稳定性、带宽、噪声与饱和限制。",
+    "explanation": "先求导：$\\partial T/\\partial G=[(1+G)-G]/(1+G)^2=1/(1+G)^2$。于是 $S_G^T=\\frac{1}{(1+G)^2}\\cdot G\\cdot\\frac{1+G}{G}=\\frac{1}{1+G}$。在闭环稳定且 $1+G(j\\omega)\\neq0$ 的频率处，$|G(j\\omega)|$ 越大，$|S_G^T(j\\omega)|$ 越小，参数相对变化和扰动对输出的影响越弱。但闭环稳定要求 $1+G(s)$ 的零点都在左半平面；增大增益可能使闭环极点右移，甚至越过虚轴导致振荡或失稳。此外，通常高频段 $|G(j\\omega)|$ 很小，难以靠有限增益在全频段压低灵敏度；过大的增益还会加宽带宽、放大高频噪声并带来执行机构饱和。因此灵敏度下降与稳定裕度、噪声之间需要折中设计，不能简单认为增益越大越好。"
+  },
+  {
+    "id": "ee/control-theory/models-block-diagrams#5",
+    "node": "ee/control-theory/models-block-diagrams",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "实际校正器常需要近似微分作用。说明为什么理想微分 $D(s)=s$ 不能作为实际物理装置精确实现，并写出一个可实现的带高频滤波的近似微分传递函数，说明滤波参数的作用。",
+    "options": [],
+    "answer": "理想 $s$ 是非真有理函数、高频增益无界；可用 $\\frac{s}{1+T_fs}$（$T_f>0$ 较小）近似，$T_f$ 限制高频增益与噪声。",
+    "explanation": "可实现的有理传递函数要求分子次数不高于分母次数，而 $D(s)=s$ 的分子次数为 1、分母次数为 0，是非真有理函数；在高频处 $|j\\omega|$ 无界，会无限放大噪声，也需要无限带宽，物理上无法精确实现。可取 $G_f(s)=\\frac{s}{1+T_fs}$：它在低频段近似为 $s$（相位约 $+90^\\circ$、幅值随 $\\omega$ 上升），高频增益趋于 $1/T_f$，相位趋于 $0^\\circ$。$T_f$ 越小，近似有效的频带越宽，但高频增益 $1/T_f$ 越大、噪声放大越严重，实际实现也越困难，因此要按噪声和所需相位超前频段折中选择。"
+  },
+  {
+    "id": "ee/control-theory/time-domain-analysis#1",
+    "node": "ee/control-theory/time-domain-analysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一阶系统 $G(s)=\\frac{K}{Ts+1}$（$K>0$，$T>0$）在单位阶跃输入下，按 2% 误差带定义的调节时间约为？",
+    "options": [
+      "A. $0.69T$",
+      "B. $2T$",
+      "C. $4T$",
+      "D. $3T$"
+    ],
+    "answer": "C",
+    "explanation": "一阶单位阶跃响应为 $y(t)=K(1-e^{-t/T})$。进入 2% 误差带要求 $e^{-t/T}\\le0.02$，故 $t\\ge T\\ln50\\approx3.912T$，通常取 $t_s\\approx4T$。D 的 $3T$ 对应 5% 误差带（$e^{-3}\\approx0.05$），不是 2%；A 的 $0.69T$ 不对应这里的调节时间；B 的 $2T$ 尚余约 13.5% 的误差。"
+  },
+  {
+    "id": "ee/control-theory/time-domain-analysis#2",
+    "node": "ee/control-theory/time-domain-analysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "线性定常系统误差的拉普拉斯变换为 $E(s)$。终值定理 $e_{ss}=\\lim_{t\\to\\infty}e(t)=\\lim_{s\\to0}sE(s)$ 的一个充分条件是？",
+    "options": [
+      "A. 只要开环传递函数没有右半平面极点即可。",
+      "B. $sE(s)$ 的所有极点都在左半开平面（对单位反馈稳定系统，这通常由闭环渐近稳定来保证）。",
+      "C. 只要求输入是单位阶跃，对系统稳定性无要求。",
+      "D. 系统越不稳定，终值定理越容易成立。"
+    ],
+    "answer": "B",
+    "explanation": "终值定理要求 $sE(s)$ 在右半闭平面解析，尤其不能有右半平面极点或虚轴上的非零极点；特别地，$E(s)$ 在原点处的极点必须被因子 $s$ 消去。若 $sE(s)$ 的全部极点都在左半开平面，终值定理便可应用。A 只看开环极点不够，闭环稳定性才决定误差响应是否有有限终值；C 错在忽略稳定性，而且斜坡、抛物线输入也可使用终值定理；D 恰恰相反，不稳定时误差通常发散或持续振荡，不存在有限终值。"
+  },
+  {
+    "id": "ee/control-theory/time-domain-analysis#3",
+    "node": "ee/control-theory/time-domain-analysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单位负反馈系统的开环传递函数为 $G(s)=\\frac{10}{s(s+2)}$。求闭环阻尼比 $\\zeta$、无阻尼自然频率 $\\omega_n$、超调量 $M_p$、峰值时间 $t_p$ 以及按 2% 误差带的调节时间 $t_s$（可用标准二阶近似公式）。",
+    "options": [],
+    "answer": "$\\zeta=\\frac{1}{\\sqrt{10}}\\approx0.316$，$\\omega_n=\\sqrt{10}\\ \\mathrm{rad/s}$，$M_p=e^{-\\pi/3}\\approx35.1\\%$，$t_p=\\frac{\\pi}{3}\\approx1.05\\ \\mathrm{s}$，$t_s\\approx4\\ \\mathrm{s}$。",
+    "explanation": "闭环传递函数为 $\\Phi(s)=\\frac{G}{1+G}=\\frac{10}{s^2+2s+10}$。与标准式 $\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}$ 比较，得 $\\omega_n^2=10$，$2\\zeta\\omega_n=2$，所以 $\\omega_n=\\sqrt{10}$、$\\zeta=1/\\sqrt{10}\\approx0.316$。阻尼振荡频率 $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}=\\sqrt{9}=3\\ \\mathrm{rad/s}$。于是 $M_p=\\exp(-\\pi\\zeta/\\sqrt{1-\\zeta^2})=e^{-\\pi/3}\\approx0.351$，即约 35.1%；$t_p=\\pi/\\omega_d=\\pi/3\\approx1.047\\ \\mathrm{s}$；2% 调节时间 $t_s\\approx4/(\\zeta\\omega_n)=4/1=4\\ \\mathrm{s}$。"
+  },
+  {
+    "id": "ee/control-theory/time-domain-analysis#4",
+    "node": "ee/control-theory/time-domain-analysis",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某单位负反馈闭环系统的极点包括 $-1\\pm j$ 和 $-5$，闭环传递函数还有一个靠近虚轴的零点 $-0.1$。有人只保留主导共轭极点，套用标准二阶公式估算超调量和调节时间。指出这种做法的关键问题，并给出两项改进或检查措施。",
+    "options": [],
+    "answer": "闭环零点会改变各模态系数与超调，不能只按无零点的标准二阶模型估算；应保留零点做精确计算或仿真，并检查其余极点是否真的可忽略。",
+    "explanation": "标准二阶超调量与峰值时间公式对应的是无有限零点的典型二阶模型；用主导极点近似时，还要求其余极点的衰减远快于共轭极点。这里 $-0.1$ 的零点比 $-1\\pm j$ 更靠近虚轴，它会改变阶跃响应中各模态的系数，使超调显著增大，不能被忽略；$-5$ 处的极点离虚轴约为共轭极点的 5 倍，贡献较小，但仍需确认。改进措施包括：保留零点（以及尚不能忽略的极点）做部分分式展开或数值求逆，或直接数值仿真，按完整传递函数重新计算超调、峰值时间和调节时间；检查零点与极点的相对位置，必要时用全模型校核标准二阶近似是否成立。"
+  },
+  {
+    "id": "ee/control-theory/time-domain-analysis#5",
+    "node": "ee/control-theory/time-domain-analysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对标准欠阻尼二阶系统 $\\Phi(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}$（$0<\\zeta<1$），推导单位阶跃响应下的峰值时间 $t_p$ 和最大超调量 $M_p$ 的公式。",
+    "options": [],
+    "answer": "$t_p=\\frac{\\pi}{\\omega_d}=\\frac{\\pi}{\\omega_n\\sqrt{1-\\zeta^2}}$，$M_p=\\exp\\left(-\\frac{\\pi\\zeta}{\\sqrt{1-\\zeta^2}}\\right)$，其中 $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$。",
+    "explanation": "单位阶跃响应为 $y(t)=1-e^{-\\zeta\\omega_n t}\\left[\\cos(\\omega_d t)+\\frac{\\zeta}{\\sqrt{1-\\zeta^2}}\\sin(\\omega_d t)\\right]$，其中 $\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}$。求导得 $\\dot y(t)=\\frac{\\omega_n^2}{\\omega_d}e^{-\\zeta\\omega_n t}\\sin(\\omega_d t)$。令导数为零，首个正的非零极值点为 $\\omega_d t=\\pi$，即 $t_p=\\pi/\\omega_d$；此前响应上升、此后下降，所以这是第一个峰值。代入 $t_p$，有 $\\cos\\pi=-1$、$\\sin\\pi=0$，故 $y(t_p)=1+e^{-\\zeta\\omega_n t_p}=1+e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}$。最大超调量 $M_p=y(t_p)-1=\\exp(-\\pi\\zeta/\\sqrt{1-\\zeta^2})$。"
+  },
+  {
+    "id": "ee/control-theory/root-locus#1",
+    "node": "ee/control-theory/root-locus",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在根轨迹法中，根轨迹指的是？",
+    "options": [
+      "A. 开环极点随开环增益 $K$ 变化的轨迹。",
+      "B. 闭环极点随根轨迹增益 $K$ 从 0 变化到 $+\\infty$ 时的轨迹（常取 $K>0$ 的 180° 根轨迹）。",
+      "C. 闭环零点随 $K$ 变化的轨迹。",
+      "D. 输入信号频率改变时，输出幅值变化的轨迹。"
+    ],
+    "answer": "B",
+    "explanation": "根轨迹研究的是闭环特征方程 $1+KGH=0$ 的根随 $K$ 从 $0$ 到 $+\\infty$ 移动的集合，它由相角条件和幅值条件确定。开环零点是固定的，不随 $K$ 移动；开环极点也是固定的，所以 A、C 错。D 描述的是频率响应，不是根轨迹。"
+  },
+  {
+    "id": "ee/control-theory/root-locus#2",
+    "node": "ee/control-theory/root-locus",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "设 $G(s)H(s)=\\frac{K(s+2)}{s(s+1)(s+4)}$，$K>0$。其 180° 根轨迹的渐近线条数和方向、质心是？",
+    "options": [
+      "A. 2 条，方向为 $\\pm90^\\circ$，质心在 $-1.5$。",
+      "B. 2 条，方向为 $0^\\circ$ 和 $180^\\circ$，质心在 $-1.5$。",
+      "C. 3 条，方向为 $60^\\circ$、$180^\\circ$、$300^\\circ$，质心在 $-1.25$。",
+      "D. 2 条，方向为 $\\pm90^\\circ$，质心在 $-2.5$。"
+    ],
+    "answer": "A",
+    "explanation": "开环有 $n=3$ 个极点、$m=1$ 个零点，故渐近线有 $n-m=2$ 条，方向为 $(2k+1)180^\\circ/(n-m)=\\pm90^\\circ$。质心为 $(\\sum p_i-\\sum z_i)/(n-m)=[0+(-1)+(-4)-(-2)]/2=-1.5$。选项 B 的方向、C 的条数和质心、D 的质心都不符合公式。"
+  },
+  {
+    "id": "ee/control-theory/root-locus#3",
+    "node": "ee/control-theory/root-locus",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单位负反馈系统的开环传递函数为 $G(s)=\\frac{K}{s(s+1)(s+2)}$，$K>0$。求根轨迹的分离点及其对应的 $K$，以及根轨迹与虚轴的交点和临界增益，并给出闭环渐近稳定的 $K$ 范围。",
+    "options": [],
+    "answer": "分离点 $s_d=-1+\\frac{1}{\\sqrt3}\\approx-0.4226$，$K_d=\\frac{2}{3\\sqrt3}\\approx0.3849$；虚轴交点 $s=\\pm j\\sqrt2$，$K_c=6$；渐近稳定范围为 $0<K<6$。",
+    "explanation": "闭环特征方程为 $s(s+1)(s+2)+K=s^3+3s^2+2s+K=0$，故 $K=-s^3-3s^2-2s$。分离点满足 $dK/ds=-(3s^2+6s+2)=0$，即 $s=-1\\pm1/\\sqrt3$。其中仅 $s_d=-1+1/\\sqrt3\\approx-0.4226$ 位于 $(-1,0)$ 的根轨迹段上（另一根不在根轨迹上），对应 $K_d=-s_d(s_d+1)(s_d+2)=\\frac{2}{3\\sqrt3}\\approx0.3849$。用 Routh 表：特征多项式 $s^3+3s^2+2s+K$ 的首列为 $1,3,(6-K)/3,K$，要求各项为正，得 $0<K<6$。临界 $K=6$ 时 $s^1$ 行为零，由辅助方程 $3s^2+6=0$ 得 $s=\\pm j\\sqrt2$。$K=6$ 是临界稳定，不属于渐近稳定；$K>6$ 有三阶右半平面根，故渐近稳定范围为 $0<K<6$。"
+  },
+  {
+    "id": "ee/control-theory/root-locus#4",
+    "node": "ee/control-theory/root-locus",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "设 $G(s)=\\frac{K}{s(s^2+2s+2)}$，$K>0$。根轨迹从开环复数极点 $s=-1+j$ 出发的初始出射角最接近？",
+    "options": [
+      "A. $45^\\circ$",
+      "B. $-45^\\circ$（即 $315^\\circ$）",
+      "C. $135^\\circ$",
+      "D. $225^\\circ$"
+    ],
+    "answer": "B",
+    "explanation": "开环极点为 $0$、$-1+j$、$-1-j$，无有限零点。出射角公式为 $\\theta_d=180^\\circ+\\sum\\angle(\\text{极点}-\\text{零点})-\\sum\\angle(\\text{极点}-\\text{其他极点})$。对 $p=-1+j$：从 $0$ 指向 $p$ 的向量为 $-1+j$，角为 $135^\\circ$；从 $-1-j$ 指向 $p$ 的向量为 $2j$，角为 $90^\\circ$。所以 $\\theta_d=180^\\circ-135^\\circ-90^\\circ=-45^\\circ$，即 $315^\\circ$。其余选项均不符合相角条件。"
+  },
+  {
+    "id": "ee/control-theory/root-locus#5",
+    "node": "ee/control-theory/root-locus",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明：对 $K>0$ 的 180° 根轨迹，实轴上的一点 $s_0$ 属于根轨迹，当且仅当 $s_0$ 右侧的实数开环零点和极点总数为奇数（设 $s_0$ 不是开环零极点）。",
+    "options": [],
+    "answer": "右侧每个实零点或极点贡献 $180^\\circ$ 的相角，左侧的贡献 $0^\\circ$，复共轭对贡献 $0^\\circ$（模 $360^\\circ$）；故 $\\angle G(s_0)H(s_0)\\equiv180^\\circ\\times(\\text{右侧实数零、极点总数})\\pmod{360^\\circ}$。",
+    "explanation": "在实轴上的 $s_0$ 处，若实零点或极点 $p$ 位于 $s_0$ 右侧，则向量 $s_0-p$ 指向左，辐角为 $180^\\circ$；若 $p$ 在左侧，辐角为 $0^\\circ$。复共轭零点或极点对的两个向量辐角互为相反数，其和为零（对零点取正、对极点取负都不影响结果）。因此总相角 $\\angle G(s_0)H(s_0)$ 模 $360^\\circ$ 等于 $180^\\circ$ 乘以 $s_0$ 右侧实数零、极点总数。对 $K>0$ 的 180° 根轨迹要求开环频率特性相角为 $180^\\circ$ 的奇数倍，即右侧总数为奇数。反过来，此时 $G(s_0)H(s_0)$ 是非零负实数，取 $K=-1/[G(s_0)H(s_0)]>0$ 就使 $1+KGH=0$，故 $s_0$ 是闭环极点。这就证明了实轴规则。"
+  },
+  {
+    "id": "ee/control-theory/frequency-domain-analysis#1",
+    "node": "ee/control-theory/frequency-domain-analysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "对稳定的线性定常系统 $G(s)$，若输入 $r(t)=A\\sin(\\omega t)$（$A>0$，$\\omega>0$），则稳态输出为？",
+    "options": [
+      "A. $A|G(j\\omega)|\\sin(\\omega t+\\angle G(j\\omega))$",
+      "B. $A|G(j\\omega)|\\sin(\\omega t)$",
+      "C. $A G(j\\omega)\\sin(\\omega t)$",
+      "D. $\\frac{A}{|G(j\\omega)|}\\sin(\\omega t-\\angle G(j\\omega))$"
+    ],
+    "answer": "A",
+    "explanation": "把正弦输入写成复指数 $Ae^{j\\omega t}$ 的虚部，稳定系统稳态时只保留频率相同的正弦分量，输出为 $A G(j\\omega)e^{j\\omega t}$ 的虚部，即 $A|G(j\\omega)|\\sin(\\omega t+\\angle G(j\\omega))$。B 漏掉相位；C 用复数代替幅值，不是实信号；D 把幅值取倒数并将相位反号，均错误。该结论要求 $G(s)$ 的全部极点位于左半开平面（或至少虚轴上的 $j\\omega$ 处无极点），否则系统不稳定或发生共振，不存在这样的稳态。"
+  },
+  {
+    "id": "ee/control-theory/frequency-domain-analysis#2",
+    "node": "ee/control-theory/frequency-domain-analysis",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "惯性环节 $G(s)=\\frac{1}{Ts+1}$（$T>0$）的渐近 Bode 图，下列说法正确的是？",
+    "options": [
+      "A. 低频段约 0 dB，高频段以 $-20\\ \\mathrm{dB/dec}$ 下降；转折频率为 $1/T$；相频从 $0^\\circ$ 降到 $-90^\\circ$，在转折频率处为 $-45^\\circ$。",
+      "B. 低频段约 0 dB，高频段以 $+20\\ \\mathrm{dB/dec}$ 上升；相频从 $0^\\circ$ 升到 $+90^\\circ$。",
+      "C. 低频段约 0 dB，高频段以 $-40\\ \\mathrm{dB/dec}$ 下降；相频从 $0^\\circ$ 降到 $-180^\\circ$。",
+      "D. 低频段以 $-20\\ \\mathrm{dB/dec}$ 下降，高频段也以 $-20\\ \\mathrm{dB/dec}$ 下降；转折频率为 $T$。"
+    ],
+    "answer": "A",
+    "explanation": "$G(j\\omega)=\\frac{1}{1+j\\omega T}$，幅值 $|G(j\\omega)|=\\frac{1}{\\sqrt{1+(\\omega T)^2}}$。低频 $\\omega\\ll1/T$ 时对数幅值约为 $0$ dB；高频 $\\omega\\gg1/T$ 时约为 $-20\\lg(\\omega T)$，即 $-20$ dB/dec，转折频率为 $1/T$。相频 $\\angle G(j\\omega)=-\\arctan(\\omega T)$ 由 $0^\\circ$ 单调降到 $-90^\\circ$，在 $\\omega=1/T$ 处为 $-45^\\circ$。因此只有 A 正确；B 的斜率和相位方向错误，C 把斜率与相移当成了二阶环节，D 的低频斜率和转折频率错误。"
+  },
+  {
+    "id": "ee/control-theory/frequency-domain-analysis#3",
+    "node": "ee/control-theory/frequency-domain-analysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单位负反馈系统 $G(s)=\\frac{K}{s(s+1)}$，$K>0$。要求相位裕度 $\\gamma=45^\\circ$。求增益穿越频率 $\\omega_c$、相应的 $K$，以及该模型下的幅值裕度 $h$。",
+    "options": [],
+    "answer": "$\\omega_c=1\\ \\mathrm{rad/s}$，$K=\\sqrt2\\approx1.414$，$h=\\infty$（该模型没有有限相位穿越频率）。",
+    "explanation": "频率特性 $G(j\\omega)=\\frac{K}{j\\omega(1+j\\omega)}$，故 $|G(j\\omega)|=\\frac{K}{\\omega\\sqrt{\\omega^2+1}}$，$\\angle G(j\\omega)=-90^\\circ-\\arctan\\omega$。相位裕度 $\\gamma=180^\\circ+\\angle G(j\\omega_c)=90^\\circ-\\arctan\\omega_c$。令 $\\gamma=45^\\circ$，得 $\\arctan\\omega_c=45^\\circ$，所以 $\\omega_c=1\\ \\mathrm{rad/s}$。由幅值条件 $|G(j\\omega_c)|=1$ 得 $K=\\omega_c\\sqrt{\\omega_c^2+1}=\\sqrt2$。求幅值裕度需先找相位穿越频率 $\\omega_g$：$\\angle G(j\\omega)=-180^\\circ$ 要求 $\\arctan\\omega=90^\\circ$，只在 $\\omega\\to\\infty$ 时趋近，有限频率处没有 $\\omega_g$，故按此理想模型 $h=\\infty$。"
+  },
+  {
+    "id": "ee/control-theory/frequency-domain-analysis#4",
+    "node": "ee/control-theory/frequency-domain-analysis",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "某负反馈系统的开环传递函数有 1 个右半平面极点（$P=1$），其余开环极点和有限零点都在左半平面，且 $s=0$ 处无开环极点。若采用从 $\\omega=-\\infty$ 到 $+\\infty$ 的 Nyquist 路径，则闭环稳定的 Nyquist 条件是？",
+    "options": [
+      "A. Nyquist 曲线逆时针包围 $(-1,j0)$ 一次。",
+      "B. Nyquist 曲线不包围 $(-1,j0)$。",
+      "C. Nyquist 曲线顺时针包围 $(-1,j0)$ 一次。",
+      "D. Nyquist 曲线顺时针包围 $(-1,j0)$ 两次。"
+    ],
+    "answer": "A",
+    "explanation": "按 $\\omega:-\\infty\\to+\\infty$ 并沿右半平面大圆弧闭合的方向，Nyquist 判据为 $Z=P-N$，其中 $Z$ 是闭环右半平面极点数，$N$ 是对 $(-1,j0)$ 的逆时针净包围圈数。闭环稳定要求 $Z=0$，故 $N=P=1$，即必须逆时针包围一次。开环不稳定时“不包围”对应 $Z=1$，仍不稳定；顺时针包围对应 $N<0$，会使 $Z$ 更大。"
+  },
+  {
+    "id": "ee/control-theory/frequency-domain-analysis#5",
+    "node": "ee/control-theory/frequency-domain-analysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对标准二阶闭环系统 $\\Phi(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_n s+\\omega_n^2}$（$0<\\zeta<1$），推导谐振峰值 $M_r$、谐振频率 $\\omega_r$ 与带宽 $\\omega_b$ 的表达式，并说明谐振峰值存在的条件。",
+    "options": [],
+    "answer": "$M_r=\\frac{1}{2\\zeta\\sqrt{1-\\zeta^2}}$（仅当 $0<\\zeta<1/\\sqrt2$），$\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}$，$\\omega_b=\\omega_n\\sqrt{1-2\\zeta^2+\\sqrt{(1-2\\zeta^2)^2+1}}$。",
+    "explanation": "令 $u=\\omega/\\omega_n$，则 $|\\Phi(j\\omega)|^2=\\frac{1}{(1-u^2)^2+4\\zeta^2u^2}=\\frac1{D(t)}$，其中 $t=u^2\\ge0$，$D(t)=t^2+(4\\zeta^2-2)t+1$。$D(t)$ 在 $t=1-2\\zeta^2$ 处取最小值；只有当 $1-2\\zeta^2>0$，即 $0<\\zeta<1/\\sqrt2$ 时，才在正频率处出现谐振峰。此时 $\\omega_r=\\omega_n\\sqrt{1-2\\zeta^2}$，代入可得 $D=4\\zeta^2(1-\\zeta^2)$，故 $M_r=1/[2\\zeta\\sqrt{1-\\zeta^2}]$；若 $\\zeta\\ge1/\\sqrt2$，幅频特性从 $\\omega=0$ 起单调下降，无谐振峰。带宽由 $|\\Phi(j\\omega_b)|=1/\\sqrt2$ 定义，即 $D(u_b^2)=2$，得到 $t^2+(4\\zeta^2-2)t-1=0$，取正根 $t=1-2\\zeta^2+\\sqrt{(1-2\\zeta^2)^2+1}$，于是 $\\omega_b=\\omega_n\\sqrt t$。"
+  },
+  {
+    "id": "ee/control-theory/stability-compensation#1",
+    "node": "ee/control-theory/stability-compensation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于比例（P）、积分（I）、微分（D）三种基本控制作用，下列说法正确的是？",
+    "options": [
+      "A. 积分作用可提高系统型别，在闭环稳定的前提下可减小或消除相应典型输入下的稳态误差，但会引入相位滞后、可能降低稳定裕度；微分作用可增加阻尼、改善动态性能，但不改变低频稳态误差且会放大高频噪声。",
+      "B. 积分作用总能提高稳定裕度；微分作用能消除常值扰动引起的稳态误差。",
+      "C. 比例增益越大，系统的相位裕度一定越大；微分作用可以精确实现为纯微分器且不放大噪声。",
+      "D. 积分和微分都只改变稳态误差，不影响动态性能。"
+    ],
+    "answer": "A",
+    "explanation": "积分环节在原点增加一个极点，可提高系统型别，从而在闭环稳定时减小或消除阶跃、斜坡等典型输入下的稳态误差，但它带来 $90^\\circ$ 相位滞后，可能降低相位裕度，故 B 错。微分作用提供相位超前、增加阻尼，可改善超调和调节时间，但其低频增益趋于零，不会消除常值扰动下的稳态误差；纯微分器非真有理且高频增益无界，不能精确实现且会放大噪声，故 B、C 错。积分和微分都明显影响动态性能，D 错。比例增益增大通常提高穿越频率、减小相位裕度，因此 C 中“一定越大”也错误。"
+  },
+  {
+    "id": "ee/control-theory/stability-compensation#2",
+    "node": "ee/control-theory/stability-compensation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用 Routh 判据判断 $D(s)=s^3+s^2+s+2=0$ 的右半平面根数（按重数计），结果是？",
+    "options": [
+      "A. 0 个",
+      "B. 1 个",
+      "C. 2 个",
+      "D. 3 个"
+    ],
+    "answer": "C",
+    "explanation": "列 Routh 表：$s^3$ 行为 $(1,1)$，$s^2$ 行为 $(1,2)$，$s^1$ 行为 $(1\\cdot1-1\\cdot2)/1=-1$，$s^0$ 行为 $2$。首列为 $1,1,-1,2$，符号变化发生两次（$1\\to-1$ 和 $-1\\to2$），所以有 2 个右半平面根。没有出现整行为零或首列零，不存在虚轴根，因此不是 0、1、3 个；第三个根在左半平面。"
+  },
+  {
+    "id": "ee/control-theory/stability-compensation#3",
+    "node": "ee/control-theory/stability-compensation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "单位负反馈系统的开环传递函数为 $G(s)=\\frac{K}{s(s+1)(s+3)}$。用 Routh 判据求使闭环渐近稳定的 $K$ 范围、临界增益 $K_c$ 及临界状态下的一对虚轴根。",
+    "options": [],
+    "answer": "$0<K<12$；$K_c=12$；临界时 $s=\\pm j\\sqrt3$。",
+    "explanation": "闭环特征方程为 $s(s+1)(s+3)+K=s^3+4s^2+3s+K=0$。Routh 表首列为 $1,4,(12-K)/4,K$。渐近稳定要求首列全为正：$K>0$ 且 $(12-K)/4>0$，即 $0<K<12$。当 $K=12$ 时 $s^1$ 行全为零，由上一行作辅助方程 $4s^2+12=0$，得 $s^2=-3$，即 $s=\\pm j\\sqrt3$，此时为临界稳定。$K>12$ 时首列 $(12-K)/4<0$，符号变化两次，有 2 个右半平面根。"
+  },
+  {
+    "id": "ee/control-theory/stability-compensation#4",
+    "node": "ee/control-theory/stability-compensation",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "某单位负反馈系统开环稳定、最小相位，当前相位裕度约 $60^\\circ$、增益穿越频率约 $10\\ \\mathrm{rad/s}$，但对单位斜坡输入稳态误差偏大。要求校正后相位裕度不小于 $50^\\circ$，并允许响应稍变慢。最合适的串联校正方案是？",
+    "options": [
+      "A. 仅增大开环增益 $K$，因为增益越大稳态误差和相位裕度都会增大。",
+      "B. 串联超前校正，因为超前校正主要在低频段提高增益。",
+      "C. 串联滞后校正，并适当提高低频增益。",
+      "D. 串联纯微分环节，因为微分能消除常值稳态误差。"
+    ],
+    "answer": "C",
+    "explanation": "当前相位裕度已较好，主要矛盾是斜坡输入的稳态误差。仅增大增益会提高穿越频率，通常使相位裕度下降，未必能保持 $50^\\circ$，而且 A 声称“相位裕度都会增大”错误。超前校正提供相位超前，但通常提高穿越频率和带宽、并不主要提高低频增益，故 B 不适合。滞后校正利用高频衰减，使校正后的穿越频率降低到相位条件更好的频段以保持裕度，同时可在低频段提高增益，从而减小稳态误差；允许响应稍变慢正适合它。纯微分是非真有理的、不能实际精确实现，且不增加系统型别，不能消除常值稳态误差，故 D 错。"
+  },
+  {
+    "id": "ee/control-theory/stability-compensation#5",
+    "node": "ee/control-theory/stability-compensation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设超前校正网络 $G_c(s)=\\frac{1+Ts}{1+\\alpha Ts}$，$T>0$，$0<\\alpha<1$。推导其最大超前角 $\\varphi_m$ 与对应频率 $\\omega_m$ 的公式，并说明 $\\alpha$ 减小带来的收益与代价。",
+    "options": [],
+    "answer": "$\\varphi_m=\\arcsin\\frac{1-\\alpha}{1+\\alpha}$，$\\omega_m=\\frac{1}{T\\sqrt\\alpha}$。",
+    "explanation": "$G_c(j\\omega)=\\frac{1+j\\omega T}{1+j\\alpha\\omega T}$，相位 $\\varphi(\\omega)=\\arctan(\\omega T)-\\arctan(\\alpha\\omega T)$。令 $x=\\omega T$，对 $\\varphi$ 关于 $x$ 求导并令其为零：$\\frac{1}{1+x^2}-\\frac{\\alpha}{1+\\alpha^2x^2}=0$，得 $x^2=1/\\alpha$，所以 $\\omega_m=1/(T\\sqrt\\alpha)$。此时 $\\tan\\varphi_m=\\frac{x(1-\\alpha)}{1+\\alpha x^2}=\\frac{1-\\alpha}{2\\sqrt\\alpha}$，等价地 $\\sin\\varphi_m=\\frac{1-\\alpha}{1+\\alpha}$，故 $\\varphi_m=\\arcsin\\frac{1-\\alpha}{1+\\alpha}$。$\\alpha$ 越小，$\\varphi_m$ 越大，可提供更多相位超前；但高频增益 $1/\\alpha$ 也越大，会放大高频噪声，且最大的超前角仍小于 $90^\\circ$，所以不能一味减小 $\\alpha$，还要兼顾穿越频率、噪声和实现精度。"
+  },
+  {
+    "id": "ee/control-theory/state-space-control#1",
+    "node": "ee/control-theory/state-space-control",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "线性定常状态空间模型 $\\dot x=Ax+Bu$，$y=Cx+Du$ 在零初始条件下的传递函数矩阵是？",
+    "options": [
+      "A. $G(s)=C(sI-A)^{-1}B+D$",
+      "B. $G(s)=B(sI-A)^{-1}C+D$",
+      "C. $G(s)=C(A-sI)^{-1}B+D$",
+      "D. $G(s)=C(sI+A)^{-1}B+D$"
+    ],
+    "answer": "A",
+    "explanation": "对状态方程和输出方程取拉普拉斯变换（零初始状态）：$sX=AX+BU$，故 $(sI-A)X=BU$，$X=(sI-A)^{-1}BU$，代入 $Y=CX+DU$ 得 $G=C(sI-A)^{-1}B+D$。B 在一般情况下连矩阵维数都不匹配；C 的 $A-sI=-(sI-A)$ 会引入错误符号；D 把 $sI-A$ 写成了 $sI+A$，符号错误。"
+  },
+  {
+    "id": "ee/control-theory/state-space-control#2",
+    "node": "ee/control-theory/state-space-control",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "对于 $n$ 维线性定常系统 $\\dot x=Ax+Bu$，状态完全能控的充要条件是？",
+    "options": [
+      "A. 能控性矩阵 $Q_c=[B\\;\\;AB\\;\\;\\cdots\\;\\;A^{n-1}B]$ 的秩为 $n$。",
+      "B. 能观性矩阵 $Q_o=[C\\;\\;CA\\;\\;\\cdots\\;\\;CA^{n-1}]^{\\mathsf T}$ 的秩为 $n$。",
+      "C. 对所有特征值 $\\lambda$，$\\operatorname{rank}\\begin{bmatrix}A-\\lambda I\\\\C\\end{bmatrix}=n$。",
+      "D. 矩阵 $A$ 可逆。"
+    ],
+    "answer": "A",
+    "explanation": "能控性矩阵 $Q_c=[B,AB,\\dots,A^{n-1}B]$ 满列秩（秩为 $n$）是状态完全能控的充要条件；等价地，PBH 判据要求对 $A$ 的每个特征值 $\\lambda$ 都有 $\\operatorname{rank}[A-\\lambda I,\\;B]=n$。B 是能观性矩阵的满秩条件；C 是能观性的 PBH 判据（对偶条件）；$A$ 可逆与能控性无关，故 D 错。"
+  },
+  {
+    "id": "ee/control-theory/state-space-control#3",
+    "node": "ee/control-theory/state-space-control",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "系统为 $A=\\begin{bmatrix}0&1\\\\0&0\\end{bmatrix}$，$B=\\begin{bmatrix}0\\\\1\\end{bmatrix}$，$C=\\begin{bmatrix}1&0\\end{bmatrix}$，$D=0$。求传递函数 $G(s)$、$A$ 的特征值、能控性矩阵与能观性矩阵，并判断系统能否用状态反馈镇定、状态能否由输出重构。",
+    "options": [],
+    "answer": "$G(s)=\\frac{1}{s^2}$；$A$ 的特征值为 $0,0$；$Q_c=[B\\;AB]$ 满秩，$Q_o=[C\\;CA]^{\\mathsf T}$ 满秩，故既能控又能观，可用状态反馈镇定且能设计观测器重构状态。",
+    "explanation": "由 $sI-A=\\begin{bmatrix}s&-1\\\\0&s\\end{bmatrix}$，其逆为 $\\begin{bmatrix}1/s&1/s^2\\\\0&1/s\\end{bmatrix}$，从而 $G(s)=C(sI-A)^{-1}B=1/s^2$（对应两个串联积分器）。$A$ 是上三角矩阵，特征值为对角线上的 $0,0$。$Q_c=[B\\;AB]$，其中 $AB=[1\\;0]^{\\mathsf T}$，两列 $(0,1)^{\\mathsf T}$ 与 $(1,0)^{\\mathsf T}$ 线性无关，秩为 2。$Q_o=[C;CA]$ 的两行 $(1,0)$ 与 $(0,1)$ 也线性无关，秩为 2。因此系统状态完全能控、完全能观：尽管 $A$ 有不在左半平面的二重零特征值，仍可通过状态反馈任意配置闭环极点使其稳定，也可通过观测器（如 $A-LC$）使估计误差衰减。"
+  },
+  {
+    "id": "ee/control-theory/state-space-control#4",
+    "node": "ee/control-theory/state-space-control",
+    "difficulty": 4,
+    "type": "mcq",
+    "question": "关于状态反馈与状态观测器组合时的分离原理，下列说法正确的是？",
+    "options": [
+      "A. 在线性、无饱和等理想条件下，状态反馈增益 $K$ 与观测器增益 $L$ 可分别独立设计；组合系统的特征值是 $A-BK$ 与 $A-LC$ 的特征值之并。",
+      "B. 观测器误差一定会改变 $A-BK$ 的特征值，因此 $K$ 和 $L$ 必须联合整定。",
+      "C. 只要 $K$ 使 $A-BK$ 稳定，即使 $(A,C)$ 不能观，也一定存在使估计误差衰减的观测器。",
+      "D. 观测器极点配置得越靠左越好，不受噪声和鲁棒性的限制。"
+    ],
+    "answer": "A",
+    "explanation": "把状态估计误差 $e=x-\\hat x$ 和状态同时作为组合系统的状态，可列出分块三角的系统矩阵，其特征多项式等于 $\\det(sI-A+BK)\\det(sI-A+LC)$，所以 $K$ 与 $L$ 可以分别设计，组合特征值是 $A-BK$ 与 $A-LC$ 特征值的并集，A 正确、B 错。观测器误差衰减要求 $(A,C)$ 能观（或至少可检测），否则不能观模态无法由输出误差修正，C 错。观测器极点过靠左会提高带宽、放大测量噪声并降低鲁棒性，D 错。"
+  },
+  {
+    "id": "ee/control-theory/state-space-control#5",
+    "node": "ee/control-theory/state-space-control",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "若 $(A,B)$ 状态完全能控，证明对任意状态反馈增益 $K$，$(A-BK,B)$ 仍然状态完全能控；并说明为什么 $A$ 的不能控模态不能靠状态反馈移动或镇定。",
+    "options": [],
+    "answer": "用 PBH 判据/左特征向量证明：能控性在状态反馈下保持；而不能控特征值 $\\lambda$ 有不被 $B$ 控制的左特征向量，故仍是 $A-BK$ 的特征值。",
+    "explanation": "先证保持性。设 $(A,B)$ 能控，但存在复数 $\\lambda$ 和非零行向量 $q^{\\mathsf T}$ 使 $q^{\\mathsf T}(A-BK)=\\lambda q^{\\mathsf T}$ 且 $q^{\\mathsf T}B=0$。由 $q^{\\mathsf T}(A-BK)=q^{\\mathsf T}A-(q^{\\mathsf T}B)K=q^{\\mathsf T}A$，得 $q^{\\mathsf T}A=\\lambda q^{\\mathsf T}$；同时 $q^{\\mathsf T}B=0$。这说明 $(A,B)$ 有不受输入影响的左特征向量，按照 PBH 判据（对每个特征值，$\\operatorname{rank}[A-\\lambda I,\\;B]=n$）与 $(A,B)$ 能控矛盾。故 $(A-BK,B)$ 没有这样的 $q$，由 PBH 判据它仍能控。再看不能控模态：若 $(A,B)$ 不能控，存在非零 $q^{\\mathsf T}$ 和 $\\lambda$ 使 $q^{\\mathsf T}A=\\lambda q^{\\mathsf T}$、$q^{\\mathsf T}B=0$，于是 $q^{\\mathsf T}(A-BK)=\\lambda q^{\\mathsf T}$ 仍成立，所以 $\\lambda$ 仍是 $A-BK$ 的特征值，位置不能改变。若这个不能控模态位于右半闭平面，状态反馈就无法把它全部移到左半平面，系统不能被镇定；能镇定只要求所有不能控模态本身位于左半平面，而任意配置全部极点则要求状态完全能控。"
+  }
+]

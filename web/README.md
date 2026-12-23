@@ -93,7 +93,7 @@ ssh -L 3780:127.0.0.1:3780 lpl@libep.top
 - 重新采集：
 
 ```bash
-node tools/fetch-course-videos.mjs           # 全量重采 101 门课程
+node tools/fetch-course-videos.mjs           # 重采视频数据（当前覆盖早期 101 门课程；新增的电子电气、机械、编程语言、医学课程暂未采集）
 node tools/fetch-course-videos.mjs --fill    # 只补齐不足 3 条的课程（放宽相关性门槛）
 node tools/fetch-course-videos.mjs --only math/analysis,cs/networks
 ```
@@ -124,7 +124,7 @@ node tools/fetch-course-videos.mjs --only math/analysis,cs/networks
 自检脚本：
 
 ```bash
-node web/scripts/smoke.mjs        # 27 项 HTTP + 页面断言（注册、静态资源、首页、练习、抽题接口、节点页公式、薄弱点、设置）
+node web/scripts/smoke.mjs        # 42 项 HTTP + 页面断言（注册、静态资源、首页、练习、抽题接口、节点页公式、薄弱点、设置）
 node web/scripts/scan-classes.mjs # 检查 EJS 用到的 class 是否都在 app.css 定义
 ```
 
@@ -167,6 +167,6 @@ sudo systemctl enable --now sg-learning
 - 注册 / 登录：`scrypt` + Cookie `sg_sid`
 - 首页：顶部数据总览（节点 / 习题 / 掌握度进度条）+ 学科→课程→节点树（可搜索、一键展开）+ 今日推荐（前置就绪算法）
 - 节点页：Markdown + KaTeX 服务端渲染、侧栏自动目录（滚动高亮）、前置 / 相关节点跳转、标记 todo / learning / mastered
-- 练习：按学科 / 节点（支持标题联想）/ 题型 / 题数筛选，题库共 **3814 题**；选择题即时判分、非选择题对照答案自评；每题给出答案与解析，公式全部渲染
+- 练习：按学科 / 节点（支持标题联想）/ 题型 / 题数筛选，题库共 **4864 题**；选择题即时判分、非选择题对照答案自评；每题给出答案与解析，公式全部渲染
 - 薄弱点：按节点错误率排序 + 错误率条形图，可一键「再练」该节点
 - 设置：OpenAI 兼容 Base URL / Model / API Key，连通性探测

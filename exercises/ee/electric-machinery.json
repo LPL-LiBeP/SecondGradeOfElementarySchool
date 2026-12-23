@@ -1,0 +1,342 @@
+[
+  {
+    "id": "ee/electric-machinery/magnetic-circuits-windings#1",
+    "node": "ee/electric-machinery/magnetic-circuits-windings",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一台电机的主磁路由铁心和一段很短的气隙串联而成。在磁路未饱和、忽略边缘效应和漏磁的条件下，若气隙长度较短但铁心相对磁导率很大，下列说法正确的是？",
+    "options": [
+      "A. 气隙磁阻通常远大于铁心磁阻，磁动势主要降落在气隙上",
+      "B. 铁心磁阻一定远大于气隙磁阻，因为铁心磁路更长",
+      "C. 气隙与铁心中的磁通不相等，气隙中的磁通更小",
+      "D. 去掉气隙后，产生同样磁通所需的磁动势一定增大"
+    ],
+    "answer": "A",
+    "explanation": "串联磁路中各段磁通相同（忽略漏磁），磁阻 $R_m=l/(\\mu_0\\mu_r A)$，气隙磁阻 $R_\\delta=\\delta/(\\mu_0 A)$。虽然 $\\delta$ 很小，但铁心的 $\\mu_r$ 很大，$R_\\delta$ 往往远大于铁心磁阻。由 $F=NI=\\Phi(R_m+R_\\delta)$ 可知，磁动势主要消耗在气隙上，故 A 正确。B 错：不能只看长度，铁心磁导率大使磁阻小；C 错：未计漏磁时串联各段磁通相等；D 错：去掉气隙后总磁阻减小，产生同样磁通所需的磁动势应减小。"
+  },
+  {
+    "id": "ee/electric-machinery/magnetic-circuits-windings#2",
+    "node": "ee/electric-machinery/magnetic-circuits-windings",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一台两极隐极同步发电机的每相电枢绕组串联匝数 $N=200$，基波绕组系数 $k_{w1}=0.95$，每极基波磁通幅值 $\\Phi_m=2.0\\times10^{-3}\\ \\mathrm{Wb}$，频率 $f=50\\ \\mathrm{Hz}$。设磁通按正弦规律变化，忽略谐波，求空载相电动势的有效值 $E_0$。",
+    "options": [],
+    "answer": "约 84.4 V",
+    "explanation": "设 $\\Phi=\\Phi_m\\sin\\omega t$，由电磁感应定律，一匝的感应电动势为 $-\\mathrm d\\Phi/\\mathrm dt$，每相总电动势为 $e=-Nk_{w1}\\mathrm d\\Phi/\\mathrm dt$。因此其有效值为 $E_0=\\frac{\\omega Nk_{w1}\\Phi_m}{\\sqrt2}=4.44fNk_{w1}\\Phi_m$。代入得 $E_0=4.44\\times50\\times200\\times0.95\\times2.0\\times10^{-3}\\approx84.4\\ \\mathrm{V}$（精确用 $2\\pi/\\sqrt2$ 时约为 84.36 V）。其中系数 $4.44$ 来自 $2\\pi/\\sqrt2\\approx4.44$，只适用于正弦磁通。"
+  },
+  {
+    "id": "ee/electric-machinery/magnetic-circuits-windings#3",
+    "node": "ee/electric-machinery/magnetic-circuits-windings",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "理想变压器一次侧接交流电压源、二次侧接负载。二次电流增大时，下列解释最准确的是？",
+    "options": [
+      "A. 一次电流的负载分量随之增大，以平衡二次侧磁动势；主磁通由一次电压近似决定，基本不变",
+      "B. 二次电流增大使主磁通成比例增大，因此一次电流也成比例增大",
+      "C. 一次电流增大是因为二次电流直接流过一次绕组",
+      "D. 一次电流只由负载电流决定，空载时为零"
+    ],
+    "answer": "A",
+    "explanation": "由 $U_1\\approx E_1=4.44fN_1k_{w1}\\Phi_m$ 可知，忽略一次漏阻抗压降时，主磁通幅值主要由一次电压和频率决定，因此二次电流增大并不会使主磁通成比例增大，B 错。磁动势平衡要求一次电流中产生平衡二次磁动势的负载分量 $I_{1L}\\approx(N_2/N_1)I_2$，所以一次电流随二次电流增大，A 正确。变压器靠磁场耦合而非导线直连，C 错；空载时仍需励磁电流建立主磁通并供给铁耗，D 错。"
+  },
+  {
+    "id": "ee/electric-machinery/magnetic-circuits-windings#4",
+    "node": "ee/electric-machinery/magnetic-circuits-windings",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "一台线性、无饱和的电磁装置，转子位置角为 $\\theta$，电感 $L(\\theta)$ 是唯一随位置变化的参数，电流 $i$ 保持恒定。试从磁场能量或余能出发，证明电磁转矩 $T_e=\\frac{\\partial W_f'}{\\partial\\theta}\\big|_i=\\frac12 i^2\\frac{\\mathrm dL}{\\mathrm d\\theta}$，并指出该式的适用条件。",
+    "options": [],
+    "answer": "$T_e=\\frac12 i^2\\,\\mathrm dL(\\theta)/\\mathrm d\\theta$（电流恒定）",
+    "explanation": "线性电感满足 $\\psi=L(\\theta)i$。定义磁共能（余能）$W_f'=\\int_0^i\\psi\\,\\mathrm di'=\\frac12L(\\theta)i^2$。在电流保持恒定的虚位移中，电源输入的电能 $\\mathrm dW_e=i\\,\\mathrm d\\psi=i^2\\mathrm dL$，磁场能量 $\\mathrm dW_f=\\frac12i^2\\mathrm dL$，由能量守恒，输出的机械功 $\\mathrm dW_{mech}=\\mathrm dW_e-\\mathrm dW_f=\\frac12i^2\\mathrm dL$，故 $T_e=\\mathrm dW_{mech}/\\mathrm d\\theta=\\frac12i^2\\mathrm dL/\\mathrm d\\theta=\\partial W_f'/\\partial\\theta|_i$。物理图像是：电流建立磁场，转子位置改变使电感变化，磁场能量与机械能相互转换，因而产生转矩。适用条件：电感随位置变化、磁路线性不饱和、忽略铁耗与涡流、无永久磁体等其他储能或磁动势源；若用磁能对 $\\theta$ 求导，要在磁链恒定时并加负号。"
+  },
+  {
+    "id": "ee/electric-machinery/magnetic-circuits-windings#5",
+    "node": "ee/electric-machinery/magnetic-circuits-windings",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "三相对称绕组在空间互差 $120^\\circ$ 电角度，通入三相对称电流后，各相产生的脉振磁动势可写为 $F_A=F_m\\cos\\omega t$、$F_B=F_m\\cos(\\omega t-120^\\circ)$、$F_C=F_m\\cos(\\omega t-240^\\circ)$。忽略空间谐波和磁路饱和，证明三相合成磁动势是恒幅旋转磁动势，并求其幅值、转速和转向。",
+    "options": [],
+    "answer": "合成幅值 $\\frac32F_m$；电角速度 $\\omega$；机械同步转速 $n_1=60f/p$；沿 A→B→C 相序旋转",
+    "explanation": "取 A 相绕组轴线为 $x$ 轴，B、C 相轴线分别位于 $120^\\circ$、$240^\\circ$。将各相脉振磁动势投影到 $x$、$y$ 轴上：$F_x=F_m[\\cos\\omega t+\\cos(\\omega t-120^\\circ)\\cos120^\\circ+\\cos(\\omega t-240^\\circ)\\cos240^\\circ]$，$F_y=F_m[\\cos(\\omega t-120^\\circ)\\sin120^\\circ+\\cos(\\omega t-240^\\circ)\\sin240^\\circ]$。利用积化和差，$F_x=\\frac32F_m\\cos\\omega t$，$F_y=\\frac32F_m\\sin\\omega t$。于是合成幅值 $\\sqrt{F_x^2+F_y^2}=\\frac32F_m$ 不随时间变化，与 $x$ 轴夹角为 $\\omega t$，即波形以电角速度 $\\omega=2\\pi f$ 向前旋转。转速由频率和极对数决定：$n_1=60f/p$（r/min）；转向由相序决定，交换任意两根电源线会反转。成立条件为三相绕组对称、电流对称、忽略空间谐波和饱和。"
+  },
+  {
+    "id": "ee/electric-machinery/transformers#1",
+    "node": "ee/electric-machinery/transformers",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某变压器变比 $k=N_1/N_2$（忽略励磁电流和损耗）。把二次侧阻抗归算到一次侧时，下列关系正确的是？",
+    "options": [
+      "A. $Z_2'=k^2Z_2$，$I_2'=I_2/k$，归算前后二次侧视在功率不变",
+      "B. $Z_2'=Z_2/k^2$，$I_2'=kI_2$",
+      "C. $Z_2'=kZ_2$，$I_2'=I_2/k$",
+      "D. $Z_2'=k^2Z_2$，$I_2'=kI_2$"
+    ],
+    "answer": "A",
+    "explanation": "归算时保持功率和相位关系不变：二次电压乘以 $k$，二次电流除以 $k$，所以二次阻抗 $Z_2'=U_2'/I_2'=k^2(U_2/I_2)=k^2Z_2$，A 正确；B、C、D 的电压、电流或阻抗变换彼此不一致。若两台变压器变比不同而强行并联，二次空载电动势幅值不等，会在绕组间产生环流，即使没有负载也要消耗容量并发热；因此并联还要求变比相同、联结组相同、短路阻抗标幺值接近。"
+  },
+  {
+    "id": "ee/electric-machinery/transformers#2",
+    "node": "ee/electric-machinery/transformers",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "一台单相变压器进行空载试验：二次侧开路，一次侧加额定频率的额定电压，测得一次电压 $U_0$、电流 $I_0$ 和功率 $P_0$。说明这三个量主要反映什么，为什么 $P_0$ 可近似当作铁耗，并写出归算到试验侧的励磁电阻 $R_m$ 和励磁电抗 $X_m$ 的估算式。",
+    "options": [],
+    "answer": "$P_0\\approx P_{Fe}$；$|Z_0|\\approx U_0/I_0$，$R_m\\approx P_0/I_0^2$，$X_m\\approx\\sqrt{|Z_0|^2-R_m^2}$（串联等效励磁支路）",
+    "explanation": "空载时二次电流为零，一次电流为很小的励磁电流，因此一次铜耗可忽略，二次铜耗为零，机械损耗也不存在；一次加额定电压使主磁通达到额定值，铁心中的磁滞和涡流损耗占输入功率的主要部分，故 $P_0\\approx P_{Fe}$。在忽略一次漏阻抗压降、采用串联等效支路 $R_m+jX_m$ 时，$|Z_0|\\approx U_0/I_0$，$R_m\\approx P_0/I_0^2$，$X_m\\approx\\sqrt{|Z_0|^2-R_m^2}$。铁耗并联电阻为 $U_0^2/P_0$，与这里的串联等效电阻不同，两种模型不能混用；测得的是低压侧数值时，还需按变比平方归算。"
+  },
+  {
+    "id": "ee/electric-machinery/transformers#3",
+    "node": "ee/electric-machinery/transformers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一台单相变压器在一次侧做短路试验：二次侧短接，一次电压从零缓慢升高至 $U_k=20\\ \\mathrm{V}$，此时电流 $I_k=10\\ \\mathrm{A}$、输入功率 $P_k=40\\ \\mathrm{W}$。求归算到一次侧的短路阻抗 $Z_k$、短路电阻 $R_k$ 和短路电抗 $X_k$，并说明为什么必须在低电压下进行。",
+    "options": [],
+    "answer": "$Z_k=2\\ \\Omega$，$R_k=0.4\\ \\Omega$，$X_k\\approx1.96\\ \\Omega$",
+    "explanation": "由短路试验有 $|Z_k|=U_k/I_k=20/10=2\\ \\Omega$，$R_k=P_k/I_k^2=40/10^2=0.4\\ \\Omega$，所以 $X_k=\\sqrt{|Z_k|^2-R_k^2}=\\sqrt{4-0.16}\\approx1.96\\ \\Omega$，均为一次侧归算值。短路时主磁通很小，铁耗和励磁电流可忽略，输入功率主要消耗在绕组电阻上，故 $P_k$ 近似为铜耗。若在一次侧直接加额定电压，由于短路阻抗很小，短路电流将达到额定电流的很多倍，可能烧毁绕组，因此必须降低电压，使短路电流接近额定值再测量。"
+  },
+  {
+    "id": "ee/electric-machinery/transformers#4",
+    "node": "ee/electric-machinery/transformers",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "两台变比、联结组和相序相同的变压器并联。T1 的额定容量 $S_{N1}=1000\\ \\mathrm{kVA}$、短路阻抗标幺值 $u_{k1}=4\\%$；T2 的 $S_{N2}=2000\\ \\mathrm{kVA}$、$u_{k2}=5\\%$。忽略励磁电流，设两台短路阻抗角相同。负载从空载逐渐增大，哪台先达到额定容量？此时总负载是多少？",
+    "options": [],
+    "answer": "T1 先满载；总负载为 2600 kVA，此时 T1 为 1000 kVA、T2 为 1600 kVA",
+    "explanation": "并联于同一母线时，各台负载电流近似与自身短路阻抗成反比。忽略阻抗角差异，容量分配满足 $S_1:S_2=(S_{N1}/u_{k1}):(S_{N2}/u_{k2})=1000/0.04:2000/0.05=25000:40000=5:8$。设总负载为 $S$，则 $S_1=5S/13$、$S_2=8S/13$。当 T1 达到 1000 kVA 时，$S=13\\times1000/5=2600\\ \\mathrm{kVA}$，此时 T2 为 $1600\\ \\mathrm{kVA}$，只用到其容量的 80%。因此不是按额定容量 1:2 分配，而是短路阻抗标幺值较小（相对其容量）的 T1 承担了更大比例的负载并先满载；并联变压器要求 $u_k$ 接近正是为了避免这种容量利用不均或过载。"
+  },
+  {
+    "id": "ee/electric-machinery/transformers#5",
+    "node": "ee/electric-machinery/transformers",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设变压器二次电压和负载功率因数近似不变，负载系数 $\\beta=I_2/I_{2N}$，额定电流下的短路损耗（铜耗）为 $P_{kN}$，额定电压下的空载损耗（铁耗）为 $P_0$。效率为 $\\eta=\\frac{\\beta S_N\\cos\\varphi_2}{\\beta S_N\\cos\\varphi_2+P_0+\\beta^2P_{kN}}$。试由该式证明最大效率出现在 $P_0=\\beta^2P_{kN}$ 的负载系数处，并写出该负载系数。",
+    "options": [],
+    "answer": "$\\beta^*=\\sqrt{P_0/P_{kN}}$；最大效率时铁耗 $P_0$ 等于铜耗 $\\beta^{*2}P_{kN}$",
+    "explanation": "记 $A=S_N\\cos\\varphi_2$，则 $\\eta=\\frac{\\beta A}{\\beta A+P_0+\\beta^2P_{kN}}$。由于 $\\beta A>0$，$\\eta$ 最大等价于损耗占比 $\\frac{P_0+\\beta^2P_{kN}}{\\beta A}$ 最小。对 $\\beta$ 求导得 $\\frac{A(P_0-\\beta^2P_{kN})}{(\\beta A)^2}=0$，故极值条件为 $P_0=\\beta^2P_{kN}$，即 $\\beta^*=\\sqrt{P_0/P_{kN}}$。该点二阶条件或直接求导符号变化说明是最小损耗、最大效率点。其物理意义是：铁耗近似不随负载变化，铜耗随负载系数平方增长，两者相等时总损耗占输出功率的比例最小。此时 $\\eta_{\\max}=\\frac{\\beta^*A}{\\beta^*A+2P_0}$。"
+  },
+  {
+    "id": "ee/electric-machinery/dc-machines#1",
+    "node": "ee/electric-machinery/dc-machines",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一台他励直流电动机额定电压 $U_N=220\\ \\mathrm{V}$，电枢电阻 $R_a=0.5\\ \\Omega$，额定电枢电流 $I_{aN}=40\\ \\mathrm{A}$。若在额定电压下直接起动，忽略电刷压降和电枢电感，起动瞬间的电枢电流最接近下列哪项？",
+    "options": [
+      "A. 20 A",
+      "B. 40 A",
+      "C. 440 A",
+      "D. 80 A"
+    ],
+    "answer": "C",
+    "explanation": "起动瞬间转速为零，反电动势 $E_a=C_e\\Phi n=0$，电枢电压几乎全部加在电枢电阻上，所以 $I_{st}=U_N/R_a=220/0.5=440\\ \\mathrm{A}$，C 正确。B 为额定电枢电流，A、D 均没有依据。该起动电流约为额定电流的 11 倍，会造成换向器火花、绕组过热和电网冲击，因此他励直流电动机起动时必须串入限流电阻或降低电枢电压。"
+  },
+  {
+    "id": "ee/electric-machinery/dc-machines#2",
+    "node": "ee/electric-machinery/dc-machines",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一台他励直流电动机，$C_e\\Phi=0.2$（单位为 V/(r/min)），电枢电阻 $R_a=0.5\\ \\Omega$，端电压 $U=220\\ \\mathrm{V}$。在转速 $n=1000\\ \\mathrm{r/min}$、忽略电刷压降时，求电枢反电动势 $E_a$ 和电枢电流 $I_a$。",
+    "options": [],
+    "answer": "$E_a=200\\ \\mathrm{V}$，$I_a=40\\ \\mathrm{A}$",
+    "explanation": "他励直流电动机稳态时的电枢回路电压方程为 $U=E_a+I_aR_a$，其中反电动势 $E_a=C_e\\Phi n$。代入得 $E_a=0.2\\times1000=200\\ \\mathrm{V}$，于是 $I_a=(U-E_a)/R_a=(220-200)/0.5=40\\ \\mathrm{A}$。若计及电刷压降 $2\\Delta U_b$，则应为 $I_a=(U-2\\Delta U_b-E_a)/R_a$；本题忽略该项。"
+  },
+  {
+    "id": "ee/electric-machinery/dc-machines#3",
+    "node": "ee/electric-machinery/dc-machines",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "交轴电枢反应对直流电机的主磁场、物理中线和换向各有什么影响？换向极装在哪里、如何连接，起什么作用？",
+    "options": [],
+    "answer": "交轴电枢反应使气隙磁场畸变、物理中性线偏移，并在换向元件中引起附加电动势、可能导致火花；换向极装在两主磁极之间，绕组与电枢串联，产生随电枢电流变化的换向磁场以改善换向。",
+    "explanation": "电刷在几何中性线时，电枢磁动势的轴线与主极磁场轴线相差 $90^\\circ$ 电角度，起交磁作用。它使主极下一个极尖处气隙磁场增强、另一个极尖处减弱，磁密分布发生畸变；磁路饱和时每极总磁通还可能略有减小。磁场为零的位置不再与几何中性线重合：发电机中物理中性线顺着旋转方向偏移，电动机中逆着旋转方向偏移，因此换向元件会切割交轴磁场而产生附加电动势，与电抗电动势叠加后可能使换向恶化、产生火花。换向极装在两主磁极之间（交轴位置），绕组与电枢串联，使换向磁场的强弱和方向随电枢电流变化，抵消电枢反应并产生适当的换向电动势以改善换向。补偿绕组则嵌在主极极靴内，与电枢串联，用来削弱交轴电枢反应；它与换向极的作用不同。"
+  },
+  {
+    "id": "ee/electric-machinery/dc-machines#4",
+    "node": "ee/electric-machinery/dc-machines",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "某串励直流电动机的励磁绕组与电枢串联，磁路未饱和时可认为 $\\Phi=kI_a$（$k$ 为常数）。忽略电枢电阻压降并设端电压 $U$ 恒定，试由转矩公式和转速公式说明：为什么串励电动机的空载转速会非常高，因此不允许空载启动或空载运行？",
+    "options": [],
+    "answer": "空载时 $I_a$ 很小，$\\Phi=kI_a$ 也很小；$T_e=C_T\\Phi I_a\\propto I_a^2$ 只需很小即可平衡空载损耗，而 $n\\approx U/(C_e\\Phi)\\propto1/I_a$ 会升得非常高，存在飞逸危险。",
+    "explanation": "串励电动机中 $\\Phi\\propto I_a$，电磁转矩 $T_e=C_T\\Phi I_a\\propto I_a^2$，输出机械功率近似为 $T_e\\Omega$。空载时只需克服摩擦、铁耗等不大的阻转矩，因而所需电枢电流很小，磁通也很小；转速 $n=(U-I_aR_a)/(C_e\\Phi)\\approx U/(C_e kI_a)$ 随 $I_a$ 减小而迅速升高。理想空载 $I_a\\to0$ 时模型给出 $n\\to\\infty$，实际受饱和、摩擦等限制但转速仍可能极高，导致机械损坏，故串励电动机必须带一定负载，且不宜用皮带传动（皮带滑脱或断开就相当于空载）。注意串励电动机的 $T_e\\propto I_a^2$ 也说明它起动转矩大，这正是它适合电动车、起重机等重载起动场合的原因。"
+  },
+  {
+    "id": "ee/electric-machinery/dc-machines#5",
+    "node": "ee/electric-machinery/dc-machines",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "一台他励直流电动机，$U=220\\ \\mathrm{V}$，$R_a=0.5\\ \\Omega$，$C_e\\Phi=0.2$（单位为 V/(r/min)）。负载转矩恒定，原运行电流 $I_a=20\\ \\mathrm{A}$。现保持负载转矩不变，在电枢回路串入 $R_c=1.5\\ \\Omega$ 的电阻，忽略电刷压降和电枢反应。求串电阻前后的转速及电枢回路总铜耗，并说明变化原因。",
+    "options": [],
+    "answer": "串电阻前 $n=1050\\ \\mathrm{r/min}$、总铜耗 $200\\ \\mathrm{W}$；串电阻后 $n=900\\ \\mathrm{r/min}$、总铜耗 $800\\ \\mathrm{W}$。",
+    "explanation": "他励时 $T_e=C_T\\Phi I_a$，负载转矩和磁通不变，故串电阻前后 $I_a=20\\ \\mathrm{A}$ 保持不变。串电阻前总电枢电阻 $0.5\\ \\Omega$，$E_a=U-I_aR_a=220-20\\times0.5=210\\ \\mathrm{V}$，$n=E_a/(C_e\\Phi)=210/0.2=1050\\ \\mathrm{r/min}$；总铜耗 $I_a^2R_a=20^2\\times0.5=200\\ \\mathrm{W}$。串入 $1.5\\ \\Omega$ 后总电阻为 $2.0\\ \\Omega$，$E_a=220-20\\times2=180\\ \\mathrm{V}$，$n=180/0.2=900\\ \\mathrm{r/min}$；总铜耗 $20^2\\times2=800\\ \\mathrm{W}$，其中新增电阻上为 $600\\ \\mathrm{W}$。原因是同样的电流需要更大的电阻压降，反电动势和转速必然下降，而输入电功率 $UI_a$ 近似不变，少输出的机械功率变成了电阻上的热损耗，所以这种调速方法效率较低。"
+  },
+  {
+    "id": "ee/electric-machinery/induction-machines#1",
+    "node": "ee/electric-machinery/induction-machines",
+    "difficulty": 1,
+    "type": "calc",
+    "question": "一台四极、$50\\ \\mathrm{Hz}$ 的三相异步电动机，额定转差率 $s_N=0.03$。求同步转速 $n_1$、额定转速 $n_N$ 和额定转子电流频率 $f_2$。",
+    "options": [],
+    "answer": "$n_1=1500\\ \\mathrm{r/min}$，$n_N=1455\\ \\mathrm{r/min}$，$f_2=1.5\\ \\mathrm{Hz}$",
+    "explanation": "四极电机磁极对数 $p=2$，同步转速 $n_1=60f_1/p=60\\times50/2=1500\\ \\mathrm{r/min}$。由 $s=(n_1-n)/n_1$ 得 $n_N=(1-s_N)n_1=0.97\\times1500=1455\\ \\mathrm{r/min}$。转子绕组与旋转磁场的相对转速为 $s_Nn_1$，所以转子电流频率 $f_2=s_Nf_1=0.03\\times50=1.5\\ \\mathrm{Hz}$。这也说明正常运行时转差很小、转子电流频率很低。"
+  },
+  {
+    "id": "ee/electric-machinery/induction-machines#2",
+    "node": "ee/electric-machinery/induction-machines",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一台三相异步电动机的电磁功率 $P_{em}=100\\ \\mathrm{kW}$，转差率 $s=0.04$。求转子铜耗 $p_{Cu2}$、总机械功率 $P_{mech}$；若机械损耗和附加损耗共 $1.5\\ \\mathrm{kW}$，求输出功率 $P_2$。",
+    "options": [],
+    "answer": "$p_{Cu2}=4\\ \\mathrm{kW}$，$P_{mech}=96\\ \\mathrm{kW}$，$P_2=94.5\\ \\mathrm{kW}$",
+    "explanation": "电磁功率通过气隙从定子传递给转子，其中 $p_{Cu2}=sP_{em}=0.04\\times100=4\\ \\mathrm{kW}$ 消耗在转子铜耗上，其余 $P_{mech}=(1-s)P_{em}=0.96\\times100=96\\ \\mathrm{kW}$ 转换为总机械功率。总机械功率再扣除机械损耗和附加损耗才得到轴上输出功率，故 $P_2=96-1.5=94.5\\ \\mathrm{kW}$。可见 $P_{em}$、$P_{mech}$ 和 $P_2$ 不是同一个量，不能用 $P_{em}$ 直接减全部机械损耗。"
+  },
+  {
+    "id": "ee/electric-machinery/induction-machines#3",
+    "node": "ee/electric-machinery/induction-machines",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "一台绕线转子异步电动机在额定电压、额定频率下运行，忽略定子电阻和励磁支路。若仅增大转子回路每相电阻（转差率可随之变化），其他条件不变，下列判断正确的是？",
+    "options": [
+      "A. $T_{\\max}$ 不变，$s_m$ 增大；启动转矩 $T_{st}$ 随 $R_2'$ 增大先增大后减小，在 $R_2'=X_k$ 处最大",
+      "B. $T_{\\max}$ 增大，$s_m$ 增大，$T_{st}$ 增大",
+      "C. $T_{\\max}$ 不变，$s_m$ 减小，$T_{st}$ 增大",
+      "D. $T_{\\max}$ 减小，$s_m$ 增大，$T_{st}$ 减小"
+    ],
+    "answer": "A",
+    "explanation": "忽略定子电阻时，最大转矩 $T_{\\max}=m_1pU_1^2/(4\\pi f_1X_k)$ 与转子电阻 $R_2'$ 无关，A、D 的 $T_{\\max}$ 判断中 A 正确；临界转差率 $s_m=R_2'/X_k$ 随 $R_2'$ 增大而增大，B、C、D 错。启动时 $s=1$，$T_{st}=m_1pU_1^2R_2'/(2\\pi f_1[R_2'^2+X_k^2])$；把分母同除以 $R_2'$ 可见 $T_{st}$ 在 $R_2'=X_k$ 时最大，小于该值时随 $R_2'$ 增大而增大，超过后反而减小，故 A 正确。实际绕线转子串电阻启动应选取合适阻值，使启动转矩增大而启动电流减小；串入电阻也会增大转差和铜耗，不能无限增大。"
+  },
+  {
+    "id": "ee/electric-machinery/induction-machines#4",
+    "node": "ee/electric-machinery/induction-machines",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "变频调速时，为什么基频以下通常保持 $U_1/f_1$ 近似恒定？频率很低时为什么还要进行电压补偿？基频以上为什么进入弱磁？请结合气隙磁通和感应电动势关系说明。",
+    "options": [],
+    "answer": "基频以下保持 $U_1/f_1$ 近似恒定以维持气隙磁通约不变，从而在额定电流下保持转矩能力；低频时定子电阻压降占比大，需提高电压补偿使 $E_1/f_1$ 接近恒定；基频以上电压受额定值限制，磁通随频率升高而减弱，进入弱磁的恒功率区。",
+    "explanation": "定子每相感应电动势 $E_1\\approx U_1=4.44f_1N_1k_{w1}\\Phi_m$（忽略漏阻抗压降）。若 $U_1/f_1$ 恒定，则 $\\Phi_m$ 近似恒定；基频以下电机可在额定电流下输出接近额定转矩。但低频时 $U_1=E_1+I_1(R_1+jX_{1\\sigma})$ 中的定子电阻压降占比显著增大，若仍严格按比例降电压，$E_1$ 和主磁通会偏小、转矩不足，所以需适当提升电压（转矩提升）来补偿电阻压降，使 $E_1/f_1$ 尽量恒定。基频以上若继续按比例升高电压，会受绕组绝缘、变频器电压容量和铁心饱和限制；通常保持电压为额定值，$f_1$ 升高使 $\\Phi_m\\propto1/f_1$ 下降，转矩能力随磁通减弱，进入恒功率弱磁区。"
+  },
+  {
+    "id": "ee/electric-machinery/induction-machines#5",
+    "node": "ee/electric-machinery/induction-machines",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "忽略定子电阻 $R_1$ 和励磁支路，电源电压、频率恒定。异步电机每相简化等效电路中转子支路为 $R_2'/s+jX_2'$，漏抗 $X_k=X_{1\\sigma}+X_{2\\sigma}'$。由电磁转矩公式 $T_{em}=\\frac{m_1p}{2\\pi f_1}\\cdot\\frac{U_1^2(R_2'/s)}{(R_2'/s)^2+X_k^2}$ 证明临界转差率 $s_m=R_2'/X_k$ 及最大转矩 $T_{\\max}=\\frac{m_1pU_1^2}{4\\pi f_1X_k}$。",
+    "options": [],
+    "answer": "$s_m=R_2'/X_k$，$T_{\\max}=m_1pU_1^2/(4\\pi f_1X_k)$",
+    "explanation": "令 $x=R_2'/s$，则 $T_{em}=K\\frac{x}{x^2+X_k^2}$，其中 $K=\\frac{m_1pU_1^2}{2\\pi f_1}$。对 $x$ 求导：$\\frac{\\mathrm dT_{em}}{\\mathrm dx}=K\\frac{X_k^2-x^2}{(x^2+X_k^2)^2}$。令导数为零得 $x=X_k$，即 $R_2'/s_m=X_k$，所以 $s_m=R_2'/X_k$；且 $x<X_k$ 时导数为正、$x>X_k$ 时为负，故该点对应最大值。代回得 $T_{\\max}=K\\frac{X_k}{2X_k^2}=\\frac{K}{2X_k}=\\frac{m_1pU_1^2}{4\\pi f_1X_k}$。该结果只在 $R_1=0$、忽略励磁支路、参数对称且 $U_1,f_1$ 恒定的条件下成立；若 $R_1\\ne0$，$s_m$ 和 $T_{\\max}$ 的表达式会修正，但 $T_{\\max}$ 仍与 $R_2'$ 无关、$s_m$ 仍随 $R_2'$ 增大。"
+  },
+  {
+    "id": "ee/electric-machinery/synchronous-machines#1",
+    "node": "ee/electric-machinery/synchronous-machines",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "一台四极、$50\\ \\mathrm{Hz}$ 的三相同步电动机接在额定频率电网上，稳态运行时转子转速为？",
+    "options": [
+      "A. 750 r/min",
+      "B. 1000 r/min",
+      "C. 1500 r/min",
+      "D. 3000 r/min"
+    ],
+    "answer": "C",
+    "explanation": "四极对应极对数 $p=2$，同步转速 $n_1=60f_1/p=60\\times50/2=1500\\ \\mathrm{r/min}$，C 正确。A 对应 $p=4$，B 对应 $p=3$，D 对应 $p=1$，均不符合。同步电动机稳态时转子磁场与定子旋转磁场同步，转速由电源频率和极对数决定，负载变化只改变功角 $\\delta$，不改变稳态转速；只有当负载转矩超过最大转矩时才会失去同步。"
+  },
+  {
+    "id": "ee/electric-machinery/synchronous-machines#2",
+    "node": "ee/electric-machinery/synchronous-machines",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一台三相隐极同步发电机，忽略电枢电阻和磁路饱和。每相端电压 $U=230\\ \\mathrm{V}$，每相空载电动势 $E_0=400\\ \\mathrm{V}$，每相同步电抗 $X_s=2\\ \\Omega$，功角 $\\delta=30^\\circ$。求电磁功率 $P_{em}$。",
+    "options": [],
+    "answer": "$P_{em}=69\\ \\mathrm{kW}$",
+    "explanation": "隐极同步发电机忽略电枢电阻时 $P_{em}=\\frac{mUE_0}{X_s}\\sin\\delta$，其中 $m=3$、$U$ 和 $E_0$ 均为每相有效值。代入得 $P_{em}=3\\times230\\times400/2\\times\\sin30^\\circ=3\\times230\\times200\\times0.5=69000\\ \\mathrm{W}=69\\ \\mathrm{kW}$。这里 $U$ 不是线电压；若用线电压，公式中的相数因子和相电压关系要相应调整，不能直接混用。"
+  },
+  {
+    "id": "ee/electric-machinery/synchronous-machines#3",
+    "node": "ee/electric-machinery/synchronous-machines",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "一台孤立的隐极同步发电机带纯感性负载，忽略电枢电阻。说明此时电枢反应的性质，以及为维持端电压应如何调节励磁电流。",
+    "options": [],
+    "answer": "电枢反应为直轴去磁作用；为维持端电压应增大励磁电流。",
+    "explanation": "以同步发电机为例，纯感性负载电流滞后端电压 $90^\\circ$；忽略电枢电阻时 $\\dot E_0=\\dot U+jX_s\\dot I$，由相量关系可见电流也滞后 $\\dot E_0$ $90^\\circ$，电枢磁动势的轴线与主极磁场轴线方向相反，起去磁作用。去磁作用和同步电抗压降使端电压下降，若要保持 $U$ 不变，需增大励磁电流 $I_f$ 以提高 $E_0$。若发电机已并网，端电压由电网固定，增加励磁主要使发电机向电网输出更多感性无功，而不是继续升高电压。"
+  },
+  {
+    "id": "ee/electric-machinery/synchronous-machines#4",
+    "node": "ee/electric-machinery/synchronous-machines",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "一台隐极同步发电机并联于无穷大电网，忽略电枢电阻。$U$、$f$ 和励磁电流 $I_f$ 保持不变，若缓慢增加原动机输入转矩并最终稳定，功角 $\\delta$、有功功率 $P$ 和无功功率 $Q$ 各如何变化？",
+    "options": [],
+    "answer": "在稳定范围内 $\\delta$ 增大，有功功率 $P$ 增大，无功功率 $Q$ 减小（代数上；可能由输出感性无功转为吸收感性无功）。",
+    "explanation": "并网后 $U$、$f$ 由电网固定；$I_f$ 不变时 $E_0$ 近似不变（忽略饱和）。由 $P_{em}=\\frac{mUE_0}{X_s}\\sin\\delta$，在 $0<\\delta<90^\\circ$ 的稳定范围内 $\\sin\\delta$ 随 $\\delta$ 增大而增大，因此要输出更大有功以平衡原动机输入，功角必须增大。无功功率满足 $Q=\\frac{mUE_0}{X_s}\\cos\\delta-\\frac{mU^2}{X_s}$，$E_0$ 不变时 $\\delta$ 增大使 $\\cos\\delta$ 减小，故 $Q$ 减小。若初态 $Q>0$，表现为输出感性无功减少；继续进相可能变成 $Q<0$，即从电网吸收感性无功。$\\delta$ 超过 $90^\\circ$ 后 $\\sin\\delta$ 反而减小，发电机将失去静态稳定。"
+  },
+  {
+    "id": "ee/electric-machinery/synchronous-machines#5",
+    "node": "ee/electric-machinery/synchronous-machines",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "隐极同步发电机忽略电枢电阻，端电压相量 $\\dot U=U\\angle0$，空载电动势 $\\dot E_0=E_0\\angle\\delta$。试由电压方程 $\\dot E_0=\\dot U+jX_s\\dot I$ 推导 $P_{em}=\\frac{mUE_0}{X_s}\\sin\\delta$，并据此说明静态稳定条件 $0<\\delta<90^\\circ$ 的物理含义。",
+    "options": [],
+    "answer": "$P_{em}=\\frac{mUE_0}{X_s}\\sin\\delta$；静态稳定需 $\\frac{\\mathrm dP_{em}}{\\mathrm d\\delta}=\\frac{mUE_0}{X_s}\\cos\\delta>0$，即 $0<\\delta<90^\\circ$",
+    "explanation": "由电压方程 $\\dot I=(\\dot E_0-\\dot U)/(jX_s)$。代入 $E_0=E_0\\angle\\delta$、$U=U\\angle0$，得 $\\dot I=\\frac{E_0\\sin\\delta}{X_s}-j\\frac{E_0\\cos\\delta-U}{X_s}$。三相复功率 $S=m\\dot U\\dot I^*=mU\\left[\\frac{E_0\\sin\\delta}{X_s}+j\\frac{E_0\\cos\\delta-U}{X_s}\\right]$，所以 $P_{em}=\\frac{mUE_0}{X_s}\\sin\\delta$，$Q=\\frac{mUE_0}{X_s}\\cos\\delta-\\frac{mU^2}{X_s}$。对 $\\delta$ 求导得 $\\frac{\\mathrm dP_{em}}{\\mathrm d\\delta}=\\frac{mUE_0}{X_s}\\cos\\delta$，在 $0<\\delta<90^\\circ$ 内为正：若原动机使转子暂时加速、$\\delta$ 增大，电磁功率和电磁制动转矩随之增大，能把转子拉回同步；$\\delta$ 超过 $90^\\circ$ 后导数为负，$\\delta$ 增大反而使电磁功率减小，扰动被放大而失步，故稳定运行需保持在 $\\delta<90^\\circ$ 并留有一定裕度。"
+  },
+  {
+    "id": "ee/electric-machinery/motor-drives-control#1",
+    "node": "ee/electric-machinery/motor-drives-control",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某风机在相似工况下运行，忽略管路静压和效率变化。若转速降为额定转速的一半，则理想情况下负载转矩和轴功率分别为原来的？",
+    "options": [
+      "A. 1/2，1/2",
+      "B. 1/4，1/8",
+      "C. 1/8，1/4",
+      "D. 1/2，1/4"
+    ],
+    "answer": "B",
+    "explanation": "通风机、水泵类负载的理想特性是负载转矩与转速平方成正比，即 $T_L\\propto n^2$；轴功率 $P=T_L\\Omega\\propto n^3$。转速降为一半时，转矩变为原来的 $(1/2)^2=1/4$，功率变为原来的 $(1/2)^3=1/8$，B 正确。A、D 减小得不够，C 把转矩和功率的指数对调了。实际系统若有静压、管路阻力、电机和变频器效率变化，节能幅度会与理想规律有偏差，但仍说明降速运行的节能潜力。"
+  },
+  {
+    "id": "ee/electric-machinery/motor-drives-control#2",
+    "node": "ee/electric-machinery/motor-drives-control",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某恒转速负载在转速 $n=1450\\ \\mathrm{r/min}$ 时需要转矩 $T_L=20\\ \\mathrm{N\\cdot m}$。忽略传动损耗，估算拖动该负载所需的电机轴功率。",
+    "options": [],
+    "answer": "约 $3.04\\ \\mathrm{kW}$",
+    "explanation": "旋转机械功率 $P=T_L\\Omega$，其中角速度 $\\Omega=2\\pi n/60$。代入得 $P=20\\times2\\pi\\times1450/60\\approx3037\\ \\mathrm{W}\\approx3.04\\ \\mathrm{kW}$。这是负载所需的机械功率，不包含传动损耗和电机自身损耗；选型时电动机的额定功率应不小于该值并留有适当裕量，同时校核启动转矩、过载能力和转速范围。"
+  },
+  {
+    "id": "ee/electric-machinery/motor-drives-control#3",
+    "node": "ee/electric-machinery/motor-drives-control",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于交流电动机恒压频比（V/f）控制，下列说法最准确的是？",
+    "options": [
+      "A. 基频以下保持 $U_1/f_1$ 近似恒定可维持气隙磁通约不变；低频时需适当提升电压补偿定子电阻压降；基频以上电压受限，磁通随频率升高而减弱",
+      "B. 只要全频段保持 $U_1/f_1$ 恒定，就能在所有频率下维持恒磁通和恒转矩",
+      "C. 频率升高时可以无限提高电压以保持磁通不变，所以基频以上仍能保持恒转矩",
+      "D. 低频电压补偿的目的是削弱磁通、防止铁心饱和"
+    ],
+    "answer": "A",
+    "explanation": "由 $E_1\\approx U_1=4.44f_1N_1k_{w1}\\Phi_m$，保持 $U_1/f_1$ 近似恒定可使 $\\Phi_m$ 近似不变，这是基频以下 V/f 控制的基础；但低频时定子电阻压降 $I_1R_1$ 在 $U_1$ 中占比大，$E_1$ 会小于 $U_1$，需提升电压补偿，故 A 正确、D 错。B 错在忽略了低频电阻压降和基频以上电压限制；C 错在绕组绝缘和变频器电压有限，不能无限升压，基频以上只能弱磁运行。V/f 是标量开环控制，不直接闭环控制磁链和转矩，动态性能不如矢量控制。"
+  },
+  {
+    "id": "ee/electric-machinery/motor-drives-control#4",
+    "node": "ee/electric-machinery/motor-drives-control",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "矢量控制通过哪些坐标变换把交流电动机的定子电流分解为磁链分量和转矩分量？以转子磁链定向的异步电动机为例，说明两个电流分量如何控制转矩，并指出这种解耦依赖哪些条件或信息。",
+    "options": [],
+    "answer": "经 Clark 变换到两相静止 $\\alpha\\beta$ 坐标系，再经 Park 变换到同步旋转 $dq$ 坐标系；转子磁链定向时 $i_{sd}$ 主要控制转子磁链，$i_{sq}$ 主要控制转矩 $T_{em}=\\frac32p\\frac{L_m}{L_r}\\psi_r i_{sq}$。解耦依赖准确的磁链定向、转子位置或磁链观测、电机参数和足够快的电流闭环。",
+    "explanation": "Clark 变换把三相电流 $i_a,i_b,i_c$ 变换为两相静止电流 $i_\\alpha,i_\\beta$，Park 变换再旋转到同步速的 $d$、$q$ 坐标系，使稳态交流量变成直流量。对转子磁链定向的异步电动机，令 $d$ 轴与转子磁链 $\\psi_r$ 同向，则转子磁链主要由定子电流直轴分量 $i_{sd}$ 建立，转矩为 $T_{em}=\\frac32p\\frac{L_m}{L_r}\\psi_r i_{sq}$，故分别闭环控制 $i_{sd}$、$i_{sq}$ 可近似独立地控制磁链和转矩。解耦是近似的：需要准确的转子磁链位置（编码器、旋转变压器或无速度传感器观测器）、准确的转子电阻和电感等参数，以及带宽足够高的电流环；温度变化、磁路饱和和参数失配会降低定向精度，动态过程中两轴仍有耦合。永磁同步电动机也采用 $dq$ 电流控制，但需用转子位置信息进行坐标变换。"
+  },
+  {
+    "id": "ee/electric-machinery/motor-drives-control#5",
+    "node": "ee/electric-machinery/motor-drives-control",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "拖动系统的运动方程为 $J\\frac{\\mathrm d\\Omega}{\\mathrm dt}=T_{em}(\\Omega)-T_L(\\Omega)$，系统在 $\\Omega_0$ 处有 $T_{em}(\\Omega_0)=T_L(\\Omega_0)$。对转速作微小扰动 $\\Delta\\Omega$，试导出小扰动稳定条件，并说明它在恒转矩负载和通风机负载下分别如何简化。",
+    "options": [],
+    "answer": "线性化得 $J\\frac{\\mathrm d\\Delta\\Omega}{\\mathrm dt}\\approx\\left[\\left.\\frac{\\mathrm dT_{em}}{\\mathrm d\\Omega}\\right|_0-\\left.\\frac{\\mathrm dT_L}{\\mathrm d\\Omega}\\right|_0\\right]\\Delta\\Omega$；稳定条件为 $\\left.\\frac{\\mathrm dT_{em}}{\\mathrm d\\Omega}\\right|_0<\\left.\\frac{\\mathrm dT_L}{\\mathrm d\\Omega}\\right|_0$。恒转矩负载时 $\\mathrm dT_L/\\mathrm d\\Omega=0$，要求 $\\mathrm dT_{em}/\\mathrm d\\Omega<0$；通风机负载时 $\\mathrm dT_L/\\mathrm d\\Omega>0$，稳定条件较易满足。",
+    "explanation": "将 $T_{em}$、$T_L$ 在 $\\Omega_0$ 附近一阶泰勒展开：$T_{em}\\approx T_{em0}+T'_{em}\\Delta\\Omega$，$T_L\\approx T_{L0}+T'_L\\Delta\\Omega$。代入运动方程并利用平衡条件 $T_{em0}=T_{L0}$，得 $J\\mathrm d\\Delta\\Omega/\\mathrm dt\\approx(T'_{em}-T'_L)\\Delta\\Omega$。其解为指数形式，指数系数 $\\lambda=(T'_{em}-T'_L)/J$；要使扰动随时间衰减，必须 $\\lambda<0$，即 $T'_{em}<T'_L$。对恒转矩负载 $T'_L=0$，要求在交点处电磁转矩随转速升高而减小，对应机械特性的下降段；对风机、水泵负载 $T'_L>0$，即使电磁转矩特性略上升，只要负载转矩增长更快仍可能稳定。若 $T'_{em}>T'_{L}$，微小增速会使净转矩为正、继续加速，扰动发散；$J$ 只影响响应快慢，不改变该稳定判据。"
+  }
+]

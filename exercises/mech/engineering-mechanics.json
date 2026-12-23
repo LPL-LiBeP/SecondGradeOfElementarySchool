@@ -1,0 +1,422 @@
+[
+  {
+    "id": "mech/engineering-mechanics/statics-equilibrium#1",
+    "node": "mech/engineering-mechanics/statics-equilibrium",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于固定铰支座和可动铰支座的反力，下列说法正确的是：",
+    "options": [
+      "A. 固定铰支座只有一个沿杆轴方向的未知反力",
+      "B. 可动铰支座只有一个垂直于支承面的未知反力，固定铰支座通常有两个正交的未知分力",
+      "C. 两种支座的反力都只能沿杆轴方向，因此都可以用二力杆模型替代",
+      "D. 可动铰支座有两个正交反力，固定铰支座只有一个垂直于支承面的反力"
+    ],
+    "answer": "B",
+    "hint": "约束限制几个方向的运动，就对应几个未知反力分量。",
+    "explanation": "解析：固定铰支座限制沿两个坐标方向的平动，故用两个正交分力表示反力；可动铰支座只限制垂直于支承面的平动，故只有一个法向反力，B 正确。A 把固定铰支座说成可动铰支座；C 混淆了支座与二力杆，只有两端铰接、只在两端受力的杆才是二力杆；D 把两种支座的反力数目说反了。"
+  },
+  {
+    "id": "mech/engineering-mechanics/statics-equilibrium#2",
+    "node": "mech/engineering-mechanics/statics-equilibrium",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于力偶的性质，下列说法正确的是：",
+    "options": [
+      "A. 力偶可以用一个适当大小的力来平衡",
+      "B. 力偶不能与一个力等效，力偶对任意矩心之矩都等于力偶矩",
+      "C. 力偶矩随矩心位置改变而改变，是定位矢量",
+      "D. 力偶在任意坐标轴上的投影等于力偶矩"
+    ],
+    "answer": "B",
+    "hint": "力偶由两个大小相等、方向相反、不共线的力组成。",
+    "explanation": "解析：力偶的两个力矢量和为零，所以不能用单个力等效或平衡，A 错；力偶对任一点的矩恒等于力偶矩，是自由矢量，B 对、C 错；力偶在任意轴上的投影是两力投影之和，恒为零，D 错。"
+  },
+  {
+    "id": "mech/engineering-mechanics/statics-equilibrium#3",
+    "node": "mech/engineering-mechanics/statics-equilibrium",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "平面任意力系采用二矩式平衡方程 $\\sum F_x=0$、$\\sum M_A=0$、$\\sum M_B=0$ 时，必须满足的附加条件是：",
+    "options": [
+      "A. 矩心 $A$、$B$ 重合",
+      "B. $A$、$B$ 连线垂直于 $x$ 轴",
+      "C. $A$、$B$ 连线不垂直于 $x$ 轴",
+      "D. $x$ 轴必须通过 $A$ 点"
+    ],
+    "answer": "C",
+    "hint": "检查沿某个方向的力是否同时不出现在三个方程中。",
+    "explanation": "解析：若 $A$、$B$ 连线垂直于 $x$ 轴，沿 $AB$ 方向的力在 $x$ 轴上的投影为零，对 $A$、$B$ 的矩也为零，因而可任意大小地存在，三个方程无法约束它，故要求 $AB$ 连线不垂直于 $x$ 轴，C 正确。$A$、$B$ 必须不重合；$x$ 轴不必通过 $A$ 或 $B$，但要使三个方程相互独立。"
+  },
+  {
+    "id": "mech/engineering-mechanics/statics-equilibrium#4",
+    "node": "mech/engineering-mechanics/statics-equilibrium",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "悬臂梁 $AB$ 长 $l=4\\,\\mathrm{m}$，$A$ 端固定、$B$ 端自由，全跨受向下均布载荷 $q=2\\,\\mathrm{kN/m}$，自由端另有向下集中力 $F=8\\,\\mathrm{kN}$。求固定端 $A$ 的反力与反力偶。",
+    "options": [],
+    "answer": "$F_{Ax}=0$，$F_{Ay}=24\\,\\mathrm{kN}$（向上），$M_A=48\\,\\mathrm{kN\\cdot m}$（逆时针）",
+    "hint": "均布载荷的合力大小为 $ql$，作用在分布中点。",
+    "explanation": "解析：均布载荷合力 $Q=ql=2\\times4=8\\,\\mathrm{kN}$，作用距 $A$ 为 $l/2=2\\,\\mathrm{m}$ 处。水平方向无外载，故 $F_{Ax}=0$；竖向平衡 $F_{Ay}=Q+F=8+8=24\\,\\mathrm{kN}$，向上。对 $A$ 取矩：均布载荷合力 $Q$ 产生的顺时针矩为 $8\\times2=16\\,\\mathrm{kN\\cdot m}$，$F$ 产生的顺时针矩为 $8\\times4=32\\,\\mathrm{kN\\cdot m}$，故固定端反力偶为 $M_A=16+32=48\\,\\mathrm{kN\\cdot m}$，逆时针。常见错误是把均布载荷合力放在自由端，或把 $Q$ 与 $F$ 的矩漏算一项。"
+  },
+  {
+    "id": "mech/engineering-mechanics/statics-equilibrium#5",
+    "node": "mech/engineering-mechanics/statics-equilibrium",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "平面任意力系向一点简化时，主矢和主矩分别与简化中心有什么关系？简化后可能出现哪几种结果？",
+    "options": [],
+    "answer": "主矢与简化中心无关；主矩一般随简化中心改变。平面力系可简化为平衡、合力偶或一个合力。",
+    "hint": "比较力系对不同点取矩的差别，并用主矢与主矩是否为零分类。",
+    "explanation": "解析：主矢等于力系各力的矢量和，只取决于原力系，与简化中心无关；主矩等于各力对简化中心之矩的矢量和，简化中心改变时一般会改变（但若主矢为零，主矩就是自由力偶矩，与简化中心无关）。平面力系简化后只有三类结果：①主矢和主矩都为零，力系平衡；②主矢为零而主矩不为零，简化为一个合力偶；③主矢不为零，简化为一个合力，若主矩不为零，则合力作用线不通过简化中心，需平移距离 $d=|M_O|/|F_R|$，使附加力偶矩抵消主矩。空间力系还可能出现力螺旋，但平面力系中主矩总是与主矢垂直，不会出现力螺旋，这是平面与空间简化的重要区别。"
+  },
+  {
+    "id": "mech/engineering-mechanics/axial-tension-compression#1",
+    "node": "mech/engineering-mechanics/axial-tension-compression",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于轴力与横截面上的正应力，下列说法正确的是：",
+    "options": [
+      "A. 轴力就是应力，单位是牛顿",
+      "B. $\\sigma=N/A$ 在等直杆的任意截面都精确成立，包括载荷作用点",
+      "C. 轴力是内力沿轴线方向的分量，$\\sigma=N/A$ 主要适用于离端部足够远的等直杆横截面",
+      "D. 轴力越大，横截面上的正应力一定越大"
+    ],
+    "answer": "C",
+    "hint": "区分内力的总量与单位面积上的分布集度，并回忆圣维南原理。",
+    "explanation": "解析：轴力是横截面内力主矢沿轴线方向的分量，单位是牛顿，应力是单位面积上的内力，A 混淆了二者；$\\sigma=N/A$ 是名义应力公式，要求截面离载荷作用点或截面突变处足够远，使应力均匀分布，B 错、C 对；$\\sigma=N/A$，轴力相同时面积越小应力越大，D 忽略了截面面积的影响。"
+  },
+  {
+    "id": "mech/engineering-mechanics/axial-tension-compression#2",
+    "node": "mech/engineering-mechanics/axial-tension-compression",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "一等直钢杆长 $l=2\\,\\mathrm{m}$，横截面积 $A=400\\,\\mathrm{mm^2}$，弹性模量 $E=200\\,\\mathrm{GPa}$，受轴向拉力 $F=40\\,\\mathrm{kN}$。在线弹性范围内，杆的伸长为：",
+    "options": [
+      "A. $0.5\\,\\mathrm{mm}$",
+      "B. $1.0\\,\\mathrm{mm}$",
+      "C. $2.0\\,\\mathrm{mm}$",
+      "D. $4.0\\,\\mathrm{mm}$"
+    ],
+    "answer": "B",
+    "hint": "轴向变形公式 $\\Delta l=Fl/(EA)$，注意各量单位统一。",
+    "explanation": "解析：$EA=200\\times10^3\\times400=8\\times10^7\\,\\mathrm{N}$，$N=F=40\\times10^3\\,\\mathrm{N}$，$l=2000\\,\\mathrm{mm}$，所以 $\\Delta l=Fl/(EA)=40\\times10^3\\times2000/(8\\times10^7)=1.0\\,\\mathrm{mm}$，B 正确。把 $l$ 用米而 $EA$ 用 N、忘记统一单位，是得到其他选项的常见原因；也可先求 $\\varepsilon=F/(EA)=5\\times10^{-4}$，再乘 $l=2000\\,\\mathrm{mm}$ 得 $1\\,\\mathrm{mm}$。"
+  },
+  {
+    "id": "mech/engineering-mechanics/axial-tension-compression#3",
+    "node": "mech/engineering-mechanics/axial-tension-compression",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "两端固定的等直钢杆，温度升高 $\\Delta T=50^\\circ\\mathrm{C}$，线膨胀系数 $\\alpha=1.2\\times10^{-5}/^\\circ\\mathrm{C}$，弹性模量 $E=200\\,\\mathrm{GPa}$。在线弹性范围内，温度应力为：",
+    "options": [
+      "A. $0$，因为杆可以自由膨胀",
+      "B. $120\\,\\mathrm{MPa}$ 的压应力",
+      "C. $120\\,\\mathrm{MPa}$ 的拉应力",
+      "D. 与横截面积成反比，无法由给定数据确定"
+    ],
+    "answer": "B",
+    "hint": "解除右端约束后求自由伸长，再施加压力使总伸长回到零。",
+    "explanation": "解析：若自由膨胀，伸长 $\\alpha\\Delta T l$；两端固定要求总伸长为零，故杆内产生压应变 $\\varepsilon=-\\alpha\\Delta T$，由胡克定律 $\\sigma=E\\varepsilon=-E\\alpha\\Delta T=-200\\times10^3\\times1.2\\times10^{-5}\\times50=-120\\,\\mathrm{MPa}$，为压应力，B 正确。杆被完全约束，不是自由膨胀，A 错；升温受压而非受拉，C 错；$\\sigma=E\\alpha\\Delta T$ 与 $A$、$l$ 无关，D 错（但轴力大小 $EA\\alpha\\Delta T$ 与面积有关）。"
+  },
+  {
+    "id": "mech/engineering-mechanics/axial-tension-compression#4",
+    "node": "mech/engineering-mechanics/axial-tension-compression",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "等直杆两端固定，杆长 $l=2\\,\\mathrm{m}$，在距左端 $a=0.8\\,\\mathrm{m}$ 处沿轴线作用向右的力 $F=60\\,\\mathrm{kN}$。求左右两端的支座反力。",
+    "options": [],
+    "answer": "左端反力 $36\\,\\mathrm{kN}$（向左），右端反力 $24\\,\\mathrm{kN}$（向左）",
+    "hint": "设两端反力均向左；左段受拉、右段受压，伸长量之和为零。",
+    "explanation": "解析：设左端反力 $R_A$、右端反力 $R_B$ 均向左。由平衡 $R_A+R_B=F=60\\,\\mathrm{kN}$。以 $F$ 的作用点为界：左段受拉，轴力 $N_1=R_A$，长 $a=0.8\\,\\mathrm{m}$；右段受压，轴力大小为 $R_B$，长 $b=1.2\\,\\mathrm{m}$。变形协调（两固定端间总伸长为零）要求 $R_A a/(EA)-R_B b/(EA)=0$，即 $0.8R_A=1.2R_B$。联立解得 $R_A=36\\,\\mathrm{kN}$、$R_B=24\\,\\mathrm{kN}$，方向均向左。检验：$R_Aa=R_Bb=28.8$，且 $R_A+R_B=60$。靠近受力点的左端分配的反力较大；若只列静力平衡方程，则一个方程解不出两个未知反力，必须补充变形协调，这正是超静定问题的特点。"
+  },
+  {
+    "id": "mech/engineering-mechanics/axial-tension-compression#5",
+    "node": "mech/engineering-mechanics/axial-tension-compression",
+    "difficulty": 5,
+    "type": "short",
+    "question": "两端固定的等直杆，温度升高 $\\Delta T$ 时写出温度应力公式，并解释为什么温度应力与杆长、横截面积无关。",
+    "options": [],
+    "answer": "$\\sigma=-E\\alpha\\Delta T$（压应力）；杆长决定总伸长，面积决定总轴力，二者在应力中相互抵消。",
+    "hint": "用“解除约束—自由膨胀—反向压缩”的叠加思路，并注意温度应力是超静定问题。",
+    "explanation": "解析：杆的温升自由伸长为 $\\alpha\\Delta T l$。为恢复两端固定，需施加轴向压力 $F_N$ 使压缩量为 $F_N l/(EA)=\\alpha\\Delta T l$，得 $F_N=EA\\alpha\\Delta T$，于是 $\\sigma=-F_N/A=-E\\alpha\\Delta T$。杆越长，总自由伸长越大，但同样长度下由 $E$ 和面积决定的刚度也同比例变化；轴力的大小与面积成正比，除以面积后相互抵消，所以应力只由 $E$、$\\alpha$、$\\Delta T$ 决定。温度应力必须存在约束才能产生，属于超静定问题；若一端自由，则没有约束反力，温度应力为零。"
+  },
+  {
+    "id": "mech/engineering-mechanics/shear-torsion#1",
+    "node": "mech/engineering-mechanics/shear-torsion",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于螺栓连接中剪切面与挤压面的计算，下列说法正确的是：",
+    "options": [
+      "A. 剪切面积与挤压面积总是相等",
+      "B. 剪切面积是接触面的投影面积，挤压面积是实际被剪断的截面面积",
+      "C. 剪切面积通常取被剪断面的面积（如圆柱形螺栓的 $\\pi d^2/4$），挤压面积取接触面的投影面积（如 $d\\delta$）",
+      "D. 挤压应力沿整个圆柱接触面均匀分布，所以挤压面积取 $\\pi dh$"
+    ],
+    "answer": "C",
+    "hint": "剪切看“哪个面被剪断”，挤压看“力在哪个投影面上传递”。",
+    "explanation": "解析：剪切破坏发生在两构件相互错动的分界面上，螺栓沿横截面剪断，剪切面积 $A=\\pi d^2/4$；挤压是螺栓与孔壁的相互压紧，工程上用接触面的投影面积 $d\\delta$（$\\delta$ 为板厚）计算名义挤压应力，C 正确。两者面积不同，A、B 错；挤压应力沿圆柱面并非均匀分布，用 $\\pi dh$ 会低估挤压应力，D 错。"
+  },
+  {
+    "id": "mech/engineering-mechanics/shear-torsion#2",
+    "node": "mech/engineering-mechanics/shear-torsion",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "直径为 $d$ 的实心圆轴受扭矩 $T$，在线弹性范围内，横截面上的最大切应力为：",
+    "options": [
+      "A. $\\frac{16T}{\\pi d^3}$",
+      "B. $\\frac{32T}{\\pi d^3}$",
+      "C. $\\frac{16T}{\\pi d^4}$",
+      "D. $\\frac{4T}{\\pi d^2}$"
+    ],
+    "answer": "A",
+    "hint": "$\\tau_{\\max}=T/W_p$，实心圆轴的 $W_p=\\pi d^3/16$。",
+    "explanation": "解析：$\\tau_{\\max}=TR/I_p$，$I_p=\\pi d^4/32$，$R=d/2$，所以 $\\tau_{\\max}=16T/(\\pi d^3)=T/W_p$，A 正确。B 相当于少除了因子 2，常因把 $I_p$ 当成 $W_p$；C 把 $W_p$ 写成含 $d^4$ 的极惯性矩形式；D 是平均切应力的粗略形式，不是圆轴扭转的弹性解。"
+  },
+  {
+    "id": "mech/engineering-mechanics/shear-torsion#3",
+    "node": "mech/engineering-mechanics/shear-torsion",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "低碳钢圆轴与铸铁圆轴在扭转时，破坏形式分别是：",
+    "options": [
+      "A. 都沿横截面被剪断",
+      "B. 低碳钢沿横截面被剪断，铸铁沿与轴线约 $45^\\circ$ 的螺旋面被拉断",
+      "C. 低碳钢沿 $45^\\circ$ 螺旋面被拉断，铸铁沿横截面被剪断",
+      "D. 都沿纵截面被剪断"
+    ],
+    "answer": "B",
+    "hint": "圆轴扭转时横截面上是切应力；纯剪切应力状态的主拉应力作用在什么方向？",
+    "explanation": "解析：圆轴扭转时横截面上只有切应力，最大切应力在外表面，横向截面上发生剪切破坏；低碳钢抗剪强度低于抗拉强度，沿横截面剪断。纯剪切状态下，与轴线成 $45^\\circ$ 的斜面上作用着大小等于 $\\tau$ 的主拉应力，铸铁抗拉强度远低于其抗剪强度，故沿 $45^\\circ$ 螺旋面拉断，B 正确。A 忽略了材料韧脆性差异；C 把两种材料对调；D 与扭转时的应力方向不符。"
+  },
+  {
+    "id": "mech/engineering-mechanics/shear-torsion#4",
+    "node": "mech/engineering-mechanics/shear-torsion",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "实心圆轴传递功率 $P=10\\,\\mathrm{kW}$，转速 $n=300\\,\\mathrm{r/min}$，许用切应力 $[\\tau]=40\\,\\mathrm{MPa}$。按强度条件求轴的最小直径。",
+    "options": [],
+    "answer": "$d\\ge34.4\\,\\mathrm{mm}$",
+    "hint": "扭矩 $T=9550P/n$（$P$ 用 kW、$n$ 用 r/min 时 $T$ 的单位为 $\\mathrm{N\\cdot m}$），再由 $\\tau_{\\max}=16T/(\\pi d^3)\\le[\\tau]$ 解出 $d$。",
+    "explanation": "解析：$T=9550P/n=9550\\times10/300=318.3\\,\\mathrm{N\\cdot m}=3.183\\times10^5\\,\\mathrm{N\\cdot mm}$。由 $\\tau_{\\max}=16T/(\\pi d^3)\\le[\\tau]$ 得 $d\\ge\\left(\\frac{16T}{\\pi[\\tau]}\\right)^{1/3}=\\left(\\frac{16\\times3.183\\times10^5}{\\pi\\times40}\\right)^{1/3}\\approx34.4\\,\\mathrm{mm}$。其中 $T$ 用 $\\mathrm{N\\cdot mm}$、$[\\tau]$ 用 $\\mathrm{MPa}=\\mathrm{N/mm^2}$。常见错误是漏掉 $16/\\pi$ 而用平均切应力公式，或把功率直接当作扭矩；工程上直径还应向上取标准值并校核刚度。"
+  },
+  {
+    "id": "mech/engineering-mechanics/shear-torsion#5",
+    "node": "mech/engineering-mechanics/shear-torsion",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "实心圆轴受扭矩 $T$，在线弹性范围内。试由变形几何、物理关系和静力平衡推导横截面上距圆心为 $\\rho$ 处的切应力公式，并写出 $\\tau_{\\max}$ 及适用条件。",
+    "options": [],
+    "answer": "$\\tau_\\rho=T\\rho/I_p$，$\\tau_{\\max}=T/W_p=16T/(\\pi d^3)$，$I_p=\\pi d^4/32$，$W_p=\\pi d^3/16$。",
+    "hint": "圆轴扭转变形中，横截面保持平面并绕轴线刚性转动，切应变沿半径线性分布。",
+    "explanation": "解析：①变形几何：圆轴受扭后，横截面保持平面并绕轴线刚性转动，距圆心 $\\rho$ 处的切应变为 $\\gamma_\\rho=\\rho\\,\\mathrm{d}\\varphi/\\mathrm{d}x$；②物理关系：线弹性材料 $\\tau_\\rho=G\\gamma_\\rho=G\\rho\\,\\mathrm{d}\\varphi/\\mathrm{d}x$，切应力沿半径线性分布；③静力平衡：横截面上切应力对圆心合成的扭矩为 $T=\\int_A\\tau_\\rho\\,\\rho\\,\\mathrm{d}A=G(\\mathrm{d}\\varphi/\\mathrm{d}x)\\int_A\\rho^2\\,\\mathrm{d}A=GI_p\\,\\mathrm{d}\\varphi/\\mathrm{d}x$，其中 $I_p$ 为极惯性矩。联立得 $\\mathrm{d}\\varphi/\\mathrm{d}x=T/(GI_p)$，代回得 $\\tau_\\rho=T\\rho/I_p$。对实心圆轴 $I_p=\\int_0^{d/2}\\rho^2\\cdot2\\pi\\rho\\,\\mathrm{d}\\rho=\\pi d^4/32$，$W_p=I_p/(d/2)=\\pi d^3/16$，故外表面 $\\tau_{\\max}=T/W_p=16T/(\\pi d^3)$。适用条件：圆截面（或同心圆管）、线弹性材料、小变形、平面假设成立，且远离扭矩突变和集中力的局部区域；非圆截面扭转会翘曲，不能直接套用。"
+  },
+  {
+    "id": "mech/engineering-mechanics/bending#1",
+    "node": "mech/engineering-mechanics/bending",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "梁上作用向下的分布载荷 $q(x)$，规定载荷向下为正，则剪力 $V$、弯矩 $M$ 与 $q$ 的微分关系中正确的是：",
+    "options": [
+      "A. $\\frac{\\mathrm{d}V}{\\mathrm{d}x}=q$，$\\frac{\\mathrm{d}M}{\\mathrm{d}x}=-V$",
+      "B. $\\frac{\\mathrm{d}V}{\\mathrm{d}x}=-q$，$\\frac{\\mathrm{d}M}{\\mathrm{d}x}=V$",
+      "C. $\\frac{\\mathrm{d}V}{\\mathrm{d}x}=q$，$\\frac{\\mathrm{d}M}{\\mathrm{d}x}=V$",
+      "D. $\\frac{\\mathrm{d}V}{\\mathrm{d}x}=-q$，$\\frac{\\mathrm{d}M}{\\mathrm{d}x}=-V$"
+    ],
+    "answer": "B",
+    "hint": "取长为 $\\mathrm{d}x$ 的微段，由竖向力平衡和对右端取矩分别判断。",
+    "explanation": "解析：取微段，向下的分布载荷合力为 $q\\,\\mathrm{d}x$，竖向平衡给出 $\\mathrm{d}V=-q\\,\\mathrm{d}x$，故 $\\mathrm{d}V/\\mathrm{d}x=-q$；对微段一端取矩，略去高阶小量得 $\\mathrm{d}M=V\\,\\mathrm{d}x$，故 $\\mathrm{d}M/\\mathrm{d}x=V$。四个符号组合中只有 B 同时符合两条关系。这一关系说明剪力为零处弯矩取极值、均布载荷段弯矩图为二次抛物线，是检查内力图的重要手段。"
+  },
+  {
+    "id": "mech/engineering-mechanics/bending#2",
+    "node": "mech/engineering-mechanics/bending",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "矩形截面宽 $b$、高 $h$，对平行于宽边且过形心的中性轴的惯性矩和抗弯截面系数分别为：",
+    "options": [
+      "A. $I=\\frac{bh^3}{12}$，$W=\\frac{bh^2}{6}$",
+      "B. $I=\\frac{bh^3}{12}$，$W=\\frac{bh^2}{12}$",
+      "C. $I=\\frac{bh^3}{6}$，$W=\\frac{bh^2}{6}$",
+      "D. $I=\\frac{b^3h}{12}$，$W=\\frac{b^2h}{6}$"
+    ],
+    "answer": "A",
+    "hint": "$I=\\int_A y^2\\,\\mathrm{d}A$，$W=I/(h/2)$，弯曲方向决定用 $h$ 还是 $b$。",
+    "explanation": "解析：取高为 $h$、宽为 $b$ 的矩形，$I_z=\\int_{-h/2}^{h/2}b y^2\\,\\mathrm{d}y=bh^3/12$；最远点到中性轴距离为 $h/2$，所以 $W_z=I_z/(h/2)=bh^2/6$，A 正确。B 少除了 2；C 把惯性矩写成抗弯截面系数；D 把 $b$、$h$ 对调，相当于绕另一根轴弯曲。若弯矩绕竖直轴作用，才应改用 $hb^3/12$，截面尺寸与弯曲平面必须对应。"
+  },
+  {
+    "id": "mech/engineering-mechanics/bending#3",
+    "node": "mech/engineering-mechanics/bending",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "纯弯曲正应力公式 $\\sigma=\\frac{My}{I_z}$ 的适用条件是：",
+    "options": [
+      "A. 任意材料、任意受力阶段、任意截面形状",
+      "B. 线弹性材料、小变形、平面假设成立，且梁有纵向对称面或载荷作用在形心主惯性平面内",
+      "C. 只适用于脆性材料，塑性材料不能用",
+      "D. 只适用于短粗梁，且必须同时考虑剪切"
+    ],
+    "answer": "B",
+    "hint": "公式来自“平面假设＋线弹性本构＋静力平衡”，并区分纯弯曲与横力弯曲。",
+    "explanation": "解析：$\\sigma=My/I_z$ 由平面假设得应变沿高度线性分布，再由胡克定律得应力线性分布，最后由弯矩平衡得出，故要求线弹性、小变形、平面假设成立，且弯曲平面是形心主惯性平面，B 正确。进入塑性后应力—应变不再线性，A、C 错；横力弯曲梁还有切应力，但对细长梁正应力公式仍近似可用，且短粗梁需考虑剪切，D 把问题绝对化。"
+  },
+  {
+    "id": "mech/engineering-mechanics/bending#4",
+    "node": "mech/engineering-mechanics/bending",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "简支梁跨长 $l=4\\,\\mathrm{m}$，跨中受向下集中力 $F=20\\,\\mathrm{kN}$，矩形截面宽 $b=100\\,\\mathrm{mm}$、高 $h=200\\,\\mathrm{mm}$。求跨中最大弯曲正应力。",
+    "options": [],
+    "answer": "$\\sigma_{\\max}=30\\,\\mathrm{MPa}$",
+    "hint": "简支梁跨中集中力的最大弯矩为 $Fl/4$；抗弯截面系数 $W=bh^2/6$。",
+    "explanation": "解析：由对称性，两端反力各为 $F/2=10\\,\\mathrm{kN}$。跨中最大弯矩 $M=Fl/4=20\\times4/4=20\\,\\mathrm{kN\\cdot m}=2\\times10^7\\,\\mathrm{N\\cdot mm}$。$W=bh^2/6=100\\times200^2/6=6.667\\times10^5\\,\\mathrm{mm^3}$，故 $\\sigma_{\\max}=M/W=2\\times10^7/(6.667\\times10^5)=30\\,\\mathrm{MPa}$。常见错误是把 $M$ 写成 $Fl/8$（那是均布载荷的跨中弯矩），或把 $W$ 写成 $bh^3/12$。若需考虑梁的自重，应另行叠加。"
+  },
+  {
+    "id": "mech/engineering-mechanics/bending#5",
+    "node": "mech/engineering-mechanics/bending",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "矩形截面梁宽 $b$、高 $h$，受竖向剪力 $V$。试推导横截面上的最大弯曲切应力公式，并说明其沿高度的分布规律。",
+    "options": [],
+    "answer": "$\\tau_{\\max}=\\frac{3V}{2bh}$，中性轴处最大，上下表面为零。",
+    "hint": "用薄壁/open 截面的切应力公式 $\\tau=\\frac{V S_z^*}{I_z b}$，先求中性轴以上部分对中性轴的面积矩 $S_z^*$。",
+    "explanation": "解析：矩形截面 $I_z=bh^3/12$。取中性轴以上一半截面，面积 $A^*=b(h/2)=bh/2$，其形心到中性轴的距离为 $h/4$，故面积矩 $S_z^*=A^*\\cdot h/4=bh^2/8$。由切应力公式（Jourawski 公式）$\\tau=\\frac{V S_z^*}{I_z b}$，在中性轴处 $S_z^*$ 最大，得 $\\tau_{\\max}=\\frac{V(bh^2/8)}{(bh^3/12)b}=\\frac{3V}{2bh}$。面积矩沿高度按抛物线变化，所以切应力沿高度也是抛物线分布：中性轴处最大，上下表面为零。该结果要求线弹性、截面为矩形、剪力沿高度方向作用且沿宽度均匀分布，只适用于实心矩形截面，不能用于工字形或圆形的最大切应力。"
+  },
+  {
+    "id": "mech/engineering-mechanics/combined-loading#1",
+    "node": "mech/engineering-mechanics/combined-loading",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "叠加原理在组合变形计算中的适用条件是：",
+    "options": [
+      "A. 只要应力不超过强度极限即可，塑性和大变形也能叠加",
+      "B. 线弹性范围内工作、变形很小，且各载荷引起的效应相互独立",
+      "C. 只适用于静定结构，超静定结构不能叠加",
+      "D. 只适用于弯曲，不适用于拉压或扭转"
+    ],
+    "answer": "B",
+    "hint": "叠加的是力和应力等线性效应的结果，不能跨越非线性阶段。",
+    "explanation": "解析：叠加原理要求材料服从胡克定律、小变形且各载荷效应相互独立，B 正确。塑性阶段应力—应变非线性、大变形下平衡方程须按变形后几何建立，A 错；叠加与静定、超静定无必然矛盾，C 错；拉压、弯曲、扭转在线弹性小变形下都可用叠加，D 错。此外，稳定问题也不能简单叠加。"
+  },
+  {
+    "id": "mech/engineering-mechanics/combined-loading#2",
+    "node": "mech/engineering-mechanics/combined-loading",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某点处于平面应力状态，$\\sigma_x=80\\,\\mathrm{MPa}$、$\\sigma_y=40\\,\\mathrm{MPa}$、$\\tau_{xy}=30\\,\\mathrm{MPa}$。该点按代数值最大的主应力为：",
+    "options": [
+      "A. $96.1\\,\\mathrm{MPa}$",
+      "B. $76.1\\,\\mathrm{MPa}$",
+      "C. $60\\,\\mathrm{MPa}$",
+      "D. $36.1\\,\\mathrm{MPa}$"
+    ],
+    "answer": "A",
+    "hint": "$\\sigma_{1,2}=\\frac{\\sigma_x+\\sigma_y}{2}\\pm\\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}$。",
+    "explanation": "解析：平均值 $(80+40)/2=60\\,\\mathrm{MPa}$，半径 $\\sqrt{((80-40)/2)^2+30^2}=\\sqrt{20^2+30^2}=36.1\\,\\mathrm{MPa}$，所以 $\\sigma_1=60+36.1=96.1\\,\\mathrm{MPa}$、$\\sigma_2=60-36.1=23.9\\,\\mathrm{MPa}$，A 正确。B 把半径误算成 16.1；C 只取平均值而漏掉切应力贡献；D 是莫尔圆半径，不是主应力。注意平面应力状态还有一个主应力 $\\sigma_3=0$。"
+  },
+  {
+    "id": "mech/engineering-mechanics/combined-loading#3",
+    "node": "mech/engineering-mechanics/combined-loading",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "实心圆截面轴同时受弯矩 $M$ 和扭矩 $T$，按第三强度理论，其当量弯矩为：",
+    "options": [
+      "A. $\\sqrt{M^2+T^2}$",
+      "B. $\\sqrt{M^2+0.75T^2}$",
+      "C. $M+T$",
+      "D. $\\sqrt{M^2+3T^2}$"
+    ],
+    "answer": "A",
+    "hint": "圆轴 $\\tau=T/(2W)$，第三强度理论 $\\sigma_{r3}=\\sqrt{\\sigma^2+4\\tau^2}$。",
+    "explanation": "解析：圆轴危险点 $\\sigma=M/W$、$\\tau=T/W_p=T/(2W)$。第三强度理论 $\\sigma_{r3}=\\sqrt{\\sigma^2+4\\tau^2}=\\sqrt{M^2+T^2}/W$，故当量弯矩为 $\\sqrt{M^2+T^2}$，A 正确。B 是第四强度理论的当量弯矩 $\\sqrt{M^2+0.75T^2}$；C 把弯矩与扭矩直接相加，忽略了它们产生不同方向的应力；D 的系数 3 与第四强度理论有关但形式不对应圆轴的 $\\tau=T/(2W)$。"
+  },
+  {
+    "id": "mech/engineering-mechanics/combined-loading#4",
+    "node": "mech/engineering-mechanics/combined-loading",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "实心圆轴直径 $d=40\\,\\mathrm{mm}$，危险截面受弯矩 $M=400\\,\\mathrm{N\\cdot m}$、扭矩 $T=300\\,\\mathrm{N\\cdot m}$，材料许用应力 $[\\sigma]=100\\,\\mathrm{MPa}$。按第三强度理论校核该轴强度。",
+    "options": [],
+    "answer": "$\\sigma_{r3}\\approx79.6\\,\\mathrm{MPa}<100\\,\\mathrm{MPa}$，强度满足",
+    "hint": "$W=\\pi d^3/32$，$M_{e3}=\\sqrt{M^2+T^2}$，$\\sigma_{r3}=M_{e3}/W$。",
+    "explanation": "解析：$W=\\pi d^3/32=\\pi\\times40^3/32=6283.2\\,\\mathrm{mm^3}$。当量弯矩 $M_{e3}=\\sqrt{400^2+300^2}=500\\,\\mathrm{N\\cdot m}=5\\times10^5\\,\\mathrm{N\\cdot mm}$。故 $\\sigma_{r3}=M_{e3}/W=5\\times10^5/6283.2\\approx79.6\\,\\mathrm{MPa}<100\\,\\mathrm{MPa}$，满足第三强度理论强度条件。若误用第四强度理论，当量弯矩为 $\\sqrt{400^2+0.75\\times300^2}=\\sqrt{227500}=477.0\\,\\mathrm{N\\cdot m}$，得 $\\sigma_{r4}\\approx75.9\\,\\mathrm{MPa}$；两种理论对应不同强度理论，不能混用。"
+  },
+  {
+    "id": "mech/engineering-mechanics/combined-loading#5",
+    "node": "mech/engineering-mechanics/combined-loading",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从平面应力状态的斜截面应力公式出发，证明主应力公式 $\\sigma_{1,2}=\\frac{\\sigma_x+\\sigma_y}{2}\\pm\\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}$，并说明最大切应力为什么是 $(\\sigma_1-\\sigma_3)/2$。",
+    "options": [],
+    "answer": "令 $\\tau_\\alpha=0$ 得 $\\tan2\\alpha_0=-\\frac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}$，代回 $\\sigma_\\alpha$ 得主应力；最大切应力等于莫尔圆半径 $(\\sigma_1-\\sigma_3)/2$。",
+    "hint": "主平面是切应力为零的截面；也可用莫尔圆的圆心和半径直接说明。",
+    "explanation": "解析：斜截面应力为 $\\sigma_\\alpha=\\frac{\\sigma_x+\\sigma_y}{2}+\\frac{\\sigma_x-\\sigma_y}{2}\\cos2\\alpha-\\tau_{xy}\\sin2\\alpha$，$\\tau_\\alpha=\\frac{\\sigma_x-\\sigma_y}{2}\\sin2\\alpha+\\tau_{xy}\\cos2\\alpha$。令 $\\tau_\\alpha=0$ 得 $\\tan2\\alpha_0=-\\frac{2\\tau_{xy}}{\\sigma_x-\\sigma_y}$。把 $\\cos2\\alpha_0$、$\\sin2\\alpha_0$ 代入 $\\sigma_\\alpha$，并利用 $\\cos^2+\\sin^2=1$，整理得 $\\sigma_{1,2}=\\frac{\\sigma_x+\\sigma_y}{2}\\pm\\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}$。这说明莫尔圆的圆心为 $(\\sigma_x+\\sigma_y)/2$、半径为 $R=\\sqrt{\\left(\\frac{\\sigma_x-\\sigma_y}{2}\\right)^2+\\tau_{xy}^2}$。在莫尔圆上，切应力最大值为圆的半径，位于圆周最高点，对应斜面与主平面夹角 $45^\\circ$；若三个主应力按 $\\sigma_1\\ge\\sigma_2\\ge\\sigma_3$ 排列，最大的主应力差是 $\\sigma_1-\\sigma_3$，故 $\\tau_{\\max}=(\\sigma_1-\\sigma_3)/2$，而不只是平面内两个主应力差的一半。"
+  },
+  {
+    "id": "mech/engineering-mechanics/stability-fatigue#1",
+    "node": "mech/engineering-mechanics/stability-fatigue",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于两端铰支细长压杆的欧拉临界力，下列说法正确的是：",
+    "options": [
+      "A. 临界力随材料屈服强度的提高而显著增大",
+      "B. 临界力与抗弯刚度 $EI$ 成正比，与杆长的平方成反比",
+      "C. 临界力与横截面面积 $A$ 成正比，与 $EI$ 无关",
+      "D. 临界力与支承情况无关，只取决于杆长"
+    ],
+    "answer": "B",
+    "hint": "写出 $P_{cr}=\\pi^2EI/(\\mu l)^2$，看它含哪些量。",
+    "explanation": "解析：两端铰支时 $P_{cr}=\\pi^2EI/l^2$，与 $EI$ 成正比、与 $l^2$ 成反比，B 正确。欧拉公式中不含材料强度指标，A 错；面积 $A$ 本身不决定临界力，决定抗弯刚度的是 $I$ 和 $E$，C 错；支承通过长度因数 $\\mu$ 影响临界力，D 错。细长压杆首先失稳，提高材料强度等级基本不能提高临界力。"
+  },
+  {
+    "id": "mech/engineering-mechanics/stability-fatigue#2",
+    "node": "mech/engineering-mechanics/stability-fatigue",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某构件危险点的应力循环中，$\\sigma_{\\max}=120\\,\\mathrm{MPa}$、$\\sigma_{\\min}=-40\\,\\mathrm{MPa}$。该循环的应力比 $r$、平均应力 $\\sigma_m$、应力幅 $\\sigma_a$ 分别为：",
+    "options": [
+      "A. $r=-\\frac{1}{3}$，$\\sigma_m=40\\,\\mathrm{MPa}$，$\\sigma_a=80\\,\\mathrm{MPa}$",
+      "B. $r=-\\frac{1}{3}$，$\\sigma_m=80\\,\\mathrm{MPa}$，$\\sigma_a=40\\,\\mathrm{MPa}$",
+      "C. $r=-\\frac{1}{3}$，$\\sigma_m=40\\,\\mathrm{MPa}$，$\\sigma_a=40\\,\\mathrm{MPa}$",
+      "D. $r=\\frac{1}{3}$，$\\sigma_m=40\\,\\mathrm{MPa}$，$\\sigma_a=80\\,\\mathrm{MPa}$"
+    ],
+    "answer": "A",
+    "hint": "$r=\\sigma_{\\min}/\\sigma_{\\max}$，$\\sigma_m=(\\sigma_{\\max}+\\sigma_{\\min})/2$，$\\sigma_a=(\\sigma_{\\max}-\\sigma_{\\min})/2$。",
+    "explanation": "解析：$r=-40/120=-1/3$；$\\sigma_m=(120-40)/2=40\\,\\mathrm{MPa}$；$\\sigma_a=(120+40)/2=80\\,\\mathrm{MPa}$，A 正确。平均应力与应力幅都等于 $\\pm40/2$ 的错误来自混用最大、最小应力的和与差；应力比取绝对值或漏负号会得到 D。检验：$\\sigma_{\\max}=\\sigma_m+\\sigma_a=120$，$\\sigma_{\\min}=\\sigma_m-\\sigma_a=-40$。"
+  },
+  {
+    "id": "mech/engineering-mechanics/stability-fatigue#3",
+    "node": "mech/engineering-mechanics/stability-fatigue",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "压杆稳定计算中折减系数 $\\varphi$ 的意义及稳定条件，下列正确的是：",
+    "options": [
+      "A. $\\varphi$ 是材料许用应力的折减，对所有压杆取同一常数",
+      "B. $\\varphi<1$，与材料、柔度和支承情况有关，稳定条件可写为 $\\frac{P}{\\varphi A}\\le[\\sigma]$",
+      "C. $\\varphi>1$，反映动载荷的放大作用",
+      "D. $\\varphi$ 只与截面面积有关，与柔度无关"
+    ],
+    "answer": "B",
+    "hint": "折减系数法把稳定问题转化为许用应力问题，$\\varphi$ 小于 1。",
+    "explanation": "解析：$\\varphi$ 是稳定性折减系数，取决于材料、柔度 $\\lambda$ 和支承条件，通常小于 1；稳定条件为 $\\frac{P}{\\varphi A}\\le[\\sigma]$，B 正确、C 错。$\\varphi$ 不是对所有压杆取同一值，A 错；它随柔度增大而减小，D 错。用折减系数法时，$[\\sigma]$ 是材料强度许用应力，$\\varphi$ 已经把稳定影响考虑进去，不能再重复折减；它与临界力安全系数法 $n_{st}=P_{cr}/P\\ge[n_{st}]$ 是同一问题的两种表达。"
+  },
+  {
+    "id": "mech/engineering-mechanics/stability-fatigue#4",
+    "node": "mech/engineering-mechanics/stability-fatigue",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "两端铰支等截面压杆长 $l=3\\,\\mathrm{m}$，横截面积 $A=2000\\,\\mathrm{mm^2}$，惯性半径 $i=25\\,\\mathrm{mm}$，弹性模量 $E=200\\,\\mathrm{GPa}$，比例极限 $\\sigma_p=200\\,\\mathrm{MPa}$。判断欧拉公式是否适用，并求临界力和临界应力。",
+    "options": [],
+    "answer": "$\\lambda=120\\ge\\lambda_p\\approx99.3$，欧拉公式适用；$\\sigma_{cr}\\approx137.1\\,\\mathrm{MPa}$，$P_{cr}\\approx274\\,\\mathrm{kN}$",
+    "hint": "先求 $\\lambda=\\mu l/i$ 与 $\\lambda_p=\\pi\\sqrt{E/\\sigma_p}$，再比较；$P_{cr}=\\sigma_{cr}A$。",
+    "explanation": "解析：两端铰支 $\\mu=1$，$\\lambda=\\mu l/i=1\\times3000/25=120$。$\\lambda_p=\\pi\\sqrt{E/\\sigma_p}=\\pi\\sqrt{200\\times10^3/200}=\\pi\\sqrt{1000}\\approx99.3$。因为 $\\lambda=120>\\lambda_p$，杆为细长杆，欧拉公式适用。$\\sigma_{cr}=\\pi^2E/\\lambda^2=\\pi^2\\times200\\times10^3/120^2\\approx137.1\\,\\mathrm{MPa}<\\sigma_p$，与适用条件一致。$P_{cr}=\\sigma_{cr}A=137.1\\times2000\\approx2.74\\times10^5\\,\\mathrm{N}=274\\,\\mathrm{kN}$。若 $\\lambda<\\lambda_p$，应改用中短杆经验公式或强度条件，不能继续外推欧拉双曲线。"
+  },
+  {
+    "id": "mech/engineering-mechanics/stability-fatigue#5",
+    "node": "mech/engineering-mechanics/stability-fatigue",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "两端铰支的等截面细长压杆，抗弯刚度 $EI$，杆长 $l$。由挠曲线近似微分方程推导欧拉临界力，说明为什么取 $n=1$，并指出推导用到的假设和适用条件。",
+    "options": [],
+    "answer": "$P_{cr}=\\pi^2EI/l^2$；最小非零解对应 $n=1$。",
+    "hint": "失稳模态为正弦曲线，边值问题 $EIy''+Py=0$ 只有某些载荷下才有非零解。",
+    "explanation": "解析：设失稳时挠度为 $y(x)$，两端铰支的边界条件为 $y(0)=y(l)=0$。压力 $P$ 在截面产生的弯矩 $M=-Py$（小变形近似），挠曲线近似微分方程 $EIy''=M$ 化为 $EIy''+Py=0$。令 $k=\\sqrt{P/(EI)}$，通解 $y=A\\sin kx+B\\cos kx$。由 $y(0)=0$ 得 $B=0$；由 $y(l)=0$ 得 $A\\sin kl=0$。$A=0$ 对应直线平衡，要得到非零弯曲解必须 $\\sin kl=0$，即 $kl=n\\pi$（$n=1,2,\\ldots$），所以 $P=n^2\\pi^2EI/l^2$。各阶载荷中最小的是 $n=1$：$P_{cr}=\\pi^2EI/l^2$，对应一个半波的正弦屈曲模态；$n=2$ 要有更高的压力才可能出现，工程上先发生的是最低阶失稳。注意 $A$ 的幅度无法由线性化方程确定。该推导假设：理想直杆、等截面、压力严格沿轴线、材料线弹性且小变形、两端为理想铰支。因此欧拉公式只适用于 $\\lambda\\ge\\lambda_p$ 的细长杆；对于其他支承需用 $P_{cr}=\\pi^2EI/(\\mu l)^2$。"
+  }
+]

@@ -1,11 +1,19 @@
 // 学科与课程的注册表（课程顺序即图谱/大纲中的展示顺序）
 import { GRADUATE_COURSES, GRADUATE_COURSE_PREREQUISITES } from './graduate-catalog.mjs';
+import { EE_COURSES, EE_COURSE_PREREQUISITES } from './ee-catalog.mjs';
+import { MECH_COURSES, MECH_COURSE_PREREQUISITES } from './mech-catalog.mjs';
+import { LANG_COURSES, LANG_COURSE_PREREQUISITES } from './lang-catalog.mjs';
+import { MED_COURSES, MED_COURSE_PREREQUISITES } from './med-catalog.mjs';
 
 export const SUBJECTS = {
   math: { name: '数学', color: '#2563eb' },
   physics: { name: '物理', color: '#dc2626' },
   chemistry: { name: '化学', color: '#059669' },
   cs: { name: '计算机', color: '#7c3aed' },
+  ee: { name: '电子电气', color: '#ea580c' },
+  mech: { name: '机械与能源', color: '#0891b2' },
+  lang: { name: '编程语言', color: '#db2777' },
+  med: { name: '医学', color: '#be123c' },
 };
 
 export const COURSES = [
@@ -87,6 +95,18 @@ export const COURSES = [
   { id: 'cs/artificial-intelligence', name: '人工智能导论', subject: 'cs', order: 12 },
   { id: 'cs/machine-learning', name: '机器学习', subject: 'cs', order: 13 },
   { id: 'cs/theory-of-computation', name: '计算理论', subject: 'cs', order: 14 },
+
+  // 电子电气课程（定义在 ee-catalog.mjs）
+  ...EE_COURSES,
+
+  // 机械与能源课程（定义在 mech-catalog.mjs）
+  ...MECH_COURSES,
+
+  // 编程语言课程（定义在 lang-catalog.mjs）
+  ...LANG_COURSES,
+
+  // 医学课程（定义在 med-catalog.mjs）
+  ...MED_COURSES,
 
   // 研究生课程（定义在 graduate-catalog.mjs）
   ...GRADUATE_COURSES,
@@ -179,6 +199,18 @@ export const COURSE_PREREQUISITES = {
   'cs/artificial-intelligence': ['cs/data-structures', 'cs/discrete-math', 'math/probability'],
   'cs/machine-learning': ['cs/algorithm-design', 'math/probability', 'math/algebra'],
   'cs/theory-of-computation': ['cs/discrete-math'],
+
+  // 电子电气
+  ...EE_COURSE_PREREQUISITES,
+
+  // 机械与能源
+  ...MECH_COURSE_PREREQUISITES,
+
+  // 编程语言
+  ...LANG_COURSE_PREREQUISITES,
+
+  // 医学
+  ...MED_COURSE_PREREQUISITES,
 
   // 研究生课程先修关系（定义在 graduate-catalog.mjs）
   ...GRADUATE_COURSE_PREREQUISITES,

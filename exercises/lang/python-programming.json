@@ -1,0 +1,402 @@
+[
+  {
+    "id": "lang/python-programming/syntax-types#1",
+    "node": "lang/python-programming/syntax-types",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 Python 3 中执行 `s = \"python\"; print(s[1:5:2])`，输出是什么？",
+    "options": [
+      "A. \"yh\"",
+      "B. \"yt\"",
+      "C. \"yho\"",
+      "D. \"ht\""
+    ],
+    "answer": "A",
+    "hint": "左闭右开，步长跳着取。",
+    "explanation": "切片 `s[1:5:2]` 的下标从 1 开始、不含 5、步长为 2，因此取到下标 1 和 3，即 `s[1]='y'`、`s[3]='h'`，结果为 `\"yh\"`。选项 B、C 错在误把步长当成 1 或把 stop 包含进来；选项 D 错在从下标 2 取了 `t`。"
+  },
+  {
+    "id": "lang/python-programming/syntax-types#2",
+    "node": "lang/python-programming/syntax-types",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "用户输入一行 `3 1 4`（`input()` 返回这一行字符串）。下列哪条语句能得到整数列表 `[3, 1, 4]`？",
+    "options": [
+      "A. `list(input().split())`",
+      "B. `list(map(int, input().split()))`",
+      "C. `[int(x) for x in input()]`",
+      "D. `int(input().split())`"
+    ],
+    "answer": "B",
+    "hint": "`input()` 不会自动识别数字。",
+    "explanation": "`input()` 始终返回 `str`，`split()` 按空白切成 `['3','1','4']`，`map(int, ...)` 逐个转换，`list` 收集成 `[3, 1, 4]`。A 得到的是字符串列表 `['3','1','4']`；C 遍历的是整行字符（含空格），空格无法转成整数；D 把列表直接传给 `int()`，抛 `TypeError`。"
+  },
+  {
+    "id": "lang/python-programming/syntax-types#3",
+    "node": "lang/python-programming/syntax-types",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出以下代码的输出：\n```python\na = [1, [2]]\nb = a[:]\nb[1].append(3)\nb.append(4)\nprint(a)\n```",
+    "options": [],
+    "answer": "`[1, [2, 3]]`",
+    "hint": "切片只复制一层。",
+    "explanation": "`a[:]` 是**浅拷贝**：它创建了一个新的外层列表，但外层中的元素仍指向原来的对象。`b[1]` 与 `a[1]` 是同一个内层列表，所以 `b[1].append(3)` 会同时改变 `a` 看到的内容；随后的 `b.append(4)` 修改的是 `b` 这个新列表本身，不影响 `a`。因此 `a` 变成 `[1, [2, 3]]`。若希望内层也被隔离，要用 `copy.deepcopy(a)` 或避免让可变对象嵌套共享。"
+  },
+  {
+    "id": "lang/python-programming/syntax-types#4",
+    "node": "lang/python-programming/syntax-types",
+    "difficulty": 4,
+    "type": "short",
+    "question": "Python 3 中 `-7 // 2` 与 `-7 % 2` 分别是多少？写出带余除法恒等式并验证你的答案。",
+    "options": [],
+    "answer": "`-7 // 2 == -4`，`-7 % 2 == 1`；验证：`(-4) * 2 + 1 == -7`。",
+    "hint": "先确定 `//` 是向下取整。",
+    "explanation": "Python 的 `//` 是向下取整（floor），`-7 / 2 = -3.5`，向下取整得到 `-4`，不是向零截断的 `-3`。`%` 的结果由恒等式 `a == (a // b) * b + (a % b)` 决定：`a % b = a - (a // b) * b = -7 - (-4) * 2 = 1`，所以余数与被除数同号。Java/C 的整数除法向零截断，`-7 / 2 == -3`，`-7 % 2 == -1`，与此不同。"
+  },
+  {
+    "id": "lang/python-programming/syntax-types#5",
+    "node": "lang/python-programming/syntax-types",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么可变对象不能做字典的键？如果需要以“坐标 `(x, y)`”为键，应该怎么做？",
+    "options": [],
+    "answer": "字典先用 `hash(key)` 定位桶，再用 `==` 比较键；可变对象被修改后哈希值可能变化，导致无法再定位到原来的位置，并且会破坏“相等对象哈希相等”的契约。应使用不可变的元组 `(x, y)` 作为键，或自定义一个所有字段不可变的类并同时实现一致的 `__hash__` 与 `__eq__`。",
+    "hint": "先问：哈希值在放入后还能变吗？",
+    "explanation": "字典是哈希表：查找时先由 `hash(key)` 找到桶，再在桶内用 `==` 比较。若键是列表，`list` 本身没有实现 `__hash__`，放入时直接抛 `TypeError: unhashable type: 'list'`；即便自定义可变类实现了哈希，对象被修改后哈希改变，旧条目就再也无法被找到。元组不可变、其元素也须可哈希，因此 `(x, y)` 适合做键；类方案应保证参与哈希的字段在对象生命周期内不变，且 `a == b` 时 `hash(a) == hash(b)`。"
+  },
+  {
+    "id": "lang/python-programming/functions-modules#1",
+    "node": "lang/python-programming/functions-modules",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 `if __name__ == \"__main__\":`，下列哪项正确？",
+    "options": [
+      "A. 该块只在文件被直接运行（例如 `python m.py`）时执行，被其他模块 import 时不执行",
+      "B. 该块只在文件被 import 时执行",
+      "C. 该块总会执行，`__name__` 的值不影响结果",
+      "D. `__name__` 的值是模块文件名（含 `.py` 后缀）"
+    ],
+    "answer": "A",
+    "hint": "直接运行与导入时 `__name__` 不同。",
+    "explanation": "直接运行 `python m.py` 时，解释器把该模块的 `__name__` 设为 `\"__main__\"`；被 `import m` 时 `__name__` 是 `\"m\"`（模块名，不含 `.py`）。因此该条件块是脚本入口的惯用写法：把“只有在命令行运行时才执行”的代码放在里面，避免 import 时产生副作用。B 恰与事实相反；C 忽略了条件；D 的 `__name__` 不含后缀。"
+  },
+  {
+    "id": "lang/python-programming/functions-modules#2",
+    "node": "lang/python-programming/functions-modules",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码的输出是什么？\n```python\nfuncs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])\n```",
+    "options": [
+      "A. `[0, 1, 2]`",
+      "B. `[2, 2, 2]`",
+      "C. `[3, 3, 3]`",
+      "D. 抛出 `NameError`"
+    ],
+    "answer": "B",
+    "hint": "闭包按名字捕获变量。",
+    "explanation": "列表中的三个 lambda 都引用了同一个循环变量 `i`（闭包捕获的是变量/cell 而不是创建时的值）。循环结束后 `i == 2`，三个函数被调用时都读取当前的 `i`，所以结果是 `[2, 2, 2]`。若要固定每个时刻的值，可写 `[lambda i=i: i for i in range(3)]`（默认参数在定义时求值），或用工厂函数返回闭包。"
+  },
+  {
+    "id": "lang/python-programming/functions-modules#3",
+    "node": "lang/python-programming/functions-modules",
+    "difficulty": 3,
+    "type": "short",
+    "question": "写出下面函数连续调用 `f(1)`、`f(2)` 的输出，并说明原因、给出符合直觉的改写：\n```python\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\n```",
+    "options": [],
+    "answer": "第一次 `f(1)` 返回 `[1]`，第二次 `f(2)` 返回 `[1, 2]`（两次返回的是同一个列表对象）。默认值在 `def` 执行时只求值一次并保存在函数对象的 `__defaults__` 中，之后每次调用不传 `acc` 都复用这个列表。改写：`def f(x, acc=None): acc = [] if acc is None else acc; acc.append(x); return acc`。",
+    "hint": "默认值什么时候求值？",
+    "explanation": "`def` 语句执行时创建函数对象并同时计算默认值，`acc=[]` 创建一个列表并放进 `__defaults__`；之后每次调用省略 `acc`，形参都绑定到同一个列表，`append` 便在同一个对象上累积。把它改成 `acc=None` 哨兵，在函数体内新建列表，可以做到“每次调用默认使用独立的新列表”，同时仍允许调用者显式传入已有的列表来累积。"
+  },
+  {
+    "id": "lang/python-programming/functions-modules#4",
+    "node": "lang/python-programming/functions-modules",
+    "difficulty": 4,
+    "type": "short",
+    "question": "以下代码为什么会报 `UnboundLocalError`？给出两种最小修改并说明各自语义。\n```python\nx = 10\ndef bump():\n    print(x)\n    x = 1\n```",
+    "options": [],
+    "answer": "函数体内对 `x` 有赋值，编译时 `x` 就被判定为局部变量；`print(x)` 在局部变量尚未赋值前读取它，于是抛 `UnboundLocalError`。修改一：在函数开头写 `global x`（或 `nonlocal x`，若存在外层函数绑定），明确绑定到模块全局，此时先打印 10 再修改它。修改二：如果并不需要修改全局，删去 `x = 1` 或把打印改为使用局部变量，让 `x` 在函数内不成为赋值目标。",
+    "hint": "赋值目标决定名字的归属。",
+    "explanation": "Python 在编译函数时就确定名字是局部还是全局：函数体中任何位置出现对某名字的赋值，这个名字在整个函数范围内都是局部变量（除非用 `global`/`nonlocal` 声明）。所以 `print(x)` 试图读取一个尚未赋值的局部槽位，报 `UnboundLocalError`，而不是读到模块级的 10。两种修改分别对应“确实要改全局”和“本来就应该用局部/只读全局”两种意图。"
+  },
+  {
+    "id": "lang/python-programming/functions-modules#5",
+    "node": "lang/python-programming/functions-modules",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "模块 A 顶部 `import b`，模块 B 顶部 `import a`。为什么运行 `python a.py` 时可能得到 `ImportError: cannot import name ...` 或 `AttributeError`？请说明导入机制的原因并给出两种消除循环导入的办法。",
+    "options": [],
+    "answer": "`import` 会执行模块顶层代码并在执行完成后把模块对象放入 `sys.modules`。循环导入时先执行的模块尚未执行到定义被对方引用的名字，对方就在半初始化的模块对象上找不到该属性，于是抛 `ImportError`/`AttributeError`。办法：（1）把只在函数体内使用的导入移到函数内部延迟执行；（2）把双方共同依赖的部分抽到第三个模块，或调整依赖方向打破环；（3）仅用于类型注解的导入放进 `if TYPE_CHECKING:` 块。",
+    "hint": "思考 sys.modules 里的半成品模块。",
+    "explanation": "以 `a.py` 先行为例：导入 a 时执行 `import b`，于是开始执行 b；b 的顶层 `import a` 拿到的是 `sys.modules` 中**尚未执行完**的 a 模块对象；若 b 有 `from a import f` 而 a 还没执行到 `def f`，就找不到名字而抛 `ImportError: cannot import name 'f' from partially initialized module 'a'`。循环导入的根因是模块级初始化顺序形成环，因此修复思路都是打破“顶层执行时就依赖对方已定义的名字”。"
+  },
+  {
+    "id": "lang/python-programming/objects-exceptions#1",
+    "node": "lang/python-programming/objects-exceptions",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "`with open(\"a.txt\", encoding=\"utf-8\") as f:` 的块内抛出异常时，下述哪项正确？",
+    "options": [
+      "A. 文件不会被关闭，因为异常会跳过清理逻辑",
+      "B. 文件会被关闭：退出 `with` 时总会调用 `__exit__`，只有它返回真值才会抑制异常",
+      "C. 只在正常结束时关闭文件，异常时必须手写 `finally`",
+      "D. `with` 不能与异常一起使用，必须先 `try/except`"
+    ],
+    "answer": "B",
+    "hint": "`with` 的展开就是 try/finally。",
+    "explanation": "`with` 等价于把 `__enter__`/`__exit__` 包在 `try/finally` 中：无论块内正常结束还是抛出异常，`__exit__(exc_type, exc, tb)` 都会被调用，因此文件一定会关闭。若 `__exit__` 返回真值（通常是 `True`），异常会被抑制、不再向外传播；返回 `None`/`False` 则异常继续传播。A、C 忽略了 `with` 的清理语义；D 的说法错误，`with` 块本身可以被 `try` 包裹。"
+  },
+  {
+    "id": "lang/python-programming/objects-exceptions#2",
+    "node": "lang/python-programming/objects-exceptions",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```python\nclass Dog:\n    tricks = []\n    def add(self, t):\n        self.tricks.append(t)\n\nd1, d2 = Dog(), Dog()\nd1.add(\"sit\")\nd2.add(\"roll\")\nprint(d1.tricks)\n```",
+    "options": [
+      "A. `['sit']`",
+      "B. `['roll']`",
+      "C. `['sit', 'roll']`",
+      "D. `[]`"
+    ],
+    "answer": "C",
+    "hint": "类属性与实例属性何时共享？",
+    "explanation": "`tricks = []` 写在类体里是**类属性**，所有实例共享同一个列表。`self.tricks.append(t)` 先沿属性查找找到类上的那个列表，再原地 `append`，并没有给实例创建新的 `tricks`。所以两次 `add` 都往同一个列表里追加元素，输出 `['sit', 'roll']`。若希望每个实例有独立列表，应在 `__init__` 中写 `self.tricks = []`。"
+  },
+  {
+    "id": "lang/python-programming/objects-exceptions#3",
+    "node": "lang/python-programming/objects-exceptions",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "定义 `__eq__` 但未定义 `__hash__` 的 `Point` 类，执行 `{Point(1, 2)}` 会怎样？",
+    "options": [
+      "A. 正常，自动按字段生成哈希",
+      "B. 正常，因为 `hash` 会回退到使用 `id()`",
+      "C. 抛出 `TypeError: unhashable type: 'Point'`",
+      "D. 抛出 `AttributeError: 'Point' object has no attribute '__hash__'`"
+    ],
+    "answer": "C",
+    "hint": "自定义相等后哈希怎么处理？",
+    "explanation": "类中定义了 `__eq__` 而没有定义 `__hash__` 时，Python 会把该类的 `__hash__` 设为 `None`，表示它不可哈希——因为相等的对象必须具有相等的哈希，自动沿用按身份计算的哈希会破坏这一契约。把它放进 `set` 或作为 `dict` 的键时就会抛 `TypeError: unhashable type: 'Point'`。正解是在同一组不可变字段上显式实现 `__hash__`，例如 `return hash((self.x, self.y))`；或用 `@dataclass(frozen=True)` 让二者一起生成。"
+  },
+  {
+    "id": "lang/python-programming/objects-exceptions#4",
+    "node": "lang/python-programming/objects-exceptions",
+    "difficulty": 4,
+    "type": "short",
+    "question": "以下代码输出什么？并说明 `finally` 中的 `return` 对返回值与正在传播的异常有什么影响。\n```python\ndef f():\n    try:\n        return 1\n    finally:\n        return 2\nprint(f())\n```",
+    "options": [],
+    "answer": "输出 `2`。`finally` 的 `return` 覆盖了 `try` 中尚未返回的 `1`；同理，`finally` 中的 `return` 或 `raise` 也会取代正在传播的异常。因此 `finally` 只应放清理代码，不应有 `return`/`raise`/`break`/`continue`。",
+    "hint": "finally 总会执行，且可以改变控制流。",
+    "explanation": "`finally` 块在 `try` 块离开前必定执行，无论离开原因是正常 `return`、抛出异常还是 `break`。当 `finally` 自己执行 `return 2` 时，这个返回动作取代了原来的控制流，`try` 中的返回值 `1` 被丢弃，函数最终返回 `2`。若 `try` 中抛出了异常而 `finally` 中 `return`，异常也会被丢弃（调用方看不到它），这是极难排查的 bug 来源。"
+  },
+  {
+    "id": "lang/python-programming/objects-exceptions#5",
+    "node": "lang/python-programming/objects-exceptions",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "执行以下代码，输出是什么？写出 `D` 的 MRO，并说明 C3 线性化如何决定 `super()` 的“下一站”。\n```python\nclass A:\n    def hello(self): return \"A\"\nclass B(A):\n    def hello(self): return \"B\" + super().hello()\nclass C(A):\n    def hello(self): return \"C\" + super().hello()\nclass D(B, C):\n    def hello(self): return \"D\" + super().hello()\nprint(D().hello())\n```",
+    "options": [],
+    "answer": "输出 `\"DBCA\"`；`D.__mro__` 为 `(D, B, C, A, object)`。C3 线性化要求子类排在其父类之前、并保持各直接基类在 `class D(B, C)` 中的声明顺序，同时保证父类的相对顺序不被打乱，因此 B 之后紧接 C 而不是回退到 A。`super()` 根据 `__class__` 和实例的 MRO 查找“当前类之后”的下一个实现，所以 B 的 `super().hello()` 调用 C，C 的调用 A。",
+    "hint": "先写出 D 的 MRO。",
+    "explanation": "方法沿 MRO 查找：D 的 `hello` 调用 `super().hello()` 时，从 MRO 中 D 的下一个类 B 开始找，执行 B 的版本；B 中的 `super()` 又指向 C（不是直觉上的 A），C 再指向 A。C3 线性化的存在就是为了在多重继承下给出一条一致、单调的查找链：合并各父类的 MRO 与直接基类列表，取不出在别的序列尾部出现的候选者作为下一个，从而保证子类优先、局部优先顺序保持。"
+  },
+  {
+    "id": "lang/python-programming/iterators-generators#1",
+    "node": "lang/python-programming/iterators-generators",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于可迭代对象与迭代器，下列哪项正确？",
+    "options": [
+      "A. 列表是可迭代对象，`iter(列表)` 返回的也是可迭代对象，所以两者都能反复完整遍历",
+      "B. 列表可反复遍历；`iter(列表)` 返回的一次性迭代器耗尽后再次遍历不会产出元素",
+      "C. 生成器不是迭代器，所以不能对它调用 `next()`",
+      "D. `for` 循环只通过下标访问元素，不需要迭代协议"
+    ],
+    "answer": "B",
+    "hint": "迭代器是有状态的游标。",
+    "explanation": "列表是可迭代对象，每次 `for` 或 `iter()` 都通过它的 `__iter__` 得到一个新的列表迭代器，所以可以反复遍历。`iter(列表)` 得到的迭代器自身记录当前位置、`__iter__` 返回自身，耗尽（抛 `StopIteration`）后继续 `next` 仍然抛 `StopIteration`，因此不能重复产出。生成器实现了迭代器协议，可以 `next()`；`for` 对一般对象使用迭代协议（只有旧式序列才回退到下标）。"
+  },
+  {
+    "id": "lang/python-programming/iterators-generators#2",
+    "node": "lang/python-programming/iterators-generators",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "以下代码输出什么？\n```python\ndef gen():\n    x = yield 1\n    yield x + 1\n\ng = gen()\nprint(g.send(10))\n```",
+    "options": [
+      "A. `1`",
+      "B. `11`",
+      "C. 抛出 `TypeError: can't send non-None value to a just-started generator`",
+      "D. 抛出 `StopIteration`"
+    ],
+    "answer": "C",
+    "hint": "生成器还没走到第一个 yield。",
+    "explanation": "生成器刚被创建时停在函数体开头、还没有推进到任何 `yield`，此时 `send` 一个非 `None` 值会抛 `TypeError`。正确顺序是先 `next(g)`（或 `g.send(None)`）拿到 `1`，让生成器停在 `yield 1`，再 `g.send(10)` 把 `10` 赋给 `x` 并产出 `11`。`send` 的值只能送给一个已经挂起的 `yield` 表达式。"
+  },
+  {
+    "id": "lang/python-programming/iterators-generators#3",
+    "node": "lang/python-programming/iterators-generators",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "写出 `list(islice(count(10, 5), 4))` 的结果（已知 `from itertools import count, islice`），并说明该表达式是否会在内存中生成无限多个元素。",
+    "options": [],
+    "answer": "结果为 `[10, 15, 20, 25]`；不会占用无限内存。`count(10, 5)` 是惰性无限迭代器，`islice(..., 4)` 只向它索取前 4 项，`list` 只收集这 4 项。",
+    "hint": "惰性迭代器只在被推进时才计算。",
+    "explanation": "`count(start, step)` 每次被 `next` 时产出下一个等差值：10、15、20、25、30……它是无限迭代器但不预先存储元素。`islice(it, 4)` 最多推进 4 次便停止，于是 `list` 只拿到 `[10, 15, 20, 25]`。如果把 `islice` 去掉直接写 `list(count(10, 5))`，才会因为试图消费无限序列而永不停机（最终内存耗尽）。"
+  },
+  {
+    "id": "lang/python-programming/iterators-generators#4",
+    "node": "lang/python-programming/iterators-generators",
+    "difficulty": 4,
+    "type": "short",
+    "question": "解释 `@retry(times=3)` 为什么需要三层嵌套函数。并说明把 `@a` 写在 `@b` 上方、二者都作用于 `f` 时，调用 `f()` 的进入与退出顺序（设 `a`、`b` 在调用原函数前打印自己的名字，之后打印 `a-done`/`b-done`）。",
+    "options": [],
+    "answer": "`@retry(times=3)` 先以参数 `times=3` 调用 `retry`，得到真正的装饰器（第二层）；该装饰器接收被装饰函数并返回 `wrapper`（第三层），因为外层要接收配置参数、中层要接收函数、内层要接收调用实参。叠加 `@a` 在 `@b` 上方等价于 `f = a(b(f))`：调用顺序是先进入 a、再进入 b、再调用原函数，退出时先打印 `b-done`、最后 `a-done`。",
+    "hint": "带参装饰器先接收配置，再接收函数。",
+    "explanation": "没有参数的装饰器 `@deco` 是 `f = deco(f)` 两层：`deco` 接收 `f` 并返回 `wrapper`。带参数时，`@retry(times=3)` 先执行 `retry(times=3)` 得到一个接收函数并返回 wrapper 的可调用对象，再用它包装 `f`，所以写成 `def retry(times): def decorate(fn): def wrapper(...): ...; return wrapper; return decorate` 三层。装饰器自下而上应用，因此 `@a @b def f` 中 `b` 先包装 `f`、`a` 再包装结果；运行时最外层 a 先执行前置逻辑，内层 b 后执行，原函数返回后 b 的后置逻辑先执行，a 的最后执行。"
+  },
+  {
+    "id": "lang/python-programming/iterators-generators#5",
+    "node": "lang/python-programming/iterators-generators",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "写一个用生成器实现 `chain(*iterables)` 的函数：\n```python\ndef chain(*iterables):\n    ...\n```\n说明并论证：当调用方只消费前 k 项时，该实现不会预先加载后面迭代器的全部元素，因此可以接受无限迭代器。再`yield from` 在其中的作用。",
+    "options": [],
+    "answer": "实现：\n```python\ndef chain(*iterables):\n    for it in iterables:\n        yield from it\n```\n论证要点：生成器函数体在首次 `next` 时才执行；外层 `for` 每次只取一个 iterable，`yield from` 逐个调用其 `next`，每产出一个值就挂起，直到该 iterable 耗尽才进入下一个。所以只消费 k 项时，只会推进到产出第 k 项的那个迭代器为止，其后的迭代器完全未被触碰，用无限迭代器也不会耗尽。`yield from` 还负责把 `send`/`throw`/`close` 透传给子生成器，并在子生成器结束时取其返回值。",
+    "hint": "生成器在 yield 处挂起。",
+    "explanation": "惰性来自“需要时才执行”：生成器帧在 `yield` 处冻结，产出第 k 项后控制权回到消费者，函数不会继续跑下去把后面的迭代器消费掉。`yield from it` 可以理解为 `for x in it: yield x` 加上对 `send`/`throw`/`close` 的透传和对 `StopIteration.value` 的捕获；它让委托逻辑简洁，并保证委托对象与控制流语义完整。"
+  },
+  {
+    "id": "lang/python-programming/files-data-stdlib#1",
+    "node": "lang/python-programming/files-data-stdlib",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "`json.dumps({\"name\": \"中文\"}, ensure_ascii=False)` 与使用默认参数 `ensure_ascii=True` 的输出有何区别？",
+    "options": [
+      "A. 前者输出 `{\"name\": \"中文\"}`，后者把中文转义成 `\\u4e2d\\u6587`",
+      "B. 前者返回 `bytes`，后者返回 `str`",
+      "C. 前者遇到非 ASCII 字符会抛异常",
+      "D. 前者会对键排序，后者不会"
+    ],
+    "answer": "A",
+    "hint": "ensure_ascii 只影响转义。",
+    "explanation": "`ensure_ascii=True`（默认）会把所有非 ASCII 字符转义成 `\\uXXXX` 形式，`ensure_ascii=False` 则按原样输出中文。两者都是合法的 JSON，`json.loads` 解析后得到相同内容，区别只在可读性；返回类型都是 `str`（写文件时由 `dump` 的 `fp` 或调用者编码）。键排序由 `sort_keys` 控制，与 `ensure_ascii` 无关。"
+  },
+  {
+    "id": "lang/python-programming/files-data-stdlib#2",
+    "node": "lang/python-programming/files-data-stdlib",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在 Windows 上用 `csv.writer` 写文件时，为什么推荐 `open(path, \"w\", encoding=\"utf-8\", newline=\"\")`？",
+    "options": [
+      "A. `newline=` 关闭文本模式的通用换行转换，让 csv 模块自己控制行终止符，避免每行之间多出空行",
+      "B. `newline=` 会让文件以二进制模式打开",
+      "C. 不写 `newline=` 会丢失表头",
+      "D. `newline=` 会把编码改成 UTF-8"
+    ],
+    "answer": "A",
+    "hint": "CRLF 被二次转换。",
+    "explanation": "`csv.writer` 默认用 `\\r\\n` 作为行终止符。文本模式的通用换行转换（未指定 `newline` 时）会把写出内容里的 `\\n` 再转换成平台换行，于是 Windows 上 `\\r\\n` 被写成 `\\r\\r\\n`，读回时每行之间多出空行。`newline=\"\"` 不做转换，交给 csv 模块控制。它不会把文件变成二进制模式（二进制需要 `\"wb\"`），也不影响表头或编码；表头需要自己调用 `writer.writeheader()` 或写入一行。"
+  },
+  {
+    "id": "lang/python-programming/files-data-stdlib#3",
+    "node": "lang/python-programming/files-data-stdlib",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "`import re; re.match(r\"\\d+\", \"abc123\")` 返回什么？若要取出 `\"123\"`，应改用什么？",
+    "options": [
+      "A. `None`；改用 `re.search(r'\\d+', s).group()`",
+      "B. 匹配对象，`group()` 为 `\"123\"`；无需修改",
+      "C. `None`；改用 `re.fullmatch(r'\\d+', s)`",
+      "D. 抛出 `re.error`，因为模式不合法"
+    ],
+    "answer": "A",
+    "hint": "match 与 search 的锚点不同。",
+    "explanation": "`re.match` 只在字符串**开头**匹配，`\"abc123\"` 开头是 `a`，模式 `\\d+` 匹配失败返回 `None`。`re.search` 会扫描整个字符串，找到第一段连续数字 `\"123\"`。`fullmatch` 要求整个字符串都匹配，在这里同样返回 `None`。`\\d+` 是合法模式，不会报 `re.error`；用原始字符串只是为了避免 Python 字符串转义带来的问题。"
+  },
+  {
+    "id": "lang/python-programming/files-data-stdlib#4",
+    "node": "lang/python-programming/files-data-stdlib",
+    "difficulty": 4,
+    "type": "short",
+    "question": "要维护“最后 N 条日志”的滑动窗口：用 `list` 与用 `collections.deque(maxlen=N)` 实现，插入一条和取头部元素的复杂度各是多少？为什么？",
+    "options": [],
+    "answer": "`list` 在末尾追加是摊还 $O(1)$，但为了丢弃最旧元素需要 `pop(0)`，这是 $O(n)$，因为要搬移其后所有元素；`deque(maxlen=N)` 的 `append` 与 `popleft` 都是 $O(1)$，超出 `maxlen` 时从另一端自动淘汰旧元素。二者遍历都是 $O(n)$。原因是 `list` 是连续数组，`deque` 是分块的双向队列结构，两端增删都不需要整体搬移。",
+    "hint": "连续数组头部删除要搬移。",
+    "explanation": "`list` 删除头部元素要把下标 1 到 n-1 的元素整体前移一位，代价与长度成正比，所以每来一条日志都做一次头部删除，总代价是 $O(n)$ 每条。`deque` 内部按块存储、两端有指针，`append`/`popleft` 只改指针，不移动已有元素；指定 `maxlen` 后 `append` 自动丢弃另一端最旧的项。因此“最后 N 条”应优先用 `deque(maxlen=N)`。"
+  },
+  {
+    "id": "lang/python-programming/files-data-stdlib#5",
+    "node": "lang/python-programming/files-data-stdlib",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "在 Python 3 中设\n```python\nfrom datetime import datetime, timedelta, timezone\na = datetime(2024, 3, 1, 8, 0, tzinfo=timezone.utc)\nb = datetime(2024, 3, 1, 16, 0, tzinfo=timezone(timedelta(hours=8)))\n```\n`a - b` 等于多少？`a == b` 是什么？如果一个时间不带 `tzinfo` 呢？",
+    "options": [],
+    "answer": "`a - b == timedelta(0)`（0 秒）；`a == b` 为 `True`。二者都是带时区（aware）的 `datetime`，表示同一个绝对时刻（UTC 08:00 即东八区 16:00），可直接比较与相减。若其中一个或两个是不带 `tzinfo` 的朴素（naive）时间，二者不能直接比较或相减，Python 会抛 `TypeError`；两个 naive 时间相减则只是“墙上时间”的差，不具跨时区含义。",
+    "hint": "比较前先统一到绝对时刻。",
+    "explanation": "带时区的时间在内部可换算为 UTC 时刻：`b` 的 `16:00+08:00` 等价于 `08:00Z`，所以与 `a` 相等，相减得 `datetime.timedelta(0)`。时区只影响显示时的偏移，不影响绝对时刻。朴素 `datetime` 没有偏移信息，解释器无法判断它与 aware 时间是否在同一坐标系，因此直接比较会报 `TypeError: can't compare offset-naive and offset-aware datetimes`。跨时区存储应统一使用 UTC 的 aware 时间。"
+  },
+  {
+    "id": "lang/python-programming/testing-concurrency#1",
+    "node": "lang/python-programming/testing-concurrency",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在 CPython 中，两个线程各对同一个整数变量 `count` 执行 1000 次 `count += 1`（不加锁）。关于最终结果，下列哪项判断正确的是？",
+    "options": [
+      "A. 一定等于 2000，因为 GIL 保证字节码原子执行",
+      "B. 可能小于 2000，因为 `+=` 由多条字节码组成，线程可能在读与写之间被切换",
+      "C. 一定大于 2000",
+      "D. 会抛出 `RuntimeError`，CPython 不允许两个线程修改同一个变量"
+    ],
+    "answer": "B",
+    "hint": "GIL 不等于事务。",
+    "explanation": "GIL 只保证同一时刻一个线程执行 Python 字节码，但并不保证一组字节码整体原子。`count += 1` 对应加载、相加、写回等多个字节码，线程可能在两步之间被切换，另一个线程读到相同的旧值，导致更新丢失，所以结果可能小于 2000。某些版本或极短循环下恰好跑出 2000 也不代表写法正确：语言与 GIL 都不作这种保证，且 CPython 的线程切换策略会随版本变化。GIL 也不阻止两个线程访问同一对象；不会因此抛 `RuntimeError`。正解是用 `threading.Lock` 保护，或用多进程/不共享状态，`queue`/`concurrent.futures` 汇总结果。"
+  },
+  {
+    "id": "lang/python-programming/testing-concurrency#2",
+    "node": "lang/python-programming/testing-concurrency",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "在一个 `async def` 协程中直接调用 `time.sleep(1)`，会发生什么？",
+    "options": [
+      "A. 只让当前协程休眠，其他协程照常运行",
+      "B. 阻塞事件循环所在线程，期间所有协程都无法推进",
+      "C. 抛出 `RuntimeError`，协程中禁止调用同步函数",
+      "D. 自动把 `time.sleep` 提交到线程池，不阻塞"
+    ],
+    "answer": "B",
+    "hint": "事件循环是单线程的。",
+    "explanation": "`time.sleep` 是阻塞的系统调用，会让当前线程睡眠且不把控制权交还事件循环；而 asyncio 的事件循环和所有协程都运行在这一个线程上，所以整个事件循环都停住。协程中应使用 `await asyncio.sleep(1)`（非阻塞地让出控制权），或用 `await asyncio.to_thread(time.sleep, 1)` 把阻塞调用放到线程池。C、D 都不成立：协程中调用同步函数是合法的，只是会阻塞；不会自动转线程池。"
+  },
+  {
+    "id": "lang/python-programming/testing-concurrency#3",
+    "node": "lang/python-programming/testing-concurrency",
+    "difficulty": 3,
+    "type": "short",
+    "question": "使用 `ProcessPoolExecutor` 提交 `lambda x: x * x` 会怎样？在 Windows 上把创建进程池的代码直接写在模块顶层又会怎样？如何修正？",
+    "options": [],
+    "answer": "`lambda` 不能被 pickle，提交时会抛 `PicklingError`（常见信息是无法序列化该函数），因为进程间只能传递可序列化的对象；应把它改为模块顶层的具名函数。Windows 采用 `spawn` 方式启动子进程，子进程会重新导入主模块；若创建进程池/提交任务的代码在模块顶层执行，子进程导入时会再次创建进程，导致递归创建甚至 `RuntimeError`。应把入口放在 `if __name__ == \"__main__\":` 保护下。",
+    "hint": "进程之间只能传递可 pickle 的对象。",
+    "explanation": "多进程没有共享的 Python 解释器内存，任务函数与参数必须跨进程序列化。`lambda` 在运行期动态创建、没有可导入的模块级名称，pickle 无法按名恢复它，因此必须用顶层 `def`。Windows 上 `spawn` 启动的子进程通过重新导入主模块来获得函数定义，模块顶层的副作用代码会被再次执行；`if __name__ == \"__main__\":` 让子进程在导入时 `__name__` 不等于 `\"__main__\"`，从而不执行创建进程的代码。Linux 默认 `fork` 时不够明显，但写兼容代码应始终加保护。"
+  },
+  {
+    "id": "lang/python-programming/testing-concurrency#4",
+    "node": "lang/python-programming/testing-concurrency",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某 pytest fixture 写成：\n```python\n@pytest.fixture\ndef resource():\n    print(\"setup\")\n    yield object()\n    print(\"teardown\")\n```\n测试函数使用了该 fixture，但在断言处失败。`teardown` 会打印吗？如果异常发生在 `yield` 之前呢？请解释 fixture 的清理保证。",
+    "options": [],
+    "answer": "测试断言失败时仍会打印 `teardown`：pytest 已把 fixture 推进到 `yield`，无论测试通过、失败还是被跳过，只要 setup 成功，结束后都会执行 `yield` 之后的清理代码（等价于 `try/finally`）。如果异常发生在 `yield` 之前（setup 阶段），说明 fixture 资源没有成功建立，`yield` 之后的清理不会执行，因此准备资源的代码若可能部分成功就应在内部做好回滚或使用 `try/finally`。",
+    "hint": "yield 之前的代码是准备，之后的是清理。",
+    "explanation": "含 `yield` 的 fixture 是生成器，pytest 在 setup 阶段调用 `next` 运行到 `yield` 并取得资源，测试结束时再调用 `next` 运行清理段。这一“后置代码”在所有使用该 fixture 的测试结束后执行，不取决于测试是否失败。teardown 阶段抛出的异常会成为测试错误（error）而非普通失败，会继续暴露出来而不被静默吞掉。"
+  },
+  {
+    "id": "lang/python-programming/testing-concurrency#5",
+    "node": "lang/python-programming/testing-concurrency",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "在单线程 asyncio 事件循环中，两个任务都运行下面的协程（`total` 是模块级全局变量，循环体内没有 `await`）：\n```python\nasync def worker():\n    for _ in range(1000):\n        total += 1\n```\n用 `asyncio.create_task` 启动两个 `worker()` 后 `await asyncio.gather(a, b)`。论证为什么这段代码不会丢失更新。若把循环体改成 `tmp = total; await asyncio.sleep(0); total = tmp + 1` 呢？",
+    "options": [],
+    "answer": "不会丢失更新。事件循环是单线程的协作式调度：协程只在 `await` 处挂起并交还控制权。当前 `worker` 的循环体内没有任何 `await`，所以任务一旦被调度就会连续执行完整个 `for` 循环（run-to-completion），期间另一个任务没有机会运行，两个任务对 `total` 的读-改-写不会交错。改写后会在“读 `total`”与“写回 `total`”之间挂起，两个任务可能都读到同一个旧值，再各自写回旧值加一，产生丢失更新——这证明在 asyncio 中安全性来自“挂起点之间不交错”，而不是来自自动保证 `+=` 的原子性。",
+    "hint": "协程只在 await 处切换。",
+    "explanation": "协作式并发的调度单位是“运行到下一个 `await`”。没有 `await` 的代码段相对于其他协程就是不可分割的临界区；一旦在复合操作的中间插入 `await`，两个任务就可能交替执行各自的读与写，出现经典的丢失更新。要修复后一种写法，应保证读-改-写之间不被挂起，或用 `asyncio.Lock` 保护。"
+  }
+]

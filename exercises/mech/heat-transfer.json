@@ -1,0 +1,392 @@
+[
+  {
+    "id": "mech/heat-transfer/heat-conduction#1",
+    "node": "mech/heat-transfer/heat-conduction",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于一维稳态导热的傅里叶定律 $q=-\\lambda\\frac{\\mathrm{d}T}{\\mathrm{d}x}$，下列说法正确的是：",
+    "options": [
+      "A. 热流方向与温度梯度方向相同",
+      "B. 热流由高温指向低温，$q$ 与 $\\mathrm{d}T/\\mathrm{d}x$ 反号",
+      "C. 导热系数 $\\lambda$ 必须取负值才有物理意义",
+      "D. 热流密度与温度梯度成正比且同号"
+    ],
+    "answer": "B",
+    "hint": "温度梯度由低温指向高温。",
+    "explanation": "傅里叶定律 $q=-\\lambda\\mathrm{d}T/\\mathrm{d}x$ 中的负号表示热流从高温指向低温，即与温度梯度反向。$\\lambda>0$，A、C、D 均错。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-conduction#2",
+    "node": "mech/heat-transfer/heat-conduction",
+    "difficulty": 2,
+    "type": "concept",
+    "question": "写出常物性、有内热源的三维非稳态导热微分方程，说明各项的物理意义和量纲，并解释热扩散率 $a=\\lambda/(\\rho c)$ 的物理含义。",
+    "options": [],
+    "answer": "$\\rho c\\frac{\\partial T}{\\partial\\tau}=\\lambda\\nabla^2T+\\Phi$；$a=\\lambda/(\\rho c)$ 表示温度扰动在材料内扩散的快慢，单位 $\\mathrm{m^2/s}$。",
+    "hint": "从微元体能量守恒出发，注意各项的单位。",
+    "explanation": "方程为 $\\rho c\\frac{\\partial T}{\\partial\\tau}=\\lambda\\nabla^2T+\\Phi$。左侧 $\\rho c\\,\\partial T/\\partial\\tau$ 是单位体积内能变化率（$\\mathrm{W/m^3}$），右侧 $\\lambda\\nabla^2T$ 是净导入热量的散度，$\\Phi$ 是单位体积内热源（$\\mathrm{W/m^3}$）。$a=\\lambda/(\\rho c)$ 不是“导热能力”，而是温度扰动扩散的快慢：分子 $\\lambda$ 是导热能力，分母 $\\rho c$ 是单位体积热容，特征时间 $\\tau\\sim L^2/a$。其单位为 $\\mathrm{m^2/s}$。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-conduction#3",
+    "node": "mech/heat-transfer/heat-conduction",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "下列哪一项是绝热边界的正确数学描述？",
+    "options": [
+      "A. $T|_{\\mathrm w}=T_{\\mathrm w}(\\tau)$，$T_{\\mathrm w}$ 已知",
+      "B. $-\\lambda\\frac{\\partial T}{\\partial n}\\bigg|_{\\mathrm w}=0$，即 $\\frac{\\partial T}{\\partial n}\\bigg|_{\\mathrm w}=0$",
+      "C. $-\\lambda\\frac{\\partial T}{\\partial n}\\bigg|_{\\mathrm w}=h(T_{\\mathrm w}-T_f)$",
+      "D. $\\left.T\\right|_1=\\left.T\\right|_2$ 且 $\\lambda_1\\frac{\\partial T}{\\partial n}\\bigg|_1=\\lambda_2\\frac{\\partial T}{\\partial n}\\bigg|_2$"
+    ],
+    "answer": "B",
+    "hint": "绝热意味着边界上无法向热流为零。",
+    "explanation": "绝热边界热流密度为零，由傅里叶定律得法向温度梯度为零，属于第二类边界条件的特例。A 是第一类，C 是第三类，D 是无接触热阻的界面条件。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-conduction#4",
+    "node": "mech/heat-transfer/heat-conduction",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一块厚度 $\\delta=50\\ \\mathrm{mm}$ 的大平壁，无内热源、一维稳态，导热系数 $\\lambda(T)=\\lambda_0(1+bT)$，其中 $\\lambda_0=0.5\\ \\mathrm{W/(m\\cdot K)}$，$b=0.001\\ \\mathrm{K^{-1}}$，$T$ 用摄氏温度。两侧壁温 $T_1=400\\,^\\circ\\mathrm C$、$T_2=100\\,^\\circ\\mathrm C$。求通过平壁的热流密度，并说明可用何温度下的导热系数计算。",
+    "options": [],
+    "answer": "$q=3750\\ \\mathrm{W/m^2}$；用算术平均温度 $250\\,^\\circ\\mathrm C$ 处的 $\\lambda$ 计算，对线性变化的 $\\lambda$ 是精确的。",
+    "hint": "积分 $q\\int_0^\\delta\\mathrm dx=-\\int_{T_1}^{T_2}\\lambda(T)\\,\\mathrm dT$。",
+    "explanation": "稳态时 $q\\int_0^\\delta\\mathrm dx=-\\int_{T_1}^{T_2}\\lambda(T)\\,\\mathrm dT$，得 $q=\\frac1\\delta\\int_{T_2}^{T_1}\\lambda(T)\\,\\mathrm dT$。对 $\\lambda=\\lambda_0(1+bT)$，有 $q=\\lambda_0\\left[1+b(T_1+T_2)/2\\right](T_1-T_2)/\\delta$，恰好等于按算术平均温度 $T_m=(T_1+T_2)/2=250\\,^\\circ\\mathrm C$ 取 $\\lambda_m=0.5(1+0.001\\times250)=0.625\\ \\mathrm{W/(m\\cdot K)}$ 的结果。$q=0.625\\times(400-100)/0.05=3750\\ \\mathrm{W/m^2}$。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-conduction#5",
+    "node": "mech/heat-transfer/heat-conduction",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "铜的导热系数约为不锈钢的 30 倍，但在相同几何与相同对流条件下比较两者的非稳态温度响应时，能否只用 $\\lambda$ 判断？请结合 $a$、$\\rho c$ 与 $Bi$ 说明比较依据。",
+    "options": [],
+    "answer": "不能。非稳态响应的快慢由 $a=\\lambda/(\\rho c)$ 控制，内部温差由 $Bi=hL/\\lambda$ 控制；相同体积的温度变化所对应的蓄热量由 $\\rho c$ 决定，必须综合比较。",
+    "hint": "热扩散率与导热系数的分母不同；加热时既要看热量传入速度，也要看物体蓄热能力。",
+    "explanation": "稳态导热只涉及 $\\lambda$；非稳态时控制方程中出现 $a=\\lambda/(\\rho c)$，温度扰动传播的特征时间 $\\tau\\sim L^2/a$，所以应比较 $a$（铜约 $1.1\\times10^{-4}\\ \\mathrm{m^2/s}$，不锈钢约 $1.2\\times10^{-5}\\ \\mathrm{m^2/s}$），而不是只比 $\\lambda$（铜约 400，不锈钢约 15–16 W/(m·K)）。同时 $Bi=hL/\\lambda$ 决定内部温度是否均匀：相同 $h、L$ 下铜的 $Bi$ 更小，内部温差更小，集总参数法更适用。若只问传递相同热量时谁升温快，还要看 $\\rho c$（铜约 $3.4\\times10^6$，不锈钢约 $4\\times10^6\\ \\mathrm{J/(m^3\\cdot K)}$）等蓄热能力。因此回答应同时引用 $a$、$\\rho c$ 和 $Bi$，不能简单说“铜导热好所以温度变化快”。"
+  },
+  {
+    "id": "mech/heat-transfer/steady-conduction#1",
+    "node": "mech/heat-transfer/steady-conduction",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "两层固体平壁接触良好但存在接触热阻 $R_c''$，通过的总热流密度为 $q''$。下列说法正确的是：",
+    "options": [
+      "A. 界面两侧温度相等，温度分布不分段",
+      "B. 界面处温度发生跳跃，跳跃量 $\\Delta T_c=q''R_c''$，总热阻应加上 $R_c''$",
+      "C. 接触热阻只在两固体温度不同时存在，与热流方向无关",
+      "D. 接触热阻使热流在界面处中断"
+    ],
+    "answer": "B",
+    "hint": "接触热阻对温度分布的影响可用界面两侧的温差来表达。",
+    "explanation": "存在接触热阻时，界面上热流连续但温度不连续，$q''=-\\lambda\\mathrm dT/\\mathrm dx$ 在两侧分别成立，界面温差 $\\Delta T_c=q''R_c''$。总热阻为各层导热热阻加 $R_c''/A$ 再加对流热阻。C 错在接触热阻由界面实际接触状况决定，在稳态热流下始终存在；D 错在热流必须连续。"
+  },
+  {
+    "id": "mech/heat-transfer/steady-conduction#2",
+    "node": "mech/heat-transfer/steady-conduction",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一圆管长 $L=1\\ \\mathrm m$，外半径 $r_2=60\\ \\mathrm{mm}$，内半径 $r_1=50\\ \\mathrm{mm}$，导热系数 $\\lambda=45\\ \\mathrm{W/(m\\cdot K)}$，内外壁分别维持在 $T_1=200\\,^\\circ\\mathrm C$、$T_2=100\\,^\\circ\\mathrm C$。忽略端部，求每单位长度热损失与整段管长 $L=1\\ \\mathrm m$ 的导热量。",
+    "options": [],
+    "answer": "$Q'=\\frac{2\\pi\\lambda(T_1-T_2)}{\\ln(r_2/r_1)}\\approx1.55\\times10^5\\ \\mathrm{W/m}$，$1\\ \\mathrm m$ 长时 $Q\\approx1.55\\times10^5\\ \\mathrm W$。",
+    "hint": "圆筒壁单位长度热阻为 $\\ln(r_2/r_1)/(2\\pi\\lambda)$。",
+    "explanation": "稳态圆筒壁导热量 $Q=\\frac{2\\pi\\lambda L(T_1-T_2)}{\\ln(r_2/r_1)}$。代入 $Q'=\\frac{2\\pi\\times45\\times100}{\\ln(60/50)}=\\frac{28274.3}{0.18232}\\approx1.5508\\times10^5\\ \\mathrm{W/m}$。整段 $L=1\\ \\mathrm m$ 时 $Q=Q'L\\approx1.55\\times10^5\\ \\mathrm W$。注意圆筒壁面积沿径向变化，不能把平壁式 $\\lambda A\\Delta T/\\delta$ 直接用；若 $\\delta\\ll r_1$ 可用薄壁近似。"
+  },
+  {
+    "id": "mech/heat-transfer/steady-conduction#3",
+    "node": "mech/heat-transfer/steady-conduction",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于圆管外临界绝热层半径 $r_c=\\lambda/h$，下列说法正确的是：",
+    "options": [
+      "A. 加保温后，若绝热层外半径小于 $r_c$，热损失随半径增大而增大；越过 $r_c$ 后热损失才减小",
+      "B. $r_c$ 是使热损失最小的半径，超过它加保温没有意义",
+      "C. $r_c$ 只由保温材料的 $\\lambda$ 决定，与表面传热系数 $h$ 无关",
+      "D. 临界绝热半径是使热损失最小的半径，故细管保温层越接近 $r_c$ 越保温"
+    ],
+    "answer": "A",
+    "hint": "比较导热热阻的对数增长与对流热阻的 $1/r$ 下降。",
+    "explanation": "圆管外保温层总热阻（单位长度）为 $\\frac{\\ln(r_2/r_1)}{2\\pi\\lambda}+\\frac1{2\\pi r_2h}$，求导为零得 $r_2=\\lambda/h=r_c$，此处热阻最小、热损失最大，并非最小，B 错；$r_c$ 处热损失最大而不是最小，D 错。$r_c$ 与 $\\lambda$ 和 $h$ 都有关，C 错。当 $r_1<r_c$ 时，加保温在 $r_2<r_c$ 阶段使散热增大，必须加厚到超过 $r_c$ 才比裸管更绝热，故 A 正确。D 的“越接近 $r_c$ 越保温”与事实相反。"
+  },
+  {
+    "id": "mech/heat-transfer/steady-conduction#4",
+    "node": "mech/heat-transfer/steady-conduction",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一等截面直肋宽 $w=50\\ \\mathrm{mm}$、厚 $t=2\\ \\mathrm{mm}$、长 $L=30\\ \\mathrm{mm}$，$\\lambda=200\\ \\mathrm{W/(m\\cdot K)}$，表面传热系数 $h=50\\ \\mathrm{W/(m^2\\cdot K)}$，基部过余温度 $\\theta_b=60\\ \\mathrm K$。忽略肋端面积并用等效长度 $L_c=L+t/2$ 处理肋端对流，求 $mL_c$、肋片效率 $\\eta_f$ 和散热量 $Q_f$。",
+    "options": [],
+      "answer": "$mL_c\\approx0.500$，$\\eta_f\\approx0.924$，$Q_f\\approx8.94\\ \\mathrm W$。",
+      "hint": "取 $P=2(w+t)$、$A_c=wt$；$\\eta_f=\\tanh(mL_c)/(mL_c)$，$Q_f=\\sqrt{hP\\lambda A_c}\\,\\theta_b\\tanh(mL_c)$。",
+      "explanation": "$P=2(w+t)=2(0.05+0.002)=0.104\\ \\mathrm m$，$A_c=wt=1.0\\times10^{-4}\\ \\mathrm{m^2}$，$m=\\sqrt{hP/(\\lambda A_c)}=\\sqrt{50\\times0.104/(200\\times10^{-4})}=\\sqrt{260}=16.12\\ \\mathrm{m^{-1}}$。$L_c=0.03+0.001=0.031\\ \\mathrm m$，$mL_c=0.500$，$\\tanh(0.500)=0.462$，$\\eta_f=0.462/0.500\\approx0.924$。$Q_f=\\sqrt{hP\\lambda A_c}\\,\\theta_b\\tanh(mL_c)=\\sqrt{50\\times0.104\\times200\\times10^{-4}}\\times60\\times0.462=\\sqrt{0.104}\\times60\\times0.462\\approx0.3225\\times60\\times0.462\\approx8.94\\ \\mathrm W$。若不处理肋端，$mL=0.484$，$\\eta_f\\approx0.929$，$Q_f\\approx8.69\\ \\mathrm W$，相差约 2.8%。"
+  },
+  {
+    "id": "mech/heat-transfer/steady-conduction#5",
+    "node": "mech/heat-transfer/steady-conduction",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对等截面直肋，设横截面积 $A_c$、周长 $P$、导热系数 $\\lambda$、表面传热系数 $h$ 均为常数，基部 $x=0$ 处 $T=T_b$，肋端 $x=L$ 绝热，周围流体 $T_\\infty$。请推导肋片温度分布与散热量，并证明 $\\eta_f=\\tanh(mL)/(mL)$。",
+    "options": [],
+    "answer": "$\\theta=\\theta_b\\frac{\\cosh[m(L-x)]}{\\cosh(mL)}$，$Q_f=\\sqrt{hP\\lambda A_c}\\,\\theta_b\\tanh(mL)$，$\\eta_f=\\tanh(mL)/(mL)$。",
+    "hint": "取微元 $\\mathrm dx$ 做能量平衡，令 $\\theta=T-T_\\infty$、$m^2=hP/(\\lambda A_c)$。",
+    "explanation": "微元 $\\mathrm dx$ 的导热净流入与侧面对流相等：$-\\lambda A_c\\frac{\\mathrm d^2T}{\\mathrm dx^2}+hP(T-T_\\infty)=0$，即 $\\theta''-m^2\\theta=0$，$m=\\sqrt{hP/(\\lambda A_c)}$。通解 $\\theta=C_1\\mathrm e^{mx}+C_2\\mathrm e^{-mx}$。边界 $\\theta(0)=\\theta_b$、$\\theta'(L)=0$，解得 $C_1=\\frac{\\theta_b\\mathrm e^{-mL}}{2\\cosh(mL)}$，$C_2=\\frac{\\theta_b\\mathrm e^{mL}}{2\\cosh(mL)}$，于是 $\\theta=\\theta_b\\frac{\\cosh[m(L-x)]}{\\cosh(mL)}$。在基部导热 $Q_f=-\\lambda A_c\\theta'(0)=\\sqrt{hP\\lambda A_c}\\,\\theta_b\\tanh(mL)$。肋片表面全部处于 $\\theta_b$ 时的理想散热为 $hA_f\\theta_b=hPL\\theta_b$，故 $\\eta_f=\\frac{\\sqrt{hP\\lambda A_c}\\theta_b\\tanh(mL)}{hPL\\theta_b}=\\frac{\\tanh(mL)}{mL}$。"
+  },
+  {
+    "id": "mech/heat-transfer/transient-conduction#1",
+    "node": "mech/heat-transfer/transient-conduction",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "用集总参数法处理物体非稳态导热时，常用的判据是：",
+    "options": [
+      "A. $Fo<0.2$",
+      "B. $Bi=h(V/A_s)/\\lambda<0.1$",
+      "C. $Re<2300$",
+      "D. $Bi>100$"
+    ],
+    "answer": "B",
+    "hint": "集总参数法要求物体内部温差相对于表面对流温差可以忽略。",
+    "explanation": "集总参数法以 $Bi=hL_c/\\lambda\\ll1$ 为前提，工程上通常取 $Bi<0.1$（$L_c=V/A_s$），此时内部导热热阻相对表面换热热阻足够小，可用同一温度近似；但“内部温差不超过外温差的 5%”并不是该判据的严格结论（平板准稳态下内部中心—表面温差约为 $Bi$ 倍的外温差，$Bi=0.1$ 时约 10%），要求更严时应取更小的 $Bi$ 或用一维精确解校核。$Fo<0.2$ 与一维解需取多项、半无限大近似有关；$Re$ 是流态判据；$Bi>100$ 是表面温度近似等于流体温度的另一极端。"
+  },
+  {
+    "id": "mech/heat-transfer/transient-conduction#2",
+    "node": "mech/heat-transfer/transient-conduction",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "直径 $D=20\\ \\mathrm{mm}$ 的钢球，初始温度 $500\\,^\\circ\\mathrm C$，突然置于 $T_\\infty=50\\,^\\circ\\mathrm C$、$h=100\\ \\mathrm{W/(m^2\\cdot K)}$ 的气流中冷却。钢的 $\\rho=7800\\ \\mathrm{kg/m^3}$、$c=460\\ \\mathrm{J/(kg\\cdot K)}$、$\\lambda=50\\ \\mathrm{W/(m\\cdot K)}$。先检验能否用集总参数法，再求球温降到 $100\\,^\\circ\\mathrm C$ 所需时间。",
+    "options": [],
+    "answer": "$Bi\\approx0.0067<0.1$，可用；$\\tau_t\\approx119.6\\ \\mathrm s$，所需时间 $\\tau\\approx263\\ \\mathrm s$（约 4.4 min）。",
+    "hint": "球取 $L_c=R/3$；$Bi=hL_c/\\lambda$，$\\tau_t=\\rho c L_c/h$，$\\theta/\\theta_0=\\mathrm e^{-\\tau/\\tau_t}$。",
+    "explanation": "$R=0.01\\ \\mathrm m$，球 $L_c=V/A_s=R/3=0.003333\\ \\mathrm m$。$Bi=hL_c/\\lambda=100\\times0.003333/50=0.00667<0.1$，内部导热热阻远小于对流热阻，集总参数法成立。$\\tau_t=\\rho cL_c/h=7800\\times460\\times0.003333/100\\approx119.6\\ \\mathrm s$。$\\theta/\\theta_0=(100-50)/(500-50)=0.1111$，$\\tau=-\\tau_t\\ln(0.1111)=119.6\\times2.197\\approx263\\ \\mathrm s$。"
+  },
+  {
+    "id": "mech/heat-transfer/transient-conduction#3",
+    "node": "mech/heat-transfer/transient-conduction",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "半无限大物体表面温度在 $\\tau=0$ 时突然升高并保持为 $T_s$，初始温度为 $T_i$。关于其温度分布，下列说法正确的是：",
+    "options": [
+      "A. 温度扰动传播深度与时间成正比，$x\\propto\\tau$",
+      "B. 温度只依赖于组合 $\\eta=x/(2\\sqrt{a\\tau})$，表面热流密度 $q''\\propto\\tau^{-1/2}$",
+      "C. 任意时刻温度沿 $x$ 为线性分布",
+      "D. 表面热流密度 $q''\\propto\\tau^{1/2}$，随加热时间增大而增大"
+    ],
+    "answer": "B",
+    "hint": "边界条件与方程只含组合 $x^2/(a\\tau)$。",
+    "explanation": "半无限大物体第一类边界条件的解为 $\\frac{T(x,\\tau)-T_s}{T_i-T_s}=\\operatorname{erf}\\left(\\frac{x}{2\\sqrt{a\\tau}}\\right)$，温度只依赖 $x/\\sqrt{a\\tau}$。热渗透深度随 $\\sqrt{a\\tau}$ 增大，表面热流 $q''=\\frac{\\lambda(T_s-T_i)}{\\sqrt{\\pi a\\tau}}\\propto\\tau^{-1/2}$，随加热时间衰减；累计换热量 $Q''\\propto\\sqrt{\\tau}$。故 A、C、D 错。"
+  },
+  {
+    "id": "mech/heat-transfer/transient-conduction#4",
+    "node": "mech/heat-transfer/transient-conduction",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "半无限大物体，初始温度 $T_i=20\\,^\\circ\\mathrm C$，$a=1.0\\times10^{-5}\\ \\mathrm{m^2/s}$，表面温度突然升至 $T_s=100\\,^\\circ\\mathrm C$ 并保持不变。求 $\\tau=100\\ \\mathrm s$、$x=10\\ \\mathrm{mm}$ 处的温度（可用 $\\operatorname{erf}(0.158)\\approx0.177$）。",
+    "options": [],
+    "answer": "$\\eta\\approx0.158$，$T\\approx85.8\\,^\\circ\\mathrm C$。",
+    "hint": "(T-T_s)/(T_i-T_s)=\\operatorname{erf}(x/(2\\sqrt{a\\tau}))。",
+    "explanation": "$\\sqrt{a\\tau}=\\sqrt{1\\times10^{-5}\\times100}=\\sqrt{10^{-3}}=0.03162\\ \\mathrm m$。$\\eta=\\frac{x}{2\\sqrt{a\\tau}}=\\frac{0.01}{0.06325}=0.1581$。$\\operatorname{erf}(0.158)=0.177$，于是 $T=T_s+(T_i-T_s)\\operatorname{erf}(\\eta)=100+(20-100)\\times0.177=100-14.2=85.8\\,^\\circ\\mathrm C$。注意符号：表面处 $T=T_s$，远处 $T=T_i$，所以温差以 $T_s$ 为基准。"
+  },
+  {
+    "id": "mech/heat-transfer/transient-conduction#5",
+    "node": "mech/heat-transfer/transient-conduction",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "为什么日周期气温变化对土壤温度的影响主要集中在表层？设半无限大土壤表面温度按 $T_s=T_m+\\Delta T\\cos(\\omega\\tau)$ 变化，写出内部温度解，并说明振幅衰减与相位滞后。",
+    "options": [],
+    "answer": "$T=T_m+\\Delta T\\exp\\left(-x\\sqrt{\\frac{\\pi}{a\\tau_p}}\\right)\\cos\\left(\\omega\\tau-x\\sqrt{\\frac{\\pi}{a\\tau_p}}\\right)$；振幅按指数衰减，衰减到 $1/\\mathrm e$ 的特征深度 $\\delta_t=\\sqrt{a\\tau_p/\\pi}$，相位滞后 $\\Delta\\varphi=x\\sqrt{\\pi/(a\\tau_p)}$。",
+    "hint": "令 $\\omega=2\\pi/\\tau_p$，把简谐解 $T=T_m+\\mathrm{Re}[\\Delta T\\,\\mathrm e^{\\mathrm i\\omega\\tau}f(x)]$ 代入方程。",
+    "explanation": "表面温度简谐变化时，内部温度解为 $T(x,\\tau)=T_m+\\Delta T\\exp(-x\\sqrt{\\omega/(2a)})\\cos(\\omega\\tau-x\\sqrt{\\omega/(2a)})$，其中 $\\omega=2\\pi/\\tau_p$。令 $k=\\sqrt{\\omega/(2a)}$，则振幅按 $\\mathrm e^{-kx}$ 衰减，相位滞后 $kx$；$k=\\sqrt{\\pi/(a\\tau_p)}$。日周期 $\\tau_p=86400\\ \\mathrm s$，土壤 $a$ 约为 $5\\times10^{-7}\\ \\mathrm{m^2/s}$，$1/k=\\sqrt{a\\tau_p/\\pi}\\approx\\sqrt{0.0432/\\pi}\\approx0.117\\ \\mathrm m$，即温度波振幅衰减到 37% 的深度约 0.12 m，故主要影响表层几十厘米。季节周期 $\\tau_p$ 大得多，$1/k$ 增大约 $\\sqrt{365}\\approx19$ 倍可达数米，因此年周期温度波影响更深。"
+  },
+  {
+    "id": "mech/heat-transfer/convection#1",
+    "node": "mech/heat-transfer/convection",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于表面传热系数 $h$ 和努塞尔数 $Nu=hL/\\lambda$，下列说法正确的是：",
+    "options": [
+      "A. $h$ 是流体的热物性，只由流体种类决定",
+      "B. $Nu$ 是固体内部导热与表面对流换热的相对大小",
+      "C. $h$ 反映流体靠近壁面的温度梯度与导热能力，$Nu$ 可理解为特征尺度与热边界层厚度之比",
+      "D. $Nu$ 与 $Bi$ 定义完全相同，二者只是符号不同"
+    ],
+    "answer": "C",
+    "hint": "壁面处 $q''=h\\Delta T=-\\lambda_f(\\partial T/\\partial y)_w$。",
+    "explanation": "$h$ 并非物性，而是取决于流态、流速、流体物性、几何与边界条件的表面传热系数；由 $h\\sim\\lambda_f/\\delta_t$ 得 $Nu=hL/\\lambda_f\\sim L/\\delta_t$，即特征长度与热边界层厚度之比。A 错；$Nu$ 反映流体侧对流与导热的相对强弱，$Bi$ 反映固体内部导热热阻与外部对流热阻之比，D 错；B 描述的是 $Bi$。"
+  },
+  {
+    "id": "mech/heat-transfer/convection#2",
+    "node": "mech/heat-transfer/convection",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "水在圆管内被加热，管内径 $D=20\\ \\mathrm{mm}$，$Re_D=2.0\\times10^4$，$Pr=4.0$，满足 Dittus–Boelter 公式条件且 $L/D\\ge10$。已知水的 $\\lambda=0.60\\ \\mathrm{W/(m\\cdot K)}$，求 $Nu_D$ 与表面传热系数 $h$。",
+    "options": [],
+    "answer": "$Nu_D\\approx110.5$，$h\\approx3.3\\times10^3\\ \\mathrm{W/(m^2\\cdot K)}$。",
+    "hint": "加热时 $n=0.4$；$Nu=0.023Re^{0.8}Pr^{0.4}$，$h=Nu\\,\\lambda/D$。",
+    "explanation": "$Re^{0.8}=(2.0\\times10^4)^{0.8}\\approx2759$，$Pr^{0.4}=4^{0.4}\\approx1.741$。$Nu_D=0.023\\times2759\\times1.741\\approx110.5$。$h=Nu_D\\lambda/D=110.5\\times0.60/0.020\\approx3315\\ \\mathrm{W/(m^2\\cdot K)}$。注意水被加热取 $n=0.4$，冷却时应取 0.3。"
+  },
+  {
+    "id": "mech/heat-transfer/convection#3",
+    "node": "mech/heat-transfer/convection",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "外掠等温平板、层流边界层（$Re_L<5\\times10^5$、常物性）的平均努塞尔数 $Nu_L=0.664Re_L^{1/2}Pr^{1/3}$。下列解释正确的是：",
+    "options": [
+      "A. 局部 $h_x$ 沿 $x$ 增大，平均 $h$ 等于出口处的局部 $h$",
+      "B. 边界层沿程增厚，局部 $h_x\\propto x^{-1/2}$ 沿 $x$ 减小，平均 $Nu_L$ 是局部 $Nu_L$（取 $x=L$）的 2 倍",
+      "C. $h$ 与 $x$ 无关，故平均 $h$ 等于任意截面局部 $h$",
+      "D. 湍流边界层的 $h$ 总是小于同位置层流 $h$，故工程上要避免转捩"
+    ],
+    "answer": "B",
+    "hint": "对局部对流换热系数沿长度积分：$\\bar h=\\frac1L\\int_0^Lh_x\\,\\mathrm dx$。",
+    "explanation": "层流边界层 $h_x\\propto x^{-1/2}$，$\\bar h=\\frac1L\\int_0^L h_x\\mathrm dx=2h_L$，所以平均 $Nu_L=0.664Re_L^{1/2}Pr^{1/3}$ 是局部式（系数 0.332）的 2 倍，B 正确。湍流边界层虽然厚，但强烈掺混使壁面温度梯度增大，其 $h$ 通常高于同位置层流，D 错。A、C 与 $h_x$ 沿程减小的物理事实不符。"
+  },
+  {
+    "id": "mech/heat-transfer/convection#4",
+    "node": "mech/heat-transfer/convection",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "高 $L=0.5\\ \\mathrm m$ 的竖平板在空气中自然对流冷却，已知 $Ra_L=1.0\\times10^8$、$Pr=0.70$、空气 $\\lambda=0.028\\ \\mathrm{W/(m\\cdot K)}$，流动为层流。取 $Nu_L=0.59Ra_L^{1/4}$，求 $Nu_L$ 和平均表面传热系数 $h$。",
+    "options": [],
+    "answer": "$Nu_L\\approx59$，$h\\approx3.3\\ \\mathrm{W/(m^2\\cdot K)}$。",
+    "hint": "先算 $Ra_L^{1/4}$，再由 $h=Nu_L\\lambda/L$ 求 $h$。",
+    "explanation": "$Ra_L^{1/4}=(1.0\\times10^8)^{1/4}=10^2=100$，$Nu_L=0.59\\times100=59$。$h=Nu_L\\lambda/L=59\\times0.028/0.5\\approx3.30\\ \\mathrm{W/(m^2\\cdot K)}$。特征长度取竖板高度 $L$；若 $Ra_L$ 超过约 $10^9$，流动转为湍流，应改用 $Nu_L=0.10Ra_L^{1/3}$ 或 Churchill–Chu 关联式。"
+  },
+  {
+    "id": "mech/heat-transfer/convection#5",
+    "node": "mech/heat-transfer/convection",
+    "difficulty": 5,
+    "type": "concept",
+    "question": "一竖直热平板置于向上流动的空气流中，外掠强制流动与自然对流同时存在。如何判断哪一种机制占主导？为什么工程上有时把两种情形都计算后再组合？请写出判据和一种组合方式。",
+    "options": [],
+    "answer": "比较 $Gr/Re^2$：$Gr/Re^2\\ll1$ 时强制对流主导，$\\gg1$ 时自然对流主导，量级相当时须同时考虑；可用 $Nu^n=Nu_F^n+Nu_N^n$（$n\\approx3$）组合。",
+    "hint": "自然对流的驱动是浮升力，与惯性力之比可用 $Gr$ 与 $Re^2$ 的比较来衡量。",
+    "explanation": "自然对流的浮升力 $\\propto\\rho g\\beta\\Delta T$，惯性力 $\\propto\\rho u_\\infty^2/L$，二者之比量级为 $Gr/Re^2$。当 $Gr/Re^2\\ll1$（如大风速、小温差）时强制对流主导，可用纯强制对流关联式；当 $\\gg1$（如低风速、大温差）时自然对流主导；量级相当时两种机制叠加，工程上用 $Nu^n=Nu_F^n+Nu_N^n$（$n$ 常取 3）或以特征速度 $u_*=(u_\\infty^2+u_b^2)^{1/2}$ 计算 $Re$ 后套用强制对流公式。因为 $Nu_F$ 与 $Nu_N$ 不是线性相加（传热速率由并联机制共同决定），而不同文献给出不同指数，通常取 $n\\approx3$ 作为偏安全的近似，并须用实验数据或专门混合对流关联式校核。注意流动方向也影响组合结果（同向或反向浮升力）。"
+  },
+  {
+    "id": "mech/heat-transfer/radiation#1",
+    "node": "mech/heat-transfer/radiation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于黑体热辐射，下列说法正确的是：",
+    "options": [
+      "A. 黑体辐射力与热力学温度的四次方成正比，$E_b=\\sigma T^4$",
+      "B. 温度升高时，黑体辐射的峰值波长向长波方向移动",
+      "C. 黑体的发射率可以大于 1，因为它吸收所有辐射",
+      "D. 黑体是只吸收、不发射的物体"
+    ],
+    "answer": "A",
+    "hint": "维恩位移定律 $\\lambda_mT=2.8976\\times10^{-3}\\ \\mathrm{m\\cdot K}$。",
+    "explanation": "由普朗克定律积分得 $E_b=\\sigma T^4$，A 正确。由维恩位移定律 $\\lambda_mT=\\text{常数}$，温度升高峰值向短波移动，B 错。黑体是理想吸收体也是理想发射体，$\\varepsilon=1$，吸收率为 1、发射能力最强但发射率为 1，C、D 错。"
+  },
+  {
+    "id": "mech/heat-transfer/radiation#2",
+    "node": "mech/heat-transfer/radiation",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于基尔霍夫定律 $\\alpha_\\lambda=\\varepsilon_\\lambda$，下列说法正确的是：",
+    "options": [
+      "A. 任何表面、任何温度下，对太阳辐射的红外吸收率都等于其红外发射率",
+      "B. 在热平衡条件下，同一物体对同一波长、同一方向的吸收率等于其发射率",
+      "C. 基尔霍夫定律说明吸收率与表面温度无关",
+      "D. 实际表面均可视为灰体，因而可用常温发射率直接代替对太阳辐射的吸收率"
+    ],
+    "answer": "B",
+    "hint": "把物体置于恒温黑体腔内，用细致平衡证明。",
+    "explanation": "基尔霍夫定律要求热平衡、同一温度、同一波长和方向，此时 $\\alpha_\\lambda=\\varepsilon_\\lambda$，B 正确。实际表面的吸收率与发射率随波长、温度变化，C 错；太阳辐射是非平衡、光谱不同于常温红外的辐射，不能直接用 A 的等号；D 错在把实际表面都当成灰体：实际表面多为光谱选择性表面，常温发射率不能直接代替对太阳辐射的吸收率。"
+  },
+  {
+    "id": "mech/heat-transfer/radiation#3",
+    "node": "mech/heat-transfer/radiation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两无限大平行灰体平板，发射率分别为 $\\varepsilon_1=0.8$、$\\varepsilon_2=0.6$，温度分别为 $T_1=800\\ \\mathrm K$、$T_2=400\\ \\mathrm K$，平板间为真空。求两板间的辐射热流密度。",
+    "options": [],
+    "answer": "$q''\\approx1.14\\times10^4\\ \\mathrm{W/m^2}$。",
+    "hint": "系统发射率 $\\varepsilon_s=\\frac1{1/\\varepsilon_1+1/\\varepsilon_2-1}$，$q''=\\varepsilon_s\\sigma(T_1^4-T_2^4)$。",
+    "explanation": "$\\varepsilon_s=\\frac1{1/0.8+1/0.6-1}=\\frac1{1.25+1.6667-1}=0.5217$。$T_1^4=4.096\\times10^{11}$，$T_2^4=2.56\\times10^{10}$，差为 $3.84\\times10^{11}\\ \\mathrm{K^4}$。$q''=0.5217\\times5.67\\times10^{-8}\\times3.84\\times10^{11}\\approx11360\\ \\mathrm{W/m^2}$。不能用 $\\varepsilon_1\\varepsilon_2$ 代替 $\\varepsilon_s$，也不能用 $T_1-T_2$ 的线性温差。"
+  },
+  {
+    "id": "mech/heat-transfer/radiation#4",
+    "node": "mech/heat-transfer/radiation",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "两无限大平行灰体平板 $\\varepsilon_1=\\varepsilon_2=0.8$，$T_1=1000\\ \\mathrm K$、$T_2=300\\ \\mathrm K$。在两板之间插入两块发射率也为 0.8 的薄遮热板。求插入遮热板前后两板间的辐射热流密度，并说明遮热板数量的效果。",
+    "options": [],
+    "answer": "无遮热板 $q''_0\\approx3.75\\times10^4\\ \\mathrm{W/m^2}$；插入 2 块后 $q''\\approx1.25\\times10^4\\ \\mathrm{W/m^2}$，为原来的 $1/3$。",
+    "hint": "等发射率时 $q''=\\sigma(T_1^4-T_2^4)/\\left[(2/\\varepsilon-1)(N+1)\\right]$。",
+      "explanation": "无板时 $\\varepsilon_s=1/(2/0.8-1)=1/1.5=0.6667$，$q''_0=0.6667\\times5.67\\times10^{-8}\\times(1000^4-300^4)=0.6667\\times5.67\\times10^{-8}\\times9.919\\times10^{11}\\approx37494\\ \\mathrm{W/m^2}$。插入 $N$ 块等发射率遮热板后，每块板增加两个表面热阻，并把原来的一份空间热阻变为两份（净增一份空间热阻），合计使总热阻每块增加 $(2/\\varepsilon-1)$ 份，故总热阻为无板时的 $(N+1)$ 倍，$q''=q''_0/(N+1)=37494/3\\approx12498\\ \\mathrm{W/m^2}$。遮热板越多热流越小，但边际收益递减；实际中还需考虑板的对流、导热、重量与成本。"
+  },
+  {
+    "id": "mech/heat-transfer/radiation#5",
+    "node": "mech/heat-transfer/radiation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "两块温度分别为 $T_1$、$T_2$ 的无限大平行灰体平板，发射率均为 $\\varepsilon$，中间插入 $N$ 块发射率也为 $\\varepsilon$ 的薄遮热板（板内无热源、稳态）。用辐射网络法证明两板间热流密度降为无板时的 $1/(N+1)$。",
+    "options": [],
+    "answer": "每增加一块板使总热阻增加 $\\frac1A\\left(\\frac2\\varepsilon-1\\right)$，故 $q''_N=q''_0/(N+1)$。",
+    "hint": "画出 $E_b$–$J$ 网络：每块板有两侧表面辐射热阻，相邻表面间有空间辐射热阻。",
+      "explanation": "无板时单位面积热阻为 $\\left(\\frac1\\varepsilon-1\\right)+1+\\left(\\frac1\\varepsilon-1\\right)=\\frac2\\varepsilon-1$，$q''_0=\\sigma(T_1^4-T_2^4)/(2/\\varepsilon-1)$。插入一块薄板后，板有两个表面，每个表面辐射热阻为 $(1-\\varepsilon)/\\varepsilon$（按单位面积计）；原来两板间的一份空间热阻被板分隔为两份，净增一份。因此每加一块板，单位面积总热阻净增 $2\\frac{1-\\varepsilon}{\\varepsilon}+1=\\frac2\\varepsilon-1$，恰为无板总热阻的一份。一块板时新总热阻为 $\\frac2A\\left(\\frac2\\varepsilon-1\\right)$，即无板时的 2 倍，$q''_1=q''_0/2$。每增加一块同样的板都再增加 $(2/\\varepsilon-1)/A$，所以 $N$ 块板时总热阻为 $(N+1)(2/\\varepsilon-1)/A$，$q''_N=\\sigma(T_1^4-T_2^4)/[(N+1)(2/\\varepsilon-1)]=q''_0/(N+1)$。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-exchangers#1",
+    "node": "mech/heat-transfer/heat-exchangers",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于间壁式换热器，下列说法正确的是：",
+    "options": [
+      "A. 逆流布置一般比顺流布置的对数平均温差大，完成同样换热任务所需面积小",
+      "B. 顺流布置时热流体出口温度可以低于冷流体出口温度",
+      "C. 换热器总传热系数 $K$ 等于两侧表面传热系数的较大者",
+      "D. 一侧发生相变时，该侧温度沿换热面不断降低"
+    ],
+    "answer": "A",
+    "hint": "比较顺流与逆流两端的温差。",
+    "explanation": "逆流时热、冷流体的最高和最低温度分别位于同一端附近，沿程温差较均匀，相同进出口温度下 LMTD 较大，所需面积较小，A 正确。顺流时 $T_c''<T_h''$，热流体出口温度不会低于冷流体出口温度，B 错。$K$ 由串联热阻之和决定，小于任一侧等效 $h$（面积相同时），C 错。相变侧的饱和温度保持不变，D 错。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-exchangers#2",
+    "node": "mech/heat-transfer/heat-exchangers",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一台逆流间壁式换热器，热流体入口 $120\\,^\\circ\\mathrm C$、出口 $80\\,^\\circ\\mathrm C$，冷流体入口 $30\\,^\\circ\\mathrm C$、出口 $60\\,^\\circ\\mathrm C$。传热面积 $A=2\\ \\mathrm{m^2}$，总传热系数 $K=500\\ \\mathrm{W/(m^2\\cdot K)}$。求对数平均温差和换热量。",
+    "options": [],
+    "answer": "$\\Delta T_m\\approx54.9\\ \\mathrm K$，$Q\\approx5.49\\times10^4\\ \\mathrm W$。",
+    "hint": "逆流两端温差取入口与出口的交叉配对：$\\Delta T'=T_{h,in}-T_{c,out}$，$\\Delta T''=T_{h,out}-T_{c,in}$。",
+    "explanation": "逆流时 $\\Delta T'=120-60=60\\ \\mathrm K$，$\\Delta T''=80-30=50\\ \\mathrm K$。$\\Delta T_m=\\frac{60-50}{\\ln(60/50)}=\\frac{10}{0.18232}\\approx54.85\\ \\mathrm K$。$Q=KA\\Delta T_m=500\\times2\\times54.85\\approx5.485\\times10^4\\ \\mathrm W$。可顺便核对两侧热容量：$C_h=Q/(120-80)\\approx1371\\ \\mathrm{W/K}$，$C_c=Q/(60-30)\\approx1828\\ \\mathrm{W/K}$，能量平衡一致。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-exchangers#3",
+    "node": "mech/heat-transfer/heat-exchangers",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于传质与热质类比，下列说法正确的是：",
+    "options": [
+      "A. Fick 定律 $j_A=-D\\frac{\\partial c_A}{\\partial x}$ 中 $D$ 是随流速变化的对流传质系数",
+      "B. 传质舍伍德数 $Sh=h_mL/D$ 与传热努塞尔数 $Nu=hL/\\lambda$ 对应，施密特数 $Sc=\\nu/D$ 与 $Pr=\\nu/a$ 对应",
+      "C. 热质类比对任何 $Pr$、$Sc$ 的体系都精确成立",
+      "D. 传质系数 $h_m$ 只取决于流体的分子扩散系数"
+    ],
+    "answer": "B",
+    "hint": "将动量、能量、组分方程的扩散项对比。",
+    "explanation": "$D$ 是分子扩散系数（物性），不是对流传质系数，A 错；对流传质系数 $h_m$ 依赖流场、物性、几何，D 错。对比动量、能量、组分守恒方程可知 $Nu\\leftrightarrow Sh$、$Pr\\leftrightarrow Sc$、$a\\leftrightarrow D$，B 正确。热质类比成立需要流场相同、边界层条件相似且 $Pr\\approx Sc$（Le≈1），并非对任意物性都精确，C 错。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-exchangers#4",
+    "node": "mech/heat-transfer/heat-exchangers",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一台逆流换热器，$C_{\\min}=1000\\ \\mathrm{W/K}$，$C_r=0.5$，$NTU=2.0$，热流体入口 $150\\,^\\circ\\mathrm C$，冷流体入口 $50\\,^\\circ\\mathrm C$。求效能 $\\varepsilon$ 与换热量 $Q$，并求冷流体的出口温度（该侧为 $C_{\\min}$）。",
+    "options": [],
+    "answer": "$\\varepsilon\\approx0.7746$，$Q\\approx77.5\\ \\mathrm{kW}$，$T_{c,out}\\approx127.5\\,^\\circ\\mathrm C$。",
+    "hint": "逆流 $C_r<1$：$\\varepsilon=\\frac{1-\\mathrm e^{-NTU(1-C_r)}}{1-C_r\\mathrm e^{-NTU(1-C_r)}}$；$Q=\\varepsilon C_{\\min}(T_{h,in}-T_{c,in})$。",
+    "explanation": "$NTU(1-C_r)=2\\times0.5=1$，$\\varepsilon=\\frac{1-\\mathrm e^{-1}}{1-0.5\\mathrm e^{-1}}=\\frac{1-0.3679}{1-0.1839}=0.7746$。$Q_{\\max}=C_{\\min}(T_{h,in}-T_{c,in})=1000\\times100=100\\ \\mathrm{kW}$，$Q=0.7746\\times100=77.5\\ \\mathrm{kW}$。冷侧为 $C_{\\min}$，$T_{c,out}=50+Q/C_{\\min}=50+77.5=127.5\\,^\\circ\\mathrm C$。注意 $C_{\\min}$ 侧出口温度不能超过热流体入口 $150\\,^\\circ\\mathrm C$，结果符合极限。"
+  },
+  {
+    "id": "mech/heat-transfer/heat-exchangers#5",
+    "node": "mech/heat-transfer/heat-exchangers",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "对顺流间壁式换热器，冷热流体的热容量流率分别为 $C_c$、$C_h$，传热面积 $A$、总传热系数 $K$ 为常数，入口温差 $\\Delta T'$、出口温差 $\\Delta T''$。请由微元能量平衡与微元传热方程推导对数平均温差 $\\Delta T_m=\\frac{\\Delta T'-\\Delta T''}{\\ln(\\Delta T'/\\Delta T'')}$。",
+    "options": [],
+    "answer": "$\\Delta T_m=(\\Delta T'-\\Delta T'')/\\ln(\\Delta T'/\\Delta T'')$，且 $Q=KA\\Delta T_m$。",
+    "hint": "取微元 $\\mathrm dA$，写出 $\\mathrm d(\\Delta T)$ 与 $\\mathrm dA$ 的关系再积分。",
+    "explanation": "微元 $\\mathrm dA$ 上传热量 $\\mathrm dq=K\\Delta T\\,\\mathrm dA$。顺流时热流体放热 $\\mathrm dq=-C_h\\mathrm dT_h$，冷流体吸热 $\\mathrm dq=C_c\\mathrm dT_c$，故 $\\mathrm d(\\Delta T)=\\mathrm dT_h-\\mathrm dT_c=-\\mathrm dq(1/C_h+1/C_c)=-K\\Delta T(1/C_h+1/C_c)\\mathrm dA$。于是 $\\frac{\\mathrm d(\\Delta T)}{\\Delta T}=-K(1/C_h+1/C_c)\\mathrm dA$，沿 $A$ 积分得 $\\ln(\\Delta T''/\\Delta T')=-KA(1/C_h+1/C_c)$。另一方面，由 $Q=C_h(T_h'-T_h'')=C_c(T_c''-T_c')$ 得 $\\Delta T'-\\Delta T''=(T_h'-T_h'')-(T_c'-T_c'')=Q/C_h+Q/C_c=Q(1/C_h+1/C_c)$，所以 $KA(1/C_h+1/C_c)=KA(\\Delta T'-\\Delta T'')/Q$。代入对数式得 $\\ln(\\Delta T'/\\Delta T'')=KA(\\Delta T'-\\Delta T'')/Q$，即 $Q=KA(\\Delta T'-\\Delta T'')/\\ln(\\Delta T'/\\Delta T'')=KA\\Delta T_m$。"
+  }
+]

@@ -1,0 +1,367 @@
+[
+  {
+    "id": "ee/electromagnetic-fields/vector-field-theory#1",
+    "node": "ee/electromagnetic-fields/vector-field-theory",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于标量场的梯度、矢量场的散度与旋度，下列说法正确的是？",
+    "options": [
+      "A. 梯度是矢量，散度是矢量，旋度是矢量。",
+      "B. 梯度是标量，散度是标量，旋度是矢量。",
+      "C. 梯度是矢量，散度是标量，旋度是矢量。",
+      "D. 梯度是矢量，散度是标量，旋度是标量。"
+    ],
+    "answer": "C",
+    "hint": "从“作用对象”和“结果的几何类型”两方面判断：散度把矢量场变成标量场，旋度仍是矢量场。",
+    "explanation": "对标量场作梯度运算得到矢量场；对矢量场取散度得到标量场；取旋度仍得到矢量场。因此 C 正确。A 把散度说成矢量，D 把旋度说成标量，B 把梯度说成标量，均混淆了运算结果的类型。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/vector-field-theory#2",
+    "node": "ee/electromagnetic-fields/vector-field-theory",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "下列矢量场中，散度为零但旋度不为零的是？",
+    "options": [
+      "A. $\\mathbf F=x\\hat{\\mathbf x}$",
+      "B. $\\mathbf F=y\\hat{\\mathbf x}$",
+      "C. $\\mathbf F=x\\hat{\\mathbf x}+y\\hat{\\mathbf y}$",
+      "D. $\\mathbf F=y\\hat{\\mathbf x}+x\\hat{\\mathbf y}$"
+    ],
+    "answer": "B",
+    "hint": "先算 $\\partial F_x/\\partial x+\\partial F_y/\\partial y$，再算旋度的 $z$ 分量 $\\partial F_y/\\partial x-\\partial F_x/\\partial y$。",
+    "explanation": "A：$\\nabla\\cdot\\mathbf F=1$，$\\nabla\\times\\mathbf F=\\mathbf 0$。B：$\\mathbf F=(y,0,0)$，散度为 0，旋度为 $(0-0,\\,0-0,\\,0-1)\\hat{\\mathbf z}=-\\hat{\\mathbf z}\\ne\\mathbf 0$，符合题意。C：散度为 2，旋度为 0。D：$\\mathbf F=(y,x,0)$，散度为 0，旋度的 $z$ 分量为 $1-1=0$，故无散又无旋。可见“无散”与“无旋”并不是同一件事。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/vector-field-theory#3",
+    "node": "ee/electromagnetic-fields/vector-field-theory",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "点电荷的库仑场为 $\\mathbf E=\\dfrac{q}{4\\pi\\varepsilon_0}\\dfrac{\\hat{\\mathbf r}}{r^2}$，在 $r>0$ 时其散度为零。求穿过以点电荷为球心、半径为 $R$ 的球面的电通量（取外法向），并说明为什么不能把散度定理直接用到该球体内部。",
+    "options": [],
+    "answer": "电通量为 $q/\\varepsilon_0$（$R>0$）；球内有奇点，散度定理的条件不满足，应挖去小球或把奇点写成 $\\delta$ 源。",
+    "hint": "球面上 $\\mathbf E$ 与 $d\\mathbf S$ 同向，模为 $q/(4\\pi\\varepsilon_0 R^2)$；原点处 $\\nabla\\cdot\\mathbf E$ 无定义。",
+    "explanation": "在半径 $R$ 的球面上 $\\mathbf E\\cdot d\\mathbf S=\\dfrac{q}{4\\pi\\varepsilon_0 R^2}\\,4\\pi R^2=q/\\varepsilon_0$。虽然 $r\\ne0$ 处 $\\nabla\\cdot\\mathbf E=0$，但在 $r=0$ 场发散，散度定理要求场在所围区域内连续可微，故不能直接对整个球体使用。把原点挖去一个小球后，在剩余区域可用散度定理；外球通量加内球（取外法向）通量之和为零，而内球通量为 $-q/\\varepsilon_0$，所以外球通量仍为 $q/\\varepsilon_0$。等价地，有 $\\nabla\\cdot\\mathbf E=(q/\\varepsilon_0)\\delta^3(\\mathbf r)$。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/vector-field-theory#4",
+    "node": "ee/electromagnetic-fields/vector-field-theory",
+    "difficulty": 4,
+    "type": "proof",
+    "question": "无限长直导线沿 $z$ 轴载有稳恒电流 $I$，导线外的磁场为 $\\mathbf H=\\dfrac{I}{2\\pi\\rho}\\hat{\\boldsymbol\\varphi}$（$\\rho>0$）。验证在导线外 $\\nabla\\times\\mathbf H=\\mathbf 0$，求绕 $z$ 轴一周的环量，并解释为什么在去掉 $z$ 轴后的区域内不存在单值标量势 $\\psi$ 使 $\\mathbf H=-\\nabla\\psi$。",
+    "options": [],
+    "answer": "外区 $\\nabla\\times\\mathbf H=\\mathbf 0$，环量为 $I$；区域因被挖去 $z$ 轴而不是单连通的，绕数非零，标量势必多值。",
+    "hint": "用柱坐标旋度公式 $(\\nabla\\times\\mathbf H)_z=\\frac1\\rho\\frac{\\partial(\\rho H_\\varphi)}{\\partial\\rho}$；单值函数的闭路环量必为零。",
+    "explanation": "在 $\\rho>0$ 处，$\\rho H_\\varphi=I/(2\\pi)$ 与 $\\rho$ 无关，故 $(\\nabla\\times\\mathbf H)_z=\\frac1\\rho\\partial(I/2\\pi)/\\partial\\rho=0$，其余分量为零。沿半径 $\\rho$ 的圆周积分得 $\\oint\\mathbf H\\cdot d\\mathbf l=H_\\varphi\\,2\\pi\\rho=I$。若存在单值、连续可微的 $\\psi$ 且 $\\mathbf H=-\\nabla\\psi$，则闭路环量应为零，与 $I\\ne0$ 矛盾。几何上，去掉 $z$ 轴后的空间有洞；取 $\\psi=-I\\varphi/(2\\pi)$，绕行一周 $\\varphi$ 增加 $2\\pi$，$\\psi$ 减少 $I$，因而多值。无旋场（旋度为零）只有在单连通区域内才可由单值标量势描述；这里斯托克斯定理中的圆盘穿过了电流，不能对整个圆盘使用“无电流”区域内的结论。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/vector-field-theory#5",
+    "node": "ee/electromagnetic-fields/vector-field-theory",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $\\Omega$ 为有界区域，边界外法向为 $\\hat{\\mathbf n}$，$\\varphi$ 在 $\\Omega$ 内二阶连续可微且 $\\varphi|_{\\partial\\Omega}=0$。证明 $\\int_\\Omega|\\nabla\\varphi|^2\\,dV=-\\int_\\Omega\\varphi\\,\\nabla^2\\varphi\\,dV$，并说明它如何推出 $\\nabla^2u=0$ 在零 Dirichlet 边值下解的唯一性。",
+    "options": [],
+    "answer": "$\\int_\\Omega|\\nabla\\varphi|^2\\,dV=-\\int_\\Omega\\varphi\\nabla^2\\varphi\\,dV$；对两解之差 $w$ 取 $\\varphi=w$，得 $\\nabla w=\\mathbf 0$，再由边界为零得 $w\\equiv0$。",
+    "hint": "对 $\\nabla\\cdot(\\varphi\\nabla\\varphi)$ 用高斯散度定理；注意边界项含 $\\varphi$，故可利用零边界条件化为零。",
+    "explanation": "由乘积求导，$\\nabla\\cdot(\\varphi\\nabla\\varphi)=|\\nabla\\varphi|^2+\\varphi\\nabla^2\\varphi$。对 $\\Omega$ 积分并用散度定理得 $\\oint_{\\partial\\Omega}\\varphi\\,\\partial_n\\varphi\\,dS=\\int_\\Omega|\\nabla\\varphi|^2d V+\\int_\\Omega\\varphi\\nabla^2\\varphi\\,dV$。因 $\\varphi=0$ 于边界，左边为零，移项即得所证等式。现设 $u_1,u_2$ 都满足 $\\nabla^2u=0$ 且 $u_1=u_2=g$ 于边界，令 $w=u_1-u_2$，则 $\\nabla^2w=0$、$w|_{\\partial\\Omega}=0$。取 $\\varphi=w$ 得 $\\int_\\Omega|\\nabla w|^2dV=-\\int_\\Omega w\\nabla^2w\\,dV=0$，所以 $\\nabla w=\\mathbf 0$，即 $w$ 在连通区域上为常数；又边界为零，故 $w\\equiv0$。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/electrostatic-fields#1",
+    "node": "ee/electromagnetic-fields/electrostatic-fields",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "实心、无空腔的均匀各向同性导体在静电平衡时，下列说法正确的是？",
+    "options": [
+      "A. 导体内部电场为零，净电荷只能分布在导体外表面。",
+      "B. 导体内部电场为零，所以导体外表面也不可能有电荷。",
+      "C. 导体表面电场可以沿切向不为零，因为导体不是绝缘体。",
+      "D. 导体内部电势随到表面的距离线性变化。"
+    ],
+    "answer": "A",
+    "hint": "静电平衡要求导体内自由电荷不再定向移动；导体是等势体。",
+    "explanation": "静电平衡时导体内 $\\mathbf E=0$；对内部任意高斯面用高斯定理可知 ρ=0，净电荷分布在表面，故 A 正确。B 错：外部电场的法向分量正是由表面电荷终止的，且 $E_n=\\sigma/\\varepsilon$。C 错：导体表面是等势面，切向场为零。D 错：内部 $\\mathbf E=-\\nabla\\varphi=0$，电势处处相等，而不是随深度线性变化。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/electrostatic-fields#2",
+    "node": "ee/electromagnetic-fields/electrostatic-fields",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "同轴电缆内导体半径 $a=1.0$ mm，外导体内半径 $b=4.0$ mm，两导体间均匀填充相对介电常数 $\\varepsilon_r=2.25$ 的介质，忽略端部。求单位长度电容；若两导体间电压为 $20$ V，再求单位长度储能。",
+    "options": [],
+    "answer": "$C'=\\dfrac{2\\pi\\varepsilon}{\\ln(b/a)}\\approx90.3$ pF/m；$W'=\\frac12 C'V^2\\approx18.1$ nJ/m。",
+    "hint": "设单位长度电荷为 λ，先求介质中的 $E_\\rho$，再沿径向积分得电压。",
+    "explanation": "由高斯定理，介质中 $E_\\rho=\\dfrac{\\lambda}{2\\pi\\varepsilon\\rho}$，其中 $\\varepsilon=\\varepsilon_r\\varepsilon_0$。两导体间电压 $V=\\int_a^b E_\\rho\\,d\\rho=\\dfrac{\\lambda}{2\\pi\\varepsilon}\\ln\\dfrac ba$，所以 $C'=\\dfrac{\\lambda}{V}=\\dfrac{2\\pi\\varepsilon}{\\ln(b/a)}$。代入 $\\varepsilon_r=2.25$、$\\varepsilon_0=8.854\\times10^{-12}$ F/m、$b/a=4$，得 $C'\\approx9.03\\times10^{-11}$ F/m $=90.3$ pF/m。单位长度储能 $W'=\\frac12C'V^2=\\frac12(9.03\\times10^{-11})(20)^2\\approx1.81\\times10^{-8}$ J/m $=18.1$ nJ/m。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/electrostatic-fields#3",
+    "node": "ee/electromagnetic-fields/electrostatic-fields",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "无限大接地理想导体平面位于 $z=0$，点电荷 $q$ 位于 $(0,0,d)$（$d>0$），上方为真空。求导体表面的感应面电荷密度 $\\sigma(\\rho)$（$\\rho$ 为柱坐标半径）、总感应电荷，以及点电荷所受电场力。",
+    "options": [],
+    "answer": "$\\sigma(\\rho)=-\\dfrac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}$，总感应电荷为 $-q$，点电荷受力大小为 $\\dfrac{q^2}{16\\pi\\varepsilon_0d^2}$，方向指向导体。",
+    "hint": "在 $z=-d$ 放像电荷 $-q$，使 $z=0$ 平面电位为零；再由 $\\sigma=\\varepsilon_0E_z|_{z=0^+}$ 求面电荷密度。",
+    "explanation": "上半空间 $z>0$ 的电位等于 $+q$ 与像电荷 $-q$ 的共同电位：$\\varphi=\\dfrac{q}{4\\pi\\varepsilon_0}\\left(\\dfrac1{R_1}-\\dfrac1{R_2}\\right)$，其中 $R_{1,2}=\\sqrt{\\rho^2+(z\\mp d)^2}$。它在 $z=0$ 为零，且满足唯一性定理。导体面法向由导体指向真空为 $+\\hat{\\mathbf z}$，$\\sigma=\\varepsilon_0 E_z|_{0^+}=-\\varepsilon_0\\left.\\dfrac{\\partial\\varphi}{\\partial z}\\right|_{0^+}=-\\dfrac{qd}{2\\pi(\\rho^2+d^2)^{3/2}}$。积分 $\\int_0^\\infty\\sigma\\,2\\pi\\rho\\,d\\rho=-q$。点电荷受力等效于它和像电荷之间的库仑力：$F=-\\dfrac{q^2}{4\\pi\\varepsilon_0(2d)^2}\\hat{\\mathbf z}=-\\dfrac{q^2}{16\\pi\\varepsilon_0d^2}\\hat{\\mathbf z}$，为吸引力。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/electrostatic-fields#4",
+    "node": "ee/electromagnetic-fields/electrostatic-fields",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "平行板电容器极板面积 $A$、间距 $d$。方案一：把下半厚度 $d/2$ 填满 $\\varepsilon_r=4$ 的介质；方案二：把左半面积 $A/2$ 填满同种介质。极板间电压均为 $V_0$，忽略边缘效应。分别求电容，并判断两种情形下介质—空气交界面上是否存在自由面电荷。",
+    "options": [],
+    "answer": "串联（方案一）$C_1=\\dfrac{8\\varepsilon_0A}{5d}$；并联（方案二）$C_2=\\dfrac{5\\varepsilon_0A}{2d}$；两种理想模型的交界面上均无自由面电荷。",
+    "hint": "方案一中 $D$ 法向连续而 $E$ 分层，两个电容串联；方案二中 $E$ 相同而极板电荷按面积分配，两个电容并联。",
+    "explanation": "方案一：下半介质、上半空气，法向为 $z$。由 $D_n$ 连续且交界面无自由电荷，$D=\\sigma$。于是 $E_{\\rm air}=\\sigma/\\varepsilon_0$，$E_{\\rm d}=\\sigma/(4\\varepsilon_0)$，电压 $V_0=\\sigma d/(2\\varepsilon_0)+\\sigma d/(8\\varepsilon_0)=\\frac{5\\sigma d}{8\\varepsilon_0}$，得 $\\sigma=\\frac85\\varepsilon_0V_0/d$，$C_1=\\sigma A/V_0=\\frac85\\varepsilon_0A/d$。等价于 $C_{\\rm air}=\\frac{2\\varepsilon_0A}{d}$ 与 $C_{\\rm d}=\\frac{8\\varepsilon_0A}{d}$ 串联。方案二：左右两部分电压相同、$E=V_0/d$，总电荷 $Q=(\\varepsilon_0A/2+4\\varepsilon_0A/2)V_0/d$，故 $C_2=\\frac52\\varepsilon_0A/d$。方案一中水平界面处 $D_z$ 连续，由 $\\hat{\\mathbf n}\\cdot(\\mathbf D_2-\\mathbf D_1)=\\sigma_s$ 得 $\\sigma_s=0$；方案二中竖直界面法向为横向，两侧 $D_n=0$，也无自由面电荷。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/electrostatic-fields#5",
+    "node": "ee/electromagnetic-fields/electrostatic-fields",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "矩形区域 $0<x<a$、$0<y<b$ 内无电荷，电位满足 $\\nabla^2\\varphi=0$。边界 $x=0$、$x=a$、$y=0$ 接地，上边界 $y=b$ 保持电位 $V_0$。用分离变量法求 $\\varphi(x,y)$，并说明角点处结果的适用性。",
+    "options": [],
+    "answer": "$\\varphi(x,y)=\\dfrac{4V_0}{\\pi}\\sum_{n=1,3,5,\\ldots}^{\\infty}\\dfrac{\\sin(n\\pi x/a)\\sinh(n\\pi y/a)}{n\\sinh(n\\pi b/a)}$；区域内部和边界光滑段成立。角点处边界值有跳变，级数在角点取 0；单点取值不影响内部解，实际结构还有边缘场。",
+    "hint": "令 $\\varphi=X(x)Y(y)$，用 $x=0,a$ 的齐次边界选正弦，用 $y=0$ 的齐次边界选 $\\sinh$，再用 $y=b$ 的常数边界做傅里叶正弦展开。",
+    "explanation": "令 $\\varphi=X(x)Y(y)$ 并代入拉普拉斯方程，得 $X''/X=-Y''/Y=-k^2$。由 $X(0)=X(a)=0$ 得 $k=n\\pi/a$，$X_n=\\sin(n\\pi x/a)$；由 $Y(0)=0$ 取 $Y_n=\\sinh(n\\pi y/a)$。故 $\\varphi=\\sum_{n=1}^{\\infty}A_n\\sin(n\\pi x/a)\\sinh(n\\pi y/a)$。在 $y=b$ 处要与 $V_0$ 相等，即 $\\sum A_n\\sinh(n\\pi b/a)\\sin(n\\pi x/a)=V_0$。由正弦级数的系数公式，$A_n\\sinh(n\\pi b/a)=\\frac2a\\int_0^aV_0\\sin(n\\pi x/a)\\,dx=\\frac{2V_0}{n\\pi}(1-\\cos n\\pi)$，对奇数 $n$ 为 $4V_0/(n\\pi)$，对偶数 $n$ 为零，于是得到所列级数。它在矩形内部和边界的光滑段成立。角点 $(0,b)$、$(a,b)$ 处，上边界值为 $V_0$、左右侧边界值为 0，边界数据不相容；单点取值不影响区域内部的位函数。对所列正弦级数，因 $\\sin(0)=\\sin(n\\pi)=0$，角点处逐项为 0，级数取 0，不能期望它等于 $V_0$；实际电极的间隙与边缘效应会使角点附近场变平滑。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/steady-magnetic-fields#1",
+    "node": "ee/electromagnetic-fields/steady-magnetic-fields",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于恒定磁场与磁矢势，下列说法正确的是？",
+    "options": [
+      "A. 恒定磁场是无源有旋场，磁感线总是从 N 极出发、终止于 S 极。",
+      "B. 磁矢势可由 $\\mathbf B=\\nabla\\times\\mathbf A$ 引入；在均匀线性介质、恒定且取库仑规范 $\\nabla\\cdot\\mathbf A=0$ 时，有 $\\nabla^2\\mathbf A=-\\mu\\mathbf J$。",
+      "C. 安培环路定理 $\\oint\\mathbf H\\cdot d\\mathbf l=I$ 对任意闭合回路都能直接解出 $\\mathbf H$。",
+      "D. 在没有自由面电流的界面上，$\\mathbf B$ 的切向分量和 $\\mathbf H$ 的法向分量连续。"
+    ],
+    "answer": "B",
+    "hint": "恒定磁场没有磁单极，磁矢势的泊松方程要连同规范条件一起使用；安培环路定理一般只给出旋度。",
+    "explanation": "A 错：$\\nabla\\cdot\\mathbf B=0$，磁感线闭合，在磁体内部由 S 极指向 N 极，不终止于磁荷。B 正确：由 $\\nabla\\cdot\\mathbf B=0$ 引入 $\\mathbf B=\\nabla\\times\\mathbf A$，库仑规范下矢量势满足泊松方程，这与静磁矢势的常见结论一致。C 错：安培环路定理只说明 $\\oint\\mathbf H\\cdot d\\mathbf l$ 等于回路包围的自由电流，只有柱对称、无限长等高度对称情形才能借此直接求场，一般还需由 $\\nabla\\times\\mathbf H=\\mathbf J$ 结合本构求解。D 错：无自由面电流时应为 $B_n$ 连续、$H_t$ 连续，而不是 $B_t$ 与 $H_n$ 连续。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/steady-magnetic-fields#2",
+    "node": "ee/electromagnetic-fields/steady-magnetic-fields",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一半径 $a=1.0$ mm 的长直实心圆导线，电流 $I=10$ A 沿轴均匀分布。求距轴 $\\rho=a/2$ 和 $\\rho=2a$ 处的磁感应强度大小，并说明方向。",
+    "options": [],
+    "answer": "两处均为 $B\\approx1.0\\times10^{-3}$ T；方向为 $\\hat{\\boldsymbol\\varphi}$，即绕电流方向成右手螺旋。",
+    "hint": "导线内取半径 $\\rho<a$ 的安培环路，包围电流为 $I\\rho^2/a^2$；导线外包围全部电流。",
+    "explanation": "在均匀载流的长直导线内部，由安培环路定理 $B(2\\pi\\rho)=\\mu_0I(\\rho^2/a^2)$，故 $B=\\dfrac{\\mu_0I\\rho}{2\\pi a^2}$。在 $\\rho=a/2$ 处 $B=\\dfrac{\\mu_0I}{4\\pi a}=10^{-3}$ T。导线外 $B=\\dfrac{\\mu_0I}{2\\pi\\rho}$，在 $\\rho=2a$ 处同样得 $\\dfrac{\\mu_0I}{4\\pi a}=10^{-3}$ T。故两处大小相等。方向由右手螺旋定则给出：电流沿 $+z$ 时磁场沿 $\\hat{\\boldsymbol\\varphi}$，即从 $+z$ 端俯视是逆时针。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/steady-magnetic-fields#3",
+    "node": "ee/electromagnetic-fields/steady-magnetic-fields",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "两种线性各向同性磁介质的分界面上无自由面电流，$\\mu_1=2\\mu_0$，$\\mu_2=4\\mu_0$。在介质 1 中 $\\mathbf B_1$ 与界面法线成 $\\theta_1=60^\\circ$。求介质 2 中 $\\mathbf B_2$ 与法线的夹角 $\\theta_2$，并判断 $\\mathbf H_2$ 与 $\\mathbf H_1$ 哪个更大。",
+    "options": [],
+    "answer": "$\\theta_2\\approx73.9^\\circ$；$H_2/H_1=\\sqrt{13}/4\\approx0.901$，所以 $H_2<H_1$。",
+    "hint": "无边电流时 $B_n$ 连续、$H_t$ 连续；若 $\\theta$ 均从法线量起，则 $\\tan\\theta_1/\\tan\\theta_2=\\mu_1/\\mu_2$。",
+    "explanation": "由 $B_n$ 连续：$B_1\\cos\\theta_1=B_2\\cos\\theta_2$；由 $H_t$ 连续：$\\dfrac{B_1\\sin\\theta_1}{\\mu_1}=\\dfrac{B_2\\sin\\theta_2}{\\mu_2}$。两式相除得 $\\dfrac{\\tan\\theta_1}{\\tan\\theta_2}=\\dfrac{\\mu_1}{\\mu_2}$，所以 $\\tan\\theta_2=\\dfrac{\\mu_2}{\\mu_1}\\tan\\theta_1=2\\sqrt3$，$\\theta_2\\approx73.9^\\circ$。又 $B_2\\cos\\theta_2=B_1\\cos60^\\circ=B_1/2$，而 $\\cos\\theta_2=1/\\sqrt{13}$，故 $B_2/B_1=\\sqrt{13}/2\\approx1.80$。于是 $H_2/H_1=(B_2/\\mu_2)/(B_1/\\mu_1)=(B_2/B_1)(\\mu_1/\\mu_2)=(\\sqrt{13}/2)(1/2)=\\sqrt{13}/4\\approx0.901<1$，即 $H_2$ 略小于 $H_1$。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/steady-magnetic-fields#4",
+    "node": "ee/electromagnetic-fields/steady-magnetic-fields",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "一铁芯磁路平均长度 $l_c=0.50$ m、截面积 $A=4.0$ cm$^2$、相对磁导率 $\\mu_r=2000$；气隙长度 $g=1.0$ mm，忽略边缘效应和饱和。线圈匝数 $N=500$，电流 $I=0.50$ A。求气隙磁感应强度 $B$、磁通 $\\Phi$ 和铁芯中的磁场强度 $H_c$。",
+    "options": [],
+    "answer": "$B\\approx0.251$ T，$\\Phi\\approx1.01\\times10^{-4}$ Wb，$H_c\\approx100$ A/m。",
+    "hint": "铁芯与气隙看成串联磁阻：$\\mathcal R_{\\rm eq}=\\dfrac{l_c}{\\mu_r\\mu_0A}+\\dfrac{g}{\\mu_0A}$，磁动势为 $NI$。",
+    "explanation": "串联磁阻 $\\mathcal R_{\\rm eq}=\\dfrac{l_c}{\\mu_0\\mu_rA}+\\dfrac{g}{\\mu_0A}$。代入 $l_c/(\\mu_rA)=0.50/(2000\\times4.0\\times10^{-4})=2.5\\times10^{-4}$ m$^{-1}$ 的量级部分与 $g/A=0.001/(4.0\\times10^{-4})=2.5$ m$^{-1}$，统一写成 $\\mathcal R_{\\rm eq}=\\dfrac{l_c/\\mu_r+g}{\\mu_0A}$。数值为 $\\mathcal R_{\\rm eq}\\approx2.49\\times10^6$ A/Wb，磁通 $\\Phi=NI/\\mathcal R_{\\rm eq}=250/2.49\\times10^6\\approx1.01\\times10^{-4}$ Wb。气隙与铁芯中 $B=\\Phi/A\\approx0.251$ T。铁芯磁场强度 $H_c=B/(\\mu_0\\mu_r)\\approx100$ A/m；气隙中 $H_g=B/\\mu_0\\approx2.0\\times10^5$ A/m，故 $H_cl_c+H_gg=250$ A。气隙仅 1 mm，却占总磁阻约 80%，是磁路计算不能忽略的部分。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/steady-magnetic-fields#5",
+    "node": "ee/electromagnetic-fields/steady-magnetic-fields",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "同轴电缆内导体是半径 $a$ 的实心圆导线，电流 $I$ 均匀分布；外导体是半径 $b$ 的理想薄圆筒，返回电流沿其内表面均匀分布，忽略端部。用磁场能量证明单位长度外电感 $L'_{\\rm ext}=\\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac ba$、内电感 $L'_{\\rm int}=\\dfrac{\\mu_0}{8\\pi}$，并写出总电感。",
+    "options": [],
+    "answer": "$L'_{\\rm ext}=\\dfrac{\\mu_0}{2\\pi}\\ln(b/a)$，$L'_{\\rm int}=\\dfrac{\\mu_0}{8\\pi}$，$L'=\\dfrac{\\mu_0}{2\\pi}\\ln(b/a)+\\dfrac{\\mu_0}{8\\pi}$。",
+    "hint": "在 $a<\\rho<b$ 与 $0<\\rho<a$ 分别用安培环路定理求 $B$；磁场能量 $W_m'=\\int_0^b\\dfrac{B^2}{2\\mu_0}2\\pi\\rho\\,d\\rho$，再与 $\\frac12L'I^2$ 比较。",
+    "explanation": "外区 $a<\\rho<b$：$B=\\dfrac{\\mu_0I}{2\\pi\\rho}$，单位长磁能 $W'_{\\rm ext}=\\int_a^b\\dfrac{B^2}{2\\mu_0}2\\pi\\rho\\,d\\rho=\\dfrac{\\mu_0I^2}{4\\pi}\\ln\\dfrac ba$。由 $W'_{\\rm ext}=\\frac12L'_{\\rm ext}I^2$ 得 $L'_{\\rm ext}=\\dfrac{\\mu_0}{2\\pi}\\ln\\dfrac ba$。内区 $0<\\rho<a$：包围电流为 $I\\rho^2/a^2$，故 $B=\\dfrac{\\mu_0I\\rho}{2\\pi a^2}$，$W'_{\\rm int}=\\int_0^a\\dfrac{\\mu_0I^2\\rho^2}{8\\pi^2a^4}2\\pi\\rho\\,d\\rho=\\dfrac{\\mu_0I^2}{16\\pi}$，所以 $L'_{\\rm int}=\\dfrac{\\mu_0}{8\\pi}$。总电感为两段之和。外导体理想的薄壁模型使 $\\rho>b$ 时包围的总电流为零，外部无磁场、无外电感。这里的均匀电流假设适用于直流或低频；高频趋肤效应会把电流挤向导体表面，内电感随之减小。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/time-varying-fields#1",
+    "node": "ee/electromagnetic-fields/time-varying-fields",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于麦克斯韦方程组中的位移电流，下列说法正确的是？",
+    "options": [
+      "A. 位移电流是电荷的定向移动，因而在介质中会产生焦耳热。",
+      "B. 位移电流密度为 $\\partial\\mathbf D/\\partial t$；平行板电容器充电时，极板间的位移电流与引线中的传导电流相衔接，使全电流连续。",
+      "C. 位移电流只在导体中存在，真空中为零。",
+      "D. 位移电流产生的磁场总与传导电流产生的磁场反向。"
+    ],
+    "answer": "B",
+    "hint": "位移电流源于变化的电场，而不是自由电荷的定向漂移；安培—麦克斯韦定律把传导电流和位移电流放在一起。",
+    "explanation": "位移电流密度 $\\mathbf J_d=\\partial\\mathbf D/\\partial t$，是变化电场的效应，并非自由电荷的定向移动，也不产生焦耳热，故 A 错。真空中同样有 $\\mathbf J_d=\\varepsilon_0\\partial\\mathbf E/\\partial t$，故 C 错。充电时极板间电场增强，$\\partial\\mathbf D/\\partial t$ 的方向从正极板指向负极板，与导线中流到正极板的传导电流首尾相衔，故 B 正确。位移电流产生的磁场方向与电流方向成右手螺旋关系；“总与传导电流反向”没有依据，D 错。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/time-varying-fields#2",
+    "node": "ee/electromagnetic-fields/time-varying-fields",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一理想平行板电容器的电容 $C=10$ pF，极板电压 $v(t)=100\\sin(10^4t)$ V。忽略边缘效应和电阻，求引线中传导电流随时间变化的表达式，以及极板间位移电流；说明二者的关系。",
+    "options": [],
+    "answer": "$i(t)=10\\cos(10^4t)\\ \\mu$A；极板间位移电流大小与引线传导电流相同，方向从正极板指向负极板，使电流连续。",
+    "hint": "电荷 $q=Cv$，传导电流 $i=dq/dt$；位移电流 $i_d=\\varepsilon A\\,\\partial E/\\partial t$，对理想平行板电容器也等于 $C\\,dv/dt$。",
+    "explanation": "传导电流 $i=\\dfrac{dq}{dt}=C\\dfrac{dv}{dt}=10\\times10^{-12}\\times100\\times10^4\\cos(10^4t)$ A $=10^{-5}\\cos(10^4t)$ A $=10\\cos(10^4t)\\ \\mu$A。极板间的电场 $E=D/\\varepsilon_0$，位移电流 $i_d=\\varepsilon_0A\\partial E/\\partial t=\\partial D/\\partial t\\,A=C\\,dv/dt$，其大小与引线电流相等。按充电时电流流入正极板的约定，极板间位移电流方向由正极板指向负极板，恰好延续导线中的传导电流；理想介质中位移电流不伴随焦耳耗散。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/time-varying-fields#3",
+    "node": "ee/electromagnetic-fields/time-varying-fields",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "面积 $A=0.010$ m$^2$、电阻 $R=2.0\\ \\Omega$ 的单匝平面闭合回路置于均匀磁场中，回路平面垂直于磁场。取磁场沿 $+z$ 方向，$B(t)=0.20-0.50t$ T（$0\\le t<0.40$ s）。求感应电动势和感应电流的大小，并判断感应电流磁场的方向（从 $+z$ 端俯视回路）。",
+    "options": [],
+    "answer": "$|\\mathcal E|=5.0$ mV，$I=2.5$ mA；感应电流的磁场沿 $+z$，从 $+z$ 端俯视为逆时针。",
+    "hint": "先算 $\\Phi_B(t)=AB(t)$，再由 $\\mathcal E=-d\\Phi_B/dt$ 求电动势；用楞次定律判断感应磁场方向。",
+    "explanation": "回路法向取 $+z$，$\\Phi_B=AB(t)=0.010(0.20-0.50t)$ Wb，$d\\Phi_B/dt=-5.0\\times10^{-3}$ V。由法拉第定律 $\\mathcal E=-d\\Phi_B/dt=+5.0\\times10^{-3}$ V，大小为 5.0 mV。回路电阻 2.0 $\\Omega$，$I=\\mathcal E/R=2.5$ mA。磁场沿 $+z$ 且在减小，由楞次定律，感应电流要产生 $+z$ 方向的磁场来阻碍减小；这对应于从 $+z$ 端俯视的逆时针方向（右手螺旋以 $+z$ 为拇指）。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/time-varying-fields#4",
+    "node": "ee/electromagnetic-fields/time-varying-fields",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "设良导体满足 $\\sigma\\gg\\omega\\varepsilon$，取 $e^{j\\omega t}$ 时谐约定。从 Maxwell 方程出发，写出复传播常数 $\\gamma=\\alpha+j\\beta$ 的近似形式，推导趋肤深度 $\\delta$，并用铜 $\\sigma=5.8\\times10^7$ S/m 估算 $f=50$ Hz 时的 $\\delta$。",
+    "options": [],
+    "answer": "$\\gamma\\approx(1+j)\\sqrt{\\dfrac{\\omega\\mu\\sigma}{2}}$，$\\delta=\\dfrac1\\alpha=\\sqrt{\\dfrac{2}{\\omega\\mu\\sigma}}$；铜在 50 Hz 时 $\\delta\\approx9.3$ mm。",
+    "hint": "从 $\\gamma=\\sqrt{j\\omega\\mu(\\sigma+j\\omega\\varepsilon)}$ 出发，良导体中略去 $j\\omega\\varepsilon$，再用 $\\sqrt j=(1+j)/\\sqrt2$。",
+    "explanation": "对时谐场， $\\gamma^2=j\\omega\\mu(\\sigma+j\\omega\\varepsilon)$。良导体中 $\\sigma\\gg\\omega\\varepsilon$，故 $\\gamma^2\\approx j\\omega\\mu\\sigma$，$\\gamma\\approx(1+j)\\sqrt{\\omega\\mu\\sigma/2}$，即 $\\alpha=\\beta=\\sqrt{\\omega\\mu\\sigma/2}$。趋肤深度 $\\delta=1/\\alpha=\\sqrt{2/(\\omega\\mu\\sigma)}$，场按 $e^{-z/\\delta}$ 衰减，功率按 $e^{-2z/\\delta}$ 衰减。对铜取 $\\mu\\approx\\mu_0=4\\pi\\times10^{-7}$ H/m、$\\omega=2\\pi\\times50$ rad/s，代入得 $\\delta\\approx\\sqrt{2/(2\\pi\\times50\\times4\\pi\\times10^{-7}\\times5.8\\times10^7)}$ m $\\approx9.3$ mm。频率升高时 $\\delta\\propto f^{-1/2}$ 减小，电流被挤向导体表面，交流电阻增大。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/time-varying-fields#5",
+    "node": "ee/electromagnetic-fields/time-varying-fields",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "一长为 $l$、半径为 $a$、电导率为 $\\sigma$ 的圆柱形电阻器载有沿轴向的稳恒电流 $I$，电流均匀分布，忽略端部效应。用坡印廷矢量证明：从圆柱侧面流入的电磁功率等于焦耳热功率 $I^2R$，并指出能量流动方向。",
+    "options": [],
+    "answer": "侧面上 $\\mathbf S=\\mathbf E\\times\\mathbf H$ 沿径向指向导体内，$S_\\rho=-\\dfrac{I^2}{2\\pi^2\\sigma a^3}$；侧面积分（流入）得 $P=\\dfrac{I^2l}{\\sigma\\pi a^2}=I^2R$。",
+    "hint": "导体表面内侧的 $E_z=J/\\sigma$，表面外侧的 $H_\\varphi=I/(2\\pi a)$；用右手定则判断 $\\mathbf E\\times\\mathbf H$，再乘以侧面积 $2\\pi al$。",
+    "explanation": "取电流沿 $+z$。均匀电流给出 $J_z=I/(\\pi a^2)$，欧姆定律微分形式 $\\mathbf E=J/\\sigma$，即 $E_z=I/(\\sigma\\pi a^2)$。在半径 $a$ 的圆周上应用安培环路定理，$H_\\varphi=I/(2\\pi a)$。于是侧面上的坡印廷矢量 $\\mathbf S=\\mathbf E\\times\\mathbf H=E_zH_\\varphi(\\hat{\\mathbf z}\\times\\hat{\\boldsymbol\\varphi})=-E_zH_\\varphi\\hat{\\boldsymbol\\rho}$，指向导体内部。其大小为 $\\dfrac{I^2}{2\\pi^2\\sigma a^3}$，乘以侧面积 $2\\pi al$ 得流入功率 $P=\\dfrac{I^2l}{\\sigma\\pi a^2}=I^2R$，恰好等于焦耳热功率。它说明能量由导体周围的电磁场经侧面进入导体，再转化为热；坡印廷定理把电路的焦耳损耗表述为局部场能流与能量耗散的平衡。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/plane-waves#1",
+    "node": "ee/electromagnetic-fields/plane-waves",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "在无源、均匀、各向同性、无损的真空远区平面电磁波中，下列说法正确的是？",
+    "options": [
+      "A. $\\mathbf E$ 与 $\\mathbf H$ 同相、$\\mathbf E$ 与 $\\mathbf H$ 垂直、传播方向与二者均垂直，$E/H\\approx377\\ \\Omega$，且 $\\mathbf E\\times\\mathbf H$ 指向传播方向。",
+      "B. $\\mathbf E$ 与 $\\mathbf H$ 同相、$\\mathbf E\\perp\\mathbf H$，但 $E/H\\approx1/377\\ \\Omega$，且 $\\mathbf H\\times\\mathbf E$ 指向传播方向。",
+      "C. $\\mathbf E$、$\\mathbf H$ 与传播方向三者可以共面，只要 $\\mathbf E\\times\\mathbf H$ 指向传播方向。",
+      "D. $\\mathbf E$ 与 $\\mathbf H$ 反相、$E/H\\approx377\\ \\Omega$，且 $\\mathbf E\\times\\mathbf H$ 指向传播方向。"
+    ],
+    "answer": "A",
+    "hint": "真空波阻抗 $\\eta_0=\\sqrt{\\mu_0/\\varepsilon_0}\\approx377\\ \\Omega$；无耗时 $\\eta$ 为实数，场分量同相。",
+    "explanation": "真空均匀平面波的场为 $\\mathbf E\\perp\\mathbf H\\perp\\hat{\\mathbf k}$，$\\mathbf E$ 与 $\\mathbf H$ 同相，$E/H=\\eta_0\\approx376.7\\ \\Omega\\approx377\\ \\Omega$，且 $\\mathbf E\\times\\mathbf H$ 沿传播方向。故 A 对。B 把波阻抗写成了倒数，并把 $\\mathbf H\\times\\mathbf E$ 的方向说成传播方向；C 若三者共面就不可能同时满足 E、H 均垂直于传播方向，也不符合 TEM 波；D 错在“反相”，无损介质中 $\\eta$ 为实数，E、H 同相。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/plane-waves#2",
+    "node": "ee/electromagnetic-fields/plane-waves",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "频率 $f=100$ MHz 的均匀平面波在无耗、均匀、各向同性介质中沿 $+z$ 方向传播，$\\varepsilon_r=4$、$\\mu_r=1$，电场峰值振幅 $E_0=10$ V/m，方向为 $+\\hat{\\mathbf x}$。取 $c=3.00\\times10^8$ m/s，求波阻抗 $\\eta$、相位常数 $\\beta$、波长 $\\lambda$、磁场峰值振幅 $H_0$ 和平均能流密度大小 $S_{\\rm av}$。",
+    "options": [],
+    "answer": "$\\eta\\approx188\\ \\Omega$，$\\beta\\approx4.19$ rad/m，$\\lambda\\approx1.50$ m，$H_0\\approx53.1$ mA/m，$S_{\\rm av}\\approx0.265$ W/m$^2$。",
+    "hint": "非磁介质 $\\eta=\\eta_0/\\sqrt{\\varepsilon_r}$、$v=c/\\sqrt{\\varepsilon_r}$；给定峰值时 $S_{\\rm av}=E_0^2/(2\\eta)$。",
+    "explanation": "$n=\\sqrt{4}=2$，$v=c/n=1.50\\times10^8$ m/s，$\\eta=\\eta_0/n\\approx376.7/2=188.4\\ \\Omega$。$\\lambda=v/f=1.50$ m，$\\beta=2\\pi/\\lambda\\approx4.19$ rad/m。无耗介质中 $\\eta$ 为正实数，$H_0=E_0/\\eta\\approx10/188.4=0.0531$ A/m。平均能流密度 $S_{\\rm av}=E_0^2/(2\\eta)\\approx100/376.8=0.265$ W/m$^2$。方向：$\\mathbf E\\times\\mathbf H$ 沿 $+z$，故 $\\mathbf H$ 沿 $+\\hat{\\mathbf y}$。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/plane-waves#3",
+    "node": "ee/electromagnetic-fields/plane-waves",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "一均匀平面波在真空中沿 $+z$ 方向传播，在 $z=0$ 处电场为 $\\mathbf E(t)=E_0\\cos(\\omega t)\\hat{\\mathbf x}-E_0\\sin(\\omega t)\\hat{\\mathbf y}$（$E_0>0$）。判断极化类型，并说明随时间增加电场矢量从哪个方向转向哪个方向；若在 $+z$ 端迎着来波观察，旋转是顺时针还是逆时针？",
+    "options": [],
+    "answer": "圆极化；在 $z=0$ 处从 $+x$ 方向转向 $-y$ 方向；在 $+z$ 端迎着来波观察为顺时针。",
+    "hint": "在固定 $z=0$ 看 $(E_x,E_y)$ 随时间的变化；圆极化的旋转方向必须连同观察方向与坐标轴方向说明。",
+    "explanation": "在 $z=0$ 处 $E_x=E_0\\cos\\omega t$，$E_y=-E_0\\sin\\omega t$，始终有 $E_x^2+E_y^2=E_0^2$，且两分量振幅相等、相位差为 $\\pi/2$，故为圆极化。$t=0$ 时电场沿 $+\\hat{\\mathbf x}$；对时间求导，$E_y$ 的初始变化率为负，因此电场矢量从 $+x$ 转向 $-y$。从 $+z$ 端迎着来波观察（面向 $-z$ 方向），取 $x$ 向右、$y$ 向上，则 $+x\\to-y$ 是顺时针，旋转角频率为 $\\omega$。手性名称（左旋/右旋）在不同约定中含义可能相反，因此必须同时说明观察方向和约定。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/plane-waves#4",
+    "node": "ee/electromagnetic-fields/plane-waves",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "空气中的均匀平面波沿 $+z$ 方向垂直入射到 $z=0$ 处的无耗非磁性介质半空间，介质 $\\varepsilon_r=4$、$\\mu_r=1$。入射电场峰值振幅 $E_{i0}=12$ V/m。取 $\\eta_0=376.7\\ \\Omega$，求反射系数 $\\Gamma$、透射系数 $\\tau$、功率反射率 $R$、功率透射率 $T$、第一区域的电压驻波比，以及透射波平均能流密度。",
+    "options": [],
+    "answer": "$\\Gamma=-1/3$，$\\tau=2/3$，$R=1/9$，$T=8/9$，VSWR$=2$，$S_{\\rm av,t}\\approx0.170$ W/m$^2$。",
+    "hint": "正入射时 $\\Gamma=(\\eta_2-\\eta_1)/(\\eta_2+\\eta_1)$，$\\tau=1+\\Gamma=2\\eta_2/(\\eta_1+\\eta_2)$；无损时 $T=1-R$。",
+    "explanation": "$\\eta_1=\\eta_0=376.7\\ \\Omega$，$\\eta_2=\\eta_0/\\sqrt{\\varepsilon_r}=\\eta_0/2=188.35\\ \\Omega$。所以 $\\Gamma=(\\eta_2-\\eta_1)/(\\eta_2+\\eta_1)=(188.35-376.7)/(565.05)=-1/3$，$\\tau=1+\\Gamma=2/3$（也等于 $2\\eta_2/(\\eta_1+\\eta_2)$）。$R=|\\Gamma|^2=1/9$，无损界面 $T=1-R=8/9$。电压驻波比 ${\\rm VSWR}=(1+|\\Gamma|)/(1-|\\Gamma|)=2$。透射电场峰值 $E_{t0}=\\tau E_{i0}=8$ V/m，故 $S_{\\rm av,t}=E_{t0}^2/(2\\eta_2)=64/376.7\\approx0.170$ W/m$^2$；它等于入射能流 $144/(2\\times376.7)$ 的 $8/9$。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/plane-waves#5",
+    "node": "ee/electromagnetic-fields/plane-waves",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "光从折射率 $n_1=1.5$ 的玻璃射向空气（$n_2=1$，两介质均非磁性）。从边界切向场连续及 Snell 定律出发，推出 TM（p）波的布儒斯特角满足 $\\theta_B=\\arctan(n_2/n_1)$，求玻璃到空气的 $\\theta_B$ 与全反射临界角 $\\theta_c$，并解释该角度下反射光为何只有 TE 分量。",
+    "options": [],
+    "answer": "$\\theta_B=\\arctan(n_2/n_1)$；玻璃到空气 $\\theta_B=\\arctan(2/3)\\approx33.7^\\circ$，$\\theta_c=\\arcsin(2/3)\\approx41.8^\\circ$；此时 TM 反射系数为零，故反射光只剩 TE 分量。",
+    "hint": "非磁介质 $\\eta=\\eta_0/n$。TM 反射系数的分子为零时 TM 无反射；与 Snell 定律联立可化成 $\\theta_i+\\theta_t=90^\\circ$。",
+    "explanation": "设入射角、透射角分别为 $\\theta_i,\\theta_t$。由切向 $\\mathbf E$、$\\mathbf H$ 连续解得 TM 波（以切向电场为参考）的反射系数 $\\Gamma_{\\rm TM}=\\dfrac{\\eta_2\\cos\\theta_t-\\eta_1\\cos\\theta_i}{\\eta_2\\cos\\theta_t+\\eta_1\\cos\\theta_i}$。零反射要求分子为零：$\\eta_1\\cos\\theta_i=\\eta_2\\cos\\theta_t$。非磁性介质 $\\eta=\\eta_0/n$，故 $\\dfrac{\\cos\\theta_t}{\\cos\\theta_i}=\\dfrac{\\eta_1}{\\eta_2}=\\dfrac{n_2}{n_1}$。Snell 定律为 $\\dfrac{\\sin\\theta_t}{\\sin\\theta_i}=\\dfrac{n_1}{n_2}$，两式相乘得 $\\sin2\\theta_t=\\sin2\\theta_i$。除 $\\theta_i=\\theta_t$（这要求 $n_1=n_2$）外，非平凡解为 $\\theta_i+\\theta_t=90^\\circ$。代回 Snell：$n_1\\sin\\theta_i=n_2\\cos\\theta_i$，即 $\\tan\\theta_i=n_2/n_1$。对玻璃到空气，$\\theta_B=\\arctan(1/1.5)=\\arctan(2/3)\\approx33.7^\\circ$，$\\theta_c=\\arcsin(n_2/n_1)=\\arcsin(2/3)\\approx41.8^\\circ$，且 $\\theta_B<\\theta_c$，折射波为传播波。TE 波（s 偏振）的反射系数分子为 $\\eta_2\\cos\\theta_i-\\eta_1\\cos\\theta_t$；令其为零并与 Snell 联立只会得到 $n_1=n_2$，故 $n_1\\ne n_2$ 时 TE 波没有布儒斯特角。因此在 $\\theta_B$ 入射时 TM（p）分量不反射，反射光只有 TE（s）分量。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/transmission-lines-guides#1",
+    "node": "ee/electromagnetic-fields/transmission-lines-guides",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于无耗传输线的特性阻抗 $Z_0$ 与输入阻抗 $Z_{\\rm in}$，下列说法正确的是？",
+    "options": [
+      "A. $Z_0$ 与线的长度成正比，线越长特性阻抗越大。",
+      "B. $Z_0=\\sqrt{L'/C'}$ 由截面几何与介质决定；$Z_{\\rm in}$ 则随终端负载和线长变化。",
+      "C. $Z_0=\\sqrt{L'C'}$，无耗时 $v_p=1/\\sqrt{L'/C'}$。",
+      "D. 终端匹配时 $Z_{\\rm in}=0$，因为反射消失。"
+    ],
+    "answer": "B",
+    "hint": "特性阻抗是同一方向行波的电压与电流之比，单位长度参数属于分布参数；输入阻抗是有限长线段端口看到的总电压/电流之比。",
+    "explanation": "无耗传输线 $Z_0=\\sqrt{L'/C'}$，只由单位长电感和电容（截面、介质）决定，与线长无关，故 A 错、B 对。C 错：$Z_0$ 应为 $\\sqrt{L'/C'}$ 而不是 $\\sqrt{L'C'}$，无耗时正确的相速是 $v_p=1/\\sqrt{L'C'}$，不是选项中的 $1/\\sqrt{L'/C'}$。D 错：终端匹配 $Z_L=Z_0$ 时线上无反射，但输入阻抗等于 $Z_0$，不是 0。输入阻抗依赖线长和负载，才使四分之一波长变换等成为可能。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/transmission-lines-guides#2",
+    "node": "ee/electromagnetic-fields/transmission-lines-guides",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "一无耗传输线 $Z_0=50\\ \\Omega$，相波长 $\\lambda=1.0$ m，终端接纯电阻负载 $Z_L=100\\ \\Omega$。求终端反射系数 $\\Gamma_L$、电压驻波比 VSWR，以及距负载 $l=0.25$ m 处的输入阻抗 $Z_{\\rm in}$。",
+    "options": [],
+    "answer": "$\\Gamma_L=1/3$，VSWR$=2$，$Z_{\\rm in}=25\\ \\Omega$。",
+    "hint": "先算 $\\Gamma_L=(Z_L-Z_0)/(Z_L+Z_0)$；$l=\\lambda/4$ 时四分之一波长变换给出 $Z_{\\rm in}=Z_0^2/Z_L$（纯电阻负载）。",
+    "explanation": "$\\Gamma_L=\\dfrac{Z_L-Z_0}{Z_L+Z_0}=\\dfrac{100-50}{100+50}=\\dfrac13$。VSWR$=\\dfrac{1+|\\Gamma_L|}{1-|\\Gamma_L|}=\\dfrac{1+1/3}{1-1/3}=2$。$\\beta=2\\pi/\\lambda$，$\\beta l=2\\pi(0.25/1.0)=\\pi/2$，$\\tan\\beta l\\to\\infty$；代入 $Z_{\\rm in}(l)=Z_0\\dfrac{Z_L+jZ_0\\tan\\beta l}{Z_0+jZ_L\\tan\\beta l}$，取极限得 $Z_{\\rm in}=Z_0^2/Z_L=2500/100=25\\ \\Omega$。也可直接识别 $l=\\lambda/4$ 为四分之一波长变换。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/transmission-lines-guides#3",
+    "node": "ee/electromagnetic-fields/transmission-lines-guides",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "一无耗 $50\\ \\Omega$ 传输线终端接负载 $Z_L=(50-j50)\\ \\Omega$。求终端反射系数 $\\Gamma_L$ 的模和相位、电压驻波比、回波损耗（dB）以及负载吸收功率占入射功率的百分比。",
+    "options": [],
+    "answer": "$|\\Gamma_L|=1/\\sqrt5\\approx0.447$，相位约 $-63.4^\\circ$；VSWR$\\approx2.62$；回波损耗约 $7.0$ dB；负载吸收约 $80\\%$。",
+    "hint": "先算 $\\Gamma_L=(Z_L-Z_0)/(Z_L+Z_0)$ 并化成 $a+jb$；功率反射率为 $|\\Gamma_L|^2$，回波损耗为 $-20\\log_{10}|\\Gamma_L|$。",
+    "explanation": "$\\Gamma_L=\\dfrac{(50-j50)-50}{(50-j50)+50}=\\dfrac{-j50}{100-j50}=\\dfrac{-j(100+j50)}{100^2+50^2}=\\dfrac{2500-j5000}{12500}=0.2-j0.4$。所以 $|\\Gamma_L|=\\sqrt{0.04+0.16}=1/\\sqrt5\\approx0.447$，相位 $\\arg\\Gamma_L=\\arctan(-0.4/0.2)\\approx-63.4^\\circ$。VSWR$=(1+0.447)/(1-0.447)\\approx2.62$。回波损耗 $=-20\\log_{10}(1/\\sqrt5)\\approx6.99$ dB。功率反射率 $|\\Gamma_L|^2=0.2$，无损传输线下负载吸收的比例为 $1-0.2=0.8$，即 80%。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/transmission-lines-guides#4",
+    "node": "ee/electromagnetic-fields/transmission-lines-guides",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "空气填充、理想导体壁的矩形波导，宽边 $a=3.0$ cm、窄边 $b=1.5$ cm，工作频率 $f=6.0$ GHz。取 $c=3.00\\times10^8$ m/s，求 TE10 模的截止频率 $f_c$、相位常数 $\\beta$、波导波长 $\\lambda_g$、相速 $v_p$、群速 $v_g$ 和 TE 波阻抗，并判断此时是否为单模传播。",
+    "options": [],
+    "answer": "$f_c=5.0$ GHz，$\\beta\\approx69.5$ rad/m，$\\lambda_g\\approx9.05$ cm，$v_p\\approx5.43\\times10^8$ m/s，$v_g\\approx1.66\\times10^8$ m/s，$Z_{\\rm TE}\\approx682\\ \\Omega$；6 GHz 时为 TE10 单模传播。",
+    "hint": "TE10 有 $k_c=\\pi/a$、$f_c=c/(2a)$；用 $\\beta=\\sqrt{(2\\pi f/c)^2-k_c^2}$、$\\lambda_g=2\\pi/\\beta$，TE 波阻抗为 $\\eta_0/\\sqrt{1-(f_c/f)^2}$。",
+    "explanation": "TE10 的截止频率 $f_c=\\dfrac{c}{2a}=\\dfrac{3.00\\times10^8}{2\\times0.03}=5.0$ GHz。$\\beta=\\sqrt{(2\\pi f/c)^2-(\\pi/a)^2}=\\sqrt{(2\\pi\\times6\\times10^9/3\\times10^8)^2-(\\pi/0.03)^2}\\approx69.5$ rad/m。$\\lambda_g=2\\pi/\\beta\\approx0.0905$ m $=9.05$ cm。$v_p=\\omega/\\beta\\approx5.43\\times10^8$ m/s，$v_g=c^2/v_p\\approx1.66\\times10^8$ m/s。$Z_{\\rm TE}=\\eta_0/\\sqrt{1-(f_c/f)^2}=\\eta_0/\\sqrt{1-(5/6)^2}\\approx376.7/0.5528\\approx682\\ \\Omega$。下一模式的截止频率：TE20 为 $c/a=10$ GHz，TE01 为 $c/(2b)=10$ GHz，均高于 6 GHz，故此时只有 TE10 传播（单模）；相速大于 $c$ 不违反相对论，因为群速与能量传播速度小于 $c$。"
+  },
+  {
+    "id": "ee/electromagnetic-fields/transmission-lines-guides#5",
+    "node": "ee/electromagnetic-fields/transmission-lines-guides",
+    "difficulty": 5,
+    "type": "calc",
+    "question": "自由空间中两副相同的半波偶极子天线，每副天线增益为 $2.15$ dBi，最大辐射方向相对、极化对齐，馈电点与 $50\\ \\Omega$ 负载阻抗匹配。发射功率 $P_t=1.0$ W，频率 $f=2.4$ GHz，两天线相距 $d=100$ m。假设视距、无多径、远场条件满足。取 $c=3.00\\times10^8$ m/s，用 Friis 公式求接收功率（W 和 dBm），并求其在 $50\\ \\Omega$ 负载上的有效值电压。",
+    "options": [],
+    "answer": "$P_r\\approx2.66\\times10^{-8}$ W $\\approx-45.8$ dBm；$V_{\\rm rms}\\approx1.15$ mV。",
+    "hint": "先把 dBi 换成线性增益 $G=10^{2.15/10}$，取 $\\lambda=c/f$；匹配负载的功率与电压关系为 $P=V_{\\rm rms}^2/R$。",
+    "explanation": "$\\lambda=c/f=0.125$ m；每副天线的线性增益 $G=10^{2.15/10}\\approx1.64$。Friis 公式给出 $P_r=P_tG_tG_r\\left(\\dfrac{\\lambda}{4\\pi d}\\right)^2=1.0\\times1.64^2\\times\\left(\\dfrac{0.125}{4\\pi\\times100}\\right)^2\\approx2.66\\times10^{-8}$ W。以 1 mW 为基准，$P_r=2.66\\times10^{-5}$ mW，故 $10\\log_{10}(2.66\\times10^{-5})\\approx-45.8$ dBm（自由空间路径损耗约 80.1 dB，用 30 dBm 发射功率加两天线各 2.15 dBi 再减去路径损耗，得到相同结果）。$V_{\\rm rms}=\\sqrt{P_rR}=\\sqrt{2.66\\times10^{-8}\\times50}\\approx1.15\\times10^{-3}$ V $=1.15$ mV。该结果是理想匹配、极化匹配、视距无遮挡下的可用接收功率。"
+  }
+]

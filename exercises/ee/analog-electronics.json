@@ -1,0 +1,387 @@
+[
+  {
+    "id": "ee/analog-electronics/semiconductor-devices#1",
+    "node": "ee/analog-electronics/semiconductor-devices",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于 PN 结在偏置下的耗尽层与势垒，下列说法正确的是：",
+    "options": [
+      "A. 正向偏置时耗尽层变宽，势垒升高",
+      "B. 正向偏置时耗尽层变窄，势垒降低，多数载流子的扩散增强",
+      "C. 反向偏置时耗尽层变窄，势垒降低",
+      "D. 无外加电压时耗尽层内没有电场，扩散与漂移都停止"
+    ],
+    "answer": "B",
+    "hint": "把外加电压产生的外电场与 PN 结内建电场的方向和强弱作比较。",
+    "explanation": "正向外加电压削弱内建电场，空间电荷区变窄、势垒降低，扩散电流超过漂移电流，PN 结正偏导通，故 B 正确、A 错误。反向外加电压增强内建电场，空间电荷区变宽、势垒升高，只有很小的少数载流子漂移电流，故 C 错误。无偏置时内建电场依然存在，只是扩散与漂移达到动态平衡、净电流为零，故 D 错误。"
+  },
+  {
+    "id": "ee/analog-electronics/semiconductor-devices#2",
+    "node": "ee/analog-electronics/semiconductor-devices",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "某 NPN 型硅管各引脚对地电位为 $V_B=0.7\\,\\mathrm{V}$、$V_E=0\\,\\mathrm{V}$、$V_C=0.3\\,\\mathrm{V}$。该管的工作状态是：",
+    "options": [
+      "A. 截止状态",
+      "B. 放大状态",
+      "C. 饱和状态",
+      "D. 倒置状态"
+    ],
+    "answer": "C",
+    "hint": "分别检查发射结和集电结的正、反偏情况。",
+    "explanation": "对 NPN 管，发射结正偏对应 $V_{BE}>V_{BE(on)}$，集电结正偏对应 $V_{BC}>0$（即 $V_C<V_B$）。这里 $V_{BE}=0.7\\,\\mathrm{V}$，发射结正偏；$V_{BC}=0.7-0.3=0.4\\,\\mathrm{V}>0$，集电结也正偏。两个结均正偏时处于饱和状态，故选 C。放大状态要求发射结正偏、集电结反偏（$V_C>V_B$），这里有 $V_C=0.3\\,\\mathrm{V}<0.7\\,\\mathrm{V}$，故 B 错。截止状态要求两个结都反偏，故 A 错；倒置状态是发射结反偏、集电结正偏，故 D 错。"
+  },
+  {
+    "id": "ee/analog-electronics/semiconductor-devices#3",
+    "node": "ee/analog-electronics/semiconductor-devices",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "在共射放大器的微变等效电路分析中，下列说法正确的是：",
+    "options": [
+      "A. 只要静态工作点设在放大区，任意大小的输入信号都能用线性小信号模型",
+      "B. 静态工作点在放大区、输入信号足够小，且工作频率使耦合/旁路电容近似短路、极间电容近似开路时，小信号模型才适用",
+      "C. 小信号模型只要求输入信号足够小，静态工作点可以在截止区",
+      "D. 小信号模型中的 $r_{be}$ 只由器件物理结构决定，与静态电流无关"
+    ],
+    "answer": "B",
+    "hint": "小信号模型是围绕静态工作点的局部线性化，还要选定合适的频率范围。",
+    "explanation": "小信号模型是把 $Q$ 点附近的非线性特性作一阶线性化，因此必须先把 $Q$ 点设在放大区（MOS 为饱和区），且输入幅度小到电压、电流的变化可视为微变，故 B 正确。A 错在“任意大小”：大信号会使工作点越出线性区，产生失真；C 错在若 $Q$ 点在截止区，器件不导通，没有可线性化的放大特性；D 错在 $r_{be}$ 随 $Q$ 点电流变化（例如 $r_{be}\\approx\\beta V_T/I_{CQ}$ 的工程近似），并非只由结构决定。"
+  },
+  {
+    "id": "ee/analog-electronics/semiconductor-devices#4",
+    "node": "ee/analog-electronics/semiconductor-devices",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "二极管电路：$5\\,\\mathrm{V}$ 电源经 $R_1=1\\,\\mathrm{k}\\Omega$ 接二极管 $D_1$ 的阳极，$3\\,\\mathrm{V}$ 电源经 $R_2=1\\,\\mathrm{k}\\Omega$ 接 $D_2$ 的阳极，两管阴极相连于节点 K，$R=1\\,\\mathrm{k}\\Omega$ 从 K 接地。用恒压降模型（导通时压降 $0.7\\,\\mathrm{V}$，截止时电流为零）求 K 点电压及 $D_1$、$D_2$ 的电流，并说明如何验证假设。",
+    "options": [],
+    "answer": "$V_K=2.2\\,\\mathrm{V}$，$I_{D1}=2.1\\,\\mathrm{mA}$，$I_{D2}=0.1\\,\\mathrm{mA}$，两管均导通",
+    "hint": "先假设两管都导通，由节点电流方程解出 $V_K$，再检查每管电流是否非负。",
+    "explanation": "先假设 $D_1$、$D_2$ 均导通，则两管阳极到 K 点各降 $0.7\\,\\mathrm{V}$。由 K 点电流关系：$\\frac{5-0.7-V_K}{1\\,\\mathrm{k}\\Omega}+\\frac{3-0.7-V_K}{1\\,\\mathrm{k}\\Omega}=\\frac{V_K}{1\\,\\mathrm{k}\\Omega}$，即 $(4.3-V_K)+(2.3-V_K)=V_K$，解得 $V_K=2.2\\,\\mathrm{V}$。于是 $I_{D1}=(5-0.7-2.2)/1\\,\\mathrm{k}\\Omega=2.1\\,\\mathrm{mA}$，$I_{D2}=(3-0.7-2.2)/1\\,\\mathrm{k}\\Omega=0.1\\,\\mathrm{mA}$。两电流均大于零，说明“两管导通”的假设自洽。若假设 $D_2$ 截止，仅由 $D_1$ 支路算得 $V_K=2.15\\,\\mathrm{V}$，此时 $D_2$ 承受的正向电压为 $3-2.15=0.85\\,\\mathrm{V}>0.7\\,\\mathrm{V}$，与截止假设矛盾，故两管都导通。"
+  },
+  {
+    "id": "ee/analog-electronics/semiconductor-devices#5",
+    "node": "ee/analog-electronics/semiconductor-devices",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "放大区中 BJT 的集电极电流可近似写为 $i_C=I_S e^{v_{BE}/V_T}$，饱和区的 MOS 管（忽略沟道长度调制）满足 $i_D=\\frac12 K_n(v_{GS}-V_{TH})^2$。①推导 BJT 在静态工作点 $Q$ 附近的小信号跨导 $g_m$；②推导 MOS 的饱和区跨导，并说明它为什么与 $\\sqrt{I_D}$ 成正比。",
+    "options": [],
+    "answer": "① $g_m=I_{CQ}/V_T$；② $g_m=K_n(V_{GSQ}-V_{TH})=\\sqrt{2K_nI_{DQ}}$",
+    "hint": "在静态工作点处对电压求偏导；对 MOS 先求导，再利用 $I_{DQ}$ 的表达式消去过驱动电压。",
+    "explanation": "① 在放大区、且 $v_{BE}$ 足够大使得指数项远大于 1 时，$g_m=\\left.\\frac{\\partial i_C}{\\partial v_{BE}}\\right|_Q=\\frac{I_S e^{V_{BEQ}/V_T}}{V_T}=\\frac{I_{CQ}}{V_T}$。② 对饱和区 MOS，$g_m=\\left.\\frac{\\partial i_D}{\\partial v_{GS}}\\right|_Q=K_n(V_{GSQ}-V_{TH})$。由 $I_{DQ}=\\frac12 K_n(V_{GSQ}-V_{TH})^2$ 得 $V_{GSQ}-V_{TH}=\\sqrt{2I_{DQ}/K_n}$，代回得 $g_m=\\sqrt{2K_nI_{DQ}}$，所以 $g_m\\propto\\sqrt{I_{DQ}}$。两式都要求器件工作在相应放大/饱和区，并且信号变化足够小；若进入截止或可变电阻区，上述导数不再代表工作点处的跨导。"
+  },
+  {
+    "id": "ee/analog-electronics/amplifier-basics#1",
+    "node": "ee/analog-electronics/amplifier-basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "固定偏置共射放大电路中，只增大基极电阻 $R_b$，静态工作点与输出波形最可能出现的变化是：",
+    "options": [
+      "A. $I_B$ 增大，$Q$ 点上移，易出现饱和失真",
+      "B. $I_B$ 减小，$I_C$ 减小，$V_{CE}$ 增大，$Q$ 点下移，易出现截止失真",
+      "C. $I_B$ 减小，$I_C$ 增大，$Q$ 点上移",
+      "D. $R_b$ 只影响交流增益，不影响 $Q$ 点"
+    ],
+    "answer": "B",
+    "hint": "固定偏置下 $I_B=(V_{CC}-V_{BE})/R_b$，再沿放大区关系推出 $I_C$ 与 $V_{CE}$。",
+    "explanation": "固定偏置时 $I_B=(V_{CC}-V_{BE})/R_b$，增大 $R_b$ 使 $I_B$ 减小；在放大区 $I_C\\approx\\beta I_B$ 随之减小，$V_{CE}=V_{CC}-I_CR_c$ 增大，$Q$ 点向截止方向移动，故 B 正确。A 方向相反；C 中 $I_C$ 应随 $I_B$ 减小而减小，自相矛盾；D 错误，$R_b$ 是直流通路中的偏置电阻，直接决定 $I_B$ 进而影响 $Q$ 点（在中频小信号模型中它也会影响输入电阻，但它首先是一个偏置元件）。"
+  },
+  {
+    "id": "ee/analog-electronics/amplifier-basics#2",
+    "node": "ee/analog-electronics/amplifier-basics",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "固定偏置共射放大电路：$V_{CC}=12\\,\\mathrm{V}$，$R_b=400\\,\\mathrm{k}\\Omega$，$R_c=3\\,\\mathrm{k}\\Omega$，$\\beta=100$，$V_{BE}=0.7\\,\\mathrm{V}$，$V_{CE(sat)}$ 取 $0.2\\,\\mathrm{V}$。求 $I_B$、$I_C$、$V_{CE}$，并判断晶体管是否饱和。",
+    "options": [],
+    "answer": "$I_B\\approx28.3\\,\\mu\\mathrm{A}$，$I_C\\approx2.83\\,\\mathrm{mA}$，$V_{CE}\\approx3.53\\,\\mathrm{V}$，工作在放大区（未饱和）",
+    "hint": "先按放大区假设求出 $I_B$ 和 $\\beta I_B$，再与集电极回路允许的最大电流比较。",
+    "explanation": "由基极直流通路 $I_B=(V_{CC}-V_{BE})/R_b=(12-0.7)/400\\,\\mathrm{k}\\Omega\\approx28.3\\,\\mu\\mathrm{A}$。假设放大区，$I_C=\\beta I_B\\approx2.83\\,\\mathrm{mA}$，则 $V_{CE}=V_{CC}-I_CR_c=12-2.83\\,\\mathrm{mA}\\times3\\,\\mathrm{k}\\Omega\\approx3.53\\,\\mathrm{V}$。集电极回路在 $V_{CE}=V_{CE(sat)}=0.2\\,\\mathrm{V}$ 时可提供的最大电流 $I_{C,\\max}=(12-0.2)/3\\,\\mathrm{k}\\Omega\\approx3.93\\,\\mathrm{mA}$，而 $\\beta I_B\\approx2.83\\,\\mathrm{mA}<3.93\\,\\mathrm{mA}$，且算出的 $V_{CE}\\approx3.53\\,\\mathrm{V}>0.2\\,\\mathrm{V}$，所以放大区假设成立，管子未饱和。"
+  },
+  {
+    "id": "ee/analog-electronics/amplifier-basics#3",
+    "node": "ee/analog-electronics/amplifier-basics",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于共集电极（射极跟随器）放大电路，下列说法正确的是：",
+    "options": [
+      "A. 电压增益约为 1 且同相，输入电阻高、输出电阻低，常作缓冲级",
+      "B. 电压增益约为 1 且反相，输入电阻低、输出电阻高",
+      "C. 电压增益很高且反相，电路不能用来带负载",
+      "D. 输出电阻由集电极电阻 $R_c$ 决定，因此比共射电路还大"
+    ],
+    "answer": "A",
+    "hint": "输出从发射极取出，发射极电阻上的电压跟随基极电压变化；想一想它放大的是电压还是电流/功率。",
+    "explanation": "共集电路基极输入、发射极输出，发射极电位跟随基极电位变化（相差一个 $V_{BE}$），所以电压增益略小于 1 且同相；晶体管的电流放大作用使输入电阻高（约为 $r_{be}+(1+\\beta)R_L'$ 与偏置电阻的并联）、输出电阻低（约为 $R_e\\parallel\\frac{r_{be}+R_b'}{1+\\beta}$）。它实现阻抗变换和电流/功率放大，常作输入缓冲、输出级或级间隔离，故 A 正确。B 在相位和电阻特性上都反了；C 错，射极跟随器不能提供高电压增益，但能带负载；D 错，其输出电阻低，且由发射极回路决定，不是 $R_c$。"
+  },
+  {
+    "id": "ee/analog-electronics/amplifier-basics#4",
+    "node": "ee/analog-electronics/amplifier-basics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "某放大器的开环中频电压增益大小为 $|A|=10^4$，它只有一个主极点，上限截止频率 $f_H=10\\,\\mathrm{kHz}$。引入反馈系数 $F=0.001$ 的负反馈后，求闭环中频电压增益大小、闭环上限截止频率及增益带宽积（近似）。",
+    "options": [],
+    "answer": "$|A_f|\\approx909$，$f_{Hf}\\approx110\\,\\mathrm{kHz}$，$GBW\\approx1.0\\times10^8\\,\\mathrm{Hz}$",
+    "hint": "对单极点放大器，负反馈使增益降为原来的 $1/(1+AF)$，上限频率提高到原来的 $1+AF$ 倍。",
+    "explanation": "环路增益 $AF=10^4\\times10^{-3}=10$，反馈深度 $1+AF=11$。闭环增益 $|A_f|=|A|/(1+AF)=10^4/11\\approx909$。对单极点响应，上限截止频率约提高为 $f_{Hf}=(1+AF)f_H=11\\times10\\,\\mathrm{kHz}=110\\,\\mathrm{kHz}$。增益带宽积 $GBW\\approx|A_f|f_{Hf}\\approx909\\times110\\,\\mathrm{kHz}\\approx1.0\\times10^8\\,\\mathrm{Hz}$，与开环的 $|A|f_H=10^4\\times10\\,\\mathrm{kHz}=1.0\\times10^8\\,\\mathrm{Hz}$ 相同。所以负反馈以降低增益为代价扩展带宽，不能同时提高两者。"
+  },
+  {
+    "id": "ee/analog-electronics/amplifier-basics#5",
+    "node": "ee/analog-electronics/amplifier-basics",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "共射放大器的电压增益为 $A_v=-A$（$A>0$），在输入端与输出端之间跨接电容 $C$。①证明它等效到输入端的密勒电容为 $C(1+A)$；②说明这为何会限制共射放大器的高频上限频率。",
+    "options": [],
+    "answer": "输入等效电容 $C_{M}=C(1+A)$；它随信号源内阻形成低通极点，使上限频率降低。",
+    "hint": "跨接电容两端的电压是 $v_i-v_o=(1+A)v_i$，由流入的电流求等效电容 $i/v$。",
+    "explanation": "①设输入端电压为 $v_i$，则输出 $v_o=-Av_i$，电容两端电压 $v_i-v_o=(1+A)v_i$。从输入端流入跨接电容的电流 $i=C\\frac{d(v_i-v_o)}{dt}=C(1+A)\\frac{dv_i}{dt}$，所以从输入端看进去等效电容 $C_M=C(1+A)$。②在高频段，信号源内阻 $R_s'$ 与输入电容（含 $C_M$）形成低通网络，极点频率近似为 $1/(R_s'C_M)$。$C_M$ 被放大 $(1+A)$ 倍后可能很大，使上限频率显著下降，因此共射电路的高频性能常受密勒效应限制。该近似成立的条件是：在关心的频段内增益可视为中频常数 $A$，且输出端负载对增益的影响已计入；更精确时需用全电路传递函数。"
+  },
+  {
+    "id": "ee/analog-electronics/feedback-amplifiers#1",
+    "node": "ee/analog-electronics/feedback-amplifiers",
+    "difficulty": 1,
+    "type": "concept",
+    "question": "简述如何用瞬时极性法判断反馈的极性，以及如何用输出短路法区分电压反馈与电流反馈。",
+    "options": [],
+    "answer": "瞬时极性法：设输入对地极性，推出输出极性，再看反馈信号使净输入增强还是削弱，削弱为负反馈。判别组态：令输出交流短路，反馈消失为电压反馈，仍存在为电流反馈；再看输入端反馈信号与输入信号是串联相减还是并联相减。",
+    "hint": "先沿放大通路逐级标出瞬时极性，再经反馈网络送回比较点；对反馈组态，分别判断输出端的采样量和输入端的比较方式。",
+    "explanation": "瞬时极性法：假设输入端某瞬间对地为正，沿基本放大通路逐级推出各点极性，再经反馈网络送回输入端的比较点；若反馈信号使净输入减小，则为负反馈，反之为正反馈。组态判别分两步：①输出采样：将输出端交流短路，令输出电压为零；若反馈信号随之消失，说明反馈量与输出电压成正比，是电压反馈；若反馈仍存在（例如正比于输出电流），是电流反馈。②输入比较：反馈信号与输入信号在输入回路中串联相减为串联反馈，在输入节点并联分流为并联反馈。综合可得电压串联、电压并联、电流串联、电流并联四种组态。判别应针对交流通路和指定的工作频率进行，旁路电容、耦合电容的作用不能忽略。"
+  },
+  {
+    "id": "ee/analog-electronics/feedback-amplifiers#2",
+    "node": "ee/analog-electronics/feedback-amplifiers",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某负反馈放大器的开环增益 $A=1000$、反馈系数 $F=0.01$。求闭环增益 $A_f$、反馈深度，并估算开环增益变化 10% 时闭环增益的相对变化。",
+    "options": [],
+    "answer": "$A_f\\approx90.9$，反馈深度 $11$，闭环增益相对变化约 $0.91\\%$",
+    "hint": "先用 $A_f=A/(1+AF)$ 求闭环增益，再用相对灵敏度 $\\frac{dA_f}{A_f}=\\frac{1}{1+AF}\\frac{dA}{A}$。",
+    "explanation": "$AF=1000\\times0.01=10$，反馈深度 $1+AF=11$。闭环增益 $A_f=A/(1+AF)=1000/11\\approx90.9$。对 $A_f=A/(1+AF)$ 微分得 $\\frac{dA_f}{A_f}=\\frac{1}{1+AF}\\frac{dA}{A}$，所以当 $dA/A=10\\%$ 时，$dA_f/A_f\\approx10\\%/11\\approx0.91\\%$。可见负反馈以把增益从 1000 降到约 90.9 为代价，把增益的相对变化减小到开环的约 $1/11$。"
+  },
+  {
+    "id": "ee/analog-electronics/feedback-amplifiers#3",
+    "node": "ee/analog-electronics/feedback-amplifiers",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "关于深度负反馈条件下的“虚短”和“虚断”，下列说法正确的是：",
+    "options": [
+      "A. 只要电路中含有运放，无论有没有负反馈，都有 $v_+\\approx v_-$",
+      "B. 运放工作在线性区且负反馈足够深时，两输入端电位近似相等，流入输入端的电流近似为零",
+      "C. “虚短”说明两输入端被导线真正短接，所以电流可以自由从一端流向另一端",
+      "D. “虚断”说明输入端电压必须为零"
+    ],
+    "answer": "B",
+    "hint": "两个结论分别来自开环增益极高且输出有限、以及输入电阻极大；它们都是“近似”。",
+    "explanation": "B 正确：运放开环增益极大，输出有限时 $v_+-v_-=v_o/A_{od}\\approx0$（虚短）；输入电阻极大，输入电流近似为零（虚断），前提是负反馈深、工作在线性区。A 错：开环比较器或正反馈时输出进入饱和，$v_+\\ne v_-$，虚短不成立。C 错：虚短只是电位近似相等，并非导线连接，输入端之间仍有很高的阻抗，没有任意大的电流。D 错：虚断指电流近似为零，不是电压为零；两输入端可能有共模电压，只是差模电压近似为零。"
+  },
+  {
+    "id": "ee/analog-electronics/feedback-amplifiers#4",
+    "node": "ee/analog-electronics/feedback-amplifiers",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "同相比例放大器用理想运放设计时闭环增益为 $100$。实际运放的开环差模增益 $A=10^4$，电阻反馈网络的反馈系数 $F=0.01$。①求实际闭环增益及其相对理想值的误差；②若运放的共模抑制比 $CMRR=80\\,\\mathrm{dB}$，输入端有 $1\\,\\mathrm{V}$ 的共模电压，估算仅由有限 CMRR 引起的输出误差。",
+    "options": [],
+    "answer": "① $A_f\\approx99.01$，相对误差约 $-0.99\\%$；② 等效输入误差约 $0.1\\,\\mathrm{mV}$，输出误差约 $10\\,\\mathrm{mV}$",
+    "hint": "闭环增益 $A_f=A/(1+AF)$；CMRR 先从 dB 换成线性倍数 $10^{80/20}$。",
+    "explanation": "①反馈深度 $1+AF=1+10^4\\times0.01=101$，$A_f=A/(1+AF)=10^4/101\\approx99.01$。理想值为 $1/F=100$，相对误差 $\\frac{99.01-100}{100}\\approx-0.99\\%$，即闭环增益略低于理想值。一般可用 $\\frac{1}{1+AF}$ 估算这个相对误差。②$CMRR=80\\,\\mathrm{dB}$ 对应线性倍数 $10^{80/20}=10^4$。共模输入 $v_{ic}=1\\,\\mathrm{V}$ 折算到输入端的误差约 $v_{ic}/CMRR=1/10^4\\,\\mathrm{V}=0.1\\,\\mathrm{mV}$，经闭环增益（此处约 $100$）传到输出，误差约 $100\\times0.1\\,\\mathrm{mV}=10\\,\\mathrm{mV}$。这是把共模误差等效到输入后的一阶估算；实际误差还与电阻匹配、失调和其他非理想因素有关。"
+  },
+  {
+    "id": "ee/analog-electronics/feedback-amplifiers#5",
+    "node": "ee/analog-electronics/feedback-amplifiers",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "三级相同的单极点放大电路级联，每级低频电压增益为 $A_0>0$，极点角频率均为 $\\omega_H$，具有一阶低通形式 $A(j\\omega)=\\frac{A_0}{1+j\\omega/\\omega_H}$。以常数反馈系数 $F>0$ 构成负反馈。求使闭环系统临界自激的 $A_0F$ 值及自激角频率；讨论 $A_0F$ 大于或小于该值时系统的稳定性。",
+    "options": [],
+    "answer": "临界 $A_0F=2$，自激角频率 $\\omega_{osc}=\\sqrt3\\,\\omega_H$；$A_0F>2$ 会自激，$A_0F<2$ 稳定",
+    "hint": "环路增益为 $[A(j\\omega)]^3F$；自激需附加相移达到 $-180^\\circ$ 且环路增益模为 1。",
+    "explanation": "每级相移为 $-\\arctan(\\omega/\\omega_H)$。令总相移为 $-180^\\circ$，得 $3\\arctan(\\omega/\\omega_H)=180^\\circ$，即 $\\arctan(\\omega/\\omega_H)=60^\\circ$，所以 $\\omega_{osc}=\\sqrt3\\,\\omega_H$。此时每级增益模为 $\\frac{A_0}{\\sqrt{1+(\\sqrt3)^2}}=\\frac{A_0}{2}$，环路增益模为 $(A_0F/2)^3$。令其等于 1，得 $A_0F=2$。因此当 $A_0F=2$ 时环路在 $\\omega_{osc}$ 处满足振荡的幅值、相位条件，处于临界稳定（等幅振荡）；$A_0F>2$ 时该频率处环路增益模大于 1，自激振荡增长；$A_0F<2$ 时附加相移达到 $-180^\\circ$ 的频率处环路增益模小于 1，系统稳定。条件是每级均为单极点、级间无负载互扰、反馈系数为常数且系统为线性小信号模型。"
+  },
+  {
+    "id": "ee/analog-electronics/differential-opamp#1",
+    "node": "ee/analog-electronics/differential-opamp",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "关于差分放大电路抑制零点漂移，下列说法正确的是：",
+    "options": [
+      "A. 只要两管完全对称，任何输出方式下零点漂移都为零",
+      "B. 差分结构利用两管对称性和尾电流源对共模信号的负反馈，使两输入端同向的温度漂移等共模变化在输出端尽量被抵消",
+      "C. 尾电阻 $R_e$ 对差模信号产生强负反馈，所以增大 $R_e$ 会显著降低差模增益",
+      "D. 零点漂移只由电源电压决定，与温度无关"
+    ],
+    "answer": "B",
+    "hint": "把温度变化等效为两输入端同时出现的共模信号，再考虑对称性和尾电流源的作用。",
+    "explanation": "B 正确：温度变化使两管电流同向变化，相当于共模输入；两管对称且共模负反馈强时，双端输出可抵消这部分变化，单端输出也因尾电阻/电流源的共模负反馈而大大减小漂移。A 错：完全对称只能使双端共模输出为零；单端输出仍会随共模变化产生漂移，只是被抑小。C 错：差模时两管电流一增一减，尾节点总电流和电位不变，$R_e$ 对差模相当于虚地，几乎不影响差模增益。D 错：零点漂移主要来自温度变化引起的 $V_{BE}$、$\\beta$、$I_{CBO}$ 等参数漂移以及器件失配，不只是电源。"
+  },
+  {
+    "id": "ee/analog-electronics/differential-opamp#2",
+    "node": "ee/analog-electronics/differential-opamp",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "某对称差分放大器的差模电压增益（双端输出定义）为 $60\\,\\mathrm{dB}$。当差模输入 $v_{id}=2\\,\\mathrm{mV}$、输出未饱和时，双端输出与单端输出各约为多大？",
+    "options": [],
+    "answer": "双端输出约 $2\\,\\mathrm{V}$，单端输出约 $1\\,\\mathrm{V}$",
+    "hint": "$60\\,\\mathrm{dB}$ 对应电压放大倍数 $10^{60/20}$；对称时单端差模增益为双端的一半。",
+    "explanation": "先换算分贝：$A_{vd}=10^{60/20}=10^3$。双端输出 $v_{o(diff)}=A_{vd}\\,v_{id}=10^3\\times2\\,\\mathrm{mV}=2\\,\\mathrm{V}$。对称差分对单端输出只取一侧集电极相对于地的变化，大小是双端输出的一半，因此 $v_{o1(diff)}=A_{vd}\\,v_{id}/2\\approx1\\,\\mathrm{V}$。这里假定输出未饱和且处于小信号线性范围；若供电或输出摆幅不足，实际输出会被限幅。"
+  },
+  {
+    "id": "ee/analog-electronics/differential-opamp#3",
+    "node": "ee/analog-electronics/differential-opamp",
+    "difficulty": 3,
+    "type": "short",
+    "question": "在对称长尾差分对中，为什么增大尾电流源的交流等效电阻能提高共模抑制比，却几乎不改变差模电压增益？",
+    "options": [],
+    "answer": "差模时两管电流一增一减，尾节点总电流和电压不变，$R_e$ 对差模无信号，相当于虚地，故 $A_{vd}$ 不变；共模时两管电流同向变化，尾电阻产生共模负反馈，使单端共模增益减小，故 $CMRR=|A_{vd}/A_{vc}|$ 增大。",
+    "hint": "分别画出差模和共模半电路，观察尾电流源的等效电阻是否流过信号电流。",
+    "explanation": "差模输入时，$T_1$、$T_2$ 的电流变化大小相等、方向相反，流过公共尾支路的总电流不变，尾节点交流电位不变，因此 $R_e$ 上没有差模信号，差模半电路可视发射极接地，$A_{vd}$ 只由 $\\beta$、$r_{be}$ 和 $R_c$ 等决定。共模输入时，两管电流同向变化，总电流变化流经尾电阻，产生发射极负反馈；从单管半电路看发射极等效电阻为 $2R_e$，所以 $A_{vc1}\\approx-\\frac{\\beta R_c'}{r_{be}+2(1+\\beta)R_e}$，$R_e$ 越大 $|A_{vc}|$ 越小。由于 $A_{vd}$ 基本不变，$CMRR=|A_{vd}/A_{vc1}|$ 随 $R_e$ 增大而提高。实际中常用电流源代替大电阻，以获得很高的交流等效电阻和较高的 CMRR。"
+  },
+  {
+    "id": "ee/analog-electronics/differential-opamp#4",
+    "node": "ee/analog-electronics/differential-opamp",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "同相比例放大电路中，$R_1=1\\,\\mathrm{k}\\Omega$、$R_f=99\\,\\mathrm{k}\\Omega$，理想闭环增益为 $100$。设运放 $A_{od}=10^5$、$CMRR=80\\,\\mathrm{dB}$ 且输出未饱和。①考虑有限 $A_{od}$，实际闭环增益约多少？相对理想值误差多少？②若输入端存在 $1\\,\\mathrm{V}$ 共模电压，仅由有限 CMRR 引起的等效输入误差和输出误差约多少？",
+    "options": [],
+    "answer": "① $A_f\\approx99.900\\,\\mathrm{V/V}$，相对误差约 $-0.100\\%$；② 等效输入误差约 $0.1\\,\\mathrm{mV}$，输出误差约 $10\\,\\mathrm{mV}$",
+    "hint": "反馈系数 $F=R_1/(R_1+R_f)$；有限开环增益下 $A_f=A_{od}/(1+A_{od}F)$。CMRR 的分贝值先换成线性倍数。",
+    "explanation": "①反馈系数 $F=\\frac{R_1}{R_1+R_f}=\\frac{1}{100}=0.01$，环路有两个数量关系：$A_{od}F=10^5\\times0.01=1000$，故 $A_f=\\frac{A_{od}}{1+A_{od}F}=\\frac{10^5}{1001}\\approx99.900$。理想值 $1/F=100$，相对误差 $\\frac{99.900-100}{100}\\approx-0.100\\%$，即闭环增益略低于理想值。一般可用 $\\frac{1}{1+A_{od}F}$ 估算这个相对误差。②$CMRR=80\\,\\mathrm{dB}$ 对应线性倍数 $10^{80/20}=10^4$。共模输入 $v_{ic}=1\\,\\mathrm{V}$ 折算到输入端的误差约 $v_{ic}/CMRR=1/10^4\\,\\mathrm{V}=0.1\\,\\mathrm{mV}$，经闭环噪声增益（此处约 $100$）传到输出，误差约 $100\\times0.1\\,\\mathrm{mV}=10\\,\\mathrm{mV}$。这是把共模误差等效到输入后的一阶估算；实际误差还与电阻匹配、失调和其他非理想因素有关。"
+  },
+  {
+    "id": "ee/analog-electronics/differential-opamp#5",
+    "node": "ee/analog-electronics/differential-opamp",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从 $v_o=A_{od}(v_+-v_-)$ 出发，说明理想运放工作在线性区时“虚短”的含义和成立条件；并解释当运放进入饱和时为何 $v_+\\approx v_-$ 失效，而“虚断”仍可近似成立。",
+    "options": [],
+    "answer": "线性区中 $v_+-v_-=v_o/A_{od}$，输出有限而 $A_{od}\\to\\infty$ 时趋于零，即虚短；它要求负反馈且未饱和。饱和时 $v_o$ 被电源轨钳位，不再等于 $A_{od}(v_+-v_-)$，两输入端可有明显差压；输入电阻仍极大，故输入电流仍近似为零。",
+    "hint": "从公式解出差压 $v_+-v_-$，再想清楚饱和后输出与输入之间被什么限制。",
+    "explanation": "在线性区，运放输出与输入差满足 $v_o=A_{od}(v_+-v_-)$，故 $v_+-v_-=v_o/A_{od}$。在负反馈使输出保持在有限范围、且 $A_{od}$ 极大时，右端趋于零，于是 $v_+\\approx v_-$，这就是虚短；其成立依赖于负反馈、输出未饱和、差模增益足够大。当输入差过大或反馈为正时，输出被电源轨钳位在饱和电平 $\\pm V_{sat}$，不再满足线性关系 $v_o=A_{od}(v_+-v_-)$；此时即使 $v_+-v_-$ 有较大变化，输出也基本不变，所以 $v_+\\approx v_-$ 不再成立。虚断来自运放输入电阻极大（理想为无穷大），它只取决于输入端结构而不依赖输出是否饱和，所以饱和时流入输入端的电流仍可近似为零。"
+  },
+  {
+    "id": "ee/analog-electronics/opamp-applications#1",
+    "node": "ee/analog-electronics/opamp-applications",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "反相比例运算电路（输入电阻为 $R_1$、反馈电阻为 $R_f$）的电压增益 $v_O/v_I$ 和输入电阻分别是：",
+    "options": [
+      "A. $-R_f/R_1$，$R_1$",
+      "B. $1+R_f/R_1$，$R_1$",
+      "C. $-R_f/R_1$，$\\infty$",
+      "D. $1+R_f/R_1$，$\\infty$"
+    ],
+    "answer": "A",
+    "hint": "反相输入端为虚地；由虚断，流过 $R_1$ 的信号电流只能全部流过 $R_f$。",
+    "explanation": "反相比例电路的同相端接地，由虚短反相输入端为虚地（约 $0\\,\\mathrm{V}$）；由虚断，流过 $R_1$ 的电流 $v_I/R_1$ 全部流过 $R_f$，输出 $v_O=-i_fR_f=-\\frac{R_f}{R_1}v_I$，故增益为 $-R_f/R_1$。输入源看到的电阻就是 $R_1$（反相端近似零电位），故 A 正确。B、D 中的 $1+R_f/R_1$ 是同相比例电路的增益；C 错在反相输入端虽为虚地但并非断路，输入电阻是 $R_1$ 而不是无穷大；D 的输入电阻也错，同相电路才近似无穷大。"
+  },
+  {
+    "id": "ee/analog-electronics/opamp-applications#2",
+    "node": "ee/analog-electronics/opamp-applications",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "反相加法器的输出关系为 $v_O=-R_f\\left(\\frac{v_{I1}}{R_1}+\\frac{v_{I2}}{R_2}\\right)$。①各输入的权重由什么决定？②用单运放减法电路实现 $v_O=2(v_{I2}-v_{I1})$，取 $R_1=R_2=10\\,\\mathrm{k}\\Omega$，求反馈电阻 $R_f$ 及同相端接地电阻 $R_3$，并用叠加定理验证。",
+    "options": [],
+    "answer": "①权重为 $-R_f/R_i$；② $R_f=R_3=20\\,\\mathrm{k}\\Omega$",
+    "hint": "对减法器，先分别令一个输入为零，求出各输入对输出的贡献，再相加；令两个贡献相加得到目标表达式。",
+    "explanation": "①由虚地和虚断，第 $i$ 路输入电流 $v_{Ii}/R_i$ 全部流入 $R_f$，输出为 $-R_f v_{Ii}/R_i$，所以权重是 $-R_f/R_i$，由反馈电阻与输入电阻之比决定。②电路：$v_{I1}$ 经 $R_1$ 接反相端，$R_f$ 从输出接回反相端；$v_{I2}$ 经 $R_2$ 接同相端，$R_3$ 从同相端接地。令 $v_{I2}=0$，同相端接地，电路为反相放大，$v_O'=-(R_f/R_1)v_{I1}$。令 $v_{I1}=0$，反相端接地，同相端电压 $v_+=\\frac{R_3}{R_2+R_3}v_{I2}$，同相放大倍数 $1+R_f/R_1$，故 $v_O''=\\left(1+\\frac{R_f}{R_1}\\right)\\frac{R_3}{R_2+R_3}v_{I2}$。两者相加即得一般减法器的输出。要求 $R_f/R_1=2$，所以 $R_f=20\\,\\mathrm{k}\\Omega$，第一项为 $-2v_{I1}$；第二项系数应为 $2$，即 $3\\times\\frac{R_3}{10\\,\\mathrm{k}\\Omega+R_3}=2$，解得 $R_3=20\\,\\mathrm{k}\\Omega$。此时 $R_3=R_f$，输出 $v_O=2(v_{I2}-v_{I1})$。"
+  },
+  {
+    "id": "ee/analog-electronics/opamp-applications#3",
+    "node": "ee/analog-electronics/opamp-applications",
+    "difficulty": 3,
+    "type": "mcq",
+    "question": "理想反相微分器的增益随频率升高而增大，实际中不能直接使用。下列改进措施最合理的是：",
+    "options": [
+      "A. 在输入电容两端并联一个大电阻，进一步提高微分作用",
+      "B. 在输入支路串联一个小电阻，并在反馈电阻两端并联一个小电容，使高频增益受到限制",
+      "C. 仅把反馈电阻换成更大的电阻，以提高微分增益",
+      "D. 把运放的同相、反相输入端对调，改为正反馈"
+    ],
+    "answer": "B",
+    "hint": "理想微分器 $|A|=RC\\omega$，高频噪声会被放大；解决方法是“限制高频增益”而不是提高增益。",
+    "explanation": "理想反相微分器 $v_O=-RC\\,dv_I/dt$ 的幅频特性 $|A|=RC\\omega$，频率越高增益越大，因此高频噪声被严重放大，还可能在环路中引入附加相移而不稳定。B 正确：输入串小电阻 $R_s$ 使高频时电容近似短路、输入电流受 $R_s$ 限制；反馈电阻 $R_f$ 上并小电容 $C_f$ 在高频起低通滚降作用，二者把高频增益限制住，构成实用微分器。A 并大电阻只会增加输入支路的直流通路、削弱低频微分，不是标准做法且“进一步提高微分作用”不对；C 增大 $R$ 会增大微分增益，高频噪声和稳定性问题更严重；D 改成正反馈会使运放饱和或振荡，不能实现微分运算。"
+  },
+  {
+    "id": "ee/analog-electronics/opamp-applications#4",
+    "node": "ee/analog-electronics/opamp-applications",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "滞回比较器：运放反相输入端接地，输入 $v_I$ 经 $R_1=10\\,\\mathrm{k}\\Omega$ 接同相端，输出 $v_O$ 经 $R_2=20\\,\\mathrm{k}\\Omega$ 接回同相端；运放输出饱和电平为 $\\pm12\\,\\mathrm{V}$。求上门限电压、下门限电压及回差电压，并说明输出在什么条件下翻转。",
+    "options": [],
+    "answer": "$U_{TH}\\approx+6\\,\\mathrm{V}$，$U_{TL}\\approx-6\\,\\mathrm{V}$，回差 $\\Delta U=12\\,\\mathrm{V}$；$v_I$ 升到上门限时输出由低变高，降到下门限时由高变低",
+    "hint": "由同相端节点电流关系写出 $v_+$ 与 $v_I$、$v_O$ 的叠加关系；比较器翻转发生在 $v_+=v_-=0$ 的瞬间。",
+    "explanation": "由虚断，同相端输入电流为零，节点方程 $\\frac{v_+-v_I}{R_1}+\\frac{v_+-v_O}{R_2}=0$，整理得 $v_+=\\frac{R_2}{R_1+R_2}v_I+\\frac{R_1}{R_1+R_2}v_O$。翻转临界时 $v_+=v_-=0$，故 $v_I=-\\frac{R_1}{R_2}v_O=-0.5v_O$。输出电压为负饱和 $-12\\,\\mathrm{V}$ 时，对应的阈值 $v_I=+6\\,\\mathrm{V}$；当输入上升到略高于上位门限 $+6\\,\\mathrm{V}$ 时，$v_+$ 变正，输出翻转为高电平 $+12\\,\\mathrm{V}$，此后再降到 $+6\\,\\mathrm{V}$ 并不会翻回。输出为高饱和 $+12\\,\\mathrm{V}$ 时，对应阈值 $v_I=-6\\,\\mathrm{V}$；输入下降到略低于 $-6\\,\\mathrm{V}$ 时输出翻回低电平 $-12\\,\\mathrm{V}$。因此上门限 $U_{TH}=+6\\,\\mathrm{V}$，下门限 $U_{TL}=-6\\,\\mathrm{V}$，回差电压 $U_{TH}-U_{TL}=12\\,\\mathrm{V}$。正反馈使两个阈值不同，只要干扰幅度小于回差就不会引起输出反复误翻转。"
+  },
+  {
+    "id": "ee/analog-electronics/opamp-applications#5",
+    "node": "ee/analog-electronics/opamp-applications",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "一阶同相有源低通滤波器：输入 $v_I$ 经 $R$ 接同相端，同相端经 $C$ 接地；输出经 $R_f$ 接回反相端，反相端经 $R_1$ 接地。①推导电压传递函数 $A_v(j\\omega)=V_O/V_I$；②求通带增益和上限截止频率；③若要求 $f_H=1\\,\\mathrm{kHz}$、通带增益为 $2$，取 $R=10\\,\\mathrm{k}\\Omega$、$R_1=10\\,\\mathrm{k}\\Omega$，求 $C$ 和 $R_f$。",
+    "options": [],
+    "answer": "① $A_v(j\\omega)=\\frac{1+R_f/R_1}{1+j\\omega RC}$；② $A_{v0}=1+R_f/R_1$，$f_H=\\frac{1}{2\\pi RC}$；③ $C\\approx15.9\\,\\mathrm{nF}$，$R_f=10\\,\\mathrm{k}\\Omega$",
+    "hint": "先由同相端 RC 分压求 $v_+$，再乘同相比例放大器的增益；截止频率处 RC 网络幅度为 $1/\\sqrt2$。",
+    "explanation": "①在理想运放线性区，输入电流为零，同相端电压由 $R$、$C$ 分压为 $v_+=\\frac{1/(j\\omega C)}{R+1/(j\\omega C)}v_I=\\frac{v_I}{1+j\\omega RC}$。反相端经 $R_1$ 接地、经 $R_f$ 接输出，构成同相比例放大，$v_O=\\left(1+\\frac{R_f}{R_1}\\right)v_+$。所以 $A_v(j\\omega)=\\frac{V_O}{V_I}=\\frac{1+R_f/R_1}{1+j\\omega RC}$。②当 $\\omega\\to0$（或 $\\omega\\ll1/(RC)$）时通带增益 $A_{v0}=1+R_f/R_1$；幅值下降到通带值的 $1/\\sqrt2$ 时 $1+\\omega^2R^2C^2=2$，得 $\\omega_H=1/(RC)$，即 $f_H=\\frac{1}{2\\pi RC}$。③由 $A_{v0}=2$ 得 $1+R_f/R_1=2$，所以 $R_f=R_1=10\\,\\mathrm{k}\\Omega$。由 $f_H=\\frac{1}{2\\pi RC}$ 得 $C=\\frac{1}{2\\pi Rf_H}=\\frac{1}{2\\pi\\times10^4\\times10^3}\\,\\mathrm{F}\\approx1.59\\times10^{-8}\\,\\mathrm{F}=15.9\\,\\mathrm{nF}$。"
+  },
+  {
+    "id": "ee/analog-electronics/power-supply-amplifiers#1",
+    "node": "ee/analog-electronics/power-supply-amplifiers",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "乙类互补推挽功率放大电路存在交越失真，其根本原因是：",
+    "options": [
+      "A. 正、负电源电压不对称",
+      "B. 输入信号过零附近两只晶体管都截止，存在导通死区",
+      "C. 两只晶体管的电流放大系数不相等",
+      "D. 负载电阻太小，输出电流不够"
+    ],
+    "answer": "B",
+    "hint": "乙类工作方式下静态电流为零；考虑输入电压必须达到什么值晶体管才开始导通。",
+    "explanation": "乙类功放中两管静态时都截止，只有输入电压超过晶体管发射结（或栅源）的导通阈值后才分别导通。输入信号在过零附近时两管都未导通，输出出现一段“死区”，波形出现过零处的平顶/台阶，即交越失真，故 B 正确。A 会使正负半周幅度不对称，产生的是不对称失真而非过零死区；C 使正负半周增益不一致，也不是“两管同时截止”造成；D 负载过小会使输出电流过大、可能过流或限幅，并不造成交越失真。工程上改用甲乙类偏置（如二极管或 $V_{BE}$ 倍增器）给两管很小的静态电流，使过零附近仍微导通，从而消除交越失真，代价是静态功耗略有增加。"
+  },
+  {
+    "id": "ee/analog-electronics/power-supply-amplifiers#2",
+    "node": "ee/analog-electronics/power-supply-amplifiers",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "双电源 OCL 互补对称功放使用 $V_{CC}=15\\,\\mathrm{V}$ 的正、负电源，负载 $R_L=8\\,\\Omega$。忽略管子的饱和压降，求最大输出功率、最高效率和每管最大管耗。",
+    "options": [],
+    "answer": "$P_{o,\\max}=14.1\\,\\mathrm{W}$，$\\eta_{\\max}\\approx78.5\\%$，每管 $P_{T1,\\max}\\approx2.85\\,\\mathrm{W}$",
+    "hint": "理想 OCL 最大输出幅度接近 $V_{CC}$，$P_{o,\\max}=V_{CC}^2/(2R_L)$，$\\eta_{\\max}=\\pi/4$；每管最大管耗约 $0.203P_{o,\\max}$。",
+    "explanation": "最大输出正弦幅度 $V_{om}\\approx V_{CC}=15\\,\\mathrm{V}$，故 $P_{o,\\max}=\\frac{V_{CC}^2}{2R_L}=\\frac{15^2}{2\\times8}\\,\\mathrm{W}=14.06\\,\\mathrm{W}$。最高效率 $\\eta_{\\max}=\\frac{\\pi}{4}\\approx78.5\\%$。每管最大管耗并非出现在最大输出时，而是在 $V_{om}\\approx0.64V_{CC}$ 处；每管 $P_{T1,\\max}\\approx\\frac{V_{CC}^2}{\\pi^2R_L}=0.203P_{o,\\max}\\approx2.85\\,\\mathrm{W}$（两管合计最大管耗约为 $5.7\\,\\mathrm{W}$）。实际选择功率管还要考虑饱和压降使最大输出幅度和功率下降，并留出散热与耐压余量。"
+  },
+  {
+    "id": "ee/analog-electronics/power-supply-amplifiers#3",
+    "node": "ee/analog-electronics/power-supply-amplifiers",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "单相桥式整流、电容滤波电路中，变压器副边电压有效值 $U_2=20\\,\\mathrm{V}$。负载开路时输出直流电压约为：",
+    "options": [
+      "A. $9\\,\\mathrm{V}$",
+      "B. $18\\,\\mathrm{V}$",
+      "C. $28.3\\,\\mathrm{V}$",
+      "D. $24\\,\\mathrm{V}$"
+    ],
+    "answer": "C",
+    "hint": "空载时电容没有放电回路，会一直充电到交流电压的峰值；峰值与有效值的关系为 $\\sqrt2$。",
+    "explanation": "桥式整流无滤波时输出平均值 $U_{O(AV)}\\approx0.9U_2=18\\,\\mathrm{V}$，这是选项 B 的数值，但题目加了滤波电容且负载开路。空载时电容充电到副边电压峰值后没有放电回路，输出电压保持在峰值附近，$U_O\\approx\\sqrt2U_2\\approx1.414\\times20\\,\\mathrm{V}\\approx28.3\\,\\mathrm{V}$，故 C 正确。A 是半波整流无滤波的平均值；D 是带负载且 $R_LC$ 足够大时的经验估算 $1.2U_2$，不是空载值。可见电容滤波后的输出不是固定比例，而是随负载变化：空载最高，负载加重时下降并产生纹波。"
+  },
+  {
+    "id": "ee/analog-electronics/power-supply-amplifiers#4",
+    "node": "ee/analog-electronics/power-supply-amplifiers",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "串联型线性稳压电路：基准电压 $U_{REF}=2.5\\,\\mathrm{V}$，取样电阻 $R_1=10\\,\\mathrm{k}\\Omega$（输出端与取样节点之间）、$R_2=5\\,\\mathrm{k}\\Omega$（取样节点与地之间）。①求输出电压 $U_O$；②当输入 $U_I=12\\,\\mathrm{V}$、负载电流 $I_O=0.5\\,\\mathrm{A}$ 时，调整管压降和管耗各多少？估算效率。③若 $U_I$ 升到 $15\\,\\mathrm{V}$、$I_O$ 不变，管耗和效率怎样变化？",
+    "options": [],
+    "answer": "① $U_O\\approx7.5\\,\\mathrm{V}$；② $U_{CE}\\approx4.5\\,\\mathrm{V}$，$P_T\\approx2.25\\,\\mathrm{W}$，效率约 $62.5\\%$；③ $P_T\\approx3.75\\,\\mathrm{W}$，效率约 $50\\%$",
+    "hint": "深度负反馈下 $U_F\\approx U_{REF}$，而 $U_F=U_O R_2/(R_1+R_2)$；调整管管耗近似为 $(U_I-U_O)I_O$，效率约为 $U_O/U_I$。",
+    "explanation": "①取样电压 $U_F=\\frac{R_2}{R_1+R_2}U_O$。深度负反馈下误差放大使 $U_F\\approx U_{REF}$，所以 $U_O\\approx U_{REF}\\frac{R_1+R_2}{R_2}=2.5\\times\\frac{15}{5}\\,\\mathrm{V}=7.5\\,\\mathrm{V}$。②调整管与负载串联，压降 $U_{CE}\\approx U_I-U_O=12-7.5=4.5\\,\\mathrm{V}$；管耗 $P_T\\approx U_{CE}I_O=4.5\\times0.5\\,\\mathrm{W}=2.25\\,\\mathrm{W}$。忽略控制电路电流等损耗，输入功率 $P_I=U_II_O=12\\times0.5=6\\,\\mathrm{W}$，输出功率 $P_O=U_OI_O=7.5\\times0.5=3.75\\,\\mathrm{W}$，效率 $\\eta=P_O/P_I\\approx62.5\\%$（也等于 $U_O/U_I$）。③$U_I=15\\,\\mathrm{V}$ 时 $U_{CE}=15-7.5=7.5\\,\\mathrm{V}$，$P_T=7.5\\times0.5=3.75\\,\\mathrm{W}$，效率 $\\eta=7.5/15=50\\%$。因此输入电压越高，调整管压差和管耗越大、效率越低；串联线性稳压适合压差小、功率不大的场合。实际还需校核调整管最小压差和散热。"
+  },
+  {
+    "id": "ee/analog-electronics/power-supply-amplifiers#5",
+    "node": "ee/analog-electronics/power-supply-amplifiers",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "单相桥式整流电路输出端并接大滤波电容 $C$，负载为电阻 $R_L$，滤波电容在二极管截止期间向负载供电。设电网频率为 $f$，输出直流电流为 $I_O$。在 $R_LC\\gg T/2$（$T$ 为电网周期）且忽略二极管正向压降与导通时间的条件下，①证明输出纹波电压峰峰值近似为 $\\Delta U_{pp}\\approx\\frac{I_O}{2fC}$；②说明为什么带载后输出直流电压低于空载时的 $\\sqrt2U_2$，以及整流二极管电流为何呈窄脉冲。",
+    "options": [],
+    "answer": "① $\\Delta U_{pp}\\approx I_O/(2fC)$；② 负载使电容在相邻峰值间放电，平均电压下降且纹波随负载增大；二极管仅在副边瞬时电压高于电容电压的短暂区间导通，需用大电流脉冲补充电荷，故呈窄脉冲。",
+    "hint": "全波整流每半周期 $T/2=1/(2f)$ 充电一次；在电容供电期间，近似用恒定负载电流 $I_O$ 对 $C$ 放电，$\\Delta Q=CV$。",
+    "explanation": "①全波（桥式）整流每半个电网周期出现一次峰值，充电间隔为 $\\Delta t=T/2=1/(2f)$。近似认为二极管只在峰值附近很短时间内导通，其余时间由电容以近似恒定的负载电流 $I_O$ 放电。一次放电损失的电荷 $\\Delta Q=I_O\\Delta t=\\frac{I_O}{2f}$，故 $\\Delta U_{pp}=\\frac{\\Delta Q}{C}\\approx\\frac{I_O}{2fC}$。②空载时没有放电电流，电容电压可保持接近副边峰值 $\\sqrt2U_2$；带载后相邻峰值之间电容对负载放电，电压从峰值附近下降，输出平均值低于峰值，且 $R_LC$ 越小（负载越重或电容越小）下降越多、纹波越大。由于二极管只在副边瞬时电压超过电容电压时才导通，而电容电压已接近峰值，导通区间很窄；为在一个周期内补足负载电荷 $\\Delta Q$，脉冲电流峰值必须远大于平均负载电流，因此二极管电流呈窄而高的脉冲。实际电路中变压器内阻和线路电感会限制这一峰值，这也是整流器件选型时要考虑冲击电流的原因。"
+  }
+]

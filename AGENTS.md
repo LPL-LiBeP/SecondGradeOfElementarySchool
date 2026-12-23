@@ -4,7 +4,7 @@
 
 ## 1. 目标
 
-1. 汇总本科与研究生阶段数学、物理、化学、计算机主干课程知识，写成**自包含、准确、成体系**的知识节点笔记。
+1. 汇总本科与研究生阶段数学、物理、化学、计算机、电子电气、机械与能源、编程语言、医学主干课程知识，写成**自包含、准确、成体系**的知识节点笔记。
 2. 通过节点间的 `prerequisites` / `related` 关系构建**跨课程知识图谱**（自动生成，不手改）。
 3. 针对知识点/薄弱点产出**习题**（选择、简答、计算、证明），并配有答案与解析。
 4. 提供检索、抽题练习、学习进度追踪的本地工具。
@@ -22,7 +22,7 @@ progress/                                           学习进度数据与说明
 templates/                                          节点 / 习题模板
 ```
 
-- `subject` 取值：`math`（数学）、`physics`（物理）、`chemistry`（化学）、`cs`（计算机）。
+- `subject` 取值：`math`（数学）、`physics`（物理）、`chemistry`（化学）、`cs`（计算机）、`ee`（电子电气）、`mech`（机械与能源）、`lang`（编程语言）、`med`（医学）。
 - `course-slug` 与 `node-slug` 只用小写英文字母、数字、连字符 `-`。
 - 节点 `id` = `<subject>/<course-slug>/<node-slug>`（不含 `knowledge/` 前缀，不含 `.md`）。
 - 研究生课程与本科课程使用同一套目录/节点/习题格式；在 `scripts/graduate-catalog.mjs` 注册（`level: 'graduate'`），节点规划在 `scripts/graduate-curriculum.mjs`，均经 `catalog.mjs` / `curriculum.mjs` 合并。

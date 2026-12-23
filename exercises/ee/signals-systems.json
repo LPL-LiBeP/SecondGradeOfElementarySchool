@@ -1,0 +1,372 @@
+[
+  {
+    "id": "ee/signals-systems/signals-systems-basics#1",
+    "node": "ee/signals-systems/signals-systems-basics",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列连续时间信号中，哪一个是能量信号？",
+    "options": [
+      "A. $x(t)=e^{-2t}u(t)$",
+      "B. $x(t)=u(t)$",
+      "C. $x(t)=2\\cos(2\\pi t)$",
+      "D. $x(t)=t\\,u(t)$"
+    ],
+    "answer": "A",
+    "hint": "先检查能量积分是否有限；若能量无限再看平均功率。",
+    "explanation": "A 的能量 $E=\\int_0^\\infty e^{-4t}dt=1/4$，有限，所以是能量信号（平均功率为零）。B 的能量无穷，但在有限长对称区间上平均功率趋于 $1/2$，是功率信号。C 是等幅正弦，能量无穷、平均功率为 $2^2/2=2$，是功率信号。D 在 $[0,\\infty)$ 上增长，能量和平均功率都趋于无穷，两者都不是。"
+  },
+  {
+    "id": "ee/signals-systems/signals-systems-basics#2",
+    "node": "ee/signals-systems/signals-systems-basics",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "系统 $y(t)=x(2t)$ 的性质是（）：",
+    "options": [
+      "A. 线性、时不变",
+      "B. 线性、时变",
+      "C. 非线性、时不变",
+      "D. 非线性、时变"
+    ],
+    "answer": "B",
+    "hint": "时不变性要求：输入平移后，输出只做同样的平移。",
+    "explanation": "对任意常数 $a,b$，$T\\{ax_1+bx_2\\}=ax_1(2t)+bx_2(2t)=aT\\{x_1\\}+bT\\{x_2\\}$，故系统线性。若输入变为 $x(t-t_0)$，输出为 $x(2t-t_0)$；而原输出平移 $y(t-t_0)=x(2t-2t_0)$，两者一般不相等（例如 $t_0=1$ 时分别为 $x(2t-1)$ 与 $x(2t-2)$），所以系统时变。故选 B；线性与时不变必须分别验证，不能由其中一个推出另一个。"
+  },
+  {
+    "id": "ee/signals-systems/signals-systems-basics#3",
+    "node": "ee/signals-systems/signals-systems-basics",
+    "difficulty": 3,
+    "type": "short",
+    "question": "系统 $y[n]=x[n]+x[n+1]$。判断它是否线性、时不变、因果、有记忆、BIBO 稳定，并给出理由。",
+    "options": [],
+    "answer": "线性、时不变、非因果、有记忆、BIBO 稳定",
+    "hint": "逐条用定义验证；注意 $x[n+1]$ 依赖未来输入。",
+    "explanation": "线性：叠加原理显然成立。时不变：若输入延迟 $n_0$，输出为 $x[n-n_0]+x[n+1-n_0]=y[n-n_0]$。非因果：$y[n]$ 依赖 $x[n+1]$。有记忆：$y[n]$ 与 $x[n+1]$ 是不同时刻的输入。BIBO：若对一切 $n$ 有 $|x[n]|\\le M$，则 $|y[n]|\\le |x[n]|+|x[n+1]|\\le 2M$，故 BIBO 稳定。"
+  },
+  {
+    "id": "ee/signals-systems/signals-systems-basics#4",
+    "node": "ee/signals-systems/signals-systems-basics",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "计算 $\\displaystyle\\int_{-\\infty}^{\\infty}(t^2+1)\\delta(2t-4)\\,dt$。",
+    "options": [],
+    "answer": "5/2",
+    "hint": "先把 $\\delta(2t-4)$ 化为标准冲激。",
+    "explanation": "利用尺度性质 $\\delta(at-b)=\\frac{1}{|a|}\\delta(t-b/a)$，有 $\\delta(2t-4)=\\frac12\\delta(t-2)$。于是积分等于 $\\frac12\\int_{-\\infty}^{\\infty}(t^2+1)\\delta(t-2)dt=\\frac12(2^2+1)=\\frac52$。常见错误是漏掉因子 $1/2$ 直接得 5。"
+  },
+  {
+    "id": "ee/signals-systems/signals-systems-basics#5",
+    "node": "ee/signals-systems/signals-systems-basics",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $x[n]=e^{j\\Omega_0 n}$。证明 $x[n]$ 为周期序列当且仅当 $\\Omega_0/(2\\pi)$ 为有理数；并求 $x[n]=e^{j3\\pi n/5}$ 的基本周期与平均功率。",
+    "options": [],
+    "answer": "基本周期 $N=10$；平均功率 $P=1$",
+    "hint": "周期要求存在正整数 $N$，使 $\\Omega_0 N=2\\pi k$。平均功率用 $P=\\frac1N\\sum_{n=0}^{N-1}|x[n]|^2$。",
+    "explanation": "周期条件为 $e^{j\\Omega_0(n+N)}=e^{j\\Omega_0 n}$ 对所有 $n$ 成立，即存在整数 $k$ 使 $\\Omega_0N=2\\pi k$，等价于 $\\Omega_0/(2\\pi)=k/N$ 为有理数。取 $\\Omega_0=3\\pi/5$，得 $3N=10k$；因 3 与 10 互素，最小正整数解为 $N=10$（$k=3$）。又 $|x[n]|^2=1$，故 $P=\\frac1N\\sum_{n=0}^{N-1}1=1$。注意离散复指数只在对 $2\\pi$ 有理时才周期，而连续复指数 $e^{j\\omega t}$ 对任意实数 $\\omega$ 都周期，这是两者的本质差别。"
+  },
+  {
+    "id": "ee/signals-systems/lti-convolution#1",
+    "node": "ee/signals-systems/lti-convolution",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "下列单位冲激响应中，对应 BIBO 稳定系统的是（）：",
+    "options": [
+      "A. $h(t)=u(t)$",
+      "B. $h[n]=(1/2)^n u[n]$",
+      "C. $h(t)=e^{t}u(t)$",
+      "D. $h[n]=2^n u[n]$"
+    ],
+    "answer": "B",
+    "hint": "稳定要求 $\\int|h(t)|dt<\\infty$ 或 $\\sum|h[n]|<\\infty$。",
+    "explanation": "B 的绝对和 $\\sum_{n=0}^\\infty(1/2)^n=2$ 有限，故 BIBO 稳定。A 的 $\\int_0^\\infty 1dt=\\infty$；C 的 $\\int_0^\\infty e^tdt=\\infty$；D 的 $\\sum 2^n=\\infty$，均不稳定。即使 A 的冲激响应有界也不稳定：对常数输入，其输出会随时间线性增长。"
+  },
+  {
+    "id": "ee/signals-systems/lti-convolution#2",
+    "node": "ee/signals-systems/lti-convolution",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知 $x(t)=u(t)-u(t-2)$，$h(t)=u(t)-u(t-1)$，求 $y(t)=x(t)*h(t)$。",
+    "options": [],
+    "answer": "$y(t)=t[u(t)-u(t-1)]+[u(t-1)-u(t-2)]+(3-t)[u(t-2)-u(t-3)]$",
+    "hint": "图解法：两矩形宽度分别为 2 和 1，重叠长度随时间先增、后平、再减。",
+    "explanation": "卷积是重叠面积。$0\\le t<1$ 时重叠区间为 $[0,t]$，面积 $t$；$1\\le t<2$ 时重叠区间为 $[t-1,t]$，长 1，面积为 1；$2\\le t<3$ 时重叠区间为 $[t-1,2]$，面积 $2-(t-1)=3-t$；其他时刻为 0。故 $y(t)$ 从 $t=0$ 开始、总长 3：先在 0~1 线性上升，1~2 保持为 1，2~3 线性下降。结果长度为两输入长度之和 $2+1=3$。"
+  },
+  {
+    "id": "ee/signals-systems/lti-convolution#3",
+    "node": "ee/signals-systems/lti-convolution",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "求卷积 $y(t)=e^{-2t}u(t)*e^{-t}u(t)$。",
+    "options": [],
+    "answer": "$y(t)=(e^{-t}-e^{-2t})u(t)$",
+    "hint": "两信号在 $t\\ge0$ 时才有非零值，积分上限取 $t$。",
+    "explanation": "$y(t)=\\int_{-\\infty}^{\\infty}e^{-2\\tau}u(\\tau)e^{-(t-\\tau)}u(t-\\tau)d\\tau$。被积函数非零要求 $\\tau\\ge0$ 且 $\\tau\\le t$，故 $y(t)=\\int_0^t e^{-2\\tau}e^{-(t-\\tau)}d\\tau=e^{-t}\\int_0^t e^{-\\tau}d\\tau=e^{-t}(1-e^{-t})=(e^{-t}-e^{-2t})$（$t\\ge0$）。因此 $y(t)=(e^{-t}-e^{-2t})u(t)$。也可用部分分式 $\\frac{1}{(s+2)(s+1)}=\\frac{1}{s+1}-\\frac{1}{s+2}$ 得到同一结果。不要漏掉 $u(t)$ 或把积分上限写成 $\\infty$。"
+  },
+  {
+    "id": "ee/signals-systems/lti-convolution#4",
+    "node": "ee/signals-systems/lti-convolution",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "某因果 LTI 系统的单位阶跃响应为 $s(t)=(1-e^{-3t})u(t)$。求其单位冲激响应，并判断该系统是否因果、是否 BIBO 稳定。",
+    "options": [],
+    "answer": "$h(t)=3e^{-3t}u(t)$；因果且 BIBO 稳定",
+    "hint": "冲激响应是阶跃响应的导数；别忘了检查 $t=0$ 是否有跳变带来的冲激。",
+    "explanation": "由 $s(t)=\\int_{-\\infty}^t h(\\tau)d\\tau$，在 $t\\ne0$ 处求导得 $h(t)=3e^{-3t}$（$t>0$）；$s(0^+)=0$ 且 $s(0^-)=0$，在 $t=0$ 没有跳变，因此没有额外的 $\\delta(t)$ 项，$h(t)=3e^{-3t}u(t)$。$h(t)=0$ 对所有 $t<0$，故系统因果。$\\int_{-\\infty}^{\\infty}|h(t)|dt=\\int_0^\\infty 3e^{-3t}dt=1$ 有限，故 BIBO 稳定。"
+  },
+  {
+    "id": "ee/signals-systems/lti-convolution#5",
+    "node": "ee/signals-systems/lti-convolution",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "从任意输入信号的冲激分解出发，证明连续时间 LTI 系统的零状态响应为卷积 $y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)d\\tau$。证明中用了系统的哪些性质？",
+    "options": [],
+    "answer": "$y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)d\\tau$，用到线性与时不变性",
+    "hint": "先写 $x(t)=\\int x(\\tau)\\delta(t-\\tau)d\\tau$，再让系统分别作用于 $x$ 的分解和每个冲激。",
+    "explanation": "把输入写成 $x(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\delta(t-\\tau)d\\tau$（筛选性质）。设系统对 $\\delta(t)$ 的零状态响应为 $h(t)$。由时不变性，对 $\\delta(t-\\tau)$ 的零状态响应为 $h(t-\\tau)$；由线性（齐次性），对 $x(\\tau)\\delta(t-\\tau)$ 的响应为 $x(\\tau)h(t-\\tau)$；再由线性（叠加性）对 $\\tau$ 积分，得到 $y(t)=\\int_{-\\infty}^{\\infty}x(\\tau)h(t-\\tau)d\\tau$。这里把积分理解为线性组合的极限，需要系统在相应收敛意义下满足线性叠加，且 $x$ 与 $h$ 保证卷积积分存在；零状态假设排除了初始条件产生的响应。"
+  },
+  {
+    "id": "ee/signals-systems/fourier-analysis#1",
+    "node": "ee/signals-systems/fourier-analysis",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "若周期信号满足狄利克雷条件，则其傅里叶级数在跳变间断点 $t_0$ 处收敛到（）：",
+    "options": [
+      "A. 左极限 $x(t_0^-)$",
+      "B. 左右极限的平均值 $\\frac12[x(t_0^-)+x(t_0^+)]$",
+      "C. 右极限 $x(t_0^+)$",
+      "D. 0"
+    ],
+    "answer": "B",
+    "hint": "回忆狄利克雷定理在连续点与间断点给出的收敛值。",
+    "explanation": "狄利克雷条件保证傅里叶级数在连续点收敛到 $x(t)$，在跳变点收敛到左右极限的平均值；若人为规定信号在间断点取该平均值，级数就在每点收敛到它。A、C 只取一侧，与级数的对称平均不符；D 只在左右极限互为相反数等特殊情形才成立。"
+  },
+  {
+    "id": "ee/signals-systems/fourier-analysis#2",
+    "node": "ee/signals-systems/fourier-analysis",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知 $x(t)$ 的傅里叶变换为 $X(j\\omega)$，求 $x(2t-1)$ 的傅里叶变换。",
+    "options": [],
+    "answer": "$\\frac12 e^{-j\\omega/2}X\\left(j\\frac{\\omega}{2}\\right)$",
+    "hint": "把 $x(2t-1)$ 写成 $x(2(t-\\frac12))$，先尺度变换再时移。",
+    "explanation": "令 $v(t)=x(2t)$，由尺度性质 $V(j\\omega)=\\frac12X(j\\omega/2)$。又 $x(2t-1)=v(t-\\frac12)$，时移 $\\frac12$ 带来因子 $e^{-j\\omega/2}$，故结果为 $\\frac12e^{-j\\omega/2}X(j\\omega/2)$。也可用公式 $x(at-b)\\leftrightarrow\\frac{1}{|a|}e^{-j\\omega b/a}X(j\\omega/a)$（$a\\ne0$），取 $a=2,b=1$ 得到同一结果。注意时移因子中的 $1/2$ 与尺度因子 $1/2$ 不要混淆。"
+  },
+  {
+    "id": "ee/signals-systems/fourier-analysis#3",
+    "node": "ee/signals-systems/fourier-analysis",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "用 Parseval 等式计算 $x(t)=e^{-2t}u(t)$ 的能量 $E=\\int_{-\\infty}^{\\infty}|x(t)|^2dt$。",
+    "options": [],
+    "answer": "$E=1/4$",
+    "hint": "$X(j\\omega)=1/(2+j\\omega)$，Parseval：$E=\\frac1{2\\pi}\\int|X(j\\omega)|^2d\\omega$。",
+    "explanation": "时域：$E=\\int_0^\\infty e^{-4t}dt=1/4$。频域：$X(j\\omega)=\\frac{1}{2+j\\omega}$，故 $E=\\frac1{2\\pi}\\int_{-\\infty}^\\infty\\frac{1}{4+\\omega^2}d\\omega=\\frac1{2\\pi}\\cdot\\frac{\\pi}{2}=\\frac14$。这里用了 $\\int_{-\\infty}^\\infty\\frac{d\\omega}{a^2+\\omega^2}=\\frac{\\pi}{a}$（$a>0$）。Parseval 把能量计算从时域搬到频域，能量有限时它才有限。"
+  },
+  {
+    "id": "ee/signals-systems/fourier-analysis#4",
+    "node": "ee/signals-systems/fourier-analysis",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "判断下列两个系统对任意输入是否无失真传输，并说明理由：(1) $H_1(j\\omega)=e^{-j3\\omega}$；(2) $H_2(j\\omega)=e^{-j\\omega^2}$。",
+    "options": [],
+    "answer": "$H_1$ 无失真；$H_2$ 不是无失真",
+    "hint": "无失真要求 $|H(j\\omega)|$ 为常数且相位为 $\\omega$ 的线性函数，即 $H(j\\omega)=Ke^{-j\\omega t_0}$。",
+    "explanation": "$H_1$ 的幅度恒为 1、相位 $-3\\omega$ 线性，故 $y(t)=x(t-3)$，无失真（$K=1$，$t_0=3$）。$H_2$ 的幅度虽恒为 1，但相位 $-\\omega^2$ 非线性，各频率分量延迟不同（群时延 $d\\phi/d\\omega=2\\omega$ 随频率变化），叠加后的波形会失真，只是幅度不衰减。幅度失真和相位失真要分开检查；$|H|$ 为常数并不充分。"
+  },
+  {
+    "id": "ee/signals-systems/fourier-analysis#5",
+    "node": "ee/signals-systems/fourier-analysis",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $x(t),h(t)$ 都绝对可积，$y(t)=x(t)*h(t)$。证明傅里叶变换的卷积定理 $Y(j\\omega)=X(j\\omega)H(j\\omega)$，并指出证明中用到的条件。",
+    "options": [],
+    "answer": "$Y(j\\omega)=X(j\\omega)H(j\\omega)$",
+    "hint": "写出 $Y(j\\omega)=\\iint x(\\tau)h(t-\\tau)e^{-j\\omega t}d\\tau dt$，作变量代换 $u=t-\\tau$，再用 Fubini 定理分离积分。",
+    "explanation": "由定义 $Y(j\\omega)=\\int\\left[\\int x(\\tau)h(t-\\tau)d\\tau\\right]e^{-j\\omega t}dt$。令 $u=t-\\tau$，则 $t=u+\\tau$，$e^{-j\\omega t}=e^{-j\\omega\\tau}e^{-j\\omega u}$，于是 $Y(j\\omega)=\\iint x(\\tau)h(u)e^{-j\\omega(\\tau+u)}d\\tau du$。因 $x,h$ 绝对可积，$\\iint|x(\\tau)h(u)|d\\tau du=(\\int|x|)(\\int|h|)<\\infty$，可用 Fubini 定理交换积分次序，得到 $Y(j\\omega)=(\\int x(\\tau)e^{-j\\omega\\tau}d\\tau)(\\int h(u)e^{-j\\omega u}du)=X(j\\omega)H(j\\omega)$。绝对可积保证了傅里叶变换存在、卷积存在以及积分交换合法。"
+  },
+  {
+    "id": "ee/signals-systems/laplace-z-transform#1",
+    "node": "ee/signals-systems/laplace-z-transform",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "$x(t)=e^{-2t}u(t)$ 的双边拉普拉斯变换及收敛域为（）：",
+    "options": [
+      "A. $\\frac{1}{s+2}$，$\\operatorname{Re}s>-2$",
+      "B. $\\frac{1}{s+2}$，$\\operatorname{Re}s<-2$",
+      "C. $\\frac{1}{s-2}$，$\\operatorname{Re}s>2$",
+      "D. $\\frac{1}{s-2}$，$\\operatorname{Re}s<2$"
+    ],
+    "answer": "A",
+    "hint": "计算 $\\int_0^\\infty e^{-(s+2)t}dt$，看它何时收敛。",
+    "explanation": "ROC 要求 $\\int_0^\\infty e^{-(\\sigma+2)t}dt$ 收敛，即 $\\sigma+2>0$，故 $\\operatorname{Re}s>-2$，积分值为 $1/(s+2)$。B 的表达式相同，但该 ROC 对应左边信号 $-e^{-2t}u(-t)$；C、D 的极点在 $s=2$，对应含 $e^{2t}$ 的信号，与 $e^{-2t}u(t)$ 不符。故选 A。"
+  },
+  {
+    "id": "ee/signals-systems/laplace-z-transform#2",
+    "node": "ee/signals-systems/laplace-z-transform",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "已知 $X(s)=\\frac{1}{s+3}$，收敛域 $\\operatorname{Re}s>-3$，求 $x(t)$。",
+    "options": [],
+    "answer": "$x(t)=e^{-3t}u(t)$",
+    "hint": "这是最右极点 $s=-3$ 右侧的 ROC，对应右边信号。",
+    "explanation": "由 $\\int_0^\\infty e^{-3t}e^{-st}dt=\\frac{1}{s+3}$，收敛域 $\\operatorname{Re}s>-3$，故 $x(t)=e^{-3t}u(t)$。同一表达式若 ROC 为 $\\operatorname{Re}s<-3$，则对应 $-e^{-3t}u(-t)$；所以 ROC 是答案的一部分，不能省略。"
+  },
+  {
+    "id": "ee/signals-systems/laplace-z-transform#3",
+    "node": "ee/signals-systems/laplace-z-transform",
+    "difficulty": 3,
+    "type": "concept",
+    "question": "某系统的系统函数为 $H(s)=\\frac{1}{s-2}$。分别写出它的因果实现与稳定实现所对应的 ROC 和冲激响应，并判断是否存在既因果又 BIBO 稳定的实现。",
+    "options": [],
+    "answer": "因果：$\\operatorname{Re}s>2$，$h(t)=e^{2t}u(t)$，不稳定；稳定：$\\operatorname{Re}s<2$，$h(t)=-e^{2t}u(-t)$，非因果；不能同时因果且稳定",
+    "hint": "极点在 $s=2$；因果要求 ROC 在最右极点右侧，稳定要求 ROC 包含虚轴。",
+    "explanation": "极点是 $s=2$。若因果，ROC 为 $\\operatorname{Re}s>2$，由右边信号反变换 $h(t)=e^{2t}u(t)$，它增长，$\\int|h|dt=\\infty$，不稳定。若要求稳定，虚轴必须在 ROC 内，只能取 $\\operatorname{Re}s<2$；此时 $h(t)=-e^{2t}u(-t)$，$\\int_{-\\infty}^0 e^{2t}dt=1/2$ 有限，但 $h(t)$ 在 $t>0$ 为零，非因果。极点位于右半平面，任何包含虚轴的 ROC 都不可能同时是因果所需的右侧 ROC，故不能兼得。"
+  },
+  {
+    "id": "ee/signals-systems/laplace-z-transform#4",
+    "node": "ee/signals-systems/laplace-z-transform",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "求序列 $x[n]=(\\tfrac12)^n u[n]-2^n u[-n-1]$ 的双边 Z 变换及收敛域，并判断其 ROC 是否包含单位圆。",
+    "options": [],
+    "answer": "$X(z)=\\frac{1}{1-\\frac12 z^{-1}}+\\frac{1}{1-2z^{-1}}$，ROC：$\\frac12<|z|<2$，包含单位圆",
+    "hint": "两项分别对应右边和左边序列；ROC 取两者 ROC 的交集。",
+    "explanation": "第一项为右边序列，Z 变换为 $\\frac{1}{1-0.5z^{-1}}$，ROC 为 $|z|>0.5$。对第二项，$2^nu[-n-1]$ 的 Z 变换为 $-\\frac{1}{1-2z^{-1}}$（ROC $|z|<2$），前面乘 $-1$ 后变为 $+\\frac{1}{1-2z^{-1}}$。交集为 $0.5<|z|<2$。该圆环包含 $|z|=1$，所以序列绝对可和，Z 变换在单位圆上绝对收敛。注意 ROC 是被两个极点半径夹住的圆环，不是 $|z|>0.5$ 或 $|z|<2$ 中单独一个。"
+  },
+  {
+    "id": "ee/signals-systems/laplace-z-transform#5",
+    "node": "ee/signals-systems/laplace-z-transform",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "设 $H(z)=B(z)/A(z)$ 是约分后的有理系统函数，系统因果且 $H(\\infty)$ 有限。证明：系统 BIBO 稳定当且仅当 $H(z)$ 的所有极点满足 $|p_k|<1$。",
+    "options": [],
+    "answer": "所有极点满足 $|p_k|<1$",
+    "hint": "因果有理系统的 ROC 是最外极点之外的圆外区域；BIBO 稳定等价于 $\\sum|h[n]|<\\infty$。",
+    "explanation": "系统因果且 $H(\\infty)$ 有限，则 ROC 形如 $|z|>r_{\\max}$，其中 $r_{\\max}=\\max_k|p_k|$（已约分，无零极点相消）。因为 $H(z)=\\sum_{n=0}^\\infty h[n]z^{-n}$，级数在 ROC 内绝对收敛。若所有 $|p_k|<1$，则 $r_{\\max}<1$，单位圆 $|z|=1$ 位于 ROC 内，级数在 $z=1$ 绝对收敛，即 $\\sum|h[n]|<\\infty$，系统 BIBO 稳定。反过来，若系统 BIBO 稳定，则 $\\sum|h[n]|<\\infty$，级数在 $|z|=1$ 绝对收敛，单位圆属于 ROC；由 ROC 为 $|z|>r_{\\max}$ 得 $r_{\\max}<1$，即所有极点在单位圆内。注意此判据依赖“因果”：非因果系统即使极点全在单位圆外也可能稳定，应回到“ROC 是否包含单位圆”判断。"
+  },
+  {
+    "id": "ee/signals-systems/sampling-modulation#1",
+    "node": "ee/signals-systems/sampling-modulation",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "某带限实信号的最高频率为 4 kHz，其奈奎斯特速率（理论采样率下限）为（）：",
+    "options": [
+      "A. 2 kHz",
+      "B. 4 kHz",
+      "C. 8 kHz",
+      "D. 16 kHz"
+    ],
+    "answer": "C",
+    "hint": "奈奎斯特速率为 2 倍最高频率。",
+    "explanation": "最高频率 $B=4$ kHz，奈奎斯特速率 $2B=8$ kHz，即每秒至少 8000 个样本。A 是 $B/2$，B 等于信号最高频率 $B$，D 是 $4B$，均不对。工程中为保证一般信号在边界有谱线时仍可恢复，实际采样率通常严格大于 $2B$。"
+  },
+  {
+    "id": "ee/signals-systems/sampling-modulation#2",
+    "node": "ee/signals-systems/sampling-modulation",
+    "difficulty": 2,
+    "type": "calc",
+    "question": "余弦信号 $\\cos(2\\pi\\cdot 7000t)$ 以 $f_s=10$ kHz 理想采样，采样后序列在 0~5 kHz 内表现为哪个频率的余弦？",
+    "options": [],
+    "answer": "3 kHz",
+    "hint": "该信号高于折叠频率 5 kHz，找 0~5 kHz 内与它在样本上相同的频率。",
+    "explanation": "折叠频率 $f_s/2=5$ kHz，7 kHz 高于它，会产生混叠。离散序列 $\\cos(2\\pi\\cdot7000 n/10000)=\\cos(2\\pi\\cdot0.7n)=\\cos(2\\pi(1-0.7)n)=\\cos(2\\pi\\cdot0.3n)$，对应 $0.3f_s=3$ kHz 的余弦。故观察到的频率是 $|7-10|=3$ kHz；仅凭样本无法判断原频率是 3 kHz 还是 7 kHz。"
+  },
+  {
+    "id": "ee/signals-systems/sampling-modulation#3",
+    "node": "ee/signals-systems/sampling-modulation",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "基带信号 $x(t)$ 的最高频率为 3 kHz（频谱支集在 $[-3,3]$ kHz），用 $s(t)=x(t)\\cos(2\\pi\\cdot100\\text{kHz}\\cdot t)$ 做 DSB-SC 调制。求 $s(t)$ 在正频率轴上的占用频带与总带宽，并说明恢复 $x(t)$ 需要什么条件的本地载波。",
+    "options": [],
+    "answer": "正频率 97–103 kHz，带宽 6 kHz；需同频同相的相干载波",
+    "hint": "调制把基带频谱分别搬到 $\\pm f_c$，每个边带的宽度仍为 $B=3$ kHz。",
+    "explanation": "乘法使频谱变为 $\\frac12[X(j(\\omega-\\omega_c))+X(j(\\omega+\\omega_c))]$。以 Hz 计，正频率处得到中心 100 kHz、从 $100-3=97$ kHz 到 $100+3=103$ kHz 的频带，带宽 $2B=6$ kHz；负频率处有对称的 $-103\\sim-97$ kHz 分量。总双边带宽为 6 kHz。恢复时需本地载波与发送载波同频同相，再乘后低通滤波；若有频差或相差，解调输出会产生相应的频率或相位误差。（若只传一个边带可把带宽降为 3 kHz，但那是 SSB。）"
+  },
+  {
+    "id": "ee/signals-systems/sampling-modulation#4",
+    "node": "ee/signals-systems/sampling-modulation",
+    "difficulty": 4,
+    "type": "concept",
+    "question": "用零阶保持（ZOH）从样本重建连续信号，与理想低通（sinc）重建相比，其频率响应的幅度和相位有什么特点？为什么实际 DAC 后还要接模拟低通滤波器？",
+    "options": [],
+    "answer": "ZOH 频响含 sinc 幅度衰减和 $T/2$ 延迟，镜像被衰减但不消失；需接重建低通滤除镜像，必要时均衡 sinc 衰减",
+    "hint": "ZOH 的冲激响应是 $u(t)-u(t-T)$，先求其傅里叶变换。",
+    "explanation": "ZOH 的冲激响应为宽 $T$ 的矩形，$H_0(j\\omega)=T e^{-j\\omega T/2}\\operatorname{sinc}(fT)$。幅度随 $f$ 按 sinc 衰减，通带内并不平坦；相位因子 $-\\omega T/2$ 表示固定延迟 $T/2$。由于只是在 $f_s$ 整数倍附近按 sinc 压低镜像而没有完全消除，DAC 输出还需模拟低通重建滤波器进一步滤除镜像。若通带内 sinc 衰减不可接受，可加逆 sinc 均衡或提高采样率（$f_s$ 越大，基带内 $fT$ 越小，衰减越轻）。"
+  },
+  {
+    "id": "ee/signals-systems/sampling-modulation#5",
+    "node": "ee/signals-systems/sampling-modulation",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明理想冲激串采样的频谱关系 $X_p(j\\omega)=\\frac1T\\sum_{k=-\\infty}^{\\infty}X(j(\\omega-k\\omega_s))$，其中 $x_p(t)=x(t)\\sum_n\\delta(t-nT)$，$\\omega_s=2\\pi/T$。",
+    "options": [],
+    "answer": "$X_p(j\\omega)=\\frac1T\\sum_{k=-\\infty}^{\\infty}X(j(\\omega-k\\omega_s))$",
+    "hint": "先写冲激串的傅里叶级数，再逐项用调制性质。",
+    "explanation": "周期冲激串 $p(t)=\\sum_n\\delta(t-nT)$ 的傅里叶系数为 $c_k=\\frac1T\\int_{-T/2}^{T/2}\\delta(t)e^{-jk\\omega_s t}dt=\\frac1T$，故 $p(t)=\\frac1T\\sum_ke^{jk\\omega_s t}$。于是 $x_p(t)=\\frac1T\\sum_k x(t)e^{jk\\omega_s t}$。由傅里叶变换的调制性质，$x(t)e^{j\\omega_0t}\\leftrightarrow X(j(\\omega-\\omega_0))$，取 $\\omega_0=k\\omega_s$ 并逐项叠加得 $X_p(j\\omega)=\\frac1T\\sum_kX(j(\\omega-k\\omega_s))$。周期冲激串的傅里叶变换是冲激串，上述推导应在广义傅里叶变换意义下理解；若 $x$ 绝对可积，可通过对截断冲激串取极限使逐项变换合法。"
+  },
+  {
+    "id": "ee/signals-systems/filter-designing#1",
+    "node": "ee/signals-systems/filter-designing",
+    "difficulty": 1,
+    "type": "mcq",
+    "question": "实系数 FIR 滤波器（长度 $N$）具有广义线性相位的充分条件是（）：",
+    "options": [
+      "A. $h[n]=h[N-1-n]$ 或 $h[n]=-h[N-1-n]$，$n=0,\\ldots,N-1$",
+      "B. 全部系数 $h[n]>0$",
+      "C. $H(z)$ 的全部零点都在单位圆内",
+      "D. $N$ 必须是奇数"
+    ],
+    "answer": "A",
+    "hint": "线性相位来自对称或反对称项的配对。",
+    "explanation": "若系数关于中心 $N-1$ 偶对称或奇对称，配对后每项都含公共因子 $e^{-j\\omega(N-1)/2}$，故相位线性（广义线性相位）。B 只是系数为正，不能保证对称；C 是稳定性或最小相位的相关条件，与线性相位无直接关系，线性相位 FIR 的零点还成倒数共轭对出现；D 不必，$N$ 为偶数时也有线性相位（II、IV 型），只是可用频带受限制。"
+  },
+  {
+    "id": "ee/signals-systems/filter-designing#2",
+    "node": "ee/signals-systems/filter-designing",
+    "difficulty": 2,
+    "type": "mcq",
+    "question": "关于模拟滤波器原型，下列说法正确的是（）：",
+    "options": [
+      "A. 巴特沃斯滤波器在通带内是等波纹的",
+      "B. 切比雪夫 I 型通带等波纹、阻带单调",
+      "C. 椭圆滤波器通带和阻带都单调",
+      "D. 贝塞尔滤波器具有同阶最陡的过渡带"
+    ],
+    "answer": "B",
+    "hint": "区分最大平坦、等波纹和最大平坦群时延。",
+    "explanation": "巴特沃斯在通带内最大平坦、幅频单调，无波纹，A 错。切比雪夫 I 型在通带内等波纹、阻带单调下降，B 对。椭圆滤波器通带、阻带均等波纹，C 错。贝塞尔滤波器群时延最大平坦、相位近似线性，幅频选择性相对较差，不是最陡，D 错。同阶过渡带陡峭程度通常是椭圆优于切比雪夫、切比雪夫优于巴特沃斯，但相位线性度相反。"
+  },
+  {
+    "id": "ee/signals-systems/filter-designing#3",
+    "node": "ee/signals-systems/filter-designing",
+    "difficulty": 3,
+    "type": "calc",
+    "question": "理想数字低通滤波器的截止频率为 $\\omega_c=\\pi/2$，求其单位脉冲响应在 $n=0$ 和 $n=1$ 处的值 $h_d[0]$、$h_d[1]$。",
+    "options": [],
+    "answer": "$h_d[0]=1/2$，$h_d[1]=1/\\pi$",
+    "hint": "理想低通 $h_d[n]=\\frac{\\sin(\\omega_c n)}{\\pi n}$（$n\\ne0$），而 $h_d[0]=\\omega_c/\\pi$。",
+    "explanation": "理想低通的单位脉冲响应是 $h_d[n]=\\frac{\\sin(\\omega_c n)}{\\pi n}$（$n\\ne0$），在 $n=0$ 处取极限 $h_d[0]=\\frac{\\omega_c}{\\pi}$。代入 $\\omega_c=\\pi/2$ 得 $h_d[0]=1/2$，$h_d[1]=\\frac{\\sin(\\pi/2)}{\\pi}=\\frac1\\pi$。它非因果、也不是有限长（$n<0$ 时也非零），所以不能直接实现，只能截断并移位或加窗逼近。"
+  },
+  {
+    "id": "ee/signals-systems/filter-designing#4",
+    "node": "ee/signals-systems/filter-designing",
+    "difficulty": 4,
+    "type": "calc",
+    "question": "采用双线性变换，取 $T=1$，要求数字截止频率 $\\omega_c=\\pi/2$。求模拟原型设计时应采用的预畸变截止频率 $\\Omega_c$。",
+    "options": [],
+    "answer": "$\\Omega_c=2$ rad/s",
+    "hint": "$\\Omega_c=\\frac{2}{T}\\tan(\\omega_c/2)$。",
+    "explanation": "双线性变换的频率关系为 $\\Omega=\\frac2T\\tan(\\omega/2)$。故 $\\Omega_c=2\\tan(\\pi/4)=2$ rad/s。若不做预畸变而直接把数字频率 $\\pi/2$ 当作模拟截止频率，双线性变换后数字截止会偏低，不满足指标。注意 $T$ 的选取只改变频率尺度；常取 $T=2$ 以使 $\\Omega=\\tan(\\omega/2)$，但本题 $T=1$，不能套用 $T=2$ 的结果。"
+  },
+  {
+    "id": "ee/signals-systems/filter-designing#5",
+    "node": "ee/signals-systems/filter-designing",
+    "difficulty": 5,
+    "type": "proof",
+    "question": "证明双线性变换 $z=\\frac{1+(T/2)s}{1-(T/2)s}$（$T>0$）把 $s$ 左半平面映射到 $z$ 单位圆内、把 $s$ 平面的虚轴映射到 $z$ 平面的单位圆上，并说明这对稳定性的含义。",
+    "options": [],
+    "answer": "左半平面 → $|z|<1$；虚轴 → $|z|=1$",
+    "hint": "写 $|z|^2$ 并比较分子分母的模；注意 $|1+w|^2-|1-w|^2=4\\operatorname{Re}w$。",
+    "explanation": "写 $z=\\frac{1+(T/2)s}{1-(T/2)s}$，设 $s=\\sigma+j\\Omega$，$w=(T/2)s$。分母不为零时 $|z|^2=\\frac{|1+w|^2}{|1-w|^2}$。计算 $|1+w|^2-|1-w|^2=4\\operatorname{Re}w=2T\\sigma$。因此 $\\sigma<0$ 时分子模小于分母模，$|z|<1$；$\\sigma=0$ 时两者相等，$|z|=1$；$\\sigma>0$ 时 $|z|>1$。且对 $s=j\\Omega$，$z=\\frac{1+j\\Omega T/2}{1-j\\Omega T/2}$ 的模为 1。于是模拟系统左半平面极点经变换后都在单位圆内，因果稳定模拟原型必给出因果稳定数字滤波器；虚轴映到单位圆上，所以双线性变换把频率轴一一对应到单位圆，不产生混叠，但频率刻度是非线性的（$\\Omega=\\frac2T\\tan(\\omega/2)$），设计时要预畸变。"
+  }
+]
